@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../auth/appwrite_auth_user_target.dart' show AppwriteAuthUserTarget;
 import '../messaging/appwrite_messaging_topic.dart' show AppwriteMessagingTopic;
 import '../project/appwrite_project.dart' show AppwriteProject;
 
@@ -15,7 +16,7 @@ final class AppwriteMessagingSubscriber extends Resource {
   AppwriteMessagingSubscriber(
     super.localName, {
     RefTo<AppwriteProject>? projectId,
-    required TfArg<String> targetId,
+    required RefTo<AppwriteAuthUserTarget> targetId,
     required RefTo<AppwriteMessagingTopic> topicId,
     super.lifecycle,
     super.dependsOn,
@@ -25,7 +26,7 @@ final class AppwriteMessagingSubscriber extends Resource {
          terraformType: tfType,
          argMap: {
            'project_id': ?projectId?.encodeAs('id'),
-           'target_id': targetId,
+           'target_id': targetId.encodeAs('id'),
            'topic_id': topicId.encodeAs('id'),
          },
        );

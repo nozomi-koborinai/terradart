@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../waiting_room/cloudflare_waiting_room.dart'
+    show CloudflareWaitingRoom;
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_waiting_room_event`.
@@ -78,7 +80,7 @@ final class CloudflareWaitingRoomEvent extends Resource {
     TfArg<num>? totalActiveUsers,
     WaitingRoomEventTurnstileAction? turnstileAction,
     WaitingRoomEventTurnstileMode? turnstileMode,
-    required TfArg<String> waitingRoomId,
+    required RefTo<CloudflareWaitingRoom> waitingRoomId,
     required RefTo<CloudflareZone> zoneId,
     super.lifecycle,
     super.dependsOn,
@@ -102,7 +104,7 @@ final class CloudflareWaitingRoomEvent extends Resource {
            'total_active_users': ?totalActiveUsers,
            'turnstile_action': ?turnstileAction,
            'turnstile_mode': ?turnstileMode,
-           'waiting_room_id': waitingRoomId,
+           'waiting_room_id': waitingRoomId.encodeAs('id'),
            'zone_id': zoneId.encodeAs('id'),
          },
        );

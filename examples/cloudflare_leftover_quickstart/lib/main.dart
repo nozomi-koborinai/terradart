@@ -497,7 +497,7 @@ final class CloudflareLeftoverStack extends Stack {
       CloudflareDnsZoneTransfersIncoming(
         'dns_zone_transfers_incoming',
         name: .literal(leftover),
-        peers: .literal([leftover]),
+        peers: .literal([.literal(leftover)]),
         zoneId: .literal(zoneId),
       ),
     );
@@ -506,7 +506,7 @@ final class CloudflareLeftoverStack extends Stack {
       CloudflareDnsZoneTransfersOutgoing(
         'dns_zone_transfers_outgoing',
         name: .literal(leftover),
-        peers: .literal([leftover]),
+        peers: .literal([.literal(leftover)]),
         zoneId: .literal(zoneId),
       ),
     );
@@ -794,7 +794,7 @@ final class CloudflareLeftoverStack extends Stack {
     add(
       CloudflareLoadBalancer(
         'load_balancer',
-        defaultPools: .literal([leftover]),
+        defaultPools: .literal([.literal(leftover)]),
         fallbackPool: .literal(leftover),
         name: .literal(leftover),
         zoneId: .literal(zoneId),
@@ -1531,7 +1531,7 @@ final class CloudflareLeftoverStack extends Stack {
         zoneId: .literal(zoneId),
         selector: TokenValidationRulesSelector(
           exclude: [
-            .new(operationIds: .literal([leftover])),
+            .new(operationIds: .literal([.literal(leftover)])),
           ],
         ),
       ),
@@ -2291,7 +2291,7 @@ final class CloudflareLeftoverStack extends Stack {
       CloudflareZeroTrustDlpDataClass(
         'zero_trust_dlp_data_class',
         accountId: .literal(accountId),
-        dataTags: .literal([leftover]),
+        dataTags: .literal([.literal(leftover)]),
         expression: .literal(leftover),
         name: .literal(leftover),
         sensitivityLevels: [
@@ -2399,7 +2399,7 @@ final class CloudflareLeftoverStack extends Stack {
       CloudflareZeroTrustDlpSensitivityLevelOrder(
         'zero_trust_dlp_sensitivity_level_order',
         accountId: .literal(accountId),
-        levelIds: .literal([leftover]),
+        levelIds: .literal([.literal(leftover)]),
         sensitivityGroupId: .literal('00000000000000000000000000000001'),
       ),
     );

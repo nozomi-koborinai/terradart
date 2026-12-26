@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../escalation/appwrite_escalation.dart' show AppwriteEscalation;
 import '../project/appwrite_project.dart' show AppwriteProject;
 
 /// Sensitive field paths for `appwrite_monitor`.
@@ -19,7 +20,7 @@ final class AppwriteMonitor extends Resource {
     TfArg<num>? cooldown,
     TfArg<String>? domain,
     TfArg<bool>? enabled,
-    TfArg<String>? escalationId,
+    RefTo<AppwriteEscalation>? escalationId,
     Sensitive<Map<String, String>>? headers,
     TfArg<String>? host,
     TfArg<num>? interval,
@@ -48,7 +49,7 @@ final class AppwriteMonitor extends Resource {
            'cooldown': ?cooldown,
            'domain': ?domain,
            'enabled': ?enabled,
-           'escalation_id': ?escalationId,
+           'escalation_id': ?escalationId?.encodeAs('id'),
            'headers': ?headers,
            'host': ?host,
            'interval': ?interval,

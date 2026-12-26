@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_shield/cloudflare_api_shield_operation.dart'
+    show CloudflareApiShieldOperation;
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_schema_validation_operation_settings`.
@@ -44,7 +46,7 @@ final class CloudflareSchemaValidationOperationSettings extends Resource {
   CloudflareSchemaValidationOperationSettings(
     super.localName, {
     required SchemaValidationOperationSettingsMitigationAction mitigationAction,
-    required TfArg<String> operationId,
+    required RefTo<CloudflareApiShieldOperation> operationId,
     required RefTo<CloudflareZone> zoneId,
     super.lifecycle,
     super.dependsOn,
@@ -54,7 +56,7 @@ final class CloudflareSchemaValidationOperationSettings extends Resource {
          terraformType: tfType,
          argMap: {
            'mitigation_action': mitigationAction,
-           'operation_id': operationId,
+           'operation_id': operationId.encodeAs('operation_id'),
            'zone_id': zoneId.encodeAs('id'),
          },
        );

@@ -4,6 +4,8 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 import '../workers/cloudflare_workers_kv.dart';
+import '../workers/cloudflare_workers_kv_namespace.dart'
+    show CloudflareWorkersKvNamespace;
 
 /// Sensitive field paths for `cloudflare_workers_kv`.
 const Set<String> _cloudflareWorkersKvSensitive = <String>{};
@@ -18,7 +20,7 @@ final class DataCloudflareWorkersKv extends Data {
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
     required TfArg<String> keyName,
-    required TfArg<String> namespaceId,
+    required RefTo<CloudflareWorkersKvNamespace> namespaceId,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -27,7 +29,7 @@ final class DataCloudflareWorkersKv extends Data {
          argMap: {
            'account_id': accountId.encodeAs('id'),
            'key_name': keyName,
-           'namespace_id': namespaceId,
+           'namespace_id': namespaceId.encodeAs('id'),
          },
        );
 

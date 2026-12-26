@@ -4145,6 +4145,94 @@ cloudflare/cloudflare:
   - target: cloudflare_user_group
     attribute: id
     slots: '^user_group_id$'
+  # Inputs listed one by one, each with the attribute that the provider's
+  # docs or acceptance tests pass it: its name alone does not tell.
+  - inputs:
+      cloudflare_ai_search_instance.namespace: cloudflare_ai_search_namespace.name
+      cloudflare_ai_search_instance.token_id: cloudflare_ai_search_token.id
+      cloudflare_ai_search_token.cf_api_id: cloudflare_api_token.id
+      cloudflare_api_shield_operation_schema_validation_settings.operation_id: cloudflare_api_shield_operation.id
+      cloudflare_authenticated_origin_pulls.config.cert_id: cloudflare_authenticated_origin_pulls_hostname_certificate.id
+      cloudflare_connectivity_directory_service.host.resolver_network.tunnel_id: cloudflare_zero_trust_tunnel_cloudflared.id
+      cloudflare_dns_zone_transfers_incoming.peers: cloudflare_dns_zone_transfers_peer.id
+      cloudflare_dns_zone_transfers_outgoing.peers: cloudflare_dns_zone_transfers_peer.id
+      cloudflare_list_item.list_id: cloudflare_list.id
+      cloudflare_load_balancer.default_pools: cloudflare_load_balancer_pool.id
+      cloudflare_load_balancer.fallback_pool: cloudflare_load_balancer_pool.id
+      cloudflare_load_balancer_monitor_group.members.monitor_id: cloudflare_load_balancer_monitor.id
+      cloudflare_load_balancer_pool.origins.virtual_network_id: cloudflare_zero_trust_tunnel_cloudflared_virtual_network.id
+      cloudflare_notification_policy.mechanisms.webhooks.id: cloudflare_notification_policy_webhooks.id
+      cloudflare_pages_domain.project_name: cloudflare_pages_project.name
+      cloudflare_pages_project.deployment_configs.preview.kv_namespaces.namespace_id: cloudflare_workers_kv_namespace.id
+      cloudflare_pages_project.deployment_configs.production.kv_namespaces.namespace_id: cloudflare_workers_kv_namespace.id
+      cloudflare_pipeline_sink.config.bucket: cloudflare_r2_bucket.name
+      cloudflare_queue_consumer.dead_letter_queue: cloudflare_queue.queue_name
+      cloudflare_queue_consumer.queue_id: cloudflare_queue.id
+      cloudflare_r2_bucket_cors.bucket_name: cloudflare_r2_bucket.name
+      cloudflare_r2_bucket_lifecycle.bucket_name: cloudflare_r2_bucket.name
+      cloudflare_r2_bucket_lock.bucket_name: cloudflare_r2_bucket.name
+      cloudflare_r2_custom_domain.bucket_name: cloudflare_r2_bucket.name
+      cloudflare_r2_data_catalog.bucket_name: cloudflare_r2_bucket.name
+      cloudflare_r2_managed_domain.bucket_name: cloudflare_r2_bucket.name
+      cloudflare_ruleset.rules.action_parameters.from_list.name: cloudflare_list.name
+      cloudflare_ruleset.rules.action_parameters.id: cloudflare_ruleset.id
+      cloudflare_schema_validation_operation_settings.operation_id: cloudflare_api_shield_operation.operation_id
+      cloudflare_token_validation_rules.selector.exclude.operation_ids: cloudflare_api_shield_operation.id
+      cloudflare_vulnerability_scanner_credential.credential_set_id: cloudflare_vulnerability_scanner_credential_set.id
+      cloudflare_waiting_room_event.waiting_room_id: cloudflare_waiting_room.id
+      cloudflare_waiting_room_rules.waiting_room_id: cloudflare_waiting_room.id
+      cloudflare_worker_version.worker_id: cloudflare_worker.id
+      cloudflare_workers_deployment.script_name: cloudflare_worker.name
+      cloudflare_workers_deployment.versions.version_id: cloudflare_worker_version.id
+      cloudflare_workers_kv.namespace_id: cloudflare_workers_kv_namespace.id
+      cloudflare_workers_script.bindings.queue_name: cloudflare_queue.queue_name
+      cloudflare_zero_trust_access_ai_controls_mcp_portal.servers.server_id: cloudflare_zero_trust_access_ai_controls_mcp_server.id
+      cloudflare_zero_trust_access_application.allowed_idps: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_application.destinations.worker_id: cloudflare_worker.id
+      cloudflare_zero_trust_access_application.policies.id: cloudflare_zero_trust_access_policy.id
+      cloudflare_zero_trust_access_application.scim_config.idp_uid: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_group.exclude.auth_context.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_group.exclude.email_list.id: cloudflare_zero_trust_list.id
+      cloudflare_zero_trust_access_group.exclude.github_organization.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_group.include.auth_context.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_group.include.email_list.id: cloudflare_zero_trust_list.id
+      cloudflare_zero_trust_access_group.include.github_organization.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_group.require.auth_context.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_group.require.email_list.id: cloudflare_zero_trust_list.id
+      cloudflare_zero_trust_access_group.require.github_organization.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_infrastructure_target.ip.ipv4.virtual_network_id: cloudflare_zero_trust_tunnel_cloudflared_virtual_network.id
+      cloudflare_zero_trust_access_policy.exclude.group.id: cloudflare_zero_trust_access_group.id
+      cloudflare_zero_trust_access_policy.exclude.service_token.token_id: cloudflare_zero_trust_access_service_token.id
+      cloudflare_zero_trust_access_policy.include.group.id: cloudflare_zero_trust_access_group.id
+      cloudflare_zero_trust_access_policy.include.service_token.token_id: cloudflare_zero_trust_access_service_token.id
+      cloudflare_zero_trust_access_policy.require.group.id: cloudflare_zero_trust_access_group.id
+      cloudflare_zero_trust_access_policy.require.service_token.token_id: cloudflare_zero_trust_access_service_token.id
+      cloudflare_zero_trust_access_short_lived_certificate.app_id: cloudflare_zero_trust_access_application.id
+      cloudflare_zero_trust_device_custom_profile.virtual_networks.allowed: cloudflare_zero_trust_tunnel_cloudflared_virtual_network.id
+      cloudflare_zero_trust_device_custom_profile.virtual_networks.default: cloudflare_zero_trust_tunnel_cloudflared_virtual_network.id
+      cloudflare_zero_trust_device_custom_profile_local_domain_fallback.policy_id: cloudflare_zero_trust_device_custom_profile.id
+      cloudflare_zero_trust_dex_test.target_policies.id: cloudflare_zero_trust_dex_rule.id
+      cloudflare_zero_trust_dlp_custom_entry.profile_id: cloudflare_zero_trust_dlp_custom_profile.id
+      cloudflare_zero_trust_dlp_data_class.data_tags: cloudflare_zero_trust_dlp_data_tag.id
+      cloudflare_zero_trust_dlp_data_class.sensitivity_levels.group_id: cloudflare_zero_trust_dlp_sensitivity_group.id
+      cloudflare_zero_trust_dlp_data_class.sensitivity_levels.level_id: cloudflare_zero_trust_dlp_sensitivity_level.id
+      cloudflare_zero_trust_dlp_data_tag.category_id: cloudflare_zero_trust_dlp_data_tag_category.id
+      cloudflare_zero_trust_dlp_sensitivity_level.sensitivity_group_id: cloudflare_zero_trust_dlp_sensitivity_group.id
+      cloudflare_zero_trust_dlp_sensitivity_level_order.level_ids: cloudflare_zero_trust_dlp_sensitivity_level.id
+      cloudflare_zero_trust_dlp_sensitivity_level_order.sensitivity_group_id: cloudflare_zero_trust_dlp_sensitivity_group.id
+      cloudflare_zero_trust_gateway_policy.rule_settings.resolve_dns_internally.view_id: cloudflare_account_dns_settings_internal_view.id
+      cloudflare_zero_trust_tunnel_cloudflared_config.tunnel_id: cloudflare_zero_trust_tunnel_cloudflared.id
+      cloudflare_zero_trust_tunnel_cloudflared_route.tunnel_id: cloudflare_zero_trust_tunnel_cloudflared.id
+      cloudflare_zero_trust_tunnel_cloudflared_route.virtual_network_id: cloudflare_zero_trust_tunnel_cloudflared_virtual_network.id
+      data.cloudflare_queue_consumers.queue_id: cloudflare_queue.id
+      data.cloudflare_r2_custom_domain.bucket_name: cloudflare_r2_bucket.name
+      data.cloudflare_worker_version.worker_id: cloudflare_worker.id
+      data.cloudflare_zero_trust_dlp_data_tag.category_id: cloudflare_zero_trust_dlp_data_tag_category.id
+      data.cloudflare_zero_trust_dlp_sensitivity_level.sensitivity_group_id: cloudflare_zero_trust_dlp_sensitivity_group.id
+      data.cloudflare_zero_trust_dlp_sensitivity_level_order.sensitivity_group_id: cloudflare_zero_trust_dlp_sensitivity_group.id
+      data.cloudflare_zero_trust_tunnel_cloudflared_config.tunnel_id: cloudflare_zero_trust_tunnel_cloudflared.id
+      data.cloudflare_zero_trust_tunnel_cloudflared_token.tunnel_id: cloudflare_zero_trust_tunnel_cloudflared.id
+      data.cloudflare_zero_trust_tunnel_warp_connector_token.tunnel_id: cloudflare_zero_trust_tunnel_warp_connector.id
 
 appwrite/appwrite:
   - principals: AppwritePermission
@@ -4183,6 +4271,36 @@ appwrite/appwrite:
     attribute: id
     slots: '^database_id$'
     types: '^appwrite_postgresql_'
+  # Inputs listed one by one, each with the attribute that the provider's
+  # docs or acceptance tests pass it: its name alone does not tell.
+  - inputs:
+      appwrite_analytics_annotation.property_id: appwrite_analytics_property.id
+      appwrite_app.team_id: appwrite_auth_team.id
+      appwrite_app_key.app_id: appwrite_app.id
+      appwrite_app_secret.app_id: appwrite_app.id
+      appwrite_auth_team_installation.app_id: appwrite_app.id
+      appwrite_auth_team_installation.team_id: appwrite_auth_team.id
+      appwrite_auth_team_membership.team_id: appwrite_auth_team.id
+      appwrite_auth_team_membership.user_id: appwrite_auth_user.id
+      appwrite_auth_user_target.provider_id: appwrite_messaging_provider.id
+      appwrite_auth_user_target.user_id: appwrite_auth_user.id
+      appwrite_documentsdb_collection.database_id: appwrite_documentsdb.id
+      appwrite_documentsdb_document.collection_id: appwrite_documentsdb_collection.id
+      appwrite_documentsdb_document.database_id: appwrite_documentsdb.id
+      appwrite_documentsdb_index.collection_id: appwrite_documentsdb_collection.id
+      appwrite_documentsdb_index.database_id: appwrite_documentsdb.id
+      appwrite_domain_nameservers.domain_id: appwrite_domain.id
+      appwrite_domain_nameservers_verification.domain_id: appwrite_domain.id
+      appwrite_domain_record.domain_id: appwrite_domain.id
+      appwrite_messaging_subscriber.target_id: appwrite_auth_user_target.id
+      appwrite_monitor.escalation_id: appwrite_escalation.id
+      appwrite_storage_file_token.file_id: appwrite_storage_file.id
+      appwrite_tablesdb_index.columns: appwrite_tablesdb_column.key
+      appwrite_vectorsdb_collection.database_id: appwrite_vectorsdb.id
+      appwrite_vectorsdb_document.collection_id: appwrite_vectorsdb_collection.id
+      appwrite_vectorsdb_document.database_id: appwrite_vectorsdb.id
+      appwrite_vectorsdb_index.collection_id: appwrite_vectorsdb_collection.id
+      appwrite_vectorsdb_index.database_id: appwrite_vectorsdb.id
 
 supabase/supabase:
   - target: supabase_project

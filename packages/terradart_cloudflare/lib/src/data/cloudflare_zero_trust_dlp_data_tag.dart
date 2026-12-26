@@ -4,6 +4,8 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 import '../zero_trust/cloudflare_zero_trust_dlp_data_tag.dart';
+import '../zero_trust/cloudflare_zero_trust_dlp_data_tag_category.dart'
+    show CloudflareZeroTrustDlpDataTagCategory;
 
 /// Sensitive field paths for `cloudflare_zero_trust_dlp_data_tag`.
 const Set<String> _cloudflareZeroTrustDlpDataTagSensitive = <String>{};
@@ -17,7 +19,7 @@ final class DataCloudflareZeroTrustDlpDataTag extends Data {
   DataCloudflareZeroTrustDlpDataTag(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    required TfArg<String> categoryId,
+    required RefTo<CloudflareZeroTrustDlpDataTagCategory> categoryId,
     required TfArg<String> tagId,
     super.dependsOn,
     super.provider,
@@ -26,7 +28,7 @@ final class DataCloudflareZeroTrustDlpDataTag extends Data {
          terraformType: tfType,
          argMap: {
            'account_id': accountId.encodeAs('id'),
-           'category_id': categoryId,
+           'category_id': categoryId.encodeAs('id'),
            'tag_id': tagId,
          },
        );

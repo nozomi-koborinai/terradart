@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_tunnel_cloudflared_virtual_network.dart'
+    show CloudflareZeroTrustTunnelCloudflaredVirtualNetwork;
 
 /// Sensitive field paths for `cloudflare_zero_trust_device_custom_profile`.
 const Set<String> _cloudflareZeroTrustDeviceCustomProfileSensitive = <String>{};
@@ -280,14 +282,15 @@ final class ZeroTrustDeviceCustomProfileVirtualNetworks {
     required this.defaultCase,
   });
 
-  final TfArg<List<String>> allowed;
+  final TfArg<List<RefTo<CloudflareZeroTrustTunnelCloudflaredVirtualNetwork>>>
+  allowed;
 
-  final TfArg<String> defaultCase;
+  final RefTo<CloudflareZeroTrustTunnelCloudflaredVirtualNetwork> defaultCase;
 
   @internal
   Map<String, Object?> encode() => {
-    'allowed': allowed.toTfJson(),
-    'default': defaultCase.toTfJson(),
+    'allowed': allowed.encodeAs('id').toTfJson(),
+    'default': defaultCase.encodeAs('id').toTfJson(),
   };
 }
 

@@ -3,6 +3,10 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_tunnel_cloudflared.dart'
+    show CloudflareZeroTrustTunnelCloudflared;
+import '../zero_trust/cloudflare_zero_trust_tunnel_cloudflared_virtual_network.dart'
+    show CloudflareZeroTrustTunnelCloudflaredVirtualNetwork;
 
 /// Sensitive field paths for `cloudflare_zero_trust_tunnel_cloudflared_route`.
 const Set<String> _cloudflareZeroTrustTunnelCloudflaredRouteSensitive =
@@ -19,8 +23,8 @@ final class CloudflareZeroTrustTunnelCloudflaredRoute extends Resource {
     required RefTo<CloudflareAccount> accountId,
     TfArg<String>? comment,
     required TfArg<String> network,
-    required TfArg<String> tunnelId,
-    TfArg<String>? virtualNetworkId,
+    required RefTo<CloudflareZeroTrustTunnelCloudflared> tunnelId,
+    RefTo<CloudflareZeroTrustTunnelCloudflaredVirtualNetwork>? virtualNetworkId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -31,8 +35,8 @@ final class CloudflareZeroTrustTunnelCloudflaredRoute extends Resource {
            'account_id': accountId.encodeAs('id'),
            'comment': ?comment,
            'network': network,
-           'tunnel_id': tunnelId,
-           'virtual_network_id': ?virtualNetworkId,
+           'tunnel_id': tunnelId.encodeAs('id'),
+           'virtual_network_id': ?virtualNetworkId?.encodeAs('id'),
          },
        );
 

@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../queues/cloudflare_queue.dart' show CloudflareQueue;
 import '../queues/cloudflare_queue_consumer.dart';
 
 /// Sensitive field paths for `cloudflare_queue_consumer`.
@@ -20,7 +21,7 @@ final class DataCloudflareQueueConsumer extends Data {
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
     required TfArg<String> consumerId,
-    required TfArg<String> queueId,
+    required RefTo<CloudflareQueue> queueId,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -29,7 +30,7 @@ final class DataCloudflareQueueConsumer extends Data {
          argMap: {
            'account_id': accountId.encodeAs('id'),
            'consumer_id': consumerId,
-           'queue_id': queueId,
+           'queue_id': queueId.encodeAs('id'),
          },
        );
 

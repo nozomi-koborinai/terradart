@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../auth/appwrite_auth_team.dart' show AppwriteAuthTeam;
+import '../auth/appwrite_auth_user.dart' show AppwriteAuthUser;
 import '../project/appwrite_project.dart' show AppwriteProject;
 
 /// Sensitive field paths for `appwrite_auth_team_membership`.
@@ -16,8 +18,9 @@ sealed class AuthTeamMembershipMember {
   const AuthTeamMembershipMember();
 
   /// Sets `user_id`.
-  const factory AuthTeamMembershipMember.userId(TfArg<String> userId) =
-      AuthTeamMembershipMemberUserId;
+  const factory AuthTeamMembershipMember.userId(
+    RefTo<AppwriteAuthUser> userId,
+  ) = AuthTeamMembershipMemberUserId;
 
   /// Sets `email`.
   const factory AuthTeamMembershipMember.email(TfArg<String> email) =
@@ -44,7 +47,7 @@ sealed class AuthTeamMembershipMember {
 final class AuthTeamMembershipMemberUserId extends AuthTeamMembershipMember {
   const AuthTeamMembershipMemberUserId(this.userId);
 
-  final TfArg<String> userId;
+  final RefTo<AppwriteAuthUser> userId;
 
   @internal
   @override
@@ -52,11 +55,13 @@ final class AuthTeamMembershipMemberUserId extends AuthTeamMembershipMember {
 
   @internal
   @override
-  Map<String, Object?> encode() => {'user_id': userId.toTfJson()};
+  Map<String, Object?> encode() => {
+    'user_id': userId.encodeAs('id').toTfJson(),
+  };
 
   @internal
   @override
-  Map<String, TfArg<Object?>> get argMap => {'user_id': userId};
+  Map<String, TfArg<Object?>> get argMap => {'user_id': userId.encodeAs('id')};
 }
 
 /// The [AuthTeamMembershipMember.email] choice: sets `email`.
@@ -112,7 +117,7 @@ final class AppwriteAuthTeamMembership extends Resource {
     TfArg<String>? name,
     RefTo<AppwriteProject>? projectId,
     required TfArg<List<String>> roles,
-    required TfArg<String> teamId,
+    required RefTo<AppwriteAuthTeam> teamId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -124,7 +129,7 @@ final class AppwriteAuthTeamMembership extends Resource {
            'name': ?name,
            'project_id': ?projectId?.encodeAs('id'),
            'roles': roles,
-           'team_id': teamId,
+           'team_id': teamId.encodeAs('id'),
          },
        );
 

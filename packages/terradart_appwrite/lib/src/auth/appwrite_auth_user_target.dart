@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../auth/appwrite_auth_user.dart' show AppwriteAuthUser;
+import '../messaging/appwrite_messaging_provider.dart'
+    show AppwriteMessagingProvider;
 import '../project/appwrite_project.dart' show AppwriteProject;
 
 /// Sensitive field paths for `appwrite_auth_user_target`.
@@ -18,9 +21,9 @@ final class AppwriteAuthUserTarget extends Resource {
     required TfArg<String> identifier,
     TfArg<String>? name,
     RefTo<AppwriteProject>? projectId,
-    TfArg<String>? providerId,
+    RefTo<AppwriteMessagingProvider>? providerId,
     required TfArg<String> providerType,
-    required TfArg<String> userId,
+    required RefTo<AppwriteAuthUser> userId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -31,9 +34,9 @@ final class AppwriteAuthUserTarget extends Resource {
            'identifier': identifier,
            'name': ?name,
            'project_id': ?projectId?.encodeAs('id'),
-           'provider_id': ?providerId,
+           'provider_id': ?providerId?.encodeAs('id'),
            'provider_type': providerType,
-           'user_id': userId,
+           'user_id': userId.encodeAs('id'),
          },
        );
 

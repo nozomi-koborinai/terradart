@@ -4,6 +4,9 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../ai/cloudflare_ai_search_namespace.dart'
+    show CloudflareAiSearchNamespace;
+import '../ai/cloudflare_ai_search_token.dart' show CloudflareAiSearchToken;
 
 /// Sensitive field paths for `cloudflare_ai_search_instance`.
 const Set<String> _cloudflareAiSearchInstanceSensitive = <String>{};
@@ -729,7 +732,7 @@ final class CloudflareAiSearchInstance extends Resource {
     TfArg<bool>? hybridSearchEnabled,
     required TfArg<String> id,
     TfArg<num>? maxNumResults,
-    TfArg<String>? namespace,
+    RefTo<CloudflareAiSearchNamespace>? namespace,
     TfArg<bool>? paused,
     TfArg<bool>? reranking,
     TfArg<String>? rerankingModel,
@@ -743,7 +746,7 @@ final class CloudflareAiSearchInstance extends Resource {
     TfArg<String>? systemPromptAisearch,
     TfArg<String>? systemPromptIndexSummarization,
     TfArg<String>? systemPromptRewriteQuery,
-    TfArg<String>? tokenId,
+    RefTo<CloudflareAiSearchToken>? tokenId,
     AiSearchInstanceType? type,
     List<AiSearchInstanceCustomMetadata>? customMetadata,
     AiSearchInstanceIndexMethod? indexMethod,
@@ -773,7 +776,7 @@ final class CloudflareAiSearchInstance extends Resource {
            'hybrid_search_enabled': ?hybridSearchEnabled,
            'id': id,
            'max_num_results': ?maxNumResults,
-           'namespace': ?namespace,
+           'namespace': ?namespace?.encodeAs('name'),
            'paused': ?paused,
            'reranking': ?reranking,
            'reranking_model': ?rerankingModel,
@@ -787,7 +790,7 @@ final class CloudflareAiSearchInstance extends Resource {
            'system_prompt_aisearch': ?systemPromptAisearch,
            'system_prompt_index_summarization': ?systemPromptIndexSummarization,
            'system_prompt_rewrite_query': ?systemPromptRewriteQuery,
-           'token_id': ?tokenId,
+           'token_id': ?tokenId?.encodeAs('id'),
            'type': ?type,
            if (customMetadata != null)
              'custom_metadata': TfArg.literal([

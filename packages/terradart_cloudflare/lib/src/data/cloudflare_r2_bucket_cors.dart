@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../r2/cloudflare_r2_bucket.dart' show CloudflareR2Bucket;
 import '../r2/cloudflare_r2_bucket_cors.dart';
 
 /// Sensitive field paths for `cloudflare_r2_bucket_cors`.
@@ -13,7 +14,7 @@ final class DataCloudflareR2BucketCors extends Data {
   DataCloudflareR2BucketCors(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    required TfArg<String> bucketName,
+    required RefTo<CloudflareR2Bucket> bucketName,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -21,7 +22,7 @@ final class DataCloudflareR2BucketCors extends Data {
          terraformType: tfType,
          argMap: {
            'account_id': accountId.encodeAs('id'),
-           'bucket_name': bucketName,
+           'bucket_name': bucketName.encodeAs('name'),
          },
        );
 

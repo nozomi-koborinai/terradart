@@ -4,6 +4,7 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 import '../pages/cloudflare_pages_domain.dart';
+import '../pages/cloudflare_pages_project.dart' show CloudflarePagesProject;
 
 /// Sensitive field paths for `cloudflare_pages_domain`.
 const Set<String> _cloudflarePagesDomainSensitive = <String>{};
@@ -18,7 +19,7 @@ final class DataCloudflarePagesDomain extends Data {
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
     required TfArg<String> domainName,
-    required TfArg<String> projectName,
+    required RefTo<CloudflarePagesProject> projectName,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -27,7 +28,7 @@ final class DataCloudflarePagesDomain extends Data {
          argMap: {
            'account_id': accountId.encodeAs('id'),
            'domain_name': domainName,
-           'project_name': projectName,
+           'project_name': projectName.encodeAs('name'),
          },
        );
 

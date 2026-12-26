@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../workers/cloudflare_worker.dart' show CloudflareWorker;
 import '../workers/cloudflare_worker_version.dart';
 
 /// Sensitive field paths for `cloudflare_worker_version`.
@@ -40,7 +41,7 @@ final class DataCloudflareWorkerVersion extends Data {
     required RefTo<CloudflareAccount> accountId,
     DataWorkerVersionInclude? include,
     required TfArg<String> versionId,
-    required TfArg<String> workerId,
+    required RefTo<CloudflareWorker> workerId,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -50,7 +51,7 @@ final class DataCloudflareWorkerVersion extends Data {
            'account_id': accountId.encodeAs('id'),
            'include': ?include,
            'version_id': versionId,
-           'worker_id': workerId,
+           'worker_id': workerId.encodeAs('id'),
          },
        );
 

@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_tunnel_cloudflared.dart'
+    show CloudflareZeroTrustTunnelCloudflared;
 
 /// Sensitive field paths for `cloudflare_zero_trust_tunnel_cloudflared_config`.
 const Set<String> _cloudflareZeroTrustTunnelCloudflaredConfigSensitive =
@@ -189,7 +191,7 @@ final class CloudflareZeroTrustTunnelCloudflaredConfig extends Resource {
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
     ZeroTrustTunnelCloudflaredConfigSource? source,
-    required TfArg<String> tunnelId,
+    required RefTo<CloudflareZeroTrustTunnelCloudflared> tunnelId,
     ZeroTrustTunnelCloudflaredConfig? config,
     super.lifecycle,
     super.dependsOn,
@@ -200,7 +202,7 @@ final class CloudflareZeroTrustTunnelCloudflaredConfig extends Resource {
          argMap: {
            'account_id': accountId.encodeAs('id'),
            'source': ?source,
-           'tunnel_id': tunnelId,
+           'tunnel_id': tunnelId.encodeAs('id'),
            if (config != null) 'config': TfArg.literal(config.encode()),
          },
        );

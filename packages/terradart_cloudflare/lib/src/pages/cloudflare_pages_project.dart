@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../workers/cloudflare_workers_kv_namespace.dart'
+    show CloudflareWorkersKvNamespace;
 
 /// Sensitive field paths for `cloudflare_pages_project`.
 const Set<String> _cloudflarePagesProjectSensitive = <String>{
@@ -345,10 +347,12 @@ final class PagesProjectHyperdriveBindings {
 final class PagesProjectKvNamespaces {
   const PagesProjectKvNamespaces({required this.namespaceId});
 
-  final TfArg<String> namespaceId;
+  final RefTo<CloudflareWorkersKvNamespace> namespaceId;
 
   @internal
-  Map<String, Object?> encode() => {'namespace_id': namespaceId.toTfJson()};
+  Map<String, Object?> encode() => {
+    'namespace_id': namespaceId.encodeAs('id').toTfJson(),
+  };
 }
 
 /// Typed helper for the `deployment_configs.preview.limits` block of

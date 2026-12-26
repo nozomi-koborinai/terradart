@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_device_custom_profile.dart'
+    show CloudflareZeroTrustDeviceCustomProfile;
 
 /// Sensitive field paths for `cloudflare_zero_trust_device_custom_profile_local_domain_fallback`.
 const Set<String>
@@ -44,7 +46,7 @@ final class CloudflareZeroTrustDeviceCustomProfileLocalDomainFallback
   CloudflareZeroTrustDeviceCustomProfileLocalDomainFallback(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    required TfArg<String> policyId,
+    required RefTo<CloudflareZeroTrustDeviceCustomProfile> policyId,
     required List<ZeroTrustDeviceCustomProfileLocalDomainFallbackDomains>
     domains,
     super.lifecycle,
@@ -55,7 +57,7 @@ final class CloudflareZeroTrustDeviceCustomProfileLocalDomainFallback
          terraformType: tfType,
          argMap: {
            'account_id': accountId.encodeAs('id'),
-           'policy_id': policyId,
+           'policy_id': policyId.encodeAs('id'),
            'domains': TfArg.literal([for (final e in domains) e.encode()]),
          },
        );

@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../r2/cloudflare_r2_bucket.dart' show CloudflareR2Bucket;
 
 /// Sensitive field paths for `cloudflare_r2_bucket_cors`.
 const Set<String> _cloudflareR2BucketCorsSensitive = <String>{};
@@ -109,7 +110,7 @@ final class CloudflareR2BucketCors extends Resource {
   CloudflareR2BucketCors(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    required TfArg<String> bucketName,
+    required RefTo<CloudflareR2Bucket> bucketName,
     R2BucketCorsJurisdiction? jurisdiction,
     List<R2BucketCorsRules>? rules,
     super.lifecycle,
@@ -120,7 +121,7 @@ final class CloudflareR2BucketCors extends Resource {
          terraformType: tfType,
          argMap: {
            'account_id': accountId.encodeAs('id'),
-           'bucket_name': bucketName,
+           'bucket_name': bucketName.encodeAs('name'),
            'jurisdiction': ?jurisdiction,
            if (rules != null)
              'rules': TfArg.literal([for (final e in rules) e.encode()]),

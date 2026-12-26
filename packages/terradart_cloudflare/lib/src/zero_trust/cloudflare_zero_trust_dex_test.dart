@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_dex_rule.dart'
+    show CloudflareZeroTrustDexRule;
 
 /// Sensitive field paths for `cloudflare_zero_trust_dex_test`.
 const Set<String> _cloudflareZeroTrustDexTestSensitive = <String>{};
@@ -34,10 +36,10 @@ final class ZeroTrustDexTestData {
 final class ZeroTrustDexTestTargetPolicies {
   const ZeroTrustDexTestTargetPolicies({required this.id});
 
-  final TfArg<String> id;
+  final RefTo<CloudflareZeroTrustDexRule> id;
 
   @internal
-  Map<String, Object?> encode() => {'id': id.toTfJson()};
+  Map<String, Object?> encode() => {'id': id.encodeAs('id').toTfJson()};
 }
 
 /// Factory wrapper for `cloudflare_zero_trust_dex_test`.

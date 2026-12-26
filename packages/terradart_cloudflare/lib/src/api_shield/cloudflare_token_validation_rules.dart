@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_shield/cloudflare_api_shield_operation.dart'
+    show CloudflareApiShieldOperation;
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_token_validation_rules`.
@@ -66,10 +68,12 @@ final class TokenValidationRulesSelector {
 final class TokenValidationRulesExclude {
   const TokenValidationRulesExclude({this.operationIds});
 
-  final TfArg<List<String>>? operationIds;
+  final TfArg<List<RefTo<CloudflareApiShieldOperation>>>? operationIds;
 
   @internal
-  Map<String, Object?> encode() => {'operation_ids': ?operationIds?.toTfJson()};
+  Map<String, Object?> encode() => {
+    'operation_ids': ?operationIds?.encodeAs('id').toTfJson(),
+  };
 }
 
 /// Typed helper for the `selector.include` block of

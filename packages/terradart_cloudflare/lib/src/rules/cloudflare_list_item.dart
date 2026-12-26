@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../rules/cloudflare_list.dart' show CloudflareList;
 
 /// Sensitive field paths for `cloudflare_list_item`.
 const Set<String> _cloudflareListItemSensitive = <String>{};
@@ -80,7 +81,7 @@ final class CloudflareListItem extends Resource {
     TfArg<num>? asn,
     TfArg<String>? comment,
     TfArg<String>? ip,
-    required TfArg<String> listId,
+    required RefTo<CloudflareList> listId,
     ListItemHostname? hostname,
     ListItemRedirect? redirect,
     super.lifecycle,
@@ -94,7 +95,7 @@ final class CloudflareListItem extends Resource {
            'asn': ?asn,
            'comment': ?comment,
            'ip': ?ip,
-           'list_id': listId,
+           'list_id': listId.encodeAs('id'),
            if (hostname != null) 'hostname': TfArg.literal(hostname.encode()),
            if (redirect != null) 'redirect': TfArg.literal(redirect.encode()),
          },

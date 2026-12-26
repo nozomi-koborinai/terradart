@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../auth/appwrite_auth_team.dart' show AppwriteAuthTeam;
 import '../project/appwrite_project.dart' show AppwriteProject;
 
 /// Sensitive field paths for `appwrite_app`.
@@ -33,7 +34,7 @@ final class AppwriteApp extends Resource {
     TfArg<String>? supportUrl,
     TfArg<String>? tagline,
     TfArg<List<String>>? tags,
-    TfArg<String>? teamId,
+    RefTo<AppwriteAuthTeam>? teamId,
     TfArg<String>? termsUrl,
     TfArg<String>? type,
     super.lifecycle,
@@ -62,7 +63,7 @@ final class AppwriteApp extends Resource {
            'support_url': ?supportUrl,
            'tagline': ?tagline,
            'tags': ?tags,
-           'team_id': ?teamId,
+           'team_id': ?teamId?.encodeAs('id'),
            'terms_url': ?termsUrl,
            'type': ?type,
          },

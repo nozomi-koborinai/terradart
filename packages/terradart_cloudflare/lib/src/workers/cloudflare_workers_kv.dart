@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../workers/cloudflare_workers_kv_namespace.dart'
+    show CloudflareWorkersKvNamespace;
 
 /// Sensitive field paths for `cloudflare_workers_kv`.
 const Set<String> _cloudflareWorkersKvSensitive = <String>{};
@@ -20,7 +22,7 @@ final class CloudflareWorkersKv extends Resource {
     TfArg<num>? expirationTtl,
     required TfArg<String> keyName,
     TfArg<String>? metadata,
-    required TfArg<String> namespaceId,
+    required RefTo<CloudflareWorkersKvNamespace> namespaceId,
     required TfArg<String> value,
     super.lifecycle,
     super.dependsOn,
@@ -34,7 +36,7 @@ final class CloudflareWorkersKv extends Resource {
            'expiration_ttl': ?expirationTtl,
            'key_name': keyName,
            'metadata': ?metadata,
-           'namespace_id': namespaceId,
+           'namespace_id': namespaceId.encodeAs('id'),
            'value': value,
          },
        );
