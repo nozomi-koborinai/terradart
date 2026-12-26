@@ -33,6 +33,28 @@ extension type const ImagebuilderLifecyclePolicyResourceType._(TfArg<String> _)
   ];
 }
 
+/// Imagebuilder Lifecycle Policy enum for `status`.
+extension type const ImagebuilderLifecyclePolicyStatus._(TfArg<String> _)
+    implements TfArg<String> {
+  ImagebuilderLifecyclePolicyStatus.variable(String name)
+    : this._(TfArg.variable(name));
+  ImagebuilderLifecyclePolicyStatus.expression(String template)
+    : this._(TfArg.expression(template));
+  const ImagebuilderLifecyclePolicyStatus.arg(TfArg<String> arg) : this._(arg);
+
+  static const disabled = ImagebuilderLifecyclePolicyStatus._(
+    TfArgLiteral('DISABLED'),
+  );
+  static const enabled = ImagebuilderLifecyclePolicyStatus._(
+    TfArgLiteral('ENABLED'),
+  );
+
+  static const List<ImagebuilderLifecyclePolicyStatus> values = [
+    disabled,
+    enabled,
+  ];
+}
+
 /// Typed helper for the `policy_detail` block of
 /// `aws_imagebuilder_lifecycle_policy` (derived from provider schema).
 @immutable
@@ -324,7 +346,7 @@ final class AwsImagebuilderLifecyclePolicy extends Resource {
     required TfArg<String> name,
     TfArg<String>? region,
     required ImagebuilderLifecyclePolicyResourceType resourceType,
-    TfArg<String>? status,
+    ImagebuilderLifecyclePolicyStatus? status,
     TfArg<Map<String, String>>? tags,
     List<ImagebuilderLifecyclePolicyDetail>? policyDetail,
     List<ImagebuilderLifecyclePolicyResourceSelection>? resourceSelection,

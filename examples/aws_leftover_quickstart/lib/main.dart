@@ -86,7 +86,7 @@ final class AwsLeftoverStack extends Stack {
               .new(
                 roleArn: .literal(arn),
                 principal: [
-                  .new(identityCenter: [.new(groupId: .literal(leftover))]),
+                  .new(identityCenter: [.groupId(.literal(leftover))]),
                 ],
               ),
             ],
@@ -557,11 +557,9 @@ final class AwsLeftoverStack extends Stack {
           ),
         ],
         condition: [
-          Apigatewayv2RoutingRuleCondition(
-            matchBasePaths: [
-              .new(anyOf: .literal([leftover])),
-            ],
-          ),
+          .matchBasePaths([
+            .new(anyOf: .literal([leftover])),
+          ]),
         ],
       ),
     );
@@ -1736,7 +1734,7 @@ final class AwsLeftoverStack extends Stack {
         dataSourceConfiguration: [
           BedrockagentDataSourceConfiguration(
             type: .s3,
-            s3Configuration: [.new(bucketArn: .literal(arn))],
+            connector: .s3Configuration([.new(bucketArn: .literal(arn))]),
           ),
         ],
       ),
@@ -1758,9 +1756,9 @@ final class AwsLeftoverStack extends Stack {
         knowledgeBaseConfiguration: [
           BedrockagentKnowledgeBaseConfiguration(
             type: .vector,
-            vectorKnowledgeBaseConfiguration: [
+            knowledgeBaseConfiguration: .vectorKnowledgeBaseConfiguration([
               .new(embeddingModelArn: .literal(arn)),
-            ],
+            ]),
           ),
         ],
       ),
@@ -1774,11 +1772,9 @@ final class AwsLeftoverStack extends Stack {
         agentRuntimeName: .literal(leftover),
         roleArn: .literal(arn),
         agentRuntimeArtifact: [
-          BedrockagentcoreAgentRuntimeArtifact(
-            codeConfiguration: [
-              .new(entryPoint: .literal([leftover]), runtime: .python310),
-            ],
-          ),
+          .codeConfiguration([
+            .new(entryPoint: .literal([leftover]), runtime: .python310),
+          ]),
         ],
         networkConfiguration: [
           BedrockagentcoreAgentRuntimeNetworkConfiguration(
@@ -1869,11 +1865,9 @@ final class AwsLeftoverStack extends Stack {
         gatewayIdentifier: .literal(leftover),
         name: .literal(leftover),
         targetConfiguration: [
-          BedrockagentcoreGatewayTargetConfiguration(
-            http: [
-              .new(agentcoreRuntime: [.new(arn: .literal(arn))]),
-            ],
-          ),
+          .http([
+            .agentcoreRuntime([.new(arn: .literal(arn))]),
+          ]),
         ],
       ),
     );
@@ -1884,9 +1878,7 @@ final class AwsLeftoverStack extends Stack {
         executionRoleArn: .literal(arn),
         harnessName: .literal(leftover),
         model: [
-          BedrockagentcoreHarnessModel(
-            bedrockModelConfig: [.new(modelId: .literal(leftover))],
-          ),
+          .bedrockModelConfig([.new(modelId: .literal(leftover))]),
         ],
         systemPrompt: [
           BedrockagentcoreHarnessSystemPrompt(text: leftoverSecret),
@@ -3906,18 +3898,16 @@ final class AwsLeftoverStack extends Stack {
         'continuum_integration',
         name: .literal(leftover),
         providerConfiguration: [
-          ContinuumIntegrationProviderConfiguration(
-            github: [
-              .new(
-                authorization: [
-                  .new(
-                    authorizationCode: leftoverSecret,
-                    state: .literal(leftover),
-                  ),
-                ],
-              ),
-            ],
-          ),
+          .github([
+            .new(
+              authorization: [
+                .new(
+                  authorizationCode: leftoverSecret,
+                  state: .literal(leftover),
+                ),
+              ],
+            ),
+          ]),
         ],
       ),
     );
@@ -4249,16 +4239,12 @@ final class AwsLeftoverStack extends Stack {
         entityType: .domainUnit,
         policyType: .createDomainUnit,
         detail: [
-          DatazonePolicyGrantDetail(
-            addToProjectMemberPool: [
-              .new(includeChildDomainUnits: .literal(true)),
-            ],
-          ),
+          .addToProjectMemberPool([
+            .new(includeChildDomainUnits: .literal(true)),
+          ]),
         ],
         principal: [
-          DatazonePolicyGrantPrincipal(
-            domainUnit: [.new(domainUnitDesignation: .owner)],
-          ),
+          .domainUnit([.new(domainUnitDesignation: .owner)]),
         ],
       ),
     );
@@ -5372,7 +5358,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       AwsEc2InstanceMetadataDefaults(
         'ec2_instance_metadata_defaults',
-        httpEndpoint: .literal('disabled'),
+        httpEndpoint: .disabled,
         httpPutResponseHopLimit: .literal(1),
       ),
     );
@@ -10509,9 +10495,7 @@ final class AwsLeftoverStack extends Stack {
         'prometheus_scraper',
         scrapeConfiguration: .literal(leftover),
         destination: [
-          PrometheusScraperDestination(
-            amp: [.new(workspaceArn: .literal(arn))],
-          ),
+          .amp([.new(workspaceArn: .literal(arn))]),
         ],
       ),
     );
@@ -11326,11 +11310,7 @@ final class AwsLeftoverStack extends Stack {
       AwsResiliencehubv2InputSource(
         'resiliencehubv2_input_source',
         serviceArn: .literal(arn),
-        resourceConfiguration: [
-          Resiliencehubv2InputSourceResourceConfiguration(
-            cfnStackArn: .literal(arn),
-          ),
-        ],
+        resourceConfiguration: [.cfnStackArn(.literal(arn))],
       ),
     );
 
@@ -12892,15 +12872,13 @@ final class AwsLeftoverStack extends Stack {
         'securityhub_connector_v2',
         name: .literal(leftover),
         connectorProvider: [
-          SecurityhubConnectorV2ConnectorProvider(
-            azure: [
-              .new(
-                awsConfigConnectorArn: .literal(arn),
-                azureRegions: .literal([leftover]),
-                scopeConfiguration: [.new(scopeType: .tenant)],
-              ),
-            ],
-          ),
+          .azure([
+            .new(
+              awsConfigConnectorArn: .literal(arn),
+              azureRegions: .literal([leftover]),
+              scopeConfiguration: [.new(scopeType: .tenant)],
+            ),
+          ]),
         ],
       ),
     );

@@ -32,3 +32,5 @@ properties:
       - "USER_PREFERENCE"
       - "CUSTOM"
       - "EPISODIC"
+exactly_one_of_groups:
+  - ["memory_record_schema.metadata_schema.extraction_config.llm_extraction_config.validation.number_validation", "memory_record_schema.metadata_schema.extraction_config.llm_extraction_config.validation.string_list_validation", "memory_record_schema.metadata_schema.extraction_config.llm_extraction_config.validation.string_validation"]

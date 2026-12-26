@@ -17,5 +17,8 @@ export 'src/continuum/aws_continuum_integration.dart'
         ContinuumIntegrationGithub,
         ContinuumIntegrationGitlab,
         ContinuumIntegrationProviderConfiguration,
+        ContinuumIntegrationProviderConfigurationGithub,
+        ContinuumIntegrationProviderConfigurationGitlab,
+        ContinuumIntegrationProviderConfigurationS3,
         ContinuumIntegrationS3,
         ContinuumIntegrationTargetType;

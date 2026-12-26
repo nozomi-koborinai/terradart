@@ -371,7 +371,11 @@ export 'src/ec2/aws_ec2_image_block_public_access.dart'
 export 'src/ec2/aws_ec2_instance_connect_endpoint.dart'
     show AwsEc2InstanceConnectEndpoint, Ec2InstanceConnectEndpointIpAddressType;
 export 'src/ec2/aws_ec2_instance_metadata_defaults.dart'
-    show AwsEc2InstanceMetadataDefaults;
+    show
+        AwsEc2InstanceMetadataDefaults,
+        Ec2InstanceMetadataDefaultsHttpEndpoint,
+        Ec2InstanceMetadataDefaultsHttpTokens,
+        Ec2InstanceMetadataDefaultsInstanceMetadataTags;
 export 'src/ec2/aws_ec2_instance_state.dart'
     show AwsEc2InstanceState, Ec2InstanceState;
 export 'src/ec2/aws_ec2_local_gateway_route.dart' show AwsEc2LocalGatewayRoute;

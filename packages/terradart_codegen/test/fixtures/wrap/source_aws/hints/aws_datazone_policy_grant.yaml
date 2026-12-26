@@ -40,3 +40,6 @@ properties:
               - "CONTRIBUTOR"
               - "PROJECT_CATALOG_STEWARD"
               - "USER_CREATED_DESIGNATION"
+exactly_one_of_groups:
+  - ["detail.add_to_project_member_pool", "detail.create_asset_type", "detail.create_domain_unit", "detail.create_environment", "detail.create_environment_from_blueprint", "detail.create_environment_profile", "detail.create_form_type", "detail.create_glossary", "detail.create_project", "detail.create_project_from_project_profile", "detail.delegate_create_environment_profile", "detail.override_domain_unit_owners", "detail.override_project_owners", "detail.use_asset_type"]
+  - ["principal.domain_unit", "principal.group", "principal.project", "principal.user"]

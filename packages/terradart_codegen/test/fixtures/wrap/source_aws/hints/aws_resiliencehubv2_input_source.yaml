@@ -17,3 +17,5 @@ properties:
                       - "NOT_IN"
                       - "EXISTS"
                       - "DOES_NOT_EXIST"
+exactly_one_of_groups:
+  - ["resource_configuration.cfn_stack_arn", "resource_configuration.design_file_s3_url", "resource_configuration.eks", "resource_configuration.resource_tag", "resource_configuration.tf_state_file_url"]

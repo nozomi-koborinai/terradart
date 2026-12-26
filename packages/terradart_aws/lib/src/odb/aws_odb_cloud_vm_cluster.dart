@@ -10,6 +10,28 @@ import '../odb/aws_odb_network.dart' show AwsOdbNetwork;
 /// Sensitive field paths for `aws_odb_cloud_vm_cluster`.
 const Set<String> _awsOdbCloudVmClusterSensitive = <String>{};
 
+/// Odb Cloud Vm Cluster License enum for `license_model`.
+extension type const OdbCloudVmClusterLicenseModel._(TfArg<String> _)
+    implements TfArg<String> {
+  OdbCloudVmClusterLicenseModel.variable(String name)
+    : this._(TfArg.variable(name));
+  OdbCloudVmClusterLicenseModel.expression(String template)
+    : this._(TfArg.expression(template));
+  const OdbCloudVmClusterLicenseModel.arg(TfArg<String> arg) : this._(arg);
+
+  static const bringYourOwnLicense = OdbCloudVmClusterLicenseModel._(
+    TfArgLiteral('BRING_YOUR_OWN_LICENSE'),
+  );
+  static const licenseIncluded = OdbCloudVmClusterLicenseModel._(
+    TfArgLiteral('LICENSE_INCLUDED'),
+  );
+
+  static const List<OdbCloudVmClusterLicenseModel> values = [
+    bringYourOwnLicense,
+    licenseIncluded,
+  ];
+}
+
 /// Typed helper for the `data_collection_options` block of
 /// `aws_odb_cloud_vm_cluster` (derived from provider schema).
 @immutable
@@ -50,7 +72,7 @@ final class AwsOdbCloudVmCluster extends Resource {
     required TfArg<String> hostnamePrefix,
     TfArg<bool>? isLocalBackupEnabled,
     TfArg<bool>? isSparseDiskgroupEnabled,
-    TfArg<String>? licenseModel,
+    OdbCloudVmClusterLicenseModel? licenseModel,
     TfArg<num>? memorySizeInGbs,
     RefTo<AwsOdbNetwork>? odbNetworkArn,
     RefTo<AwsOdbNetwork>? odbNetworkId,

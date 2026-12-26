@@ -13,27 +13,87 @@ const Set<String> _awsContinuumIntegrationSensitive = <String>{
   'provider_configuration.s3.external_id',
 };
 
-/// Typed helper for the `provider_configuration` block of
-/// `aws_continuum_integration` (derived from provider schema).
-@immutable
-final class ContinuumIntegrationProviderConfiguration {
-  const ContinuumIntegrationProviderConfiguration({
-    this.github,
-    this.gitlab,
-    this.s3,
-  });
+/// Exactly one of `github`, `gitlab`, `s3` on the `provider_configuration` block of `aws_continuum_integration`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.github(...)`.
+sealed class ContinuumIntegrationProviderConfiguration {
+  const ContinuumIntegrationProviderConfiguration();
 
-  final List<ContinuumIntegrationGithub>? github;
+  /// Sets `github`.
+  const factory ContinuumIntegrationProviderConfiguration.github(
+    List<ContinuumIntegrationGithub> github,
+  ) = ContinuumIntegrationProviderConfigurationGithub;
 
-  final List<ContinuumIntegrationGitlab>? gitlab;
+  /// Sets `gitlab`.
+  const factory ContinuumIntegrationProviderConfiguration.gitlab(
+    List<ContinuumIntegrationGitlab> gitlab,
+  ) = ContinuumIntegrationProviderConfigurationGitlab;
 
-  final List<ContinuumIntegrationS3>? s3;
+  /// Sets `s3`.
+  const factory ContinuumIntegrationProviderConfiguration.s3(
+    List<ContinuumIntegrationS3> s3,
+  ) = ContinuumIntegrationProviderConfigurationS3;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
 
   @internal
+  Map<String, Object?> encode();
+}
+
+/// The [ContinuumIntegrationProviderConfiguration.github] choice: sets `github`.
+final class ContinuumIntegrationProviderConfigurationGithub
+    extends ContinuumIntegrationProviderConfiguration {
+  const ContinuumIntegrationProviderConfigurationGithub(this.github);
+
+  final List<ContinuumIntegrationGithub> github;
+
+  @internal
+  @override
+  String get blockKey => 'github';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    if (github != null) 'github': [for (final e in github!) e.encode()],
-    if (gitlab != null) 'gitlab': [for (final e in gitlab!) e.encode()],
-    if (s3 != null) 's3': [for (final e in s3!) e.encode()],
+    'github': [for (final e in github) e.encode()],
+  };
+}
+
+/// The [ContinuumIntegrationProviderConfiguration.gitlab] choice: sets `gitlab`.
+final class ContinuumIntegrationProviderConfigurationGitlab
+    extends ContinuumIntegrationProviderConfiguration {
+  const ContinuumIntegrationProviderConfigurationGitlab(this.gitlab);
+
+  final List<ContinuumIntegrationGitlab> gitlab;
+
+  @internal
+  @override
+  String get blockKey => 'gitlab';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'gitlab': [for (final e in gitlab) e.encode()],
+  };
+}
+
+/// The [ContinuumIntegrationProviderConfiguration.s3] choice: sets `s3`.
+final class ContinuumIntegrationProviderConfigurationS3
+    extends ContinuumIntegrationProviderConfiguration {
+  const ContinuumIntegrationProviderConfigurationS3(this.s3);
+
+  final List<ContinuumIntegrationS3> s3;
+
+  @internal
+  @override
+  String get blockKey => 's3';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    's3': [for (final e in s3) e.encode()],
   };
 }
 

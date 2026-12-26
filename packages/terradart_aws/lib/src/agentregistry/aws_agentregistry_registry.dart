@@ -315,29 +315,72 @@ final class AgentregistryRegistryClaimMatchValue {
   };
 }
 
-/// Typed helper for the `discovery_configuration.authorizer_configuration.custom_jwt_authorizer.private_endpoint` block of
-/// `aws_agentregistry_registry` (derived from provider schema).
-/// Shared by every block of this shape in the resource.
-@immutable
-final class AgentregistryRegistryPrivateEndpoint {
-  const AgentregistryRegistryPrivateEndpoint({
+/// Exactly one of `managed_vpc_resource`, `self_managed_lattice_resource` on the `discovery_configuration.authorizer_configuration.custom_jwt_authorizer.private_endpoint` block of `aws_agentregistry_registry`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.managedVpcResource(...)`.
+sealed class AgentregistryRegistryPrivateEndpoint {
+  const AgentregistryRegistryPrivateEndpoint();
+
+  /// Sets `managed_vpc_resource`.
+  const factory AgentregistryRegistryPrivateEndpoint.managedVpcResource(
+    List<AgentregistryRegistryManagedVpcResource> managedVpcResource,
+  ) = AgentregistryRegistryPrivateEndpointManagedVpcResource;
+
+  /// Sets `self_managed_lattice_resource`.
+  const factory AgentregistryRegistryPrivateEndpoint.selfManagedLatticeResource(
+    List<AgentregistryRegistrySelfManagedLatticeResource>
+    selfManagedLatticeResource,
+  ) = AgentregistryRegistryPrivateEndpointSelfManagedLatticeResource;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+}
+
+/// The [AgentregistryRegistryPrivateEndpoint.managedVpcResource] choice: sets `managed_vpc_resource`.
+final class AgentregistryRegistryPrivateEndpointManagedVpcResource
+    extends AgentregistryRegistryPrivateEndpoint {
+  const AgentregistryRegistryPrivateEndpointManagedVpcResource(
     this.managedVpcResource,
+  );
+
+  final List<AgentregistryRegistryManagedVpcResource> managedVpcResource;
+
+  @internal
+  @override
+  String get blockKey => 'managed_vpc_resource';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'managed_vpc_resource': [for (final e in managedVpcResource) e.encode()],
+  };
+}
+
+/// The [AgentregistryRegistryPrivateEndpoint.selfManagedLatticeResource] choice: sets `self_managed_lattice_resource`.
+final class AgentregistryRegistryPrivateEndpointSelfManagedLatticeResource
+    extends AgentregistryRegistryPrivateEndpoint {
+  const AgentregistryRegistryPrivateEndpointSelfManagedLatticeResource(
     this.selfManagedLatticeResource,
-  });
+  );
 
-  final List<AgentregistryRegistryManagedVpcResource>? managedVpcResource;
-
-  final List<AgentregistryRegistrySelfManagedLatticeResource>?
+  final List<AgentregistryRegistrySelfManagedLatticeResource>
   selfManagedLatticeResource;
 
   @internal
+  @override
+  String get blockKey => 'self_managed_lattice_resource';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    if (managedVpcResource != null)
-      'managed_vpc_resource': [for (final e in managedVpcResource!) e.encode()],
-    if (selfManagedLatticeResource != null)
-      'self_managed_lattice_resource': [
-        for (final e in selfManagedLatticeResource!) e.encode(),
-      ],
+    'self_managed_lattice_resource': [
+      for (final e in selfManagedLatticeResource) e.encode(),
+    ],
   };
 }
 

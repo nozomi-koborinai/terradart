@@ -48,25 +48,64 @@ final class Apigatewayv2RoutingRuleInvokeApi {
   };
 }
 
-/// Typed helper for the `condition` block of
-/// `aws_apigatewayv2_routing_rule` (derived from provider schema).
-@immutable
-final class Apigatewayv2RoutingRuleCondition {
-  const Apigatewayv2RoutingRuleCondition({
-    this.matchBasePaths,
-    this.matchHeaders,
-  });
+/// Exactly one of `match_base_paths`, `match_headers` on the `condition` block of `aws_apigatewayv2_routing_rule`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.matchBasePaths(...)`.
+sealed class Apigatewayv2RoutingRuleCondition {
+  const Apigatewayv2RoutingRuleCondition();
 
-  final List<Apigatewayv2RoutingRuleMatchBasePaths>? matchBasePaths;
+  /// Sets `match_base_paths`.
+  const factory Apigatewayv2RoutingRuleCondition.matchBasePaths(
+    List<Apigatewayv2RoutingRuleMatchBasePaths> matchBasePaths,
+  ) = Apigatewayv2RoutingRuleConditionMatchBasePaths;
 
-  final List<Apigatewayv2RoutingRuleMatchHeaders>? matchHeaders;
+  /// Sets `match_headers`.
+  const factory Apigatewayv2RoutingRuleCondition.matchHeaders(
+    List<Apigatewayv2RoutingRuleMatchHeaders> matchHeaders,
+  ) = Apigatewayv2RoutingRuleConditionMatchHeaders;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
 
   @internal
+  Map<String, Object?> encode();
+}
+
+/// The [Apigatewayv2RoutingRuleCondition.matchBasePaths] choice: sets `match_base_paths`.
+final class Apigatewayv2RoutingRuleConditionMatchBasePaths
+    extends Apigatewayv2RoutingRuleCondition {
+  const Apigatewayv2RoutingRuleConditionMatchBasePaths(this.matchBasePaths);
+
+  final List<Apigatewayv2RoutingRuleMatchBasePaths> matchBasePaths;
+
+  @internal
+  @override
+  String get blockKey => 'match_base_paths';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    if (matchBasePaths != null)
-      'match_base_paths': [for (final e in matchBasePaths!) e.encode()],
-    if (matchHeaders != null)
-      'match_headers': [for (final e in matchHeaders!) e.encode()],
+    'match_base_paths': [for (final e in matchBasePaths) e.encode()],
+  };
+}
+
+/// The [Apigatewayv2RoutingRuleCondition.matchHeaders] choice: sets `match_headers`.
+final class Apigatewayv2RoutingRuleConditionMatchHeaders
+    extends Apigatewayv2RoutingRuleCondition {
+  const Apigatewayv2RoutingRuleConditionMatchHeaders(this.matchHeaders);
+
+  final List<Apigatewayv2RoutingRuleMatchHeaders> matchHeaders;
+
+  @internal
+  @override
+  String get blockKey => 'match_headers';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'match_headers': [for (final e in matchHeaders) e.encode()],
   };
 }
 

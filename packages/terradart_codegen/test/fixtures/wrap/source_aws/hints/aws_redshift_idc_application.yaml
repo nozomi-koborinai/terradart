@@ -33,3 +33,5 @@ properties:
                 enum_values:
                   - "Enabled"
                   - "Disabled"
+exactly_one_of_groups:
+  - ["service_integration.lake_formation", "service_integration.redshift", "service_integration.s3_access_grants"]
