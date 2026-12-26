@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../s3vectors/aws_s3vectors_vector_bucket.dart'
+    show AwsS3vectorsVectorBucket;
+
 /// Sensitive field paths for `aws_s3vectors_vector_bucket_policy`.
 const Set<String> _awsS3vectorsVectorBucketPolicySensitive = <String>{};
 
@@ -11,7 +14,7 @@ final class AwsS3vectorsVectorBucketPolicy extends Resource {
     super.localName, {
     required TfArg<String> policy,
     TfArg<String>? region,
-    required TfArg<String> vectorBucketArn,
+    required RefTo<AwsS3vectorsVectorBucket> vectorBucketArn,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -21,7 +24,7 @@ final class AwsS3vectorsVectorBucketPolicy extends Resource {
          argMap: {
            'policy': policy,
            'region': ?region,
-           'vector_bucket_arn': vectorBucketArn,
+           'vector_bucket_arn': vectorBucketArn.encodeAs('vector_bucket_arn'),
          },
        );
 

@@ -6,6 +6,8 @@ import 'package:terradart_core/terradart_core.dart';
 import '../glue/aws_glue_catalog_table.dart' show AwsGlueCatalogTable;
 import '../quicksight/aws_quicksight_data_source.dart'
     show AwsQuicksightDataSource;
+import '../quicksight/aws_quicksight_namespace.dart'
+    show AwsQuicksightNamespace;
 import '../quicksight/aws_quicksight_user.dart' show AwsQuicksightUser;
 
 /// Sensitive field paths for `aws_quicksight_data_set`.
@@ -538,7 +540,7 @@ final class QuicksightDataSetCustomSql {
     this.columns,
   });
 
-  final TfArg<String> dataSourceArn;
+  final RefTo<AwsQuicksightDataSource> dataSourceArn;
 
   final TfArg<String> name;
 
@@ -548,7 +550,7 @@ final class QuicksightDataSetCustomSql {
 
   @internal
   Map<String, Object?> encode() => {
-    'data_source_arn': dataSourceArn.toTfJson(),
+    'data_source_arn': dataSourceArn.encodeAs('arn').toTfJson(),
     'name': name.toTfJson(),
     'sql_query': sqlQuery.toTfJson(),
     if (columns != null) 'columns': [for (final e in columns!) e.encode()],
@@ -762,7 +764,7 @@ final class QuicksightDataSetRowLevelPermissionDataSet {
 
   final TfArg<String>? formatVersion;
 
-  final TfArg<String>? namespace;
+  final RefTo<AwsQuicksightNamespace>? namespace;
 
   final TfArg<String> permissionPolicy;
 
@@ -772,7 +774,7 @@ final class QuicksightDataSetRowLevelPermissionDataSet {
   Map<String, Object?> encode() => {
     'arn': arn.toTfJson(),
     'format_version': ?formatVersion?.toTfJson(),
-    'namespace': ?namespace?.toTfJson(),
+    'namespace': ?namespace?.encodeAs('namespace').toTfJson(),
     'permission_policy': permissionPolicy.toTfJson(),
     'status': ?status?.toTfJson(),
   };

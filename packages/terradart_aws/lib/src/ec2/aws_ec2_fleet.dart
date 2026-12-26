@@ -105,14 +105,14 @@ final class Ec2FleetLaunchTemplateSpecification {
 
   final RefTo<AwsLaunchTemplate>? launchTemplateId;
 
-  final TfArg<String>? launchTemplateName;
+  final RefTo<AwsLaunchTemplate>? launchTemplateName;
 
   final TfArg<String> version;
 
   @internal
   Map<String, Object?> encode() => {
     'launch_template_id': ?launchTemplateId?.encodeAs('id').toTfJson(),
-    'launch_template_name': ?launchTemplateName?.toTfJson(),
+    'launch_template_name': ?launchTemplateName?.encodeAs('name').toTfJson(),
     'version': version.toTfJson(),
   };
 }

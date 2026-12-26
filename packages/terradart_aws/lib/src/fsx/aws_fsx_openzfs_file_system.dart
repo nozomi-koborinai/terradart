@@ -6,6 +6,7 @@ import 'package:terradart_core/terradart_core.dart';
 import '../ec2/aws_route_table.dart' show AwsRouteTable;
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../fsx/aws_fsx_backup.dart' show AwsFsxBackup;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
 /// Sensitive field paths for `aws_fsx_openzfs_file_system`.
@@ -329,7 +330,7 @@ final class AwsFsxOpenzfsFileSystem extends Resource {
   AwsFsxOpenzfsFileSystem(
     super.localName, {
     TfArg<num>? automaticBackupRetentionDays,
-    TfArg<String>? backupId,
+    RefTo<AwsFsxBackup>? backupId,
     TfArg<bool>? copyTagsToBackups,
     TfArg<bool>? copyTagsToVolumes,
     TfArg<String>? dailyAutomaticBackupStartTime,
@@ -361,7 +362,7 @@ final class AwsFsxOpenzfsFileSystem extends Resource {
          terraformType: tfType,
          argMap: {
            'automatic_backup_retention_days': ?automaticBackupRetentionDays,
-           'backup_id': ?backupId,
+           'backup_id': ?backupId?.encodeAs('id'),
            'copy_tags_to_backups': ?copyTagsToBackups,
            'copy_tags_to_volumes': ?copyTagsToVolumes,
            'daily_automatic_backup_start_time': ?dailyAutomaticBackupStartTime,

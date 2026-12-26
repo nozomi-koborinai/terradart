@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../appmesh/aws_appmesh_mesh.dart' show AwsAppmeshMesh;
 import '../appmesh/aws_appmesh_virtual_node.dart' show AwsAppmeshVirtualNode;
 import '../appmesh/aws_appmesh_virtual_router.dart'
     show AwsAppmeshVirtualRouter;
@@ -112,7 +113,7 @@ final class AppmeshVirtualServiceVirtualRouter {
 final class AwsAppmeshVirtualService extends Resource {
   AwsAppmeshVirtualService(
     super.localName, {
-    required TfArg<String> meshName,
+    required RefTo<AwsAppmeshMesh> meshName,
     TfArg<String>? meshOwner,
     required TfArg<String> name,
     TfArg<String>? region,
@@ -125,7 +126,7 @@ final class AwsAppmeshVirtualService extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'mesh_name': meshName,
+           'mesh_name': meshName.encodeAs('name'),
            'mesh_owner': ?meshOwner,
            'name': name,
            'region': ?region,
