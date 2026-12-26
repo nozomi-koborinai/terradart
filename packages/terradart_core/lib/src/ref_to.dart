@@ -137,8 +137,8 @@ extension type const RefTo<R extends Resource>._(_RefSource _source) {
     : this._((owner: null, attribute: null, arg: arg));
 
   /// Every element of a list Terraform resolves (a `variable<List<String>>`
-  /// handle, a data source's `ids`), inside a list argument:
-  /// `subnetIds: [.allOf(subnets.ids)]`. It fits no single argument.
+  /// handle, a data source's `ids`), inside a list argument. It fits no
+  /// single argument.
   factory RefTo.allOf(TfArg<List<String>> whole) => RefTo.arg(TfArgAll(whole));
 
   /// This reference, emitting [attribute] of the referenced block whatever

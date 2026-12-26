@@ -23,7 +23,7 @@ import 'google_iam_workload_identity_pool.dart';
 ///   'viewers',
 ///   project: .literal('my-project'),
 ///   role: .literal('roles/viewer'),
-///   members: .literal([.group('sre@example.com'), runtime.principal]),
+///   members: [.group('sre@example.com'), runtime.principal],
 /// ));
 /// ```
 ///
@@ -75,8 +75,8 @@ extension type const IamPrincipal._(TfArg<String> _arg)
   /// output (`.arg(sa.output('member'))`), an attribute of another block.
   const IamPrincipal.arg(TfArg<String> arg) : this._(arg);
 
-  /// Every principal of a list Terraform resolves, inside a list argument:
-  /// `members: [.allOf(handle)]`. It fits no single `member`.
+  /// Every principal of a list Terraform resolves, inside a list argument. It
+  /// fits no single `member`.
   IamPrincipal.allOf(TfArg<List<String>> whole) : this._(TfArgAll(whole));
 
   /// Everyone on the internet, signed in or not.

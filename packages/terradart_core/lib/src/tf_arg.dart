@@ -335,8 +335,8 @@ final class TfArgExpression<T> extends TfArg<T> implements Sensitive<T> {
 /// ```dart
 /// final sharedIds = variable<List<String>>('shared_subnet_ids');
 /// LambdaFunctionVpcConfig(
-///   subnetIds: [subnet.ref, .allOf(sharedIds)],
-///   securityGroupIds: [sg.ref],
+///   subnetIds: [.literal('subnet-0a1b'), .allOf(sharedIds)],
+///   securityGroupIds: [.literal('sg-0a1b')],
 /// );
 /// ```
 @immutable
