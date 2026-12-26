@@ -7,7 +7,10 @@ import '../acmpca/aws_acmpca_certificate_authority.dart'
     show AwsAcmpcaCertificateAuthority;
 
 /// Sensitive field paths for `aws_acm_certificate`.
-const Set<String> _awsAcmCertificateSensitive = <String>{'private_key'};
+const Set<String> _awsAcmCertificateSensitive = <String>{
+  'private_key',
+  'private_key_wo',
+};
 
 /// Acm Certificate Key enum for `key_algorithm`.
 extension type const AcmCertificateKeyAlgorithm._(TfArg<String> _)
@@ -75,8 +78,9 @@ sealed class AcmCertificateSource {
       AcmCertificateSourcePrivateKey;
 
   /// Sets `private_key_wo`.
-  const factory AcmCertificateSource.privateKeyWo(TfArg<String> privateKeyWo) =
-      AcmCertificateSourcePrivateKeyWo;
+  const factory AcmCertificateSource.privateKeyWo(
+    Sensitive<String> privateKeyWo,
+  ) = AcmCertificateSourcePrivateKeyWo;
 
   /// The Terraform argument this choice sets.
   @internal
@@ -133,7 +137,7 @@ final class AcmCertificateSourcePrivateKey extends AcmCertificateSource {
 final class AcmCertificateSourcePrivateKeyWo extends AcmCertificateSource {
   const AcmCertificateSourcePrivateKeyWo(this.privateKeyWo);
 
-  final TfArg<String> privateKeyWo;
+  final Sensitive<String> privateKeyWo;
 
   @internal
   @override

@@ -159,7 +159,7 @@ final class ComputeRegionTargetHttpsProxySslCertificates
 /// final cert = add(GoogleComputeRegionSslCertificate(
 ///   'cert',
 ///   certificate: .variable('cert_pem'),
-///   privateKey: .privateKeyWo(.literal('key')),
+///   privateKey: .privateKeyWo(.variable('cert_key')),
 /// ));
 /// final regionSslPolicy = add(GoogleComputeRegionSslPolicy(
 ///   'region_ssl_policy',

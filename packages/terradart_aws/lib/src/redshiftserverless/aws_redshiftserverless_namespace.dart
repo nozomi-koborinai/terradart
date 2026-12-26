@@ -9,6 +9,7 @@ import '../kms/aws_kms_key.dart' show AwsKmsKey;
 /// Sensitive field paths for `aws_redshiftserverless_namespace`.
 const Set<String> _awsRedshiftserverlessNamespaceSensitive = <String>{
   'admin_user_password',
+  'admin_user_password_wo',
   'admin_username',
 };
 
@@ -54,7 +55,7 @@ sealed class RedshiftserverlessNamespaceAdminPassword {
 
   /// Sets `admin_user_password_wo`.
   const factory RedshiftserverlessNamespaceAdminPassword.adminUserPasswordWo(
-    TfArg<String> adminUserPasswordWo,
+    Sensitive<String> adminUserPasswordWo,
   ) = RedshiftserverlessNamespaceAdminPasswordAdminUserPasswordWo;
 
   /// Sets `manage_admin_password`.
@@ -108,7 +109,7 @@ final class RedshiftserverlessNamespaceAdminPasswordAdminUserPasswordWo
     this.adminUserPasswordWo,
   );
 
-  final TfArg<String> adminUserPasswordWo;
+  final Sensitive<String> adminUserPasswordWo;
 
   @internal
   @override

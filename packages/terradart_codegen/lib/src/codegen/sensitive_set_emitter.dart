@@ -63,7 +63,7 @@ void _collect(
   Set<String> sink,
 ) {
   for (final a in attrs) {
-    if (a.constraints.sensitive) {
+    if (a.constraints.sensitive || a.constraints.writeOnly) {
       sink.add(prefix.isEmpty ? a.name : '$prefix.${a.name}');
     }
   }

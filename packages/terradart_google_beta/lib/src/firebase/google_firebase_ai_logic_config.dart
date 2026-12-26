@@ -6,6 +6,7 @@ import 'package:terradart_core/terradart_core.dart';
 /// Sensitive field paths for `google_firebase_ai_logic_config`.
 const Set<String> _googleFirebaseAiLogicConfigSensitive = <String>{
   'generative_language_config.api_key',
+  'generative_language_config.api_key_wo',
 };
 
 /// Typed helper for the `generative_language_config` block of
@@ -41,8 +42,9 @@ sealed class FirebaseAiLogicConfigApiKey {
       FirebaseAiLogicConfigApiKeyChoice;
 
   /// Sets `api_key_wo`.
-  const factory FirebaseAiLogicConfigApiKey.apiKeyWo(TfArg<String> apiKeyWo) =
-      FirebaseAiLogicConfigApiKeyWo;
+  const factory FirebaseAiLogicConfigApiKey.apiKeyWo(
+    Sensitive<String> apiKeyWo,
+  ) = FirebaseAiLogicConfigApiKeyWo;
 
   /// The Terraform argument this choice sets.
   @internal
@@ -72,7 +74,7 @@ final class FirebaseAiLogicConfigApiKeyChoice
 final class FirebaseAiLogicConfigApiKeyWo extends FirebaseAiLogicConfigApiKey {
   const FirebaseAiLogicConfigApiKeyWo(this.apiKeyWo);
 
-  final TfArg<String> apiKeyWo;
+  final Sensitive<String> apiKeyWo;
 
   @internal
   @override

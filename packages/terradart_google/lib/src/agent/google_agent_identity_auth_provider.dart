@@ -7,7 +7,9 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _googleAgentIdentityAuthProviderSensitive = <String>{
   'auth_provider_type_params.api_key.api_key',
   'auth_provider_type_params.three_legged_oauth.client_secret',
+  'auth_provider_type_params.three_legged_oauth.client_secret_wo',
   'auth_provider_type_params.two_legged_oauth.client_secret',
+  'auth_provider_type_params.two_legged_oauth.client_secret_wo',
   'auth_provider_type_params.xaa_auth_provider.client_secret_auth.client_secret',
 };
 
@@ -235,7 +237,7 @@ sealed class AgentIdentityAuthProviderThreeLeggedOauthClientSecret {
 
   /// Sets `client_secret_wo`.
   const factory AgentIdentityAuthProviderThreeLeggedOauthClientSecret.clientSecretWo(
-    TfArg<String> clientSecretWo,
+    Sensitive<String> clientSecretWo,
   ) = AgentIdentityAuthProviderThreeLeggedOauthClientSecretWo;
 
   /// The Terraform argument this choice sets.
@@ -271,7 +273,7 @@ final class AgentIdentityAuthProviderThreeLeggedOauthClientSecretWo
     this.clientSecretWo,
   );
 
-  final TfArg<String> clientSecretWo;
+  final Sensitive<String> clientSecretWo;
 
   @internal
   @override
@@ -327,7 +329,7 @@ sealed class AgentIdentityAuthProviderTwoLeggedOauthClientSecret {
 
   /// Sets `client_secret_wo`.
   const factory AgentIdentityAuthProviderTwoLeggedOauthClientSecret.clientSecretWo(
-    TfArg<String> clientSecretWo,
+    Sensitive<String> clientSecretWo,
   ) = AgentIdentityAuthProviderTwoLeggedOauthClientSecretWo;
 
   /// The Terraform argument this choice sets.
@@ -363,7 +365,7 @@ final class AgentIdentityAuthProviderTwoLeggedOauthClientSecretWo
     this.clientSecretWo,
   );
 
-  final TfArg<String> clientSecretWo;
+  final Sensitive<String> clientSecretWo;
 
   @internal
   @override
