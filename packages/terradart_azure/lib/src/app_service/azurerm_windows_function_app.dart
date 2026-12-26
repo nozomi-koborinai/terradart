@@ -1650,13 +1650,39 @@ final class WindowsFunctionAppIdentity {
 
   final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
-  final TfArg<String> type;
+  final WindowsFunctionAppIdentityType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const WindowsFunctionAppIdentityType._(TfArg<String> _)
+    implements TfArg<String> {
+  WindowsFunctionAppIdentityType.variable(String name)
+    : this._(TfArg.variable(name));
+  WindowsFunctionAppIdentityType.expression(String template)
+    : this._(TfArg.expression(template));
+  const WindowsFunctionAppIdentityType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = WindowsFunctionAppIdentityType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = WindowsFunctionAppIdentityType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = WindowsFunctionAppIdentityType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<WindowsFunctionAppIdentityType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `site_config` block of

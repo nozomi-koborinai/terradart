@@ -10,4 +10,5 @@ export 'src/fluid/azurerm_fluid_relay_server.dart'
         AzurermFluidRelayServer,
         FluidRelayServerCustomerManagedKey,
         FluidRelayServerIdentity,
-        FluidRelayServerStorageSku;
+        FluidRelayServerStorageSku,
+        FluidRelayServerType;

@@ -627,13 +627,38 @@ final class ContainerGroupIdentity {
 
   final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
-  final TfArg<String> type;
+  final ContainerGroupType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const ContainerGroupType._(TfArg<String> _)
+    implements TfArg<String> {
+  ContainerGroupType.variable(String name) : this._(TfArg.variable(name));
+  ContainerGroupType.expression(String template)
+    : this._(TfArg.expression(template));
+  const ContainerGroupType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = ContainerGroupType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = ContainerGroupType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = ContainerGroupType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<ContainerGroupType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `image_registry_credential` block of

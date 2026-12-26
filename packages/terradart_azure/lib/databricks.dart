@@ -12,7 +12,10 @@ export 'src/data/azurerm_databricks_workspace.dart'
 export 'src/data/azurerm_databricks_workspace_private_endpoint_connection.dart'
     show DataAzurermDatabricksWorkspacePrivateEndpointConnection;
 export 'src/databricks/azurerm_databricks_access_connector.dart'
-    show AzurermDatabricksAccessConnector, DatabricksAccessConnectorIdentity;
+    show
+        AzurermDatabricksAccessConnector,
+        DatabricksAccessConnectorIdentity,
+        DatabricksAccessConnectorType;
 export 'src/databricks/azurerm_databricks_virtual_network_peering.dart'
     show AzurermDatabricksVirtualNetworkPeering;
 export 'src/databricks/azurerm_databricks_workspace.dart'

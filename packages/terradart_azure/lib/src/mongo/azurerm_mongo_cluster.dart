@@ -203,13 +203,26 @@ final class MongoClusterIdentity {
 
   final TfArg<List<RefTo<AzurermUserAssignedIdentity>>> identityIds;
 
-  final TfArg<String> type;
+  final MongoClusterType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': identityIds.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const MongoClusterType._(TfArg<String> _)
+    implements TfArg<String> {
+  MongoClusterType.variable(String name) : this._(TfArg.variable(name));
+  MongoClusterType.expression(String template)
+    : this._(TfArg.expression(template));
+  const MongoClusterType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = MongoClusterType._(TfArgLiteral('UserAssigned'));
+
+  static const List<MongoClusterType> values = [userAssigned];
 }
 
 /// Typed helper for the `restore` block of

@@ -20,7 +20,8 @@ export 'src/healthcare/azurerm_healthcare_dicom_service.dart'
         AzurermHealthcareDicomService,
         HealthcareDicomServiceCors,
         HealthcareDicomServiceIdentity,
-        HealthcareDicomServiceStorage;
+        HealthcareDicomServiceStorage,
+        HealthcareDicomServiceType;
 export 'src/healthcare/azurerm_healthcare_fhir_service.dart'
     show
         AzurermHealthcareFhirService,
@@ -29,9 +30,13 @@ export 'src/healthcare/azurerm_healthcare_fhir_service.dart'
         HealthcareFhirServiceCors,
         HealthcareFhirServiceIdentity,
         HealthcareFhirServiceKind,
-        HealthcareFhirServiceOciArtifact;
+        HealthcareFhirServiceOciArtifact,
+        HealthcareFhirServiceType;
 export 'src/healthcare/azurerm_healthcare_medtech_service.dart'
-    show AzurermHealthcareMedtechService, HealthcareMedtechServiceIdentity;
+    show
+        AzurermHealthcareMedtechService,
+        HealthcareMedtechServiceIdentity,
+        HealthcareMedtechServiceType;
 export 'src/healthcare/azurerm_healthcare_medtech_service_fhir_destination.dart'
     show
         AzurermHealthcareMedtechServiceFhirDestination,
@@ -43,6 +48,7 @@ export 'src/healthcare/azurerm_healthcare_service.dart'
         HealthcareServiceAuthenticationConfiguration,
         HealthcareServiceCorsConfiguration,
         HealthcareServiceIdentity,
-        HealthcareServiceKind;
+        HealthcareServiceKind,
+        HealthcareServiceType;
 export 'src/healthcare/azurerm_healthcare_workspace.dart'
     show AzurermHealthcareWorkspace;

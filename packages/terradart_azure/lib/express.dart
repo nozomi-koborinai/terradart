@@ -42,6 +42,7 @@ export 'src/express/azurerm_express_route_port.dart'
         ExpressRoutePortEncapsulation,
         ExpressRoutePortIdentity,
         ExpressRoutePortLink1,
-        ExpressRoutePortLink2;
+        ExpressRoutePortLink2,
+        ExpressRoutePortType;
 export 'src/express/azurerm_express_route_port_authorization.dart'
     show AzurermExpressRoutePortAuthorization;

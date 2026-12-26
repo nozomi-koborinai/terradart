@@ -1482,13 +1482,39 @@ final class LinuxWebAppSlotIdentity {
 
   final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
-  final TfArg<String> type;
+  final LinuxWebAppSlotIdentityType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const LinuxWebAppSlotIdentityType._(TfArg<String> _)
+    implements TfArg<String> {
+  LinuxWebAppSlotIdentityType.variable(String name)
+    : this._(TfArg.variable(name));
+  LinuxWebAppSlotIdentityType.expression(String template)
+    : this._(TfArg.expression(template));
+  const LinuxWebAppSlotIdentityType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = LinuxWebAppSlotIdentityType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = LinuxWebAppSlotIdentityType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = LinuxWebAppSlotIdentityType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<LinuxWebAppSlotIdentityType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `logs` block of

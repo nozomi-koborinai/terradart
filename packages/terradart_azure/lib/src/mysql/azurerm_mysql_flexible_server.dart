@@ -266,13 +266,28 @@ final class MysqlFlexibleServerIdentity {
 
   final TfArg<List<RefTo<AzurermUserAssignedIdentity>>> identityIds;
 
-  final TfArg<String> type;
+  final MysqlFlexibleServerType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': identityIds.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const MysqlFlexibleServerType._(TfArg<String> _)
+    implements TfArg<String> {
+  MysqlFlexibleServerType.variable(String name) : this._(TfArg.variable(name));
+  MysqlFlexibleServerType.expression(String template)
+    : this._(TfArg.expression(template));
+  const MysqlFlexibleServerType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = MysqlFlexibleServerType._(
+    TfArgLiteral('UserAssigned'),
+  );
+
+  static const List<MysqlFlexibleServerType> values = [userAssigned];
 }
 
 /// Typed helper for the `maintenance_window` block of

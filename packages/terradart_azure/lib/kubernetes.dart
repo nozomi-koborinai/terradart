@@ -28,6 +28,7 @@ export 'src/kubernetes/azurerm_kubernetes_automatic_cluster.dart'
         KubernetesAutomaticClusterPrivateCluster,
         KubernetesAutomaticClusterProxyRedirectMechanism,
         KubernetesAutomaticClusterServiceMesh,
+        KubernetesAutomaticClusterType,
         KubernetesAutomaticClusterWebAppRoutingIngress;
 export 'src/kubernetes/azurerm_kubernetes_cluster.dart'
     show
@@ -102,6 +103,7 @@ export 'src/kubernetes/azurerm_kubernetes_cluster.dart'
         KubernetesClusterStorageProfile,
         KubernetesClusterSupportPlan,
         KubernetesClusterSysctlConfig,
+        KubernetesClusterType,
         KubernetesClusterUpgradeOverride,
         KubernetesClusterUpgradeSettings,
         KubernetesClusterWebAppRouting,

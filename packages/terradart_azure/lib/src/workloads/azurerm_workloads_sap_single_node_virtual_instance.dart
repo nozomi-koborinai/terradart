@@ -109,13 +109,34 @@ final class WorkloadsSapSingleNodeVirtualInstanceIdentity {
 
   final TfArg<List<RefTo<AzurermUserAssignedIdentity>>> identityIds;
 
-  final TfArg<String> type;
+  final WorkloadsSapSingleNodeVirtualInstanceType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': identityIds.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const WorkloadsSapSingleNodeVirtualInstanceType._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  WorkloadsSapSingleNodeVirtualInstanceType.variable(String name)
+    : this._(TfArg.variable(name));
+  WorkloadsSapSingleNodeVirtualInstanceType.expression(String template)
+    : this._(TfArg.expression(template));
+  const WorkloadsSapSingleNodeVirtualInstanceType.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const userAssigned = WorkloadsSapSingleNodeVirtualInstanceType._(
+    TfArgLiteral('UserAssigned'),
+  );
+
+  static const List<WorkloadsSapSingleNodeVirtualInstanceType> values = [
+    userAssigned,
+  ];
 }
 
 /// Typed helper for the `single_server_configuration` block of

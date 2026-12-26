@@ -11,3 +11,10 @@ properties:
             enum_values:
               - "SystemAssigned"
               - "UserAssigned"
+  - api_name: identity
+    properties:
+      - api_name: type
+        enum_values:
+          - "UserAssigned"
+          - "SystemAssigned"
+          - "SystemAssigned, UserAssigned"

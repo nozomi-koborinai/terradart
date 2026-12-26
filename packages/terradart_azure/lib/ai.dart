@@ -12,6 +12,10 @@ export 'src/ai/azurerm_ai_foundry.dart'
         AiFoundryIsolationMode,
         AiFoundryManagedNetwork,
         AiFoundryPublicNetworkAccess,
+        AiFoundryType,
         AzurermAiFoundry;
 export 'src/ai/azurerm_ai_foundry_project.dart'
-    show AiFoundryProjectIdentity, AzurermAiFoundryProject;
+    show
+        AiFoundryProjectIdentity,
+        AiFoundryProjectType,
+        AzurermAiFoundryProject;

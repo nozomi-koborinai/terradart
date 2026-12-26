@@ -13,5 +13,12 @@ properties:
           - "Int"
           - "Object"
           - "String"
+  - api_name: identity
+    properties:
+      - api_name: type
+        enum_values:
+          - "UserAssigned"
+          - "SystemAssigned"
+          - "SystemAssigned, UserAssigned"
 at_most_one_of_groups:
   - ["github_configuration", "vsts_configuration"]

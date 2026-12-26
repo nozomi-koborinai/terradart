@@ -218,13 +218,28 @@ final class HorizondbClusterIdentity {
 
   final TfArg<List<RefTo<AzurermUserAssignedIdentity>>> identityIds;
 
-  final TfArg<String> type;
+  final HorizondbClusterType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': identityIds.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const HorizondbClusterType._(TfArg<String> _)
+    implements TfArg<String> {
+  HorizondbClusterType.variable(String name) : this._(TfArg.variable(name));
+  HorizondbClusterType.expression(String template)
+    : this._(TfArg.expression(template));
+  const HorizondbClusterType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = HorizondbClusterType._(
+    TfArgLiteral('UserAssigned'),
+  );
+
+  static const List<HorizondbClusterType> values = [userAssigned];
 }
 
 /// Typed helper for the `point_in_time_restore` block of
@@ -348,6 +363,15 @@ extension type const HorizondbClusterProcessor._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_horizondb_cluster`.
+///
+/// An Azure HorizonDB cluster with its read/write pool. A password set with
+/// [HorizondbClusterAdministratorPassword.administratorPassword] is stored in
+/// Terraform state. The write-only choice keeps it out of state and also needs
+/// [administratorPasswordWoVersion]: raise that number to apply a new password.
+///
+/// A cluster restored with [HorizondbClusterCreation.pointInTimeRestore] takes
+/// the PostgreSQL version of its backup. A restore from another region also needs
+/// [HorizondbClusterPointInTimeRestore.sourceLocation].
 final class AzurermHorizondbCluster extends Resource {
   AzurermHorizondbCluster(
     super.localName, {

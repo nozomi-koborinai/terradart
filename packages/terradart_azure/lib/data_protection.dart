@@ -97,7 +97,8 @@ export 'src/data_protection/azurerm_data_protection_backup_vault.dart'
         DataProtectionBackupVaultIdentity,
         DataProtectionBackupVaultImmutability,
         DataProtectionBackupVaultRedundancy,
-        DataProtectionBackupVaultSoftDelete;
+        DataProtectionBackupVaultSoftDelete,
+        DataProtectionBackupVaultType;
 export 'src/data_protection/azurerm_data_protection_backup_vault_customer_managed_key.dart'
     show AzurermDataProtectionBackupVaultCustomerManagedKey;
 export 'src/data_protection/azurerm_data_protection_backup_vault_resource_guard_association.dart'

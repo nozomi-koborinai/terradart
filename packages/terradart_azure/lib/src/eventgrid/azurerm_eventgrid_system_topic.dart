@@ -18,13 +18,39 @@ final class EventgridSystemTopicIdentity {
 
   final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
-  final TfArg<String> type;
+  final EventgridSystemTopicIdentityType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const EventgridSystemTopicIdentityType._(TfArg<String> _)
+    implements TfArg<String> {
+  EventgridSystemTopicIdentityType.variable(String name)
+    : this._(TfArg.variable(name));
+  EventgridSystemTopicIdentityType.expression(String template)
+    : this._(TfArg.expression(template));
+  const EventgridSystemTopicIdentityType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = EventgridSystemTopicIdentityType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = EventgridSystemTopicIdentityType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = EventgridSystemTopicIdentityType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<EventgridSystemTopicIdentityType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Factory wrapper for `azurerm_eventgrid_system_topic`.

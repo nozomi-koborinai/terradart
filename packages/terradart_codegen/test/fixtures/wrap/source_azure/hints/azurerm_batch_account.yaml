@@ -8,6 +8,12 @@ properties:
       - "AAD"
       - "SharedKey"
       - "TaskAuthenticationToken"
+  - api_name: identity
+    properties:
+      - api_name: type
+        enum_values:
+          - "UserAssigned"
+          - "SystemAssigned"
   - api_name: network_profile
     properties:
       - api_name: account_access

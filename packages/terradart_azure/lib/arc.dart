@@ -6,10 +6,14 @@ library;
 export 'package:terradart_core/terradart_core.dart';
 
 export 'src/arc/azurerm_arc_kubernetes_cluster.dart'
-    show ArcKubernetesClusterIdentity, AzurermArcKubernetesCluster;
+    show
+        ArcKubernetesClusterIdentity,
+        ArcKubernetesClusterType,
+        AzurermArcKubernetesCluster;
 export 'src/arc/azurerm_arc_kubernetes_cluster_extension.dart'
     show
         ArcKubernetesClusterExtensionIdentity,
+        ArcKubernetesClusterExtensionIdentityType,
         ArcKubernetesClusterExtensionNamespace,
         ArcKubernetesClusterExtensionReleaseNamespace,
         ArcKubernetesClusterExtensionTargetNamespace,
@@ -43,9 +47,10 @@ export 'src/arc/azurerm_arc_kubernetes_provisioned_cluster.dart'
     show
         ArcKubernetesProvisionedClusterAzureActiveDirectory,
         ArcKubernetesProvisionedClusterIdentity,
+        ArcKubernetesProvisionedClusterType,
         AzurermArcKubernetesProvisionedCluster;
 export 'src/arc/azurerm_arc_machine.dart'
-    show ArcMachineIdentity, ArcMachineKind, AzurermArcMachine;
+    show ArcMachineIdentity, ArcMachineKind, ArcMachineType, AzurermArcMachine;
 export 'src/arc/azurerm_arc_machine_automanage_configuration_assignment.dart'
     show AzurermArcMachineAutomanageConfigurationAssignment;
 export 'src/arc/azurerm_arc_machine_extension.dart'
@@ -57,6 +62,7 @@ export 'src/arc/azurerm_arc_resource_bridge_appliance.dart'
         ArcResourceBridgeApplianceDistro,
         ArcResourceBridgeApplianceIdentity,
         ArcResourceBridgeApplianceInfrastructureProvider,
+        ArcResourceBridgeApplianceType,
         AzurermArcResourceBridgeAppliance;
 export 'src/data/azurerm_arc_machine.dart' show DataAzurermArcMachine;
 export 'src/data/azurerm_arc_resource_bridge_appliance.dart'
