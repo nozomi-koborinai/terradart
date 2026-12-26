@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../servicebus/azurerm_servicebus_namespace.dart'
+    show AzurermServicebusNamespace;
 import '../servicebus/azurerm_servicebus_topic.dart'
     show AzurermServicebusTopic;
 import '../servicebus/azurerm_servicebus_topic_authorization_rule.dart';
@@ -25,11 +27,11 @@ final class DataAzurermServicebusTopicAuthorizationRule extends Data {
   DataAzurermServicebusTopicAuthorizationRule(
     super.localName, {
     required TfArg<String> name,
-    TfArg<String>? namespaceName,
+    RefTo<AzurermServicebusNamespace>? namespaceName,
     TfArg<String>? queueName,
     RefTo<AzurermResourceGroup>? resourceGroupName,
     RefTo<AzurermServicebusTopic>? topicId,
-    TfArg<String>? topicName,
+    RefTo<AzurermServicebusTopic>? topicName,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -37,11 +39,11 @@ final class DataAzurermServicebusTopicAuthorizationRule extends Data {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'namespace_name': ?namespaceName,
+           'namespace_name': ?namespaceName?.encodeAs('name'),
            'queue_name': ?queueName,
            'resource_group_name': ?resourceGroupName?.encodeAs('name'),
            'topic_id': ?topicId?.encodeAs('id'),
-           'topic_name': ?topicName,
+           'topic_name': ?topicName?.encodeAs('name'),
          },
        );
 

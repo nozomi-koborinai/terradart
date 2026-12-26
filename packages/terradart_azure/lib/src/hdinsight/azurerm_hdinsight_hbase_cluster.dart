@@ -7,6 +7,7 @@ import '../active_directory/azurerm_active_directory_domain_service.dart'
     show AzurermActiveDirectoryDomainService;
 import '../identity/azurerm_user_assigned_identity.dart'
     show AzurermUserAssignedIdentity;
+import '../key_vault/azurerm_key_vault_key.dart' show AzurermKeyVaultKey;
 import '../log_analytics/azurerm_log_analytics_workspace.dart'
     show AzurermLogAnalyticsWorkspace;
 import '../mssql/azurerm_mssql_database.dart' show AzurermMssqlDatabase;
@@ -117,7 +118,7 @@ final class HdinsightHbaseClusterDiskEncryption {
 
   final TfArg<bool>? encryptionAtHostEnabled;
 
-  final TfArg<String>? keyVaultKeyId;
+  final RefTo<AzurermKeyVaultKey>? keyVaultKeyId;
 
   final TfArg<String>? keyVaultManagedIdentityId;
 
@@ -125,7 +126,7 @@ final class HdinsightHbaseClusterDiskEncryption {
   Map<String, Object?> encode() => {
     'encryption_algorithm': ?encryptionAlgorithm?.toTfJson(),
     'encryption_at_host_enabled': ?encryptionAtHostEnabled?.toTfJson(),
-    'key_vault_key_id': ?keyVaultKeyId?.toTfJson(),
+    'key_vault_key_id': ?keyVaultKeyId?.encodeAs('id').toTfJson(),
     'key_vault_managed_identity_id': ?keyVaultManagedIdentityId?.toTfJson(),
   };
 }

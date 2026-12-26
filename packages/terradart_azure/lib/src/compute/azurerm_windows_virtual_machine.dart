@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/azurerm_availability_set.dart' show AzurermAvailabilitySet;
+import '../compute/azurerm_capacity_reservation_group.dart'
+    show AzurermCapacityReservationGroup;
 import '../compute/azurerm_dedicated_host.dart' show AzurermDedicatedHost;
 import '../compute/azurerm_dedicated_host_group.dart'
     show AzurermDedicatedHostGroup;
@@ -1012,7 +1014,7 @@ final class AzurermWindowsVirtualMachine extends Resource {
     TfArg<bool>? automaticUpdatesEnabled,
     RefTo<AzurermAvailabilitySet>? availabilitySetId,
     TfArg<bool>? bypassPlatformSafetyChecksOnUserScheduleEnabled,
-    TfArg<String>? capacityReservationGroupId,
+    RefTo<AzurermCapacityReservationGroup>? capacityReservationGroupId,
     TfArg<String>? computerName,
     Sensitive<String>? customData,
     WindowsVirtualMachineDedicatedHost? dedicatedHost,
@@ -1069,7 +1071,8 @@ final class AzurermWindowsVirtualMachine extends Resource {
            'availability_set_id': ?availabilitySetId?.encodeAs('id'),
            'bypass_platform_safety_checks_on_user_schedule_enabled':
                ?bypassPlatformSafetyChecksOnUserScheduleEnabled,
-           'capacity_reservation_group_id': ?capacityReservationGroupId,
+           'capacity_reservation_group_id': ?capacityReservationGroupId
+               ?.encodeAs('id'),
            'computer_name': ?computerName,
            'custom_data': ?customData,
            ...?dedicatedHost?.argMap,

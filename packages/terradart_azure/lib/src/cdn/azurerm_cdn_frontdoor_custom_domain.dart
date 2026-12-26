@@ -5,6 +5,8 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../cdn/azurerm_cdn_frontdoor_profile.dart'
     show AzurermCdnFrontdoorProfile;
+import '../cdn/azurerm_cdn_frontdoor_secret.dart'
+    show AzurermCdnFrontdoorSecret;
 import '../dns/azurerm_dns_zone.dart' show AzurermDnsZone;
 
 /// Sensitive field paths for `azurerm_cdn_frontdoor_custom_domain`.
@@ -21,7 +23,7 @@ final class CdnFrontdoorCustomDomainTls {
     this.cipherSuite,
   });
 
-  final TfArg<String>? cdnFrontdoorSecretId;
+  final RefTo<AzurermCdnFrontdoorSecret>? cdnFrontdoorSecretId;
 
   final CdnFrontdoorCustomDomainCertificateType? certificateType;
 
@@ -31,7 +33,7 @@ final class CdnFrontdoorCustomDomainTls {
 
   @internal
   Map<String, Object?> encode() => {
-    'cdn_frontdoor_secret_id': ?cdnFrontdoorSecretId?.toTfJson(),
+    'cdn_frontdoor_secret_id': ?cdnFrontdoorSecretId?.encodeAs('id').toTfJson(),
     'certificate_type': ?certificateType?.toTfJson(),
     'minimum_version': ?minimumVersion?.toTfJson(),
     'cipher_suite': ?cipherSuite?.encode(),
