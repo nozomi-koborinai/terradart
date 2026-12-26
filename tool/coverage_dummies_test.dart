@@ -9,6 +9,7 @@ import 'generate_aws_leftover_example.dart';
 import 'generate_azure_leftover_example.dart';
 import 'generate_cloudflare_leftover_example.dart';
 import 'generate_data_source_leftover_example.dart';
+import 'generate_google_leftover_example.dart';
 import 'generate_supabase_leftover_example.dart';
 import 'provider_diagnostics.dart' show AttrPath, TfAddress;
 
@@ -46,6 +47,7 @@ CoverageDummies _parse(String source, {Set<String> bindings = const {}}) =>
 void main() {
   final lanes = {
     'google': (googleMigrateManifest, googleDataSourceStack.bindings),
+    'google_leftover': (googleMigrateManifest, googleLeftoverStack.bindings),
     'appwrite': (appwriteMigrateManifest, appwriteLeftoverStack.bindings),
     'aws': (awsMigrateManifest, awsLeftoverStack.bindings),
     'azure': (azureMigrateManifest, azureLeftoverStack.bindings),
