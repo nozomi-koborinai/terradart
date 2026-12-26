@@ -17,7 +17,7 @@ extension type const CdnProfileSku._(TfArg<String> _) implements TfArg<String> {
   static const standardAkamai = CdnProfileSku._(
     TfArgLiteral('Standard_Akamai'),
   );
-  static const standardChinacdn = CdnProfileSku._(
+  static const standardChinaCdn = CdnProfileSku._(
     TfArgLiteral('Standard_ChinaCdn'),
   );
   static const standardVerizon = CdnProfileSku._(
@@ -32,7 +32,7 @@ extension type const CdnProfileSku._(TfArg<String> _) implements TfArg<String> {
 
   static const List<CdnProfileSku> values = [
     standardAkamai,
-    standardChinacdn,
+    standardChinaCdn,
     standardVerizon,
     standardMicrosoft,
     premiumVerizon,

@@ -34,38 +34,38 @@ extension type const SsmDocumentType._(TfArg<String> _)
   static const automation = SsmDocumentType._(TfArgLiteral('Automation'));
   static const session = SsmDocumentType._(TfArgLiteral('Session'));
   static const package = SsmDocumentType._(TfArgLiteral('Package'));
-  static const applicationconfiguration = SsmDocumentType._(
+  static const applicationConfiguration = SsmDocumentType._(
     TfArgLiteral('ApplicationConfiguration'),
   );
-  static const applicationconfigurationschema = SsmDocumentType._(
+  static const applicationConfigurationSchema = SsmDocumentType._(
     TfArgLiteral('ApplicationConfigurationSchema'),
   );
-  static const deploymentstrategy = SsmDocumentType._(
+  static const deploymentStrategy = SsmDocumentType._(
     TfArgLiteral('DeploymentStrategy'),
   );
-  static const changecalendar = SsmDocumentType._(
+  static const changeCalendar = SsmDocumentType._(
     TfArgLiteral('ChangeCalendar'),
   );
-  static const automationChangetemplate = SsmDocumentType._(
+  static const automationChangeTemplate = SsmDocumentType._(
     TfArgLiteral('Automation.ChangeTemplate'),
   );
-  static const problemanalysis = SsmDocumentType._(
+  static const problemAnalysis = SsmDocumentType._(
     TfArgLiteral('ProblemAnalysis'),
   );
-  static const problemanalysistemplate = SsmDocumentType._(
+  static const problemAnalysisTemplate = SsmDocumentType._(
     TfArgLiteral('ProblemAnalysisTemplate'),
   );
-  static const cloudformation = SsmDocumentType._(
+  static const cloudFormation = SsmDocumentType._(
     TfArgLiteral('CloudFormation'),
   );
-  static const conformancepacktemplate = SsmDocumentType._(
+  static const conformancePackTemplate = SsmDocumentType._(
     TfArgLiteral('ConformancePackTemplate'),
   );
-  static const quicksetup = SsmDocumentType._(TfArgLiteral('QuickSetup'));
-  static const manualapprovalpolicy = SsmDocumentType._(
+  static const quickSetup = SsmDocumentType._(TfArgLiteral('QuickSetup'));
+  static const manualApprovalPolicy = SsmDocumentType._(
     TfArgLiteral('ManualApprovalPolicy'),
   );
-  static const autoapprovalpolicy = SsmDocumentType._(
+  static const autoApprovalPolicy = SsmDocumentType._(
     TfArgLiteral('AutoApprovalPolicy'),
   );
 
@@ -75,18 +75,18 @@ extension type const SsmDocumentType._(TfArg<String> _)
     automation,
     session,
     package,
-    applicationconfiguration,
-    applicationconfigurationschema,
-    deploymentstrategy,
-    changecalendar,
-    automationChangetemplate,
-    problemanalysis,
-    problemanalysistemplate,
-    cloudformation,
-    conformancepacktemplate,
-    quicksetup,
-    manualapprovalpolicy,
-    autoapprovalpolicy,
+    applicationConfiguration,
+    applicationConfigurationSchema,
+    deploymentStrategy,
+    changeCalendar,
+    automationChangeTemplate,
+    problemAnalysis,
+    problemAnalysisTemplate,
+    cloudFormation,
+    conformancePackTemplate,
+    quickSetup,
+    manualApprovalPolicy,
+    autoApprovalPolicy,
   ];
 }
 
@@ -122,16 +122,16 @@ extension type const SsmDocumentKey._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const SsmDocumentKey.arg(TfArg<String> arg) : this._(arg);
 
-  static const sourceurl = SsmDocumentKey._(TfArgLiteral('SourceUrl'));
-  static const s3fileurl = SsmDocumentKey._(TfArgLiteral('S3FileUrl'));
-  static const attachmentreference = SsmDocumentKey._(
+  static const sourceUrl = SsmDocumentKey._(TfArgLiteral('SourceUrl'));
+  static const s3fileUrl = SsmDocumentKey._(TfArgLiteral('S3FileUrl'));
+  static const attachmentReference = SsmDocumentKey._(
     TfArgLiteral('AttachmentReference'),
   );
 
   static const List<SsmDocumentKey> values = [
-    sourceurl,
-    s3fileurl,
-    attachmentreference,
+    sourceUrl,
+    s3fileUrl,
+    attachmentReference,
   ];
 }
 

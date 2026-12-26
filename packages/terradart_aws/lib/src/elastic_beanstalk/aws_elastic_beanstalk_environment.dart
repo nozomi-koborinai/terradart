@@ -22,7 +22,7 @@ extension type const ElasticBeanstalkEnvironmentTier._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ElasticBeanstalkEnvironmentTier.arg(TfArg<String> arg) : this._(arg);
 
-  static const webserver = ElasticBeanstalkEnvironmentTier._(
+  static const webServer = ElasticBeanstalkEnvironmentTier._(
     TfArgLiteral('WebServer'),
   );
   static const worker = ElasticBeanstalkEnvironmentTier._(
@@ -30,7 +30,7 @@ extension type const ElasticBeanstalkEnvironmentTier._(TfArg<String> _)
   );
 
   static const List<ElasticBeanstalkEnvironmentTier> values = [
-    webserver,
+    webServer,
     worker,
   ];
 }

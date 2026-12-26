@@ -52,21 +52,21 @@ extension type const CodecommitTriggerEvents._(TfArg<String> _)
     : this._(TfArgAll(whole));
 
   static const all = CodecommitTriggerEvents._(TfArgLiteral('all'));
-  static const updatereference = CodecommitTriggerEvents._(
+  static const updateReference = CodecommitTriggerEvents._(
     TfArgLiteral('updateReference'),
   );
-  static const createreference = CodecommitTriggerEvents._(
+  static const createReference = CodecommitTriggerEvents._(
     TfArgLiteral('createReference'),
   );
-  static const deletereference = CodecommitTriggerEvents._(
+  static const deleteReference = CodecommitTriggerEvents._(
     TfArgLiteral('deleteReference'),
   );
 
   static const List<CodecommitTriggerEvents> values = [
     all,
-    updatereference,
-    createreference,
-    deletereference,
+    updateReference,
+    createReference,
+    deleteReference,
   ];
 }
 

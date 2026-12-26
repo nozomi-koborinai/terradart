@@ -58,11 +58,11 @@ extension type const CosmosdbGremlinGraphMode._(TfArg<String> _)
   const CosmosdbGremlinGraphMode.arg(TfArg<String> arg) : this._(arg);
 
   static const custom = CosmosdbGremlinGraphMode._(TfArgLiteral('Custom'));
-  static const lastwriterwins = CosmosdbGremlinGraphMode._(
+  static const lastWriterWins = CosmosdbGremlinGraphMode._(
     TfArgLiteral('LastWriterWins'),
   );
 
-  static const List<CosmosdbGremlinGraphMode> values = [custom, lastwriterwins];
+  static const List<CosmosdbGremlinGraphMode> values = [custom, lastWriterWins];
 }
 
 /// Typed helper for the `index_policy` block of

@@ -44,13 +44,13 @@ extension type const ElastictranscoderPipelineStorageClass._(TfArg<String> _)
   static const standard = ElastictranscoderPipelineStorageClass._(
     TfArgLiteral('Standard'),
   );
-  static const reducedredundancy = ElastictranscoderPipelineStorageClass._(
+  static const reducedRedundancy = ElastictranscoderPipelineStorageClass._(
     TfArgLiteral('ReducedRedundancy'),
   );
 
   static const List<ElastictranscoderPipelineStorageClass> values = [
     standard,
-    reducedredundancy,
+    reducedRedundancy,
   ];
 }
 
@@ -90,21 +90,21 @@ extension type const ElastictranscoderPipelineAccess._(TfArg<String> _)
     : this._(TfArgAll(whole));
 
   static const read = ElastictranscoderPipelineAccess._(TfArgLiteral('Read'));
-  static const readacp = ElastictranscoderPipelineAccess._(
+  static const readAcp = ElastictranscoderPipelineAccess._(
     TfArgLiteral('ReadAcp'),
   );
-  static const writeacp = ElastictranscoderPipelineAccess._(
+  static const writeAcp = ElastictranscoderPipelineAccess._(
     TfArgLiteral('WriteAcp'),
   );
-  static const fullcontrol = ElastictranscoderPipelineAccess._(
+  static const fullControl = ElastictranscoderPipelineAccess._(
     TfArgLiteral('FullControl'),
   );
 
   static const List<ElastictranscoderPipelineAccess> values = [
     read,
-    readacp,
-    writeacp,
-    fullcontrol,
+    readAcp,
+    writeAcp,
+    fullControl,
   ];
 }
 

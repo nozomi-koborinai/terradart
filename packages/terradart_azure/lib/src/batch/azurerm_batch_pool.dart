@@ -54,11 +54,11 @@ extension type const BatchPoolOsDiskPlacement._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const BatchPoolOsDiskPlacement.arg(TfArg<String> arg) : this._(arg);
 
-  static const cachedisk = BatchPoolOsDiskPlacement._(
+  static const cacheDisk = BatchPoolOsDiskPlacement._(
     TfArgLiteral('CacheDisk'),
   );
 
-  static const List<BatchPoolOsDiskPlacement> values = [cachedisk];
+  static const List<BatchPoolOsDiskPlacement> values = [cacheDisk];
 }
 
 /// Batch Pool Target Node Communication enum for `target_node_communication_mode`.
@@ -166,10 +166,10 @@ extension type const BatchPoolCaching._(TfArg<String> _)
   const BatchPoolCaching.arg(TfArg<String> arg) : this._(arg);
 
   static const none = BatchPoolCaching._(TfArgLiteral('None'));
-  static const readonly = BatchPoolCaching._(TfArgLiteral('ReadOnly'));
-  static const readwrite = BatchPoolCaching._(TfArgLiteral('ReadWrite'));
+  static const readOnly = BatchPoolCaching._(TfArgLiteral('ReadOnly'));
+  static const readWrite = BatchPoolCaching._(TfArgLiteral('ReadWrite'));
 
-  static const List<BatchPoolCaching> values = [none, readonly, readwrite];
+  static const List<BatchPoolCaching> values = [none, readOnly, readWrite];
 }
 
 /// `storage_account_type` — derived from the provider schema description.
@@ -217,14 +217,14 @@ extension type const BatchPoolDiskEncryptionTarget._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const BatchPoolDiskEncryptionTarget.arg(TfArg<String> arg) : this._(arg);
 
-  static const osdisk = BatchPoolDiskEncryptionTarget._(TfArgLiteral('OsDisk'));
-  static const temporarydisk = BatchPoolDiskEncryptionTarget._(
+  static const osDisk = BatchPoolDiskEncryptionTarget._(TfArgLiteral('OsDisk'));
+  static const temporaryDisk = BatchPoolDiskEncryptionTarget._(
     TfArgLiteral('TemporaryDisk'),
   );
 
   static const List<BatchPoolDiskEncryptionTarget> values = [
-    osdisk,
-    temporarydisk,
+    osDisk,
+    temporaryDisk,
   ];
 }
 
@@ -316,10 +316,10 @@ extension type const BatchPoolNodeDeallocationMethod._(TfArg<String> _)
   static const requeue = BatchPoolNodeDeallocationMethod._(
     TfArgLiteral('Requeue'),
   );
-  static const retaineddata = BatchPoolNodeDeallocationMethod._(
+  static const retainedData = BatchPoolNodeDeallocationMethod._(
     TfArgLiteral('RetainedData'),
   );
-  static const taskcompletion = BatchPoolNodeDeallocationMethod._(
+  static const taskCompletion = BatchPoolNodeDeallocationMethod._(
     TfArgLiteral('TaskCompletion'),
   );
   static const terminate = BatchPoolNodeDeallocationMethod._(
@@ -328,8 +328,8 @@ extension type const BatchPoolNodeDeallocationMethod._(TfArg<String> _)
 
   static const List<BatchPoolNodeDeallocationMethod> values = [
     requeue,
-    retaineddata,
-    taskcompletion,
+    retainedData,
+    taskCompletion,
     terminate,
   ];
 }
@@ -577,20 +577,20 @@ extension type const BatchPoolPublicAddressProvisioningType._(TfArg<String> _)
   const BatchPoolPublicAddressProvisioningType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const batchmanaged = BatchPoolPublicAddressProvisioningType._(
+  static const batchManaged = BatchPoolPublicAddressProvisioningType._(
     TfArgLiteral('BatchManaged'),
   );
-  static const nopublicipaddresses = BatchPoolPublicAddressProvisioningType._(
+  static const noPublicIpaddresses = BatchPoolPublicAddressProvisioningType._(
     TfArgLiteral('NoPublicIPAddresses'),
   );
-  static const usermanaged = BatchPoolPublicAddressProvisioningType._(
+  static const userManaged = BatchPoolPublicAddressProvisioningType._(
     TfArgLiteral('UserManaged'),
   );
 
   static const List<BatchPoolPublicAddressProvisioningType> values = [
-    batchmanaged,
-    nopublicipaddresses,
-    usermanaged,
+    batchManaged,
+    noPublicIpaddresses,
+    userManaged,
   ];
 }
 
@@ -747,16 +747,16 @@ extension type const BatchPoolSecurityType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const BatchPoolSecurityType.arg(TfArg<String> arg) : this._(arg);
 
-  static const confidentialvm = BatchPoolSecurityType._(
+  static const confidentialVm = BatchPoolSecurityType._(
     TfArgLiteral('confidentialVM'),
   );
-  static const trustedlaunch = BatchPoolSecurityType._(
+  static const trustedLaunch = BatchPoolSecurityType._(
     TfArgLiteral('trustedLaunch'),
   );
 
   static const List<BatchPoolSecurityType> values = [
-    confidentialvm,
-    trustedlaunch,
+    confidentialVm,
+    trustedLaunch,
   ];
 }
 
@@ -839,16 +839,16 @@ extension type const BatchPoolWorkingDirectory._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const BatchPoolWorkingDirectory.arg(TfArg<String> arg) : this._(arg);
 
-  static const containerimagedefault = BatchPoolWorkingDirectory._(
+  static const containerImageDefault = BatchPoolWorkingDirectory._(
     TfArgLiteral('ContainerImageDefault'),
   );
-  static const taskworkingdirectory = BatchPoolWorkingDirectory._(
+  static const taskWorkingDirectory = BatchPoolWorkingDirectory._(
     TfArgLiteral('TaskWorkingDirectory'),
   );
 
   static const List<BatchPoolWorkingDirectory> values = [
-    containerimagedefault,
-    taskworkingdirectory,
+    containerImageDefault,
+    taskWorkingDirectory,
   ];
 }
 
@@ -967,9 +967,9 @@ extension type const BatchPoolElevationLevel._(TfArg<String> _)
   const BatchPoolElevationLevel.arg(TfArg<String> arg) : this._(arg);
 
   static const admin = BatchPoolElevationLevel._(TfArgLiteral('Admin'));
-  static const nonadmin = BatchPoolElevationLevel._(TfArgLiteral('NonAdmin'));
+  static const nonAdmin = BatchPoolElevationLevel._(TfArgLiteral('NonAdmin'));
 
-  static const List<BatchPoolElevationLevel> values = [admin, nonadmin];
+  static const List<BatchPoolElevationLevel> values = [admin, nonAdmin];
 }
 
 /// `scope` — derived from the provider schema description.

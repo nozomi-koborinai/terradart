@@ -51,13 +51,13 @@ extension type const SentinelAlertRuleScheduledTactics._(TfArg<String> _)
   static const collection = SentinelAlertRuleScheduledTactics._(
     TfArgLiteral('Collection'),
   );
-  static const commandandcontrol = SentinelAlertRuleScheduledTactics._(
+  static const commandAndControl = SentinelAlertRuleScheduledTactics._(
     TfArgLiteral('CommandAndControl'),
   );
-  static const credentialaccess = SentinelAlertRuleScheduledTactics._(
+  static const credentialAccess = SentinelAlertRuleScheduledTactics._(
     TfArgLiteral('CredentialAccess'),
   );
-  static const defenseevasion = SentinelAlertRuleScheduledTactics._(
+  static const defenseEvasion = SentinelAlertRuleScheduledTactics._(
     TfArgLiteral('DefenseEvasion'),
   );
   static const discovery = SentinelAlertRuleScheduledTactics._(
@@ -72,52 +72,52 @@ extension type const SentinelAlertRuleScheduledTactics._(TfArg<String> _)
   static const impact = SentinelAlertRuleScheduledTactics._(
     TfArgLiteral('Impact'),
   );
-  static const impairprocesscontrol = SentinelAlertRuleScheduledTactics._(
+  static const impairProcessControl = SentinelAlertRuleScheduledTactics._(
     TfArgLiteral('ImpairProcessControl'),
   );
-  static const inhibitresponsefunction = SentinelAlertRuleScheduledTactics._(
+  static const inhibitResponseFunction = SentinelAlertRuleScheduledTactics._(
     TfArgLiteral('InhibitResponseFunction'),
   );
-  static const initialaccess = SentinelAlertRuleScheduledTactics._(
+  static const initialAccess = SentinelAlertRuleScheduledTactics._(
     TfArgLiteral('InitialAccess'),
   );
-  static const lateralmovement = SentinelAlertRuleScheduledTactics._(
+  static const lateralMovement = SentinelAlertRuleScheduledTactics._(
     TfArgLiteral('LateralMovement'),
   );
   static const persistence = SentinelAlertRuleScheduledTactics._(
     TfArgLiteral('Persistence'),
   );
-  static const preattack = SentinelAlertRuleScheduledTactics._(
+  static const preAttack = SentinelAlertRuleScheduledTactics._(
     TfArgLiteral('PreAttack'),
   );
-  static const privilegeescalation = SentinelAlertRuleScheduledTactics._(
+  static const privilegeEscalation = SentinelAlertRuleScheduledTactics._(
     TfArgLiteral('PrivilegeEscalation'),
   );
   static const reconnaissance = SentinelAlertRuleScheduledTactics._(
     TfArgLiteral('Reconnaissance'),
   );
-  static const resourcedevelopment = SentinelAlertRuleScheduledTactics._(
+  static const resourceDevelopment = SentinelAlertRuleScheduledTactics._(
     TfArgLiteral('ResourceDevelopment'),
   );
 
   static const List<SentinelAlertRuleScheduledTactics> values = [
     collection,
-    commandandcontrol,
-    credentialaccess,
-    defenseevasion,
+    commandAndControl,
+    credentialAccess,
+    defenseEvasion,
     discovery,
     execution,
     exfiltration,
     impact,
-    impairprocesscontrol,
-    inhibitresponsefunction,
-    initialaccess,
-    lateralmovement,
+    impairProcessControl,
+    inhibitResponseFunction,
+    initialAccess,
+    lateralMovement,
     persistence,
-    preattack,
-    privilegeescalation,
+    preAttack,
+    privilegeEscalation,
     reconnaissance,
-    resourcedevelopment,
+    resourceDevelopment,
   ];
 }
 
@@ -136,21 +136,21 @@ extension type const SentinelAlertRuleScheduledTriggerOperator._(
   static const equal = SentinelAlertRuleScheduledTriggerOperator._(
     TfArgLiteral('Equal'),
   );
-  static const greaterthan = SentinelAlertRuleScheduledTriggerOperator._(
+  static const greaterThan = SentinelAlertRuleScheduledTriggerOperator._(
     TfArgLiteral('GreaterThan'),
   );
-  static const lessthan = SentinelAlertRuleScheduledTriggerOperator._(
+  static const lessThan = SentinelAlertRuleScheduledTriggerOperator._(
     TfArgLiteral('LessThan'),
   );
-  static const notequal = SentinelAlertRuleScheduledTriggerOperator._(
+  static const notEqual = SentinelAlertRuleScheduledTriggerOperator._(
     TfArgLiteral('NotEqual'),
   );
 
   static const List<SentinelAlertRuleScheduledTriggerOperator> values = [
     equal,
-    greaterthan,
-    lessthan,
-    notequal,
+    greaterThan,
+    lessThan,
+    notEqual,
   ];
 }
 
@@ -219,35 +219,35 @@ extension type const SentinelAlertRuleScheduledDynamicPropertyName._(
   const SentinelAlertRuleScheduledDynamicPropertyName.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const alertlink = SentinelAlertRuleScheduledDynamicPropertyName._(
+  static const alertLink = SentinelAlertRuleScheduledDynamicPropertyName._(
     TfArgLiteral('AlertLink'),
   );
-  static const confidencelevel =
+  static const confidenceLevel =
       SentinelAlertRuleScheduledDynamicPropertyName._(
         TfArgLiteral('ConfidenceLevel'),
       );
-  static const confidencescore =
+  static const confidenceScore =
       SentinelAlertRuleScheduledDynamicPropertyName._(
         TfArgLiteral('ConfidenceScore'),
       );
-  static const extendedlinks = SentinelAlertRuleScheduledDynamicPropertyName._(
+  static const extendedLinks = SentinelAlertRuleScheduledDynamicPropertyName._(
     TfArgLiteral('ExtendedLinks'),
   );
-  static const productcomponentname =
+  static const productComponentName =
       SentinelAlertRuleScheduledDynamicPropertyName._(
         TfArgLiteral('ProductComponentName'),
       );
-  static const productname = SentinelAlertRuleScheduledDynamicPropertyName._(
+  static const productName = SentinelAlertRuleScheduledDynamicPropertyName._(
     TfArgLiteral('ProductName'),
   );
-  static const providername = SentinelAlertRuleScheduledDynamicPropertyName._(
+  static const providerName = SentinelAlertRuleScheduledDynamicPropertyName._(
     TfArgLiteral('ProviderName'),
   );
-  static const remediationsteps =
+  static const remediationSteps =
       SentinelAlertRuleScheduledDynamicPropertyName._(
         TfArgLiteral('RemediationSteps'),
       );
-  static const subtechniques = SentinelAlertRuleScheduledDynamicPropertyName._(
+  static const subTechniques = SentinelAlertRuleScheduledDynamicPropertyName._(
     TfArgLiteral('SubTechniques'),
   );
   static const techniques = SentinelAlertRuleScheduledDynamicPropertyName._(
@@ -255,15 +255,15 @@ extension type const SentinelAlertRuleScheduledDynamicPropertyName._(
   );
 
   static const List<SentinelAlertRuleScheduledDynamicPropertyName> values = [
-    alertlink,
-    confidencelevel,
-    confidencescore,
-    extendedlinks,
-    productcomponentname,
-    productname,
-    providername,
-    remediationsteps,
-    subtechniques,
+    alertLink,
+    confidenceLevel,
+    confidenceScore,
+    extendedLinks,
+    productComponentName,
+    productName,
+    providerName,
+    remediationSteps,
+    subTechniques,
     techniques,
   ];
 }
@@ -301,10 +301,10 @@ extension type const SentinelAlertRuleScheduledEntityType._(TfArg<String> _)
   static const account = SentinelAlertRuleScheduledEntityType._(
     TfArgLiteral('Account'),
   );
-  static const azureresource = SentinelAlertRuleScheduledEntityType._(
+  static const azureResource = SentinelAlertRuleScheduledEntityType._(
     TfArgLiteral('AzureResource'),
   );
-  static const cloudapplication = SentinelAlertRuleScheduledEntityType._(
+  static const cloudApplication = SentinelAlertRuleScheduledEntityType._(
     TfArgLiteral('CloudApplication'),
   );
   static const dns = SentinelAlertRuleScheduledEntityType._(
@@ -313,17 +313,17 @@ extension type const SentinelAlertRuleScheduledEntityType._(TfArg<String> _)
   static const file = SentinelAlertRuleScheduledEntityType._(
     TfArgLiteral('File'),
   );
-  static const filehash = SentinelAlertRuleScheduledEntityType._(
+  static const fileHash = SentinelAlertRuleScheduledEntityType._(
     TfArgLiteral('FileHash'),
   );
   static const host = SentinelAlertRuleScheduledEntityType._(
     TfArgLiteral('Host'),
   );
   static const ip = SentinelAlertRuleScheduledEntityType._(TfArgLiteral('IP'));
-  static const mailcluster = SentinelAlertRuleScheduledEntityType._(
+  static const mailCluster = SentinelAlertRuleScheduledEntityType._(
     TfArgLiteral('MailCluster'),
   );
-  static const mailmessage = SentinelAlertRuleScheduledEntityType._(
+  static const mailMessage = SentinelAlertRuleScheduledEntityType._(
     TfArgLiteral('MailMessage'),
   );
   static const mailbox = SentinelAlertRuleScheduledEntityType._(
@@ -335,16 +335,16 @@ extension type const SentinelAlertRuleScheduledEntityType._(TfArg<String> _)
   static const process = SentinelAlertRuleScheduledEntityType._(
     TfArgLiteral('Process'),
   );
-  static const registrykey = SentinelAlertRuleScheduledEntityType._(
+  static const registryKey = SentinelAlertRuleScheduledEntityType._(
     TfArgLiteral('RegistryKey'),
   );
-  static const registryvalue = SentinelAlertRuleScheduledEntityType._(
+  static const registryValue = SentinelAlertRuleScheduledEntityType._(
     TfArgLiteral('RegistryValue'),
   );
-  static const securitygroup = SentinelAlertRuleScheduledEntityType._(
+  static const securityGroup = SentinelAlertRuleScheduledEntityType._(
     TfArgLiteral('SecurityGroup'),
   );
-  static const submissionmail = SentinelAlertRuleScheduledEntityType._(
+  static const submissionMail = SentinelAlertRuleScheduledEntityType._(
     TfArgLiteral('SubmissionMail'),
   );
   static const url = SentinelAlertRuleScheduledEntityType._(
@@ -353,22 +353,22 @@ extension type const SentinelAlertRuleScheduledEntityType._(TfArg<String> _)
 
   static const List<SentinelAlertRuleScheduledEntityType> values = [
     account,
-    azureresource,
-    cloudapplication,
+    azureResource,
+    cloudApplication,
     dns,
     file,
-    filehash,
+    fileHash,
     host,
     ip,
-    mailcluster,
-    mailmessage,
+    mailCluster,
+    mailMessage,
     mailbox,
     malware,
     process,
-    registrykey,
-    registryvalue,
-    securitygroup,
-    submissionmail,
+    registryKey,
+    registryValue,
+    securityGroup,
+    submissionMail,
     url,
   ];
 }
@@ -421,16 +421,16 @@ extension type const SentinelAlertRuleScheduledAggregationMethod._(
   const SentinelAlertRuleScheduledAggregationMethod.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const alertperresult = SentinelAlertRuleScheduledAggregationMethod._(
+  static const alertPerResult = SentinelAlertRuleScheduledAggregationMethod._(
     TfArgLiteral('AlertPerResult'),
   );
-  static const singlealert = SentinelAlertRuleScheduledAggregationMethod._(
+  static const singleAlert = SentinelAlertRuleScheduledAggregationMethod._(
     TfArgLiteral('SingleAlert'),
   );
 
   static const List<SentinelAlertRuleScheduledAggregationMethod> values = [
-    alertperresult,
-    singlealert,
+    alertPerResult,
+    singleAlert,
   ];
 }
 
@@ -506,7 +506,7 @@ extension type const SentinelAlertRuleScheduledByAlertDetails._(TfArg<String> _)
   SentinelAlertRuleScheduledByAlertDetails.allOf(TfArg<List<String>> whole)
     : this._(TfArgAll(whole));
 
-  static const displayname = SentinelAlertRuleScheduledByAlertDetails._(
+  static const displayName = SentinelAlertRuleScheduledByAlertDetails._(
     TfArgLiteral('DisplayName'),
   );
   static const severity = SentinelAlertRuleScheduledByAlertDetails._(
@@ -514,7 +514,7 @@ extension type const SentinelAlertRuleScheduledByAlertDetails._(TfArg<String> _)
   );
 
   static const List<SentinelAlertRuleScheduledByAlertDetails> values = [
-    displayname,
+    displayName,
     severity,
   ];
 }
@@ -534,10 +534,10 @@ extension type const SentinelAlertRuleScheduledByEntities._(TfArg<String> _)
   static const account = SentinelAlertRuleScheduledByEntities._(
     TfArgLiteral('Account'),
   );
-  static const azureresource = SentinelAlertRuleScheduledByEntities._(
+  static const azureResource = SentinelAlertRuleScheduledByEntities._(
     TfArgLiteral('AzureResource'),
   );
-  static const cloudapplication = SentinelAlertRuleScheduledByEntities._(
+  static const cloudApplication = SentinelAlertRuleScheduledByEntities._(
     TfArgLiteral('CloudApplication'),
   );
   static const dns = SentinelAlertRuleScheduledByEntities._(
@@ -546,17 +546,17 @@ extension type const SentinelAlertRuleScheduledByEntities._(TfArg<String> _)
   static const file = SentinelAlertRuleScheduledByEntities._(
     TfArgLiteral('File'),
   );
-  static const filehash = SentinelAlertRuleScheduledByEntities._(
+  static const fileHash = SentinelAlertRuleScheduledByEntities._(
     TfArgLiteral('FileHash'),
   );
   static const host = SentinelAlertRuleScheduledByEntities._(
     TfArgLiteral('Host'),
   );
   static const ip = SentinelAlertRuleScheduledByEntities._(TfArgLiteral('IP'));
-  static const mailcluster = SentinelAlertRuleScheduledByEntities._(
+  static const mailCluster = SentinelAlertRuleScheduledByEntities._(
     TfArgLiteral('MailCluster'),
   );
-  static const mailmessage = SentinelAlertRuleScheduledByEntities._(
+  static const mailMessage = SentinelAlertRuleScheduledByEntities._(
     TfArgLiteral('MailMessage'),
   );
   static const mailbox = SentinelAlertRuleScheduledByEntities._(
@@ -568,16 +568,16 @@ extension type const SentinelAlertRuleScheduledByEntities._(TfArg<String> _)
   static const process = SentinelAlertRuleScheduledByEntities._(
     TfArgLiteral('Process'),
   );
-  static const registrykey = SentinelAlertRuleScheduledByEntities._(
+  static const registryKey = SentinelAlertRuleScheduledByEntities._(
     TfArgLiteral('RegistryKey'),
   );
-  static const registryvalue = SentinelAlertRuleScheduledByEntities._(
+  static const registryValue = SentinelAlertRuleScheduledByEntities._(
     TfArgLiteral('RegistryValue'),
   );
-  static const securitygroup = SentinelAlertRuleScheduledByEntities._(
+  static const securityGroup = SentinelAlertRuleScheduledByEntities._(
     TfArgLiteral('SecurityGroup'),
   );
-  static const submissionmail = SentinelAlertRuleScheduledByEntities._(
+  static const submissionMail = SentinelAlertRuleScheduledByEntities._(
     TfArgLiteral('SubmissionMail'),
   );
   static const url = SentinelAlertRuleScheduledByEntities._(
@@ -586,22 +586,22 @@ extension type const SentinelAlertRuleScheduledByEntities._(TfArg<String> _)
 
   static const List<SentinelAlertRuleScheduledByEntities> values = [
     account,
-    azureresource,
-    cloudapplication,
+    azureResource,
+    cloudApplication,
     dns,
     file,
-    filehash,
+    fileHash,
     host,
     ip,
-    mailcluster,
-    mailmessage,
+    mailCluster,
+    mailMessage,
     mailbox,
     malware,
     process,
-    registrykey,
-    registryvalue,
-    securitygroup,
-    submissionmail,
+    registryKey,
+    registryValue,
+    securityGroup,
+    submissionMail,
     url,
   ];
 }
@@ -618,10 +618,10 @@ extension type const SentinelAlertRuleScheduledEntityMatchingMethod._(
   const SentinelAlertRuleScheduledEntityMatchingMethod.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const allentities = SentinelAlertRuleScheduledEntityMatchingMethod._(
+  static const allEntities = SentinelAlertRuleScheduledEntityMatchingMethod._(
     TfArgLiteral('AllEntities'),
   );
-  static const anyalert = SentinelAlertRuleScheduledEntityMatchingMethod._(
+  static const anyAlert = SentinelAlertRuleScheduledEntityMatchingMethod._(
     TfArgLiteral('AnyAlert'),
   );
   static const selected = SentinelAlertRuleScheduledEntityMatchingMethod._(
@@ -629,8 +629,8 @@ extension type const SentinelAlertRuleScheduledEntityMatchingMethod._(
   );
 
   static const List<SentinelAlertRuleScheduledEntityMatchingMethod> values = [
-    allentities,
-    anyalert,
+    allEntities,
+    anyAlert,
     selected,
   ];
 }

@@ -68,29 +68,29 @@ extension type const DataProtectionBackupPolicyDataLakeStorageAbsoluteCriteria._
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const allbackup =
+  static const allBackup =
       DataProtectionBackupPolicyDataLakeStorageAbsoluteCriteria._(
         TfArgLiteral('AllBackup'),
       );
-  static const firstofday =
+  static const firstOfDay =
       DataProtectionBackupPolicyDataLakeStorageAbsoluteCriteria._(
         TfArgLiteral('FirstOfDay'),
       );
-  static const firstofmonth =
+  static const firstOfMonth =
       DataProtectionBackupPolicyDataLakeStorageAbsoluteCriteria._(
         TfArgLiteral('FirstOfMonth'),
       );
-  static const firstofweek =
+  static const firstOfWeek =
       DataProtectionBackupPolicyDataLakeStorageAbsoluteCriteria._(
         TfArgLiteral('FirstOfWeek'),
       );
-  static const firstofyear =
+  static const firstOfYear =
       DataProtectionBackupPolicyDataLakeStorageAbsoluteCriteria._(
         TfArgLiteral('FirstOfYear'),
       );
 
   static const List<DataProtectionBackupPolicyDataLakeStorageAbsoluteCriteria>
-  values = [allbackup, firstofday, firstofmonth, firstofweek, firstofyear];
+  values = [allBackup, firstOfDay, firstOfMonth, firstOfWeek, firstOfYear];
 }
 
 /// `days_of_week` — derived from the provider schema description.

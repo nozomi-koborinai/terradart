@@ -654,13 +654,13 @@ extension type const ContainerRegistryTaskSourceType._(TfArg<String> _)
   static const github = ContainerRegistryTaskSourceType._(
     TfArgLiteral('Github'),
   );
-  static const visualstudioteamservice = ContainerRegistryTaskSourceType._(
+  static const visualStudioTeamService = ContainerRegistryTaskSourceType._(
     TfArgLiteral('VisualStudioTeamService'),
   );
 
   static const List<ContainerRegistryTaskSourceType> values = [
     github,
-    visualstudioteamservice,
+    visualStudioTeamService,
   ];
 }
 

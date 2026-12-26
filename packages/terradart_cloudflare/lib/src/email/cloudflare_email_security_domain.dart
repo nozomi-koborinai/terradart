@@ -16,10 +16,10 @@ extension type const EmailSecurityDomainFolder._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const EmailSecurityDomainFolder.arg(TfArg<String> arg) : this._(arg);
 
-  static const allitems = EmailSecurityDomainFolder._(TfArgLiteral('AllItems'));
+  static const allItems = EmailSecurityDomainFolder._(TfArgLiteral('AllItems'));
   static const inbox = EmailSecurityDomainFolder._(TfArgLiteral('Inbox'));
 
-  static const List<EmailSecurityDomainFolder> values = [allitems, inbox];
+  static const List<EmailSecurityDomainFolder> values = [allItems, inbox];
 }
 
 /// Factory wrapper for `cloudflare_email_security_domain`.

@@ -101,17 +101,17 @@ extension type const AiFoundryIsolationMode._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const AiFoundryIsolationMode.arg(TfArg<String> arg) : this._(arg);
 
-  static const allowinternetoutbound = AiFoundryIsolationMode._(
+  static const allowInternetOutbound = AiFoundryIsolationMode._(
     TfArgLiteral('AllowInternetOutbound'),
   );
-  static const allowonlyapprovedoutbound = AiFoundryIsolationMode._(
+  static const allowOnlyApprovedOutbound = AiFoundryIsolationMode._(
     TfArgLiteral('AllowOnlyApprovedOutbound'),
   );
   static const disabled = AiFoundryIsolationMode._(TfArgLiteral('Disabled'));
 
   static const List<AiFoundryIsolationMode> values = [
-    allowinternetoutbound,
-    allowonlyapprovedoutbound,
+    allowInternetOutbound,
+    allowOnlyApprovedOutbound,
     disabled,
   ];
 }

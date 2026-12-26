@@ -19,16 +19,16 @@ extension type const LambdawebFunctionEndpointAuthType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const LambdawebFunctionEndpointAuthType.arg(TfArg<String> arg) : this._(arg);
 
-  static const applicationmanaged = LambdawebFunctionEndpointAuthType._(
+  static const applicationManaged = LambdawebFunctionEndpointAuthType._(
     TfArgLiteral('ApplicationManaged'),
   );
-  static const iamauth = LambdawebFunctionEndpointAuthType._(
+  static const iamAuth = LambdawebFunctionEndpointAuthType._(
     TfArgLiteral('IamAuth'),
   );
 
   static const List<LambdawebFunctionEndpointAuthType> values = [
-    applicationmanaged,
-    iamauth,
+    applicationManaged,
+    iamAuth,
   ];
 }
 
@@ -44,7 +44,7 @@ extension type const LambdawebFunctionEndpointAutoDeploymentMode._(
   const LambdawebFunctionEndpointAutoDeploymentMode.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const latestrevision = LambdawebFunctionEndpointAutoDeploymentMode._(
+  static const latestRevision = LambdawebFunctionEndpointAutoDeploymentMode._(
     TfArgLiteral('LatestRevision'),
   );
   static const disabled = LambdawebFunctionEndpointAutoDeploymentMode._(
@@ -52,7 +52,7 @@ extension type const LambdawebFunctionEndpointAutoDeploymentMode._(
   );
 
   static const List<LambdawebFunctionEndpointAutoDeploymentMode> values = [
-    latestrevision,
+    latestRevision,
     disabled,
   ];
 }
@@ -66,20 +66,20 @@ extension type const LambdawebFunctionEndpointType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const LambdawebFunctionEndpointType.arg(TfArg<String> arg) : this._(arg);
 
-  static const homeregion = LambdawebFunctionEndpointType._(
+  static const homeRegion = LambdawebFunctionEndpointType._(
     TfArgLiteral('HomeRegion'),
   );
-  static const multiregion = LambdawebFunctionEndpointType._(
+  static const multiRegion = LambdawebFunctionEndpointType._(
     TfArgLiteral('MultiRegion'),
   );
-  static const perregion = LambdawebFunctionEndpointType._(
+  static const perRegion = LambdawebFunctionEndpointType._(
     TfArgLiteral('PerRegion'),
   );
 
   static const List<LambdawebFunctionEndpointType> values = [
-    homeregion,
-    multiregion,
-    perregion,
+    homeRegion,
+    multiRegion,
+    perRegion,
   ];
 }
 

@@ -25,20 +25,20 @@ extension type const CdnFrontdoorRouteForwardingProtocol._(TfArg<String> _)
   const CdnFrontdoorRouteForwardingProtocol.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const httponly = CdnFrontdoorRouteForwardingProtocol._(
+  static const httpOnly = CdnFrontdoorRouteForwardingProtocol._(
     TfArgLiteral('HttpOnly'),
   );
-  static const httpsonly = CdnFrontdoorRouteForwardingProtocol._(
+  static const httpsOnly = CdnFrontdoorRouteForwardingProtocol._(
     TfArgLiteral('HttpsOnly'),
   );
-  static const matchrequest = CdnFrontdoorRouteForwardingProtocol._(
+  static const matchRequest = CdnFrontdoorRouteForwardingProtocol._(
     TfArgLiteral('MatchRequest'),
   );
 
   static const List<CdnFrontdoorRouteForwardingProtocol> values = [
-    httponly,
-    httpsonly,
-    matchrequest,
+    httpOnly,
+    httpsOnly,
+    matchRequest,
   ];
 }
 
@@ -291,27 +291,27 @@ extension type const CdnFrontdoorRouteQueryStringCachingBehavior._(
   const CdnFrontdoorRouteQueryStringCachingBehavior.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const ignorequerystring =
+  static const ignoreQueryString =
       CdnFrontdoorRouteQueryStringCachingBehavior._(
         TfArgLiteral('IgnoreQueryString'),
       );
-  static const ignorespecifiedquerystrings =
+  static const ignoreSpecifiedQueryStrings =
       CdnFrontdoorRouteQueryStringCachingBehavior._(
         TfArgLiteral('IgnoreSpecifiedQueryStrings'),
       );
-  static const includespecifiedquerystrings =
+  static const includeSpecifiedQueryStrings =
       CdnFrontdoorRouteQueryStringCachingBehavior._(
         TfArgLiteral('IncludeSpecifiedQueryStrings'),
       );
-  static const usequerystring = CdnFrontdoorRouteQueryStringCachingBehavior._(
+  static const useQueryString = CdnFrontdoorRouteQueryStringCachingBehavior._(
     TfArgLiteral('UseQueryString'),
   );
 
   static const List<CdnFrontdoorRouteQueryStringCachingBehavior> values = [
-    ignorequerystring,
-    ignorespecifiedquerystrings,
-    includespecifiedquerystrings,
-    usequerystring,
+    ignoreQueryString,
+    ignoreSpecifiedQueryStrings,
+    includeSpecifiedQueryStrings,
+    useQueryString,
   ];
 }
 

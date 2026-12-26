@@ -146,16 +146,16 @@ extension type const LinuxVirtualMachinePatchAssessmentMode._(TfArg<String> _)
   const LinuxVirtualMachinePatchAssessmentMode.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const automaticbyplatform = LinuxVirtualMachinePatchAssessmentMode._(
+  static const automaticByPlatform = LinuxVirtualMachinePatchAssessmentMode._(
     TfArgLiteral('AutomaticByPlatform'),
   );
-  static const imagedefault = LinuxVirtualMachinePatchAssessmentMode._(
+  static const imageDefault = LinuxVirtualMachinePatchAssessmentMode._(
     TfArgLiteral('ImageDefault'),
   );
 
   static const List<LinuxVirtualMachinePatchAssessmentMode> values = [
-    automaticbyplatform,
-    imagedefault,
+    automaticByPlatform,
+    imageDefault,
   ];
 }
 
@@ -168,16 +168,16 @@ extension type const LinuxVirtualMachinePatchMode._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const LinuxVirtualMachinePatchMode.arg(TfArg<String> arg) : this._(arg);
 
-  static const automaticbyplatform = LinuxVirtualMachinePatchMode._(
+  static const automaticByPlatform = LinuxVirtualMachinePatchMode._(
     TfArgLiteral('AutomaticByPlatform'),
   );
-  static const imagedefault = LinuxVirtualMachinePatchMode._(
+  static const imageDefault = LinuxVirtualMachinePatchMode._(
     TfArgLiteral('ImageDefault'),
   );
 
   static const List<LinuxVirtualMachinePatchMode> values = [
-    automaticbyplatform,
-    imagedefault,
+    automaticByPlatform,
+    imageDefault,
   ];
 }
 
@@ -208,7 +208,7 @@ extension type const LinuxVirtualMachineRebootSetting._(TfArg<String> _)
   static const always = LinuxVirtualMachineRebootSetting._(
     TfArgLiteral('Always'),
   );
-  static const ifrequired = LinuxVirtualMachineRebootSetting._(
+  static const ifRequired = LinuxVirtualMachineRebootSetting._(
     TfArgLiteral('IfRequired'),
   );
   static const never = LinuxVirtualMachineRebootSetting._(
@@ -217,7 +217,7 @@ extension type const LinuxVirtualMachineRebootSetting._(TfArg<String> _)
 
   static const List<LinuxVirtualMachineRebootSetting> values = [
     always,
-    ifrequired,
+    ifRequired,
     never,
   ];
 }
@@ -699,17 +699,17 @@ extension type const LinuxVirtualMachineCaching._(TfArg<String> _)
   const LinuxVirtualMachineCaching.arg(TfArg<String> arg) : this._(arg);
 
   static const none = LinuxVirtualMachineCaching._(TfArgLiteral('None'));
-  static const readonly = LinuxVirtualMachineCaching._(
+  static const readOnly = LinuxVirtualMachineCaching._(
     TfArgLiteral('ReadOnly'),
   );
-  static const readwrite = LinuxVirtualMachineCaching._(
+  static const readWrite = LinuxVirtualMachineCaching._(
     TfArgLiteral('ReadWrite'),
   );
 
   static const List<LinuxVirtualMachineCaching> values = [
     none,
-    readonly,
-    readwrite,
+    readOnly,
+    readWrite,
   ];
 }
 
@@ -725,17 +725,17 @@ extension type const LinuxVirtualMachineSecurityEncryptionType._(
   const LinuxVirtualMachineSecurityEncryptionType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const vmgueststateonly = LinuxVirtualMachineSecurityEncryptionType._(
+  static const vmguestStateOnly = LinuxVirtualMachineSecurityEncryptionType._(
     TfArgLiteral('VMGuestStateOnly'),
   );
-  static const diskwithvmgueststate =
+  static const diskWithVmguestState =
       LinuxVirtualMachineSecurityEncryptionType._(
         TfArgLiteral('DiskWithVMGuestState'),
       );
 
   static const List<LinuxVirtualMachineSecurityEncryptionType> values = [
-    vmgueststateonly,
-    diskwithvmgueststate,
+    vmguestStateOnly,
+    diskWithVmguestState,
   ];
 }
 
@@ -755,10 +755,10 @@ extension type const LinuxVirtualMachineStorageAccountType._(TfArg<String> _)
   static const standardLrs = LinuxVirtualMachineStorageAccountType._(
     TfArgLiteral('Standard_LRS'),
   );
-  static const standardssdLrs = LinuxVirtualMachineStorageAccountType._(
+  static const standardSsdLrs = LinuxVirtualMachineStorageAccountType._(
     TfArgLiteral('StandardSSD_LRS'),
   );
-  static const standardssdZrs = LinuxVirtualMachineStorageAccountType._(
+  static const standardSsdZrs = LinuxVirtualMachineStorageAccountType._(
     TfArgLiteral('StandardSSD_ZRS'),
   );
   static const premiumZrs = LinuxVirtualMachineStorageAccountType._(
@@ -768,8 +768,8 @@ extension type const LinuxVirtualMachineStorageAccountType._(TfArg<String> _)
   static const List<LinuxVirtualMachineStorageAccountType> values = [
     premiumLrs,
     standardLrs,
-    standardssdLrs,
-    standardssdZrs,
+    standardSsdLrs,
+    standardSsdZrs,
     premiumZrs,
   ];
 }
@@ -817,20 +817,20 @@ extension type const LinuxVirtualMachinePlacement._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const LinuxVirtualMachinePlacement.arg(TfArg<String> arg) : this._(arg);
 
-  static const cachedisk = LinuxVirtualMachinePlacement._(
+  static const cacheDisk = LinuxVirtualMachinePlacement._(
     TfArgLiteral('CacheDisk'),
   );
-  static const nvmedisk = LinuxVirtualMachinePlacement._(
+  static const nvmeDisk = LinuxVirtualMachinePlacement._(
     TfArgLiteral('NvmeDisk'),
   );
-  static const resourcedisk = LinuxVirtualMachinePlacement._(
+  static const resourceDisk = LinuxVirtualMachinePlacement._(
     TfArgLiteral('ResourceDisk'),
   );
 
   static const List<LinuxVirtualMachinePlacement> values = [
-    cachedisk,
-    nvmedisk,
-    resourcedisk,
+    cacheDisk,
+    nvmeDisk,
+    resourceDisk,
   ];
 }
 

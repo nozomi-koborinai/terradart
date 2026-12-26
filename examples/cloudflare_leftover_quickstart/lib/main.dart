@@ -39,7 +39,7 @@ final class CloudflareLeftoverStack extends Stack {
         'account_dns_settings_internal_view',
         accountId: .literal(accountId),
         name: .literal(leftover),
-        zones: [.literal(leftover)],
+        zones: .literal([.literal(leftover)]),
       ),
     );
 
@@ -497,7 +497,7 @@ final class CloudflareLeftoverStack extends Stack {
       CloudflareDnsZoneTransfersIncoming(
         'dns_zone_transfers_incoming',
         name: .literal(leftover),
-        peers: [.literal(leftover)],
+        peers: .literal([.literal(leftover)]),
         zoneId: .literal(zoneId),
       ),
     );
@@ -506,7 +506,7 @@ final class CloudflareLeftoverStack extends Stack {
       CloudflareDnsZoneTransfersOutgoing(
         'dns_zone_transfers_outgoing',
         name: .literal(leftover),
-        peers: [.literal(leftover)],
+        peers: .literal([.literal(leftover)]),
         zoneId: .literal(zoneId),
       ),
     );
@@ -794,7 +794,7 @@ final class CloudflareLeftoverStack extends Stack {
     add(
       CloudflareLoadBalancer(
         'load_balancer',
-        defaultPools: [.literal(leftover)],
+        defaultPools: .literal([.literal(leftover)]),
         fallbackPool: .literal(leftover),
         name: .literal(leftover),
         zoneId: .literal(zoneId),
@@ -1053,9 +1053,9 @@ final class CloudflareLeftoverStack extends Stack {
         'oauth_client',
         accountId: .literal(accountId),
         clientName: .literal(leftover),
-        grantTypes: [.authorizationCode],
+        grantTypes: .literal([.authorizationCode]),
         redirectUris: .literal([leftover]),
-        responseTypes: [.token],
+        responseTypes: .literal([.token]),
         scopes: .literal([leftover]),
         tokenEndpointAuthMethod: .none,
       ),
@@ -1213,7 +1213,7 @@ final class CloudflareLeftoverStack extends Stack {
         bucketName: .literal(leftover),
         queueId: .literal('00000000000000000000000000000001'),
         rules: [
-          R2BucketEventNotificationRules(actions: [.putobject]),
+          R2BucketEventNotificationRules(actions: .literal([.putObject])),
         ],
       ),
     );
@@ -1531,7 +1531,7 @@ final class CloudflareLeftoverStack extends Stack {
         zoneId: .literal(zoneId),
         selector: TokenValidationRulesSelector(
           exclude: [
-            .new(operationIds: [.literal(leftover)]),
+            .new(operationIds: .literal([.literal(leftover)])),
           ],
         ),
       ),
@@ -2034,10 +2034,10 @@ final class CloudflareLeftoverStack extends Stack {
       CloudflareZeroTrustCwsDeployment(
         'zero_trust_cws_deployment',
         accountId: .literal(accountId),
-        basicAuthCredentialIds: [.literal(leftover)],
+        basicAuthCredentialIds: .literal([.literal(leftover)]),
         defaultMode: .allow,
         name: .literal(leftover),
-        policySetIds: [.literal(leftover)],
+        policySetIds: .literal([.literal(leftover)]),
       ),
     );
 
@@ -2291,7 +2291,7 @@ final class CloudflareLeftoverStack extends Stack {
       CloudflareZeroTrustDlpDataClass(
         'zero_trust_dlp_data_class',
         accountId: .literal(accountId),
-        dataTags: [.literal(leftover)],
+        dataTags: .literal([.literal(leftover)]),
         expression: .literal(leftover),
         name: .literal(leftover),
         sensitivityLevels: [
@@ -2399,7 +2399,7 @@ final class CloudflareLeftoverStack extends Stack {
       CloudflareZeroTrustDlpSensitivityLevelOrder(
         'zero_trust_dlp_sensitivity_level_order',
         accountId: .literal(accountId),
-        levelIds: [.literal(leftover)],
+        levelIds: .literal([.literal(leftover)]),
         sensitivityGroupId: .literal('00000000000000000000000000000001'),
       ),
     );

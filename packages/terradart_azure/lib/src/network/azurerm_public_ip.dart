@@ -37,14 +37,14 @@ extension type const PublicIpDdosProtectionMode._(TfArg<String> _)
     TfArgLiteral('Disabled'),
   );
   static const enabled = PublicIpDdosProtectionMode._(TfArgLiteral('Enabled'));
-  static const virtualnetworkinherited = PublicIpDdosProtectionMode._(
+  static const virtualNetworkInherited = PublicIpDdosProtectionMode._(
     TfArgLiteral('VirtualNetworkInherited'),
   );
 
   static const List<PublicIpDdosProtectionMode> values = [
     disabled,
     enabled,
-    virtualnetworkinherited,
+    virtualNetworkInherited,
   ];
 }
 
@@ -57,24 +57,24 @@ extension type const PublicIpDomainNameLabelScope._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const PublicIpDomainNameLabelScope.arg(TfArg<String> arg) : this._(arg);
 
-  static const noreuse = PublicIpDomainNameLabelScope._(
+  static const noReuse = PublicIpDomainNameLabelScope._(
     TfArgLiteral('NoReuse'),
   );
-  static const resourcegroupreuse = PublicIpDomainNameLabelScope._(
+  static const resourceGroupReuse = PublicIpDomainNameLabelScope._(
     TfArgLiteral('ResourceGroupReuse'),
   );
-  static const subscriptionreuse = PublicIpDomainNameLabelScope._(
+  static const subscriptionReuse = PublicIpDomainNameLabelScope._(
     TfArgLiteral('SubscriptionReuse'),
   );
-  static const tenantreuse = PublicIpDomainNameLabelScope._(
+  static const tenantReuse = PublicIpDomainNameLabelScope._(
     TfArgLiteral('TenantReuse'),
   );
 
   static const List<PublicIpDomainNameLabelScope> values = [
-    noreuse,
-    resourcegroupreuse,
-    subscriptionreuse,
-    tenantreuse,
+    noReuse,
+    resourceGroupReuse,
+    subscriptionReuse,
+    tenantReuse,
   ];
 }
 
@@ -100,9 +100,9 @@ extension type const PublicIpSku._(TfArg<String> _) implements TfArg<String> {
 
   static const basic = PublicIpSku._(TfArgLiteral('Basic'));
   static const standard = PublicIpSku._(TfArgLiteral('Standard'));
-  static const standardv2 = PublicIpSku._(TfArgLiteral('StandardV2'));
+  static const standardV2 = PublicIpSku._(TfArgLiteral('StandardV2'));
 
-  static const List<PublicIpSku> values = [basic, standard, standardv2];
+  static const List<PublicIpSku> values = [basic, standard, standardV2];
 }
 
 /// Public Ip Sku enum for `sku_tier`.

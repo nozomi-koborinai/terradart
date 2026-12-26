@@ -20,13 +20,13 @@ extension type const NetworkManagerNetworkGroupMemberType._(TfArg<String> _)
   static const subnet = NetworkManagerNetworkGroupMemberType._(
     TfArgLiteral('Subnet'),
   );
-  static const virtualnetwork = NetworkManagerNetworkGroupMemberType._(
+  static const virtualNetwork = NetworkManagerNetworkGroupMemberType._(
     TfArgLiteral('VirtualNetwork'),
   );
 
   static const List<NetworkManagerNetworkGroupMemberType> values = [
     subnet,
-    virtualnetwork,
+    virtualNetwork,
   ];
 }
 

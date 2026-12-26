@@ -18,17 +18,17 @@ extension type const BlueprintAssignmentLockMode._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const BlueprintAssignmentLockMode.arg(TfArg<String> arg) : this._(arg);
 
-  static const allresourcesdonotdelete = BlueprintAssignmentLockMode._(
+  static const allResourcesDoNotDelete = BlueprintAssignmentLockMode._(
     TfArgLiteral('AllResourcesDoNotDelete'),
   );
-  static const allresourcesreadonly = BlueprintAssignmentLockMode._(
+  static const allResourcesReadOnly = BlueprintAssignmentLockMode._(
     TfArgLiteral('AllResourcesReadOnly'),
   );
   static const none = BlueprintAssignmentLockMode._(TfArgLiteral('None'));
 
   static const List<BlueprintAssignmentLockMode> values = [
-    allresourcesdonotdelete,
-    allresourcesreadonly,
+    allResourcesDoNotDelete,
+    allResourcesReadOnly,
     none,
   ];
 }

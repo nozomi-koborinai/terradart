@@ -59,163 +59,163 @@ extension type const KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActi
     TfArg<List<String>> whole,
   ) : this._(TfArgAll(whole));
 
-  static const microsoftKeyvaultManagedhsmKeysBackupAction =
+  static const microsoftKeyVaultManagedHsmKeysBackupAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions._(
         TfArgLiteral('Microsoft.KeyVault/managedHsm/keys/backup/action'),
       );
-  static const microsoftKeyvaultManagedhsmKeysCreate =
+  static const microsoftKeyVaultManagedHsmKeysCreate =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions._(
         TfArgLiteral('Microsoft.KeyVault/managedHsm/keys/create'),
       );
-  static const microsoftKeyvaultManagedhsmKeysDecryptAction =
+  static const microsoftKeyVaultManagedHsmKeysDecryptAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions._(
         TfArgLiteral('Microsoft.KeyVault/managedHsm/keys/decrypt/action'),
       );
-  static const microsoftKeyvaultManagedhsmKeysDelete =
+  static const microsoftKeyVaultManagedHsmKeysDelete =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions._(
         TfArgLiteral('Microsoft.KeyVault/managedHsm/keys/delete'),
       );
-  static const microsoftKeyvaultManagedhsmRoleassignmentsDeleteAction =
+  static const microsoftKeyVaultManagedHsmRoleAssignmentsDeleteAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions._(
         TfArgLiteral(
           'Microsoft.KeyVault/managedHsm/roleAssignments/delete/action',
         ),
       );
-  static const microsoftKeyvaultManagedhsmRoledefinitionsDeleteAction =
+  static const microsoftKeyVaultManagedHsmRoleDefinitionsDeleteAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions._(
         TfArgLiteral(
           'Microsoft.KeyVault/managedHsm/roleDefinitions/delete/action',
         ),
       );
-  static const microsoftKeyvaultManagedhsmSecuritydomainDownloadAction =
+  static const microsoftKeyVaultManagedHsmSecuritydomainDownloadAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions._(
         TfArgLiteral(
           'Microsoft.KeyVault/managedHsm/securitydomain/download/action',
         ),
       );
-  static const microsoftKeyvaultManagedhsmSecuritydomainDownloadRead =
+  static const microsoftKeyVaultManagedHsmSecuritydomainDownloadRead =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions._(
         TfArgLiteral(
           'Microsoft.KeyVault/managedHsm/securitydomain/download/read',
         ),
       );
-  static const microsoftKeyvaultManagedhsmKeysEncryptAction =
+  static const microsoftKeyVaultManagedHsmKeysEncryptAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions._(
         TfArgLiteral('Microsoft.KeyVault/managedHsm/keys/encrypt/action'),
       );
-  static const microsoftKeyvaultManagedhsmKeysExportAction =
+  static const microsoftKeyVaultManagedHsmKeysExportAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions._(
         TfArgLiteral('Microsoft.KeyVault/managedHsm/keys/export/action'),
       );
-  static const microsoftKeyvaultManagedhsmRoleassignmentsReadAction =
+  static const microsoftKeyVaultManagedHsmRoleAssignmentsReadAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions._(
         TfArgLiteral(
           'Microsoft.KeyVault/managedHsm/roleAssignments/read/action',
         ),
       );
-  static const microsoftKeyvaultManagedhsmKeysImportAction =
+  static const microsoftKeyVaultManagedHsmKeysImportAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions._(
         TfArgLiteral('Microsoft.KeyVault/managedHsm/keys/import/action'),
       );
-  static const microsoftKeyvaultManagedhsmKeysDeletedkeysDelete =
+  static const microsoftKeyVaultManagedHsmKeysDeletedKeysDelete =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions._(
         TfArgLiteral('Microsoft.KeyVault/managedHsm/keys/deletedKeys/delete'),
       );
-  static const microsoftKeyvaultManagedhsmRngAction =
+  static const microsoftKeyVaultManagedHsmRngAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions._(
         TfArgLiteral('Microsoft.KeyVault/managedHsm/rng/action'),
       );
-  static const microsoftKeyvaultManagedhsmKeysDeletedkeysReadAction =
+  static const microsoftKeyVaultManagedHsmKeysDeletedKeysReadAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions._(
         TfArgLiteral(
           'Microsoft.KeyVault/managedHsm/keys/deletedKeys/read/action',
         ),
       );
-  static const microsoftKeyvaultManagedhsmBackupStatusAction =
+  static const microsoftKeyVaultManagedHsmBackupStatusAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions._(
         TfArgLiteral('Microsoft.KeyVault/managedHsm/backup/status/action'),
       );
-  static const microsoftKeyvaultManagedhsmKeysReadAction =
+  static const microsoftKeyVaultManagedHsmKeysReadAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions._(
         TfArgLiteral('Microsoft.KeyVault/managedHsm/keys/read/action'),
       );
-  static const microsoftKeyvaultManagedhsmRestoreStatusAction =
+  static const microsoftKeyVaultManagedHsmRestoreStatusAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions._(
         TfArgLiteral('Microsoft.KeyVault/managedHsm/restore/status/action'),
       );
-  static const microsoftKeyvaultManagedhsmSecuritydomainUploadRead =
+  static const microsoftKeyVaultManagedHsmSecuritydomainUploadRead =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions._(
         TfArgLiteral(
           'Microsoft.KeyVault/managedHsm/securitydomain/upload/read',
         ),
       );
-  static const microsoftKeyvaultManagedhsmSecuritydomainTransferkeyRead =
+  static const microsoftKeyVaultManagedHsmSecuritydomainTransferkeyRead =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions._(
         TfArgLiteral(
           'Microsoft.KeyVault/managedHsm/securitydomain/transferkey/read',
         ),
       );
-  static const microsoftKeyvaultManagedhsmRoledefinitionsReadAction =
+  static const microsoftKeyVaultManagedHsmRoleDefinitionsReadAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions._(
         TfArgLiteral(
           'Microsoft.KeyVault/managedHsm/roleDefinitions/read/action',
         ),
       );
-  static const microsoftKeyvaultManagedhsmKeysDeletedkeysRecoverAction =
+  static const microsoftKeyVaultManagedHsmKeysDeletedKeysRecoverAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions._(
         TfArgLiteral(
           'Microsoft.KeyVault/managedHsm/keys/deletedKeys/recover/action',
         ),
       );
-  static const microsoftKeyvaultManagedhsmKeysReleaseAction =
+  static const microsoftKeyVaultManagedHsmKeysReleaseAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions._(
         TfArgLiteral('Microsoft.KeyVault/managedHsm/keys/release/action'),
       );
-  static const microsoftKeyvaultManagedhsmKeysRestoreAction =
+  static const microsoftKeyVaultManagedHsmKeysRestoreAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions._(
         TfArgLiteral('Microsoft.KeyVault/managedHsm/keys/restore/action'),
       );
-  static const microsoftKeyvaultManagedhsmKeysSignAction =
+  static const microsoftKeyVaultManagedHsmKeysSignAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions._(
         TfArgLiteral('Microsoft.KeyVault/managedHsm/keys/sign/action'),
       );
-  static const microsoftKeyvaultManagedhsmBackupStartAction =
+  static const microsoftKeyVaultManagedHsmBackupStartAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions._(
         TfArgLiteral('Microsoft.KeyVault/managedHsm/backup/start/action'),
       );
-  static const microsoftKeyvaultManagedhsmRestoreStartAction =
+  static const microsoftKeyVaultManagedHsmRestoreStartAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions._(
         TfArgLiteral('Microsoft.KeyVault/managedHsm/restore/start/action'),
       );
-  static const microsoftKeyvaultManagedhsmKeysUnwrapAction =
+  static const microsoftKeyVaultManagedHsmKeysUnwrapAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions._(
         TfArgLiteral('Microsoft.KeyVault/managedHsm/keys/unwrap/action'),
       );
-  static const microsoftKeyvaultManagedhsmSecuritydomainUploadAction =
+  static const microsoftKeyVaultManagedHsmSecuritydomainUploadAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions._(
         TfArgLiteral(
           'Microsoft.KeyVault/managedHsm/securitydomain/upload/action',
         ),
       );
-  static const microsoftKeyvaultManagedhsmKeysVerifyAction =
+  static const microsoftKeyVaultManagedHsmKeysVerifyAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions._(
         TfArgLiteral('Microsoft.KeyVault/managedHsm/keys/verify/action'),
       );
-  static const microsoftKeyvaultManagedhsmKeysWrapAction =
+  static const microsoftKeyVaultManagedHsmKeysWrapAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions._(
         TfArgLiteral('Microsoft.KeyVault/managedHsm/keys/wrap/action'),
       );
-  static const microsoftKeyvaultManagedhsmKeysWriteAction =
+  static const microsoftKeyVaultManagedHsmKeysWriteAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions._(
         TfArgLiteral('Microsoft.KeyVault/managedHsm/keys/write/action'),
       );
-  static const microsoftKeyvaultManagedhsmRoleassignmentsWriteAction =
+  static const microsoftKeyVaultManagedHsmRoleAssignmentsWriteAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions._(
         TfArgLiteral(
           'Microsoft.KeyVault/managedHsm/roleAssignments/write/action',
         ),
       );
-  static const microsoftKeyvaultManagedhsmRoledefinitionsWriteAction =
+  static const microsoftKeyVaultManagedHsmRoleDefinitionsWriteAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions._(
         TfArgLiteral(
           'Microsoft.KeyVault/managedHsm/roleDefinitions/write/action',
@@ -226,40 +226,40 @@ extension type const KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActi
     KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions
   >
   values = [
-    microsoftKeyvaultManagedhsmKeysBackupAction,
-    microsoftKeyvaultManagedhsmKeysCreate,
-    microsoftKeyvaultManagedhsmKeysDecryptAction,
-    microsoftKeyvaultManagedhsmKeysDelete,
-    microsoftKeyvaultManagedhsmRoleassignmentsDeleteAction,
-    microsoftKeyvaultManagedhsmRoledefinitionsDeleteAction,
-    microsoftKeyvaultManagedhsmSecuritydomainDownloadAction,
-    microsoftKeyvaultManagedhsmSecuritydomainDownloadRead,
-    microsoftKeyvaultManagedhsmKeysEncryptAction,
-    microsoftKeyvaultManagedhsmKeysExportAction,
-    microsoftKeyvaultManagedhsmRoleassignmentsReadAction,
-    microsoftKeyvaultManagedhsmKeysImportAction,
-    microsoftKeyvaultManagedhsmKeysDeletedkeysDelete,
-    microsoftKeyvaultManagedhsmRngAction,
-    microsoftKeyvaultManagedhsmKeysDeletedkeysReadAction,
-    microsoftKeyvaultManagedhsmBackupStatusAction,
-    microsoftKeyvaultManagedhsmKeysReadAction,
-    microsoftKeyvaultManagedhsmRestoreStatusAction,
-    microsoftKeyvaultManagedhsmSecuritydomainUploadRead,
-    microsoftKeyvaultManagedhsmSecuritydomainTransferkeyRead,
-    microsoftKeyvaultManagedhsmRoledefinitionsReadAction,
-    microsoftKeyvaultManagedhsmKeysDeletedkeysRecoverAction,
-    microsoftKeyvaultManagedhsmKeysReleaseAction,
-    microsoftKeyvaultManagedhsmKeysRestoreAction,
-    microsoftKeyvaultManagedhsmKeysSignAction,
-    microsoftKeyvaultManagedhsmBackupStartAction,
-    microsoftKeyvaultManagedhsmRestoreStartAction,
-    microsoftKeyvaultManagedhsmKeysUnwrapAction,
-    microsoftKeyvaultManagedhsmSecuritydomainUploadAction,
-    microsoftKeyvaultManagedhsmKeysVerifyAction,
-    microsoftKeyvaultManagedhsmKeysWrapAction,
-    microsoftKeyvaultManagedhsmKeysWriteAction,
-    microsoftKeyvaultManagedhsmRoleassignmentsWriteAction,
-    microsoftKeyvaultManagedhsmRoledefinitionsWriteAction,
+    microsoftKeyVaultManagedHsmKeysBackupAction,
+    microsoftKeyVaultManagedHsmKeysCreate,
+    microsoftKeyVaultManagedHsmKeysDecryptAction,
+    microsoftKeyVaultManagedHsmKeysDelete,
+    microsoftKeyVaultManagedHsmRoleAssignmentsDeleteAction,
+    microsoftKeyVaultManagedHsmRoleDefinitionsDeleteAction,
+    microsoftKeyVaultManagedHsmSecuritydomainDownloadAction,
+    microsoftKeyVaultManagedHsmSecuritydomainDownloadRead,
+    microsoftKeyVaultManagedHsmKeysEncryptAction,
+    microsoftKeyVaultManagedHsmKeysExportAction,
+    microsoftKeyVaultManagedHsmRoleAssignmentsReadAction,
+    microsoftKeyVaultManagedHsmKeysImportAction,
+    microsoftKeyVaultManagedHsmKeysDeletedKeysDelete,
+    microsoftKeyVaultManagedHsmRngAction,
+    microsoftKeyVaultManagedHsmKeysDeletedKeysReadAction,
+    microsoftKeyVaultManagedHsmBackupStatusAction,
+    microsoftKeyVaultManagedHsmKeysReadAction,
+    microsoftKeyVaultManagedHsmRestoreStatusAction,
+    microsoftKeyVaultManagedHsmSecuritydomainUploadRead,
+    microsoftKeyVaultManagedHsmSecuritydomainTransferkeyRead,
+    microsoftKeyVaultManagedHsmRoleDefinitionsReadAction,
+    microsoftKeyVaultManagedHsmKeysDeletedKeysRecoverAction,
+    microsoftKeyVaultManagedHsmKeysReleaseAction,
+    microsoftKeyVaultManagedHsmKeysRestoreAction,
+    microsoftKeyVaultManagedHsmKeysSignAction,
+    microsoftKeyVaultManagedHsmBackupStartAction,
+    microsoftKeyVaultManagedHsmRestoreStartAction,
+    microsoftKeyVaultManagedHsmKeysUnwrapAction,
+    microsoftKeyVaultManagedHsmSecuritydomainUploadAction,
+    microsoftKeyVaultManagedHsmKeysVerifyAction,
+    microsoftKeyVaultManagedHsmKeysWrapAction,
+    microsoftKeyVaultManagedHsmKeysWriteAction,
+    microsoftKeyVaultManagedHsmRoleAssignmentsWriteAction,
+    microsoftKeyVaultManagedHsmRoleDefinitionsWriteAction,
   ];
 }
 
@@ -281,163 +281,163 @@ extension type const KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataA
     TfArg<List<String>> whole,
   ) : this._(TfArgAll(whole));
 
-  static const microsoftKeyvaultManagedhsmKeysBackupAction =
+  static const microsoftKeyVaultManagedHsmKeysBackupAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions._(
         TfArgLiteral('Microsoft.KeyVault/managedHsm/keys/backup/action'),
       );
-  static const microsoftKeyvaultManagedhsmKeysCreate =
+  static const microsoftKeyVaultManagedHsmKeysCreate =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions._(
         TfArgLiteral('Microsoft.KeyVault/managedHsm/keys/create'),
       );
-  static const microsoftKeyvaultManagedhsmKeysDecryptAction =
+  static const microsoftKeyVaultManagedHsmKeysDecryptAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions._(
         TfArgLiteral('Microsoft.KeyVault/managedHsm/keys/decrypt/action'),
       );
-  static const microsoftKeyvaultManagedhsmKeysDelete =
+  static const microsoftKeyVaultManagedHsmKeysDelete =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions._(
         TfArgLiteral('Microsoft.KeyVault/managedHsm/keys/delete'),
       );
-  static const microsoftKeyvaultManagedhsmRoleassignmentsDeleteAction =
+  static const microsoftKeyVaultManagedHsmRoleAssignmentsDeleteAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions._(
         TfArgLiteral(
           'Microsoft.KeyVault/managedHsm/roleAssignments/delete/action',
         ),
       );
-  static const microsoftKeyvaultManagedhsmRoledefinitionsDeleteAction =
+  static const microsoftKeyVaultManagedHsmRoleDefinitionsDeleteAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions._(
         TfArgLiteral(
           'Microsoft.KeyVault/managedHsm/roleDefinitions/delete/action',
         ),
       );
-  static const microsoftKeyvaultManagedhsmSecuritydomainDownloadAction =
+  static const microsoftKeyVaultManagedHsmSecuritydomainDownloadAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions._(
         TfArgLiteral(
           'Microsoft.KeyVault/managedHsm/securitydomain/download/action',
         ),
       );
-  static const microsoftKeyvaultManagedhsmSecuritydomainDownloadRead =
+  static const microsoftKeyVaultManagedHsmSecuritydomainDownloadRead =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions._(
         TfArgLiteral(
           'Microsoft.KeyVault/managedHsm/securitydomain/download/read',
         ),
       );
-  static const microsoftKeyvaultManagedhsmKeysEncryptAction =
+  static const microsoftKeyVaultManagedHsmKeysEncryptAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions._(
         TfArgLiteral('Microsoft.KeyVault/managedHsm/keys/encrypt/action'),
       );
-  static const microsoftKeyvaultManagedhsmKeysExportAction =
+  static const microsoftKeyVaultManagedHsmKeysExportAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions._(
         TfArgLiteral('Microsoft.KeyVault/managedHsm/keys/export/action'),
       );
-  static const microsoftKeyvaultManagedhsmRoleassignmentsReadAction =
+  static const microsoftKeyVaultManagedHsmRoleAssignmentsReadAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions._(
         TfArgLiteral(
           'Microsoft.KeyVault/managedHsm/roleAssignments/read/action',
         ),
       );
-  static const microsoftKeyvaultManagedhsmKeysImportAction =
+  static const microsoftKeyVaultManagedHsmKeysImportAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions._(
         TfArgLiteral('Microsoft.KeyVault/managedHsm/keys/import/action'),
       );
-  static const microsoftKeyvaultManagedhsmKeysDeletedkeysDelete =
+  static const microsoftKeyVaultManagedHsmKeysDeletedKeysDelete =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions._(
         TfArgLiteral('Microsoft.KeyVault/managedHsm/keys/deletedKeys/delete'),
       );
-  static const microsoftKeyvaultManagedhsmRngAction =
+  static const microsoftKeyVaultManagedHsmRngAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions._(
         TfArgLiteral('Microsoft.KeyVault/managedHsm/rng/action'),
       );
-  static const microsoftKeyvaultManagedhsmKeysDeletedkeysReadAction =
+  static const microsoftKeyVaultManagedHsmKeysDeletedKeysReadAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions._(
         TfArgLiteral(
           'Microsoft.KeyVault/managedHsm/keys/deletedKeys/read/action',
         ),
       );
-  static const microsoftKeyvaultManagedhsmBackupStatusAction =
+  static const microsoftKeyVaultManagedHsmBackupStatusAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions._(
         TfArgLiteral('Microsoft.KeyVault/managedHsm/backup/status/action'),
       );
-  static const microsoftKeyvaultManagedhsmKeysReadAction =
+  static const microsoftKeyVaultManagedHsmKeysReadAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions._(
         TfArgLiteral('Microsoft.KeyVault/managedHsm/keys/read/action'),
       );
-  static const microsoftKeyvaultManagedhsmRestoreStatusAction =
+  static const microsoftKeyVaultManagedHsmRestoreStatusAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions._(
         TfArgLiteral('Microsoft.KeyVault/managedHsm/restore/status/action'),
       );
-  static const microsoftKeyvaultManagedhsmSecuritydomainUploadRead =
+  static const microsoftKeyVaultManagedHsmSecuritydomainUploadRead =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions._(
         TfArgLiteral(
           'Microsoft.KeyVault/managedHsm/securitydomain/upload/read',
         ),
       );
-  static const microsoftKeyvaultManagedhsmSecuritydomainTransferkeyRead =
+  static const microsoftKeyVaultManagedHsmSecuritydomainTransferkeyRead =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions._(
         TfArgLiteral(
           'Microsoft.KeyVault/managedHsm/securitydomain/transferkey/read',
         ),
       );
-  static const microsoftKeyvaultManagedhsmRoledefinitionsReadAction =
+  static const microsoftKeyVaultManagedHsmRoleDefinitionsReadAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions._(
         TfArgLiteral(
           'Microsoft.KeyVault/managedHsm/roleDefinitions/read/action',
         ),
       );
-  static const microsoftKeyvaultManagedhsmKeysDeletedkeysRecoverAction =
+  static const microsoftKeyVaultManagedHsmKeysDeletedKeysRecoverAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions._(
         TfArgLiteral(
           'Microsoft.KeyVault/managedHsm/keys/deletedKeys/recover/action',
         ),
       );
-  static const microsoftKeyvaultManagedhsmKeysReleaseAction =
+  static const microsoftKeyVaultManagedHsmKeysReleaseAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions._(
         TfArgLiteral('Microsoft.KeyVault/managedHsm/keys/release/action'),
       );
-  static const microsoftKeyvaultManagedhsmKeysRestoreAction =
+  static const microsoftKeyVaultManagedHsmKeysRestoreAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions._(
         TfArgLiteral('Microsoft.KeyVault/managedHsm/keys/restore/action'),
       );
-  static const microsoftKeyvaultManagedhsmKeysSignAction =
+  static const microsoftKeyVaultManagedHsmKeysSignAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions._(
         TfArgLiteral('Microsoft.KeyVault/managedHsm/keys/sign/action'),
       );
-  static const microsoftKeyvaultManagedhsmBackupStartAction =
+  static const microsoftKeyVaultManagedHsmBackupStartAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions._(
         TfArgLiteral('Microsoft.KeyVault/managedHsm/backup/start/action'),
       );
-  static const microsoftKeyvaultManagedhsmRestoreStartAction =
+  static const microsoftKeyVaultManagedHsmRestoreStartAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions._(
         TfArgLiteral('Microsoft.KeyVault/managedHsm/restore/start/action'),
       );
-  static const microsoftKeyvaultManagedhsmKeysUnwrapAction =
+  static const microsoftKeyVaultManagedHsmKeysUnwrapAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions._(
         TfArgLiteral('Microsoft.KeyVault/managedHsm/keys/unwrap/action'),
       );
-  static const microsoftKeyvaultManagedhsmSecuritydomainUploadAction =
+  static const microsoftKeyVaultManagedHsmSecuritydomainUploadAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions._(
         TfArgLiteral(
           'Microsoft.KeyVault/managedHsm/securitydomain/upload/action',
         ),
       );
-  static const microsoftKeyvaultManagedhsmKeysVerifyAction =
+  static const microsoftKeyVaultManagedHsmKeysVerifyAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions._(
         TfArgLiteral('Microsoft.KeyVault/managedHsm/keys/verify/action'),
       );
-  static const microsoftKeyvaultManagedhsmKeysWrapAction =
+  static const microsoftKeyVaultManagedHsmKeysWrapAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions._(
         TfArgLiteral('Microsoft.KeyVault/managedHsm/keys/wrap/action'),
       );
-  static const microsoftKeyvaultManagedhsmKeysWriteAction =
+  static const microsoftKeyVaultManagedHsmKeysWriteAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions._(
         TfArgLiteral('Microsoft.KeyVault/managedHsm/keys/write/action'),
       );
-  static const microsoftKeyvaultManagedhsmRoleassignmentsWriteAction =
+  static const microsoftKeyVaultManagedHsmRoleAssignmentsWriteAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions._(
         TfArgLiteral(
           'Microsoft.KeyVault/managedHsm/roleAssignments/write/action',
         ),
       );
-  static const microsoftKeyvaultManagedhsmRoledefinitionsWriteAction =
+  static const microsoftKeyVaultManagedHsmRoleDefinitionsWriteAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions._(
         TfArgLiteral(
           'Microsoft.KeyVault/managedHsm/roleDefinitions/write/action',
@@ -448,40 +448,40 @@ extension type const KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataA
     KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions
   >
   values = [
-    microsoftKeyvaultManagedhsmKeysBackupAction,
-    microsoftKeyvaultManagedhsmKeysCreate,
-    microsoftKeyvaultManagedhsmKeysDecryptAction,
-    microsoftKeyvaultManagedhsmKeysDelete,
-    microsoftKeyvaultManagedhsmRoleassignmentsDeleteAction,
-    microsoftKeyvaultManagedhsmRoledefinitionsDeleteAction,
-    microsoftKeyvaultManagedhsmSecuritydomainDownloadAction,
-    microsoftKeyvaultManagedhsmSecuritydomainDownloadRead,
-    microsoftKeyvaultManagedhsmKeysEncryptAction,
-    microsoftKeyvaultManagedhsmKeysExportAction,
-    microsoftKeyvaultManagedhsmRoleassignmentsReadAction,
-    microsoftKeyvaultManagedhsmKeysImportAction,
-    microsoftKeyvaultManagedhsmKeysDeletedkeysDelete,
-    microsoftKeyvaultManagedhsmRngAction,
-    microsoftKeyvaultManagedhsmKeysDeletedkeysReadAction,
-    microsoftKeyvaultManagedhsmBackupStatusAction,
-    microsoftKeyvaultManagedhsmKeysReadAction,
-    microsoftKeyvaultManagedhsmRestoreStatusAction,
-    microsoftKeyvaultManagedhsmSecuritydomainUploadRead,
-    microsoftKeyvaultManagedhsmSecuritydomainTransferkeyRead,
-    microsoftKeyvaultManagedhsmRoledefinitionsReadAction,
-    microsoftKeyvaultManagedhsmKeysDeletedkeysRecoverAction,
-    microsoftKeyvaultManagedhsmKeysReleaseAction,
-    microsoftKeyvaultManagedhsmKeysRestoreAction,
-    microsoftKeyvaultManagedhsmKeysSignAction,
-    microsoftKeyvaultManagedhsmBackupStartAction,
-    microsoftKeyvaultManagedhsmRestoreStartAction,
-    microsoftKeyvaultManagedhsmKeysUnwrapAction,
-    microsoftKeyvaultManagedhsmSecuritydomainUploadAction,
-    microsoftKeyvaultManagedhsmKeysVerifyAction,
-    microsoftKeyvaultManagedhsmKeysWrapAction,
-    microsoftKeyvaultManagedhsmKeysWriteAction,
-    microsoftKeyvaultManagedhsmRoleassignmentsWriteAction,
-    microsoftKeyvaultManagedhsmRoledefinitionsWriteAction,
+    microsoftKeyVaultManagedHsmKeysBackupAction,
+    microsoftKeyVaultManagedHsmKeysCreate,
+    microsoftKeyVaultManagedHsmKeysDecryptAction,
+    microsoftKeyVaultManagedHsmKeysDelete,
+    microsoftKeyVaultManagedHsmRoleAssignmentsDeleteAction,
+    microsoftKeyVaultManagedHsmRoleDefinitionsDeleteAction,
+    microsoftKeyVaultManagedHsmSecuritydomainDownloadAction,
+    microsoftKeyVaultManagedHsmSecuritydomainDownloadRead,
+    microsoftKeyVaultManagedHsmKeysEncryptAction,
+    microsoftKeyVaultManagedHsmKeysExportAction,
+    microsoftKeyVaultManagedHsmRoleAssignmentsReadAction,
+    microsoftKeyVaultManagedHsmKeysImportAction,
+    microsoftKeyVaultManagedHsmKeysDeletedKeysDelete,
+    microsoftKeyVaultManagedHsmRngAction,
+    microsoftKeyVaultManagedHsmKeysDeletedKeysReadAction,
+    microsoftKeyVaultManagedHsmBackupStatusAction,
+    microsoftKeyVaultManagedHsmKeysReadAction,
+    microsoftKeyVaultManagedHsmRestoreStatusAction,
+    microsoftKeyVaultManagedHsmSecuritydomainUploadRead,
+    microsoftKeyVaultManagedHsmSecuritydomainTransferkeyRead,
+    microsoftKeyVaultManagedHsmRoleDefinitionsReadAction,
+    microsoftKeyVaultManagedHsmKeysDeletedKeysRecoverAction,
+    microsoftKeyVaultManagedHsmKeysReleaseAction,
+    microsoftKeyVaultManagedHsmKeysRestoreAction,
+    microsoftKeyVaultManagedHsmKeysSignAction,
+    microsoftKeyVaultManagedHsmBackupStartAction,
+    microsoftKeyVaultManagedHsmRestoreStartAction,
+    microsoftKeyVaultManagedHsmKeysUnwrapAction,
+    microsoftKeyVaultManagedHsmSecuritydomainUploadAction,
+    microsoftKeyVaultManagedHsmKeysVerifyAction,
+    microsoftKeyVaultManagedHsmKeysWrapAction,
+    microsoftKeyVaultManagedHsmKeysWriteAction,
+    microsoftKeyVaultManagedHsmRoleAssignmentsWriteAction,
+    microsoftKeyVaultManagedHsmRoleDefinitionsWriteAction,
   ];
 }
 

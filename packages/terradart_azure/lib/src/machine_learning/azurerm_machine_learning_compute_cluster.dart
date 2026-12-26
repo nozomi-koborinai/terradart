@@ -27,13 +27,13 @@ extension type const MachineLearningComputeClusterVmPriority._(TfArg<String> _)
   static const dedicated = MachineLearningComputeClusterVmPriority._(
     TfArgLiteral('Dedicated'),
   );
-  static const lowpriority = MachineLearningComputeClusterVmPriority._(
+  static const lowPriority = MachineLearningComputeClusterVmPriority._(
     TfArgLiteral('LowPriority'),
   );
 
   static const List<MachineLearningComputeClusterVmPriority> values = [
     dedicated,
-    lowpriority,
+    lowPriority,
   ];
 }
 

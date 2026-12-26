@@ -54,10 +54,10 @@ extension type const LoadTestType._(TfArg<String> _) implements TfArg<String> {
   LoadTestType.expression(String template) : this._(TfArg.expression(template));
   const LoadTestType.arg(TfArg<String> arg) : this._(arg);
 
-  static const systemassigned = LoadTestType._(TfArgLiteral('SystemAssigned'));
-  static const userassigned = LoadTestType._(TfArgLiteral('UserAssigned'));
+  static const systemAssigned = LoadTestType._(TfArgLiteral('SystemAssigned'));
+  static const userAssigned = LoadTestType._(TfArgLiteral('UserAssigned'));
 
-  static const List<LoadTestType> values = [systemassigned, userassigned];
+  static const List<LoadTestType> values = [systemAssigned, userAssigned];
 }
 
 /// Typed helper for the `identity` block of

@@ -70,13 +70,13 @@ extension type const SignalrServiceNetworkAclAllowedRequestTypes._(
   SignalrServiceNetworkAclAllowedRequestTypes.allOf(TfArg<List<String>> whole)
     : this._(TfArgAll(whole));
 
-  static const clientconnection = SignalrServiceNetworkAclAllowedRequestTypes._(
+  static const clientConnection = SignalrServiceNetworkAclAllowedRequestTypes._(
     TfArgLiteral('ClientConnection'),
   );
   static const restapi = SignalrServiceNetworkAclAllowedRequestTypes._(
     TfArgLiteral('RESTAPI'),
   );
-  static const serverconnection = SignalrServiceNetworkAclAllowedRequestTypes._(
+  static const serverConnection = SignalrServiceNetworkAclAllowedRequestTypes._(
     TfArgLiteral('ServerConnection'),
   );
   static const trace = SignalrServiceNetworkAclAllowedRequestTypes._(
@@ -84,9 +84,9 @@ extension type const SignalrServiceNetworkAclAllowedRequestTypes._(
   );
 
   static const List<SignalrServiceNetworkAclAllowedRequestTypes> values = [
-    clientconnection,
+    clientConnection,
     restapi,
-    serverconnection,
+    serverConnection,
     trace,
   ];
 }
@@ -105,13 +105,13 @@ extension type const SignalrServiceNetworkAclDeniedRequestTypes._(
   SignalrServiceNetworkAclDeniedRequestTypes.allOf(TfArg<List<String>> whole)
     : this._(TfArgAll(whole));
 
-  static const clientconnection = SignalrServiceNetworkAclDeniedRequestTypes._(
+  static const clientConnection = SignalrServiceNetworkAclDeniedRequestTypes._(
     TfArgLiteral('ClientConnection'),
   );
   static const restapi = SignalrServiceNetworkAclDeniedRequestTypes._(
     TfArgLiteral('RESTAPI'),
   );
-  static const serverconnection = SignalrServiceNetworkAclDeniedRequestTypes._(
+  static const serverConnection = SignalrServiceNetworkAclDeniedRequestTypes._(
     TfArgLiteral('ServerConnection'),
   );
   static const trace = SignalrServiceNetworkAclDeniedRequestTypes._(
@@ -119,9 +119,9 @@ extension type const SignalrServiceNetworkAclDeniedRequestTypes._(
   );
 
   static const List<SignalrServiceNetworkAclDeniedRequestTypes> values = [
-    clientconnection,
+    clientConnection,
     restapi,
-    serverconnection,
+    serverConnection,
     trace,
   ];
 }

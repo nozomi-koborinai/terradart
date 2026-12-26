@@ -23,16 +23,16 @@ extension type const EventgridDomainDataResidencyBoundary._(TfArg<String> _)
   const EventgridDomainDataResidencyBoundary.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const withingeopair = EventgridDomainDataResidencyBoundary._(
+  static const withinGeopair = EventgridDomainDataResidencyBoundary._(
     TfArgLiteral('WithinGeopair'),
   );
-  static const withinregion = EventgridDomainDataResidencyBoundary._(
+  static const withinRegion = EventgridDomainDataResidencyBoundary._(
     TfArgLiteral('WithinRegion'),
   );
 
   static const List<EventgridDomainDataResidencyBoundary> values = [
-    withingeopair,
-    withinregion,
+    withinGeopair,
+    withinRegion,
   ];
 }
 
@@ -45,20 +45,20 @@ extension type const EventgridDomainInputSchema._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const EventgridDomainInputSchema.arg(TfArg<String> arg) : this._(arg);
 
-  static const cloudeventschemav10 = EventgridDomainInputSchema._(
+  static const cloudEventSchemaV10 = EventgridDomainInputSchema._(
     TfArgLiteral('CloudEventSchemaV1_0'),
   );
-  static const customeventschema = EventgridDomainInputSchema._(
+  static const customEventSchema = EventgridDomainInputSchema._(
     TfArgLiteral('CustomEventSchema'),
   );
-  static const eventgridschema = EventgridDomainInputSchema._(
+  static const eventGridSchema = EventgridDomainInputSchema._(
     TfArgLiteral('EventGridSchema'),
   );
 
   static const List<EventgridDomainInputSchema> values = [
-    cloudeventschemav10,
-    customeventschema,
-    eventgridschema,
+    cloudEventSchemaV10,
+    customEventSchema,
+    eventGridSchema,
   ];
 }
 

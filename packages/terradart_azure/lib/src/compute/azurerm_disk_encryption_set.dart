@@ -19,23 +19,23 @@ extension type const DiskEncryptionSetEncryptionType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const DiskEncryptionSetEncryptionType.arg(TfArg<String> arg) : this._(arg);
 
-  static const confidentialvmencryptedwithcustomerkey =
+  static const confidentialVmEncryptedWithCustomerKey =
       DiskEncryptionSetEncryptionType._(
         TfArgLiteral('ConfidentialVmEncryptedWithCustomerKey'),
       );
-  static const encryptionatrestwithcustomerkey =
+  static const encryptionAtRestWithCustomerKey =
       DiskEncryptionSetEncryptionType._(
         TfArgLiteral('EncryptionAtRestWithCustomerKey'),
       );
-  static const encryptionatrestwithplatformandcustomerkeys =
+  static const encryptionAtRestWithPlatformAndCustomerKeys =
       DiskEncryptionSetEncryptionType._(
         TfArgLiteral('EncryptionAtRestWithPlatformAndCustomerKeys'),
       );
 
   static const List<DiskEncryptionSetEncryptionType> values = [
-    confidentialvmencryptedwithcustomerkey,
-    encryptionatrestwithcustomerkey,
-    encryptionatrestwithplatformandcustomerkeys,
+    confidentialVmEncryptedWithCustomerKey,
+    encryptionAtRestWithCustomerKey,
+    encryptionAtRestWithPlatformAndCustomerKeys,
   ];
 }
 

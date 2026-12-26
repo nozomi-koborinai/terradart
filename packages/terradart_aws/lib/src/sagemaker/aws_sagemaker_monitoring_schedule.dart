@@ -58,25 +58,25 @@ extension type const SagemakerMonitoringScheduleMonitoringType._(
   const SagemakerMonitoringScheduleMonitoringType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const dataquality = SagemakerMonitoringScheduleMonitoringType._(
+  static const dataQuality = SagemakerMonitoringScheduleMonitoringType._(
     TfArgLiteral('DataQuality'),
   );
-  static const modelquality = SagemakerMonitoringScheduleMonitoringType._(
+  static const modelQuality = SagemakerMonitoringScheduleMonitoringType._(
     TfArgLiteral('ModelQuality'),
   );
-  static const modelbias = SagemakerMonitoringScheduleMonitoringType._(
+  static const modelBias = SagemakerMonitoringScheduleMonitoringType._(
     TfArgLiteral('ModelBias'),
   );
-  static const modelexplainability =
+  static const modelExplainability =
       SagemakerMonitoringScheduleMonitoringType._(
         TfArgLiteral('ModelExplainability'),
       );
 
   static const List<SagemakerMonitoringScheduleMonitoringType> values = [
-    dataquality,
-    modelquality,
-    modelbias,
-    modelexplainability,
+    dataQuality,
+    modelQuality,
+    modelBias,
+    modelExplainability,
   ];
 }
 
@@ -306,17 +306,17 @@ extension type const SagemakerMonitoringScheduleS3DataDistributionType._(
   const SagemakerMonitoringScheduleS3DataDistributionType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const fullyreplicated =
+  static const fullyReplicated =
       SagemakerMonitoringScheduleS3DataDistributionType._(
         TfArgLiteral('FullyReplicated'),
       );
-  static const shardedbys3key =
+  static const shardedByS3key =
       SagemakerMonitoringScheduleS3DataDistributionType._(
         TfArgLiteral('ShardedByS3Key'),
       );
 
   static const List<SagemakerMonitoringScheduleS3DataDistributionType> values =
-      [fullyreplicated, shardedbys3key];
+      [fullyReplicated, shardedByS3key];
 }
 
 /// `s3_input_mode` — derived from the provider schema description.
@@ -510,13 +510,13 @@ extension type const SagemakerMonitoringScheduleS3UploadMode._(TfArg<String> _)
   static const continuous = SagemakerMonitoringScheduleS3UploadMode._(
     TfArgLiteral('Continuous'),
   );
-  static const endofjob = SagemakerMonitoringScheduleS3UploadMode._(
+  static const endOfJob = SagemakerMonitoringScheduleS3UploadMode._(
     TfArgLiteral('EndOfJob'),
   );
 
   static const List<SagemakerMonitoringScheduleS3UploadMode> values = [
     continuous,
-    endofjob,
+    endOfJob,
   ];
 }
 

@@ -252,16 +252,16 @@ extension type const StorageManagementPolicyBlobTypes._(TfArg<String> _)
   StorageManagementPolicyBlobTypes.allOf(TfArg<List<String>> whole)
     : this._(TfArgAll(whole));
 
-  static const blockblob = StorageManagementPolicyBlobTypes._(
+  static const blockBlob = StorageManagementPolicyBlobTypes._(
     TfArgLiteral('blockBlob'),
   );
-  static const appendblob = StorageManagementPolicyBlobTypes._(
+  static const appendBlob = StorageManagementPolicyBlobTypes._(
     TfArgLiteral('appendBlob'),
   );
 
   static const List<StorageManagementPolicyBlobTypes> values = [
-    blockblob,
-    appendblob,
+    blockBlob,
+    appendBlob,
   ];
 }
 

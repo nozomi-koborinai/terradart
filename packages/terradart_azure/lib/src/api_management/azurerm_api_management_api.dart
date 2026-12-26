@@ -325,7 +325,7 @@ extension type const ApiManagementApiBearerTokenSendingMethods._(
   ApiManagementApiBearerTokenSendingMethods.allOf(TfArg<List<String>> whole)
     : this._(TfArgAll(whole));
 
-  static const authorizationheader =
+  static const authorizationHeader =
       ApiManagementApiBearerTokenSendingMethods._(
         TfArgLiteral('authorizationHeader'),
       );
@@ -334,7 +334,7 @@ extension type const ApiManagementApiBearerTokenSendingMethods._(
   );
 
   static const List<ApiManagementApiBearerTokenSendingMethods> values = [
-    authorizationheader,
+    authorizationHeader,
     query,
   ];
 }

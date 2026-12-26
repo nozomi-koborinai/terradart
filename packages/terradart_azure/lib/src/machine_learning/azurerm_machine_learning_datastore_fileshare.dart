@@ -29,11 +29,11 @@ extension type const MachineLearningDatastoreFileshareServiceDataIdentity._(
   static const none = MachineLearningDatastoreFileshareServiceDataIdentity._(
     TfArgLiteral('None'),
   );
-  static const workspacesystemassignedidentity =
+  static const workspaceSystemAssignedIdentity =
       MachineLearningDatastoreFileshareServiceDataIdentity._(
         TfArgLiteral('WorkspaceSystemAssignedIdentity'),
       );
-  static const workspaceuserassignedidentity =
+  static const workspaceUserAssignedIdentity =
       MachineLearningDatastoreFileshareServiceDataIdentity._(
         TfArgLiteral('WorkspaceUserAssignedIdentity'),
       );
@@ -41,8 +41,8 @@ extension type const MachineLearningDatastoreFileshareServiceDataIdentity._(
   static const List<MachineLearningDatastoreFileshareServiceDataIdentity>
   values = [
     none,
-    workspacesystemassignedidentity,
-    workspaceuserassignedidentity,
+    workspaceSystemAssignedIdentity,
+    workspaceUserAssignedIdentity,
   ];
 }
 

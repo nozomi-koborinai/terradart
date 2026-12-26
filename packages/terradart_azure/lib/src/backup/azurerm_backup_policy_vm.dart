@@ -19,12 +19,12 @@ extension type const BackupPolicyVmConsistencyType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const BackupPolicyVmConsistencyType.arg(TfArg<String> arg) : this._(arg);
 
-  static const onlycrashconsistent = BackupPolicyVmConsistencyType._(
+  static const onlyCrashConsistent = BackupPolicyVmConsistencyType._(
     TfArgLiteral('OnlyCrashConsistent'),
   );
 
   static const List<BackupPolicyVmConsistencyType> values = [
-    onlycrashconsistent,
+    onlyCrashConsistent,
   ];
 }
 
@@ -302,12 +302,12 @@ extension type const BackupPolicyVmMode._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const BackupPolicyVmMode.arg(TfArg<String> arg) : this._(arg);
 
-  static const tierafter = BackupPolicyVmMode._(TfArgLiteral('TierAfter'));
-  static const tierrecommended = BackupPolicyVmMode._(
+  static const tierAfter = BackupPolicyVmMode._(TfArgLiteral('TierAfter'));
+  static const tierRecommended = BackupPolicyVmMode._(
     TfArgLiteral('TierRecommended'),
   );
 
-  static const List<BackupPolicyVmMode> values = [tierafter, tierrecommended];
+  static const List<BackupPolicyVmMode> values = [tierAfter, tierRecommended];
 }
 
 /// Factory wrapper for `azurerm_backup_policy_vm`.

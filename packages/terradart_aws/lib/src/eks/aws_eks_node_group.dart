@@ -483,12 +483,12 @@ extension type const EksNodeGroupRepairAction._(TfArg<String> _)
 
   static const replace = EksNodeGroupRepairAction._(TfArgLiteral('Replace'));
   static const reboot = EksNodeGroupRepairAction._(TfArgLiteral('Reboot'));
-  static const noaction = EksNodeGroupRepairAction._(TfArgLiteral('NoAction'));
+  static const noAction = EksNodeGroupRepairAction._(TfArgLiteral('NoAction'));
 
   static const List<EksNodeGroupRepairAction> values = [
     replace,
     reboot,
-    noaction,
+    noAction,
   ];
 }
 

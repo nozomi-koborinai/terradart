@@ -23,13 +23,13 @@ extension type const AppfabricAppAuthorizationAuthType._(TfArg<String> _)
   static const oauth2 = AppfabricAppAuthorizationAuthType._(
     TfArgLiteral('oauth2'),
   );
-  static const apikey = AppfabricAppAuthorizationAuthType._(
+  static const apiKey = AppfabricAppAuthorizationAuthType._(
     TfArgLiteral('apiKey'),
   );
 
   static const List<AppfabricAppAuthorizationAuthType> values = [
     oauth2,
-    apikey,
+    apiKey,
   ];
 }
 

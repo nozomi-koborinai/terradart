@@ -34,39 +34,39 @@ extension type const KinesisStreamShardLevelMetrics._(TfArg<String> _)
   KinesisStreamShardLevelMetrics.allOf(TfArg<List<String>> whole)
     : this._(TfArgAll(whole));
 
-  static const incomingbytes = KinesisStreamShardLevelMetrics._(
+  static const incomingBytes = KinesisStreamShardLevelMetrics._(
     TfArgLiteral('IncomingBytes'),
   );
-  static const incomingrecords = KinesisStreamShardLevelMetrics._(
+  static const incomingRecords = KinesisStreamShardLevelMetrics._(
     TfArgLiteral('IncomingRecords'),
   );
-  static const outgoingbytes = KinesisStreamShardLevelMetrics._(
+  static const outgoingBytes = KinesisStreamShardLevelMetrics._(
     TfArgLiteral('OutgoingBytes'),
   );
-  static const outgoingrecords = KinesisStreamShardLevelMetrics._(
+  static const outgoingRecords = KinesisStreamShardLevelMetrics._(
     TfArgLiteral('OutgoingRecords'),
   );
-  static const writeprovisionedthroughputexceeded =
+  static const writeProvisionedThroughputExceeded =
       KinesisStreamShardLevelMetrics._(
         TfArgLiteral('WriteProvisionedThroughputExceeded'),
       );
-  static const readprovisionedthroughputexceeded =
+  static const readProvisionedThroughputExceeded =
       KinesisStreamShardLevelMetrics._(
         TfArgLiteral('ReadProvisionedThroughputExceeded'),
       );
-  static const iteratoragemilliseconds = KinesisStreamShardLevelMetrics._(
+  static const iteratorAgeMilliseconds = KinesisStreamShardLevelMetrics._(
     TfArgLiteral('IteratorAgeMilliseconds'),
   );
   static const all = KinesisStreamShardLevelMetrics._(TfArgLiteral('ALL'));
 
   static const List<KinesisStreamShardLevelMetrics> values = [
-    incomingbytes,
-    incomingrecords,
-    outgoingbytes,
-    outgoingrecords,
-    writeprovisionedthroughputexceeded,
-    readprovisionedthroughputexceeded,
-    iteratoragemilliseconds,
+    incomingBytes,
+    incomingRecords,
+    outgoingBytes,
+    outgoingRecords,
+    writeProvisionedThroughputExceeded,
+    readProvisionedThroughputExceeded,
+    iteratorAgeMilliseconds,
     all,
   ];
 }

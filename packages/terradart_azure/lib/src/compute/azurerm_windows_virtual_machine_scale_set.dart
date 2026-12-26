@@ -353,16 +353,16 @@ extension type const WindowsVirtualMachineScaleSetSetting._(TfArg<String> _)
   const WindowsVirtualMachineScaleSetSetting.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const autologon = WindowsVirtualMachineScaleSetSetting._(
+  static const autoLogon = WindowsVirtualMachineScaleSetSetting._(
     TfArgLiteral('AutoLogon'),
   );
-  static const firstlogoncommands = WindowsVirtualMachineScaleSetSetting._(
+  static const firstLogonCommands = WindowsVirtualMachineScaleSetSetting._(
     TfArgLiteral('FirstLogonCommands'),
   );
 
   static const List<WindowsVirtualMachineScaleSetSetting> values = [
-    autologon,
-    firstlogoncommands,
+    autoLogon,
+    firstLogonCommands,
   ];
 }
 
@@ -519,17 +519,17 @@ extension type const WindowsVirtualMachineScaleSetCaching._(TfArg<String> _)
   static const none = WindowsVirtualMachineScaleSetCaching._(
     TfArgLiteral('None'),
   );
-  static const readonly = WindowsVirtualMachineScaleSetCaching._(
+  static const readOnly = WindowsVirtualMachineScaleSetCaching._(
     TfArgLiteral('ReadOnly'),
   );
-  static const readwrite = WindowsVirtualMachineScaleSetCaching._(
+  static const readWrite = WindowsVirtualMachineScaleSetCaching._(
     TfArgLiteral('ReadWrite'),
   );
 
   static const List<WindowsVirtualMachineScaleSetCaching> values = [
     none,
-    readonly,
-    readwrite,
+    readOnly,
+    readWrite,
   ];
 }
 
@@ -548,13 +548,13 @@ extension type const WindowsVirtualMachineScaleSetCreateOption._(
   static const empty = WindowsVirtualMachineScaleSetCreateOption._(
     TfArgLiteral('Empty'),
   );
-  static const fromimage = WindowsVirtualMachineScaleSetCreateOption._(
+  static const fromImage = WindowsVirtualMachineScaleSetCreateOption._(
     TfArgLiteral('FromImage'),
   );
 
   static const List<WindowsVirtualMachineScaleSetCreateOption> values = [
     empty,
-    fromimage,
+    fromImage,
   ];
 }
 
@@ -576,7 +576,7 @@ extension type const WindowsVirtualMachineScaleSetDataDiskStorageAccountType._(
       WindowsVirtualMachineScaleSetDataDiskStorageAccountType._(
         TfArgLiteral('Premium_LRS'),
       );
-  static const premiumv2Lrs =
+  static const premiumV2Lrs =
       WindowsVirtualMachineScaleSetDataDiskStorageAccountType._(
         TfArgLiteral('PremiumV2_LRS'),
       );
@@ -588,15 +588,15 @@ extension type const WindowsVirtualMachineScaleSetDataDiskStorageAccountType._(
       WindowsVirtualMachineScaleSetDataDiskStorageAccountType._(
         TfArgLiteral('Standard_LRS'),
       );
-  static const standardssdLrs =
+  static const standardSsdLrs =
       WindowsVirtualMachineScaleSetDataDiskStorageAccountType._(
         TfArgLiteral('StandardSSD_LRS'),
       );
-  static const standardssdZrs =
+  static const standardSsdZrs =
       WindowsVirtualMachineScaleSetDataDiskStorageAccountType._(
         TfArgLiteral('StandardSSD_ZRS'),
       );
-  static const ultrassdLrs =
+  static const ultraSsdLrs =
       WindowsVirtualMachineScaleSetDataDiskStorageAccountType._(
         TfArgLiteral('UltraSSD_LRS'),
       );
@@ -604,12 +604,12 @@ extension type const WindowsVirtualMachineScaleSetDataDiskStorageAccountType._(
   static const List<WindowsVirtualMachineScaleSetDataDiskStorageAccountType>
   values = [
     premiumLrs,
-    premiumv2Lrs,
+    premiumV2Lrs,
     premiumZrs,
     standardLrs,
-    standardssdLrs,
-    standardssdZrs,
-    ultrassdLrs,
+    standardSsdLrs,
+    standardSsdZrs,
+    ultraSsdLrs,
   ];
 }
 
@@ -863,7 +863,7 @@ extension type const WindowsVirtualMachineScaleSetAuxiliaryMode._(
   const WindowsVirtualMachineScaleSetAuxiliaryMode.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const acceleratedconnections =
+  static const acceleratedConnections =
       WindowsVirtualMachineScaleSetAuxiliaryMode._(
         TfArgLiteral('AcceleratedConnections'),
       );
@@ -872,7 +872,7 @@ extension type const WindowsVirtualMachineScaleSetAuxiliaryMode._(
   );
 
   static const List<WindowsVirtualMachineScaleSetAuxiliaryMode> values = [
-    acceleratedconnections,
+    acceleratedConnections,
     floating,
   ];
 }
@@ -1166,17 +1166,17 @@ extension type const WindowsVirtualMachineScaleSetSecurityEncryptionType._(
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const vmgueststateonly =
+  static const vmguestStateOnly =
       WindowsVirtualMachineScaleSetSecurityEncryptionType._(
         TfArgLiteral('VMGuestStateOnly'),
       );
-  static const diskwithvmgueststate =
+  static const diskWithVmguestState =
       WindowsVirtualMachineScaleSetSecurityEncryptionType._(
         TfArgLiteral('DiskWithVMGuestState'),
       );
 
   static const List<WindowsVirtualMachineScaleSetSecurityEncryptionType>
-  values = [vmgueststateonly, diskwithvmgueststate];
+  values = [vmguestStateOnly, diskWithVmguestState];
 }
 
 /// `storage_account_type` — derived from the provider schema description.
@@ -1205,11 +1205,11 @@ extension type const WindowsVirtualMachineScaleSetOsDiskStorageAccountType._(
       WindowsVirtualMachineScaleSetOsDiskStorageAccountType._(
         TfArgLiteral('Standard_LRS'),
       );
-  static const standardssdLrs =
+  static const standardSsdLrs =
       WindowsVirtualMachineScaleSetOsDiskStorageAccountType._(
         TfArgLiteral('StandardSSD_LRS'),
       );
-  static const standardssdZrs =
+  static const standardSsdZrs =
       WindowsVirtualMachineScaleSetOsDiskStorageAccountType._(
         TfArgLiteral('StandardSSD_ZRS'),
       );
@@ -1219,8 +1219,8 @@ extension type const WindowsVirtualMachineScaleSetOsDiskStorageAccountType._(
     premiumLrs,
     premiumZrs,
     standardLrs,
-    standardssdLrs,
-    standardssdZrs,
+    standardSsdLrs,
+    standardSsdZrs,
   ];
 }
 
@@ -1271,20 +1271,20 @@ extension type const WindowsVirtualMachineScaleSetPlacement._(TfArg<String> _)
   const WindowsVirtualMachineScaleSetPlacement.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const cachedisk = WindowsVirtualMachineScaleSetPlacement._(
+  static const cacheDisk = WindowsVirtualMachineScaleSetPlacement._(
     TfArgLiteral('CacheDisk'),
   );
-  static const nvmedisk = WindowsVirtualMachineScaleSetPlacement._(
+  static const nvmeDisk = WindowsVirtualMachineScaleSetPlacement._(
     TfArgLiteral('NvmeDisk'),
   );
-  static const resourcedisk = WindowsVirtualMachineScaleSetPlacement._(
+  static const resourceDisk = WindowsVirtualMachineScaleSetPlacement._(
     TfArgLiteral('ResourceDisk'),
   );
 
   static const List<WindowsVirtualMachineScaleSetPlacement> values = [
-    cachedisk,
-    nvmedisk,
-    resourcedisk,
+    cacheDisk,
+    nvmeDisk,
+    resourceDisk,
   ];
 }
 
@@ -1387,17 +1387,17 @@ extension type const WindowsVirtualMachineScaleSetRule._(TfArg<String> _)
   static const defaultCase = WindowsVirtualMachineScaleSetRule._(
     TfArgLiteral('Default'),
   );
-  static const newestvm = WindowsVirtualMachineScaleSetRule._(
+  static const newestVm = WindowsVirtualMachineScaleSetRule._(
     TfArgLiteral('NewestVM'),
   );
-  static const oldestvm = WindowsVirtualMachineScaleSetRule._(
+  static const oldestVm = WindowsVirtualMachineScaleSetRule._(
     TfArgLiteral('OldestVM'),
   );
 
   static const List<WindowsVirtualMachineScaleSetRule> values = [
     defaultCase,
-    newestvm,
-    oldestvm,
+    newestVm,
+    oldestVm,
   ];
 }
 

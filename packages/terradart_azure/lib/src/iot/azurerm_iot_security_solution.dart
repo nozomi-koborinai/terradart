@@ -22,11 +22,11 @@ extension type const IotSecuritySolutionEventsToExport._(TfArg<String> _)
   IotSecuritySolutionEventsToExport.allOf(TfArg<List<String>> whole)
     : this._(TfArgAll(whole));
 
-  static const rawevents = IotSecuritySolutionEventsToExport._(
+  static const rawEvents = IotSecuritySolutionEventsToExport._(
     TfArgLiteral('RawEvents'),
   );
 
-  static const List<IotSecuritySolutionEventsToExport> values = [rawevents];
+  static const List<IotSecuritySolutionEventsToExport> values = [rawEvents];
 }
 
 /// Typed helper for the `additional_workspace` block of

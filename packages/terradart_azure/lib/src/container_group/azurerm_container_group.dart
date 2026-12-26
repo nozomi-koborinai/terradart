@@ -38,13 +38,13 @@ extension type const ContainerGroupDnsNameLabelReusePolicy._(TfArg<String> _)
   static const noreuse = ContainerGroupDnsNameLabelReusePolicy._(
     TfArgLiteral('Noreuse'),
   );
-  static const resourcegroupreuse = ContainerGroupDnsNameLabelReusePolicy._(
+  static const resourceGroupReuse = ContainerGroupDnsNameLabelReusePolicy._(
     TfArgLiteral('ResourceGroupReuse'),
   );
-  static const subscriptionreuse = ContainerGroupDnsNameLabelReusePolicy._(
+  static const subscriptionReuse = ContainerGroupDnsNameLabelReusePolicy._(
     TfArgLiteral('SubscriptionReuse'),
   );
-  static const tenantreuse = ContainerGroupDnsNameLabelReusePolicy._(
+  static const tenantReuse = ContainerGroupDnsNameLabelReusePolicy._(
     TfArgLiteral('TenantReuse'),
   );
   static const unsecure = ContainerGroupDnsNameLabelReusePolicy._(
@@ -53,9 +53,9 @@ extension type const ContainerGroupDnsNameLabelReusePolicy._(TfArg<String> _)
 
   static const List<ContainerGroupDnsNameLabelReusePolicy> values = [
     noreuse,
-    resourcegroupreuse,
-    subscriptionreuse,
-    tenantreuse,
+    resourceGroupReuse,
+    subscriptionReuse,
+    tenantReuse,
     unsecure,
   ];
 }
@@ -119,14 +119,14 @@ extension type const ContainerGroupRestartPolicy._(TfArg<String> _)
 
   static const always = ContainerGroupRestartPolicy._(TfArgLiteral('Always'));
   static const never = ContainerGroupRestartPolicy._(TfArgLiteral('Never'));
-  static const onfailure = ContainerGroupRestartPolicy._(
+  static const onFailure = ContainerGroupRestartPolicy._(
     TfArgLiteral('OnFailure'),
   );
 
   static const List<ContainerGroupRestartPolicy> values = [
     always,
     never,
-    onfailure,
+    onFailure,
   ];
 }
 
@@ -140,13 +140,13 @@ extension type const ContainerGroupSku._(TfArg<String> _)
 
   static const confidential = ContainerGroupSku._(TfArgLiteral('Confidential'));
   static const dedicated = ContainerGroupSku._(TfArgLiteral('Dedicated'));
-  static const notspecified = ContainerGroupSku._(TfArgLiteral('NotSpecified'));
+  static const notSpecified = ContainerGroupSku._(TfArgLiteral('NotSpecified'));
   static const standard = ContainerGroupSku._(TfArgLiteral('Standard'));
 
   static const List<ContainerGroupSku> values = [
     confidential,
     dedicated,
-    notspecified,
+    notSpecified,
     standard,
   ];
 }
@@ -582,16 +582,16 @@ extension type const ContainerGroupLogType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ContainerGroupLogType.arg(TfArg<String> arg) : this._(arg);
 
-  static const containerinsights = ContainerGroupLogType._(
+  static const containerInsights = ContainerGroupLogType._(
     TfArgLiteral('ContainerInsights'),
   );
-  static const containerinstancelogs = ContainerGroupLogType._(
+  static const containerInstanceLogs = ContainerGroupLogType._(
     TfArgLiteral('ContainerInstanceLogs'),
   );
 
   static const List<ContainerGroupLogType> values = [
-    containerinsights,
-    containerinstancelogs,
+    containerInsights,
+    containerInstanceLogs,
   ];
 }
 

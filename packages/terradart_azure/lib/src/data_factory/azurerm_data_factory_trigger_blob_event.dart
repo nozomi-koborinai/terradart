@@ -22,18 +22,18 @@ extension type const DataFactoryTriggerBlobEventEvents._(TfArg<String> _)
   DataFactoryTriggerBlobEventEvents.allOf(TfArg<List<String>> whole)
     : this._(TfArgAll(whole));
 
-  static const microsoftStorageBlobcreated =
+  static const microsoftStorageBlobCreated =
       DataFactoryTriggerBlobEventEvents._(
         TfArgLiteral('Microsoft.Storage.BlobCreated'),
       );
-  static const microsoftStorageBlobdeleted =
+  static const microsoftStorageBlobDeleted =
       DataFactoryTriggerBlobEventEvents._(
         TfArgLiteral('Microsoft.Storage.BlobDeleted'),
       );
 
   static const List<DataFactoryTriggerBlobEventEvents> values = [
-    microsoftStorageBlobcreated,
-    microsoftStorageBlobdeleted,
+    microsoftStorageBlobCreated,
+    microsoftStorageBlobDeleted,
   ];
 }
 

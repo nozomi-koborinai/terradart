@@ -105,21 +105,21 @@ extension type const ElastictranscoderPresetAudioPackingMode._(TfArg<String> _)
   const ElastictranscoderPresetAudioPackingMode.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const singletrack = ElastictranscoderPresetAudioPackingMode._(
+  static const singleTrack = ElastictranscoderPresetAudioPackingMode._(
     TfArgLiteral('SingleTrack'),
   );
-  static const onechannelpertrack = ElastictranscoderPresetAudioPackingMode._(
+  static const oneChannelPerTrack = ElastictranscoderPresetAudioPackingMode._(
     TfArgLiteral('OneChannelPerTrack'),
   );
-  static const onechannelpertrackwithmosto8tracks =
+  static const oneChannelPerTrackWithMosTo8tracks =
       ElastictranscoderPresetAudioPackingMode._(
         TfArgLiteral('OneChannelPerTrackWithMosTo8Tracks'),
       );
 
   static const List<ElastictranscoderPresetAudioPackingMode> values = [
-    singletrack,
-    onechannelpertrack,
-    onechannelpertrackwithmosto8tracks,
+    singleTrack,
+    oneChannelPerTrack,
+    oneChannelPerTrackWithMosTo8tracks,
   ];
 }
 
@@ -268,11 +268,11 @@ extension type const ElastictranscoderPresetBitOrder._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ElastictranscoderPresetBitOrder.arg(TfArg<String> arg) : this._(arg);
 
-  static const littleendian = ElastictranscoderPresetBitOrder._(
+  static const littleEndian = ElastictranscoderPresetBitOrder._(
     TfArgLiteral('LittleEndian'),
   );
 
-  static const List<ElastictranscoderPresetBitOrder> values = [littleendian];
+  static const List<ElastictranscoderPresetBitOrder> values = [littleEndian];
 }
 
 /// `profile` — derived from the provider schema description.
@@ -416,11 +416,11 @@ extension type const ElastictranscoderPresetPaddingPolicy._(TfArg<String> _)
   static const pad = ElastictranscoderPresetPaddingPolicy._(
     TfArgLiteral('Pad'),
   );
-  static const nopad = ElastictranscoderPresetPaddingPolicy._(
+  static const noPad = ElastictranscoderPresetPaddingPolicy._(
     TfArgLiteral('NoPad'),
   );
 
-  static const List<ElastictranscoderPresetPaddingPolicy> values = [pad, nopad];
+  static const List<ElastictranscoderPresetPaddingPolicy> values = [pad, noPad];
 }
 
 /// `sizing_policy` — derived from the provider schema description.
@@ -447,10 +447,10 @@ extension type const ElastictranscoderPresetThumbnailsSizingPolicy._(
   static const keep = ElastictranscoderPresetThumbnailsSizingPolicy._(
     TfArgLiteral('Keep'),
   );
-  static const shrinktofit = ElastictranscoderPresetThumbnailsSizingPolicy._(
+  static const shrinkToFit = ElastictranscoderPresetThumbnailsSizingPolicy._(
     TfArgLiteral('ShrinkToFit'),
   );
-  static const shrinktofill = ElastictranscoderPresetThumbnailsSizingPolicy._(
+  static const shrinkToFill = ElastictranscoderPresetThumbnailsSizingPolicy._(
     TfArgLiteral('ShrinkToFill'),
   );
 
@@ -459,8 +459,8 @@ extension type const ElastictranscoderPresetThumbnailsSizingPolicy._(
     fill,
     stretch,
     keep,
-    shrinktofit,
-    shrinktofill,
+    shrinkToFit,
+    shrinkToFill,
   ];
 }
 
@@ -788,13 +788,13 @@ extension type const ElastictranscoderPresetVideoWatermarksSizingPolicy._(
   static const stretch = ElastictranscoderPresetVideoWatermarksSizingPolicy._(
     TfArgLiteral('Stretch'),
   );
-  static const shrinktofit =
+  static const shrinkToFit =
       ElastictranscoderPresetVideoWatermarksSizingPolicy._(
         TfArgLiteral('ShrinkToFit'),
       );
 
   static const List<ElastictranscoderPresetVideoWatermarksSizingPolicy> values =
-      [fit, stretch, shrinktofit];
+      [fit, stretch, shrinkToFit];
 }
 
 /// `target` — derived from the provider schema description.

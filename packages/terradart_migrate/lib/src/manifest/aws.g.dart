@@ -416249,18 +416249,18 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'AWS::IAM::Role': 'awsIamRole',
         'AWS::SQS::Queue': 'awsSqsQueue',
         'AWS::Lambda::Function': 'awsLambdaFunction',
-        'AWS::Lambda::LayerVersion': 'awsLambdaLayerversion',
+        'AWS::Lambda::LayerVersion': 'awsLambdaLayerVersion',
         'AWS::KMS::Key': 'awsKmsKey',
-        'AWS::SecretsManager::Secret': 'awsSecretsmanagerSecret',
-        'AWS::EFS::FileSystem': 'awsEfsFilesystem',
+        'AWS::SecretsManager::Secret': 'awsSecretsManagerSecret',
+        'AWS::EFS::FileSystem': 'awsEfsFileSystem',
         'AWS::EC2::Snapshot': 'awsEc2Snapshot',
         'AWS::ECR::Repository': 'awsEcrRepository',
         'AWS::RDS::DBSnapshot': 'awsRdsDbsnapshot',
-        'AWS::RDS::DBClusterSnapshot': 'awsRdsDbclustersnapshot',
+        'AWS::RDS::DBClusterSnapshot': 'awsRdsDbclusterSnapshot',
         'AWS::SNS::Topic': 'awsSnsTopic',
-        'AWS::S3Express::DirectoryBucket': 'awsS3expressDirectorybucket',
-        'AWS::DynamoDB::Table': 'awsDynamodbTable',
-        'AWS::DynamoDB::Stream': 'awsDynamodbStream',
+        'AWS::S3Express::DirectoryBucket': 'awsS3expressDirectoryBucket',
+        'AWS::DynamoDB::Table': 'awsDynamoDbTable',
+        'AWS::DynamoDB::Stream': 'awsDynamoDbStream',
         'AWS::IAM::User': 'awsIamUser',
       },
     ),
@@ -416397,9 +416397,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'AcmpcaPermissionActions': MigrateEnum(
       name: 'AcmpcaPermissionActions',
       members: <String, String>{
-        'IssueCertificate': 'issuecertificate',
-        'GetCertificate': 'getcertificate',
-        'ListPermissions': 'listpermissions',
+        'IssueCertificate': 'issueCertificate',
+        'GetCertificate': 'getCertificate',
+        'ListPermissions': 'listPermissions',
       },
     ),
     'AcmpcaPermissionPrincipal': MigrateEnum(
@@ -416848,24 +416848,24 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       members: <String, String>{
         'TLS_1_0': 'tls10',
         'TLS_1_2': 'tls12',
-        'SecurityPolicy_TLS13_1_3_2025_09': 'securitypolicyTls1313202509',
+        'SecurityPolicy_TLS13_1_3_2025_09': 'securityPolicyTls1313202509',
         'SecurityPolicy_TLS13_1_3_FIPS_2025_09':
-            'securitypolicyTls1313Fips202509',
+            'securityPolicyTls1313Fips202509',
         'SecurityPolicy_TLS13_1_2_PFS_PQ_2025_09':
-            'securitypolicyTls1312PfsPq202509',
+            'securityPolicyTls1312PfsPq202509',
         'SecurityPolicy_TLS13_1_2_FIPS_PQ_2025_09':
-            'securitypolicyTls1312FipsPq202509',
+            'securityPolicyTls1312FipsPq202509',
         'SecurityPolicy_TLS13_1_2_FIPS_PFS_PQ_2025_09':
-            'securitypolicyTls1312FipsPfsPq202509',
+            'securityPolicyTls1312FipsPfsPq202509',
         'SecurityPolicy_TLS13_1_2_Ext2_PQ_2025_09':
-            'securitypolicyTls1312Ext2Pq202509',
+            'securityPolicyTls1312Ext2Pq202509',
         'SecurityPolicy_TLS13_1_2_Ext2_FIPS_PQ_2025_09':
-            'securitypolicyTls1312Ext2FipsPq202509',
-        'SecurityPolicy_TLS13_1_2_PQ_2025_09': 'securitypolicyTls1312Pq202509',
-        'SecurityPolicy_TLS13_1_2_2021_06': 'securitypolicyTls1312202106',
-        'SecurityPolicy_TLS13_2025_EDGE': 'securitypolicyTls132025Edge',
-        'SecurityPolicy_TLS12_PFS_2025_EDGE': 'securitypolicyTls12Pfs2025Edge',
-        'SecurityPolicy_TLS12_2018_EDGE': 'securitypolicyTls122018Edge',
+            'securityPolicyTls1312Ext2FipsPq202509',
+        'SecurityPolicy_TLS13_1_2_PQ_2025_09': 'securityPolicyTls1312Pq202509',
+        'SecurityPolicy_TLS13_1_2_2021_06': 'securityPolicyTls1312202106',
+        'SecurityPolicy_TLS13_2025_EDGE': 'securityPolicyTls132025Edge',
+        'SecurityPolicy_TLS12_PFS_2025_EDGE': 'securityPolicyTls12Pfs2025Edge',
+        'SecurityPolicy_TLS12_2018_EDGE': 'securityPolicyTls122018Edge',
       },
     ),
     'ApiGatewayDomainNameTypes': MigrateEnum(
@@ -416937,24 +416937,24 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       members: <String, String>{
         'TLS_1_0': 'tls10',
         'TLS_1_2': 'tls12',
-        'SecurityPolicy_TLS13_1_3_2025_09': 'securitypolicyTls1313202509',
+        'SecurityPolicy_TLS13_1_3_2025_09': 'securityPolicyTls1313202509',
         'SecurityPolicy_TLS13_1_3_FIPS_2025_09':
-            'securitypolicyTls1313Fips202509',
+            'securityPolicyTls1313Fips202509',
         'SecurityPolicy_TLS13_1_2_PFS_PQ_2025_09':
-            'securitypolicyTls1312PfsPq202509',
+            'securityPolicyTls1312PfsPq202509',
         'SecurityPolicy_TLS13_1_2_FIPS_PQ_2025_09':
-            'securitypolicyTls1312FipsPq202509',
+            'securityPolicyTls1312FipsPq202509',
         'SecurityPolicy_TLS13_1_2_FIPS_PFS_PQ_2025_09':
-            'securitypolicyTls1312FipsPfsPq202509',
+            'securityPolicyTls1312FipsPfsPq202509',
         'SecurityPolicy_TLS13_1_2_Ext2_PQ_2025_09':
-            'securitypolicyTls1312Ext2Pq202509',
+            'securityPolicyTls1312Ext2Pq202509',
         'SecurityPolicy_TLS13_1_2_Ext2_FIPS_PQ_2025_09':
-            'securitypolicyTls1312Ext2FipsPq202509',
-        'SecurityPolicy_TLS13_1_2_PQ_2025_09': 'securitypolicyTls1312Pq202509',
-        'SecurityPolicy_TLS13_1_2_2021_06': 'securitypolicyTls1312202106',
-        'SecurityPolicy_TLS13_2025_EDGE': 'securitypolicyTls132025Edge',
-        'SecurityPolicy_TLS12_PFS_2025_EDGE': 'securitypolicyTls12Pfs2025Edge',
-        'SecurityPolicy_TLS12_2018_EDGE': 'securitypolicyTls122018Edge',
+            'securityPolicyTls1312Ext2FipsPq202509',
+        'SecurityPolicy_TLS13_1_2_PQ_2025_09': 'securityPolicyTls1312Pq202509',
+        'SecurityPolicy_TLS13_1_2_2021_06': 'securityPolicyTls1312202106',
+        'SecurityPolicy_TLS13_2025_EDGE': 'securityPolicyTls132025Edge',
+        'SecurityPolicy_TLS12_PFS_2025_EDGE': 'securityPolicyTls12Pfs2025Edge',
+        'SecurityPolicy_TLS12_2018_EDGE': 'securityPolicyTls122018Edge',
       },
     ),
     'ApiGatewayRestApiTypes': MigrateEnum(
@@ -416990,7 +416990,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       name: 'Apigatewayv2ApiKeySelectionExpression',
       members: <String, String>{
         '\$context.authorizer.usageIdentifierKey':
-            'contextAuthorizerUsageidentifierkey',
+            'contextAuthorizerUsageIdentifierKey',
         '\$request.header.x-api-key': 'requestHeaderXApiKey',
       },
     ),
@@ -417082,16 +417082,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'AppautoscalingPolicyAdjustmentType': MigrateEnum(
       name: 'AppautoscalingPolicyAdjustmentType',
       members: <String, String>{
-        'ChangeInCapacity': 'changeincapacity',
-        'PercentChangeInCapacity': 'percentchangeincapacity',
-        'ExactCapacity': 'exactcapacity',
+        'ChangeInCapacity': 'changeInCapacity',
+        'PercentChangeInCapacity': 'percentChangeInCapacity',
+        'ExactCapacity': 'exactCapacity',
       },
     ),
     'AppautoscalingPolicyMaxCapacityBreachBehavior': MigrateEnum(
       name: 'AppautoscalingPolicyMaxCapacityBreachBehavior',
       members: <String, String>{
-        'HonorMaxCapacity': 'honormaxcapacity',
-        'IncreaseMaxCapacity': 'increasemaxcapacity',
+        'HonorMaxCapacity': 'honorMaxCapacity',
+        'IncreaseMaxCapacity': 'increaseMaxCapacity',
       },
     ),
     'AppautoscalingPolicyMetricAggregationType': MigrateEnum(
@@ -417105,8 +417105,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'AppautoscalingPolicyMode': MigrateEnum(
       name: 'AppautoscalingPolicyMode',
       members: <String, String>{
-        'ForecastOnly': 'forecastonly',
-        'ForecastAndScale': 'forecastandscale',
+        'ForecastOnly': 'forecastOnly',
+        'ForecastAndScale': 'forecastAndScale',
       },
     ),
     'AppautoscalingPolicyStatistic': MigrateEnum(
@@ -417115,22 +417115,22 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'Average': 'average',
         'Minimum': 'minimum',
         'Maximum': 'maximum',
-        'SampleCount': 'samplecount',
+        'SampleCount': 'sampleCount',
         'Sum': 'sum',
       },
     ),
     'AppautoscalingPolicyType': MigrateEnum(
       name: 'AppautoscalingPolicyType',
       members: <String, String>{
-        'StepScaling': 'stepscaling',
-        'TargetTrackingScaling': 'targettrackingscaling',
-        'PredictiveScaling': 'predictivescaling',
+        'StepScaling': 'stepScaling',
+        'TargetTrackingScaling': 'targetTrackingScaling',
+        'PredictiveScaling': 'predictiveScaling',
       },
     ),
     'AppconfigConfigurationProfileType': MigrateEnum(
       name: 'AppconfigConfigurationProfileType',
       members: <String, String>{
-        'AWS.AppConfig.FeatureFlags': 'awsAppconfigFeatureflags',
+        'AWS.AppConfig.FeatureFlags': 'awsAppConfigFeatureFlags',
         'AWS.Freeform': 'awsFreeform',
       },
     ),
@@ -417168,7 +417168,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     ),
     'AppfabricAppAuthorizationAuthType': MigrateEnum(
       name: 'AppfabricAppAuthorizationAuthType',
-      members: <String, String>{'oauth2': 'oauth2', 'apiKey': 'apikey'},
+      members: <String, String>{'oauth2': 'oauth2', 'apiKey': 'apiKey'},
     ),
     'AppfabricIngestionDestinationFormat': MigrateEnum(
       name: 'AppfabricIngestionDestinationFormat',
@@ -417180,7 +417180,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     ),
     'AppfabricIngestionType': MigrateEnum(
       name: 'AppfabricIngestionType',
-      members: <String, String>{'auditLog': 'auditlog'},
+      members: <String, String>{'auditLog': 'auditLog'},
     ),
     'AppflowConnectorProfileAuthenticationType': MigrateEnum(
       name: 'AppflowConnectorProfileAuthenticationType',
@@ -417214,13 +417214,13 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'Infornexus': 'infornexus',
         'Amplitude': 'amplitude',
         'Veeva': 'veeva',
-        'EventBridge': 'eventbridge',
-        'LookoutMetrics': 'lookoutmetrics',
+        'EventBridge': 'eventBridge',
+        'LookoutMetrics': 'lookoutMetrics',
         'Upsolver': 'upsolver',
         'Honeycode': 'honeycode',
-        'CustomerProfiles': 'customerprofiles',
+        'CustomerProfiles': 'customerProfiles',
         'SAPOData': 'sapodata',
-        'CustomConnector': 'customconnector',
+        'CustomConnector': 'customConnector',
         'Pardot': 'pardot',
       },
     ),
@@ -417234,7 +417234,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     ),
     'AppflowFlowAggregationType': MigrateEnum(
       name: 'AppflowFlowAggregationType',
-      members: <String, String>{'None': 'none', 'SingleFile': 'singlefile'},
+      members: <String, String>{'None': 'none', 'SingleFile': 'singleFile'},
     ),
     'AppflowFlowConnectorOperatorAmplitude': MigrateEnum(
       name: 'AppflowFlowConnectorOperatorAmplitude',
@@ -417583,13 +417583,13 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'Infornexus': 'infornexus',
         'Amplitude': 'amplitude',
         'Veeva': 'veeva',
-        'EventBridge': 'eventbridge',
-        'LookoutMetrics': 'lookoutmetrics',
+        'EventBridge': 'eventBridge',
+        'LookoutMetrics': 'lookoutMetrics',
         'Upsolver': 'upsolver',
         'Honeycode': 'honeycode',
-        'CustomerProfiles': 'customerprofiles',
+        'CustomerProfiles': 'customerProfiles',
         'SAPOData': 'sapodata',
-        'CustomConnector': 'customconnector',
+        'CustomConnector': 'customConnector',
         'Pardot': 'pardot',
       },
     ),
@@ -417665,7 +417665,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Scheduled': 'scheduled',
         'Event': 'event',
-        'OnDemand': 'ondemand',
+        'OnDemand': 'onDemand',
       },
     ),
     'AppflowFlowWriteOperationType': MigrateEnum(
@@ -418094,20 +418094,20 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       members: <String, String>{
         'activate': 'activate',
         'deactivate': 'deactivate',
-        'postRecovery': 'postrecovery',
+        'postRecovery': 'postRecovery',
       },
     ),
     'ArcregionswitchPlanAlarmType': MigrateEnum(
       name: 'ArcregionswitchPlanAlarmType',
       members: <String, String>{
-        'applicationHealth': 'applicationhealth',
+        'applicationHealth': 'applicationHealth',
         'trigger': 'trigger',
       },
     ),
     'ArcregionswitchPlanBehavior': MigrateEnum(
       name: 'ArcregionswitchPlanBehavior',
       members: <String, String>{
-        'switchoverOnly': 'switchoveronly',
+        'switchoverOnly': 'switchoverOnly',
         'failover': 'failover',
       },
     ),
@@ -418124,8 +418124,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           name:
               'ArcregionswitchPlanEc2AsgCapacityIncreaseConfigCapacityMonitoringApproach',
           members: <String, String>{
-            'sampledMaxInLast24Hours': 'sampledmaxinlast24hours',
-            'autoscalingMaxInLast24Hours': 'autoscalingmaxinlast24hours',
+            'sampledMaxInLast24Hours': 'sampledMaxInLast24hours',
+            'autoscalingMaxInLast24Hours': 'autoscalingMaxInLast24hours',
           },
         ),
     'ArcregionswitchPlanEcsCapacityIncreaseConfigCapacityMonitoringApproach':
@@ -418133,9 +418133,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           name:
               'ArcregionswitchPlanEcsCapacityIncreaseConfigCapacityMonitoringApproach',
           members: <String, String>{
-            'sampledMaxInLast24Hours': 'sampledmaxinlast24hours',
+            'sampledMaxInLast24Hours': 'sampledMaxInLast24hours',
             'containerInsightsMaxInLast24Hours':
-                'containerinsightsmaxinlast24hours',
+                'containerInsightsMaxInLast24hours',
           },
         ),
     'ArcregionswitchPlanEksResourceScalingConfigCapacityMonitoringApproach':
@@ -418143,31 +418143,31 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           name:
               'ArcregionswitchPlanEksResourceScalingConfigCapacityMonitoringApproach',
           members: <String, String>{
-            'sampledMaxInLast24Hours': 'sampledmaxinlast24hours',
+            'sampledMaxInLast24Hours': 'sampledMaxInLast24hours',
           },
         ),
     'ArcregionswitchPlanExecutionBlockType': MigrateEnum(
       name: 'ArcregionswitchPlanExecutionBlockType',
       members: <String, String>{
-        'CustomActionLambda': 'customactionlambda',
-        'ManualApproval': 'manualapproval',
-        'AuroraGlobalDatabase': 'auroraglobaldatabase',
-        'EC2AutoScaling': 'ec2autoscaling',
-        'ARCRoutingControl': 'arcroutingcontrol',
-        'ARCRegionSwitchPlan': 'arcregionswitchplan',
+        'CustomActionLambda': 'customActionLambda',
+        'ManualApproval': 'manualApproval',
+        'AuroraGlobalDatabase': 'auroraGlobalDatabase',
+        'EC2AutoScaling': 'ec2autoScaling',
+        'ARCRoutingControl': 'arcroutingControl',
+        'ARCRegionSwitchPlan': 'arcregionSwitchPlan',
         'Parallel': 'parallel',
-        'ECSServiceScaling': 'ecsservicescaling',
-        'EKSResourceScaling': 'eksresourcescaling',
-        'Route53HealthCheck': 'route53healthcheck',
-        'DocumentDb': 'documentdb',
-        'RdsPromoteReadReplica': 'rdspromotereadreplica',
-        'RdsCreateCrossRegionReplica': 'rdscreatecrossregionreplica',
-        'LambdaEventSourceMapping': 'lambdaeventsourcemapping',
-        'AuroraServerlessScaling': 'auroraserverlessscaling',
-        'AuroraProvisionedScaling': 'auroraprovisionedscaling',
-        'NeptuneGlobalDatabase': 'neptuneglobaldatabase',
-        'RdsSwitchoverReadReplica': 'rdsswitchoverreadreplica',
-        'SSMSendCommand': 'ssmsendcommand',
+        'ECSServiceScaling': 'ecsserviceScaling',
+        'EKSResourceScaling': 'eksresourceScaling',
+        'Route53HealthCheck': 'route53healthCheck',
+        'DocumentDb': 'documentDb',
+        'RdsPromoteReadReplica': 'rdsPromoteReadReplica',
+        'RdsCreateCrossRegionReplica': 'rdsCreateCrossRegionReplica',
+        'LambdaEventSourceMapping': 'lambdaEventSourceMapping',
+        'AuroraServerlessScaling': 'auroraServerlessScaling',
+        'AuroraProvisionedScaling': 'auroraProvisionedScaling',
+        'NeptuneGlobalDatabase': 'neptuneGlobalDatabase',
+        'RdsSwitchoverReadReplica': 'rdsSwitchoverReadReplica',
+        'SSMSendCommand': 'ssmsendCommand',
       },
     ),
     'ArcregionswitchPlanLambdaEventSourceMappingConfigAction': MigrateEnum(
@@ -418178,22 +418178,22 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateEnum(
           name:
               'ArcregionswitchPlanRdsSwitchoverReadReplicaConfigUngracefulUngraceful',
-          members: <String, String>{'promoteReadReplica': 'promotereadreplica'},
+          members: <String, String>{'promoteReadReplica': 'promoteReadReplica'},
         ),
     'ArcregionswitchPlanRecoveryApproach': MigrateEnum(
       name: 'ArcregionswitchPlanRecoveryApproach',
       members: <String, String>{
-        'activeActive': 'activeactive',
-        'activePassive': 'activepassive',
+        'activeActive': 'activeActive',
+        'activePassive': 'activePassive',
       },
     ),
     'ArcregionswitchPlanRegionToRun': MigrateEnum(
       name: 'ArcregionswitchPlanRegionToRun',
       members: <String, String>{
-        'activatingRegion': 'activatingregion',
-        'deactivatingRegion': 'deactivatingregion',
-        'activeRegion': 'activeregion',
-        'inactiveRegion': 'inactiveregion',
+        'activatingRegion': 'activatingRegion',
+        'deactivatingRegion': 'deactivatingRegion',
+        'activeRegion': 'activeRegion',
+        'inactiveRegion': 'inactiveRegion',
       },
     ),
     'ArcregionswitchPlanState': MigrateEnum(
@@ -418213,7 +418213,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       members: <String, String>{
         'activate': 'activate',
         'deactivate': 'deactivate',
-        'postRecovery': 'postrecovery',
+        'postRecovery': 'postRecovery',
       },
     ),
     'ArczonalshiftAutoshiftObserverNotificationStatus': MigrateEnum(
@@ -418456,7 +418456,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       name: 'AutoscalingGroupStrategy',
       members: <String, String>{
         'Rolling': 'rolling',
-        'ReplaceRootVolume': 'replacerootvolume',
+        'ReplaceRootVolume': 'replaceRootVolume',
       },
     ),
     'AutoscalingGroupTerminateHookAbandon': MigrateEnum(
@@ -418481,15 +418481,15 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'AutoscalingPolicyMaxCapacityBreachBehavior': MigrateEnum(
       name: 'AutoscalingPolicyMaxCapacityBreachBehavior',
       members: <String, String>{
-        'HonorMaxCapacity': 'honormaxcapacity',
-        'IncreaseMaxCapacity': 'increasemaxcapacity',
+        'HonorMaxCapacity': 'honorMaxCapacity',
+        'IncreaseMaxCapacity': 'increaseMaxCapacity',
       },
     ),
     'AutoscalingPolicyMode': MigrateEnum(
       name: 'AutoscalingPolicyMode',
       members: <String, String>{
-        'ForecastAndScale': 'forecastandscale',
-        'ForecastOnly': 'forecastonly',
+        'ForecastAndScale': 'forecastAndScale',
+        'ForecastOnly': 'forecastOnly',
       },
     ),
     'AutoscalingPolicyPredefinedLoadMetricSpecificationPredefinedMetricType':
@@ -418497,10 +418497,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           name:
               'AutoscalingPolicyPredefinedLoadMetricSpecificationPredefinedMetricType',
           members: <String, String>{
-            'ASGTotalCPUUtilization': 'asgtotalcpuutilization',
-            'ASGTotalNetworkIn': 'asgtotalnetworkin',
-            'ASGTotalNetworkOut': 'asgtotalnetworkout',
-            'ALBTargetGroupRequestCount': 'albtargetgrouprequestcount',
+            'ASGTotalCPUUtilization': 'asgtotalCpuutilization',
+            'ASGTotalNetworkIn': 'asgtotalNetworkIn',
+            'ASGTotalNetworkOut': 'asgtotalNetworkOut',
+            'ALBTargetGroupRequestCount': 'albtargetGroupRequestCount',
           },
         ),
     'AutoscalingPolicyPredefinedMetricPairSpecificationPredefinedMetricType':
@@ -418509,9 +418509,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
               'AutoscalingPolicyPredefinedMetricPairSpecificationPredefinedMetricType',
           members: <String, String>{
             'ASGCPUUtilization': 'asgcpuutilization',
-            'ASGNetworkIn': 'asgnetworkin',
-            'ASGNetworkOut': 'asgnetworkout',
-            'ALBRequestCount': 'albrequestcount',
+            'ASGNetworkIn': 'asgnetworkIn',
+            'ASGNetworkOut': 'asgnetworkOut',
+            'ALBRequestCount': 'albrequestCount',
           },
         ),
     'AutoscalingPolicyPredefinedScalingMetricSpecificationPredefinedMetricType':
@@ -418519,19 +418519,19 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           name:
               'AutoscalingPolicyPredefinedScalingMetricSpecificationPredefinedMetricType',
           members: <String, String>{
-            'ASGAverageCPUUtilization': 'asgaveragecpuutilization',
-            'ASGAverageNetworkIn': 'asgaveragenetworkin',
-            'ASGAverageNetworkOut': 'asgaveragenetworkout',
-            'ALBRequestCountPerTarget': 'albrequestcountpertarget',
+            'ASGAverageCPUUtilization': 'asgaverageCpuutilization',
+            'ASGAverageNetworkIn': 'asgaverageNetworkIn',
+            'ASGAverageNetworkOut': 'asgaverageNetworkOut',
+            'ALBRequestCountPerTarget': 'albrequestCountPerTarget',
           },
         ),
     'AutoscalingPolicyType': MigrateEnum(
       name: 'AutoscalingPolicyType',
       members: <String, String>{
-        'PredictiveScaling': 'predictivescaling',
-        'SimpleScaling': 'simplescaling',
-        'StepScaling': 'stepscaling',
-        'TargetTrackingScaling': 'targettrackingscaling',
+        'PredictiveScaling': 'predictiveScaling',
+        'SimpleScaling': 'simpleScaling',
+        'StepScaling': 'stepScaling',
+        'TargetTrackingScaling': 'targetTrackingScaling',
       },
     ),
     'AutoscalingplansScalingPlanCustomizedScalingMetricSpecificationStatistic':
@@ -418542,40 +418542,40 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
             'Average': 'average',
             'Minimum': 'minimum',
             'Maximum': 'maximum',
-            'SampleCount': 'samplecount',
+            'SampleCount': 'sampleCount',
             'Sum': 'sum',
           },
         ),
     'AutoscalingplansScalingPlanPredefinedLoadMetricType': MigrateEnum(
       name: 'AutoscalingplansScalingPlanPredefinedLoadMetricType',
       members: <String, String>{
-        'ASGTotalCPUUtilization': 'asgtotalcpuutilization',
-        'ASGTotalNetworkIn': 'asgtotalnetworkin',
-        'ASGTotalNetworkOut': 'asgtotalnetworkout',
-        'ALBTargetGroupRequestCount': 'albtargetgrouprequestcount',
+        'ASGTotalCPUUtilization': 'asgtotalCpuutilization',
+        'ASGTotalNetworkIn': 'asgtotalNetworkIn',
+        'ASGTotalNetworkOut': 'asgtotalNetworkOut',
+        'ALBTargetGroupRequestCount': 'albtargetGroupRequestCount',
       },
     ),
     'AutoscalingplansScalingPlanPredefinedScalingMetricType': MigrateEnum(
       name: 'AutoscalingplansScalingPlanPredefinedScalingMetricType',
       members: <String, String>{
-        'ASGAverageCPUUtilization': 'asgaveragecpuutilization',
-        'ASGAverageNetworkIn': 'asgaveragenetworkin',
-        'ASGAverageNetworkOut': 'asgaveragenetworkout',
-        'DynamoDBReadCapacityUtilization': 'dynamodbreadcapacityutilization',
-        'DynamoDBWriteCapacityUtilization': 'dynamodbwritecapacityutilization',
-        'ECSServiceAverageCPUUtilization': 'ecsserviceaveragecpuutilization',
+        'ASGAverageCPUUtilization': 'asgaverageCpuutilization',
+        'ASGAverageNetworkIn': 'asgaverageNetworkIn',
+        'ASGAverageNetworkOut': 'asgaverageNetworkOut',
+        'DynamoDBReadCapacityUtilization': 'dynamoDbreadCapacityUtilization',
+        'DynamoDBWriteCapacityUtilization': 'dynamoDbwriteCapacityUtilization',
+        'ECSServiceAverageCPUUtilization': 'ecsserviceAverageCpuutilization',
         'ECSServiceAverageMemoryUtilization':
-            'ecsserviceaveragememoryutilization',
-        'ALBRequestCountPerTarget': 'albrequestcountpertarget',
-        'RDSReaderAverageCPUUtilization': 'rdsreaderaveragecpuutilization',
+            'ecsserviceAverageMemoryUtilization',
+        'ALBRequestCountPerTarget': 'albrequestCountPerTarget',
+        'RDSReaderAverageCPUUtilization': 'rdsreaderAverageCpuutilization',
         'RDSReaderAverageDatabaseConnections':
-            'rdsreaderaveragedatabaseconnections',
+            'rdsreaderAverageDatabaseConnections',
         'EC2SpotFleetRequestAverageCPUUtilization':
-            'ec2spotfleetrequestaveragecpuutilization',
+            'ec2spotFleetRequestAverageCpuutilization',
         'EC2SpotFleetRequestAverageNetworkIn':
-            'ec2spotfleetrequestaveragenetworkin',
+            'ec2spotFleetRequestAverageNetworkIn',
         'EC2SpotFleetRequestAverageNetworkOut':
-            'ec2spotfleetrequestaveragenetworkout',
+            'ec2spotFleetRequestAverageNetworkOut',
       },
     ),
     'AutoscalingplansScalingPlanPredictiveScalingMaxCapacityBehavior':
@@ -418584,40 +418584,40 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
               'AutoscalingplansScalingPlanPredictiveScalingMaxCapacityBehavior',
           members: <String, String>{
             'SetForecastCapacityToMaxCapacity':
-                'setforecastcapacitytomaxcapacity',
+                'setForecastCapacityToMaxCapacity',
             'SetMaxCapacityToForecastCapacity':
-                'setmaxcapacitytoforecastcapacity',
+                'setMaxCapacityToForecastCapacity',
             'SetMaxCapacityAboveForecastCapacity':
-                'setmaxcapacityaboveforecastcapacity',
+                'setMaxCapacityAboveForecastCapacity',
           },
         ),
     'AutoscalingplansScalingPlanPredictiveScalingMode': MigrateEnum(
       name: 'AutoscalingplansScalingPlanPredictiveScalingMode',
       members: <String, String>{
-        'ForecastAndScale': 'forecastandscale',
-        'ForecastOnly': 'forecastonly',
+        'ForecastAndScale': 'forecastAndScale',
+        'ForecastOnly': 'forecastOnly',
       },
     ),
     'AutoscalingplansScalingPlanScalableDimension': MigrateEnum(
       name: 'AutoscalingplansScalingPlanScalableDimension',
       members: <String, String>{
         'autoscaling:autoScalingGroup:DesiredCapacity':
-            'autoscalingAutoscalinggroupDesiredcapacity',
-        'ecs:service:DesiredCount': 'ecsServiceDesiredcount',
+            'autoscalingAutoScalingGroupDesiredCapacity',
+        'ecs:service:DesiredCount': 'ecsServiceDesiredCount',
         'ec2:spot-fleet-request:TargetCapacity':
-            'ec2SpotFleetRequestTargetcapacity',
-        'rds:cluster:ReadReplicaCount': 'rdsClusterReadreplicacount',
-        'dynamodb:table:ReadCapacityUnits': 'dynamodbTableReadcapacityunits',
-        'dynamodb:table:WriteCapacityUnits': 'dynamodbTableWritecapacityunits',
-        'dynamodb:index:ReadCapacityUnits': 'dynamodbIndexReadcapacityunits',
-        'dynamodb:index:WriteCapacityUnits': 'dynamodbIndexWritecapacityunits',
+            'ec2SpotFleetRequestTargetCapacity',
+        'rds:cluster:ReadReplicaCount': 'rdsClusterReadReplicaCount',
+        'dynamodb:table:ReadCapacityUnits': 'dynamodbTableReadCapacityUnits',
+        'dynamodb:table:WriteCapacityUnits': 'dynamodbTableWriteCapacityUnits',
+        'dynamodb:index:ReadCapacityUnits': 'dynamodbIndexReadCapacityUnits',
+        'dynamodb:index:WriteCapacityUnits': 'dynamodbIndexWriteCapacityUnits',
       },
     ),
     'AutoscalingplansScalingPlanScalingPolicyUpdateBehavior': MigrateEnum(
       name: 'AutoscalingplansScalingPlanScalingPolicyUpdateBehavior',
       members: <String, String>{
-        'KeepExternalPolicies': 'keepexternalpolicies',
-        'ReplaceExternalPolicies': 'replaceexternalpolicies',
+        'KeepExternalPolicies': 'keepExternalPolicies',
+        'ReplaceExternalPolicies': 'replaceExternalPolicies',
       },
     ),
     'AutoscalingplansScalingPlanServiceNamespace': MigrateEnum(
@@ -418754,15 +418754,15 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       name: 'BatchJobDefinitionDnsPolicy',
       members: <String, String>{
         'Default': 'defaultCase',
-        'ClusterFirst': 'clusterfirst',
-        'ClusterFirstWithHostNet': 'clusterfirstwithhostnet',
+        'ClusterFirst': 'clusterFirst',
+        'ClusterFirstWithHostNet': 'clusterFirstWithHostNet',
       },
     ),
     'BatchJobDefinitionImagePullPolicy': MigrateEnum(
       name: 'BatchJobDefinitionImagePullPolicy',
       members: <String, String>{
         'Always': 'always',
-        'IfNotPresent': 'ifnotpresent',
+        'IfNotPresent': 'ifNotPresent',
         'Never': 'never',
       },
     ),
@@ -418846,8 +418846,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'BedrockEvaluationJobApplicationType': MigrateEnum(
       name: 'BedrockEvaluationJobApplicationType',
       members: <String, String>{
-        'ModelEvaluation': 'modelevaluation',
-        'RagEvaluation': 'ragevaluation',
+        'ModelEvaluation': 'modelEvaluation',
+        'RagEvaluation': 'ragEvaluation',
       },
     ),
     'BedrockEvaluationJobLatency': MigrateEnum(
@@ -418860,11 +418860,11 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'BedrockEvaluationJobRatingMethod': MigrateEnum(
       name: 'BedrockEvaluationJobRatingMethod',
       members: <String, String>{
-        'ThumbsUpDown': 'thumbsupdown',
-        'IndividualLikertScale': 'individuallikertscale',
-        'ComparisonLikertScale': 'comparisonlikertscale',
-        'ComparisonChoice': 'comparisonchoice',
-        'ComparisonRank': 'comparisonrank',
+        'ThumbsUpDown': 'thumbsUpDown',
+        'IndividualLikertScale': 'individualLikertScale',
+        'ComparisonLikertScale': 'comparisonLikertScale',
+        'ComparisonChoice': 'comparisonChoice',
+        'ComparisonRank': 'comparisonRank',
       },
     ),
     'BedrockEvaluationJobTaskType': MigrateEnum(
@@ -418872,7 +418872,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Summarization': 'summarization',
         'Classification': 'classification',
-        'QuestionAndAnswer': 'questionandanswer',
+        'QuestionAndAnswer': 'questionAndAnswer',
         'Generation': 'generation',
         'Custom': 'custom',
       },
@@ -419006,8 +419006,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'BedrockProvisionedModelThroughputCommitmentDuration': MigrateEnum(
       name: 'BedrockProvisionedModelThroughputCommitmentDuration',
       members: <String, String>{
-        'OneMonth': 'onemonth',
-        'SixMonths': 'sixmonths',
+        'OneMonth': 'oneMonth',
+        'SixMonths': 'sixMonths',
       },
     ),
     'BedrockagentAgentActionGroupCustomControl': MigrateEnum(
@@ -419017,11 +419017,11 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'BedrockagentAgentActionGroupParentActionGroupSignature': MigrateEnum(
       name: 'BedrockagentAgentActionGroupParentActionGroupSignature',
       members: <String, String>{
-        'AMAZON.UserInput': 'amazonUserinput',
-        'AMAZON.CodeInterpreter': 'amazonCodeinterpreter',
+        'AMAZON.UserInput': 'amazonUserInput',
+        'AMAZON.CodeInterpreter': 'amazonCodeInterpreter',
         'ANTHROPIC.Computer': 'anthropicComputer',
         'ANTHROPIC.Bash': 'anthropicBash',
-        'ANTHROPIC.TextEditor': 'anthropicTexteditor',
+        'ANTHROPIC.TextEditor': 'anthropicTextEditor',
       },
     ),
     'BedrockagentAgentActionGroupState': MigrateEnum(
@@ -419187,9 +419187,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'BedrockagentFlowCategory': MigrateEnum(
       name: 'BedrockagentFlowCategory',
       members: <String, String>{
-        'LoopCondition': 'loopcondition',
-        'ReturnValueToLoopStart': 'returnvaluetoloopstart',
-        'ExitLoop': 'exitloop',
+        'LoopCondition': 'loopCondition',
+        'ReturnValueToLoopStart': 'returnValueToLoopStart',
+        'ExitLoop': 'exitLoop',
       },
     ),
     'BedrockagentFlowConnectionType': MigrateEnum(
@@ -419215,20 +419215,20 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Input': 'input',
         'Output': 'output',
-        'KnowledgeBase': 'knowledgebase',
+        'KnowledgeBase': 'knowledgeBase',
         'Condition': 'condition',
         'Lex': 'lex',
         'Prompt': 'prompt',
-        'LambdaFunction': 'lambdafunction',
+        'LambdaFunction': 'lambdaFunction',
         'Storage': 'storage',
         'Agent': 'agent',
         'Retrieval': 'retrieval',
         'Iterator': 'iterator',
         'Collector': 'collector',
-        'InlineCode': 'inlinecode',
+        'InlineCode': 'inlineCode',
         'Loop': 'loop',
-        'LoopInput': 'loopinput',
-        'LoopController': 'loopcontroller',
+        'LoopInput': 'loopInput',
+        'LoopController': 'loopController',
       },
     ),
     'BedrockagentFlowRole': MigrateEnum(
@@ -419447,8 +419447,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'BedrockagentcoreGatewayRuleOperator': MigrateEnum(
       name: 'BedrockagentcoreGatewayRuleOperator',
       members: <String, String>{
-        'StringEquals': 'stringequals',
-        'StringLike': 'stringlike',
+        'StringEquals': 'stringEquals',
+        'StringLike': 'stringLike',
       },
     ),
     'BedrockagentcoreGatewaySearchType': MigrateEnum(
@@ -419692,31 +419692,31 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'BedrockagentcoreOauth2CredentialProviderVendor': MigrateEnum(
       name: 'BedrockagentcoreOauth2CredentialProviderVendor',
       members: <String, String>{
-        'GoogleOauth2': 'googleoauth2',
-        'GithubOauth2': 'githuboauth2',
-        'SlackOauth2': 'slackoauth2',
-        'SalesforceOauth2': 'salesforceoauth2',
-        'MicrosoftOauth2': 'microsoftoauth2',
-        'CustomOauth2': 'customoauth2',
-        'AtlassianOauth2': 'atlassianoauth2',
-        'LinkedinOauth2': 'linkedinoauth2',
+        'GoogleOauth2': 'googleOauth2',
+        'GithubOauth2': 'githubOauth2',
+        'SlackOauth2': 'slackOauth2',
+        'SalesforceOauth2': 'salesforceOauth2',
+        'MicrosoftOauth2': 'microsoftOauth2',
+        'CustomOauth2': 'customOauth2',
+        'AtlassianOauth2': 'atlassianOauth2',
+        'LinkedinOauth2': 'linkedinOauth2',
         'XOauth2': 'xoauth2',
-        'OktaOauth2': 'oktaoauth2',
-        'OneLoginOauth2': 'oneloginoauth2',
-        'PingOneOauth2': 'pingoneoauth2',
-        'FacebookOauth2': 'facebookoauth2',
-        'YandexOauth2': 'yandexoauth2',
-        'RedditOauth2': 'redditoauth2',
-        'ZoomOauth2': 'zoomoauth2',
-        'TwitchOauth2': 'twitchoauth2',
-        'SpotifyOauth2': 'spotifyoauth2',
-        'DropboxOauth2': 'dropboxoauth2',
-        'NotionOauth2': 'notionoauth2',
-        'HubspotOauth2': 'hubspotoauth2',
-        'CyberArkOauth2': 'cyberarkoauth2',
-        'FusionAuthOauth2': 'fusionauthoauth2',
+        'OktaOauth2': 'oktaOauth2',
+        'OneLoginOauth2': 'oneLoginOauth2',
+        'PingOneOauth2': 'pingOneOauth2',
+        'FacebookOauth2': 'facebookOauth2',
+        'YandexOauth2': 'yandexOauth2',
+        'RedditOauth2': 'redditOauth2',
+        'ZoomOauth2': 'zoomOauth2',
+        'TwitchOauth2': 'twitchOauth2',
+        'SpotifyOauth2': 'spotifyOauth2',
+        'DropboxOauth2': 'dropboxOauth2',
+        'NotionOauth2': 'notionOauth2',
+        'HubspotOauth2': 'hubspotOauth2',
+        'CyberArkOauth2': 'cyberArkOauth2',
+        'FusionAuthOauth2': 'fusionAuthOauth2',
         'Auth0Oauth2': 'auth0oauth2',
-        'CognitoOauth2': 'cognitooauth2',
+        'CognitoOauth2': 'cognitoOauth2',
       },
     ),
     'BedrockagentcoreOnlineEvaluationConfigExecutionStatus': MigrateEnum(
@@ -419727,13 +419727,13 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       name: 'BedrockagentcoreOnlineEvaluationConfigOperator',
       members: <String, String>{
         'Equals': 'equals',
-        'NotEquals': 'notequals',
-        'GreaterThan': 'greaterthan',
-        'LessThan': 'lessthan',
-        'GreaterThanOrEqual': 'greaterthanorequal',
-        'LessThanOrEqual': 'lessthanorequal',
+        'NotEquals': 'notEquals',
+        'GreaterThan': 'greaterThan',
+        'LessThan': 'lessThan',
+        'GreaterThanOrEqual': 'greaterThanOrEqual',
+        'LessThanOrEqual': 'lessThanOrEqual',
         'Contains': 'contains',
-        'NotContains': 'notcontains',
+        'NotContains': 'notContains',
       },
     ),
     'BedrockagentcorePolicyValidationMode': MigrateEnum(
@@ -419769,8 +419769,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'BedrockagentcoreTokenVaultCmkKeyType': MigrateEnum(
       name: 'BedrockagentcoreTokenVaultCmkKeyType',
       members: <String, String>{
-        'CustomerManagedKey': 'customermanagedkey',
-        'ServiceManagedKey': 'servicemanagedkey',
+        'CustomerManagedKey': 'customerManagedKey',
+        'ServiceManagedKey': 'serviceManagedKey',
       },
     ),
     'BedrockdataautomationBlueprintType': MigrateEnum(
@@ -420013,13 +420013,13 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'BudgetsBudgetMetrics': MigrateEnum(
       name: 'BudgetsBudgetMetrics',
       members: <String, String>{
-        'BlendedCost': 'blendedcost',
-        'UnblendedCost': 'unblendedcost',
-        'AmortizedCost': 'amortizedcost',
-        'NetUnblendedCost': 'netunblendedcost',
-        'NetAmortizedCost': 'netamortizedcost',
-        'UsageQuantity': 'usagequantity',
-        'NormalizedUsageAmount': 'normalizedusageamount',
+        'BlendedCost': 'blendedCost',
+        'UnblendedCost': 'unblendedCost',
+        'AmortizedCost': 'amortizedCost',
+        'NetUnblendedCost': 'netUnblendedCost',
+        'NetAmortizedCost': 'netAmortizedCost',
+        'UsageQuantity': 'usageQuantity',
+        'NormalizedUsageAmount': 'normalizedUsageAmount',
         'Hours': 'hours',
       },
     ),
@@ -420261,7 +420261,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'ChimeVoiceConnectorStreamingNotificationTargets': MigrateEnum(
       name: 'ChimeVoiceConnectorStreamingNotificationTargets',
       members: <String, String>{
-        'EventBridge': 'eventbridge',
+        'EventBridge': 'eventBridge',
         'SNS': 'sns',
         'SQS': 'sqs',
       },
@@ -420318,9 +420318,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           name:
               'ChimesdkmediapipelinesMediaInsightsPipelineConfigurationRulesType',
           members: <String, String>{
-            'KeywordMatch': 'keywordmatch',
+            'KeywordMatch': 'keywordMatch',
             'Sentiment': 'sentiment',
-            'IssueDetection': 'issuedetection',
+            'IssueDetection': 'issueDetection',
           },
         ),
     'ChimesdkmediapipelinesMediaInsightsPipelineConfigurationSentimentType':
@@ -420342,15 +420342,15 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       name: 'ChimesdkmediapipelinesMediaInsightsPipelineConfigurationType',
       members: <String, String>{
         'AmazonTranscribeCallAnalyticsProcessor':
-            'amazontranscribecallanalyticsprocessor',
-        'VoiceAnalyticsProcessor': 'voiceanalyticsprocessor',
-        'AmazonTranscribeProcessor': 'amazontranscribeprocessor',
-        'KinesisDataStreamSink': 'kinesisdatastreamsink',
-        'LambdaFunctionSink': 'lambdafunctionsink',
-        'SqsQueueSink': 'sqsqueuesink',
-        'SnsTopicSink': 'snstopicsink',
-        'S3RecordingSink': 's3recordingsink',
-        'VoiceEnhancementSink': 'voiceenhancementsink',
+            'amazonTranscribeCallAnalyticsProcessor',
+        'VoiceAnalyticsProcessor': 'voiceAnalyticsProcessor',
+        'AmazonTranscribeProcessor': 'amazonTranscribeProcessor',
+        'KinesisDataStreamSink': 'kinesisDataStreamSink',
+        'LambdaFunctionSink': 'lambdaFunctionSink',
+        'SqsQueueSink': 'sqsQueueSink',
+        'SnsTopicSink': 'snsTopicSink',
+        'S3RecordingSink': 's3recordingSink',
+        'VoiceEnhancementSink': 'voiceEnhancementSink',
       },
     ),
     'ChimesdkmediapipelinesMediaInsightsPipelineConfigurationVocabularyFilterMethod':
@@ -420375,8 +420375,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'ChimesdkvoiceSipRuleTriggerType': MigrateEnum(
       name: 'ChimesdkvoiceSipRuleTriggerType',
       members: <String, String>{
-        'ToPhoneNumber': 'tophonenumber',
-        'RequestUriHostname': 'requesturihostname',
+        'ToPhoneNumber': 'toPhoneNumber',
+        'RequestUriHostname': 'requestUriHostname',
       },
     ),
     'CleanroomsCollaborationAnalyticsEngine': MigrateEnum(
@@ -420525,7 +420525,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       members: <String, String>{
         'none': 'none',
         'whitelist': 'whitelist',
-        'allExcept': 'allexcept',
+        'allExcept': 'allExcept',
         'all': 'all',
       },
     ),
@@ -420538,7 +420538,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       members: <String, String>{
         'none': 'none',
         'whitelist': 'whitelist',
-        'allExcept': 'allexcept',
+        'allExcept': 'allExcept',
         'all': 'all',
       },
     ),
@@ -420552,8 +420552,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'CloudfrontContinuousDeploymentPolicyType': MigrateEnum(
       name: 'CloudfrontContinuousDeploymentPolicyType',
       members: <String, String>{
-        'SingleWeight': 'singleweight',
-        'SingleHeader': 'singleheader',
+        'SingleWeight': 'singleWeight',
+        'SingleHeader': 'singleHeader',
       },
     ),
     'CloudfrontDistributionEventType': MigrateEnum(
@@ -420632,9 +420632,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'CloudfrontDistributionPriceClass': MigrateEnum(
       name: 'CloudfrontDistributionPriceClass',
       members: <String, String>{
-        'PriceClass_100': 'priceclass100',
-        'PriceClass_200': 'priceclass200',
-        'PriceClass_All': 'priceclassAll',
+        'PriceClass_100': 'priceClass100',
+        'PriceClass_200': 'priceClass200',
+        'PriceClass_All': 'priceClassAll',
         'None': 'none',
       },
     ),
@@ -420830,7 +420830,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'none': 'none',
         'whitelist': 'whitelist',
         'all': 'all',
-        'allExcept': 'allexcept',
+        'allExcept': 'allExcept',
       },
     ),
     'CloudfrontOriginRequestPolicyHeaderBehavior': MigrateEnum(
@@ -420838,9 +420838,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       members: <String, String>{
         'none': 'none',
         'whitelist': 'whitelist',
-        'allViewer': 'allviewer',
-        'allViewerAndWhitelistCloudFront': 'allviewerandwhitelistcloudfront',
-        'allExcept': 'allexcept',
+        'allViewer': 'allViewer',
+        'allViewerAndWhitelistCloudFront': 'allViewerAndWhitelistCloudFront',
+        'allExcept': 'allExcept',
       },
     ),
     'CloudfrontOriginRequestPolicyQueryStringBehavior': MigrateEnum(
@@ -420849,7 +420849,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'none': 'none',
         'whitelist': 'whitelist',
         'all': 'all',
-        'allExcept': 'allexcept',
+        'allExcept': 'allExcept',
       },
     ),
     'CloudfrontRealtimeLogConfigStreamType': MigrateEnum(
@@ -420949,54 +420949,54 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'CloudtrailEventDataStoreField': MigrateEnum(
       name: 'CloudtrailEventDataStoreField',
       members: <String, String>{
-        'errorCode': 'errorcode',
-        'eventCategory': 'eventcategory',
-        'eventName': 'eventname',
-        'eventSource': 'eventsource',
-        'eventType': 'eventtype',
-        'readOnly': 'readonly',
+        'errorCode': 'errorCode',
+        'eventCategory': 'eventCategory',
+        'eventName': 'eventName',
+        'eventSource': 'eventSource',
+        'eventType': 'eventType',
+        'readOnly': 'readOnly',
         'resources.ARN': 'resourcesArn',
         'resources.type': 'resourcesType',
-        'sessionCredentialFromConsole': 'sessioncredentialfromconsole',
-        'userIdentity.arn': 'useridentityArn',
-        'vpcEndpointId': 'vpcendpointid',
+        'sessionCredentialFromConsole': 'sessionCredentialFromConsole',
+        'userIdentity.arn': 'userIdentityArn',
+        'vpcEndpointId': 'vpcEndpointId',
       },
     ),
     'CloudtrailField': MigrateEnum(
       name: 'CloudtrailField',
       members: <String, String>{
-        'errorCode': 'errorcode',
-        'eventCategory': 'eventcategory',
-        'eventName': 'eventname',
-        'eventSource': 'eventsource',
-        'eventType': 'eventtype',
-        'readOnly': 'readonly',
+        'errorCode': 'errorCode',
+        'eventCategory': 'eventCategory',
+        'eventName': 'eventName',
+        'eventSource': 'eventSource',
+        'eventType': 'eventType',
+        'readOnly': 'readOnly',
         'resources.ARN': 'resourcesArn',
         'resources.type': 'resourcesType',
-        'sessionCredentialFromConsole': 'sessioncredentialfromconsole',
-        'userIdentity.arn': 'useridentityArn',
-        'vpcEndpointId': 'vpcendpointid',
+        'sessionCredentialFromConsole': 'sessionCredentialFromConsole',
+        'userIdentity.arn': 'userIdentityArn',
+        'vpcEndpointId': 'vpcEndpointId',
       },
     ),
     'CloudtrailInsightType': MigrateEnum(
       name: 'CloudtrailInsightType',
       members: <String, String>{
-        'ApiCallRateInsight': 'apicallrateinsight',
-        'ApiErrorRateInsight': 'apierrorrateinsight',
+        'ApiCallRateInsight': 'apiCallRateInsight',
+        'ApiErrorRateInsight': 'apiErrorRateInsight',
       },
     ),
     'CloudtrailReadWriteType': MigrateEnum(
       name: 'CloudtrailReadWriteType',
       members: <String, String>{
-        'ReadOnly': 'readonly',
-        'WriteOnly': 'writeonly',
+        'ReadOnly': 'readOnly',
+        'WriteOnly': 'writeOnly',
         'All': 'all',
       },
     ),
     'CloudtrailType': MigrateEnum(
       name: 'CloudtrailType',
       members: <String, String>{
-        'AWS::DynamoDB::Table': 'awsDynamodbTable',
+        'AWS::DynamoDB::Table': 'awsDynamoDbTable',
         'AWS::Lambda::Function': 'awsLambdaFunction',
         'AWS::S3::Object': 'awsS3Object',
       },
@@ -421048,11 +421048,11 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     ),
     'CloudwatchEventPermissionKey': MigrateEnum(
       name: 'CloudwatchEventPermissionKey',
-      members: <String, String>{'aws:PrincipalOrgID': 'awsPrincipalorgid'},
+      members: <String, String>{'aws:PrincipalOrgID': 'awsPrincipalOrgId'},
     ),
     'CloudwatchEventPermissionType': MigrateEnum(
       name: 'CloudwatchEventPermissionType',
-      members: <String, String>{'StringEquals': 'stringequals'},
+      members: <String, String>{'StringEquals': 'stringEquals'},
     ),
     'CloudwatchEventRuleState': MigrateEnum(
       name: 'CloudwatchEventRuleState',
@@ -421082,8 +421082,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'CloudwatchEventTargetPlacementConstraintType': MigrateEnum(
       name: 'CloudwatchEventTargetPlacementConstraintType',
       members: <String, String>{
-        'distinctInstance': 'distinctinstance',
-        'memberOf': 'memberof',
+        'distinctInstance': 'distinctInstance',
+        'memberOf': 'memberOf',
       },
     ),
     'CloudwatchEventTargetPropagateTags': MigrateEnum(
@@ -421185,7 +421185,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       name: 'CloudwatchLogSubscriptionFilterDistribution',
       members: <String, String>{
         'Random': 'random',
-        'ByLogStream': 'bylogstream',
+        'ByLogStream': 'byLogStream',
       },
     ),
     'CloudwatchLogSubscriptionFilterEmitSystemFields': MigrateEnum(
@@ -421199,7 +421199,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'CloudwatchLogTransformerEventSource': MigrateEnum(
       name: 'CloudwatchLogTransformerEventSource',
       members: <String, String>{
-        'CloudTrail': 'cloudtrail',
+        'CloudTrail': 'cloudTrail',
         'Route53Resolver': 'route53resolver',
         'VPCFlow': 'vpcflow',
         'EKSAudit': 'eksaudit',
@@ -421226,14 +421226,14 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'CloudwatchMetricAlarmComparisonOperator': MigrateEnum(
       name: 'CloudwatchMetricAlarmComparisonOperator',
       members: <String, String>{
-        'GreaterThanOrEqualToThreshold': 'greaterthanorequaltothreshold',
-        'GreaterThanThreshold': 'greaterthanthreshold',
-        'LessThanThreshold': 'lessthanthreshold',
-        'LessThanOrEqualToThreshold': 'lessthanorequaltothreshold',
+        'GreaterThanOrEqualToThreshold': 'greaterThanOrEqualToThreshold',
+        'GreaterThanThreshold': 'greaterThanThreshold',
+        'LessThanThreshold': 'lessThanThreshold',
+        'LessThanOrEqualToThreshold': 'lessThanOrEqualToThreshold',
         'LessThanLowerOrGreaterThanUpperThreshold':
-            'lessthanlowerorgreaterthanupperthreshold',
-        'LessThanLowerThreshold': 'lessthanlowerthreshold',
-        'GreaterThanUpperThreshold': 'greaterthanupperthreshold',
+            'lessThanLowerOrGreaterThanUpperThreshold',
+        'LessThanLowerThreshold': 'lessThanLowerThreshold',
+        'GreaterThanUpperThreshold': 'greaterThanUpperThreshold',
       },
     ),
     'CloudwatchMetricAlarmEvaluateLowSampleCountPercentiles': MigrateEnum(
@@ -421275,7 +421275,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'CloudwatchMetricAlarmStat': MigrateEnum(
       name: 'CloudwatchMetricAlarmStat',
       members: <String, String>{
-        'SampleCount': 'samplecount',
+        'SampleCount': 'sampleCount',
         'Average': 'average',
         'Sum': 'sum',
         'Minimum': 'minimum',
@@ -421285,7 +421285,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'CloudwatchMetricAlarmStatistic': MigrateEnum(
       name: 'CloudwatchMetricAlarmStatistic',
       members: <String, String>{
-        'SampleCount': 'samplecount',
+        'SampleCount': 'sampleCount',
         'Average': 'average',
         'Sum': 'sum',
         'Minimum': 'minimum',
@@ -421298,7 +421298,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'breaching': 'breaching',
         'ignore': 'ignore',
         'missing': 'missing',
-        'notBreaching': 'notbreaching',
+        'notBreaching': 'notBreaching',
       },
     ),
     'CloudwatchMetricAlarmUnit': MigrateEnum(
@@ -421764,31 +421764,31 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       name: 'CodecommitTriggerEvents',
       members: <String, String>{
         'all': 'all',
-        'updateReference': 'updatereference',
-        'createReference': 'createreference',
-        'deleteReference': 'deletereference',
+        'updateReference': 'updateReference',
+        'createReference': 'createReference',
+        'deleteReference': 'deleteReference',
       },
     ),
     'CodeconnectionsConnectionProviderType': MigrateEnum(
       name: 'CodeconnectionsConnectionProviderType',
       members: <String, String>{
         'Bitbucket': 'bitbucket',
-        'GitHub': 'github',
-        'GitHubEnterpriseServer': 'githubenterpriseserver',
-        'GitLab': 'gitlab',
-        'GitLabSelfManaged': 'gitlabselfmanaged',
-        'AzureDevOps': 'azuredevops',
+        'GitHub': 'gitHub',
+        'GitHubEnterpriseServer': 'gitHubEnterpriseServer',
+        'GitLab': 'gitLab',
+        'GitLabSelfManaged': 'gitLabSelfManaged',
+        'AzureDevOps': 'azureDevOps',
       },
     ),
     'CodeconnectionsHostProviderType': MigrateEnum(
       name: 'CodeconnectionsHostProviderType',
       members: <String, String>{
         'Bitbucket': 'bitbucket',
-        'GitHub': 'github',
-        'GitHubEnterpriseServer': 'githubenterpriseserver',
-        'GitLab': 'gitlab',
-        'GitLabSelfManaged': 'gitlabselfmanaged',
-        'AzureDevOps': 'azuredevops',
+        'GitHub': 'gitHub',
+        'GitHubEnterpriseServer': 'gitHubEnterpriseServer',
+        'GitLab': 'gitLab',
+        'GitLabSelfManaged': 'gitLabSelfManaged',
+        'AzureDevOps': 'azureDevOps',
       },
     ),
     'CodedeployAppComputePlatform': MigrateEnum(
@@ -421817,9 +421817,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'CodedeployDeploymentConfigTrafficRoutingConfigType': MigrateEnum(
       name: 'CodedeployDeploymentConfigTrafficRoutingConfigType',
       members: <String, String>{
-        'TimeBasedCanary': 'timebasedcanary',
-        'TimeBasedLinear': 'timebasedlinear',
-        'AllAtOnce': 'allatonce',
+        'TimeBasedCanary': 'timeBasedCanary',
+        'TimeBasedLinear': 'timeBasedLinear',
+        'AllAtOnce': 'allAtOnce',
       },
     ),
     'CodedeployDeploymentGroupActionOnTimeout': MigrateEnum(
@@ -421866,16 +421866,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'CodedeployDeploymentGroupTriggerEvents': MigrateEnum(
       name: 'CodedeployDeploymentGroupTriggerEvents',
       members: <String, String>{
-        'DeploymentStart': 'deploymentstart',
-        'DeploymentSuccess': 'deploymentsuccess',
-        'DeploymentFailure': 'deploymentfailure',
-        'DeploymentStop': 'deploymentstop',
-        'DeploymentRollback': 'deploymentrollback',
-        'DeploymentReady': 'deploymentready',
-        'InstanceStart': 'instancestart',
-        'InstanceSuccess': 'instancesuccess',
-        'InstanceFailure': 'instancefailure',
-        'InstanceReady': 'instanceready',
+        'DeploymentStart': 'deploymentStart',
+        'DeploymentSuccess': 'deploymentSuccess',
+        'DeploymentFailure': 'deploymentFailure',
+        'DeploymentStop': 'deploymentStop',
+        'DeploymentRollback': 'deploymentRollback',
+        'DeploymentReady': 'deploymentReady',
+        'InstanceStart': 'instanceStart',
+        'InstanceSuccess': 'instanceSuccess',
+        'InstanceFailure': 'instanceFailure',
+        'InstanceReady': 'instanceReady',
       },
     ),
     'CodedeployDeploymentGroupType': MigrateEnum(
@@ -421941,7 +421941,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       name: 'CodepipelineOwner',
       members: <String, String>{
         'AWS': 'aws',
-        'ThirdParty': 'thirdparty',
+        'ThirdParty': 'thirdParty',
         'Custom': 'custom',
       },
     ),
@@ -421981,20 +421981,20 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       name: 'CodestarconnectionsConnectionProviderType',
       members: <String, String>{
         'Bitbucket': 'bitbucket',
-        'GitHub': 'github',
-        'GitHubEnterpriseServer': 'githubenterpriseserver',
-        'GitLab': 'gitlab',
-        'GitLabSelfManaged': 'gitlabselfmanaged',
+        'GitHub': 'gitHub',
+        'GitHubEnterpriseServer': 'gitHubEnterpriseServer',
+        'GitLab': 'gitLab',
+        'GitLabSelfManaged': 'gitLabSelfManaged',
       },
     ),
     'CodestarconnectionsHostProviderType': MigrateEnum(
       name: 'CodestarconnectionsHostProviderType',
       members: <String, String>{
         'Bitbucket': 'bitbucket',
-        'GitHub': 'github',
-        'GitHubEnterpriseServer': 'githubenterpriseserver',
-        'GitLab': 'gitlab',
-        'GitLabSelfManaged': 'gitlabselfmanaged',
+        'GitHub': 'gitHub',
+        'GitHubEnterpriseServer': 'gitHubEnterpriseServer',
+        'GitLab': 'gitLab',
+        'GitLabSelfManaged': 'gitLabSelfManaged',
       },
     ),
     'CodestarnotificationsNotificationRuleDetailType': MigrateEnum(
@@ -422008,7 +422008,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'CognitoIdentityPoolRolesAttachmentAmbiguousRoleResolution': MigrateEnum(
       name: 'CognitoIdentityPoolRolesAttachmentAmbiguousRoleResolution',
       members: <String, String>{
-        'AuthenticatedRole': 'authenticatedrole',
+        'AuthenticatedRole': 'authenticatedRole',
         'Deny': 'deny',
       },
     ),
@@ -422017,8 +422017,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Equals': 'equals',
         'Contains': 'contains',
-        'StartsWith': 'startswith',
-        'NotEqual': 'notequal',
+        'StartsWith': 'startsWith',
+        'NotEqual': 'notEqual',
       },
     ),
     'CognitoIdentityPoolRolesAttachmentType': MigrateEnum(
@@ -422031,16 +422031,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'SAML': 'saml',
         'Facebook': 'facebook',
         'Google': 'google',
-        'LoginWithAmazon': 'loginwithamazon',
-        'SignInWithApple': 'signinwithapple',
+        'LoginWithAmazon': 'loginWithAmazon',
+        'SignInWithApple': 'signInWithApple',
         'OIDC': 'oidc',
       },
     ),
     'CognitoLogDeliveryConfigurationEventSource': MigrateEnum(
       name: 'CognitoLogDeliveryConfigurationEventSource',
       members: <String, String>{
-        'userNotification': 'usernotification',
-        'userAuthEvents': 'userauthevents',
+        'userNotification': 'userNotification',
+        'userAuthEvents': 'userAuthEvents',
       },
     ),
     'CognitoLogDeliveryConfigurationLogLevel': MigrateEnum(
@@ -422175,7 +422175,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       members: <String, String>{
         'String': 'string',
         'Number': 'number',
-        'DateTime': 'datetime',
+        'DateTime': 'dateTime',
         'Boolean': 'boolean',
       },
     ),
@@ -422425,23 +422425,23 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'ComputeoptimizerRecommendationPreferencesMetricName': MigrateEnum(
       name: 'ComputeoptimizerRecommendationPreferencesMetricName',
       members: <String, String>{
-        'CpuUtilization': 'cpuutilization',
-        'MemoryUtilization': 'memoryutilization',
+        'CpuUtilization': 'cpuUtilization',
+        'MemoryUtilization': 'memoryUtilization',
       },
     ),
     'ComputeoptimizerRecommendationPreferencesPreferredResourceName':
         MigrateEnum(
           name:
               'ComputeoptimizerRecommendationPreferencesPreferredResourceName',
-          members: <String, String>{'Ec2InstanceTypes': 'ec2instancetypes'},
+          members: <String, String>{'Ec2InstanceTypes': 'ec2instanceTypes'},
         ),
     'ComputeoptimizerRecommendationPreferencesResourceType': MigrateEnum(
       name: 'ComputeoptimizerRecommendationPreferencesResourceType',
       members: <String, String>{
-        'AutoScalingGroup': 'autoscalinggroup',
+        'AutoScalingGroup': 'autoScalingGroup',
         'Ec2Instance': 'ec2instance',
-        'RdsDBInstance': 'rdsdbinstance',
-        'AuroraDBClusterStorage': 'auroradbclusterstorage',
+        'RdsDBInstance': 'rdsDbinstance',
+        'AuroraDBClusterStorage': 'auroraDbclusterStorage',
       },
     ),
     'ComputeoptimizerRecommendationPreferencesSavingsEstimationMode':
@@ -422449,16 +422449,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           name:
               'ComputeoptimizerRecommendationPreferencesSavingsEstimationMode',
           members: <String, String>{
-            'AfterDiscounts': 'afterdiscounts',
-            'BeforeDiscounts': 'beforediscounts',
+            'AfterDiscounts': 'afterDiscounts',
+            'BeforeDiscounts': 'beforeDiscounts',
           },
         ),
     'ComputeoptimizerRecommendationPreferencesScopeName': MigrateEnum(
       name: 'ComputeoptimizerRecommendationPreferencesScopeName',
       members: <String, String>{
         'Organization': 'organization',
-        'AccountId': 'accountid',
-        'ResourceArn': 'resourcearn',
+        'AccountId': 'accountId',
+        'ResourceArn': 'resourceArn',
       },
     ),
     'ComputeoptimizerRecommendationPreferencesSource': MigrateEnum(
@@ -422466,7 +422466,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Datadog': 'datadog',
         'Dynatrace': 'dynatrace',
-        'NewRelic': 'newrelic',
+        'NewRelic': 'newRelic',
         'Instana': 'instana',
       },
     ),
@@ -422485,19 +422485,19 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'Three_Hours': 'threeHours',
         'Six_Hours': 'sixHours',
         'Twelve_Hours': 'twelveHours',
-        'TwentyFour_Hours': 'twentyfourHours',
+        'TwentyFour_Hours': 'twentyFourHours',
       },
     ),
     'ConfigConfigRuleMessageType': MigrateEnum(
       name: 'ConfigConfigRuleMessageType',
       members: <String, String>{
         'ConfigurationItemChangeNotification':
-            'configurationitemchangenotification',
+            'configurationItemChangeNotification',
         'ConfigurationSnapshotDeliveryCompleted':
-            'configurationsnapshotdeliverycompleted',
-        'ScheduledNotification': 'schedulednotification',
+            'configurationSnapshotDeliveryCompleted',
+        'ScheduledNotification': 'scheduledNotification',
         'OversizedConfigurationItemChangeNotification':
-            'oversizedconfigurationitemchangenotification',
+            'oversizedConfigurationItemChangeNotification',
       },
     ),
     'ConfigConfigRuleMode': MigrateEnum(
@@ -422522,7 +422522,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'Three_Hours': 'threeHours',
         'Six_Hours': 'sixHours',
         'Twelve_Hours': 'twelveHours',
-        'TwentyFour_Hours': 'twentyfourHours',
+        'TwentyFour_Hours': 'twentyFourHours',
       },
     ),
     'ConfigConfigurationRecorderRecordingFrequency': MigrateEnum(
@@ -422544,7 +422544,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'Three_Hours': 'threeHours',
         'Six_Hours': 'sixHours',
         'Twelve_Hours': 'twelveHours',
-        'TwentyFour_Hours': 'twentyfourHours',
+        'TwentyFour_Hours': 'twentyFourHours',
       },
     ),
     'ConfigOrganizationCustomPolicyRuleMaximumExecutionFrequency': MigrateEnum(
@@ -422554,16 +422554,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'Three_Hours': 'threeHours',
         'Six_Hours': 'sixHours',
         'Twelve_Hours': 'twelveHours',
-        'TwentyFour_Hours': 'twentyfourHours',
+        'TwentyFour_Hours': 'twentyFourHours',
       },
     ),
     'ConfigOrganizationCustomPolicyRuleTriggerTypes': MigrateEnum(
       name: 'ConfigOrganizationCustomPolicyRuleTriggerTypes',
       members: <String, String>{
         'ConfigurationItemChangeNotification':
-            'configurationitemchangenotification',
+            'configurationItemChangeNotification',
         'OversizedConfigurationItemChangeNotification':
-            'oversizedconfigurationitemchangenotification',
+            'oversizedConfigurationItemChangeNotification',
       },
     ),
     'ConfigOrganizationCustomRuleMaximumExecutionFrequency': MigrateEnum(
@@ -422573,17 +422573,17 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'Three_Hours': 'threeHours',
         'Six_Hours': 'sixHours',
         'Twelve_Hours': 'twelveHours',
-        'TwentyFour_Hours': 'twentyfourHours',
+        'TwentyFour_Hours': 'twentyFourHours',
       },
     ),
     'ConfigOrganizationCustomRuleTriggerTypes': MigrateEnum(
       name: 'ConfigOrganizationCustomRuleTriggerTypes',
       members: <String, String>{
         'ConfigurationItemChangeNotification':
-            'configurationitemchangenotification',
+            'configurationItemChangeNotification',
         'OversizedConfigurationItemChangeNotification':
-            'oversizedconfigurationitemchangenotification',
-        'ScheduledNotification': 'schedulednotification',
+            'oversizedConfigurationItemChangeNotification',
+        'ScheduledNotification': 'scheduledNotification',
       },
     ),
     'ConfigOrganizationManagedRuleMaximumExecutionFrequency': MigrateEnum(
@@ -422593,7 +422593,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'Three_Hours': 'threeHours',
         'Six_Hours': 'sixHours',
         'Twelve_Hours': 'twelveHours',
-        'TwentyFour_Hours': 'twentyfourHours',
+        'TwentyFour_Hours': 'twentyFourHours',
       },
     ),
     'ConfigRemediationConfigurationTargetType': MigrateEnum(
@@ -423017,8 +423017,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'CostoptimizationhubPreferencesSavingsEstimationMode': MigrateEnum(
       name: 'CostoptimizationhubPreferencesSavingsEstimationMode',
       members: <String, String>{
-        'BeforeDiscounts': 'beforediscounts',
-        'AfterDiscounts': 'afterdiscounts',
+        'BeforeDiscounts': 'beforeDiscounts',
+        'AfterDiscounts': 'afterDiscounts',
       },
     ),
     'CurReportDefinitionAdditionalArtifacts': MigrateEnum(
@@ -423047,7 +423047,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     ),
     'CurReportDefinitionFormat': MigrateEnum(
       name: 'CurReportDefinitionFormat',
-      members: <String, String>{'textORcsv': 'textorcsv', 'Parquet': 'parquet'},
+      members: <String, String>{'textORcsv': 'textOrcsv', 'Parquet': 'parquet'},
     ),
     'CurReportDefinitionReportVersioning': MigrateEnum(
       name: 'CurReportDefinitionReportVersioning',
@@ -423701,10 +423701,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'DirectoryServiceDirectoryType': MigrateEnum(
       name: 'DirectoryServiceDirectoryType',
       members: <String, String>{
-        'SimpleAD': 'simplead',
+        'SimpleAD': 'simpleAd',
         'ADConnector': 'adconnector',
-        'MicrosoftAD': 'microsoftad',
-        'SharedMicrosoftAD': 'sharedmicrosoftad',
+        'MicrosoftAD': 'microsoftAd',
+        'SharedMicrosoftAD': 'sharedMicrosoftAd',
       },
     ),
     'DirectoryServiceRadiusSettingsAuthenticationProtocol': MigrateEnum(
@@ -423742,10 +423742,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'DirectoryservicedataGroupScope': MigrateEnum(
       name: 'DirectoryservicedataGroupScope',
       members: <String, String>{
-        'DomainLocal': 'domainlocal',
+        'DomainLocal': 'domainLocal',
         'Global': 'global',
         'Universal': 'universal',
-        'BuiltinLocal': 'builtinlocal',
+        'BuiltinLocal': 'builtinLocal',
       },
     ),
     'DirectoryservicedataGroupType': MigrateEnum(
@@ -423778,7 +423778,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     ),
     'DlmLifecyclePolicyEventType': MigrateEnum(
       name: 'DlmLifecyclePolicyEventType',
-      members: <String, String>{'shareSnapshot': 'sharesnapshot'},
+      members: <String, String>{'shareSnapshot': 'shareSnapshot'},
     ),
     'DlmLifecyclePolicyExecutionHandlerService': MigrateEnum(
       name: 'DlmLifecyclePolicyExecutionHandlerService',
@@ -425040,7 +425040,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     ),
     'EcsClusterSettingName': MigrateEnum(
       name: 'EcsClusterSettingName',
-      members: <String, String>{'containerInsights': 'containerinsights'},
+      members: <String, String>{'containerInsights': 'containerInsights'},
     ),
     'EcsDaemonPropagateTags': MigrateEnum(
       name: 'EcsDaemonPropagateTags',
@@ -425190,8 +425190,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'EcsServicePlacementConstraintsType': MigrateEnum(
       name: 'EcsServicePlacementConstraintsType',
       members: <String, String>{
-        'distinctInstance': 'distinctinstance',
-        'memberOf': 'memberof',
+        'distinctInstance': 'distinctInstance',
+        'memberOf': 'memberOf',
       },
     ),
     'EcsServicePropagateTags': MigrateEnum(
@@ -425273,7 +425273,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     ),
     'EcsTaskDefinitionPlacementConstraintsType': MigrateEnum(
       name: 'EcsTaskDefinitionPlacementConstraintsType',
-      members: <String, String>{'memberOf': 'memberof'},
+      members: <String, String>{'memberOf': 'memberOf'},
     ),
     'EcsTaskDefinitionProxyConfigurationType': MigrateEnum(
       name: 'EcsTaskDefinitionProxyConfigurationType',
@@ -425316,8 +425316,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'EfsFileSystemPerformanceMode': MigrateEnum(
       name: 'EfsFileSystemPerformanceMode',
       members: <String, String>{
-        'generalPurpose': 'generalpurpose',
-        'maxIO': 'maxio',
+        'generalPurpose': 'generalPurpose',
+        'maxIO': 'maxIo',
       },
     ),
     'EfsFileSystemReplicationOverwrite': MigrateEnum(
@@ -425441,7 +425441,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'api': 'api',
         'audit': 'audit',
         'authenticator': 'authenticator',
-        'controllerManager': 'controllermanager',
+        'controllerManager': 'controllerManager',
         'scheduler': 'scheduler',
       },
     ),
@@ -425481,8 +425481,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'EksClusterType': MigrateEnum(
       name: 'EksClusterType',
       members: <String, String>{
-        'LeastAllocated': 'leastallocated',
-        'MostAllocated': 'mostallocated',
+        'LeastAllocated': 'leastAllocated',
+        'MostAllocated': 'mostAllocated',
       },
     ),
     'EksNodeGroupAmiType': MigrateEnum(
@@ -425542,7 +425542,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Replace': 'replace',
         'Reboot': 'reboot',
-        'NoAction': 'noaction',
+        'NoAction': 'noAction',
       },
     ),
     'EksNodeGroupUpdateStrategy': MigrateEnum(
@@ -425551,7 +425551,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     ),
     'ElasticBeanstalkEnvironmentTier': MigrateEnum(
       name: 'ElasticBeanstalkEnvironmentTier',
-      members: <String, String>{'WebServer': 'webserver', 'Worker': 'worker'},
+      members: <String, String>{'WebServer': 'webServer', 'Worker': 'worker'},
     ),
     'ElasticacheClusterAzMode': MigrateEnum(
       name: 'ElasticacheClusterAzMode',
@@ -425747,9 +425747,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       name: 'ElastictranscoderPipelineAccess',
       members: <String, String>{
         'Read': 'read',
-        'ReadAcp': 'readacp',
-        'WriteAcp': 'writeacp',
-        'FullControl': 'fullcontrol',
+        'ReadAcp': 'readAcp',
+        'WriteAcp': 'writeAcp',
+        'FullControl': 'fullControl',
       },
     ),
     'ElastictranscoderPipelineGranteeType': MigrateEnum(
@@ -425764,7 +425764,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       name: 'ElastictranscoderPipelineStorageClass',
       members: <String, String>{
         'Standard': 'standard',
-        'ReducedRedundancy': 'reducedredundancy',
+        'ReducedRedundancy': 'reducedRedundancy',
       },
     ),
     'ElastictranscoderPresetAspectRatio': MigrateEnum(
@@ -425791,10 +425791,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'ElastictranscoderPresetAudioPackingMode': MigrateEnum(
       name: 'ElastictranscoderPresetAudioPackingMode',
       members: <String, String>{
-        'SingleTrack': 'singletrack',
-        'OneChannelPerTrack': 'onechannelpertrack',
+        'SingleTrack': 'singleTrack',
+        'OneChannelPerTrack': 'oneChannelPerTrack',
         'OneChannelPerTrackWithMosTo8Tracks':
-            'onechannelpertrackwithmosto8tracks',
+            'oneChannelPerTrackWithMosTo8tracks',
       },
     ),
     'ElastictranscoderPresetBitDepth': MigrateEnum(
@@ -425808,7 +425808,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     ),
     'ElastictranscoderPresetBitOrder': MigrateEnum(
       name: 'ElastictranscoderPresetBitOrder',
-      members: <String, String>{'LittleEndian': 'littleendian'},
+      members: <String, String>{'LittleEndian': 'littleEndian'},
     ),
     'ElastictranscoderPresetChannels': MigrateEnum(
       name: 'ElastictranscoderPresetChannels',
@@ -425895,7 +425895,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     ),
     'ElastictranscoderPresetPaddingPolicy': MigrateEnum(
       name: 'ElastictranscoderPresetPaddingPolicy',
-      members: <String, String>{'Pad': 'pad', 'NoPad': 'nopad'},
+      members: <String, String>{'Pad': 'pad', 'NoPad': 'noPad'},
     ),
     'ElastictranscoderPresetProfile': MigrateEnum(
       name: 'ElastictranscoderPresetProfile',
@@ -425932,8 +425932,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'Fill': 'fill',
         'Stretch': 'stretch',
         'Keep': 'keep',
-        'ShrinkToFit': 'shrinktofit',
-        'ShrinkToFill': 'shrinktofill',
+        'ShrinkToFit': 'shrinkToFit',
+        'ShrinkToFill': 'shrinkToFill',
       },
     ),
     'ElastictranscoderPresetType': MigrateEnum(
@@ -425963,7 +425963,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Fit': 'fit',
         'Stretch': 'stretch',
-        'ShrinkToFit': 'shrinktofit',
+        'ShrinkToFit': 'shrinkToFit',
       },
     ),
     'ElbDesyncMitigationMode': MigrateEnum(
@@ -426027,7 +426027,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'EmrManagedScalingPolicyUnitType': MigrateEnum(
       name: 'EmrManagedScalingPolicyUnitType',
       members: <String, String>{
-        'InstanceFleetUnits': 'instancefleetunits',
+        'InstanceFleetUnits': 'instanceFleetUnits',
         'Instances': 'instances',
         'VCPU': 'vcpu',
       },
@@ -427058,8 +427058,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'GameliftFleetNewGameSessionProtectionPolicy': MigrateEnum(
       name: 'GameliftFleetNewGameSessionProtectionPolicy',
       members: <String, String>{
-        'NoProtection': 'noprotection',
-        'FullProtection': 'fullprotection',
+        'NoProtection': 'noProtection',
+        'FullProtection': 'fullProtection',
       },
     ),
     'GameliftFleetProtocol': MigrateEnum(
@@ -427181,8 +427181,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'GlacierVaultEvents': MigrateEnum(
       name: 'GlacierVaultEvents',
       members: <String, String>{
-        'ArchiveRetrievalCompleted': 'archiveretrievalcompleted',
-        'InventoryRetrievalCompleted': 'inventoryretrievalcompleted',
+        'ArchiveRetrievalCompleted': 'archiveRetrievalCompleted',
+        'InventoryRetrievalCompleted': 'inventoryRetrievalCompleted',
       },
     ),
     'GlobalacceleratorAcceleratorIpAddressType': MigrateEnum(
@@ -427305,8 +427305,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'GlueClassifierSerde': MigrateEnum(
       name: 'GlueClassifierSerde',
       members: <String, String>{
-        'OpenCSVSerDe': 'opencsvserde',
-        'LazySimpleSerDe': 'lazysimpleserde',
+        'OpenCSVSerDe': 'openCsvserDe',
+        'LazySimpleSerDe': 'lazySimpleSerDe',
         'None': 'none',
       },
     ),
@@ -427742,8 +427742,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'IamOrganizationsFeaturesEnabledFeatures': MigrateEnum(
       name: 'IamOrganizationsFeaturesEnabledFeatures',
       members: <String, String>{
-        'RootCredentialsManagement': 'rootcredentialsmanagement',
-        'RootSessions': 'rootsessions',
+        'RootCredentialsManagement': 'rootCredentialsManagement',
+        'RootSessions': 'rootSessions',
       },
     ),
     'IamSecurityTokenServicePreferencesGlobalEndpointTokenVersion': MigrateEnum(
@@ -427775,7 +427775,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Windows': 'windows',
         'Linux': 'linux',
-        'macOS': 'macos',
+        'macOS': 'macOs',
       },
     ),
     'ImagebuilderContainerRecipeContainerType': MigrateEnum(
@@ -428361,8 +428361,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           name:
               'KinesisFirehoseDeliveryStreamElasticsearchConfigurationS3BackupMode',
           members: <String, String>{
-            'FailedDocumentsOnly': 'faileddocumentsonly',
-            'AllDocuments': 'alldocuments',
+            'FailedDocumentsOnly': 'failedDocumentsOnly',
+            'AllDocuments': 'allDocuments',
           },
         ),
     'KinesisFirehoseDeliveryStreamExtendedS3ConfigurationS3BackupMode':
@@ -428387,18 +428387,18 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           name:
               'KinesisFirehoseDeliveryStreamHttpEndpointConfigurationS3BackupMode',
           members: <String, String>{
-            'FailedDataOnly': 'faileddataonly',
-            'AllData': 'alldata',
+            'FailedDataOnly': 'failedDataOnly',
+            'AllData': 'allData',
           },
         ),
     'KinesisFirehoseDeliveryStreamIndexRotationPeriod': MigrateEnum(
       name: 'KinesisFirehoseDeliveryStreamIndexRotationPeriod',
       members: <String, String>{
-        'NoRotation': 'norotation',
-        'OneHour': 'onehour',
-        'OneDay': 'oneday',
-        'OneWeek': 'oneweek',
-        'OneMonth': 'onemonth',
+        'NoRotation': 'noRotation',
+        'OneHour': 'oneHour',
+        'OneDay': 'oneDay',
+        'OneWeek': 'oneWeek',
+        'OneMonth': 'oneMonth',
       },
     ),
     'KinesisFirehoseDeliveryStreamKeyType': MigrateEnum(
@@ -428427,8 +428427,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'KinesisFirehoseDeliveryStreamSplunkConfigurationS3BackupMode': MigrateEnum(
       name: 'KinesisFirehoseDeliveryStreamSplunkConfigurationS3BackupMode',
       members: <String, String>{
-        'FailedEventsOnly': 'failedeventsonly',
-        'AllEvents': 'allevents',
+        'FailedEventsOnly': 'failedEventsOnly',
+        'AllEvents': 'allEvents',
       },
     ),
     'KinesisFirehoseDeliveryStreamWriterVersion': MigrateEnum(
@@ -428449,15 +428449,15 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'KinesisStreamShardLevelMetrics': MigrateEnum(
       name: 'KinesisStreamShardLevelMetrics',
       members: <String, String>{
-        'IncomingBytes': 'incomingbytes',
-        'IncomingRecords': 'incomingrecords',
-        'OutgoingBytes': 'outgoingbytes',
-        'OutgoingRecords': 'outgoingrecords',
+        'IncomingBytes': 'incomingBytes',
+        'IncomingRecords': 'incomingRecords',
+        'OutgoingBytes': 'outgoingBytes',
+        'OutgoingRecords': 'outgoingRecords',
         'WriteProvisionedThroughputExceeded':
-            'writeprovisionedthroughputexceeded',
+            'writeProvisionedThroughputExceeded',
         'ReadProvisionedThroughputExceeded':
-            'readprovisionedthroughputexceeded',
-        'IteratorAgeMilliseconds': 'iteratoragemilliseconds',
+            'readProvisionedThroughputExceeded',
+        'IteratorAgeMilliseconds': 'iteratorAgeMilliseconds',
         'ALL': 'all',
       },
     ),
@@ -428590,22 +428590,22 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Decrypt': 'decrypt',
         'Encrypt': 'encrypt',
-        'GenerateDataKey': 'generatedatakey',
-        'GenerateDataKeyWithoutPlaintext': 'generatedatakeywithoutplaintext',
-        'ReEncryptFrom': 'reencryptfrom',
-        'ReEncryptTo': 'reencryptto',
+        'GenerateDataKey': 'generateDataKey',
+        'GenerateDataKeyWithoutPlaintext': 'generateDataKeyWithoutPlaintext',
+        'ReEncryptFrom': 'reEncryptFrom',
+        'ReEncryptTo': 'reEncryptTo',
         'Sign': 'sign',
         'Verify': 'verify',
-        'GetPublicKey': 'getpublickey',
-        'CreateGrant': 'creategrant',
-        'RetireGrant': 'retiregrant',
-        'DescribeKey': 'describekey',
-        'GenerateDataKeyPair': 'generatedatakeypair',
+        'GetPublicKey': 'getPublicKey',
+        'CreateGrant': 'createGrant',
+        'RetireGrant': 'retireGrant',
+        'DescribeKey': 'describeKey',
+        'GenerateDataKeyPair': 'generateDataKeyPair',
         'GenerateDataKeyPairWithoutPlaintext':
-            'generatedatakeypairwithoutplaintext',
-        'GenerateMac': 'generatemac',
-        'VerifyMac': 'verifymac',
-        'DeriveSharedSecret': 'derivesharedsecret',
+            'generateDataKeyPairWithoutPlaintext',
+        'GenerateMac': 'generateMac',
+        'VerifyMac': 'verifyMac',
+        'DeriveSharedSecret': 'deriveSharedSecret',
       },
     ),
     'KmsKeyCustomerMasterKeySpec': MigrateEnum(
@@ -428730,22 +428730,22 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'LambdaEventSourceMappingFullDocument': MigrateEnum(
       name: 'LambdaEventSourceMappingFullDocument',
       members: <String, String>{
-        'UpdateLookup': 'updatelookup',
+        'UpdateLookup': 'updateLookup',
         'Default': 'defaultCase',
       },
     ),
     'LambdaEventSourceMappingFunctionResponseTypes': MigrateEnum(
       name: 'LambdaEventSourceMappingFunctionResponseTypes',
       members: <String, String>{
-        'ReportBatchItemFailures': 'reportbatchitemfailures',
+        'ReportBatchItemFailures': 'reportBatchItemFailures',
       },
     ),
     'LambdaEventSourceMappingMetrics': MigrateEnum(
       name: 'LambdaEventSourceMappingMetrics',
       members: <String, String>{
-        'EventCount': 'eventcount',
-        'ErrorCount': 'errorcount',
-        'KafkaMetrics': 'kafkametrics',
+        'EventCount': 'eventCount',
+        'ErrorCount': 'errorCount',
+        'KafkaMetrics': 'kafkaMetrics',
       },
     ),
     'LambdaEventSourceMappingStartingPosition': MigrateEnum(
@@ -428790,7 +428790,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'LambdaFunctionApplyOn': MigrateEnum(
       name: 'LambdaFunctionApplyOn',
       members: <String, String>{
-        'PublishedVersions': 'publishedversions',
+        'PublishedVersions': 'publishedVersions',
         'None': 'none',
       },
     ),
@@ -428806,7 +428806,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       name: 'LambdaFunctionMode',
       members: <String, String>{
         'Active': 'active',
-        'PassThrough': 'passthrough',
+        'PassThrough': 'passThrough',
       },
     ),
     'LambdaFunctionPackageType': MigrateEnum(
@@ -428975,19 +428975,19 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Auto': 'auto',
         'Manual': 'manual',
-        'FunctionUpdate': 'functionupdate',
+        'FunctionUpdate': 'functionUpdate',
       },
     ),
     'LambdacoreNetworkConnectorAssociatedComputeResourceTypes': MigrateEnum(
       name: 'LambdacoreNetworkConnectorAssociatedComputeResourceTypes',
       members: <String, String>{
-        'MicroVm': 'microvm',
-        'WebFunction': 'webfunction',
+        'MicroVm': 'microVm',
+        'WebFunction': 'webFunction',
       },
     ),
     'LambdacoreNetworkConnectorNetworkProtocol': MigrateEnum(
       name: 'LambdacoreNetworkConnectorNetworkProtocol',
-      members: <String, String>{'IPv4': 'ipv4', 'DualStack': 'dualstack'},
+      members: <String, String>{'IPv4': 'ipv4', 'DualStack': 'dualStack'},
     ),
     'LambdamicrovmsImageAdditionalOsCapabilities': MigrateEnum(
       name: 'LambdamicrovmsImageAdditionalOsCapabilities',
@@ -429000,23 +429000,23 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'LambdawebFunctionEndpointAuthType': MigrateEnum(
       name: 'LambdawebFunctionEndpointAuthType',
       members: <String, String>{
-        'ApplicationManaged': 'applicationmanaged',
-        'IamAuth': 'iamauth',
+        'ApplicationManaged': 'applicationManaged',
+        'IamAuth': 'iamAuth',
       },
     ),
     'LambdawebFunctionEndpointAutoDeploymentMode': MigrateEnum(
       name: 'LambdawebFunctionEndpointAutoDeploymentMode',
       members: <String, String>{
-        'LatestRevision': 'latestrevision',
+        'LatestRevision': 'latestRevision',
         'Disabled': 'disabled',
       },
     ),
     'LambdawebFunctionEndpointType': MigrateEnum(
       name: 'LambdawebFunctionEndpointType',
       members: <String, String>{
-        'HomeRegion': 'homeregion',
-        'MultiRegion': 'multiregion',
-        'PerRegion': 'perregion',
+        'HomeRegion': 'homeRegion',
+        'MultiRegion': 'multiRegion',
+        'PerRegion': 'perRegion',
       },
     ),
     'LambdawebFunctionRevisionApplicationLogLevel': MigrateEnum(
@@ -429682,8 +429682,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'LexIntentType': MigrateEnum(
       name: 'LexIntentType',
       members: <String, String>{
-        'ReturnIntent': 'returnintent',
-        'CodeHook': 'codehook',
+        'ReturnIntent': 'returnIntent',
+        'CodeHook': 'codeHook',
       },
     ),
     'LexSlotTypeValueSelectionStrategy': MigrateEnum(
@@ -429704,38 +429704,38 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     ),
     'Lexv2modelsBotType': MigrateEnum(
       name: 'Lexv2modelsBotType',
-      members: <String, String>{'Bot': 'bot', 'BotNetwork': 'botnetwork'},
+      members: <String, String>{'Bot': 'bot', 'BotNetwork': 'botNetwork'},
     ),
     'Lexv2modelsSlotTypeAudioRecognitionStrategy': MigrateEnum(
       name: 'Lexv2modelsSlotTypeAudioRecognitionStrategy',
       members: <String, String>{
-        'UseSlotValuesAsCustomVocabulary': 'useslotvaluesascustomvocabulary',
+        'UseSlotValuesAsCustomVocabulary': 'useSlotValuesAsCustomVocabulary',
       },
     ),
     'Lexv2modelsSlotTypeResolutionStrategy': MigrateEnum(
       name: 'Lexv2modelsSlotTypeResolutionStrategy',
       members: <String, String>{
-        'OriginalValue': 'originalvalue',
-        'TopResolution': 'topresolution',
+        'OriginalValue': 'originalValue',
+        'TopResolution': 'topResolution',
         'Concatenation': 'concatenation',
       },
     ),
     'LicensemanagerGrantAllowedOperations': MigrateEnum(
       name: 'LicensemanagerGrantAllowedOperations',
       members: <String, String>{
-        'CreateGrant': 'creategrant',
-        'CheckoutLicense': 'checkoutlicense',
-        'CheckoutBorrowLicense': 'checkoutborrowlicense',
-        'CheckInLicense': 'checkinlicense',
-        'ExtendConsumptionLicense': 'extendconsumptionlicense',
-        'ListPurchasedLicenses': 'listpurchasedlicenses',
-        'CreateToken': 'createtoken',
+        'CreateGrant': 'createGrant',
+        'CheckoutLicense': 'checkoutLicense',
+        'CheckoutBorrowLicense': 'checkoutBorrowLicense',
+        'CheckInLicense': 'checkInLicense',
+        'ExtendConsumptionLicense': 'extendConsumptionLicense',
+        'ListPurchasedLicenses': 'listPurchasedLicenses',
+        'CreateToken': 'createToken',
       },
     ),
     'LicensemanagerLicenseConfigurationLicenseCountingType': MigrateEnum(
       name: 'LicensemanagerLicenseConfigurationLicenseCountingType',
       members: <String, String>{
-        'vCPU': 'vcpu',
+        'vCPU': 'vCpu',
         'Instance': 'instance',
         'Core': 'core',
         'Socket': 'socket',
@@ -429772,14 +429772,14 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     ),
     'LocationPlaceIndexIntendedUse': MigrateEnum(
       name: 'LocationPlaceIndexIntendedUse',
-      members: <String, String>{'SingleUse': 'singleuse', 'Storage': 'storage'},
+      members: <String, String>{'SingleUse': 'singleUse', 'Storage': 'storage'},
     ),
     'LocationTrackerPositionFiltering': MigrateEnum(
       name: 'LocationTrackerPositionFiltering',
       members: <String, String>{
-        'TimeBased': 'timebased',
-        'DistanceBased': 'distancebased',
-        'AccuracyBased': 'accuracybased',
+        'TimeBased': 'timeBased',
+        'DistanceBased': 'distanceBased',
+        'AccuracyBased': 'accuracyBased',
       },
     ),
     'M2ApplicationEngineType': MigrateEnum(
@@ -430628,8 +430628,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       name: 'NetworkfirewallLoggingConfigurationLogDestinationType',
       members: <String, String>{
         'S3': 's3',
-        'CloudWatchLogs': 'cloudwatchlogs',
-        'KinesisDataFirehose': 'kinesisdatafirehose',
+        'CloudWatchLogs': 'cloudWatchLogs',
+        'KinesisDataFirehose': 'kinesisDataFirehose',
       },
     ),
     'NetworkfirewallLoggingConfigurationLogType': MigrateEnum(
@@ -430770,7 +430770,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       name: 'NetworkflowmonitorMonitorLocalResourceType',
       members: <String, String>{
         'AWS::EC2::VPC': 'awsEc2Vpc',
-        'AWS::AvailabilityZone': 'awsAvailabilityzone',
+        'AWS::AvailabilityZone': 'awsAvailabilityZone',
         'AWS::EC2::Subnet': 'awsEc2Subnet',
         'AWS::Region': 'awsRegion',
         'AWS::EKS::Cluster': 'awsEksCluster',
@@ -430780,7 +430780,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       name: 'NetworkflowmonitorMonitorRemoteResourceType',
       members: <String, String>{
         'AWS::EC2::VPC': 'awsEc2Vpc',
-        'AWS::AvailabilityZone': 'awsAvailabilityzone',
+        'AWS::AvailabilityZone': 'awsAvailabilityZone',
         'AWS::EC2::Subnet': 'awsEc2Subnet',
         'AWS::AWSService': 'awsAwsservice',
         'AWS::Region': 'awsRegion',
@@ -430877,13 +430877,13 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'NetworksecuritymanagerScopeResourceType': MigrateEnum(
       name: 'NetworksecuritymanagerScopeResourceType',
       members: <String, String>{
-        'AWS::ApiGateway::Stage': 'awsApigatewayStage',
-        'AWS::CloudFront::Distribution': 'awsCloudfrontDistribution',
+        'AWS::ApiGateway::Stage': 'awsApiGatewayStage',
+        'AWS::CloudFront::Distribution': 'awsCloudFrontDistribution',
         'AWS::EC2::EIP': 'awsEc2Eip',
         'AWS::ElasticLoadBalancingV2::LoadBalancer::application':
-            'awsElasticloadbalancingv2LoadbalancerApplication',
+            'awsElasticLoadBalancingV2LoadBalancerApplication',
         'AWS::ElasticLoadBalancing::LoadBalancer':
-            'awsElasticloadbalancingLoadbalancer',
+            'awsElasticLoadBalancingLoadBalancer',
         'AWS::EC2::VPC': 'awsEc2Vpc',
         'AWS::EC2::Subnet': 'awsEc2Subnet',
       },
@@ -430928,15 +430928,15 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'OamLinkResourceTypes': MigrateEnum(
       name: 'OamLinkResourceTypes',
       members: <String, String>{
-        'AWS::CloudWatch::Metric': 'awsCloudwatchMetric',
-        'AWS::Logs::LogGroup': 'awsLogsLoggroup',
+        'AWS::CloudWatch::Metric': 'awsCloudWatchMetric',
+        'AWS::Logs::LogGroup': 'awsLogsLogGroup',
         'AWS::XRay::Trace': 'awsXrayTrace',
         'AWS::ApplicationInsights::Application':
-            'awsApplicationinsightsApplication',
-        'AWS::InternetMonitor::Monitor': 'awsInternetmonitorMonitor',
-        'AWS::ApplicationSignals::Service': 'awsApplicationsignalsService',
+            'awsApplicationInsightsApplication',
+        'AWS::InternetMonitor::Monitor': 'awsInternetMonitorMonitor',
+        'AWS::ApplicationSignals::Service': 'awsApplicationSignalsService',
         'AWS::ApplicationSignals::ServiceLevelObjective':
-            'awsApplicationsignalsServicelevelobjective',
+            'awsApplicationSignalsServiceLevelObjective',
       },
     ),
     'ObservabilityadminCentralizationRuleForOrganizationEncryptedLogGroupStrategy':
@@ -431086,31 +431086,31 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'AWS::EC2::Instance': 'awsEc2Instance',
         'AWS::EC2::VPC': 'awsEc2Vpc',
         'AWS::Lambda::Function': 'awsLambdaFunction',
-        'AWS::CloudTrail': 'awsCloudtrail',
+        'AWS::CloudTrail': 'awsCloudTrail',
         'AWS::EKS::Cluster': 'awsEksCluster',
-        'AWS::WAFv2::WebACL': 'awsWafv2Webacl',
+        'AWS::WAFv2::WebACL': 'awsWafv2WebAcl',
         'AWS::ElasticLoadBalancingV2::LoadBalancer':
-            'awsElasticloadbalancingv2Loadbalancer',
+            'awsElasticLoadBalancingV2LoadBalancer',
         'AWS::Route53Resolver::ResolverEndpoint':
-            'awsRoute53resolverResolverendpoint',
-        'AWS::BedrockAgentCore::Runtime': 'awsBedrockagentcoreRuntime',
-        'AWS::BedrockAgentCore::Browser': 'awsBedrockagentcoreBrowser',
+            'awsRoute53resolverResolverEndpoint',
+        'AWS::BedrockAgentCore::Runtime': 'awsBedrockAgentCoreRuntime',
+        'AWS::BedrockAgentCore::Browser': 'awsBedrockAgentCoreBrowser',
         'AWS::BedrockAgentCore::CodeInterpreter':
-            'awsBedrockagentcoreCodeinterpreter',
-        'AWS::BedrockAgentCore::Gateway': 'awsBedrockagentcoreGateway',
-        'AWS::BedrockAgentCore::Memory': 'awsBedrockagentcoreMemory',
+            'awsBedrockAgentCoreCodeInterpreter',
+        'AWS::BedrockAgentCore::Gateway': 'awsBedrockAgentCoreGateway',
+        'AWS::BedrockAgentCore::Memory': 'awsBedrockAgentCoreMemory',
         'AWS::BedrockAgentCore::WorkloadIdentity':
-            'awsBedrockagentcoreWorkloadidentity',
+            'awsBedrockAgentCoreWorkloadIdentity',
         'AWS::BedrockAgentCore::PaymentManager':
-            'awsBedrockagentcorePaymentmanager',
-        'AWS::SecurityHub::Hub': 'awsSecurityhubHub',
-        'AWS::CloudFront::Distribution': 'awsCloudfrontDistribution',
-        'AWS::SecurityHub::HubV2': 'awsSecurityhubHubv2',
-        'AWS::CloudWatch::OTelEnrichment': 'awsCloudwatchOtelenrichment',
+            'awsBedrockAgentCorePaymentManager',
+        'AWS::SecurityHub::Hub': 'awsSecurityHubHub',
+        'AWS::CloudFront::Distribution': 'awsCloudFrontDistribution',
+        'AWS::SecurityHub::HubV2': 'awsSecurityHubHubV2',
+        'AWS::CloudWatch::OTelEnrichment': 'awsCloudWatchOtelEnrichment',
         'AWS::MSK::Cluster': 'awsMskCluster',
         'AWS::S3::Bucket': 'awsS3Bucket',
-        'AWS::Bedrock::KnowledgeBase': 'awsBedrockKnowledgebase',
-        'AWS::XRay::TransactionSearchConfig': 'awsXrayTransactionsearchconfig',
+        'AWS::Bedrock::KnowledgeBase': 'awsBedrockKnowledgeBase',
+        'AWS::XRay::TransactionSearchConfig': 'awsXrayTransactionSearchConfig',
       },
     ),
     'ObservabilityadminTelemetryRuleForOrganizationTelemetrySourceTypes':
@@ -431171,31 +431171,31 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'AWS::EC2::Instance': 'awsEc2Instance',
         'AWS::EC2::VPC': 'awsEc2Vpc',
         'AWS::Lambda::Function': 'awsLambdaFunction',
-        'AWS::CloudTrail': 'awsCloudtrail',
+        'AWS::CloudTrail': 'awsCloudTrail',
         'AWS::EKS::Cluster': 'awsEksCluster',
-        'AWS::WAFv2::WebACL': 'awsWafv2Webacl',
+        'AWS::WAFv2::WebACL': 'awsWafv2WebAcl',
         'AWS::ElasticLoadBalancingV2::LoadBalancer':
-            'awsElasticloadbalancingv2Loadbalancer',
+            'awsElasticLoadBalancingV2LoadBalancer',
         'AWS::Route53Resolver::ResolverEndpoint':
-            'awsRoute53resolverResolverendpoint',
-        'AWS::BedrockAgentCore::Runtime': 'awsBedrockagentcoreRuntime',
-        'AWS::BedrockAgentCore::Browser': 'awsBedrockagentcoreBrowser',
+            'awsRoute53resolverResolverEndpoint',
+        'AWS::BedrockAgentCore::Runtime': 'awsBedrockAgentCoreRuntime',
+        'AWS::BedrockAgentCore::Browser': 'awsBedrockAgentCoreBrowser',
         'AWS::BedrockAgentCore::CodeInterpreter':
-            'awsBedrockagentcoreCodeinterpreter',
-        'AWS::BedrockAgentCore::Gateway': 'awsBedrockagentcoreGateway',
-        'AWS::BedrockAgentCore::Memory': 'awsBedrockagentcoreMemory',
+            'awsBedrockAgentCoreCodeInterpreter',
+        'AWS::BedrockAgentCore::Gateway': 'awsBedrockAgentCoreGateway',
+        'AWS::BedrockAgentCore::Memory': 'awsBedrockAgentCoreMemory',
         'AWS::BedrockAgentCore::WorkloadIdentity':
-            'awsBedrockagentcoreWorkloadidentity',
+            'awsBedrockAgentCoreWorkloadIdentity',
         'AWS::BedrockAgentCore::PaymentManager':
-            'awsBedrockagentcorePaymentmanager',
-        'AWS::SecurityHub::Hub': 'awsSecurityhubHub',
-        'AWS::CloudFront::Distribution': 'awsCloudfrontDistribution',
-        'AWS::SecurityHub::HubV2': 'awsSecurityhubHubv2',
-        'AWS::CloudWatch::OTelEnrichment': 'awsCloudwatchOtelenrichment',
+            'awsBedrockAgentCorePaymentManager',
+        'AWS::SecurityHub::Hub': 'awsSecurityHubHub',
+        'AWS::CloudFront::Distribution': 'awsCloudFrontDistribution',
+        'AWS::SecurityHub::HubV2': 'awsSecurityHubHubV2',
+        'AWS::CloudWatch::OTelEnrichment': 'awsCloudWatchOtelEnrichment',
         'AWS::MSK::Cluster': 'awsMskCluster',
         'AWS::S3::Bucket': 'awsS3Bucket',
-        'AWS::Bedrock::KnowledgeBase': 'awsBedrockKnowledgebase',
-        'AWS::XRay::TransactionSearchConfig': 'awsXrayTransactionsearchconfig',
+        'AWS::Bedrock::KnowledgeBase': 'awsBedrockKnowledgeBase',
+        'AWS::XRay::TransactionSearchConfig': 'awsXrayTransactionSearchConfig',
       },
     ),
     'ObservabilityadminTelemetryRuleTelemetrySourceTypes': MigrateEnum(
@@ -431326,16 +431326,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       name: 'OpensearchApplicationKey',
       members: <String, String>{
         'opensearchDashboards.dashboardAdmin.users':
-            'opensearchdashboardsDashboardadminUsers',
+            'opensearchDashboardsDashboardAdminUsers',
         'opensearchDashboards.dashboardAdmin.groups':
-            'opensearchdashboardsDashboardadminGroups',
+            'opensearchDashboardsDashboardAdminGroups',
       },
     ),
     'OpensearchDomainDeploymentStrategy': MigrateEnum(
       name: 'OpensearchDomainDeploymentStrategy',
       members: <String, String>{
         'Default': 'defaultCase',
-        'CapacityOptimized': 'capacityoptimized',
+        'CapacityOptimized': 'capacityOptimized',
       },
     ),
     'OpensearchDomainDesiredState': MigrateEnum(
@@ -431361,7 +431361,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     ),
     'OpensearchDomainRolesKey': MigrateEnum(
       name: 'OpensearchDomainRolesKey',
-      members: <String, String>{'GroupName': 'groupname', 'GroupId': 'groupid'},
+      members: <String, String>{'GroupName': 'groupName', 'GroupId': 'groupId'},
     ),
     'OpensearchDomainRollbackOnDisable': MigrateEnum(
       name: 'OpensearchDomainRollbackOnDisable',
@@ -431373,8 +431373,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'OpensearchDomainSubjectKey': MigrateEnum(
       name: 'OpensearchDomainSubjectKey',
       members: <String, String>{
-        'UserName': 'username',
-        'UserId': 'userid',
+        'UserName': 'userName',
+        'UserId': 'userId',
         'Email': 'email',
       },
     ),
@@ -431448,7 +431448,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     ),
     'OpensearchserverlessSecurityConfigGroupAttribute': MigrateEnum(
       name: 'OpensearchserverlessSecurityConfigGroupAttribute',
-      members: <String, String>{'GroupId': 'groupid', 'GroupName': 'groupname'},
+      members: <String, String>{'GroupId': 'groupId', 'GroupName': 'groupName'},
     ),
     'OpensearchserverlessSecurityConfigType': MigrateEnum(
       name: 'OpensearchserverlessSecurityConfigType',
@@ -431461,8 +431461,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'OpensearchserverlessSecurityConfigUserAttribute': MigrateEnum(
       name: 'OpensearchserverlessSecurityConfigUserAttribute',
       members: <String, String>{
-        'UserId': 'userid',
-        'UserName': 'username',
+        'UserId': 'userId',
+        'UserName': 'userName',
         'Email': 'email',
       },
     ),
@@ -431733,7 +431733,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       name: 'PipesPipeContainerOverrideType',
       members: <String, String>{
         'GPU': 'gpu',
-        'InferenceAccelerator': 'inferenceaccelerator',
+        'InferenceAccelerator': 'inferenceAccelerator',
       },
     ),
     'PipesPipeDependsOnType': MigrateEnum(
@@ -431802,8 +431802,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'PipesPipePlacementConstraintType': MigrateEnum(
       name: 'PipesPipePlacementConstraintType',
       members: <String, String>{
-        'distinctInstance': 'distinctinstance',
-        'memberOf': 'memberof',
+        'distinctInstance': 'distinctInstance',
+        'memberOf': 'memberOf',
       },
     ),
     'PipesPipePlacementStrategyType': MigrateEnum(
@@ -432123,8 +432123,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'RdsClusterTimeoutAction': MigrateEnum(
       name: 'RdsClusterTimeoutAction',
       members: <String, String>{
-        'ForceApplyCapacityChange': 'forceapplycapacitychange',
-        'RollbackCapacityChange': 'rollbackcapacitychange',
+        'ForceApplyCapacityChange': 'forceApplyCapacityChange',
+        'RollbackCapacityChange': 'rollbackCapacityChange',
       },
     ),
     'RdsCustomDbEngineVersionStatus': MigrateEnum(
@@ -432295,20 +432295,20 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'ResiliencehubResiliencyPolicyDataLocationConstraint': MigrateEnum(
       name: 'ResiliencehubResiliencyPolicyDataLocationConstraint',
       members: <String, String>{
-        'AnyLocation': 'anylocation',
-        'SameContinent': 'samecontinent',
-        'SameCountry': 'samecountry',
+        'AnyLocation': 'anyLocation',
+        'SameContinent': 'sameContinent',
+        'SameCountry': 'sameCountry',
       },
     ),
     'ResiliencehubResiliencyPolicyTier': MigrateEnum(
       name: 'ResiliencehubResiliencyPolicyTier',
       members: <String, String>{
-        'MissionCritical': 'missioncritical',
+        'MissionCritical': 'missionCritical',
         'Critical': 'critical',
         'Important': 'important',
-        'CoreServices': 'coreservices',
-        'NonCritical': 'noncritical',
-        'NotApplicable': 'notapplicable',
+        'CoreServices': 'coreServices',
+        'NonCritical': 'nonCritical',
+        'NotApplicable': 'notApplicable',
       },
     ),
     'Resiliencehubv2InputSourceOperator': MigrateEnum(
@@ -432424,7 +432424,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Healthy': 'healthy',
         'Unhealthy': 'unhealthy',
-        'LastKnownStatus': 'lastknownstatus',
+        'LastKnownStatus': 'lastKnownStatus',
       },
     ),
     'Route53HealthCheckRegions': MigrateEnum(
@@ -432623,9 +432623,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'Route53ResolverEndpointProtocols': MigrateEnum(
       name: 'Route53ResolverEndpointProtocols',
       members: <String, String>{
-        'DoH': 'doh',
+        'DoH': 'doH',
         'Do53': 'do53',
-        'DoH-FIPS': 'dohFips',
+        'DoH-FIPS': 'doHFips',
       },
     ),
     'Route53ResolverEndpointType': MigrateEnum(
@@ -432698,9 +432698,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'Route53ResolverRuleProtocol': MigrateEnum(
       name: 'Route53ResolverRuleProtocol',
       members: <String, String>{
-        'DoH': 'doh',
+        'DoH': 'doH',
         'Do53': 'do53',
-        'DoH-FIPS': 'dohFips',
+        'DoH-FIPS': 'doHFips',
       },
     ),
     'Route53ResolverRuleType': MigrateEnum(
@@ -433103,7 +433103,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'RumMetricsDestination': MigrateEnum(
       name: 'RumMetricsDestination',
       members: <String, String>{
-        'CloudWatch': 'cloudwatch',
+        'CloudWatch': 'cloudWatch',
         'Evidently': 'evidently',
       },
     ),
@@ -433128,8 +433128,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'S3BucketAclType': MigrateEnum(
       name: 'S3BucketAclType',
       members: <String, String>{
-        'CanonicalUser': 'canonicaluser',
-        'AmazonCustomerByEmail': 'amazoncustomerbyemail',
+        'CanonicalUser': 'canonicalUser',
+        'AmazonCustomerByEmail': 'amazonCustomerByEmail',
         'Group': 'group',
       },
     ),
@@ -433196,24 +433196,24 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       name: 'S3BucketInventoryOptionalFields',
       members: <String, String>{
         'Size': 'size',
-        'LastModifiedDate': 'lastmodifieddate',
-        'StorageClass': 'storageclass',
+        'LastModifiedDate': 'lastModifiedDate',
+        'StorageClass': 'storageClass',
         'ETag': 'etag',
-        'IsMultipartUploaded': 'ismultipartuploaded',
-        'ReplicationStatus': 'replicationstatus',
-        'EncryptionStatus': 'encryptionstatus',
-        'ObjectLockRetainUntilDate': 'objectlockretainuntildate',
-        'ObjectLockMode': 'objectlockmode',
-        'ObjectLockLegalHoldStatus': 'objectlocklegalholdstatus',
-        'ObjectLockEventHoldStatus': 'objectlockeventholdstatus',
-        'ObjectLockEventHoldDuration': 'objectlockeventholdduration',
-        'IntelligentTieringAccessTier': 'intelligenttieringaccesstier',
-        'BucketKeyStatus': 'bucketkeystatus',
-        'ChecksumAlgorithm': 'checksumalgorithm',
-        'ObjectAccessControlList': 'objectaccesscontrollist',
-        'ObjectOwner': 'objectowner',
-        'LifecycleExpirationDate': 'lifecycleexpirationdate',
-        'IntelligentTieringReferenceDate': 'intelligenttieringreferencedate',
+        'IsMultipartUploaded': 'isMultipartUploaded',
+        'ReplicationStatus': 'replicationStatus',
+        'EncryptionStatus': 'encryptionStatus',
+        'ObjectLockRetainUntilDate': 'objectLockRetainUntilDate',
+        'ObjectLockMode': 'objectLockMode',
+        'ObjectLockLegalHoldStatus': 'objectLockLegalHoldStatus',
+        'ObjectLockEventHoldStatus': 'objectLockEventHoldStatus',
+        'ObjectLockEventHoldDuration': 'objectLockEventHoldDuration',
+        'IntelligentTieringAccessTier': 'intelligentTieringAccessTier',
+        'BucketKeyStatus': 'bucketKeyStatus',
+        'ChecksumAlgorithm': 'checksumAlgorithm',
+        'ObjectAccessControlList': 'objectAccessControlList',
+        'ObjectOwner': 'objectOwner',
+        'LifecycleExpirationDate': 'lifecycleExpirationDate',
+        'IntelligentTieringReferenceDate': 'intelligentTieringReferenceDate',
       },
     ),
     'S3BucketLifecycleConfigurationStatus': MigrateEnum(
@@ -433243,8 +433243,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'S3BucketLoggingPartitionDateSource': MigrateEnum(
       name: 'S3BucketLoggingPartitionDateSource',
       members: <String, String>{
-        'EventTime': 'eventtime',
-        'DeliveryTime': 'deliverytime',
+        'EventTime': 'eventTime',
+        'DeliveryTime': 'deliveryTime',
       },
     ),
     'S3BucketLoggingPermission': MigrateEnum(
@@ -433258,8 +433258,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'S3BucketLoggingType': MigrateEnum(
       name: 'S3BucketLoggingType',
       members: <String, String>{
-        'CanonicalUser': 'canonicaluser',
-        'AmazonCustomerByEmail': 'amazoncustomerbyemail',
+        'CanonicalUser': 'canonicalUser',
+        'AmazonCustomerByEmail': 'amazonCustomerByEmail',
         'Group': 'group',
       },
     ),
@@ -433353,9 +433353,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'S3BucketOwnershipControlsObjectOwnership': MigrateEnum(
       name: 'S3BucketOwnershipControlsObjectOwnership',
       members: <String, String>{
-        'BucketOwnerPreferred': 'bucketownerpreferred',
-        'ObjectWriter': 'objectwriter',
-        'BucketOwnerEnforced': 'bucketownerenforced',
+        'BucketOwnerPreferred': 'bucketOwnerPreferred',
+        'ObjectWriter': 'objectWriter',
+        'BucketOwnerEnforced': 'bucketOwnerEnforced',
       },
     ),
     'S3BucketPermissions': MigrateEnum(
@@ -433400,14 +433400,14 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       name: 'S3BucketRequestPayer',
       members: <String, String>{
         'Requester': 'requester',
-        'BucketOwner': 'bucketowner',
+        'BucketOwner': 'bucketOwner',
       },
     ),
     'S3BucketRequestPaymentConfigurationPayer': MigrateEnum(
       name: 'S3BucketRequestPaymentConfigurationPayer',
       members: <String, String>{
         'Requester': 'requester',
-        'BucketOwner': 'bucketowner',
+        'BucketOwner': 'bucketOwner',
       },
     ),
     'S3BucketServerSideEncryptionConfigurationBlockedEncryptionTypes':
@@ -433444,7 +433444,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'S3BucketType': MigrateEnum(
       name: 'S3BucketType',
       members: <String, String>{
-        'CanonicalUser': 'canonicaluser',
+        'CanonicalUser': 'canonicalUser',
         'Group': 'group',
       },
     ),
@@ -433579,8 +433579,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'S3ObjectCopyType': MigrateEnum(
       name: 'S3ObjectCopyType',
       members: <String, String>{
-        'CanonicalUser': 'canonicaluser',
-        'AmazonCustomerByEmail': 'amazoncustomerbyemail',
+        'CanonicalUser': 'canonicalUser',
+        'AmazonCustomerByEmail': 'amazonCustomerByEmail',
         'Group': 'group',
       },
     ),
@@ -433652,32 +433652,32 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'S3controlDirectoryBucketAccessPointScopePermissions': MigrateEnum(
       name: 'S3controlDirectoryBucketAccessPointScopePermissions',
       members: <String, String>{
-        'GetObject': 'getobject',
-        'GetObjectAttributes': 'getobjectattributes',
-        'ListMultipartUploadParts': 'listmultipartuploadparts',
-        'ListBucket': 'listbucket',
-        'ListBucketMultipartUploads': 'listbucketmultipartuploads',
-        'PutObject': 'putobject',
-        'DeleteObject': 'deleteobject',
-        'AbortMultipartUpload': 'abortmultipartupload',
+        'GetObject': 'getObject',
+        'GetObjectAttributes': 'getObjectAttributes',
+        'ListMultipartUploadParts': 'listMultipartUploadParts',
+        'ListBucket': 'listBucket',
+        'ListBucketMultipartUploads': 'listBucketMultipartUploads',
+        'PutObject': 'putObject',
+        'DeleteObject': 'deleteObject',
+        'AbortMultipartUpload': 'abortMultipartUpload',
       },
     ),
     'S3controlObjectLambdaAccessPointActions': MigrateEnum(
       name: 'S3controlObjectLambdaAccessPointActions',
       members: <String, String>{
-        'GetObject': 'getobject',
-        'HeadObject': 'headobject',
-        'ListObjects': 'listobjects',
-        'ListObjectsV2': 'listobjectsv2',
+        'GetObject': 'getObject',
+        'HeadObject': 'headObject',
+        'ListObjects': 'listObjects',
+        'ListObjectsV2': 'listObjectsV2',
       },
     ),
     'S3controlObjectLambdaAccessPointAllowedFeatures': MigrateEnum(
       name: 'S3controlObjectLambdaAccessPointAllowedFeatures',
       members: <String, String>{
-        'GetObject-Range': 'getobjectRange',
-        'GetObject-PartNumber': 'getobjectPartnumber',
-        'HeadObject-Range': 'headobjectRange',
-        'HeadObject-PartNumber': 'headobjectPartnumber',
+        'GetObject-Range': 'getObjectRange',
+        'GetObject-PartNumber': 'getObjectPartNumber',
+        'HeadObject-Range': 'headObjectRange',
+        'HeadObject-PartNumber': 'headObjectPartNumber',
       },
     ),
     'S3filesMountTargetIpAddressType': MigrateEnum(
@@ -433699,7 +433699,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       name: 'S3outpostsEndpointAccessType',
       members: <String, String>{
         'Private': 'private',
-        'CustomerOwnedIp': 'customerownedip',
+        'CustomerOwnedIp': 'customerOwnedIp',
       },
     ),
     'S3tablesTableFormat': MigrateEnum(
@@ -433721,8 +433721,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'SagemakerAlgorithmBatchStrategy': MigrateEnum(
       name: 'SagemakerAlgorithmBatchStrategy',
       members: <String, String>{
-        'MultiRecord': 'multirecord',
-        'SingleRecord': 'singlerecord',
+        'MultiRecord': 'multiRecord',
+        'SingleRecord': 'singleRecord',
       },
     ),
     'SagemakerAlgorithmCompressionType': MigrateEnum(
@@ -433732,9 +433732,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'SagemakerAlgorithmDataSourceS3DataType': MigrateEnum(
       name: 'SagemakerAlgorithmDataSourceS3DataType',
       members: <String, String>{
-        'ManifestFile': 'manifestfile',
+        'ManifestFile': 'manifestFile',
         'S3Prefix': 's3prefix',
-        'AugmentedManifestFile': 'augmentedmanifestfile',
+        'AugmentedManifestFile': 'augmentedManifestFile',
         'Converse': 'converse',
       },
     ),
@@ -433744,14 +433744,14 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     ),
     'SagemakerAlgorithmFileSystemType': MigrateEnum(
       name: 'SagemakerAlgorithmFileSystemType',
-      members: <String, String>{'EFS': 'efs', 'FSxLustre': 'fsxlustre'},
+      members: <String, String>{'EFS': 'efs', 'FSxLustre': 'fsxLustre'},
     ),
     'SagemakerAlgorithmInputMode': MigrateEnum(
       name: 'SagemakerAlgorithmInputMode',
       members: <String, String>{
         'Pipe': 'pipe',
         'File': 'file',
-        'FastFile': 'fastfile',
+        'FastFile': 'fastFile',
       },
     ),
     'SagemakerAlgorithmOutputDataConfigCompressionType': MigrateEnum(
@@ -433760,7 +433760,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     ),
     'SagemakerAlgorithmRecordWrapperType': MigrateEnum(
       name: 'SagemakerAlgorithmRecordWrapperType',
-      members: <String, String>{'None': 'none', 'RecordIO': 'recordio'},
+      members: <String, String>{'None': 'none', 'RecordIO': 'recordIo'},
     ),
     'SagemakerAlgorithmResourceConfigInstanceType': MigrateEnum(
       name: 'SagemakerAlgorithmResourceConfigInstanceType',
@@ -433995,8 +433995,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'SagemakerAlgorithmS3DataDistributionType': MigrateEnum(
       name: 'SagemakerAlgorithmS3DataDistributionType',
       members: <String, String>{
-        'FullyReplicated': 'fullyreplicated',
-        'ShardedByS3Key': 'shardedbys3key',
+        'FullyReplicated': 'fullyReplicated',
+        'ShardedByS3Key': 'shardedByS3key',
       },
     ),
     'SagemakerAlgorithmS3DataSourceS3DataType': MigrateEnum(
@@ -434012,7 +434012,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       members: <String, String>{
         'None': 'none',
         'Line': 'line',
-        'RecordIO': 'recordio',
+        'RecordIO': 'recordIo',
         'TFRecord': 'tfrecord',
       },
     ),
@@ -434026,7 +434026,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'Integer': 'integer',
         'Continuous': 'continuous',
         'Categorical': 'categorical',
-        'FreeText': 'freetext',
+        'FreeText': 'freeText',
       },
     ),
     'SagemakerAlgorithmSupportedInputModes': MigrateEnum(
@@ -434034,7 +434034,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Pipe': 'pipe',
         'File': 'file',
-        'FastFile': 'fastfile',
+        'FastFile': 'fastFile',
       },
     ),
     'SagemakerAlgorithmSupportedRealtimeInferenceInstanceTypes': MigrateEnum(
@@ -434679,7 +434679,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Pipe': 'pipe',
         'File': 'file',
-        'FastFile': 'fastfile',
+        'FastFile': 'fastFile',
       },
     ),
     'SagemakerAlgorithmTransformResourcesInstanceType': MigrateEnum(
@@ -434987,14 +434987,14 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'SagemakerAppType': MigrateEnum(
       name: 'SagemakerAppType',
       members: <String, String>{
-        'JupyterServer': 'jupyterserver',
-        'KernelGateway': 'kernelgateway',
-        'DetailedProfiler': 'detailedprofiler',
-        'TensorBoard': 'tensorboard',
-        'CodeEditor': 'codeeditor',
-        'JupyterLab': 'jupyterlab',
-        'RStudioServerPro': 'rstudioserverpro',
-        'RSessionGateway': 'rsessiongateway',
+        'JupyterServer': 'jupyterServer',
+        'KernelGateway': 'kernelGateway',
+        'DetailedProfiler': 'detailedProfiler',
+        'TensorBoard': 'tensorBoard',
+        'CodeEditor': 'codeEditor',
+        'JupyterLab': 'jupyterLab',
+        'RStudioServerPro': 'rstudioServerPro',
+        'RSessionGateway': 'rsessionGateway',
         'Canvas': 'canvas',
       },
     ),
@@ -435213,8 +435213,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'SagemakerDataQualityJobDefinitionS3DataDistributionType': MigrateEnum(
       name: 'SagemakerDataQualityJobDefinitionS3DataDistributionType',
       members: <String, String>{
-        'FullyReplicated': 'fullyreplicated',
-        'ShardedByS3Key': 'shardedbys3key',
+        'FullyReplicated': 'fullyReplicated',
+        'ShardedByS3Key': 'shardedByS3key',
       },
     ),
     'SagemakerDataQualityJobDefinitionS3InputMode': MigrateEnum(
@@ -435225,7 +435225,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       name: 'SagemakerDataQualityJobDefinitionS3UploadMode',
       members: <String, String>{
         'Continuous': 'continuous',
-        'EndOfJob': 'endofjob',
+        'EndOfJob': 'endOfJob',
       },
     ),
     'SagemakerDomainAccessStatus': MigrateEnum(
@@ -435235,8 +435235,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'SagemakerDomainAppNetworkAccessType': MigrateEnum(
       name: 'SagemakerDomainAppNetworkAccessType',
       members: <String, String>{
-        'PublicInternetOnly': 'publicinternetonly',
-        'VpcOnly': 'vpconly',
+        'PublicInternetOnly': 'publicInternetOnly',
+        'VpcOnly': 'vpcOnly',
       },
     ),
     'SagemakerDomainAppSecurityGroupManagement': MigrateEnum(
@@ -435252,13 +435252,13 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Enabled': 'enabled',
         'Disabled': 'disabled',
-        'DefaultAsDomain': 'defaultasdomain',
+        'DefaultAsDomain': 'defaultAsDomain',
       },
     ),
     'SagemakerDomainDataSourceName': MigrateEnum(
       name: 'SagemakerDomainDataSourceName',
       members: <String, String>{
-        'SalesforceGenie': 'salesforcegenie',
+        'SalesforceGenie': 'salesforceGenie',
         'Snowflake': 'snowflake',
       },
     ),
@@ -435276,14 +435276,14 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'SagemakerDomainHiddenAppTypes': MigrateEnum(
       name: 'SagemakerDomainHiddenAppTypes',
       members: <String, String>{
-        'JupyterServer': 'jupyterserver',
-        'KernelGateway': 'kernelgateway',
-        'DetailedProfiler': 'detailedprofiler',
-        'TensorBoard': 'tensorboard',
-        'CodeEditor': 'codeeditor',
-        'JupyterLab': 'jupyterlab',
-        'RStudioServerPro': 'rstudioserverpro',
-        'RSessionGateway': 'rsessiongateway',
+        'JupyterServer': 'jupyterServer',
+        'KernelGateway': 'kernelGateway',
+        'DetailedProfiler': 'detailedProfiler',
+        'TensorBoard': 'tensorBoard',
+        'CodeEditor': 'codeEditor',
+        'JupyterLab': 'jupyterLab',
+        'RStudioServerPro': 'rstudioServerPro',
+        'RSessionGateway': 'rsessionGateway',
         'Canvas': 'canvas',
       },
     ),
@@ -435471,27 +435471,27 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'SagemakerDomainHiddenMlTools': MigrateEnum(
       name: 'SagemakerDomainHiddenMlTools',
       members: <String, String>{
-        'DataWrangler': 'datawrangler',
-        'FeatureStore': 'featurestore',
-        'EmrClusters': 'emrclusters',
-        'AutoMl': 'automl',
+        'DataWrangler': 'dataWrangler',
+        'FeatureStore': 'featureStore',
+        'EmrClusters': 'emrClusters',
+        'AutoMl': 'autoMl',
         'Experiments': 'experiments',
         'Training': 'training',
-        'ModelEvaluation': 'modelevaluation',
+        'ModelEvaluation': 'modelEvaluation',
         'Pipelines': 'pipelines',
         'Models': 'models',
-        'JumpStart': 'jumpstart',
-        'InferenceRecommender': 'inferencerecommender',
+        'JumpStart': 'jumpStart',
+        'InferenceRecommender': 'inferenceRecommender',
         'Endpoints': 'endpoints',
         'Projects': 'projects',
-        'InferenceOptimization': 'inferenceoptimization',
-        'PerformanceEvaluation': 'performanceevaluation',
-        'LakeraGuard': 'lakeraguard',
+        'InferenceOptimization': 'inferenceOptimization',
+        'PerformanceEvaluation': 'performanceEvaluation',
+        'LakeraGuard': 'lakeraGuard',
         'Comet': 'comet',
-        'DeepchecksLLMEvaluation': 'deepchecksllmevaluation',
+        'DeepchecksLLMEvaluation': 'deepchecksLlmevaluation',
         'Fiddler': 'fiddler',
-        'HyperPodClusters': 'hyperpodclusters',
-        'RunningInstances': 'runninginstances',
+        'HyperPodClusters': 'hyperPodClusters',
+        'RunningInstances': 'runningInstances',
         'Datasets': 'datasets',
         'Evaluators': 'evaluators',
       },
@@ -435730,7 +435730,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Input': 'input',
         'Output': 'output',
-        'InputAndOutput': 'inputandoutput',
+        'InputAndOutput': 'inputAndOutput',
       },
     ),
     'SagemakerEndpointConfigurationIncludeInferenceResponseIn': MigrateEnum(
@@ -436082,7 +436082,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Standard': 'standard',
         'Standard_V2': 'standardV2',
-        'InMemory': 'inmemory',
+        'InMemory': 'inMemory',
       },
     ),
     'SagemakerFeatureGroupTableFormat': MigrateEnum(
@@ -436096,7 +436096,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'SagemakerFeatureGroupThroughputMode': MigrateEnum(
       name: 'SagemakerFeatureGroupThroughputMode',
       members: <String, String>{
-        'OnDemand': 'ondemand',
+        'OnDemand': 'onDemand',
         'Provisioned': 'provisioned',
       },
     ),
@@ -436114,9 +436114,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       name: 'SagemakerFlowDefinitionAwsManagedHumanLoopRequestSource',
       members: <String, String>{
         'AWS/Rekognition/DetectModerationLabels/Image/V3':
-            'awsRekognitionDetectmoderationlabelsImageV3',
+            'awsRekognitionDetectModerationLabelsImageV3',
         'AWS/Textract/AnalyzeDocument/Forms/V1':
-            'awsTextractAnalyzedocumentFormsV1',
+            'awsTextractAnalyzeDocumentFormsV1',
       },
     ),
     'SagemakerHyperParameterTuningJobAllocationStrategy': MigrateEnum(
@@ -436133,7 +436133,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     ),
     'SagemakerHyperParameterTuningJobFileSystemType': MigrateEnum(
       name: 'SagemakerHyperParameterTuningJobFileSystemType',
-      members: <String, String>{'EFS': 'efs', 'FSxLustre': 'fsxlustre'},
+      members: <String, String>{'EFS': 'efs', 'FSxLustre': 'fsxLustre'},
     ),
     'SagemakerHyperParameterTuningJobInputDataConfigCompressionType':
         MigrateEnum(
@@ -436146,7 +436146,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Pipe': 'pipe',
         'File': 'file',
-        'FastFile': 'fastfile',
+        'FastFile': 'fastFile',
       },
     ),
     'SagemakerHyperParameterTuningJobInstanceType': MigrateEnum(
@@ -436391,21 +436391,21 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
     'SagemakerHyperParameterTuningJobRecordWrapperType': MigrateEnum(
       name: 'SagemakerHyperParameterTuningJobRecordWrapperType',
-      members: <String, String>{'None': 'none', 'RecordIO': 'recordio'},
+      members: <String, String>{'None': 'none', 'RecordIO': 'recordIo'},
     ),
     'SagemakerHyperParameterTuningJobS3DataDistributionType': MigrateEnum(
       name: 'SagemakerHyperParameterTuningJobS3DataDistributionType',
       members: <String, String>{
-        'FullyReplicated': 'fullyreplicated',
-        'ShardedByS3Key': 'shardedbys3key',
+        'FullyReplicated': 'fullyReplicated',
+        'ShardedByS3Key': 'shardedByS3key',
       },
     ),
     'SagemakerHyperParameterTuningJobS3DataType': MigrateEnum(
       name: 'SagemakerHyperParameterTuningJobS3DataType',
       members: <String, String>{
-        'ManifestFile': 'manifestfile',
+        'ManifestFile': 'manifestFile',
         'S3Prefix': 's3prefix',
-        'AugmentedManifestFile': 'augmentedmanifestfile',
+        'AugmentedManifestFile': 'augmentedManifestFile',
         'Converse': 'converse',
       },
     ),
@@ -436415,7 +436415,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'Auto': 'auto',
         'Linear': 'linear',
         'Logarithmic': 'logarithmic',
-        'ReverseLogarithmic': 'reverselogarithmic',
+        'ReverseLogarithmic': 'reverseLogarithmic',
       },
     ),
     'SagemakerHyperParameterTuningJobStrategy': MigrateEnum(
@@ -436432,7 +436432,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Pipe': 'pipe',
         'File': 'file',
-        'FastFile': 'fastfile',
+        'FastFile': 'fastFile',
       },
     ),
     'SagemakerHyperParameterTuningJobTrainingJobEarlyStoppingType': MigrateEnum(
@@ -436446,8 +436446,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'SagemakerHyperParameterTuningJobWarmStartType': MigrateEnum(
       name: 'SagemakerHyperParameterTuningJobWarmStartType',
       members: <String, String>{
-        'IdenticalDataAndAlgorithm': 'identicaldataandalgorithm',
-        'TransferLearning': 'transferlearning',
+        'IdenticalDataAndAlgorithm': 'identicalDataAndAlgorithm',
+        'TransferLearning': 'transferLearning',
       },
     ),
     'SagemakerImageVersionJobType': MigrateEnum(
@@ -436772,8 +436772,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       name: 'SagemakerLabelingJobContentClassifiers',
       members: <String, String>{
         'FreeOfPersonallyIdentifiableInformation':
-            'freeofpersonallyidentifiableinformation',
-        'FreeOfAdultContent': 'freeofadultcontent',
+            'freeOfPersonallyIdentifiableInformation',
+        'FreeOfAdultContent': 'freeOfAdultContent',
       },
     ),
     'SagemakerMlflowAppAccountDefaultStatus': MigrateEnum(
@@ -436783,8 +436783,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'SagemakerMlflowAppModelRegistrationMode': MigrateEnum(
       name: 'SagemakerMlflowAppModelRegistrationMode',
       members: <String, String>{
-        'AutoModelRegistrationEnabled': 'automodelregistrationenabled',
-        'AutoModelRegistrationDisabled': 'automodelregistrationdisabled',
+        'AutoModelRegistrationEnabled': 'autoModelRegistrationEnabled',
+        'AutoModelRegistrationDisabled': 'autoModelRegistrationDisabled',
       },
     ),
     'SagemakerMlflowTrackingServerSize': MigrateEnum(
@@ -436803,7 +436803,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       name: 'SagemakerModelCardStatus',
       members: <String, String>{
         'Draft': 'draft',
-        'PendingReview': 'pendingreview',
+        'PendingReview': 'pendingReview',
         'Approved': 'approved',
         'Archived': 'archived',
       },
@@ -436815,8 +436815,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'SagemakerModelContainerMode': MigrateEnum(
       name: 'SagemakerModelContainerMode',
       members: <String, String>{
-        'SingleModel': 'singlemodel',
-        'MultiModel': 'multimodel',
+        'SingleModel': 'singleModel',
+        'MultiModel': 'multiModel',
       },
     ),
     'SagemakerModelInferenceExecutionConfigMode': MigrateEnum(
@@ -436834,17 +436834,17 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'SagemakerMonitoringScheduleMonitoringType': MigrateEnum(
       name: 'SagemakerMonitoringScheduleMonitoringType',
       members: <String, String>{
-        'DataQuality': 'dataquality',
-        'ModelQuality': 'modelquality',
-        'ModelBias': 'modelbias',
-        'ModelExplainability': 'modelexplainability',
+        'DataQuality': 'dataQuality',
+        'ModelQuality': 'modelQuality',
+        'ModelBias': 'modelBias',
+        'ModelExplainability': 'modelExplainability',
       },
     ),
     'SagemakerMonitoringScheduleS3DataDistributionType': MigrateEnum(
       name: 'SagemakerMonitoringScheduleS3DataDistributionType',
       members: <String, String>{
-        'FullyReplicated': 'fullyreplicated',
-        'ShardedByS3Key': 'shardedbys3key',
+        'FullyReplicated': 'fullyReplicated',
+        'ShardedByS3Key': 'shardedByS3key',
       },
     ),
     'SagemakerMonitoringScheduleS3InputMode': MigrateEnum(
@@ -436855,7 +436855,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       name: 'SagemakerMonitoringScheduleS3UploadMode',
       members: <String, String>{
         'Continuous': 'continuous',
-        'EndOfJob': 'endofjob',
+        'EndOfJob': 'endOfJob',
       },
     ),
     'SagemakerNotebookInstanceDirectInternetAccess': MigrateEnum(
@@ -437073,14 +437073,14 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'SagemakerSpaceAppType': MigrateEnum(
       name: 'SagemakerSpaceAppType',
       members: <String, String>{
-        'JupyterServer': 'jupyterserver',
-        'KernelGateway': 'kernelgateway',
-        'DetailedProfiler': 'detailedprofiler',
-        'TensorBoard': 'tensorboard',
-        'CodeEditor': 'codeeditor',
-        'JupyterLab': 'jupyterlab',
-        'RStudioServerPro': 'rstudioserverpro',
-        'RSessionGateway': 'rsessiongateway',
+        'JupyterServer': 'jupyterServer',
+        'KernelGateway': 'kernelGateway',
+        'DetailedProfiler': 'detailedProfiler',
+        'TensorBoard': 'tensorBoard',
+        'CodeEditor': 'codeEditor',
+        'JupyterLab': 'jupyterLab',
+        'RStudioServerPro': 'rstudioServerPro',
+        'RSessionGateway': 'rsessionGateway',
         'Canvas': 'canvas',
       },
     ),
@@ -437272,10 +437272,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'SagemakerStudioLifecycleConfigAppType': MigrateEnum(
       name: 'SagemakerStudioLifecycleConfigAppType',
       members: <String, String>{
-        'JupyterServer': 'jupyterserver',
-        'KernelGateway': 'kernelgateway',
-        'CodeEditor': 'codeeditor',
-        'JupyterLab': 'jupyterlab',
+        'JupyterServer': 'jupyterServer',
+        'KernelGateway': 'kernelGateway',
+        'CodeEditor': 'codeEditor',
+        'JupyterLab': 'jupyterLab',
       },
     ),
     'SagemakerTrainingJobCustomizationTechnique': MigrateEnum(
@@ -437503,8 +437503,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       name: 'SagemakerTrainingJobEvaluationType',
       members: <String, String>{
         'LLMAJEvaluation': 'llmajevaluation',
-        'CustomScorerEvaluation': 'customscorerevaluation',
-        'BenchmarkEvaluation': 'benchmarkevaluation',
+        'CustomScorerEvaluation': 'customScorerEvaluation',
+        'BenchmarkEvaluation': 'benchmarkEvaluation',
       },
     ),
     'SagemakerTrainingJobFileSystemAccessMode': MigrateEnum(
@@ -437513,7 +437513,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     ),
     'SagemakerTrainingJobFileSystemType': MigrateEnum(
       name: 'SagemakerTrainingJobFileSystemType',
-      members: <String, String>{'EFS': 'efs', 'FSxLustre': 'fsxlustre'},
+      members: <String, String>{'EFS': 'efs', 'FSxLustre': 'fsxLustre'},
     ),
     'SagemakerTrainingJobInputDataConfigCompressionType': MigrateEnum(
       name: 'SagemakerTrainingJobInputDataConfigCompressionType',
@@ -437524,7 +437524,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Pipe': 'pipe',
         'File': 'file',
-        'FastFile': 'fastfile',
+        'FastFile': 'fastFile',
       },
     ),
     'SagemakerTrainingJobOutputDataConfigCompressionType': MigrateEnum(
@@ -437537,7 +437537,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     ),
     'SagemakerTrainingJobRecordWrapperType': MigrateEnum(
       name: 'SagemakerTrainingJobRecordWrapperType',
-      members: <String, String>{'None': 'none', 'RecordIO': 'recordio'},
+      members: <String, String>{'None': 'none', 'RecordIO': 'recordIo'},
     ),
     'SagemakerTrainingJobResourceConfigInstanceType': MigrateEnum(
       name: 'SagemakerTrainingJobResourceConfigInstanceType',
@@ -437772,16 +437772,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'SagemakerTrainingJobS3DataDistributionType': MigrateEnum(
       name: 'SagemakerTrainingJobS3DataDistributionType',
       members: <String, String>{
-        'FullyReplicated': 'fullyreplicated',
-        'ShardedByS3Key': 'shardedbys3key',
+        'FullyReplicated': 'fullyReplicated',
+        'ShardedByS3Key': 'shardedByS3key',
       },
     ),
     'SagemakerTrainingJobS3DataType': MigrateEnum(
       name: 'SagemakerTrainingJobS3DataType',
       members: <String, String>{
-        'ManifestFile': 'manifestfile',
+        'ManifestFile': 'manifestFile',
         'S3Prefix': 's3prefix',
-        'AugmentedManifestFile': 'augmentedmanifestfile',
+        'AugmentedManifestFile': 'augmentedManifestFile',
         'Converse': 'converse',
       },
     ),
@@ -437790,13 +437790,13 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Pipe': 'pipe',
         'File': 'file',
-        'FastFile': 'fastfile',
+        'FastFile': 'fastFile',
       },
     ),
     'SagemakerTrainingJobType': MigrateEnum(
       name: 'SagemakerTrainingJobType',
       members: <String, String>{
-        'FineTuning': 'finetuning',
+        'FineTuning': 'fineTuning',
         'Evaluation': 'evaluation',
       },
     ),
@@ -437809,27 +437809,27 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Enabled': 'enabled',
         'Disabled': 'disabled',
-        'DefaultAsDomain': 'defaultasdomain',
+        'DefaultAsDomain': 'defaultAsDomain',
       },
     ),
     'SagemakerUserProfileDataSourceName': MigrateEnum(
       name: 'SagemakerUserProfileDataSourceName',
       members: <String, String>{
-        'SalesforceGenie': 'salesforcegenie',
+        'SalesforceGenie': 'salesforceGenie',
         'Snowflake': 'snowflake',
       },
     ),
     'SagemakerUserProfileHiddenAppTypes': MigrateEnum(
       name: 'SagemakerUserProfileHiddenAppTypes',
       members: <String, String>{
-        'JupyterServer': 'jupyterserver',
-        'KernelGateway': 'kernelgateway',
-        'DetailedProfiler': 'detailedprofiler',
-        'TensorBoard': 'tensorboard',
-        'CodeEditor': 'codeeditor',
-        'JupyterLab': 'jupyterlab',
-        'RStudioServerPro': 'rstudioserverpro',
-        'RSessionGateway': 'rsessiongateway',
+        'JupyterServer': 'jupyterServer',
+        'KernelGateway': 'kernelGateway',
+        'DetailedProfiler': 'detailedProfiler',
+        'TensorBoard': 'tensorBoard',
+        'CodeEditor': 'codeEditor',
+        'JupyterLab': 'jupyterLab',
+        'RStudioServerPro': 'rstudioServerPro',
+        'RSessionGateway': 'rsessionGateway',
         'Canvas': 'canvas',
       },
     ),
@@ -438017,27 +438017,27 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'SagemakerUserProfileHiddenMlTools': MigrateEnum(
       name: 'SagemakerUserProfileHiddenMlTools',
       members: <String, String>{
-        'DataWrangler': 'datawrangler',
-        'FeatureStore': 'featurestore',
-        'EmrClusters': 'emrclusters',
-        'AutoMl': 'automl',
+        'DataWrangler': 'dataWrangler',
+        'FeatureStore': 'featureStore',
+        'EmrClusters': 'emrClusters',
+        'AutoMl': 'autoMl',
         'Experiments': 'experiments',
         'Training': 'training',
-        'ModelEvaluation': 'modelevaluation',
+        'ModelEvaluation': 'modelEvaluation',
         'Pipelines': 'pipelines',
         'Models': 'models',
-        'JumpStart': 'jumpstart',
-        'InferenceRecommender': 'inferencerecommender',
+        'JumpStart': 'jumpStart',
+        'InferenceRecommender': 'inferenceRecommender',
         'Endpoints': 'endpoints',
         'Projects': 'projects',
-        'InferenceOptimization': 'inferenceoptimization',
-        'PerformanceEvaluation': 'performanceevaluation',
-        'LakeraGuard': 'lakeraguard',
+        'InferenceOptimization': 'inferenceOptimization',
+        'PerformanceEvaluation': 'performanceEvaluation',
+        'LakeraGuard': 'lakeraGuard',
         'Comet': 'comet',
-        'DeepchecksLLMEvaluation': 'deepchecksllmevaluation',
+        'DeepchecksLLMEvaluation': 'deepchecksLlmevaluation',
         'Fiddler': 'fiddler',
-        'HyperPodClusters': 'hyperpodclusters',
-        'RunningInstances': 'runninginstances',
+        'HyperPodClusters': 'hyperPodClusters',
+        'RunningInstances': 'runningInstances',
         'Datasets': 'datasets',
         'Evaluators': 'evaluators',
       },
@@ -438273,8 +438273,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'SchedulerSchedulePlacementConstraintsType': MigrateEnum(
       name: 'SchedulerSchedulePlacementConstraintsType',
       members: <String, String>{
-        'distinctInstance': 'distinctinstance',
-        'memberOf': 'memberof',
+        'distinctInstance': 'distinctInstance',
+        'memberOf': 'memberOf',
       },
     ),
     'SchedulerSchedulePlacementStrategyType': MigrateEnum(
@@ -438296,8 +438296,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'SchemasSchemaType': MigrateEnum(
       name: 'SchemasSchemaType',
       members: <String, String>{
-        'OpenApi3': 'openapi3',
-        'JSONSchemaDraft4': 'jsonschemadraft4',
+        'OpenApi3': 'openApi3',
+        'JSONSchemaDraft4': 'jsonschemaDraft4',
       },
     ),
     'SecurityGroupRuleType': MigrateEnum(
@@ -438586,8 +438586,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'ServicequotasAutoManagementOptInType': MigrateEnum(
       name: 'ServicequotasAutoManagementOptInType',
       members: <String, String>{
-        'NotifyOnly': 'notifyonly',
-        'NotifyAndAdjust': 'notifyandadjust',
+        'NotifyOnly': 'notifyOnly',
+        'NotifyAndAdjust': 'notifyAndAdjust',
       },
     ),
     'SesConfigurationSetTlsPolicy': MigrateEnum(
@@ -438597,8 +438597,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'SesDomainMailFromBehaviorOnMxFailure': MigrateEnum(
       name: 'SesDomainMailFromBehaviorOnMxFailure',
       members: <String, String>{
-        'UseDefaultValue': 'usedefaultvalue',
-        'RejectMessage': 'rejectmessage',
+        'UseDefaultValue': 'useDefaultValue',
+        'RejectMessage': 'rejectMessage',
       },
     ),
     'SesEventDestinationMatchingTypes': MigrateEnum(
@@ -438611,15 +438611,15 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'delivery': 'delivery',
         'open': 'open',
         'click': 'click',
-        'renderingFailure': 'renderingfailure',
+        'renderingFailure': 'renderingFailure',
       },
     ),
     'SesEventDestinationValueSource': MigrateEnum(
       name: 'SesEventDestinationValueSource',
       members: <String, String>{
-        'messageTag': 'messagetag',
-        'emailHeader': 'emailheader',
-        'linkTag': 'linktag',
+        'messageTag': 'messageTag',
+        'emailHeader': 'emailHeader',
+        'linkTag': 'linkTag',
       },
     ),
     'SesIdentityNotificationTopicNotificationType': MigrateEnum(
@@ -438642,12 +438642,12 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       name: 'SesReceiptRuleInvocationType',
       members: <String, String>{
         'Event': 'event',
-        'RequestResponse': 'requestresponse',
+        'RequestResponse': 'requestResponse',
       },
     ),
     'SesReceiptRuleScope': MigrateEnum(
       name: 'SesReceiptRuleScope',
-      members: <String, String>{'RuleSet': 'ruleset'},
+      members: <String, String>{'RuleSet': 'ruleSet'},
     ),
     'SesReceiptRuleTlsPolicy': MigrateEnum(
       name: 'SesReceiptRuleTlsPolicy',
@@ -438799,10 +438799,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'SignerSigningProfilePermissionAction': MigrateEnum(
       name: 'SignerSigningProfilePermissionAction',
       members: <String, String>{
-        'signer:StartSigningJob': 'signerStartsigningjob',
-        'signer:GetSigningProfile': 'signerGetsigningprofile',
-        'signer:RevokeSignature': 'signerRevokesignature',
-        'signer:SignPayload': 'signerSignpayload',
+        'signer:StartSigningJob': 'signerStartSigningJob',
+        'signer:GetSigningProfile': 'signerGetSigningProfile',
+        'signer:RevokeSignature': 'signerRevokeSignature',
+        'signer:SignPayload': 'signerSignPayload',
       },
     ),
     'SignerSigningProfilePlatformId': MigrateEnum(
@@ -438811,9 +438811,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'AWSLambda-SHA384-ECDSA': 'awslambdaSha384Ecdsa',
         'Notation-OCI-SHA384-ECDSA': 'notationOciSha384Ecdsa',
         'AWSIoTDeviceManagement-SHA256-ECDSA':
-            'awsiotdevicemanagementSha256Ecdsa',
-        'AmazonFreeRTOS-TI-CC3220SF': 'amazonfreertosTiCc3220sf',
-        'AmazonFreeRTOS-Default': 'amazonfreertosDefault',
+            'awsioTdeviceManagementSha256Ecdsa',
+        'AmazonFreeRTOS-TI-CC3220SF': 'amazonFreeRtosTiCc3220sf',
+        'AmazonFreeRTOS-Default': 'amazonFreeRtosDefault',
       },
     ),
     'SignerSigningProfileType': MigrateEnum(
@@ -438870,11 +438870,11 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'SpotFleetRequestAllocationStrategy': MigrateEnum(
       name: 'SpotFleetRequestAllocationStrategy',
       members: <String, String>{
-        'lowestPrice': 'lowestprice',
+        'lowestPrice': 'lowestPrice',
         'diversified': 'diversified',
-        'capacityOptimized': 'capacityoptimized',
-        'capacityOptimizedPrioritized': 'capacityoptimizedprioritized',
-        'priceCapacityOptimized': 'pricecapacityoptimized',
+        'capacityOptimized': 'capacityOptimized',
+        'capacityOptimizedPrioritized': 'capacityOptimizedPrioritized',
+        'priceCapacityOptimized': 'priceCapacityOptimized',
       },
     ),
     'SpotFleetRequestBareMetal': MigrateEnum(
@@ -438906,7 +438906,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       name: 'SpotFleetRequestExcessCapacityTerminationPolicy',
       members: <String, String>{
         'Default': 'defaultCase',
-        'NoTermination': 'notermination',
+        'NoTermination': 'noTermination',
       },
     ),
     'SpotFleetRequestFleetType': MigrateEnum(
@@ -438944,7 +438944,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'SpotFleetRequestOnDemandAllocationStrategy': MigrateEnum(
       name: 'SpotFleetRequestOnDemandAllocationStrategy',
       members: <String, String>{
-        'lowestPrice': 'lowestprice',
+        'lowestPrice': 'lowestPrice',
         'prioritized': 'prioritized',
       },
     ),
@@ -439102,9 +439102,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'SsmDocumentKey': MigrateEnum(
       name: 'SsmDocumentKey',
       members: <String, String>{
-        'SourceUrl': 'sourceurl',
-        'S3FileUrl': 's3fileurl',
-        'AttachmentReference': 'attachmentreference',
+        'SourceUrl': 'sourceUrl',
+        'S3FileUrl': 's3fileUrl',
+        'AttachmentReference': 'attachmentReference',
       },
     ),
     'SsmDocumentType': MigrateEnum(
@@ -439115,18 +439115,18 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'Automation': 'automation',
         'Session': 'session',
         'Package': 'package',
-        'ApplicationConfiguration': 'applicationconfiguration',
-        'ApplicationConfigurationSchema': 'applicationconfigurationschema',
-        'DeploymentStrategy': 'deploymentstrategy',
-        'ChangeCalendar': 'changecalendar',
-        'Automation.ChangeTemplate': 'automationChangetemplate',
-        'ProblemAnalysis': 'problemanalysis',
-        'ProblemAnalysisTemplate': 'problemanalysistemplate',
-        'CloudFormation': 'cloudformation',
-        'ConformancePackTemplate': 'conformancepacktemplate',
-        'QuickSetup': 'quicksetup',
-        'ManualApprovalPolicy': 'manualapprovalpolicy',
-        'AutoApprovalPolicy': 'autoapprovalpolicy',
+        'ApplicationConfiguration': 'applicationConfiguration',
+        'ApplicationConfigurationSchema': 'applicationConfigurationSchema',
+        'DeploymentStrategy': 'deploymentStrategy',
+        'ChangeCalendar': 'changeCalendar',
+        'Automation.ChangeTemplate': 'automationChangeTemplate',
+        'ProblemAnalysis': 'problemAnalysis',
+        'ProblemAnalysisTemplate': 'problemAnalysisTemplate',
+        'CloudFormation': 'cloudFormation',
+        'ConformancePackTemplate': 'conformancePackTemplate',
+        'QuickSetup': 'quickSetup',
+        'ManualApprovalPolicy': 'manualApprovalPolicy',
+        'AutoApprovalPolicy': 'autoApprovalPolicy',
       },
     ),
     'SsmMaintenanceWindowTargetResourceType': MigrateEnum(
@@ -439151,9 +439151,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       name: 'SsmMaintenanceWindowTaskNotificationEvents',
       members: <String, String>{
         'All': 'all',
-        'InProgress': 'inprogress',
+        'InProgress': 'inProgress',
         'Success': 'success',
-        'TimedOut': 'timedout',
+        'TimedOut': 'timedOut',
         'Cancelled': 'cancelled',
         'Failed': 'failed',
       },
@@ -439194,8 +439194,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       name: 'SsmParameterType',
       members: <String, String>{
         'String': 'string',
-        'StringList': 'stringlist',
-        'SecureString': 'securestring',
+        'StringList': 'stringList',
+        'SecureString': 'secureString',
       },
     ),
     'SsmPatchBaselineApprovedPatchesComplianceLevel': MigrateEnum(
@@ -439284,7 +439284,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     ),
     'SsmResourceDataSyncFormat': MigrateEnum(
       name: 'SsmResourceDataSyncFormat',
-      members: <String, String>{'JsonSerDe': 'jsonserde'},
+      members: <String, String>{'JsonSerDe': 'jsonSerDe'},
     ),
     'SsmcontactsRotationDayOfWeek': MigrateEnum(
       name: 'SsmcontactsRotationDayOfWeek',
@@ -439356,10 +439356,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'StoragegatewayGatewaySmbSecurityStrategy': MigrateEnum(
       name: 'StoragegatewayGatewaySmbSecurityStrategy',
       members: <String, String>{
-        'ClientSpecified': 'clientspecified',
-        'MandatorySigning': 'mandatorysigning',
-        'MandatoryEncryption': 'mandatoryencryption',
-        'MandatoryEncryptionNoAes128': 'mandatoryencryptionnoaes128',
+        'ClientSpecified': 'clientSpecified',
+        'MandatorySigning': 'mandatorySigning',
+        'MandatoryEncryption': 'mandatoryEncryption',
+        'MandatoryEncryptionNoAes128': 'mandatoryEncryptionNoAes128',
       },
     ),
     'StoragegatewayGatewayTapeDriveType': MigrateEnum(
@@ -439401,23 +439401,23 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'StoragegatewayNfsFileShareSquash': MigrateEnum(
       name: 'StoragegatewayNfsFileShareSquash',
       members: <String, String>{
-        'AllSquash': 'allsquash',
-        'NoSquash': 'nosquash',
-        'RootSquash': 'rootsquash',
+        'AllSquash': 'allSquash',
+        'NoSquash': 'noSquash',
+        'RootSquash': 'rootSquash',
       },
     ),
     'StoragegatewaySmbFileShareAuthentication': MigrateEnum(
       name: 'StoragegatewaySmbFileShareAuthentication',
       members: <String, String>{
-        'ActiveDirectory': 'activedirectory',
-        'GuestAccess': 'guestaccess',
+        'ActiveDirectory': 'activeDirectory',
+        'GuestAccess': 'guestAccess',
       },
     ),
     'StoragegatewaySmbFileShareCaseSensitivity': MigrateEnum(
       name: 'StoragegatewaySmbFileShareCaseSensitivity',
       members: <String, String>{
-        'ClientSpecified': 'clientspecified',
-        'CaseSensitive': 'casesensitive',
+        'ClientSpecified': 'clientSpecified',
+        'CaseSensitive': 'caseSensitive',
       },
     ),
     'StoragegatewaySmbFileShareDefaultStorageClass': MigrateEnum(
@@ -439484,9 +439484,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'TimestreaminfluxdbDbClusterDbStorageType': MigrateEnum(
       name: 'TimestreaminfluxdbDbClusterDbStorageType',
       members: <String, String>{
-        'InfluxIOIncludedT1': 'influxioincludedt1',
-        'InfluxIOIncludedT2': 'influxioincludedt2',
-        'InfluxIOIncludedT3': 'influxioincludedt3',
+        'InfluxIOIncludedT1': 'influxIoincludedT1',
+        'InfluxIOIncludedT2': 'influxIoincludedT2',
+        'InfluxIOIncludedT3': 'influxIoincludedT3',
       },
     ),
     'TimestreaminfluxdbDbClusterDeploymentType': MigrateEnum(
@@ -439538,9 +439538,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'TimestreaminfluxdbDbInstanceDbStorageType': MigrateEnum(
       name: 'TimestreaminfluxdbDbInstanceDbStorageType',
       members: <String, String>{
-        'InfluxIOIncludedT1': 'influxioincludedt1',
-        'InfluxIOIncludedT2': 'influxioincludedt2',
-        'InfluxIOIncludedT3': 'influxioincludedt3',
+        'InfluxIOIncludedT1': 'influxIoincludedT1',
+        'InfluxIOIncludedT2': 'influxIoincludedT2',
+        'InfluxIOIncludedT3': 'influxIoincludedT3',
       },
     ),
     'TimestreaminfluxdbDbInstanceDeploymentType': MigrateEnum(
@@ -439620,8 +439620,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'TranscribeLanguageModelBaseModelName': MigrateEnum(
       name: 'TranscribeLanguageModelBaseModelName',
       members: <String, String>{
-        'NarrowBand': 'narrowband',
-        'WideBand': 'wideband',
+        'NarrowBand': 'narrowBand',
+        'WideBand': 'wideBand',
       },
     ),
     'TranscribeLanguageModelLanguageCode': MigrateEnum(
@@ -439854,36 +439854,36 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'TransferServerSecurityPolicyName': MigrateEnum(
       name: 'TransferServerSecurityPolicyName',
       members: <String, String>{
-        'TransferSecurityPolicy-2018-11': 'transfersecuritypolicy201811',
-        'TransferSecurityPolicy-2020-06': 'transfersecuritypolicy202006',
-        'TransferSecurityPolicy-2022-03': 'transfersecuritypolicy202203',
-        'TransferSecurityPolicy-2023-05': 'transfersecuritypolicy202305',
-        'TransferSecurityPolicy-2024-01': 'transfersecuritypolicy202401',
-        'TransferSecurityPolicy-2025-03': 'transfersecuritypolicy202503',
+        'TransferSecurityPolicy-2018-11': 'transferSecurityPolicy201811',
+        'TransferSecurityPolicy-2020-06': 'transferSecurityPolicy202006',
+        'TransferSecurityPolicy-2022-03': 'transferSecurityPolicy202203',
+        'TransferSecurityPolicy-2023-05': 'transferSecurityPolicy202305',
+        'TransferSecurityPolicy-2024-01': 'transferSecurityPolicy202401',
+        'TransferSecurityPolicy-2025-03': 'transferSecurityPolicy202503',
         'TransferSecurityPolicy-FIPS-2020-06':
-            'transfersecuritypolicyFips202006',
+            'transferSecurityPolicyFips202006',
         'TransferSecurityPolicy-FIPS-2023-05':
-            'transfersecuritypolicyFips202305',
+            'transferSecurityPolicyFips202305',
         'TransferSecurityPolicy-FIPS-2024-01':
-            'transfersecuritypolicyFips202401',
+            'transferSecurityPolicyFips202401',
         'TransferSecurityPolicy-FIPS-2024-05':
-            'transfersecuritypolicyFips202405',
+            'transferSecurityPolicyFips202405',
         'TransferSecurityPolicy-FIPS-2025-03':
-            'transfersecuritypolicyFips202503',
+            'transferSecurityPolicyFips202503',
         'TransferSecurityPolicy-PQ-SSH-Experimental-2023-04':
-            'transfersecuritypolicyPqSshExperimental202304',
+            'transferSecurityPolicyPqSshExperimental202304',
         'TransferSecurityPolicy-PQ-SSH-FIPS-Experimental-2023-04':
-            'transfersecuritypolicyPqSshFipsExperimental202304',
+            'transferSecurityPolicyPqSshFipsExperimental202304',
         'TransferSecurityPolicy-Restricted-2018-11':
-            'transfersecuritypolicyRestricted201811',
+            'transferSecurityPolicyRestricted201811',
         'TransferSecurityPolicy-Restricted-2020-06':
-            'transfersecuritypolicyRestricted202006',
+            'transferSecurityPolicyRestricted202006',
         'TransferSecurityPolicy-Restricted-2024-06':
-            'transfersecuritypolicyRestricted202406',
+            'transferSecurityPolicyRestricted202406',
         'TransferSecurityPolicy-SshAuditCompliant-2025-02':
-            'transfersecuritypolicySshauditcompliant202502',
+            'transferSecurityPolicySshAuditCompliant202502',
         'TransferSecurityPolicy-AS2Restricted-2025-07':
-            'transfersecuritypolicyAs2restricted202507',
+            'transferSecurityPolicyAs2restricted202507',
       },
     ),
     'TransferServerSetStatOption': MigrateEnum(
@@ -440039,9 +440039,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Interface': 'interface',
         'Gateway': 'gateway',
-        'GatewayLoadBalancer': 'gatewayloadbalancer',
+        'GatewayLoadBalancer': 'gatewayLoadBalancer',
         'Resource': 'resource',
-        'ServiceNetwork': 'servicenetwork',
+        'ServiceNetwork': 'serviceNetwork',
         'Tunnel': 'tunnel',
       },
     ),
@@ -440192,14 +440192,14 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'VpnConnectionOutsideIpAddressType': MigrateEnum(
       name: 'VpnConnectionOutsideIpAddressType',
       members: <String, String>{
-        'PrivateIpv4': 'privateipv4',
-        'PublicIpv4': 'publicipv4',
+        'PrivateIpv4': 'privateIpv4',
+        'PublicIpv4': 'publicIpv4',
       },
     ),
     'VpnConnectionPresharedKeyStorage': MigrateEnum(
       name: 'VpnConnectionPresharedKeyStorage',
       members: <String, String>{
-        'SecretsManager': 'secretsmanager',
+        'SecretsManager': 'secretsManager',
         'Standard': 'standard',
       },
     ),
@@ -440342,24 +440342,24 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       name: 'WafRateBasedRuleType',
       members: <String, String>{
         'IPMatch': 'ipmatch',
-        'ByteMatch': 'bytematch',
-        'SqlInjectionMatch': 'sqlinjectionmatch',
-        'GeoMatch': 'geomatch',
-        'SizeConstraint': 'sizeconstraint',
-        'XssMatch': 'xssmatch',
-        'RegexMatch': 'regexmatch',
+        'ByteMatch': 'byteMatch',
+        'SqlInjectionMatch': 'sqlInjectionMatch',
+        'GeoMatch': 'geoMatch',
+        'SizeConstraint': 'sizeConstraint',
+        'XssMatch': 'xssMatch',
+        'RegexMatch': 'regexMatch',
       },
     ),
     'WafRuleType': MigrateEnum(
       name: 'WafRuleType',
       members: <String, String>{
         'IPMatch': 'ipmatch',
-        'ByteMatch': 'bytematch',
-        'SqlInjectionMatch': 'sqlinjectionmatch',
-        'GeoMatch': 'geomatch',
-        'SizeConstraint': 'sizeconstraint',
-        'XssMatch': 'xssmatch',
-        'RegexMatch': 'regexmatch',
+        'ByteMatch': 'byteMatch',
+        'SqlInjectionMatch': 'sqlInjectionMatch',
+        'GeoMatch': 'geoMatch',
+        'SizeConstraint': 'sizeConstraint',
+        'XssMatch': 'xssMatch',
+        'RegexMatch': 'regexMatch',
       },
     ),
     'WafWebAclType': MigrateEnum(
@@ -440397,24 +440397,24 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       name: 'WafregionalRateBasedRuleType',
       members: <String, String>{
         'IPMatch': 'ipmatch',
-        'ByteMatch': 'bytematch',
-        'SqlInjectionMatch': 'sqlinjectionmatch',
-        'GeoMatch': 'geomatch',
-        'SizeConstraint': 'sizeconstraint',
-        'XssMatch': 'xssmatch',
-        'RegexMatch': 'regexmatch',
+        'ByteMatch': 'byteMatch',
+        'SqlInjectionMatch': 'sqlInjectionMatch',
+        'GeoMatch': 'geoMatch',
+        'SizeConstraint': 'sizeConstraint',
+        'XssMatch': 'xssMatch',
+        'RegexMatch': 'regexMatch',
       },
     ),
     'WafregionalRuleType': MigrateEnum(
       name: 'WafregionalRuleType',
       members: <String, String>{
         'IPMatch': 'ipmatch',
-        'ByteMatch': 'bytematch',
-        'SqlInjectionMatch': 'sqlinjectionmatch',
-        'GeoMatch': 'geomatch',
-        'SizeConstraint': 'sizeconstraint',
-        'XssMatch': 'xssmatch',
-        'RegexMatch': 'regexmatch',
+        'ByteMatch': 'byteMatch',
+        'SqlInjectionMatch': 'sqlInjectionMatch',
+        'GeoMatch': 'geoMatch',
+        'SizeConstraint': 'sizeConstraint',
+        'XssMatch': 'xssMatch',
+        'RegexMatch': 'regexMatch',
       },
     ),
     'WafregionalWebAclDefaultActionType': MigrateEnum(
@@ -440712,7 +440712,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     ),
     'WorkspaceswebDataProtectionSettingsRedactionPlaceHolderType': MigrateEnum(
       name: 'WorkspaceswebDataProtectionSettingsRedactionPlaceHolderType',
-      members: <String, String>{'CustomText': 'customtext'},
+      members: <String, String>{'CustomText': 'customText'},
     ),
     'WorkspaceswebIdentityProviderType': MigrateEnum(
       name: 'WorkspaceswebIdentityProviderType',
@@ -440720,8 +440720,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'SAML': 'saml',
         'Facebook': 'facebook',
         'Google': 'google',
-        'LoginWithAmazon': 'loginwithamazon',
-        'SignInWithApple': 'signinwithapple',
+        'LoginWithAmazon': 'loginWithAmazon',
+        'SignInWithApple': 'signInWithApple',
         'OIDC': 'oidc',
       },
     ),
@@ -440742,33 +440742,33 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     ),
     'WorkspaceswebSessionLoggerFolderStructure': MigrateEnum(
       name: 'WorkspaceswebSessionLoggerFolderStructure',
-      members: <String, String>{'Flat': 'flat', 'NestedByDate': 'nestedbydate'},
+      members: <String, String>{'Flat': 'flat', 'NestedByDate': 'nestedByDate'},
     ),
     'WorkspaceswebSessionLoggerInclude': MigrateEnum(
       name: 'WorkspaceswebSessionLoggerInclude',
       members: <String, String>{
-        'WebsiteInteract': 'websiteinteract',
+        'WebsiteInteract': 'websiteInteract',
         'FileDownloadFromSecureBrowserToRemoteDisk':
-            'filedownloadfromsecurebrowsertoremotedisk',
+            'fileDownloadFromSecureBrowserToRemoteDisk',
         'FileTransferFromRemoteToLocalDisk':
-            'filetransferfromremotetolocaldisk',
+            'fileTransferFromRemoteToLocalDisk',
         'FileTransferFromLocalToRemoteDisk':
-            'filetransferfromlocaltoremotedisk',
+            'fileTransferFromLocalToRemoteDisk',
         'FileUploadFromRemoteDiskToSecureBrowser':
-            'fileuploadfromremotedisktosecurebrowser',
-        'ContentPasteToWebsite': 'contentpastetowebsite',
+            'fileUploadFromRemoteDiskToSecureBrowser',
+        'ContentPasteToWebsite': 'contentPasteToWebsite',
         'ContentTransferFromLocalToRemoteClipboard':
-            'contenttransferfromlocaltoremoteclipboard',
-        'ContentCopyFromWebsite': 'contentcopyfromwebsite',
-        'UrlLoad': 'urlload',
-        'TabOpen': 'tabopen',
-        'TabClose': 'tabclose',
-        'PrintJobSubmit': 'printjobsubmit',
-        'SessionConnect': 'sessionconnect',
-        'SessionStart': 'sessionstart',
-        'SessionDisconnect': 'sessiondisconnect',
-        'SessionEnd': 'sessionend',
-        'UrlBlockByContentFilter': 'urlblockbycontentfilter',
+            'contentTransferFromLocalToRemoteClipboard',
+        'ContentCopyFromWebsite': 'contentCopyFromWebsite',
+        'UrlLoad': 'urlLoad',
+        'TabOpen': 'tabOpen',
+        'TabClose': 'tabClose',
+        'PrintJobSubmit': 'printJobSubmit',
+        'SessionConnect': 'sessionConnect',
+        'SessionStart': 'sessionStart',
+        'SessionDisconnect': 'sessionDisconnect',
+        'SessionEnd': 'sessionEnd',
+        'UrlBlockByContentFilter': 'urlBlockByContentFilter',
       },
     ),
     'WorkspaceswebSessionLoggerLogFileFormat': MigrateEnum(
@@ -440791,8 +440791,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       name: 'WorkspaceswebUserSettingsHiddenToolbarItems',
       members: <String, String>{
         'Windows': 'windows',
-        'DualMonitor': 'dualmonitor',
-        'FullScreen': 'fullscreen',
+        'DualMonitor': 'dualMonitor',
+        'FullScreen': 'fullScreen',
         'Webcam': 'webcam',
         'Microphone': 'microphone',
       },
@@ -440838,7 +440838,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       name: 'XrayTraceSegmentDestination',
       members: <String, String>{
         'XRay': 'xray',
-        'CloudWatchLogs': 'cloudwatchlogs',
+        'CloudWatchLogs': 'cloudWatchLogs',
       },
     ),
   },

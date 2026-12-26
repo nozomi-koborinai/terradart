@@ -47,13 +47,13 @@ extension type const VirtualHubRoutingIntentDestinations._(TfArg<String> _)
   static const internet = VirtualHubRoutingIntentDestinations._(
     TfArgLiteral('Internet'),
   );
-  static const privatetraffic = VirtualHubRoutingIntentDestinations._(
+  static const privateTraffic = VirtualHubRoutingIntentDestinations._(
     TfArgLiteral('PrivateTraffic'),
   );
 
   static const List<VirtualHubRoutingIntentDestinations> values = [
     internet,
-    privatetraffic,
+    privateTraffic,
   ];
 }
 

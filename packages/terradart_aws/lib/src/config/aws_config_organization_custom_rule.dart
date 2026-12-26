@@ -37,13 +37,13 @@ extension type const ConfigOrganizationCustomRuleMaximumExecutionFrequency._(
       ConfigOrganizationCustomRuleMaximumExecutionFrequency._(
         TfArgLiteral('Twelve_Hours'),
       );
-  static const twentyfourHours =
+  static const twentyFourHours =
       ConfigOrganizationCustomRuleMaximumExecutionFrequency._(
         TfArgLiteral('TwentyFour_Hours'),
       );
 
   static const List<ConfigOrganizationCustomRuleMaximumExecutionFrequency>
-  values = [oneHour, threeHours, sixHours, twelveHours, twentyfourHours];
+  values = [oneHour, threeHours, sixHours, twelveHours, twentyFourHours];
 }
 
 /// Config Organization Custom Rule Trigger enum for `trigger_types`.
@@ -58,23 +58,23 @@ extension type const ConfigOrganizationCustomRuleTriggerTypes._(TfArg<String> _)
   ConfigOrganizationCustomRuleTriggerTypes.allOf(TfArg<List<String>> whole)
     : this._(TfArgAll(whole));
 
-  static const configurationitemchangenotification =
+  static const configurationItemChangeNotification =
       ConfigOrganizationCustomRuleTriggerTypes._(
         TfArgLiteral('ConfigurationItemChangeNotification'),
       );
-  static const oversizedconfigurationitemchangenotification =
+  static const oversizedConfigurationItemChangeNotification =
       ConfigOrganizationCustomRuleTriggerTypes._(
         TfArgLiteral('OversizedConfigurationItemChangeNotification'),
       );
-  static const schedulednotification =
+  static const scheduledNotification =
       ConfigOrganizationCustomRuleTriggerTypes._(
         TfArgLiteral('ScheduledNotification'),
       );
 
   static const List<ConfigOrganizationCustomRuleTriggerTypes> values = [
-    configurationitemchangenotification,
-    oversizedconfigurationitemchangenotification,
-    schedulednotification,
+    configurationItemChangeNotification,
+    oversizedConfigurationItemChangeNotification,
+    scheduledNotification,
   ];
 }
 

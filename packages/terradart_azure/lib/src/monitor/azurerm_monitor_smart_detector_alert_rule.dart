@@ -22,37 +22,37 @@ extension type const MonitorSmartDetectorAlertRuleDetectorType._(
   const MonitorSmartDetectorAlertRuleDetectorType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const failureanomaliesdetector =
+  static const failureAnomaliesDetector =
       MonitorSmartDetectorAlertRuleDetectorType._(
         TfArgLiteral('FailureAnomaliesDetector'),
       );
-  static const requestperformancedegradationdetector =
+  static const requestPerformanceDegradationDetector =
       MonitorSmartDetectorAlertRuleDetectorType._(
         TfArgLiteral('RequestPerformanceDegradationDetector'),
       );
-  static const dependencyperformancedegradationdetector =
+  static const dependencyPerformanceDegradationDetector =
       MonitorSmartDetectorAlertRuleDetectorType._(
         TfArgLiteral('DependencyPerformanceDegradationDetector'),
       );
-  static const exceptionvolumechangeddetector =
+  static const exceptionVolumeChangedDetector =
       MonitorSmartDetectorAlertRuleDetectorType._(
         TfArgLiteral('ExceptionVolumeChangedDetector'),
       );
-  static const traceseveritydetector =
+  static const traceSeverityDetector =
       MonitorSmartDetectorAlertRuleDetectorType._(
         TfArgLiteral('TraceSeverityDetector'),
       );
-  static const memoryleakdetector = MonitorSmartDetectorAlertRuleDetectorType._(
+  static const memoryLeakDetector = MonitorSmartDetectorAlertRuleDetectorType._(
     TfArgLiteral('MemoryLeakDetector'),
   );
 
   static const List<MonitorSmartDetectorAlertRuleDetectorType> values = [
-    failureanomaliesdetector,
-    requestperformancedegradationdetector,
-    dependencyperformancedegradationdetector,
-    exceptionvolumechangeddetector,
-    traceseveritydetector,
-    memoryleakdetector,
+    failureAnomaliesDetector,
+    requestPerformanceDegradationDetector,
+    dependencyPerformanceDegradationDetector,
+    exceptionVolumeChangedDetector,
+    traceSeverityDetector,
+    memoryLeakDetector,
   ];
 }
 

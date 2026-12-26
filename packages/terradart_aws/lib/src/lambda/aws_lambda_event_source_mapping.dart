@@ -24,13 +24,13 @@ extension type const LambdaEventSourceMappingFunctionResponseTypes._(
   LambdaEventSourceMappingFunctionResponseTypes.allOf(TfArg<List<String>> whole)
     : this._(TfArgAll(whole));
 
-  static const reportbatchitemfailures =
+  static const reportBatchItemFailures =
       LambdaEventSourceMappingFunctionResponseTypes._(
         TfArgLiteral('ReportBatchItemFailures'),
       );
 
   static const List<LambdaEventSourceMappingFunctionResponseTypes> values = [
-    reportbatchitemfailures,
+    reportBatchItemFailures,
   ];
 }
 
@@ -454,7 +454,7 @@ extension type const LambdaEventSourceMappingFullDocument._(TfArg<String> _)
   const LambdaEventSourceMappingFullDocument.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const updatelookup = LambdaEventSourceMappingFullDocument._(
+  static const updateLookup = LambdaEventSourceMappingFullDocument._(
     TfArgLiteral('UpdateLookup'),
   );
   static const defaultCase = LambdaEventSourceMappingFullDocument._(
@@ -462,7 +462,7 @@ extension type const LambdaEventSourceMappingFullDocument._(TfArg<String> _)
   );
 
   static const List<LambdaEventSourceMappingFullDocument> values = [
-    updatelookup,
+    updateLookup,
     defaultCase,
   ];
 }
@@ -516,20 +516,20 @@ extension type const LambdaEventSourceMappingMetrics._(TfArg<String> _)
   LambdaEventSourceMappingMetrics.allOf(TfArg<List<String>> whole)
     : this._(TfArgAll(whole));
 
-  static const eventcount = LambdaEventSourceMappingMetrics._(
+  static const eventCount = LambdaEventSourceMappingMetrics._(
     TfArgLiteral('EventCount'),
   );
-  static const errorcount = LambdaEventSourceMappingMetrics._(
+  static const errorCount = LambdaEventSourceMappingMetrics._(
     TfArgLiteral('ErrorCount'),
   );
-  static const kafkametrics = LambdaEventSourceMappingMetrics._(
+  static const kafkaMetrics = LambdaEventSourceMappingMetrics._(
     TfArgLiteral('KafkaMetrics'),
   );
 
   static const List<LambdaEventSourceMappingMetrics> values = [
-    eventcount,
-    errorcount,
-    kafkametrics,
+    eventCount,
+    errorCount,
+    kafkaMetrics,
   ];
 }
 

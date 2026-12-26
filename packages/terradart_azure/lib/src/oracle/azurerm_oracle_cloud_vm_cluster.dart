@@ -21,16 +21,16 @@ extension type const OracleCloudVmClusterLicenseModel._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const OracleCloudVmClusterLicenseModel.arg(TfArg<String> arg) : this._(arg);
 
-  static const bringyourownlicense = OracleCloudVmClusterLicenseModel._(
+  static const bringYourOwnLicense = OracleCloudVmClusterLicenseModel._(
     TfArgLiteral('BringYourOwnLicense'),
   );
-  static const licenseincluded = OracleCloudVmClusterLicenseModel._(
+  static const licenseIncluded = OracleCloudVmClusterLicenseModel._(
     TfArgLiteral('LicenseIncluded'),
   );
 
   static const List<OracleCloudVmClusterLicenseModel> values = [
-    bringyourownlicense,
-    licenseincluded,
+    bringYourOwnLicense,
+    licenseIncluded,
   ];
 }
 

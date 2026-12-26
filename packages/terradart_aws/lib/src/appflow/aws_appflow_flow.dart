@@ -83,21 +83,21 @@ extension type const AppflowFlowConnectorType._(TfArg<String> _)
     TfArgLiteral('Amplitude'),
   );
   static const veeva = AppflowFlowConnectorType._(TfArgLiteral('Veeva'));
-  static const eventbridge = AppflowFlowConnectorType._(
+  static const eventBridge = AppflowFlowConnectorType._(
     TfArgLiteral('EventBridge'),
   );
-  static const lookoutmetrics = AppflowFlowConnectorType._(
+  static const lookoutMetrics = AppflowFlowConnectorType._(
     TfArgLiteral('LookoutMetrics'),
   );
   static const upsolver = AppflowFlowConnectorType._(TfArgLiteral('Upsolver'));
   static const honeycode = AppflowFlowConnectorType._(
     TfArgLiteral('Honeycode'),
   );
-  static const customerprofiles = AppflowFlowConnectorType._(
+  static const customerProfiles = AppflowFlowConnectorType._(
     TfArgLiteral('CustomerProfiles'),
   );
   static const sapodata = AppflowFlowConnectorType._(TfArgLiteral('SAPOData'));
-  static const customconnector = AppflowFlowConnectorType._(
+  static const customConnector = AppflowFlowConnectorType._(
     TfArgLiteral('CustomConnector'),
   );
   static const pardot = AppflowFlowConnectorType._(TfArgLiteral('Pardot'));
@@ -119,13 +119,13 @@ extension type const AppflowFlowConnectorType._(TfArg<String> _)
     infornexus,
     amplitude,
     veeva,
-    eventbridge,
-    lookoutmetrics,
+    eventBridge,
+    lookoutMetrics,
     upsolver,
     honeycode,
-    customerprofiles,
+    customerProfiles,
     sapodata,
-    customconnector,
+    customConnector,
     pardot,
   ];
 }
@@ -487,11 +487,11 @@ extension type const AppflowFlowAggregationType._(TfArg<String> _)
   const AppflowFlowAggregationType.arg(TfArg<String> arg) : this._(arg);
 
   static const none = AppflowFlowAggregationType._(TfArgLiteral('None'));
-  static const singlefile = AppflowFlowAggregationType._(
+  static const singleFile = AppflowFlowAggregationType._(
     TfArgLiteral('SingleFile'),
   );
 
-  static const List<AppflowFlowAggregationType> values = [none, singlefile];
+  static const List<AppflowFlowAggregationType> values = [none, singleFile];
 }
 
 /// Typed helper for the `destination_flow_config.destination_connector_properties.s3.s3_output_format_config.prefix_config` block of
@@ -2726,12 +2726,12 @@ extension type const AppflowFlowTriggerType._(TfArg<String> _)
 
   static const scheduled = AppflowFlowTriggerType._(TfArgLiteral('Scheduled'));
   static const event = AppflowFlowTriggerType._(TfArgLiteral('Event'));
-  static const ondemand = AppflowFlowTriggerType._(TfArgLiteral('OnDemand'));
+  static const onDemand = AppflowFlowTriggerType._(TfArgLiteral('OnDemand'));
 
   static const List<AppflowFlowTriggerType> values = [
     scheduled,
     event,
-    ondemand,
+    onDemand,
   ];
 }
 

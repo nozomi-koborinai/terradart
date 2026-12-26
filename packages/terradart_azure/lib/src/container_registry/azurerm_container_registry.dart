@@ -22,7 +22,7 @@ extension type const ContainerRegistryNetworkRuleBypassOption._(TfArg<String> _)
   const ContainerRegistryNetworkRuleBypassOption.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const azureservices = ContainerRegistryNetworkRuleBypassOption._(
+  static const azureServices = ContainerRegistryNetworkRuleBypassOption._(
     TfArgLiteral('AzureServices'),
   );
   static const none = ContainerRegistryNetworkRuleBypassOption._(
@@ -30,7 +30,7 @@ extension type const ContainerRegistryNetworkRuleBypassOption._(TfArg<String> _)
   );
 
   static const List<ContainerRegistryNetworkRuleBypassOption> values = [
-    azureservices,
+    azureServices,
     none,
   ];
 }
@@ -45,18 +45,18 @@ extension type const ContainerRegistryRoleAssignmentMode._(TfArg<String> _)
   const ContainerRegistryRoleAssignmentMode.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const abacrepositorypermissions =
+  static const abacRepositoryPermissions =
       ContainerRegistryRoleAssignmentMode._(
         TfArgLiteral('AbacRepositoryPermissions'),
       );
-  static const legacyregistrypermissions =
+  static const legacyRegistryPermissions =
       ContainerRegistryRoleAssignmentMode._(
         TfArgLiteral('LegacyRegistryPermissions'),
       );
 
   static const List<ContainerRegistryRoleAssignmentMode> values = [
-    abacrepositorypermissions,
-    legacyregistrypermissions,
+    abacRepositoryPermissions,
+    legacyRegistryPermissions,
   ];
 }
 

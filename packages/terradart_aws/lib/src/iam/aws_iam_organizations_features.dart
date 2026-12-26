@@ -17,17 +17,17 @@ extension type const IamOrganizationsFeaturesEnabledFeatures._(TfArg<String> _)
   IamOrganizationsFeaturesEnabledFeatures.allOf(TfArg<List<String>> whole)
     : this._(TfArgAll(whole));
 
-  static const rootcredentialsmanagement =
+  static const rootCredentialsManagement =
       IamOrganizationsFeaturesEnabledFeatures._(
         TfArgLiteral('RootCredentialsManagement'),
       );
-  static const rootsessions = IamOrganizationsFeaturesEnabledFeatures._(
+  static const rootSessions = IamOrganizationsFeaturesEnabledFeatures._(
     TfArgLiteral('RootSessions'),
   );
 
   static const List<IamOrganizationsFeaturesEnabledFeatures> values = [
-    rootcredentialsmanagement,
-    rootsessions,
+    rootCredentialsManagement,
+    rootSessions,
   ];
 }
 

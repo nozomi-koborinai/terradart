@@ -20,28 +20,28 @@ extension type const KeyVaultCertificateIssuerProviderName._(TfArg<String> _)
   const KeyVaultCertificateIssuerProviderName.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const digicert = KeyVaultCertificateIssuerProviderName._(
+  static const digiCert = KeyVaultCertificateIssuerProviderName._(
     TfArgLiteral('DigiCert'),
   );
-  static const globalsign = KeyVaultCertificateIssuerProviderName._(
+  static const globalSign = KeyVaultCertificateIssuerProviderName._(
     TfArgLiteral('GlobalSign'),
   );
-  static const onecertv2Privateca = KeyVaultCertificateIssuerProviderName._(
+  static const oneCertV2PrivateCa = KeyVaultCertificateIssuerProviderName._(
     TfArgLiteral('OneCertV2-PrivateCA'),
   );
-  static const onecertv2Publicca = KeyVaultCertificateIssuerProviderName._(
+  static const oneCertV2PublicCa = KeyVaultCertificateIssuerProviderName._(
     TfArgLiteral('OneCertV2-PublicCA'),
   );
-  static const ssladminv2 = KeyVaultCertificateIssuerProviderName._(
+  static const sslAdminV2 = KeyVaultCertificateIssuerProviderName._(
     TfArgLiteral('SslAdminV2'),
   );
 
   static const List<KeyVaultCertificateIssuerProviderName> values = [
-    digicert,
-    globalsign,
-    onecertv2Privateca,
-    onecertv2Publicca,
-    ssladminv2,
+    digiCert,
+    globalSign,
+    oneCertV2PrivateCa,
+    oneCertV2PublicCa,
+    sslAdminV2,
   ];
 }
 

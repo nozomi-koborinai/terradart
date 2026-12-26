@@ -20,21 +20,21 @@ extension type const EmailCommunicationServiceDomainManagement._(
   const EmailCommunicationServiceDomainManagement.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const azuremanaged = EmailCommunicationServiceDomainManagement._(
+  static const azureManaged = EmailCommunicationServiceDomainManagement._(
     TfArgLiteral('AzureManaged'),
   );
-  static const customermanaged = EmailCommunicationServiceDomainManagement._(
+  static const customerManaged = EmailCommunicationServiceDomainManagement._(
     TfArgLiteral('CustomerManaged'),
   );
-  static const customermanagedinexchangeonline =
+  static const customerManagedInExchangeOnline =
       EmailCommunicationServiceDomainManagement._(
         TfArgLiteral('CustomerManagedInExchangeOnline'),
       );
 
   static const List<EmailCommunicationServiceDomainManagement> values = [
-    azuremanaged,
-    customermanaged,
-    customermanagedinexchangeonline,
+    azureManaged,
+    customerManaged,
+    customerManagedInExchangeOnline,
   ];
 }
 

@@ -131,98 +131,98 @@ extension type const TransferServerSecurityPolicyName._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const TransferServerSecurityPolicyName.arg(TfArg<String> arg) : this._(arg);
 
-  static const transfersecuritypolicy201811 =
+  static const transferSecurityPolicy201811 =
       TransferServerSecurityPolicyName._(
         TfArgLiteral('TransferSecurityPolicy-2018-11'),
       );
-  static const transfersecuritypolicy202006 =
+  static const transferSecurityPolicy202006 =
       TransferServerSecurityPolicyName._(
         TfArgLiteral('TransferSecurityPolicy-2020-06'),
       );
-  static const transfersecuritypolicy202203 =
+  static const transferSecurityPolicy202203 =
       TransferServerSecurityPolicyName._(
         TfArgLiteral('TransferSecurityPolicy-2022-03'),
       );
-  static const transfersecuritypolicy202305 =
+  static const transferSecurityPolicy202305 =
       TransferServerSecurityPolicyName._(
         TfArgLiteral('TransferSecurityPolicy-2023-05'),
       );
-  static const transfersecuritypolicy202401 =
+  static const transferSecurityPolicy202401 =
       TransferServerSecurityPolicyName._(
         TfArgLiteral('TransferSecurityPolicy-2024-01'),
       );
-  static const transfersecuritypolicy202503 =
+  static const transferSecurityPolicy202503 =
       TransferServerSecurityPolicyName._(
         TfArgLiteral('TransferSecurityPolicy-2025-03'),
       );
-  static const transfersecuritypolicyFips202006 =
+  static const transferSecurityPolicyFips202006 =
       TransferServerSecurityPolicyName._(
         TfArgLiteral('TransferSecurityPolicy-FIPS-2020-06'),
       );
-  static const transfersecuritypolicyFips202305 =
+  static const transferSecurityPolicyFips202305 =
       TransferServerSecurityPolicyName._(
         TfArgLiteral('TransferSecurityPolicy-FIPS-2023-05'),
       );
-  static const transfersecuritypolicyFips202401 =
+  static const transferSecurityPolicyFips202401 =
       TransferServerSecurityPolicyName._(
         TfArgLiteral('TransferSecurityPolicy-FIPS-2024-01'),
       );
-  static const transfersecuritypolicyFips202405 =
+  static const transferSecurityPolicyFips202405 =
       TransferServerSecurityPolicyName._(
         TfArgLiteral('TransferSecurityPolicy-FIPS-2024-05'),
       );
-  static const transfersecuritypolicyFips202503 =
+  static const transferSecurityPolicyFips202503 =
       TransferServerSecurityPolicyName._(
         TfArgLiteral('TransferSecurityPolicy-FIPS-2025-03'),
       );
-  static const transfersecuritypolicyPqSshExperimental202304 =
+  static const transferSecurityPolicyPqSshExperimental202304 =
       TransferServerSecurityPolicyName._(
         TfArgLiteral('TransferSecurityPolicy-PQ-SSH-Experimental-2023-04'),
       );
-  static const transfersecuritypolicyPqSshFipsExperimental202304 =
+  static const transferSecurityPolicyPqSshFipsExperimental202304 =
       TransferServerSecurityPolicyName._(
         TfArgLiteral('TransferSecurityPolicy-PQ-SSH-FIPS-Experimental-2023-04'),
       );
-  static const transfersecuritypolicyRestricted201811 =
+  static const transferSecurityPolicyRestricted201811 =
       TransferServerSecurityPolicyName._(
         TfArgLiteral('TransferSecurityPolicy-Restricted-2018-11'),
       );
-  static const transfersecuritypolicyRestricted202006 =
+  static const transferSecurityPolicyRestricted202006 =
       TransferServerSecurityPolicyName._(
         TfArgLiteral('TransferSecurityPolicy-Restricted-2020-06'),
       );
-  static const transfersecuritypolicyRestricted202406 =
+  static const transferSecurityPolicyRestricted202406 =
       TransferServerSecurityPolicyName._(
         TfArgLiteral('TransferSecurityPolicy-Restricted-2024-06'),
       );
-  static const transfersecuritypolicySshauditcompliant202502 =
+  static const transferSecurityPolicySshAuditCompliant202502 =
       TransferServerSecurityPolicyName._(
         TfArgLiteral('TransferSecurityPolicy-SshAuditCompliant-2025-02'),
       );
-  static const transfersecuritypolicyAs2restricted202507 =
+  static const transferSecurityPolicyAs2restricted202507 =
       TransferServerSecurityPolicyName._(
         TfArgLiteral('TransferSecurityPolicy-AS2Restricted-2025-07'),
       );
 
   static const List<TransferServerSecurityPolicyName> values = [
-    transfersecuritypolicy201811,
-    transfersecuritypolicy202006,
-    transfersecuritypolicy202203,
-    transfersecuritypolicy202305,
-    transfersecuritypolicy202401,
-    transfersecuritypolicy202503,
-    transfersecuritypolicyFips202006,
-    transfersecuritypolicyFips202305,
-    transfersecuritypolicyFips202401,
-    transfersecuritypolicyFips202405,
-    transfersecuritypolicyFips202503,
-    transfersecuritypolicyPqSshExperimental202304,
-    transfersecuritypolicyPqSshFipsExperimental202304,
-    transfersecuritypolicyRestricted201811,
-    transfersecuritypolicyRestricted202006,
-    transfersecuritypolicyRestricted202406,
-    transfersecuritypolicySshauditcompliant202502,
-    transfersecuritypolicyAs2restricted202507,
+    transferSecurityPolicy201811,
+    transferSecurityPolicy202006,
+    transferSecurityPolicy202203,
+    transferSecurityPolicy202305,
+    transferSecurityPolicy202401,
+    transferSecurityPolicy202503,
+    transferSecurityPolicyFips202006,
+    transferSecurityPolicyFips202305,
+    transferSecurityPolicyFips202401,
+    transferSecurityPolicyFips202405,
+    transferSecurityPolicyFips202503,
+    transferSecurityPolicyPqSshExperimental202304,
+    transferSecurityPolicyPqSshFipsExperimental202304,
+    transferSecurityPolicyRestricted201811,
+    transferSecurityPolicyRestricted202006,
+    transferSecurityPolicyRestricted202406,
+    transferSecurityPolicySshAuditCompliant202502,
+    transferSecurityPolicyAs2restricted202507,
   ];
 }
 

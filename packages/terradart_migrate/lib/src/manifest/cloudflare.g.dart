@@ -84705,8 +84705,8 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
       name: 'DataApiShieldDiscoveryOperationsOrigin',
       members: <String, String>{
         'ML': 'ml',
-        'SessionIdentifier': 'sessionidentifier',
-        'LabelDiscovery': 'labeldiscovery',
+        'SessionIdentifier': 'sessionIdentifier',
+        'LabelDiscovery': 'labelDiscovery',
       },
     ),
     'DataApiShieldDiscoveryOperationsState': MigrateEnum(
@@ -86597,7 +86597,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
     ),
     'EmailSecurityDomainFolder': MigrateEnum(
       name: 'EmailSecurityDomainFolder',
-      members: <String, String>{'AllItems': 'allitems', 'Inbox': 'inbox'},
+      members: <String, String>{'AllItems': 'allItems', 'Inbox': 'inbox'},
     ),
     'EmailSecurityImpersonationRegistryProvenance': MigrateEnum(
       name: 'EmailSecurityImpersonationRegistryProvenance',
@@ -87562,11 +87562,11 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
     'R2BucketEventNotificationActions': MigrateEnum(
       name: 'R2BucketEventNotificationActions',
       members: <String, String>{
-        'PutObject': 'putobject',
-        'CopyObject': 'copyobject',
-        'DeleteObject': 'deleteobject',
-        'CompleteMultipartUpload': 'completemultipartupload',
-        'LifecycleDeletion': 'lifecycledeletion',
+        'PutObject': 'putObject',
+        'CopyObject': 'copyObject',
+        'DeleteObject': 'deleteObject',
+        'CompleteMultipartUpload': 'completeMultipartUpload',
+        'LifecycleDeletion': 'lifecycleDeletion',
       },
     ),
     'R2BucketEventNotificationJurisdiction': MigrateEnum(
@@ -87605,7 +87605,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
     ),
     'R2BucketLifecycleStorageClass': MigrateEnum(
       name: 'R2BucketLifecycleStorageClass',
-      members: <String, String>{'InfrequentAccess': 'infrequentaccess'},
+      members: <String, String>{'InfrequentAccess': 'infrequentAccess'},
     ),
     'R2BucketLocation': MigrateEnum(
       name: 'R2BucketLocation',
@@ -87659,7 +87659,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
       name: 'R2BucketStorageClass',
       members: <String, String>{
         'Standard': 'standard',
-        'InfrequentAccess': 'infrequentaccess',
+        'InfrequentAccess': 'infrequentAccess',
       },
     ),
     'R2CustomDomainJurisdiction': MigrateEnum(
@@ -87892,11 +87892,11 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
       members: <String, String>{
         'bic': 'bic',
         'hot': 'hot',
-        'rateLimit': 'ratelimit',
-        'securityLevel': 'securitylevel',
-        'uaBlock': 'uablock',
+        'rateLimit': 'rateLimit',
+        'securityLevel': 'securityLevel',
+        'uaBlock': 'uaBlock',
         'waf': 'waf',
-        'zoneLockdown': 'zonelockdown',
+        'zoneLockdown': 'zoneLockdown',
       },
     ),
     'RulesetRequestBodyBuffering': MigrateEnum(
@@ -88557,10 +88557,10 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
         'decrypt': 'decrypt',
         'sign': 'sign',
         'verify': 'verify',
-        'deriveKey': 'derivekey',
-        'deriveBits': 'derivebits',
-        'wrapKey': 'wrapkey',
-        'unwrapKey': 'unwrapkey',
+        'deriveKey': 'deriveKey',
+        'deriveBits': 'deriveBits',
+        'wrapKey': 'wrapKey',
+        'unwrapKey': 'unwrapKey',
       },
     ),
     'WorkflowJurisdiction': MigrateEnum(
@@ -88774,7 +88774,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
       name: 'ZeroTrustAccessIdentityProviderType',
       members: <String, String>{
         'onetimepin': 'onetimepin',
-        'azureAD': 'azuread',
+        'azureAD': 'azureAd',
         'saml': 'saml',
         'centrify': 'centrify',
         'facebook': 'facebook',
@@ -88961,8 +88961,8 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
     'ZeroTrustDevicePostureRuleExtendedKeyUsage': MigrateEnum(
       name: 'ZeroTrustDevicePostureRuleExtendedKeyUsage',
       members: <String, String>{
-        'clientAuth': 'clientauth',
-        'emailProtection': 'emailprotection',
+        'clientAuth': 'clientAuth',
+        'emailProtection': 'emailProtection',
       },
     ),
     'ZeroTrustDevicePostureRuleNetworkStatus': MigrateEnum(

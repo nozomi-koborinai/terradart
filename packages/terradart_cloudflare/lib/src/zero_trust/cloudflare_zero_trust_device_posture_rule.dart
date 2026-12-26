@@ -425,16 +425,16 @@ extension type const ZeroTrustDevicePostureRuleExtendedKeyUsage._(
   ZeroTrustDevicePostureRuleExtendedKeyUsage.allOf(TfArg<List<String>> whole)
     : this._(TfArgAll(whole));
 
-  static const clientauth = ZeroTrustDevicePostureRuleExtendedKeyUsage._(
+  static const clientAuth = ZeroTrustDevicePostureRuleExtendedKeyUsage._(
     TfArgLiteral('clientAuth'),
   );
-  static const emailprotection = ZeroTrustDevicePostureRuleExtendedKeyUsage._(
+  static const emailProtection = ZeroTrustDevicePostureRuleExtendedKeyUsage._(
     TfArgLiteral('emailProtection'),
   );
 
   static const List<ZeroTrustDevicePostureRuleExtendedKeyUsage> values = [
-    clientauth,
-    emailprotection,
+    clientAuth,
+    emailProtection,
   ];
 }
 

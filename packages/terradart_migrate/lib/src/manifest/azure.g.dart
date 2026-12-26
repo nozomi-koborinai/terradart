@@ -238670,15 +238670,15 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'Aadb2cDirectorySkuName': MigrateEnum(
       name: 'Aadb2cDirectorySkuName',
       members: <String, String>{
-        'PremiumP1': 'premiump1',
-        'PremiumP2': 'premiump2',
+        'PremiumP1': 'premiumP1',
+        'PremiumP2': 'premiumP2',
       },
     ),
     'ActiveDirectoryDomainServiceDomainConfigurationType': MigrateEnum(
       name: 'ActiveDirectoryDomainServiceDomainConfigurationType',
       members: <String, String>{
-        'FullySynced': 'fullysynced',
-        'ResourceTrusting': 'resourcetrusting',
+        'FullySynced': 'fullySynced',
+        'ResourceTrusting': 'resourceTrusting',
       },
     ),
     'ActiveDirectoryDomainServiceSku': MigrateEnum(
@@ -238692,8 +238692,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'AiFoundryIsolationMode': MigrateEnum(
       name: 'AiFoundryIsolationMode',
       members: <String, String>{
-        'AllowInternetOutbound': 'allowinternetoutbound',
-        'AllowOnlyApprovedOutbound': 'allowonlyapprovedoutbound',
+        'AllowInternetOutbound': 'allowInternetOutbound',
+        'AllowOnlyApprovedOutbound': 'allowOnlyApprovedOutbound',
         'Disabled': 'disabled',
       },
     ),
@@ -238703,7 +238703,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     ),
     'AnalysisServicesServerQuerypoolConnectionMode': MigrateEnum(
       name: 'AnalysisServicesServerQuerypoolConnectionMode',
-      members: <String, String>{'All': 'all', 'ReadOnly': 'readonly'},
+      members: <String, String>{'All': 'all', 'ReadOnly': 'readOnly'},
     ),
     'AnalysisServicesServerSku': MigrateEnum(
       name: 'AnalysisServicesServerSku',
@@ -238724,7 +238724,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'ApiManagementApiBearerTokenSendingMethods': MigrateEnum(
       name: 'ApiManagementApiBearerTokenSendingMethods',
       members: <String, String>{
-        'authorizationHeader': 'authorizationheader',
+        'authorizationHeader': 'authorizationHeader',
         'query': 'query',
       },
     ),
@@ -238816,7 +238816,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'ApiManagementAuthorizationServerBearerTokenSendingMethods': MigrateEnum(
       name: 'ApiManagementAuthorizationServerBearerTokenSendingMethods',
       members: <String, String>{
-        'authorizationHeader': 'authorizationheader',
+        'authorizationHeader': 'authorizationHeader',
         'query': 'query',
       },
     ),
@@ -238827,10 +238827,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'ApiManagementAuthorizationServerGrantTypes': MigrateEnum(
       name: 'ApiManagementAuthorizationServerGrantTypes',
       members: <String, String>{
-        'authorizationCode': 'authorizationcode',
-        'clientCredentials': 'clientcredentials',
+        'authorizationCode': 'authorizationCode',
+        'clientCredentials': 'clientCredentials',
         'implicit': 'implicit',
-        'resourceOwnerPassword': 'resourceownerpassword',
+        'resourceOwnerPassword': 'resourceOwnerPassword',
       },
     ),
     'ApiManagementBackendProtocol': MigrateEnum(
@@ -238871,26 +238871,26 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'ApiManagementEmailTemplateName': MigrateEnum(
       name: 'ApiManagementEmailTemplateName',
       members: <String, String>{
-        'AccountClosedDeveloper': 'accountcloseddeveloper',
+        'AccountClosedDeveloper': 'accountClosedDeveloper',
         'ApplicationApprovedNotificationMessage':
-            'applicationapprovednotificationmessage',
-        'ConfirmSignUpIdentityDefault': 'confirmsignupidentitydefault',
-        'EmailChangeIdentityDefault': 'emailchangeidentitydefault',
-        'InviteUserNotificationMessage': 'inviteusernotificationmessage',
-        'NewCommentNotificationMessage': 'newcommentnotificationmessage',
-        'NewDeveloperNotificationMessage': 'newdevelopernotificationmessage',
-        'NewIssueNotificationMessage': 'newissuenotificationmessage',
+            'applicationApprovedNotificationMessage',
+        'ConfirmSignUpIdentityDefault': 'confirmSignUpIdentityDefault',
+        'EmailChangeIdentityDefault': 'emailChangeIdentityDefault',
+        'InviteUserNotificationMessage': 'inviteUserNotificationMessage',
+        'NewCommentNotificationMessage': 'newCommentNotificationMessage',
+        'NewDeveloperNotificationMessage': 'newDeveloperNotificationMessage',
+        'NewIssueNotificationMessage': 'newIssueNotificationMessage',
         'PasswordResetByAdminNotificationMessage':
-            'passwordresetbyadminnotificationmessage',
-        'PasswordResetIdentityDefault': 'passwordresetidentitydefault',
+            'passwordResetByAdminNotificationMessage',
+        'PasswordResetIdentityDefault': 'passwordResetIdentityDefault',
         'PurchaseDeveloperNotificationMessage':
-            'purchasedevelopernotificationmessage',
+            'purchaseDeveloperNotificationMessage',
         'QuotaLimitApproachingDeveloperNotificationMessage':
-            'quotalimitapproachingdevelopernotificationmessage',
+            'quotaLimitApproachingDeveloperNotificationMessage',
         'RejectDeveloperNotificationMessage':
-            'rejectdevelopernotificationmessage',
+            'rejectDeveloperNotificationMessage',
         'RequestDeveloperNotificationMessage':
-            'requestdevelopernotificationmessage',
+            'requestDeveloperNotificationMessage',
       },
     ),
     'ApiManagementGlobalSchemaType': MigrateEnum(
@@ -238908,35 +238908,35 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'ApiManagementNotificationRecipientEmailNotificationType': MigrateEnum(
       name: 'ApiManagementNotificationRecipientEmailNotificationType',
       members: <String, String>{
-        'AccountClosedPublisher': 'accountclosedpublisher',
+        'AccountClosedPublisher': 'accountClosedPublisher',
         'BCC': 'bcc',
         'NewApplicationNotificationMessage':
-            'newapplicationnotificationmessage',
+            'newApplicationNotificationMessage',
         'NewIssuePublisherNotificationMessage':
-            'newissuepublishernotificationmessage',
+            'newIssuePublisherNotificationMessage',
         'PurchasePublisherNotificationMessage':
-            'purchasepublishernotificationmessage',
+            'purchasePublisherNotificationMessage',
         'QuotaLimitApproachingPublisherNotificationMessage':
-            'quotalimitapproachingpublishernotificationmessage',
+            'quotaLimitApproachingPublisherNotificationMessage',
         'RequestPublisherNotificationMessage':
-            'requestpublishernotificationmessage',
+            'requestPublisherNotificationMessage',
       },
     ),
     'ApiManagementNotificationRecipientUserNotificationType': MigrateEnum(
       name: 'ApiManagementNotificationRecipientUserNotificationType',
       members: <String, String>{
-        'AccountClosedPublisher': 'accountclosedpublisher',
+        'AccountClosedPublisher': 'accountClosedPublisher',
         'BCC': 'bcc',
         'NewApplicationNotificationMessage':
-            'newapplicationnotificationmessage',
+            'newApplicationNotificationMessage',
         'NewIssuePublisherNotificationMessage':
-            'newissuepublishernotificationmessage',
+            'newIssuePublisherNotificationMessage',
         'PurchasePublisherNotificationMessage':
-            'purchasepublishernotificationmessage',
+            'purchasePublisherNotificationMessage',
         'QuotaLimitApproachingPublisherNotificationMessage':
-            'quotalimitapproachingpublishernotificationmessage',
+            'quotaLimitApproachingPublisherNotificationMessage',
         'RequestPublisherNotificationMessage':
-            'requestpublishernotificationmessage',
+            'requestPublisherNotificationMessage',
       },
     ),
     'ApiManagementPolicyFragmentFormat': MigrateEnum(
@@ -238946,7 +238946,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'ApiManagementStandaloneGatewaySkuName': MigrateEnum(
       name: 'ApiManagementStandaloneGatewaySkuName',
       members: <String, String>{
-        'WorkspaceGatewayPremium': 'workspacegatewaypremium',
+        'WorkspaceGatewayPremium': 'workspaceGatewayPremium',
       },
     ),
     'ApiManagementStandaloneGatewayVirtualNetworkType': MigrateEnum(
@@ -238956,7 +238956,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'ApiManagementStoreName': MigrateEnum(
       name: 'ApiManagementStoreName',
       members: <String, String>{
-        'CertificateAuthority': 'certificateauthority',
+        'CertificateAuthority': 'certificateAuthority',
         'Root': 'root',
       },
     ),
@@ -239030,13 +239030,13 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'AppServiceCertificateBindingSslState': MigrateEnum(
       name: 'AppServiceCertificateBindingSslState',
       members: <String, String>{
-        'IpBasedEnabled': 'ipbasedenabled',
-        'SniEnabled': 'snienabled',
+        'IpBasedEnabled': 'ipBasedEnabled',
+        'SniEnabled': 'sniEnabled',
       },
     ),
     'AppServiceCertificateOrderProductType': MigrateEnum(
       name: 'AppServiceCertificateOrderProductType',
-      members: <String, String>{'Standard': 'standard', 'WildCard': 'wildcard'},
+      members: <String, String>{'Standard': 'standard', 'WildCard': 'wildCard'},
     ),
     'AppServiceConnectionClientType': MigrateEnum(
       name: 'AppServiceConnectionClientType',
@@ -239050,31 +239050,31 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'ruby': 'ruby',
         'django': 'django',
         'nodejs': 'nodejs',
-        'springBoot': 'springboot',
+        'springBoot': 'springBoot',
       },
     ),
     'AppServiceConnectionType': MigrateEnum(
       name: 'AppServiceConnectionType',
       members: <String, String>{
         'secret': 'secret',
-        'servicePrincipalSecret': 'serviceprincipalsecret',
-        'servicePrincipalCertificate': 'serviceprincipalcertificate',
-        'systemAssignedIdentity': 'systemassignedidentity',
-        'userAssignedIdentity': 'userassignedidentity',
+        'servicePrincipalSecret': 'servicePrincipalSecret',
+        'servicePrincipalCertificate': 'servicePrincipalCertificate',
+        'systemAssignedIdentity': 'systemAssignedIdentity',
+        'userAssignedIdentity': 'userAssignedIdentity',
       },
     ),
     'AppServiceConnectionVnetSolution': MigrateEnum(
       name: 'AppServiceConnectionVnetSolution',
       members: <String, String>{
-        'privateLink': 'privatelink',
-        'serviceEndpoint': 'serviceendpoint',
+        'privateLink': 'privateLink',
+        'serviceEndpoint': 'serviceEndpoint',
       },
     ),
     'AppServiceCustomHostnameBindingSslState': MigrateEnum(
       name: 'AppServiceCustomHostnameBindingSslState',
       members: <String, String>{
-        'IpBasedEnabled': 'ipbasedenabled',
-        'SniEnabled': 'snienabled',
+        'IpBasedEnabled': 'ipBasedEnabled',
+        'SniEnabled': 'sniEnabled',
       },
     ),
     'AppServiceEnvironmentV3InternalLoadBalancingMode': MigrateEnum(
@@ -239087,16 +239087,16 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'AppServicePublicCertificateLocation': MigrateEnum(
       name: 'AppServicePublicCertificateLocation',
       members: <String, String>{
-        'CurrentUserMy': 'currentusermy',
-        'LocalMachineMy': 'localmachinemy',
+        'CurrentUserMy': 'currentUserMy',
+        'LocalMachineMy': 'localMachineMy',
         'Unknown': 'unknown',
       },
     ),
     'AppServiceSlotCustomHostnameBindingSslState': MigrateEnum(
       name: 'AppServiceSlotCustomHostnameBindingSslState',
       members: <String, String>{
-        'IpBasedEnabled': 'ipbasedenabled',
-        'SniEnabled': 'snienabled',
+        'IpBasedEnabled': 'ipBasedEnabled',
+        'SniEnabled': 'sniEnabled',
       },
     ),
     'AppServiceSourceControlRuntimeStack': MigrateEnum(
@@ -239205,15 +239205,15 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'ApplicationGatewayMatchVariable': MigrateEnum(
       name: 'ApplicationGatewayMatchVariable',
       members: <String, String>{
-        'RequestArgKeys': 'requestargkeys',
-        'RequestArgNames': 'requestargnames',
-        'RequestArgValues': 'requestargvalues',
-        'RequestCookieKeys': 'requestcookiekeys',
-        'RequestCookieNames': 'requestcookienames',
-        'RequestCookieValues': 'requestcookievalues',
-        'RequestHeaderKeys': 'requestheaderkeys',
-        'RequestHeaderNames': 'requestheadernames',
-        'RequestHeaderValues': 'requestheadervalues',
+        'RequestArgKeys': 'requestArgKeys',
+        'RequestArgNames': 'requestArgNames',
+        'RequestArgValues': 'requestArgValues',
+        'RequestCookieKeys': 'requestCookieKeys',
+        'RequestCookieNames': 'requestCookieNames',
+        'RequestCookieValues': 'requestCookieValues',
+        'RequestHeaderKeys': 'requestHeaderKeys',
+        'RequestHeaderNames': 'requestHeaderNames',
+        'RequestHeaderValues': 'requestHeaderValues',
       },
     ),
     'ApplicationGatewayMinProtocolVersion': MigrateEnum(
@@ -239229,7 +239229,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'ApplicationGatewayPolicyType',
       members: <String, String>{
         'Custom': 'custom',
-        'CustomV2': 'customv2',
+        'CustomV2': 'customV2',
         'Predefined': 'predefined',
       },
     ),
@@ -239251,7 +239251,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Found': 'found',
         'Permanent': 'permanent',
-        'SeeOther': 'seeother',
+        'SeeOther': 'seeOther',
         'Temporary': 'temporary',
       },
     ),
@@ -239259,17 +239259,17 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'ApplicationGatewayRuleType',
       members: <String, String>{
         'Basic': 'basic',
-        'PathBasedRouting': 'pathbasedrouting',
+        'PathBasedRouting': 'pathBasedRouting',
       },
     ),
     'ApplicationGatewaySelectorMatchOperator': MigrateEnum(
       name: 'ApplicationGatewaySelectorMatchOperator',
       members: <String, String>{
         'Contains': 'contains',
-        'EndsWith': 'endswith',
+        'EndsWith': 'endsWith',
         'Equals': 'equals',
-        'EqualsAny': 'equalsany',
-        'StartsWith': 'startswith',
+        'EqualsAny': 'equalsAny',
+        'StartsWith': 'startsWith',
       },
     ),
     'ApplicationGatewaySkuName': MigrateEnum(
@@ -239288,15 +239288,15 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'ApplicationGatewayStatusCode': MigrateEnum(
       name: 'ApplicationGatewayStatusCode',
       members: <String, String>{
-        'HttpStatus500': 'httpstatus500',
-        'HttpStatus504': 'httpstatus504',
-        'HttpStatus503': 'httpstatus503',
-        'HttpStatus502': 'httpstatus502',
-        'HttpStatus400': 'httpstatus400',
-        'HttpStatus408': 'httpstatus408',
-        'HttpStatus405': 'httpstatus405',
-        'HttpStatus404': 'httpstatus404',
-        'HttpStatus403': 'httpstatus403',
+        'HttpStatus500': 'httpStatus500',
+        'HttpStatus504': 'httpStatus504',
+        'HttpStatus503': 'httpStatus503',
+        'HttpStatus502': 'httpStatus502',
+        'HttpStatus400': 'httpStatus400',
+        'HttpStatus408': 'httpStatus408',
+        'HttpStatus405': 'httpStatus405',
+        'HttpStatus404': 'httpStatus404',
+        'HttpStatus403': 'httpStatus403',
       },
     ),
     'ApplicationGatewayTier': MigrateEnum(
@@ -239347,7 +239347,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'web': 'web',
         'other': 'other',
         'java': 'java',
-        'MobileCenter': 'mobilecenter',
+        'MobileCenter': 'mobileCenter',
         'phone': 'phone',
         'store': 'store',
         'ios': 'ios',
@@ -239427,10 +239427,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'AutomanageConfigurationAssignmentType': MigrateEnum(
       name: 'AutomanageConfigurationAssignmentType',
       members: <String, String>{
-        'ApplyAndAutoCorrect': 'applyandautocorrect',
-        'ApplyAndMonitor': 'applyandmonitor',
+        'ApplyAndAutoCorrect': 'applyAndAutoCorrect',
+        'ApplyAndMonitor': 'applyAndMonitor',
         'Audit': 'audit',
-        'DeployAndAutoCorrect': 'deployandautocorrect',
+        'DeployAndAutoCorrect': 'deployAndAutoCorrect',
       },
     ),
     'AutomanageConfigurationDailyScheduleDurationType': MigrateEnum(
@@ -239440,12 +239440,12 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'AutomanageConfigurationRetentionPolicyType': MigrateEnum(
       name: 'AutomanageConfigurationRetentionPolicyType',
       members: <String, String>{
-        'LongTermRetentionPolicy': 'longtermretentionpolicy',
+        'LongTermRetentionPolicy': 'longTermRetentionPolicy',
       },
     ),
     'AutomanageConfigurationSchedulePolicyType': MigrateEnum(
       name: 'AutomanageConfigurationSchedulePolicyType',
-      members: <String, String>{'SimpleSchedulePolicy': 'simpleschedulepolicy'},
+      members: <String, String>{'SimpleSchedulePolicy': 'simpleSchedulePolicy'},
     ),
     'AutomanageConfigurationScheduleRunDays': MigrateEnum(
       name: 'AutomanageConfigurationScheduleRunDays',
@@ -239479,11 +239479,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'AutomationRunbookType',
       members: <String, String>{
         'Graph': 'graph',
-        'GraphPowerShell': 'graphpowershell',
-        'GraphPowerShellWorkflow': 'graphpowershellworkflow',
-        'PowerShell': 'powershell',
-        'PowerShell72': 'powershell72',
-        'PowerShellWorkflow': 'powershellworkflow',
+        'GraphPowerShell': 'graphPowerShell',
+        'GraphPowerShellWorkflow': 'graphPowerShellWorkflow',
+        'PowerShell': 'powerShell',
+        'PowerShell72': 'powerShell72',
+        'PowerShellWorkflow': 'powerShellWorkflow',
         'Python': 'python',
         'Python3': 'python3',
         'Python2': 'python2',
@@ -239492,7 +239492,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     ),
     'AutomationRuntimeEnvironmentRuntimeLanguage': MigrateEnum(
       name: 'AutomationRuntimeEnvironmentRuntimeLanguage',
-      members: <String, String>{'Python': 'python', 'PowerShell': 'powershell'},
+      members: <String, String>{'Python': 'python', 'PowerShell': 'powerShell'},
     ),
     'AutomationScheduleDay': MigrateEnum(
       name: 'AutomationScheduleDay',
@@ -239513,7 +239513,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Hour': 'hour',
         'Minute': 'minute',
         'Month': 'month',
-        'OneTime': 'onetime',
+        'OneTime': 'oneTime',
         'Week': 'week',
       },
     ),
@@ -239533,15 +239533,15 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'AutomationSourceControlTokenType',
       members: <String, String>{
         'Oauth': 'oauth',
-        'PersonalAccessToken': 'personalaccesstoken',
+        'PersonalAccessToken': 'personalAccessToken',
       },
     ),
     'AutomationSourceControlType': MigrateEnum(
       name: 'AutomationSourceControlType',
       members: <String, String>{
-        'GitHub': 'github',
-        'VsoGit': 'vsogit',
-        'VsoTfvc': 'vsotfvc',
+        'GitHub': 'gitHub',
+        'VsoGit': 'vsoGit',
+        'VsoTfvc': 'vsoTfvc',
       },
     ),
     'AzurermNetappVolumeSecurityStyle': MigrateEnum(
@@ -239550,7 +239550,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     ),
     'AzurermNetappVolumeTieringPolicy': MigrateEnum(
       name: 'AzurermNetappVolumeTieringPolicy',
-      members: <String, String>{'Auto': 'auto', 'SnapshotOnly': 'snapshotonly'},
+      members: <String, String>{'Auto': 'auto', 'SnapshotOnly': 'snapshotOnly'},
     ),
     'BackupPolicyFileShareBackupTier': MigrateEnum(
       name: 'BackupPolicyFileShareBackupTier',
@@ -239575,7 +239575,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     ),
     'BackupPolicyVmConsistencyType': MigrateEnum(
       name: 'BackupPolicyVmConsistencyType',
-      members: <String, String>{'OnlyCrashConsistent': 'onlycrashconsistent'},
+      members: <String, String>{'OnlyCrashConsistent': 'onlyCrashConsistent'},
     ),
     'BackupPolicyVmDurationType': MigrateEnum(
       name: 'BackupPolicyVmDurationType',
@@ -239597,8 +239597,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'BackupPolicyVmMode': MigrateEnum(
       name: 'BackupPolicyVmMode',
       members: <String, String>{
-        'TierAfter': 'tierafter',
-        'TierRecommended': 'tierrecommended',
+        'TierAfter': 'tierAfter',
+        'TierRecommended': 'tierRecommended',
       },
     ),
     'BackupPolicyVmPolicyType': MigrateEnum(
@@ -239635,8 +239635,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'BackupPolicyVmWorkloadType': MigrateEnum(
       name: 'BackupPolicyVmWorkloadType',
       members: <String, String>{
-        'SQLDataBase': 'sqldatabase',
-        'SAPHanaDatabase': 'saphanadatabase',
+        'SQLDataBase': 'sqldataBase',
+        'SAPHanaDatabase': 'saphanaDatabase',
       },
     ),
     'BackupPolicyVmWorkloadWeeks': MigrateEnum(
@@ -239653,8 +239653,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'BackupProtectedVmProtectionState',
       members: <String, String>{
         'Protected': 'protected',
-        'BackupsSuspended': 'backupssuspended',
-        'ProtectionStopped': 'protectionstopped',
+        'BackupsSuspended': 'backupsSuspended',
+        'ProtectionStopped': 'protectionStopped',
       },
     ),
     'BastionHostSku': MigrateEnum(
@@ -239674,8 +239674,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'BatchAccountAllowedAuthenticationModes',
       members: <String, String>{
         'AAD': 'aad',
-        'SharedKey': 'sharedkey',
-        'TaskAuthenticationToken': 'taskauthenticationtoken',
+        'SharedKey': 'sharedKey',
+        'TaskAuthenticationToken': 'taskAuthenticationToken',
       },
     ),
     'BatchAccountDefaultAction': MigrateEnum(
@@ -239685,15 +239685,15 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'BatchAccountPoolAllocationMode': MigrateEnum(
       name: 'BatchAccountPoolAllocationMode',
       members: <String, String>{
-        'BatchService': 'batchservice',
-        'UserSubscription': 'usersubscription',
+        'BatchService': 'batchService',
+        'UserSubscription': 'userSubscription',
       },
     ),
     'BatchAccountStorageAccountAuthenticationMode': MigrateEnum(
       name: 'BatchAccountStorageAccountAuthenticationMode',
       members: <String, String>{
-        'BatchAccountManagedIdentity': 'batchaccountmanagedidentity',
-        'StorageKeys': 'storagekeys',
+        'BatchAccountManagedIdentity': 'batchAccountManagedIdentity',
+        'StorageKeys': 'storageKeys',
       },
     ),
     'BatchPoolAccess': MigrateEnum(
@@ -239704,15 +239704,15 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'BatchPoolCaching',
       members: <String, String>{
         'None': 'none',
-        'ReadOnly': 'readonly',
-        'ReadWrite': 'readwrite',
+        'ReadOnly': 'readOnly',
+        'ReadWrite': 'readWrite',
       },
     ),
     'BatchPoolDiskEncryptionTarget': MigrateEnum(
       name: 'BatchPoolDiskEncryptionTarget',
       members: <String, String>{
-        'OsDisk': 'osdisk',
-        'TemporaryDisk': 'temporarydisk',
+        'OsDisk': 'osDisk',
+        'TemporaryDisk': 'temporaryDisk',
       },
     ),
     'BatchPoolDynamicVnetAssignmentScope': MigrateEnum(
@@ -239721,7 +239721,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     ),
     'BatchPoolElevationLevel': MigrateEnum(
       name: 'BatchPoolElevationLevel',
-      members: <String, String>{'Admin': 'admin', 'NonAdmin': 'nonadmin'},
+      members: <String, String>{'Admin': 'admin', 'NonAdmin': 'nonAdmin'},
     ),
     'BatchPoolInterNodeCommunication': MigrateEnum(
       name: 'BatchPoolInterNodeCommunication',
@@ -239735,8 +239735,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'BatchPoolNodeDeallocationMethod',
       members: <String, String>{
         'Requeue': 'requeue',
-        'RetainedData': 'retaineddata',
-        'TaskCompletion': 'taskcompletion',
+        'RetainedData': 'retainedData',
+        'TaskCompletion': 'taskCompletion',
         'Terminate': 'terminate',
       },
     ),
@@ -239746,7 +239746,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     ),
     'BatchPoolOsDiskPlacement': MigrateEnum(
       name: 'BatchPoolOsDiskPlacement',
-      members: <String, String>{'CacheDisk': 'cachedisk'},
+      members: <String, String>{'CacheDisk': 'cacheDisk'},
     ),
     'BatchPoolPolicy': MigrateEnum(
       name: 'BatchPoolPolicy',
@@ -239759,9 +239759,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'BatchPoolPublicAddressProvisioningType': MigrateEnum(
       name: 'BatchPoolPublicAddressProvisioningType',
       members: <String, String>{
-        'BatchManaged': 'batchmanaged',
-        'NoPublicIPAddresses': 'nopublicipaddresses',
-        'UserManaged': 'usermanaged',
+        'BatchManaged': 'batchManaged',
+        'NoPublicIPAddresses': 'noPublicIpaddresses',
+        'UserManaged': 'userManaged',
       },
     ),
     'BatchPoolScope': MigrateEnum(
@@ -239771,8 +239771,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'BatchPoolSecurityType': MigrateEnum(
       name: 'BatchPoolSecurityType',
       members: <String, String>{
-        'confidentialVM': 'confidentialvm',
-        'trustedLaunch': 'trustedlaunch',
+        'confidentialVM': 'confidentialVm',
+        'trustedLaunch': 'trustedLaunch',
       },
     ),
     'BatchPoolStorageAccountType': MigrateEnum(
@@ -239793,23 +239793,23 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'BatchPoolWorkingDirectory': MigrateEnum(
       name: 'BatchPoolWorkingDirectory',
       members: <String, String>{
-        'ContainerImageDefault': 'containerimagedefault',
-        'TaskWorkingDirectory': 'taskworkingdirectory',
+        'ContainerImageDefault': 'containerImageDefault',
+        'TaskWorkingDirectory': 'taskWorkingDirectory',
       },
     ),
     'BlueprintAssignmentLockMode': MigrateEnum(
       name: 'BlueprintAssignmentLockMode',
       members: <String, String>{
-        'AllResourcesDoNotDelete': 'allresourcesdonotdelete',
-        'AllResourcesReadOnly': 'allresourcesreadonly',
+        'AllResourcesDoNotDelete': 'allResourcesDoNotDelete',
+        'AllResourcesReadOnly': 'allResourcesReadOnly',
         'None': 'none',
       },
     ),
     'BotChannelMsTeamsDeploymentEnvironment': MigrateEnum(
       name: 'BotChannelMsTeamsDeploymentEnvironment',
       members: <String, String>{
-        'CommercialDeployment': 'commercialdeployment',
-        'GCCModerateDeployment': 'gccmoderatedeployment',
+        'CommercialDeployment': 'commercialDeployment',
+        'GCCModerateDeployment': 'gccmoderateDeployment',
       },
     ),
     'CdnEndpointAction': MigrateEnum(
@@ -239823,9 +239823,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'CdnFrontdoorBatchRuleSetBehaviour': MigrateEnum(
       name: 'CdnFrontdoorBatchRuleSetBehaviour',
       members: <String, String>{
-        'HonorOrigin': 'honororigin',
-        'OverrideAlways': 'overridealways',
-        'OverrideIfOriginMissing': 'overrideiforiginmissing',
+        'HonorOrigin': 'honorOrigin',
+        'OverrideAlways': 'overrideAlways',
+        'OverrideIfOriginMissing': 'overrideIfOriginMissing',
         'Disabled': 'disabled',
       },
     ),
@@ -239837,30 +239837,30 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'CdnFrontdoorBatchRuleSetClientPortOperator',
       members: <String, String>{
         'Any': 'any',
-        'NotAny': 'notany',
-        'BeginsWith': 'beginswith',
-        'NotBeginsWith': 'notbeginswith',
+        'NotAny': 'notAny',
+        'BeginsWith': 'beginsWith',
+        'NotBeginsWith': 'notBeginsWith',
         'Contains': 'contains',
-        'NotContains': 'notcontains',
-        'EndsWith': 'endswith',
-        'NotEndsWith': 'notendswith',
+        'NotContains': 'notContains',
+        'EndsWith': 'endsWith',
+        'NotEndsWith': 'notEndsWith',
         'Equal': 'equal',
-        'NotEqual': 'notequal',
-        'GreaterThan': 'greaterthan',
-        'NotGreaterThan': 'notgreaterthan',
-        'GreaterThanOrEqual': 'greaterthanorequal',
-        'NotGreaterThanOrEqual': 'notgreaterthanorequal',
-        'LessThan': 'lessthan',
-        'NotLessThan': 'notlessthan',
-        'LessThanOrEqual': 'lessthanorequal',
-        'NotLessThanOrEqual': 'notlessthanorequal',
-        'RegEx': 'regex',
-        'NotRegEx': 'notregex',
+        'NotEqual': 'notEqual',
+        'GreaterThan': 'greaterThan',
+        'NotGreaterThan': 'notGreaterThan',
+        'GreaterThanOrEqual': 'greaterThanOrEqual',
+        'NotGreaterThanOrEqual': 'notGreaterThanOrEqual',
+        'LessThan': 'lessThan',
+        'NotLessThan': 'notLessThan',
+        'LessThanOrEqual': 'lessThanOrEqual',
+        'NotLessThanOrEqual': 'notLessThanOrEqual',
+        'RegEx': 'regEx',
+        'NotRegEx': 'notRegEx',
       },
     ),
     'CdnFrontdoorBatchRuleSetDeviceTypeOperator': MigrateEnum(
       name: 'CdnFrontdoorBatchRuleSetDeviceTypeOperator',
-      members: <String, String>{'Equal': 'equal', 'NotEqual': 'notequal'},
+      members: <String, String>{'Equal': 'equal', 'NotEqual': 'notEqual'},
     ),
     'CdnFrontdoorBatchRuleSetDeviceTypeValues': MigrateEnum(
       name: 'CdnFrontdoorBatchRuleSetDeviceTypeValues',
@@ -239869,9 +239869,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'CdnFrontdoorBatchRuleSetForwardingProtocol': MigrateEnum(
       name: 'CdnFrontdoorBatchRuleSetForwardingProtocol',
       members: <String, String>{
-        'HttpOnly': 'httponly',
-        'HttpsOnly': 'httpsonly',
-        'MatchRequest': 'matchrequest',
+        'HttpOnly': 'httpOnly',
+        'HttpsOnly': 'httpsOnly',
+        'MatchRequest': 'matchRequest',
       },
     ),
     'CdnFrontdoorBatchRuleSetHttpVersionValues': MigrateEnum(
@@ -239894,10 +239894,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'CdnFrontdoorBatchRuleSetQueryStringBehaviour': MigrateEnum(
       name: 'CdnFrontdoorBatchRuleSetQueryStringBehaviour',
       members: <String, String>{
-        'IgnoreQueryString': 'ignorequerystring',
-        'IgnoreSpecifiedQueryStrings': 'ignorespecifiedquerystrings',
-        'IncludeSpecifiedQueryStrings': 'includespecifiedquerystrings',
-        'UseQueryString': 'usequerystring',
+        'IgnoreQueryString': 'ignoreQueryString',
+        'IgnoreSpecifiedQueryStrings': 'ignoreSpecifiedQueryStrings',
+        'IncludeSpecifiedQueryStrings': 'includeSpecifiedQueryStrings',
+        'UseQueryString': 'useQueryString',
       },
     ),
     'CdnFrontdoorBatchRuleSetRedirectProtocol': MigrateEnum(
@@ -239905,7 +239905,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Http': 'http',
         'Https': 'https',
-        'MatchRequest': 'matchrequest',
+        'MatchRequest': 'matchRequest',
       },
     ),
     'CdnFrontdoorBatchRuleSetRedirectType': MigrateEnum(
@@ -239913,17 +239913,17 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Found': 'found',
         'Moved': 'moved',
-        'PermanentRedirect': 'permanentredirect',
-        'TemporaryRedirect': 'temporaryredirect',
+        'PermanentRedirect': 'permanentRedirect',
+        'TemporaryRedirect': 'temporaryRedirect',
       },
     ),
     'CdnFrontdoorBatchRuleSetRemoteAddressOperator': MigrateEnum(
       name: 'CdnFrontdoorBatchRuleSetRemoteAddressOperator',
       members: <String, String>{
-        'GeoMatch': 'geomatch',
-        'NotGeoMatch': 'notgeomatch',
+        'GeoMatch': 'geoMatch',
+        'NotGeoMatch': 'notGeoMatch',
         'IPMatch': 'ipmatch',
-        'NotIPMatch': 'notipmatch',
+        'NotIPMatch': 'notIpmatch',
       },
     ),
     'CdnFrontdoorBatchRuleSetRequestMethodValues': MigrateEnum(
@@ -239942,27 +239942,27 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'CdnFrontdoorBatchRuleSetRequestPathOperator',
       members: <String, String>{
         'Any': 'any',
-        'NotAny': 'notany',
-        'BeginsWith': 'beginswith',
-        'NotBeginsWith': 'notbeginswith',
+        'NotAny': 'notAny',
+        'BeginsWith': 'beginsWith',
+        'NotBeginsWith': 'notBeginsWith',
         'Contains': 'contains',
-        'NotContains': 'notcontains',
-        'EndsWith': 'endswith',
-        'NotEndsWith': 'notendswith',
+        'NotContains': 'notContains',
+        'EndsWith': 'endsWith',
+        'NotEndsWith': 'notEndsWith',
         'Equal': 'equal',
-        'NotEqual': 'notequal',
-        'GreaterThan': 'greaterthan',
-        'NotGreaterThan': 'notgreaterthan',
-        'GreaterThanOrEqual': 'greaterthanorequal',
-        'NotGreaterThanOrEqual': 'notgreaterthanorequal',
-        'LessThan': 'lessthan',
-        'NotLessThan': 'notlessthan',
-        'LessThanOrEqual': 'lessthanorequal',
-        'NotLessThanOrEqual': 'notlessthanorequal',
-        'RegEx': 'regex',
-        'NotRegEx': 'notregex',
+        'NotEqual': 'notEqual',
+        'GreaterThan': 'greaterThan',
+        'NotGreaterThan': 'notGreaterThan',
+        'GreaterThanOrEqual': 'greaterThanOrEqual',
+        'NotGreaterThanOrEqual': 'notGreaterThanOrEqual',
+        'LessThan': 'lessThan',
+        'NotLessThan': 'notLessThan',
+        'LessThanOrEqual': 'lessThanOrEqual',
+        'NotLessThanOrEqual': 'notLessThanOrEqual',
+        'RegEx': 'regEx',
+        'NotRegEx': 'notRegEx',
         'Wildcard': 'wildcard',
-        'NotWildcard': 'notwildcard',
+        'NotWildcard': 'notWildcard',
       },
     ),
     'CdnFrontdoorBatchRuleSetRequestSchemeValues': MigrateEnum(
@@ -239977,7 +239977,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'CdnFrontdoorBatchRuleSetSocketAddressOperator',
       members: <String, String>{
         'IPMatch': 'ipmatch',
-        'NotIPMatch': 'notipmatch',
+        'NotIPMatch': 'notIpmatch',
       },
     ),
     'CdnFrontdoorBatchRuleSetSslProtocolValues': MigrateEnum(
@@ -239992,18 +239992,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'CdnFrontdoorBatchRuleSetTransforms',
       members: <String, String>{
         'Lowercase': 'lowercase',
-        'RemoveNulls': 'removenulls',
+        'RemoveNulls': 'removeNulls',
         'Trim': 'trim',
-        'UrlDecode': 'urldecode',
-        'UrlEncode': 'urlencode',
+        'UrlDecode': 'urlDecode',
+        'UrlEncode': 'urlEncode',
         'Uppercase': 'uppercase',
       },
     ),
     'CdnFrontdoorCustomDomainCertificateType': MigrateEnum(
       name: 'CdnFrontdoorCustomDomainCertificateType',
       members: <String, String>{
-        'CustomerCertificate': 'customercertificate',
-        'ManagedCertificate': 'managedcertificate',
+        'CustomerCertificate': 'customerCertificate',
+        'ManagedCertificate': 'managedCertificate',
       },
     ),
     'CdnFrontdoorCustomDomainMinimumVersion': MigrateEnum(
@@ -240048,21 +240048,21 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'CdnFrontdoorFirewallPolicyExclusionMatchVariable': MigrateEnum(
       name: 'CdnFrontdoorFirewallPolicyExclusionMatchVariable',
       members: <String, String>{
-        'QueryStringArgNames': 'querystringargnames',
-        'RequestBodyJsonArgNames': 'requestbodyjsonargnames',
-        'RequestBodyPostArgNames': 'requestbodypostargnames',
-        'RequestCookieNames': 'requestcookienames',
-        'RequestHeaderNames': 'requestheadernames',
+        'QueryStringArgNames': 'queryStringArgNames',
+        'RequestBodyJsonArgNames': 'requestBodyJsonArgNames',
+        'RequestBodyPostArgNames': 'requestBodyPostArgNames',
+        'RequestCookieNames': 'requestCookieNames',
+        'RequestHeaderNames': 'requestHeaderNames',
       },
     ),
     'CdnFrontdoorFirewallPolicyExclusionOperator': MigrateEnum(
       name: 'CdnFrontdoorFirewallPolicyExclusionOperator',
       members: <String, String>{
         'Contains': 'contains',
-        'EndsWith': 'endswith',
+        'EndsWith': 'endsWith',
         'Equals': 'equals',
-        'EqualsAny': 'equalsany',
-        'StartsWith': 'startswith',
+        'EqualsAny': 'equalsAny',
+        'StartsWith': 'startsWith',
       },
     ),
     'CdnFrontdoorFirewallPolicyManagedRuleAction': MigrateEnum(
@@ -240078,31 +240078,31 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'CdnFrontdoorFirewallPolicyMatchConditionMatchVariable',
       members: <String, String>{
         'Cookies': 'cookies',
-        'PostArgs': 'postargs',
-        'QueryString': 'querystring',
-        'RemoteAddr': 'remoteaddr',
-        'RequestBody': 'requestbody',
-        'RequestHeader': 'requestheader',
-        'RequestMethod': 'requestmethod',
-        'RequestUri': 'requesturi',
-        'SocketAddr': 'socketaddr',
+        'PostArgs': 'postArgs',
+        'QueryString': 'queryString',
+        'RemoteAddr': 'remoteAddr',
+        'RequestBody': 'requestBody',
+        'RequestHeader': 'requestHeader',
+        'RequestMethod': 'requestMethod',
+        'RequestUri': 'requestUri',
+        'SocketAddr': 'socketAddr',
       },
     ),
     'CdnFrontdoorFirewallPolicyMatchConditionOperator': MigrateEnum(
       name: 'CdnFrontdoorFirewallPolicyMatchConditionOperator',
       members: <String, String>{
         'Any': 'any',
-        'BeginsWith': 'beginswith',
+        'BeginsWith': 'beginsWith',
         'Contains': 'contains',
-        'EndsWith': 'endswith',
+        'EndsWith': 'endsWith',
         'Equal': 'equal',
-        'GeoMatch': 'geomatch',
-        'GreaterThan': 'greaterthan',
-        'GreaterThanOrEqual': 'greaterthanorequal',
+        'GeoMatch': 'geoMatch',
+        'GreaterThan': 'greaterThan',
+        'GreaterThanOrEqual': 'greaterThanOrEqual',
         'IPMatch': 'ipmatch',
-        'LessThan': 'lessthan',
-        'LessThanOrEqual': 'lessthanorequal',
-        'RegEx': 'regex',
+        'LessThan': 'lessThan',
+        'LessThanOrEqual': 'lessThanOrEqual',
+        'RegEx': 'regEx',
       },
     ),
     'CdnFrontdoorFirewallPolicyMode': MigrateEnum(
@@ -240116,7 +240116,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'CdnFrontdoorFirewallPolicyRuleAction',
       members: <String, String>{
         'Allow': 'allow',
-        'AnomalyScoring': 'anomalyscoring',
+        'AnomalyScoring': 'anomalyScoring',
         'Block': 'block',
         'CAPTCHA': 'captcha',
         'JSChallenge': 'jschallenge',
@@ -240127,42 +240127,42 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'CdnFrontdoorFirewallPolicyScrubbingRuleMatchVariable': MigrateEnum(
       name: 'CdnFrontdoorFirewallPolicyScrubbingRuleMatchVariable',
       members: <String, String>{
-        'QueryStringArgNames': 'querystringargnames',
-        'RequestBodyJsonArgNames': 'requestbodyjsonargnames',
-        'RequestBodyPostArgNames': 'requestbodypostargnames',
-        'RequestCookieNames': 'requestcookienames',
-        'RequestHeaderNames': 'requestheadernames',
-        'RequestIPAddress': 'requestipaddress',
-        'RequestUri': 'requesturi',
+        'QueryStringArgNames': 'queryStringArgNames',
+        'RequestBodyJsonArgNames': 'requestBodyJsonArgNames',
+        'RequestBodyPostArgNames': 'requestBodyPostArgNames',
+        'RequestCookieNames': 'requestCookieNames',
+        'RequestHeaderNames': 'requestHeaderNames',
+        'RequestIPAddress': 'requestIpaddress',
+        'RequestUri': 'requestUri',
       },
     ),
     'CdnFrontdoorFirewallPolicyScrubbingRuleOperator': MigrateEnum(
       name: 'CdnFrontdoorFirewallPolicyScrubbingRuleOperator',
-      members: <String, String>{'Equals': 'equals', 'EqualsAny': 'equalsany'},
+      members: <String, String>{'Equals': 'equals', 'EqualsAny': 'equalsAny'},
     ),
     'CdnFrontdoorFirewallPolicySkuName': MigrateEnum(
       name: 'CdnFrontdoorFirewallPolicySkuName',
       members: <String, String>{
-        'Standard_AzureFrontDoor': 'standardAzurefrontdoor',
-        'Premium_AzureFrontDoor': 'premiumAzurefrontdoor',
+        'Standard_AzureFrontDoor': 'standardAzureFrontDoor',
+        'Premium_AzureFrontDoor': 'premiumAzureFrontDoor',
       },
     ),
     'CdnFrontdoorFirewallPolicyTransforms': MigrateEnum(
       name: 'CdnFrontdoorFirewallPolicyTransforms',
       members: <String, String>{
         'Lowercase': 'lowercase',
-        'RemoveNulls': 'removenulls',
+        'RemoveNulls': 'removeNulls',
         'Trim': 'trim',
-        'UrlDecode': 'urldecode',
-        'UrlEncode': 'urlencode',
+        'UrlDecode': 'urlDecode',
+        'UrlEncode': 'urlEncode',
         'Uppercase': 'uppercase',
       },
     ),
     'CdnFrontdoorFirewallPolicyType': MigrateEnum(
       name: 'CdnFrontdoorFirewallPolicyType',
       members: <String, String>{
-        'MatchRule': 'matchrule',
-        'RateLimitRule': 'ratelimitrule',
+        'MatchRule': 'matchRule',
+        'RateLimitRule': 'rateLimitRule',
       },
     ),
     'CdnFrontdoorOriginGroupProtocol': MigrateEnum(
@@ -240179,7 +240179,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'blob': 'blob',
         'blob_secondary': 'blobSecondary',
         'Gateway': 'gateway',
-        'managedEnvironments': 'managedenvironments',
+        'managedEnvironments': 'managedEnvironments',
         'sites': 'sites',
         'web': 'web',
         'web_secondary': 'webSecondary',
@@ -240188,16 +240188,16 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'CdnFrontdoorProfileMatchVariable': MigrateEnum(
       name: 'CdnFrontdoorProfileMatchVariable',
       members: <String, String>{
-        'QueryStringArgNames': 'querystringargnames',
-        'RequestIPAddress': 'requestipaddress',
-        'RequestUri': 'requesturi',
+        'QueryStringArgNames': 'queryStringArgNames',
+        'RequestIPAddress': 'requestIpaddress',
+        'RequestUri': 'requestUri',
       },
     ),
     'CdnFrontdoorProfileSkuName': MigrateEnum(
       name: 'CdnFrontdoorProfileSkuName',
       members: <String, String>{
-        'Premium_AzureFrontDoor': 'premiumAzurefrontdoor',
-        'Standard_AzureFrontDoor': 'standardAzurefrontdoor',
+        'Premium_AzureFrontDoor': 'premiumAzureFrontDoor',
+        'Standard_AzureFrontDoor': 'standardAzureFrontDoor',
       },
     ),
     'CdnFrontdoorRouteContentTypesToCompress': MigrateEnum(
@@ -240249,18 +240249,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'CdnFrontdoorRouteForwardingProtocol': MigrateEnum(
       name: 'CdnFrontdoorRouteForwardingProtocol',
       members: <String, String>{
-        'HttpOnly': 'httponly',
-        'HttpsOnly': 'httpsonly',
-        'MatchRequest': 'matchrequest',
+        'HttpOnly': 'httpOnly',
+        'HttpsOnly': 'httpsOnly',
+        'MatchRequest': 'matchRequest',
       },
     ),
     'CdnFrontdoorRouteQueryStringCachingBehavior': MigrateEnum(
       name: 'CdnFrontdoorRouteQueryStringCachingBehavior',
       members: <String, String>{
-        'IgnoreQueryString': 'ignorequerystring',
-        'IgnoreSpecifiedQueryStrings': 'ignorespecifiedquerystrings',
-        'IncludeSpecifiedQueryStrings': 'includespecifiedquerystrings',
-        'UseQueryString': 'usequerystring',
+        'IgnoreQueryString': 'ignoreQueryString',
+        'IgnoreSpecifiedQueryStrings': 'ignoreSpecifiedQueryStrings',
+        'IncludeSpecifiedQueryStrings': 'includeSpecifiedQueryStrings',
+        'UseQueryString': 'useQueryString',
       },
     ),
     'CdnFrontdoorRouteSupportedProtocols': MigrateEnum(
@@ -240270,9 +240270,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'CdnFrontdoorRuleBehaviour': MigrateEnum(
       name: 'CdnFrontdoorRuleBehaviour',
       members: <String, String>{
-        'HonorOrigin': 'honororigin',
-        'OverrideAlways': 'overridealways',
-        'OverrideIfOriginMissing': 'overrideiforiginmissing',
+        'HonorOrigin': 'honorOrigin',
+        'OverrideAlways': 'overrideAlways',
+        'OverrideIfOriginMissing': 'overrideIfOriginMissing',
         'Disabled': 'disabled',
       },
     ),
@@ -240284,30 +240284,30 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'CdnFrontdoorRuleClientPortOperator',
       members: <String, String>{
         'Any': 'any',
-        'NotAny': 'notany',
-        'BeginsWith': 'beginswith',
-        'NotBeginsWith': 'notbeginswith',
+        'NotAny': 'notAny',
+        'BeginsWith': 'beginsWith',
+        'NotBeginsWith': 'notBeginsWith',
         'Contains': 'contains',
-        'NotContains': 'notcontains',
-        'EndsWith': 'endswith',
-        'NotEndsWith': 'notendswith',
+        'NotContains': 'notContains',
+        'EndsWith': 'endsWith',
+        'NotEndsWith': 'notEndsWith',
         'Equal': 'equal',
-        'NotEqual': 'notequal',
-        'GreaterThan': 'greaterthan',
-        'NotGreaterThan': 'notgreaterthan',
-        'GreaterThanOrEqual': 'greaterthanorequal',
-        'NotGreaterThanOrEqual': 'notgreaterthanorequal',
-        'LessThan': 'lessthan',
-        'NotLessThan': 'notlessthan',
-        'LessThanOrEqual': 'lessthanorequal',
-        'NotLessThanOrEqual': 'notlessthanorequal',
-        'RegEx': 'regex',
-        'NotRegEx': 'notregex',
+        'NotEqual': 'notEqual',
+        'GreaterThan': 'greaterThan',
+        'NotGreaterThan': 'notGreaterThan',
+        'GreaterThanOrEqual': 'greaterThanOrEqual',
+        'NotGreaterThanOrEqual': 'notGreaterThanOrEqual',
+        'LessThan': 'lessThan',
+        'NotLessThan': 'notLessThan',
+        'LessThanOrEqual': 'lessThanOrEqual',
+        'NotLessThanOrEqual': 'notLessThanOrEqual',
+        'RegEx': 'regEx',
+        'NotRegEx': 'notRegEx',
       },
     ),
     'CdnFrontdoorRuleDeviceTypeOperator': MigrateEnum(
       name: 'CdnFrontdoorRuleDeviceTypeOperator',
-      members: <String, String>{'Equal': 'equal', 'NotEqual': 'notequal'},
+      members: <String, String>{'Equal': 'equal', 'NotEqual': 'notEqual'},
     ),
     'CdnFrontdoorRuleDeviceTypeValues': MigrateEnum(
       name: 'CdnFrontdoorRuleDeviceTypeValues',
@@ -240316,9 +240316,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'CdnFrontdoorRuleForwardingProtocol': MigrateEnum(
       name: 'CdnFrontdoorRuleForwardingProtocol',
       members: <String, String>{
-        'HttpOnly': 'httponly',
-        'HttpsOnly': 'httpsonly',
-        'MatchRequest': 'matchrequest',
+        'HttpOnly': 'httpOnly',
+        'HttpsOnly': 'httpsOnly',
+        'MatchRequest': 'matchRequest',
       },
     ),
     'CdnFrontdoorRuleHttpVersionValues': MigrateEnum(
@@ -240341,10 +240341,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'CdnFrontdoorRuleQueryStringBehaviour': MigrateEnum(
       name: 'CdnFrontdoorRuleQueryStringBehaviour',
       members: <String, String>{
-        'IgnoreQueryString': 'ignorequerystring',
-        'IgnoreSpecifiedQueryStrings': 'ignorespecifiedquerystrings',
-        'IncludeSpecifiedQueryStrings': 'includespecifiedquerystrings',
-        'UseQueryString': 'usequerystring',
+        'IgnoreQueryString': 'ignoreQueryString',
+        'IgnoreSpecifiedQueryStrings': 'ignoreSpecifiedQueryStrings',
+        'IncludeSpecifiedQueryStrings': 'includeSpecifiedQueryStrings',
+        'UseQueryString': 'useQueryString',
       },
     ),
     'CdnFrontdoorRuleRedirectProtocol': MigrateEnum(
@@ -240352,7 +240352,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Http': 'http',
         'Https': 'https',
-        'MatchRequest': 'matchrequest',
+        'MatchRequest': 'matchRequest',
       },
     ),
     'CdnFrontdoorRuleRedirectType': MigrateEnum(
@@ -240360,17 +240360,17 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Found': 'found',
         'Moved': 'moved',
-        'PermanentRedirect': 'permanentredirect',
-        'TemporaryRedirect': 'temporaryredirect',
+        'PermanentRedirect': 'permanentRedirect',
+        'TemporaryRedirect': 'temporaryRedirect',
       },
     ),
     'CdnFrontdoorRuleRemoteAddressOperator': MigrateEnum(
       name: 'CdnFrontdoorRuleRemoteAddressOperator',
       members: <String, String>{
-        'GeoMatch': 'geomatch',
-        'NotGeoMatch': 'notgeomatch',
+        'GeoMatch': 'geoMatch',
+        'NotGeoMatch': 'notGeoMatch',
         'IPMatch': 'ipmatch',
-        'NotIPMatch': 'notipmatch',
+        'NotIPMatch': 'notIpmatch',
       },
     ),
     'CdnFrontdoorRuleRequestMethodValues': MigrateEnum(
@@ -240389,27 +240389,27 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'CdnFrontdoorRuleRequestPathOperator',
       members: <String, String>{
         'Any': 'any',
-        'NotAny': 'notany',
-        'BeginsWith': 'beginswith',
-        'NotBeginsWith': 'notbeginswith',
+        'NotAny': 'notAny',
+        'BeginsWith': 'beginsWith',
+        'NotBeginsWith': 'notBeginsWith',
         'Contains': 'contains',
-        'NotContains': 'notcontains',
-        'EndsWith': 'endswith',
-        'NotEndsWith': 'notendswith',
+        'NotContains': 'notContains',
+        'EndsWith': 'endsWith',
+        'NotEndsWith': 'notEndsWith',
         'Equal': 'equal',
-        'NotEqual': 'notequal',
-        'GreaterThan': 'greaterthan',
-        'NotGreaterThan': 'notgreaterthan',
-        'GreaterThanOrEqual': 'greaterthanorequal',
-        'NotGreaterThanOrEqual': 'notgreaterthanorequal',
-        'LessThan': 'lessthan',
-        'NotLessThan': 'notlessthan',
-        'LessThanOrEqual': 'lessthanorequal',
-        'NotLessThanOrEqual': 'notlessthanorequal',
-        'RegEx': 'regex',
-        'NotRegEx': 'notregex',
+        'NotEqual': 'notEqual',
+        'GreaterThan': 'greaterThan',
+        'NotGreaterThan': 'notGreaterThan',
+        'GreaterThanOrEqual': 'greaterThanOrEqual',
+        'NotGreaterThanOrEqual': 'notGreaterThanOrEqual',
+        'LessThan': 'lessThan',
+        'NotLessThan': 'notLessThan',
+        'LessThanOrEqual': 'lessThanOrEqual',
+        'NotLessThanOrEqual': 'notLessThanOrEqual',
+        'RegEx': 'regEx',
+        'NotRegEx': 'notRegEx',
         'Wildcard': 'wildcard',
-        'NotWildcard': 'notwildcard',
+        'NotWildcard': 'notWildcard',
       },
     ),
     'CdnFrontdoorRuleRequestSchemeValues': MigrateEnum(
@@ -240424,7 +240424,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'CdnFrontdoorRuleSocketAddressOperator',
       members: <String, String>{
         'IPMatch': 'ipmatch',
-        'NotIPMatch': 'notipmatch',
+        'NotIPMatch': 'notIpmatch',
       },
     ),
     'CdnFrontdoorRuleSslProtocolValues': MigrateEnum(
@@ -240439,10 +240439,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'CdnFrontdoorRuleTransforms',
       members: <String, String>{
         'Lowercase': 'lowercase',
-        'RemoveNulls': 'removenulls',
+        'RemoveNulls': 'removeNulls',
         'Trim': 'trim',
-        'UrlDecode': 'urldecode',
-        'UrlEncode': 'urlencode',
+        'UrlDecode': 'urlDecode',
+        'UrlEncode': 'urlEncode',
         'Uppercase': 'uppercase',
       },
     ),
@@ -240454,7 +240454,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'CdnProfileSku',
       members: <String, String>{
         'Standard_Akamai': 'standardAkamai',
-        'Standard_ChinaCdn': 'standardChinacdn',
+        'Standard_ChinaCdn': 'standardChinaCdn',
         'Standard_Verizon': 'standardVerizon',
         'Standard_Microsoft': 'standardMicrosoft',
         'Premium_Verizon': 'premiumVerizon',
@@ -240471,39 +240471,39 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'CognitiveAccountBypass': MigrateEnum(
       name: 'CognitiveAccountBypass',
       members: <String, String>{
-        'AzureServices': 'azureservices',
+        'AzureServices': 'azureServices',
         'None': 'none',
       },
     ),
     'CognitiveAccountConnectionAccountKeyCategory': MigrateEnum(
       name: 'CognitiveAccountConnectionAccountKeyCategory',
-      members: <String, String>{'AzureStorageAccount': 'azurestorageaccount'},
+      members: <String, String>{'AzureStorageAccount': 'azureStorageAccount'},
     ),
     'CognitiveAccountConnectionAccountManagedIdentityCategory': MigrateEnum(
       name: 'CognitiveAccountConnectionAccountManagedIdentityCategory',
       members: <String, String>{
         'AIServices': 'aiservices',
-        'AzureKeyVault': 'azurekeyvault',
-        'AzureOpenAI': 'azureopenai',
-        'AzureStorageAccount': 'azurestorageaccount',
+        'AzureKeyVault': 'azureKeyVault',
+        'AzureOpenAI': 'azureOpenAi',
+        'AzureStorageAccount': 'azureStorageAccount',
       },
     ),
     'CognitiveAccountConnectionApiKeyCategory': MigrateEnum(
       name: 'CognitiveAccountConnectionApiKeyCategory',
       members: <String, String>{
         'AIServices': 'aiservices',
-        'ApiManagement': 'apimanagement',
-        'ApiKey': 'apikey',
-        'AppConfig': 'appconfig',
-        'AppInsights': 'appinsights',
-        'AzureOpenAI': 'azureopenai',
-        'BingLLMSearch': 'bingllmsearch',
-        'CognitiveService': 'cognitiveservice',
-        'CognitiveSearch': 'cognitivesearch',
-        'GroundingWithBingSearch': 'groundingwithbingsearch',
-        'GroundingWithCustomSearch': 'groundingwithcustomsearch',
-        'ModelGateway': 'modelgateway',
-        'OpenAI': 'openai',
+        'ApiManagement': 'apiManagement',
+        'ApiKey': 'apiKey',
+        'AppConfig': 'appConfig',
+        'AppInsights': 'appInsights',
+        'AzureOpenAI': 'azureOpenAi',
+        'BingLLMSearch': 'bingLlmsearch',
+        'CognitiveService': 'cognitiveService',
+        'CognitiveSearch': 'cognitiveSearch',
+        'GroundingWithBingSearch': 'groundingWithBingSearch',
+        'GroundingWithCustomSearch': 'groundingWithCustomSearch',
+        'ModelGateway': 'modelGateway',
+        'OpenAI': 'openAi',
         'Pinecone': 'pinecone',
         'Serp': 'serp',
         'Serverless': 'serverless',
@@ -240512,25 +240512,25 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'CognitiveAccountConnectionCustomKeysCategory': MigrateEnum(
       name: 'CognitiveAccountConnectionCustomKeysCategory',
       members: <String, String>{
-        'CustomKeys': 'customkeys',
-        'RemoteA2A': 'remotea2a',
-        'RemoteTool': 'remotetool',
+        'CustomKeys': 'customKeys',
+        'RemoteA2A': 'remoteA2a',
+        'RemoteTool': 'remoteTool',
       },
     ),
     'CognitiveAccountConnectionEntraIdCategory': MigrateEnum(
       name: 'CognitiveAccountConnectionEntraIdCategory',
       members: <String, String>{
         'AIServices': 'aiservices',
-        'ApiManagement': 'apimanagement',
-        'AppConfig': 'appconfig',
-        'AzureOpenAI': 'azureopenai',
-        'AzureStorageAccount': 'azurestorageaccount',
-        'CognitiveService': 'cognitiveservice',
-        'CognitiveSearch': 'cognitivesearch',
-        'CosmosDb': 'cosmosdb',
+        'ApiManagement': 'apiManagement',
+        'AppConfig': 'appConfig',
+        'AzureOpenAI': 'azureOpenAi',
+        'AzureStorageAccount': 'azureStorageAccount',
+        'CognitiveService': 'cognitiveService',
+        'CognitiveSearch': 'cognitiveSearch',
+        'CosmosDb': 'cosmosDb',
         'Databricks': 'databricks',
-        'ManagedOnlineEndpoint': 'managedonlineendpoint',
-        'MicrosoftFabric': 'microsoftfabric',
+        'ManagedOnlineEndpoint': 'managedOnlineEndpoint',
+        'MicrosoftFabric': 'microsoftFabric',
         'Sharepoint': 'sharepoint',
       },
     ),
@@ -240543,58 +240543,58 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'AIServices': 'aiservices',
         'Academic': 'academic',
-        'AnomalyDetector': 'anomalydetector',
+        'AnomalyDetector': 'anomalyDetector',
         'Bing.Autosuggest': 'bingAutosuggest',
         'Bing.Autosuggest.v7': 'bingAutosuggestV7',
-        'Bing.CustomSearch': 'bingCustomsearch',
+        'Bing.CustomSearch': 'bingCustomSearch',
         'Bing.Search': 'bingSearch',
         'Bing.Search.v7': 'bingSearchV7',
         'Bing.Speech': 'bingSpeech',
-        'Bing.SpellCheck': 'bingSpellcheck',
-        'Bing.SpellCheck.v7': 'bingSpellcheckV7',
-        'CognitiveServices': 'cognitiveservices',
-        'ComputerVision': 'computervision',
-        'ContentModerator': 'contentmoderator',
+        'Bing.SpellCheck': 'bingSpellCheck',
+        'Bing.SpellCheck.v7': 'bingSpellCheckV7',
+        'CognitiveServices': 'cognitiveServices',
+        'ComputerVision': 'computerVision',
+        'ContentModerator': 'contentModerator',
         'ConversationalLanguageUnderstanding':
-            'conversationallanguageunderstanding',
-        'ContentSafety': 'contentsafety',
-        'CustomSpeech': 'customspeech',
-        'CustomVision.Prediction': 'customvisionPrediction',
-        'CustomVision.Training': 'customvisionTraining',
+            'conversationalLanguageUnderstanding',
+        'ContentSafety': 'contentSafety',
+        'CustomSpeech': 'customSpeech',
+        'CustomVision.Prediction': 'customVisionPrediction',
+        'CustomVision.Training': 'customVisionTraining',
         'Emotion': 'emotion',
         'Face': 'face',
-        'FormRecognizer': 'formrecognizer',
-        'ImmersiveReader': 'immersivereader',
+        'FormRecognizer': 'formRecognizer',
+        'ImmersiveReader': 'immersiveReader',
         'LUIS': 'luis',
         'LUIS.Authoring': 'luisAuthoring',
-        'MetricsAdvisor': 'metricsadvisor',
-        'OpenAI': 'openai',
+        'MetricsAdvisor': 'metricsAdvisor',
+        'OpenAI': 'openAi',
         'Personalizer': 'personalizer',
-        'QnAMaker': 'qnamaker',
+        'QnAMaker': 'qnAmaker',
         'Recommendations': 'recommendations',
-        'SpeakerRecognition': 'speakerrecognition',
+        'SpeakerRecognition': 'speakerRecognition',
         'Speech': 'speech',
-        'SpeechServices': 'speechservices',
-        'SpeechTranslation': 'speechtranslation',
-        'TextAnalytics': 'textanalytics',
-        'TextTranslation': 'texttranslation',
-        'WebLM': 'weblm',
+        'SpeechServices': 'speechServices',
+        'SpeechTranslation': 'speechTranslation',
+        'TextAnalytics': 'textAnalytics',
+        'TextTranslation': 'textTranslation',
+        'WebLM': 'webLm',
       },
     ),
     'CognitiveAccountProjectConnectionEntraIdCategory': MigrateEnum(
       name: 'CognitiveAccountProjectConnectionEntraIdCategory',
       members: <String, String>{
         'AIServices': 'aiservices',
-        'ApiManagement': 'apimanagement',
-        'AppConfig': 'appconfig',
-        'AzureOpenAI': 'azureopenai',
-        'AzureStorageAccount': 'azurestorageaccount',
-        'CognitiveService': 'cognitiveservice',
-        'CognitiveSearch': 'cognitivesearch',
-        'CosmosDb': 'cosmosdb',
+        'ApiManagement': 'apiManagement',
+        'AppConfig': 'appConfig',
+        'AzureOpenAI': 'azureOpenAi',
+        'AzureStorageAccount': 'azureStorageAccount',
+        'CognitiveService': 'cognitiveService',
+        'CognitiveSearch': 'cognitiveSearch',
+        'CosmosDb': 'cosmosDb',
         'Databricks': 'databricks',
-        'ManagedOnlineEndpoint': 'managedonlineendpoint',
-        'MicrosoftFabric': 'microsoftfabric',
+        'ManagedOnlineEndpoint': 'managedOnlineEndpoint',
+        'MicrosoftFabric': 'microsoftFabric',
         'Sharepoint': 'sharepoint',
       },
     ),
@@ -240619,10 +240619,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'CognitiveAccountRaiPolicySource',
       members: <String, String>{
         'Completion': 'completion',
-        'PostRun': 'postrun',
-        'PostToolCall': 'posttoolcall',
-        'PreRun': 'prerun',
-        'PreToolCall': 'pretoolcall',
+        'PostRun': 'postRun',
+        'PostToolCall': 'postToolCall',
+        'PreRun': 'preRun',
+        'PreToolCall': 'preToolCall',
         'Prompt': 'prompt',
       },
     ),
@@ -240658,13 +240658,13 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'CognitiveDeploymentSkuName',
       members: <String, String>{
         'Standard': 'standard',
-        'DataZoneBatch': 'datazonebatch',
-        'DataZoneProvisionedManaged': 'datazoneprovisionedmanaged',
-        'DataZoneStandard': 'datazonestandard',
-        'GlobalBatch': 'globalbatch',
-        'GlobalProvisionedManaged': 'globalprovisionedmanaged',
-        'GlobalStandard': 'globalstandard',
-        'ProvisionedManaged': 'provisionedmanaged',
+        'DataZoneBatch': 'dataZoneBatch',
+        'DataZoneProvisionedManaged': 'dataZoneProvisionedManaged',
+        'DataZoneStandard': 'dataZoneStandard',
+        'GlobalBatch': 'globalBatch',
+        'GlobalProvisionedManaged': 'globalProvisionedManaged',
+        'GlobalStandard': 'globalStandard',
+        'ProvisionedManaged': 'provisionedManaged',
       },
     ),
     'CognitiveDeploymentTier': MigrateEnum(
@@ -240680,9 +240680,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'CognitiveDeploymentVersionUpgradeOption': MigrateEnum(
       name: 'CognitiveDeploymentVersionUpgradeOption',
       members: <String, String>{
-        'NoAutoUpgrade': 'noautoupgrade',
-        'OnceCurrentVersionExpired': 'oncecurrentversionexpired',
-        'OnceNewDefaultVersionAvailable': 'oncenewdefaultversionavailable',
+        'NoAutoUpgrade': 'noAutoUpgrade',
+        'OnceCurrentVersionExpired': 'onceCurrentVersionExpired',
+        'OnceNewDefaultVersionAvailable': 'onceNewDefaultVersionAvailable',
       },
     ),
     'CommunicationServiceDataLocation': MigrateEnum(
@@ -240722,9 +240722,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'ConsumptionBudgetManagementGroupOperator': MigrateEnum(
       name: 'ConsumptionBudgetManagementGroupOperator',
       members: <String, String>{
-        'EqualTo': 'equalto',
-        'GreaterThan': 'greaterthan',
-        'GreaterThanOrEqualTo': 'greaterthanorequalto',
+        'EqualTo': 'equalTo',
+        'GreaterThan': 'greaterThan',
+        'GreaterThanOrEqualTo': 'greaterThanOrEqualTo',
       },
     ),
     'ConsumptionBudgetManagementGroupThresholdType': MigrateEnum(
@@ -240748,7 +240748,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Auto': 'auto',
         'Disabled': 'disabled',
-        'SniEnabled': 'snienabled',
+        'SniEnabled': 'sniEnabled',
       },
     ),
     'ContainerAppCustomRuleType': MigrateEnum(
@@ -240837,8 +240837,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'ContainerAppEnvironmentStorageAccessMode': MigrateEnum(
       name: 'ContainerAppEnvironmentStorageAccessMode',
       members: <String, String>{
-        'ReadOnly': 'readonly',
-        'ReadWrite': 'readwrite',
+        'ReadOnly': 'readOnly',
+        'ReadWrite': 'readWrite',
       },
     ),
     'ContainerAppEnvironmentWorkloadProfileType': MigrateEnum(
@@ -240929,9 +240929,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'ContainerAppJobStorageType': MigrateEnum(
       name: 'ContainerAppJobStorageType',
       members: <String, String>{
-        'AzureFile': 'azurefile',
-        'EmptyDir': 'emptydir',
-        'NfsAzureFile': 'nfsazurefile',
+        'AzureFile': 'azureFile',
+        'EmptyDir': 'emptyDir',
+        'NfsAzureFile': 'nfsAzureFile',
         'Secret': 'secret',
       },
     ),
@@ -240954,9 +240954,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'ContainerAppStorageType': MigrateEnum(
       name: 'ContainerAppStorageType',
       members: <String, String>{
-        'AzureFile': 'azurefile',
-        'EmptyDir': 'emptydir',
-        'NfsAzureFile': 'nfsazurefile',
+        'AzureFile': 'azureFile',
+        'EmptyDir': 'emptyDir',
+        'NfsAzureFile': 'nfsAzureFile',
         'Secret': 'secret',
       },
     ),
@@ -240991,8 +240991,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'ContainerConnectedRegistryMode',
       members: <String, String>{
         'Mirror': 'mirror',
-        'ReadOnly': 'readonly',
-        'ReadWrite': 'readwrite',
+        'ReadOnly': 'readOnly',
+        'ReadWrite': 'readWrite',
         'Registry': 'registry',
       },
     ),
@@ -241000,9 +241000,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'ContainerGroupDnsNameLabelReusePolicy',
       members: <String, String>{
         'Noreuse': 'noreuse',
-        'ResourceGroupReuse': 'resourcegroupreuse',
-        'SubscriptionReuse': 'subscriptionreuse',
-        'TenantReuse': 'tenantreuse',
+        'ResourceGroupReuse': 'resourceGroupReuse',
+        'SubscriptionReuse': 'subscriptionReuse',
+        'TenantReuse': 'tenantReuse',
         'Unsecure': 'unsecure',
       },
     ),
@@ -241017,8 +241017,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'ContainerGroupLogType': MigrateEnum(
       name: 'ContainerGroupLogType',
       members: <String, String>{
-        'ContainerInsights': 'containerinsights',
-        'ContainerInstanceLogs': 'containerinstancelogs',
+        'ContainerInsights': 'containerInsights',
+        'ContainerInstanceLogs': 'containerInstanceLogs',
       },
     ),
     'ContainerGroupOsType': MigrateEnum(
@@ -241038,7 +241038,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Always': 'always',
         'Never': 'never',
-        'OnFailure': 'onfailure',
+        'OnFailure': 'onFailure',
       },
     ),
     'ContainerGroupScheme': MigrateEnum(
@@ -241050,7 +241050,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Confidential': 'confidential',
         'Dedicated': 'dedicated',
-        'NotSpecified': 'notspecified',
+        'NotSpecified': 'notSpecified',
         'Standard': 'standard',
       },
     ),
@@ -241061,15 +241061,15 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'ContainerRegistryNetworkRuleBypassOption': MigrateEnum(
       name: 'ContainerRegistryNetworkRuleBypassOption',
       members: <String, String>{
-        'AzureServices': 'azureservices',
+        'AzureServices': 'azureServices',
         'None': 'none',
       },
     ),
     'ContainerRegistryRoleAssignmentMode': MigrateEnum(
       name: 'ContainerRegistryRoleAssignmentMode',
       members: <String, String>{
-        'AbacRepositoryPermissions': 'abacrepositorypermissions',
-        'LegacyRegistryPermissions': 'legacyregistrypermissions',
+        'AbacRepositoryPermissions': 'abacRepositoryPermissions',
+        'LegacyRegistryPermissions': 'legacyRegistryPermissions',
       },
     ),
     'ContainerRegistrySku': MigrateEnum(
@@ -241109,7 +241109,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'ContainerRegistryTaskSourceType',
       members: <String, String>{
         'Github': 'github',
-        'VisualStudioTeamService': 'visualstudioteamservice',
+        'VisualStudioTeamService': 'visualStudioTeamService',
       },
     ),
     'ContainerRegistryTaskTokenType': MigrateEnum(
@@ -241158,34 +241158,34 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'CosmosdbAccountCapabilitiesName': MigrateEnum(
       name: 'CosmosdbAccountCapabilitiesName',
       members: <String, String>{
-        'EnableAggregationPipeline': 'enableaggregationpipeline',
-        'EnableCassandra': 'enablecassandra',
-        'EnableGremlin': 'enablegremlin',
-        'EnableTable': 'enabletable',
-        'EnableServerless': 'enableserverless',
-        'EnableMongo': 'enablemongo',
-        'EnableMongo16MBDocumentSupport': 'enablemongo16mbdocumentsupport',
-        'MongoDBv3.4': 'mongodbv3p4',
-        'mongoEnableDocLevelTTL': 'mongoenabledoclevelttl',
-        'DeleteAllItemsByPartitionKey': 'deleteallitemsbypartitionkey',
-        'DisableRateLimitingResponses': 'disableratelimitingresponses',
-        'AllowSelfServeUpgradeToMongo36': 'allowselfserveupgradetomongo36',
-        'EnableMongoRetryableWrites': 'enablemongoretryablewrites',
+        'EnableAggregationPipeline': 'enableAggregationPipeline',
+        'EnableCassandra': 'enableCassandra',
+        'EnableGremlin': 'enableGremlin',
+        'EnableTable': 'enableTable',
+        'EnableServerless': 'enableServerless',
+        'EnableMongo': 'enableMongo',
+        'EnableMongo16MBDocumentSupport': 'enableMongo16mbdocumentSupport',
+        'MongoDBv3.4': 'mongoDbv3p4',
+        'mongoEnableDocLevelTTL': 'mongoEnableDocLevelTtl',
+        'DeleteAllItemsByPartitionKey': 'deleteAllItemsByPartitionKey',
+        'DisableRateLimitingResponses': 'disableRateLimitingResponses',
+        'AllowSelfServeUpgradeToMongo36': 'allowSelfServeUpgradeToMongo36',
+        'EnableMongoRetryableWrites': 'enableMongoRetryableWrites',
         'EnableMongoRoleBasedAccessControl':
-            'enablemongorolebasedaccesscontrol',
-        'EnableUniqueCompoundNestedDocs': 'enableuniquecompoundnesteddocs',
-        'EnableNoSQLVectorSearch': 'enablenosqlvectorsearch',
-        'EnableNoSQLFullTextSearch': 'enablenosqlfulltextsearch',
-        'EnableTtlOnCustomPath': 'enablettloncustompath',
-        'EnablePartialUniqueIndex': 'enablepartialuniqueindex',
-        'EnableFabricNetworkAclBypass': 'enablefabricnetworkaclbypass',
+            'enableMongoRoleBasedAccessControl',
+        'EnableUniqueCompoundNestedDocs': 'enableUniqueCompoundNestedDocs',
+        'EnableNoSQLVectorSearch': 'enableNoSqlvectorSearch',
+        'EnableNoSQLFullTextSearch': 'enableNoSqlfullTextSearch',
+        'EnableTtlOnCustomPath': 'enableTtlOnCustomPath',
+        'EnablePartialUniqueIndex': 'enablePartialUniqueIndex',
+        'EnableFabricNetworkAclBypass': 'enableFabricNetworkAclBypass',
       },
     ),
     'CosmosdbAccountConsistencyLevel': MigrateEnum(
       name: 'CosmosdbAccountConsistencyLevel',
       members: <String, String>{
-        'BoundedStaleness': 'boundedstaleness',
-        'ConsistentPrefix': 'consistentprefix',
+        'BoundedStaleness': 'boundedStaleness',
+        'ConsistentPrefix': 'consistentPrefix',
         'Eventual': 'eventual',
         'Session': 'session',
         'Strong': 'strong',
@@ -241198,8 +241198,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'CosmosdbAccountKind': MigrateEnum(
       name: 'CosmosdbAccountKind',
       members: <String, String>{
-        'GlobalDocumentDB': 'globaldocumentdb',
-        'MongoDB': 'mongodb',
+        'GlobalDocumentDB': 'globalDocumentDb',
+        'MongoDB': 'mongoDb',
         'Parse': 'parse',
       },
     ),
@@ -241226,8 +241226,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'CosmosdbAccountSchemaType': MigrateEnum(
       name: 'CosmosdbAccountSchemaType',
       members: <String, String>{
-        'FullFidelity': 'fullfidelity',
-        'WellDefined': 'welldefined',
+        'FullFidelity': 'fullFidelity',
+        'WellDefined': 'wellDefined',
       },
     ),
     'CosmosdbAccountStorageRedundancy': MigrateEnum(
@@ -241277,7 +241277,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'CosmosdbGremlinGraphMode',
       members: <String, String>{
         'Custom': 'custom',
-        'LastWriterWins': 'lastwriterwins',
+        'LastWriterWins': 'lastWriterWins',
       },
     ),
     'CosmosdbGremlinGraphOrder': MigrateEnum(
@@ -241310,19 +241310,19 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'CosmosdbPostgresqlClusterCoordinatorServerEdition': MigrateEnum(
       name: 'CosmosdbPostgresqlClusterCoordinatorServerEdition',
       members: <String, String>{
-        'BurstableGeneralPurpose': 'burstablegeneralpurpose',
-        'BurstableMemoryOptimized': 'burstablememoryoptimized',
-        'GeneralPurpose': 'generalpurpose',
-        'MemoryOptimized': 'memoryoptimized',
+        'BurstableGeneralPurpose': 'burstableGeneralPurpose',
+        'BurstableMemoryOptimized': 'burstableMemoryOptimized',
+        'GeneralPurpose': 'generalPurpose',
+        'MemoryOptimized': 'memoryOptimized',
       },
     ),
     'CosmosdbPostgresqlClusterNodeServerEdition': MigrateEnum(
       name: 'CosmosdbPostgresqlClusterNodeServerEdition',
       members: <String, String>{
-        'BurstableGeneralPurpose': 'burstablegeneralpurpose',
-        'BurstableMemoryOptimized': 'burstablememoryoptimized',
-        'GeneralPurpose': 'generalpurpose',
-        'MemoryOptimized': 'memoryoptimized',
+        'BurstableGeneralPurpose': 'burstableGeneralPurpose',
+        'BurstableMemoryOptimized': 'burstableMemoryOptimized',
+        'GeneralPurpose': 'generalPurpose',
+        'MemoryOptimized': 'memoryOptimized',
       },
     ),
     'CosmosdbPostgresqlClusterSqlVersion': MigrateEnum(
@@ -241344,7 +241344,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'CosmosdbSqlContainerMode',
       members: <String, String>{
         'Custom': 'custom',
-        'LastWriterWins': 'lastwriterwins',
+        'LastWriterWins': 'lastWriterWins',
       },
     ),
     'CosmosdbSqlContainerOrder': MigrateEnum(
@@ -241356,7 +241356,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     ),
     'CosmosdbSqlContainerPartitionKeyKind': MigrateEnum(
       name: 'CosmosdbSqlContainerPartitionKeyKind',
-      members: <String, String>{'Hash': 'hash', 'MultiHash': 'multihash'},
+      members: <String, String>{'Hash': 'hash', 'MultiHash': 'multiHash'},
     ),
     'CosmosdbSqlDedicatedGatewayInstanceSize': MigrateEnum(
       name: 'CosmosdbSqlDedicatedGatewayInstanceSize',
@@ -241369,8 +241369,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'CosmosdbSqlRoleDefinitionType': MigrateEnum(
       name: 'CosmosdbSqlRoleDefinitionType',
       members: <String, String>{
-        'BuiltInRole': 'builtinrole',
-        'CustomRole': 'customrole',
+        'BuiltInRole': 'builtInRole',
+        'CustomRole': 'customRole',
       },
     ),
     'CosmosdbSqlTriggerOperation': MigrateEnum(
@@ -241423,7 +241423,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     ),
     'DashboardGrafanaAutoGeneratedDomainNameLabelScope': MigrateEnum(
       name: 'DashboardGrafanaAutoGeneratedDomainNameLabelScope',
-      members: <String, String>{'TenantReuse': 'tenantreuse'},
+      members: <String, String>{'TenantReuse': 'tenantReuse'},
     ),
     'DashboardGrafanaMajorVersion': MigrateEnum(
       name: 'DashboardGrafanaMajorVersion',
@@ -241440,17 +241440,17 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'DashboardGrafanaStartTlsPolicy': MigrateEnum(
       name: 'DashboardGrafanaStartTlsPolicy',
       members: <String, String>{
-        'MandatoryStartTLS': 'mandatorystarttls',
-        'NoStartTLS': 'nostarttls',
-        'OpportunisticStartTLS': 'opportunisticstarttls',
+        'MandatoryStartTLS': 'mandatoryStartTls',
+        'NoStartTLS': 'noStartTls',
+        'OpportunisticStartTLS': 'opportunisticStartTls',
       },
     ),
     'DataAdvisorRecommendationsFilterByCategory': MigrateEnum(
       name: 'DataAdvisorRecommendationsFilterByCategory',
       members: <String, String>{
         'Cost': 'cost',
-        'HighAvailability': 'highavailability',
-        'OperationalExcellence': 'operationalexcellence',
+        'HighAvailability': 'highAvailability',
+        'OperationalExcellence': 'operationalExcellence',
         'Performance': 'performance',
         'Security': 'security',
       },
@@ -241458,9 +241458,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'DataExpressRouteCircuitPeeringType': MigrateEnum(
       name: 'DataExpressRouteCircuitPeeringType',
       members: <String, String>{
-        'AzurePrivatePeering': 'azureprivatepeering',
-        'AzurePublicPeering': 'azurepublicpeering',
-        'MicrosoftPeering': 'microsoftpeering',
+        'AzurePrivatePeering': 'azurePrivatePeering',
+        'AzurePublicPeering': 'azurePublicPeering',
+        'MicrosoftPeering': 'microsoftPeering',
       },
     ),
     'DataFactoryDatasetAzureBlobType': MigrateEnum(
@@ -241470,8 +241470,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Byte[]': 'byte2',
         'Boolean': 'boolean',
         'Date': 'date',
-        'DateTime': 'datetime',
-        'DateTimeOffset': 'datetimeoffset',
+        'DateTime': 'dateTime',
+        'DateTimeOffset': 'dateTimeOffset',
         'Decimal': 'decimal',
         'Double': 'double',
         'Guid': 'guid',
@@ -241480,7 +241480,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Int64': 'int64',
         'Single': 'single',
         'String': 'string',
-        'TimeSpan': 'timespan',
+        'TimeSpan': 'timeSpan',
       },
     ),
     'DataFactoryDatasetAzureSqlTableType': MigrateEnum(
@@ -241490,8 +241490,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Byte[]': 'byte2',
         'Boolean': 'boolean',
         'Date': 'date',
-        'DateTime': 'datetime',
-        'DateTimeOffset': 'datetimeoffset',
+        'DateTime': 'dateTime',
+        'DateTimeOffset': 'dateTimeOffset',
         'Decimal': 'decimal',
         'Double': 'double',
         'Guid': 'guid',
@@ -241500,7 +241500,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Int64': 'int64',
         'Single': 'single',
         'String': 'string',
-        'TimeSpan': 'timespan',
+        'TimeSpan': 'timeSpan',
       },
     ),
     'DataFactoryDatasetBinaryLevel': MigrateEnum(
@@ -241514,8 +241514,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Deflate': 'deflate',
         'GZip': 'gzip',
         'Tar': 'tar',
-        'TarGZip': 'targzip',
-        'ZipDeflate': 'zipdeflate',
+        'TarGZip': 'tarGzip',
+        'ZipDeflate': 'zipDeflate',
       },
     ),
     'DataFactoryDatasetCosmosdbSqlapiType': MigrateEnum(
@@ -241525,8 +241525,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Byte[]': 'byte2',
         'Boolean': 'boolean',
         'Date': 'date',
-        'DateTime': 'datetime',
-        'DateTimeOffset': 'datetimeoffset',
+        'DateTime': 'dateTime',
+        'DateTimeOffset': 'dateTimeOffset',
         'Decimal': 'decimal',
         'Double': 'double',
         'Guid': 'guid',
@@ -241535,7 +241535,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Int64': 'int64',
         'Single': 'single',
         'String': 'string',
-        'TimeSpan': 'timespan',
+        'TimeSpan': 'timeSpan',
       },
     ),
     'DataFactoryDatasetDelimitedTextCompressionCodec': MigrateEnum(
@@ -241545,8 +241545,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'bzip2': 'bzip2',
         'gzip': 'gzip',
         'deflate': 'deflate',
-        'ZipDeflate': 'zipdeflate',
-        'TarGzip': 'targzip',
+        'ZipDeflate': 'zipDeflate',
+        'TarGzip': 'tarGzip',
         'Tar': 'tar',
         'snappy': 'snappy',
         'lz4': 'lz4',
@@ -241563,8 +241563,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Byte[]': 'byte2',
         'Boolean': 'boolean',
         'Date': 'date',
-        'DateTime': 'datetime',
-        'DateTimeOffset': 'datetimeoffset',
+        'DateTime': 'dateTime',
+        'DateTimeOffset': 'dateTimeOffset',
         'Decimal': 'decimal',
         'Double': 'double',
         'Guid': 'guid',
@@ -241573,7 +241573,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Int64': 'int64',
         'Single': 'single',
         'String': 'string',
-        'TimeSpan': 'timespan',
+        'TimeSpan': 'timeSpan',
       },
     ),
     'DataFactoryDatasetHttpType': MigrateEnum(
@@ -241583,8 +241583,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Byte[]': 'byte2',
         'Boolean': 'boolean',
         'Date': 'date',
-        'DateTime': 'datetime',
-        'DateTimeOffset': 'datetimeoffset',
+        'DateTime': 'dateTime',
+        'DateTimeOffset': 'dateTimeOffset',
         'Decimal': 'decimal',
         'Double': 'double',
         'Guid': 'guid',
@@ -241593,7 +241593,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Int64': 'int64',
         'Single': 'single',
         'String': 'string',
-        'TimeSpan': 'timespan',
+        'TimeSpan': 'timeSpan',
       },
     ),
     'DataFactoryDatasetJsonType': MigrateEnum(
@@ -241603,8 +241603,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Byte[]': 'byte2',
         'Boolean': 'boolean',
         'Date': 'date',
-        'DateTime': 'datetime',
-        'DateTimeOffset': 'datetimeoffset',
+        'DateTime': 'dateTime',
+        'DateTimeOffset': 'dateTimeOffset',
         'Decimal': 'decimal',
         'Double': 'double',
         'Guid': 'guid',
@@ -241613,7 +241613,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Int64': 'int64',
         'Single': 'single',
         'String': 'string',
-        'TimeSpan': 'timespan',
+        'TimeSpan': 'timeSpan',
       },
     ),
     'DataFactoryDatasetMysqlType': MigrateEnum(
@@ -241623,8 +241623,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Byte[]': 'byte2',
         'Boolean': 'boolean',
         'Date': 'date',
-        'DateTime': 'datetime',
-        'DateTimeOffset': 'datetimeoffset',
+        'DateTime': 'dateTime',
+        'DateTimeOffset': 'dateTimeOffset',
         'Decimal': 'decimal',
         'Double': 'double',
         'Guid': 'guid',
@@ -241633,7 +241633,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Int64': 'int64',
         'Single': 'single',
         'String': 'string',
-        'TimeSpan': 'timespan',
+        'TimeSpan': 'timeSpan',
       },
     ),
     'DataFactoryDatasetParquetCompressionCodec': MigrateEnum(
@@ -241642,8 +241642,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'bzip2': 'bzip2',
         'gzip': 'gzip',
         'deflate': 'deflate',
-        'ZipDeflate': 'zipdeflate',
-        'TarGzip': 'targzip',
+        'ZipDeflate': 'zipDeflate',
+        'TarGzip': 'tarGzip',
         'Tar': 'tar',
         'snappy': 'snappy',
         'lz4': 'lz4',
@@ -241660,8 +241660,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Byte[]': 'byte2',
         'Boolean': 'boolean',
         'Date': 'date',
-        'DateTime': 'datetime',
-        'DateTimeOffset': 'datetimeoffset',
+        'DateTime': 'dateTime',
+        'DateTimeOffset': 'dateTimeOffset',
         'Decimal': 'decimal',
         'Double': 'double',
         'Guid': 'guid',
@@ -241670,7 +241670,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Int64': 'int64',
         'Single': 'single',
         'String': 'string',
-        'TimeSpan': 'timespan',
+        'TimeSpan': 'timeSpan',
       },
     ),
     'DataFactoryDatasetPostgresqlType': MigrateEnum(
@@ -241680,8 +241680,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Byte[]': 'byte2',
         'Boolean': 'boolean',
         'Date': 'date',
-        'DateTime': 'datetime',
-        'DateTimeOffset': 'datetimeoffset',
+        'DateTime': 'dateTime',
+        'DateTimeOffset': 'dateTimeOffset',
         'Decimal': 'decimal',
         'Double': 'double',
         'Guid': 'guid',
@@ -241690,7 +241690,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Int64': 'int64',
         'Single': 'single',
         'String': 'string',
-        'TimeSpan': 'timespan',
+        'TimeSpan': 'timeSpan',
       },
     ),
     'DataFactoryDatasetSnowflakeType': MigrateEnum(
@@ -241737,8 +241737,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Byte[]': 'byte2',
         'Boolean': 'boolean',
         'Date': 'date',
-        'DateTime': 'datetime',
-        'DateTimeOffset': 'datetimeoffset',
+        'DateTime': 'dateTime',
+        'DateTimeOffset': 'dateTimeOffset',
         'Decimal': 'decimal',
         'Double': 'double',
         'Guid': 'guid',
@@ -241747,15 +241747,15 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Int64': 'int64',
         'Single': 'single',
         'String': 'string',
-        'TimeSpan': 'timespan',
+        'TimeSpan': 'timeSpan',
       },
     ),
     'DataFactoryIntegrationRuntimeAzureComputeType': MigrateEnum(
       name: 'DataFactoryIntegrationRuntimeAzureComputeType',
       members: <String, String>{
-        'ComputeOptimized': 'computeoptimized',
+        'ComputeOptimized': 'computeOptimized',
         'General': 'general',
-        'MemoryOptimized': 'memoryoptimized',
+        'MemoryOptimized': 'memoryOptimized',
       },
     ),
     'DataFactoryIntegrationRuntimeAzureSsisEdition': MigrateEnum(
@@ -241768,8 +241768,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'DataFactoryIntegrationRuntimeAzureSsisLicenseType': MigrateEnum(
       name: 'DataFactoryIntegrationRuntimeAzureSsisLicenseType',
       members: <String, String>{
-        'BasePrice': 'baseprice',
-        'LicenseIncluded': 'licenseincluded',
+        'BasePrice': 'basePrice',
+        'LicenseIncluded': 'licenseIncluded',
       },
     ),
     'DataFactoryIntegrationRuntimeAzureSsisNodeSize': MigrateEnum(
@@ -241876,9 +241876,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'DataFactoryLinkedServiceAzureBlobStorageKind',
       members: <String, String>{
         'Storage': 'storage',
-        'StorageV2': 'storagev2',
-        'BlobStorage': 'blobstorage',
-        'BlockBlobStorage': 'blockblobstorage',
+        'StorageV2': 'storageV2',
+        'BlobStorage': 'blobStorage',
+        'BlockBlobStorage': 'blockBlobStorage',
       },
     ),
     'DataFactoryLinkedServiceMysqlDriverVersion': MigrateEnum(
@@ -241889,15 +241889,15 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'DataFactoryLinkedServiceSftpAuthenticationType',
       members: <String, String>{
         'Basic': 'basic',
-        'MultiFactor': 'multifactor',
-        'SshPublicKey': 'sshpublickey',
+        'MultiFactor': 'multiFactor',
+        'SshPublicKey': 'sshPublicKey',
       },
     ),
     'DataFactoryTriggerBlobEventEvents': MigrateEnum(
       name: 'DataFactoryTriggerBlobEventEvents',
       members: <String, String>{
-        'Microsoft.Storage.BlobCreated': 'microsoftStorageBlobcreated',
-        'Microsoft.Storage.BlobDeleted': 'microsoftStorageBlobdeleted',
+        'Microsoft.Storage.BlobCreated': 'microsoftStorageBlobCreated',
+        'Microsoft.Storage.BlobDeleted': 'microsoftStorageBlobDeleted',
       },
     ),
     'DataFactoryTriggerScheduleFrequency': MigrateEnum(
@@ -241962,7 +241962,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'DataOracleGiVersionsShape': MigrateEnum(
       name: 'DataOracleGiVersionsShape',
       members: <String, String>{
-        'ExaDbXS': 'exadbxs',
+        'ExaDbXS': 'exaDbXs',
         'Exadata.X9M': 'exadataX9m',
         'Exadata.X11M': 'exadataX11m',
       },
@@ -241970,16 +241970,16 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'DataProtectionBackupPolicyBlobStorageAbsoluteCriteria': MigrateEnum(
       name: 'DataProtectionBackupPolicyBlobStorageAbsoluteCriteria',
       members: <String, String>{
-        'AllBackup': 'allbackup',
-        'FirstOfDay': 'firstofday',
-        'FirstOfMonth': 'firstofmonth',
-        'FirstOfWeek': 'firstofweek',
-        'FirstOfYear': 'firstofyear',
+        'AllBackup': 'allBackup',
+        'FirstOfDay': 'firstOfDay',
+        'FirstOfMonth': 'firstOfMonth',
+        'FirstOfWeek': 'firstOfWeek',
+        'FirstOfYear': 'firstOfYear',
       },
     ),
     'DataProtectionBackupPolicyBlobStorageDataStoreType': MigrateEnum(
       name: 'DataProtectionBackupPolicyBlobStorageDataStoreType',
-      members: <String, String>{'VaultStore': 'vaultstore'},
+      members: <String, String>{'VaultStore': 'vaultStore'},
     ),
     'DataProtectionBackupPolicyBlobStorageWeeksOfMonth': MigrateEnum(
       name: 'DataProtectionBackupPolicyBlobStorageWeeksOfMonth',
@@ -242037,11 +242037,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'DataProtectionBackupPolicyDataLakeStorageAbsoluteCriteria': MigrateEnum(
       name: 'DataProtectionBackupPolicyDataLakeStorageAbsoluteCriteria',
       members: <String, String>{
-        'AllBackup': 'allbackup',
-        'FirstOfDay': 'firstofday',
-        'FirstOfMonth': 'firstofmonth',
-        'FirstOfWeek': 'firstofweek',
-        'FirstOfYear': 'firstofyear',
+        'AllBackup': 'allBackup',
+        'FirstOfDay': 'firstOfDay',
+        'FirstOfMonth': 'firstOfMonth',
+        'FirstOfWeek': 'firstOfWeek',
+        'FirstOfYear': 'firstOfYear',
       },
     ),
     'DataProtectionBackupPolicyDataLakeStorageDaysOfWeek': MigrateEnum(
@@ -242086,28 +242086,28 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'DataProtectionBackupPolicyDiskAbsoluteCriteria': MigrateEnum(
       name: 'DataProtectionBackupPolicyDiskAbsoluteCriteria',
       members: <String, String>{
-        'AllBackup': 'allbackup',
-        'FirstOfDay': 'firstofday',
-        'FirstOfMonth': 'firstofmonth',
-        'FirstOfWeek': 'firstofweek',
-        'FirstOfYear': 'firstofyear',
+        'AllBackup': 'allBackup',
+        'FirstOfDay': 'firstOfDay',
+        'FirstOfMonth': 'firstOfMonth',
+        'FirstOfWeek': 'firstOfWeek',
+        'FirstOfYear': 'firstOfYear',
       },
     ),
     'DataProtectionBackupPolicyKubernetesClusterAbsoluteCriteria': MigrateEnum(
       name: 'DataProtectionBackupPolicyKubernetesClusterAbsoluteCriteria',
       members: <String, String>{
-        'AllBackup': 'allbackup',
-        'FirstOfDay': 'firstofday',
-        'FirstOfMonth': 'firstofmonth',
-        'FirstOfWeek': 'firstofweek',
-        'FirstOfYear': 'firstofyear',
+        'AllBackup': 'allBackup',
+        'FirstOfDay': 'firstOfDay',
+        'FirstOfMonth': 'firstOfMonth',
+        'FirstOfWeek': 'firstOfWeek',
+        'FirstOfYear': 'firstOfYear',
       },
     ),
     'DataProtectionBackupPolicyKubernetesClusterDataStoreType': MigrateEnum(
       name: 'DataProtectionBackupPolicyKubernetesClusterDataStoreType',
       members: <String, String>{
-        'OperationalStore': 'operationalstore',
-        'VaultStore': 'vaultstore',
+        'OperationalStore': 'operationalStore',
+        'VaultStore': 'vaultStore',
       },
     ),
     'DataProtectionBackupPolicyKubernetesClusterWeeksOfMonth': MigrateEnum(
@@ -242124,16 +242124,16 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateEnum(
           name: 'DataProtectionBackupPolicyMysqlFlexibleServerAbsoluteCriteria',
           members: <String, String>{
-            'AllBackup': 'allbackup',
-            'FirstOfDay': 'firstofday',
-            'FirstOfMonth': 'firstofmonth',
-            'FirstOfWeek': 'firstofweek',
-            'FirstOfYear': 'firstofyear',
+            'AllBackup': 'allBackup',
+            'FirstOfDay': 'firstOfDay',
+            'FirstOfMonth': 'firstOfMonth',
+            'FirstOfWeek': 'firstOfWeek',
+            'FirstOfYear': 'firstOfYear',
           },
         ),
     'DataProtectionBackupPolicyMysqlFlexibleServerDataStoreType': MigrateEnum(
       name: 'DataProtectionBackupPolicyMysqlFlexibleServerDataStoreType',
-      members: <String, String>{'VaultStore': 'vaultstore'},
+      members: <String, String>{'VaultStore': 'vaultStore'},
     ),
     'DataProtectionBackupPolicyMysqlFlexibleServerDaysOfWeek': MigrateEnum(
       name: 'DataProtectionBackupPolicyMysqlFlexibleServerDaysOfWeek',
@@ -242179,18 +242179,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
           name:
               'DataProtectionBackupPolicyPostgresqlFlexibleServerAbsoluteCriteria',
           members: <String, String>{
-            'AllBackup': 'allbackup',
-            'FirstOfDay': 'firstofday',
-            'FirstOfMonth': 'firstofmonth',
-            'FirstOfWeek': 'firstofweek',
-            'FirstOfYear': 'firstofyear',
+            'AllBackup': 'allBackup',
+            'FirstOfDay': 'firstOfDay',
+            'FirstOfMonth': 'firstOfMonth',
+            'FirstOfWeek': 'firstOfWeek',
+            'FirstOfYear': 'firstOfYear',
           },
         ),
     'DataProtectionBackupPolicyPostgresqlFlexibleServerDataStoreType':
         MigrateEnum(
           name:
               'DataProtectionBackupPolicyPostgresqlFlexibleServerDataStoreType',
-          members: <String, String>{'VaultStore': 'vaultstore'},
+          members: <String, String>{'VaultStore': 'vaultStore'},
         ),
     'DataProtectionBackupPolicyPostgresqlFlexibleServerDaysOfWeek': MigrateEnum(
       name: 'DataProtectionBackupPolicyPostgresqlFlexibleServerDaysOfWeek',
@@ -242238,9 +242238,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'DataProtectionBackupVaultDatastoreType': MigrateEnum(
       name: 'DataProtectionBackupVaultDatastoreType',
       members: <String, String>{
-        'ArchiveStore': 'archivestore',
-        'OperationalStore': 'operationalstore',
-        'VaultStore': 'vaultstore',
+        'ArchiveStore': 'archiveStore',
+        'OperationalStore': 'operationalStore',
+        'VaultStore': 'vaultStore',
       },
     ),
     'DataProtectionBackupVaultImmutability': MigrateEnum(
@@ -242254,15 +242254,15 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'DataProtectionBackupVaultRedundancy': MigrateEnum(
       name: 'DataProtectionBackupVaultRedundancy',
       members: <String, String>{
-        'GeoRedundant': 'georedundant',
-        'LocallyRedundant': 'locallyredundant',
-        'ZoneRedundant': 'zoneredundant',
+        'GeoRedundant': 'geoRedundant',
+        'LocallyRedundant': 'locallyRedundant',
+        'ZoneRedundant': 'zoneRedundant',
       },
     ),
     'DataProtectionBackupVaultSoftDelete': MigrateEnum(
       name: 'DataProtectionBackupVaultSoftDelete',
       members: <String, String>{
-        'AlwaysOn': 'alwayson',
+        'AlwaysOn': 'alwaysOn',
         'Off': 'off',
         'On': 'on',
       },
@@ -242290,15 +242290,15 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Extension': 'extension',
         'Host': 'host',
-        'InGuestPatch': 'inguestpatch',
+        'InGuestPatch': 'inGuestPatch',
         'OSImage': 'osimage',
         'SQLDB': 'sqldb',
-        'SQLManagedInstance': 'sqlmanagedinstance',
+        'SQLManagedInstance': 'sqlmanagedInstance',
       },
     ),
     'DataShareKind': MigrateEnum(
       name: 'DataShareKind',
-      members: <String, String>{'CopyBased': 'copybased', 'InPlace': 'inplace'},
+      members: <String, String>{'CopyBased': 'copyBased', 'InPlace': 'inPlace'},
     ),
     'DataShareRecurrence': MigrateEnum(
       name: 'DataShareRecurrence',
@@ -242309,8 +242309,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Bitbucket': 'bitbucket',
         'Dropbox': 'dropbox',
-        'GitHub': 'github',
-        'OneDrive': 'onedrive',
+        'GitHub': 'gitHub',
+        'OneDrive': 'oneDrive',
       },
     ),
     'DataSystemCenterVirtualMachineManagerInventoryItemsInventoryType':
@@ -242319,17 +242319,17 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
               'DataSystemCenterVirtualMachineManagerInventoryItemsInventoryType',
           members: <String, String>{
             'Cloud': 'cloud',
-            'VirtualMachine': 'virtualmachine',
-            'VirtualMachineTemplate': 'virtualmachinetemplate',
-            'VirtualNetwork': 'virtualnetwork',
+            'VirtualMachine': 'virtualMachine',
+            'VirtualMachineTemplate': 'virtualMachineTemplate',
+            'VirtualNetwork': 'virtualNetwork',
           },
         ),
     'DatabaseMigrationProjectSourcePlatform': MigrateEnum(
       name: 'DatabaseMigrationProjectSourcePlatform',
       members: <String, String>{
-        'MongoDb': 'mongodb',
-        'MySQL': 'mysql',
-        'PostgreSql': 'postgresql',
+        'MongoDb': 'mongoDb',
+        'MySQL': 'mySql',
+        'PostgreSql': 'postgreSql',
         'SQL': 'sql',
         'Unknown': 'unknown',
       },
@@ -242337,9 +242337,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'DatabaseMigrationProjectTargetPlatform': MigrateEnum(
       name: 'DatabaseMigrationProjectTargetPlatform',
       members: <String, String>{
-        'AzureDbForMySql': 'azuredbformysql',
-        'AzureDbForPostgreSql': 'azuredbforpostgresql',
-        'MongoDb': 'mongodb',
+        'AzureDbForMySql': 'azureDbForMySql',
+        'AzureDbForPostgreSql': 'azureDbForPostgreSql',
+        'MongoDb': 'mongoDb',
         'SQLDB': 'sqldb',
         'SQLMI': 'sqlmi',
         'Unknown': 'unknown',
@@ -242348,10 +242348,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'DatabaseMigrationServiceSkuName': MigrateEnum(
       name: 'DatabaseMigrationServiceSkuName',
       members: <String, String>{
-        'Premium_4vCores': 'premium4vcores',
-        'Standard_1vCores': 'standard1vcores',
-        'Standard_2vCores': 'standard2vcores',
-        'Standard_4vCores': 'standard4vcores',
+        'Premium_4vCores': 'premium4vCores',
+        'Standard_1vCores': 'standard1vCores',
+        'Standard_2vCores': 'standard2vCores',
+        'Standard_4vCores': 'standard4vCores',
       },
     ),
     'DatabricksWorkspaceComplianceSecurityProfileStandards': MigrateEnum(
@@ -242376,9 +242376,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'DatabricksWorkspaceNetworkSecurityGroupRulesRequired': MigrateEnum(
       name: 'DatabricksWorkspaceNetworkSecurityGroupRulesRequired',
       members: <String, String>{
-        'AllRules': 'allrules',
-        'NoAzureDatabricksRules': 'noazuredatabricksrules',
-        'NoAzureServiceRules': 'noazureservicerules',
+        'AllRules': 'allRules',
+        'NoAzureDatabricksRules': 'noAzureDatabricksRules',
+        'NoAzureServiceRules': 'noAzureServiceRules',
       },
     ),
     'DatabricksWorkspaceSku': MigrateEnum(
@@ -242405,13 +242405,13 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'DedicatedHardwareSecurityModuleSkuName': MigrateEnum(
       name: 'DedicatedHardwareSecurityModuleSkuName',
       members: <String, String>{
-        'payShield10K_LMK1_CPS60': 'payshield10kLmk1Cps60',
-        'payShield10K_LMK1_CPS250': 'payshield10kLmk1Cps250',
-        'payShield10K_LMK1_CPS2500': 'payshield10kLmk1Cps2500',
-        'payShield10K_LMK2_CPS60': 'payshield10kLmk2Cps60',
-        'payShield10K_LMK2_CPS250': 'payshield10kLmk2Cps250',
-        'payShield10K_LMK2_CPS2500': 'payshield10kLmk2Cps2500',
-        'SafeNet Luna Network HSM A790': 'safenetLunaNetworkHsmA790',
+        'payShield10K_LMK1_CPS60': 'payShield10kLmk1Cps60',
+        'payShield10K_LMK1_CPS250': 'payShield10kLmk1Cps250',
+        'payShield10K_LMK1_CPS2500': 'payShield10kLmk1Cps2500',
+        'payShield10K_LMK2_CPS60': 'payShield10kLmk2Cps60',
+        'payShield10K_LMK2_CPS250': 'payShield10kLmk2Cps250',
+        'payShield10K_LMK2_CPS2500': 'payShield10kLmk2Cps2500',
+        'SafeNet Luna Network HSM A790': 'safeNetLunaNetworkHsmA790',
       },
     ),
     'DedicatedHardwareSecurityModuleStampId': MigrateEnum(
@@ -242463,14 +242463,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'FXmds-Type1': 'fxmdsType1',
         'LSv2-Type1': 'lsv2Type1',
         'LSv3-Type1': 'lsv3Type1',
-        'MDMSv2MedMem-Type1': 'mdmsv2medmemType1',
-        'MDSv2MedMem-Type1': 'mdsv2medmemType1',
-        'MMSv2MedMem-Type1': 'mmsv2medmemType1',
+        'MDMSv2MedMem-Type1': 'mdmsv2medMemType1',
+        'MDSv2MedMem-Type1': 'mdsv2medMemType1',
+        'MMSv2MedMem-Type1': 'mmsv2medMemType1',
         'MS-Type1': 'msType1',
         'MSm-Type1': 'msmType1',
         'MSmv2-Type1': 'msmv2Type1',
         'MSv2-Type1': 'msv2Type1',
-        'MSv2MedMem-Type1': 'msv2medmemType1',
+        'MSv2MedMem-Type1': 'msv2medMemType1',
         'NVASv4-Type1': 'nvasv4Type1',
         'NVSv3-Type1': 'nvsv3Type1',
       },
@@ -242478,8 +242478,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'DevCenterNetworkConnectionDomainJoinType': MigrateEnum(
       name: 'DevCenterNetworkConnectionDomainJoinType',
       members: <String, String>{
-        'AzureADJoin': 'azureadjoin',
-        'HybridAzureADJoin': 'hybridazureadjoin',
+        'AzureADJoin': 'azureAdjoin',
+        'HybridAzureADJoin': 'hybridAzureAdjoin',
         'None': 'none',
       },
     ),
@@ -242494,21 +242494,21 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'DevTestPolicyEvaluatorType': MigrateEnum(
       name: 'DevTestPolicyEvaluatorType',
       members: <String, String>{
-        'AllowedValuesPolicy': 'allowedvaluespolicy',
-        'MaxValuePolicy': 'maxvaluepolicy',
+        'AllowedValuesPolicy': 'allowedValuesPolicy',
+        'MaxValuePolicy': 'maxValuePolicy',
       },
     ),
     'DevTestPolicyName': MigrateEnum(
       name: 'DevTestPolicyName',
       members: <String, String>{
-        'GalleryImage': 'galleryimage',
-        'LabPremiumVmCount': 'labpremiumvmcount',
-        'LabTargetCost': 'labtargetcost',
-        'LabVmCount': 'labvmcount',
-        'LabVmSize': 'labvmsize',
-        'UserOwnedLabPremiumVmCount': 'userownedlabpremiumvmcount',
-        'UserOwnedLabVmCount': 'userownedlabvmcount',
-        'UserOwnedLabVmCountInSubnet': 'userownedlabvmcountinsubnet',
+        'GalleryImage': 'galleryImage',
+        'LabPremiumVmCount': 'labPremiumVmCount',
+        'LabTargetCost': 'labTargetCost',
+        'LabVmCount': 'labVmCount',
+        'LabVmSize': 'labVmSize',
+        'UserOwnedLabPremiumVmCount': 'userOwnedLabPremiumVmCount',
+        'UserOwnedLabVmCount': 'userOwnedLabVmCount',
+        'UserOwnedLabVmCountInSubnet': 'userOwnedLabVmCountInSubnet',
       },
     ),
     'DevTestScheduleNotificationSettingsStatus': MigrateEnum(
@@ -242547,10 +242547,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'DiskEncryptionSetEncryptionType',
       members: <String, String>{
         'ConfidentialVmEncryptedWithCustomerKey':
-            'confidentialvmencryptedwithcustomerkey',
-        'EncryptionAtRestWithCustomerKey': 'encryptionatrestwithcustomerkey',
+            'confidentialVmEncryptedWithCustomerKey',
+        'EncryptionAtRestWithCustomerKey': 'encryptionAtRestWithCustomerKey',
         'EncryptionAtRestWithPlatformAndCustomerKeys':
-            'encryptionatrestwithplatformandcustomerkeys',
+            'encryptionAtRestWithPlatformAndCustomerKeys',
       },
     ),
     'DnsCaaRecordTag': MigrateEnum(
@@ -242605,8 +242605,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'ElasticSanVolumeGroupEncryptionType',
       members: <String, String>{
         'EncryptionAtRestWithCustomerManagedKey':
-            'encryptionatrestwithcustomermanagedkey',
-        'EncryptionAtRestWithPlatformKey': 'encryptionatrestwithplatformkey',
+            'encryptionAtRestWithCustomerManagedKey',
+        'EncryptionAtRestWithPlatformKey': 'encryptionAtRestWithPlatformKey',
       },
     ),
     'ElasticSanVolumeGroupProtocolType': MigrateEnum(
@@ -242617,9 +242617,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'ElasticSanVolumeSourceType',
       members: <String, String>{
         'Disk': 'disk',
-        'DiskRestorePoint': 'diskrestorepoint',
-        'DiskSnapshot': 'disksnapshot',
-        'VolumeSnapshot': 'volumesnapshot',
+        'DiskRestorePoint': 'diskRestorePoint',
+        'DiskSnapshot': 'diskSnapshot',
+        'VolumeSnapshot': 'volumeSnapshot',
       },
     ),
     'EmailCommunicationServiceDataLocation': MigrateEnum(
@@ -242647,24 +242647,24 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'EmailCommunicationServiceDomainManagement': MigrateEnum(
       name: 'EmailCommunicationServiceDomainManagement',
       members: <String, String>{
-        'AzureManaged': 'azuremanaged',
-        'CustomerManaged': 'customermanaged',
-        'CustomerManagedInExchangeOnline': 'customermanagedinexchangeonline',
+        'AzureManaged': 'azureManaged',
+        'CustomerManaged': 'customerManaged',
+        'CustomerManagedInExchangeOnline': 'customerManagedInExchangeOnline',
       },
     ),
     'EventgridDomainDataResidencyBoundary': MigrateEnum(
       name: 'EventgridDomainDataResidencyBoundary',
       members: <String, String>{
-        'WithinGeopair': 'withingeopair',
-        'WithinRegion': 'withinregion',
+        'WithinGeopair': 'withinGeopair',
+        'WithinRegion': 'withinRegion',
       },
     ),
     'EventgridDomainInputSchema': MigrateEnum(
       name: 'EventgridDomainInputSchema',
       members: <String, String>{
-        'CloudEventSchemaV1_0': 'cloudeventschemav10',
-        'CustomEventSchema': 'customeventschema',
-        'EventGridSchema': 'eventgridschema',
+        'CloudEventSchemaV1_0': 'cloudEventSchemaV10',
+        'CustomEventSchema': 'customEventSchema',
+        'EventGridSchema': 'eventGridSchema',
       },
     ),
     'EventgridDomainMinimumTlsVersion': MigrateEnum(
@@ -242674,8 +242674,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'EventgridEventSubscriptionDeadLetterIdentityType': MigrateEnum(
       name: 'EventgridEventSubscriptionDeadLetterIdentityType',
       members: <String, String>{
-        'SystemAssigned': 'systemassigned',
-        'UserAssigned': 'userassigned',
+        'SystemAssigned': 'systemAssigned',
+        'UserAssigned': 'userAssigned',
       },
     ),
     'EventgridEventSubscriptionDeliveryPropertyType': MigrateEnum(
@@ -242685,9 +242685,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'EventgridEventSubscriptionEventDeliverySchema': MigrateEnum(
       name: 'EventgridEventSubscriptionEventDeliverySchema',
       members: <String, String>{
-        'CloudEventSchemaV1_0': 'cloudeventschemav10',
-        'CustomInputSchema': 'custominputschema',
-        'EventGridSchema': 'eventgridschema',
+        'CloudEventSchemaV1_0': 'cloudEventSchemaV10',
+        'CustomInputSchema': 'customInputSchema',
+        'EventGridSchema': 'eventGridSchema',
       },
     ),
     'EventgridNamespaceAction': MigrateEnum(
@@ -242697,11 +242697,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'EventgridNamespaceAlternativeAuthenticationNameSource': MigrateEnum(
       name: 'EventgridNamespaceAlternativeAuthenticationNameSource',
       members: <String, String>{
-        'ClientCertificateDns': 'clientcertificatedns',
-        'ClientCertificateEmail': 'clientcertificateemail',
-        'ClientCertificateIp': 'clientcertificateip',
-        'ClientCertificateSubject': 'clientcertificatesubject',
-        'ClientCertificateUri': 'clientcertificateuri',
+        'ClientCertificateDns': 'clientCertificateDns',
+        'ClientCertificateEmail': 'clientCertificateEmail',
+        'ClientCertificateIp': 'clientCertificateIp',
+        'ClientCertificateSubject': 'clientCertificateSubject',
+        'ClientCertificateUri': 'clientCertificateUri',
       },
     ),
     'EventgridNamespacePublicNetworkAccess': MigrateEnum(
@@ -242719,8 +242719,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'EventgridPartnerNamespacePartnerTopicRoutingMode': MigrateEnum(
       name: 'EventgridPartnerNamespacePartnerTopicRoutingMode',
       members: <String, String>{
-        'ChannelNameHeader': 'channelnameheader',
-        'SourceEventAttribute': 'sourceeventattribute',
+        'ChannelNameHeader': 'channelNameHeader',
+        'SourceEventAttribute': 'sourceEventAttribute',
       },
     ),
     'EventgridPartnerNamespacePublicNetworkAccess': MigrateEnum(
@@ -242730,8 +242730,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'EventgridSystemTopicEventSubscriptionDeadLetterIdentityType': MigrateEnum(
       name: 'EventgridSystemTopicEventSubscriptionDeadLetterIdentityType',
       members: <String, String>{
-        'SystemAssigned': 'systemassigned',
-        'UserAssigned': 'userassigned',
+        'SystemAssigned': 'systemAssigned',
+        'UserAssigned': 'userAssigned',
       },
     ),
     'EventgridSystemTopicEventSubscriptionDeliveryPropertyType': MigrateEnum(
@@ -242741,24 +242741,24 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'EventgridSystemTopicEventSubscriptionEventDeliverySchema': MigrateEnum(
       name: 'EventgridSystemTopicEventSubscriptionEventDeliverySchema',
       members: <String, String>{
-        'CloudEventSchemaV1_0': 'cloudeventschemav10',
-        'CustomInputSchema': 'custominputschema',
-        'EventGridSchema': 'eventgridschema',
+        'CloudEventSchemaV1_0': 'cloudEventSchemaV10',
+        'CustomInputSchema': 'customInputSchema',
+        'EventGridSchema': 'eventGridSchema',
       },
     ),
     'EventgridTopicDataResidencyBoundary': MigrateEnum(
       name: 'EventgridTopicDataResidencyBoundary',
       members: <String, String>{
-        'WithinGeopair': 'withingeopair',
-        'WithinRegion': 'withinregion',
+        'WithinGeopair': 'withinGeopair',
+        'WithinRegion': 'withinRegion',
       },
     ),
     'EventgridTopicInputSchema': MigrateEnum(
       name: 'EventgridTopicInputSchema',
       members: <String, String>{
-        'CloudEventSchemaV1_0': 'cloudeventschemav10',
-        'CustomEventSchema': 'customeventschema',
-        'EventGridSchema': 'eventgridschema',
+        'CloudEventSchemaV1_0': 'cloudEventSchemaV10',
+        'CustomEventSchema': 'customEventSchema',
+        'EventGridSchema': 'eventGridSchema',
       },
     ),
     'EventgridTopicMinimumTlsVersion': MigrateEnum(
@@ -242772,12 +242772,12 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'EventhubDestinationName': MigrateEnum(
       name: 'EventhubDestinationName',
       members: <String, String>{
-        'EventHubArchive.AzureBlockBlob': 'eventhubarchiveAzureblockblob',
+        'EventHubArchive.AzureBlockBlob': 'eventHubArchiveAzureBlockBlob',
       },
     ),
     'EventhubEncoding': MigrateEnum(
       name: 'EventhubEncoding',
-      members: <String, String>{'Avro': 'avro', 'AvroDeflate': 'avrodeflate'},
+      members: <String, String>{'Avro': 'avro', 'AvroDeflate': 'avroDeflate'},
     ),
     'EventhubNamespaceMinimumTlsVersion': MigrateEnum(
       name: 'EventhubNamespaceMinimumTlsVersion',
@@ -242812,30 +242812,30 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Active': 'active',
         'Disabled': 'disabled',
-        'SendDisabled': 'senddisabled',
+        'SendDisabled': 'sendDisabled',
       },
     ),
     'EventhubStorageAuthenticationType': MigrateEnum(
       name: 'EventhubStorageAuthenticationType',
       members: <String, String>{
-        'StorageSAS': 'storagesas',
-        'SystemAssigned': 'systemassigned',
-        'UserAssigned': 'userassigned',
+        'StorageSAS': 'storageSas',
+        'SystemAssigned': 'systemAssigned',
+        'UserAssigned': 'userAssigned',
       },
     ),
     'ExpressRouteCircuitFamily': MigrateEnum(
       name: 'ExpressRouteCircuitFamily',
       members: <String, String>{
-        'MeteredData': 'metereddata',
-        'UnlimitedData': 'unlimiteddata',
+        'MeteredData': 'meteredData',
+        'UnlimitedData': 'unlimitedData',
       },
     ),
     'ExpressRouteCircuitPeeringType': MigrateEnum(
       name: 'ExpressRouteCircuitPeeringType',
       members: <String, String>{
-        'AzurePrivatePeering': 'azureprivatepeering',
-        'AzurePublicPeering': 'azurepublicpeering',
-        'MicrosoftPeering': 'microsoftpeering',
+        'AzurePrivatePeering': 'azurePrivatePeering',
+        'AzurePublicPeering': 'azurePublicPeering',
+        'MicrosoftPeering': 'microsoftPeering',
       },
     ),
     'ExpressRouteCircuitTier': MigrateEnum(
@@ -242850,13 +242850,13 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'ExpressRoutePortBillingType': MigrateEnum(
       name: 'ExpressRoutePortBillingType',
       members: <String, String>{
-        'MeteredData': 'metereddata',
-        'UnlimitedData': 'unlimiteddata',
+        'MeteredData': 'meteredData',
+        'UnlimitedData': 'unlimitedData',
       },
     ),
     'ExpressRoutePortEncapsulation': MigrateEnum(
       name: 'ExpressRoutePortEncapsulation',
-      members: <String, String>{'Dot1Q': 'dot1q', 'QinQ': 'qinq'},
+      members: <String, String>{'Dot1Q': 'dot1q', 'QinQ': 'qinQ'},
     ),
     'ExtendedLocationCustomLocationHostType': MigrateEnum(
       name: 'ExtendedLocationCustomLocationHostType',
@@ -243012,17 +243012,17 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'FrontdoorCacheQueryParameterStripDirective': MigrateEnum(
       name: 'FrontdoorCacheQueryParameterStripDirective',
       members: <String, String>{
-        'StripAll': 'stripall',
-        'StripAllExcept': 'stripallexcept',
-        'StripNone': 'stripnone',
-        'StripOnly': 'striponly',
+        'StripAll': 'stripAll',
+        'StripAllExcept': 'stripAllExcept',
+        'StripNone': 'stripNone',
+        'StripOnly': 'stripOnly',
       },
     ),
     'FrontdoorCustomHttpsConfigurationCertificateSource': MigrateEnum(
       name: 'FrontdoorCustomHttpsConfigurationCertificateSource',
       members: <String, String>{
-        'AzureKeyVault': 'azurekeyvault',
-        'FrontDoor': 'frontdoor',
+        'AzureKeyVault': 'azureKeyVault',
+        'FrontDoor': 'frontDoor',
       },
     ),
     'FrontdoorFirewallPolicyAction': MigrateEnum(
@@ -243037,51 +243037,51 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'FrontdoorFirewallPolicyExclusionMatchVariable': MigrateEnum(
       name: 'FrontdoorFirewallPolicyExclusionMatchVariable',
       members: <String, String>{
-        'QueryStringArgNames': 'querystringargnames',
-        'RequestBodyPostArgNames': 'requestbodypostargnames',
-        'RequestCookieNames': 'requestcookienames',
-        'RequestHeaderNames': 'requestheadernames',
+        'QueryStringArgNames': 'queryStringArgNames',
+        'RequestBodyPostArgNames': 'requestBodyPostArgNames',
+        'RequestCookieNames': 'requestCookieNames',
+        'RequestHeaderNames': 'requestHeaderNames',
       },
     ),
     'FrontdoorFirewallPolicyExclusionOperator': MigrateEnum(
       name: 'FrontdoorFirewallPolicyExclusionOperator',
       members: <String, String>{
         'Contains': 'contains',
-        'EndsWith': 'endswith',
+        'EndsWith': 'endsWith',
         'Equals': 'equals',
-        'EqualsAny': 'equalsany',
-        'StartsWith': 'startswith',
+        'EqualsAny': 'equalsAny',
+        'StartsWith': 'startsWith',
       },
     ),
     'FrontdoorFirewallPolicyMatchConditionMatchVariable': MigrateEnum(
       name: 'FrontdoorFirewallPolicyMatchConditionMatchVariable',
       members: <String, String>{
         'Cookies': 'cookies',
-        'PostArgs': 'postargs',
-        'QueryString': 'querystring',
-        'RemoteAddr': 'remoteaddr',
-        'RequestBody': 'requestbody',
-        'RequestHeader': 'requestheader',
-        'RequestMethod': 'requestmethod',
-        'RequestUri': 'requesturi',
-        'SocketAddr': 'socketaddr',
+        'PostArgs': 'postArgs',
+        'QueryString': 'queryString',
+        'RemoteAddr': 'remoteAddr',
+        'RequestBody': 'requestBody',
+        'RequestHeader': 'requestHeader',
+        'RequestMethod': 'requestMethod',
+        'RequestUri': 'requestUri',
+        'SocketAddr': 'socketAddr',
       },
     ),
     'FrontdoorFirewallPolicyMatchConditionOperator': MigrateEnum(
       name: 'FrontdoorFirewallPolicyMatchConditionOperator',
       members: <String, String>{
         'Any': 'any',
-        'BeginsWith': 'beginswith',
+        'BeginsWith': 'beginsWith',
         'Contains': 'contains',
-        'EndsWith': 'endswith',
+        'EndsWith': 'endsWith',
         'Equal': 'equal',
-        'GeoMatch': 'geomatch',
-        'GreaterThan': 'greaterthan',
-        'GreaterThanOrEqual': 'greaterthanorequal',
+        'GeoMatch': 'geoMatch',
+        'GreaterThan': 'greaterThan',
+        'GreaterThanOrEqual': 'greaterThanOrEqual',
         'IPMatch': 'ipmatch',
-        'LessThan': 'lessthan',
-        'LessThanOrEqual': 'lessthanorequal',
-        'RegEx': 'regex',
+        'LessThan': 'lessThan',
+        'LessThanOrEqual': 'lessThanOrEqual',
+        'RegEx': 'regEx',
       },
     ),
     'FrontdoorFirewallPolicyMode': MigrateEnum(
@@ -243095,26 +243095,26 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'FrontdoorFirewallPolicyTransforms',
       members: <String, String>{
         'Lowercase': 'lowercase',
-        'RemoveNulls': 'removenulls',
+        'RemoveNulls': 'removeNulls',
         'Trim': 'trim',
-        'UrlDecode': 'urldecode',
-        'UrlEncode': 'urlencode',
+        'UrlDecode': 'urlDecode',
+        'UrlEncode': 'urlEncode',
         'Uppercase': 'uppercase',
       },
     ),
     'FrontdoorFirewallPolicyType': MigrateEnum(
       name: 'FrontdoorFirewallPolicyType',
       members: <String, String>{
-        'MatchRule': 'matchrule',
-        'RateLimitRule': 'ratelimitrule',
+        'MatchRule': 'matchRule',
+        'RateLimitRule': 'rateLimitRule',
       },
     ),
     'FrontdoorForwardingProtocol': MigrateEnum(
       name: 'FrontdoorForwardingProtocol',
       members: <String, String>{
-        'HttpOnly': 'httponly',
-        'HttpsOnly': 'httpsonly',
-        'MatchRequest': 'matchrequest',
+        'HttpOnly': 'httpOnly',
+        'HttpsOnly': 'httpsOnly',
+        'MatchRequest': 'matchRequest',
       },
     ),
     'FrontdoorProbeMethod': MigrateEnum(
@@ -243128,9 +243128,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'FrontdoorRedirectProtocol': MigrateEnum(
       name: 'FrontdoorRedirectProtocol',
       members: <String, String>{
-        'HttpOnly': 'httponly',
-        'HttpsOnly': 'httpsonly',
-        'MatchRequest': 'matchrequest',
+        'HttpOnly': 'httpOnly',
+        'HttpsOnly': 'httpsOnly',
+        'MatchRequest': 'matchRequest',
       },
     ),
     'FrontdoorRedirectType': MigrateEnum(
@@ -243138,8 +243138,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Found': 'found',
         'Moved': 'moved',
-        'PermanentRedirect': 'permanentredirect',
-        'TemporaryRedirect': 'temporaryredirect',
+        'PermanentRedirect': 'permanentRedirect',
+        'TemporaryRedirect': 'temporaryRedirect',
       },
     ),
     'FrontdoorRulesEngineHeaderActionType': MigrateEnum(
@@ -243155,43 +243155,43 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Any': 'any',
         'IPMatch': 'ipmatch',
-        'GeoMatch': 'geomatch',
+        'GeoMatch': 'geoMatch',
         'Equal': 'equal',
         'Contains': 'contains',
-        'LessThan': 'lessthan',
-        'GreaterThan': 'greaterthan',
-        'LessThanOrEqual': 'lessthanorequal',
-        'GreaterThanOrEqual': 'greaterthanorequal',
-        'BeginsWith': 'beginswith',
-        'EndsWith': 'endswith',
+        'LessThan': 'lessThan',
+        'GreaterThan': 'greaterThan',
+        'LessThanOrEqual': 'lessThanOrEqual',
+        'GreaterThanOrEqual': 'greaterThanOrEqual',
+        'BeginsWith': 'beginsWith',
+        'EndsWith': 'endsWith',
       },
     ),
     'FrontdoorRulesEngineTransform': MigrateEnum(
       name: 'FrontdoorRulesEngineTransform',
       members: <String, String>{
         'Lowercase': 'lowercase',
-        'RemoveNulls': 'removenulls',
+        'RemoveNulls': 'removeNulls',
         'Trim': 'trim',
         'Uppercase': 'uppercase',
-        'UrlDecode': 'urldecode',
-        'UrlEncode': 'urlencode',
+        'UrlDecode': 'urlDecode',
+        'UrlEncode': 'urlEncode',
       },
     ),
     'FrontdoorRulesEngineVariable': MigrateEnum(
       name: 'FrontdoorRulesEngineVariable',
       members: <String, String>{
-        'IsMobile': 'ismobile',
-        'RemoteAddr': 'remoteaddr',
-        'RequestMethod': 'requestmethod',
-        'QueryString': 'querystring',
-        'PostArgs': 'postargs',
-        'RequestUri': 'requesturi',
-        'RequestPath': 'requestpath',
-        'RequestFilename': 'requestfilename',
-        'RequestFilenameExtension': 'requestfilenameextension',
-        'RequestHeader': 'requestheader',
-        'RequestBody': 'requestbody',
-        'RequestScheme': 'requestscheme',
+        'IsMobile': 'isMobile',
+        'RemoteAddr': 'remoteAddr',
+        'RequestMethod': 'requestMethod',
+        'QueryString': 'queryString',
+        'PostArgs': 'postArgs',
+        'RequestUri': 'requestUri',
+        'RequestPath': 'requestPath',
+        'RequestFilename': 'requestFilename',
+        'RequestFilenameExtension': 'requestFilenameExtension',
+        'RequestHeader': 'requestHeader',
+        'RequestBody': 'requestBody',
+        'RequestScheme': 'requestScheme',
       },
     ),
     'FunctionAppConnectionClientType': MigrateEnum(
@@ -243205,24 +243205,24 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'ruby': 'ruby',
         'django': 'django',
         'nodejs': 'nodejs',
-        'springBoot': 'springboot',
+        'springBoot': 'springBoot',
       },
     ),
     'FunctionAppConnectionType': MigrateEnum(
       name: 'FunctionAppConnectionType',
       members: <String, String>{
         'secret': 'secret',
-        'servicePrincipalSecret': 'serviceprincipalsecret',
-        'servicePrincipalCertificate': 'serviceprincipalcertificate',
-        'systemAssignedIdentity': 'systemassignedidentity',
-        'userAssignedIdentity': 'userassignedidentity',
+        'servicePrincipalSecret': 'servicePrincipalSecret',
+        'servicePrincipalCertificate': 'servicePrincipalCertificate',
+        'systemAssignedIdentity': 'systemAssignedIdentity',
+        'userAssignedIdentity': 'userAssignedIdentity',
       },
     ),
     'FunctionAppConnectionVnetSolution': MigrateEnum(
       name: 'FunctionAppConnectionVnetSolution',
       members: <String, String>{
-        'privateLink': 'privatelink',
-        'serviceEndpoint': 'serviceendpoint',
+        'privateLink': 'privateLink',
+        'serviceEndpoint': 'serviceEndpoint',
       },
     ),
     'FunctionAppFlexConsumptionAction': MigrateEnum(
@@ -243233,25 +243233,25 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'FunctionAppFlexConsumptionClientCertificateMode',
       members: <String, String>{
         'Optional': 'optional',
-        'OptionalInteractiveUser': 'optionalinteractiveuser',
+        'OptionalInteractiveUser': 'optionalInteractiveUser',
         'Required': 'required',
       },
     ),
     'FunctionAppFlexConsumptionCookieExpirationConvention': MigrateEnum(
       name: 'FunctionAppFlexConsumptionCookieExpirationConvention',
       members: <String, String>{
-        'FixedTime': 'fixedtime',
-        'IdentityProviderDerived': 'identityproviderderived',
+        'FixedTime': 'fixedTime',
+        'IdentityProviderDerived': 'identityProviderDerived',
       },
     ),
     'FunctionAppFlexConsumptionDefaultProvider': MigrateEnum(
       name: 'FunctionAppFlexConsumptionDefaultProvider',
       members: <String, String>{
-        'AzureActiveDirectory': 'azureactivedirectory',
+        'AzureActiveDirectory': 'azureActiveDirectory',
         'Facebook': 'facebook',
         'Github': 'github',
         'Google': 'google',
-        'MicrosoftAccount': 'microsoftaccount',
+        'MicrosoftAccount': 'microsoftAccount',
         'Twitter': 'twitter',
       },
     ),
@@ -243259,7 +243259,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'FunctionAppFlexConsumptionForwardProxyConvention',
       members: <String, String>{
         'Custom': 'custom',
-        'NoProxy': 'noproxy',
+        'NoProxy': 'noProxy',
         'Standard': 'standard',
       },
     ),
@@ -243270,12 +243270,12 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'FunctionAppFlexConsumptionLoadBalancingMode': MigrateEnum(
       name: 'FunctionAppFlexConsumptionLoadBalancingMode',
       members: <String, String>{
-        'LeastRequests': 'leastrequests',
-        'WeightedRoundRobin': 'weightedroundrobin',
-        'LeastResponseTime': 'leastresponsetime',
-        'WeightedTotalTraffic': 'weightedtotaltraffic',
-        'RequestHash': 'requesthash',
-        'PerSiteRoundRobin': 'persiteroundrobin',
+        'LeastRequests': 'leastRequests',
+        'WeightedRoundRobin': 'weightedRoundRobin',
+        'LeastResponseTime': 'leastResponseTime',
+        'WeightedTotalTraffic': 'weightedTotalTraffic',
+        'RequestHash': 'requestHash',
+        'PerSiteRoundRobin': 'perSiteRoundRobin',
       },
     ),
     'FunctionAppFlexConsumptionManagedPipelineMode': MigrateEnum(
@@ -243329,36 +243329,36 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'FunctionAppFlexConsumptionStorageAuthenticationType': MigrateEnum(
       name: 'FunctionAppFlexConsumptionStorageAuthenticationType',
       members: <String, String>{
-        'StorageAccountConnectionString': 'storageaccountconnectionstring',
-        'SystemAssignedIdentity': 'systemassignedidentity',
-        'UserAssignedIdentity': 'userassignedidentity',
+        'StorageAccountConnectionString': 'storageAccountConnectionString',
+        'SystemAssignedIdentity': 'systemAssignedIdentity',
+        'UserAssignedIdentity': 'userAssignedIdentity',
       },
     ),
     'FunctionAppFlexConsumptionStorageContainerType': MigrateEnum(
       name: 'FunctionAppFlexConsumptionStorageContainerType',
-      members: <String, String>{'blobContainer': 'blobcontainer'},
+      members: <String, String>{'blobContainer': 'blobContainer'},
     ),
     'FunctionAppFlexConsumptionType': MigrateEnum(
       name: 'FunctionAppFlexConsumptionType',
       members: <String, String>{
-        'ApiHub': 'apihub',
+        'ApiHub': 'apiHub',
         'Custom': 'custom',
-        'DocDb': 'docdb',
-        'EventHub': 'eventhub',
-        'MySql': 'mysql',
-        'NotificationHub': 'notificationhub',
-        'PostgreSQL': 'postgresql',
-        'RedisCache': 'rediscache',
+        'DocDb': 'docDb',
+        'EventHub': 'eventHub',
+        'MySql': 'mySql',
+        'NotificationHub': 'notificationHub',
+        'PostgreSQL': 'postgreSql',
+        'RedisCache': 'redisCache',
         'SQLAzure': 'sqlazure',
         'SQLServer': 'sqlserver',
-        'ServiceBus': 'servicebus',
+        'ServiceBus': 'serviceBus',
       },
     ),
     'FunctionAppFlexConsumptionUnauthenticatedAction': MigrateEnum(
       name: 'FunctionAppFlexConsumptionUnauthenticatedAction',
       members: <String, String>{
-        'AllowAnonymous': 'allowanonymous',
-        'RedirectToLoginPage': 'redirecttologinpage',
+        'AllowAnonymous': 'allowAnonymous',
+        'RedirectToLoginPage': 'redirectToLoginPage',
         'Return401': 'return401',
         'Return403': 'return403',
       },
@@ -243366,8 +243366,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'FunctionAppFlexConsumptionUnauthenticatedClientAction': MigrateEnum(
       name: 'FunctionAppFlexConsumptionUnauthenticatedClientAction',
       members: <String, String>{
-        'AllowAnonymous': 'allowanonymous',
-        'RedirectToLoginPage': 'redirecttologinpage',
+        'AllowAnonymous': 'allowAnonymous',
+        'RedirectToLoginPage': 'redirectToLoginPage',
       },
     ),
     'FunctionAppFunctionLanguage': MigrateEnum(
@@ -243378,8 +243378,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Java': 'java',
         'Javascript': 'javascript',
         'Python': 'python',
-        'PowerShell': 'powershell',
-        'TypeScript': 'typescript',
+        'PowerShell': 'powerShell',
+        'TypeScript': 'typeScript',
       },
     ),
     'GalleryApplicationSupportedOsType': MigrateEnum(
@@ -243426,11 +243426,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'HdinsightHadoopClusterVmSize': MigrateEnum(
       name: 'HdinsightHadoopClusterVmSize',
       members: <String, String>{
-        'ExtraSmall': 'extrasmall',
+        'ExtraSmall': 'extraSmall',
         'Small': 'small',
         'Medium': 'medium',
         'Large': 'large',
-        'ExtraLarge': 'extralarge',
+        'ExtraLarge': 'extraLarge',
         'A5': 'a5',
         'A6': 'a6',
         'A7': 'a7',
@@ -243574,11 +243574,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'HdinsightHbaseClusterVmSize': MigrateEnum(
       name: 'HdinsightHbaseClusterVmSize',
       members: <String, String>{
-        'ExtraSmall': 'extrasmall',
+        'ExtraSmall': 'extraSmall',
         'Small': 'small',
         'Medium': 'medium',
         'Large': 'large',
-        'ExtraLarge': 'extralarge',
+        'ExtraLarge': 'extraLarge',
         'A5': 'a5',
         'A6': 'a6',
         'A7': 'a7',
@@ -243722,11 +243722,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'HdinsightInteractiveQueryClusterVmSize': MigrateEnum(
       name: 'HdinsightInteractiveQueryClusterVmSize',
       members: <String, String>{
-        'ExtraSmall': 'extrasmall',
+        'ExtraSmall': 'extraSmall',
         'Small': 'small',
         'Medium': 'medium',
         'Large': 'large',
-        'ExtraLarge': 'extralarge',
+        'ExtraLarge': 'extraLarge',
         'A5': 'a5',
         'A6': 'a6',
         'A7': 'a7',
@@ -243870,11 +243870,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'HdinsightKafkaClusterVmSize': MigrateEnum(
       name: 'HdinsightKafkaClusterVmSize',
       members: <String, String>{
-        'ExtraSmall': 'extrasmall',
+        'ExtraSmall': 'extraSmall',
         'Small': 'small',
         'Medium': 'medium',
         'Large': 'large',
-        'ExtraLarge': 'extralarge',
+        'ExtraLarge': 'extraLarge',
         'A5': 'a5',
         'A6': 'a6',
         'A7': 'a7',
@@ -244018,11 +244018,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'HdinsightSparkClusterVmSize': MigrateEnum(
       name: 'HdinsightSparkClusterVmSize',
       members: <String, String>{
-        'ExtraSmall': 'extrasmall',
+        'ExtraSmall': 'extraSmall',
         'Small': 'small',
         'Medium': 'medium',
         'Large': 'large',
-        'ExtraLarge': 'extralarge',
+        'ExtraLarge': 'extraLarge',
         'A5': 'a5',
         'A6': 'a6',
         'A7': 'a7',
@@ -244190,9 +244190,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'HorizondbClusterHighAvailabilityMode': MigrateEnum(
       name: 'HorizondbClusterHighAvailabilityMode',
       members: <String, String>{
-        'AnyZone': 'anyzone',
+        'AnyZone': 'anyZone',
         'Disabled': 'disabled',
-        'ZoneRedundant': 'zoneredundant',
+        'ZoneRedundant': 'zoneRedundant',
       },
     ),
     'HorizondbClusterPostgresqlVersion': MigrateEnum(
@@ -244211,8 +244211,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'ImageCaching',
       members: <String, String>{
         'None': 'none',
-        'ReadOnly': 'readonly',
-        'ReadWrite': 'readwrite',
+        'ReadOnly': 'readOnly',
+        'ReadWrite': 'readWrite',
       },
     ),
     'ImageHyperVGeneration': MigrateEnum(
@@ -244234,45 +244234,45 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'ImageStorageType',
       members: <String, String>{
         'Premium_LRS': 'premiumLrs',
-        'PremiumV2_LRS': 'premiumv2Lrs',
+        'PremiumV2_LRS': 'premiumV2Lrs',
         'Premium_ZRS': 'premiumZrs',
         'Standard_LRS': 'standardLrs',
-        'StandardSSD_LRS': 'standardssdLrs',
-        'StandardSSD_ZRS': 'standardssdZrs',
-        'UltraSSD_LRS': 'ultrassdLrs',
+        'StandardSSD_LRS': 'standardSsdLrs',
+        'StandardSSD_ZRS': 'standardSsdZrs',
+        'UltraSSD_LRS': 'ultraSsdLrs',
       },
     ),
     'IotSecurityDeviceGroupType': MigrateEnum(
       name: 'IotSecurityDeviceGroupType',
       members: <String, String>{
         'ActiveConnectionsNotInAllowedRange':
-            'activeconnectionsnotinallowedrange',
-        'AmqpC2DMessagesNotInAllowedRange': 'amqpc2dmessagesnotinallowedrange',
-        'MqttC2DMessagesNotInAllowedRange': 'mqttc2dmessagesnotinallowedrange',
-        'HttpC2DMessagesNotInAllowedRange': 'httpc2dmessagesnotinallowedrange',
+            'activeConnectionsNotInAllowedRange',
+        'AmqpC2DMessagesNotInAllowedRange': 'amqpC2dmessagesNotInAllowedRange',
+        'MqttC2DMessagesNotInAllowedRange': 'mqttC2dmessagesNotInAllowedRange',
+        'HttpC2DMessagesNotInAllowedRange': 'httpC2dmessagesNotInAllowedRange',
         'AmqpC2DRejectedMessagesNotInAllowedRange':
-            'amqpc2drejectedmessagesnotinallowedrange',
+            'amqpC2drejectedMessagesNotInAllowedRange',
         'MqttC2DRejectedMessagesNotInAllowedRange':
-            'mqttc2drejectedmessagesnotinallowedrange',
+            'mqttC2drejectedMessagesNotInAllowedRange',
         'HttpC2DRejectedMessagesNotInAllowedRange':
-            'httpc2drejectedmessagesnotinallowedrange',
-        'AmqpD2CMessagesNotInAllowedRange': 'amqpd2cmessagesnotinallowedrange',
-        'MqttD2CMessagesNotInAllowedRange': 'mqttd2cmessagesnotinallowedrange',
-        'HttpD2CMessagesNotInAllowedRange': 'httpd2cmessagesnotinallowedrange',
+            'httpC2drejectedMessagesNotInAllowedRange',
+        'AmqpD2CMessagesNotInAllowedRange': 'amqpD2cmessagesNotInAllowedRange',
+        'MqttD2CMessagesNotInAllowedRange': 'mqttD2cmessagesNotInAllowedRange',
+        'HttpD2CMessagesNotInAllowedRange': 'httpD2cmessagesNotInAllowedRange',
         'DirectMethodInvokesNotInAllowedRange':
-            'directmethodinvokesnotinallowedrange',
+            'directMethodInvokesNotInAllowedRange',
         'FailedLocalLoginsNotInAllowedRange':
-            'failedlocalloginsnotinallowedrange',
-        'FileUploadsNotInAllowedRange': 'fileuploadsnotinallowedrange',
-        'QueuePurgesNotInAllowedRange': 'queuepurgesnotinallowedrange',
-        'TwinUpdatesNotInAllowedRange': 'twinupdatesnotinallowedrange',
+            'failedLocalLoginsNotInAllowedRange',
+        'FileUploadsNotInAllowedRange': 'fileUploadsNotInAllowedRange',
+        'QueuePurgesNotInAllowedRange': 'queuePurgesNotInAllowedRange',
+        'TwinUpdatesNotInAllowedRange': 'twinUpdatesNotInAllowedRange',
         'UnauthorizedOperationsNotInAllowedRange':
-            'unauthorizedoperationsnotinallowedrange',
+            'unauthorizedOperationsNotInAllowedRange',
       },
     ),
     'IotSecuritySolutionEventsToExport': MigrateEnum(
       name: 'IotSecuritySolutionEventsToExport',
-      members: <String, String>{'RawEvents': 'rawevents'},
+      members: <String, String>{'RawEvents': 'rawEvents'},
     ),
     'IotcentralApplicationNetworkRuleSetDefaultAction': MigrateEnum(
       name: 'IotcentralApplicationNetworkRuleSetDefaultAction',
@@ -244289,7 +244289,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'IothubDpsAllocationPolicy': MigrateEnum(
       name: 'IothubDpsAllocationPolicy',
       members: <String, String>{
-        'GeoLatency': 'geolatency',
+        'GeoLatency': 'geoLatency',
         'Hashed': 'hashed',
         'Static': 'static',
       },
@@ -244302,20 +244302,20 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'IothubDpsTarget',
       members: <String, String>{
         'all': 'all',
-        'deviceApi': 'deviceapi',
-        'serviceApi': 'serviceapi',
+        'deviceApi': 'deviceApi',
+        'serviceApi': 'serviceApi',
       },
     ),
     'IothubFallbackRouteSource': MigrateEnum(
       name: 'IothubFallbackRouteSource',
       members: <String, String>{
-        'DeviceConnectionStateEvents': 'deviceconnectionstateevents',
-        'DeviceJobLifecycleEvents': 'devicejoblifecycleevents',
-        'DeviceLifecycleEvents': 'devicelifecycleevents',
-        'DeviceMessages': 'devicemessages',
-        'DigitalTwinChangeEvents': 'digitaltwinchangeevents',
+        'DeviceConnectionStateEvents': 'deviceConnectionStateEvents',
+        'DeviceJobLifecycleEvents': 'deviceJobLifecycleEvents',
+        'DeviceLifecycleEvents': 'deviceLifecycleEvents',
+        'DeviceMessages': 'deviceMessages',
+        'DigitalTwinChangeEvents': 'digitalTwinChangeEvents',
         'Invalid': 'invalid',
-        'TwinChangeEvents': 'twinchangeevents',
+        'TwinChangeEvents': 'twinChangeEvents',
       },
     ),
     'IothubMinTlsVersion': MigrateEnum(
@@ -244325,25 +244325,25 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'IothubRouteSource': MigrateEnum(
       name: 'IothubRouteSource',
       members: <String, String>{
-        'DeviceConnectionStateEvents': 'deviceconnectionstateevents',
-        'DeviceJobLifecycleEvents': 'devicejoblifecycleevents',
-        'DeviceLifecycleEvents': 'devicelifecycleevents',
-        'DeviceMessages': 'devicemessages',
-        'DigitalTwinChangeEvents': 'digitaltwinchangeevents',
+        'DeviceConnectionStateEvents': 'deviceConnectionStateEvents',
+        'DeviceJobLifecycleEvents': 'deviceJobLifecycleEvents',
+        'DeviceLifecycleEvents': 'deviceLifecycleEvents',
+        'DeviceMessages': 'deviceMessages',
+        'DigitalTwinChangeEvents': 'digitalTwinChangeEvents',
         'Invalid': 'invalid',
-        'TwinChangeEvents': 'twinchangeevents',
+        'TwinChangeEvents': 'twinChangeEvents',
       },
     ),
     'IothubSource': MigrateEnum(
       name: 'IothubSource',
       members: <String, String>{
-        'DeviceConnectionStateEvents': 'deviceconnectionstateevents',
-        'DeviceJobLifecycleEvents': 'devicejoblifecycleevents',
-        'DeviceLifecycleEvents': 'devicelifecycleevents',
-        'DeviceMessages': 'devicemessages',
-        'DigitalTwinChangeEvents': 'digitaltwinchangeevents',
+        'DeviceConnectionStateEvents': 'deviceConnectionStateEvents',
+        'DeviceJobLifecycleEvents': 'deviceJobLifecycleEvents',
+        'DeviceLifecycleEvents': 'deviceLifecycleEvents',
+        'DeviceMessages': 'deviceMessages',
+        'DigitalTwinChangeEvents': 'digitalTwinChangeEvents',
         'Invalid': 'invalid',
-        'TwinChangeEvents': 'twinchangeevents',
+        'TwinChangeEvents': 'twinChangeEvents',
       },
     ),
     'KeyVaultAccessPolicyCertificatePermissions': MigrateEnum(
@@ -244358,12 +244358,12 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Recover': 'recover',
         'Backup': 'backup',
         'Restore': 'restore',
-        'ManageContacts': 'managecontacts',
-        'ManageIssuers': 'manageissuers',
-        'GetIssuers': 'getissuers',
-        'ListIssuers': 'listissuers',
-        'SetIssuers': 'setissuers',
-        'DeleteIssuers': 'deleteissuers',
+        'ManageContacts': 'manageContacts',
+        'ManageIssuers': 'manageIssuers',
+        'GetIssuers': 'getIssuers',
+        'ListIssuers': 'listIssuers',
+        'SetIssuers': 'setIssuers',
+        'DeleteIssuers': 'deleteIssuers',
         'Purge': 'purge',
       },
     ),
@@ -244381,15 +244381,15 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Restore': 'restore',
         'Decrypt': 'decrypt',
         'Encrypt': 'encrypt',
-        'UnwrapKey': 'unwrapkey',
-        'WrapKey': 'wrapkey',
+        'UnwrapKey': 'unwrapKey',
+        'WrapKey': 'wrapKey',
         'Verify': 'verify',
         'Sign': 'sign',
         'Purge': 'purge',
         'Release': 'release',
         'Rotate': 'rotate',
-        'GetRotationPolicy': 'getrotationpolicy',
-        'SetRotationPolicy': 'setrotationpolicy',
+        'GetRotationPolicy': 'getRotationPolicy',
+        'SetRotationPolicy': 'setRotationPolicy',
       },
     ),
     'KeyVaultAccessPolicySecretPermissions': MigrateEnum(
@@ -244410,35 +244410,35 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Backup': 'backup',
         'Delete': 'delete',
-        'DeleteSAS': 'deletesas',
+        'DeleteSAS': 'deleteSas',
         'Get': 'get',
-        'GetSAS': 'getsas',
+        'GetSAS': 'getSas',
         'List': 'list',
-        'ListSAS': 'listsas',
+        'ListSAS': 'listSas',
         'Purge': 'purge',
         'Recover': 'recover',
-        'RegenerateKey': 'regeneratekey',
+        'RegenerateKey': 'regenerateKey',
         'Restore': 'restore',
         'Set': 'set',
-        'SetSAS': 'setsas',
+        'SetSAS': 'setSas',
         'Update': 'update',
       },
     ),
     'KeyVaultBypass': MigrateEnum(
       name: 'KeyVaultBypass',
       members: <String, String>{
-        'AzureServices': 'azureservices',
+        'AzureServices': 'azureServices',
         'None': 'none',
       },
     ),
     'KeyVaultCertificateIssuerProviderName': MigrateEnum(
       name: 'KeyVaultCertificateIssuerProviderName',
       members: <String, String>{
-        'DigiCert': 'digicert',
-        'GlobalSign': 'globalsign',
-        'OneCertV2-PrivateCA': 'onecertv2Privateca',
-        'OneCertV2-PublicCA': 'onecertv2Publicca',
-        'SslAdminV2': 'ssladminv2',
+        'DigiCert': 'digiCert',
+        'GlobalSign': 'globalSign',
+        'OneCertV2-PrivateCA': 'oneCertV2PrivateCa',
+        'OneCertV2-PublicCA': 'oneCertV2PublicCa',
+        'SslAdminV2': 'sslAdminV2',
       },
     ),
     'KeyVaultCertificateKeyType': MigrateEnum(
@@ -244470,9 +244470,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'decrypt': 'decrypt',
         'encrypt': 'encrypt',
         'sign': 'sign',
-        'unwrapKey': 'unwrapkey',
+        'unwrapKey': 'unwrapKey',
         'verify': 'verify',
-        'wrapKey': 'wrapkey',
+        'wrapKey': 'wrapKey',
       },
     ),
     'KeyVaultKeyType': MigrateEnum(
@@ -244487,7 +244487,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'KeyVaultManagedHardwareSecurityModuleBypass': MigrateEnum(
       name: 'KeyVaultManagedHardwareSecurityModuleBypass',
       members: <String, String>{
-        'AzureServices': 'azureservices',
+        'AzureServices': 'azureServices',
         'None': 'none',
       },
     ),
@@ -244510,9 +244510,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'decrypt': 'decrypt',
         'encrypt': 'encrypt',
         'sign': 'sign',
-        'unwrapKey': 'unwrapkey',
+        'unwrapKey': 'unwrapKey',
         'verify': 'verify',
-        'wrapKey': 'wrapkey',
+        'wrapKey': 'wrapKey',
         'import': 'import',
       },
     ),
@@ -244530,73 +244530,73 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
               'KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions',
           members: <String, String>{
             'Microsoft.KeyVault/managedHsm/keys/backup/action':
-                'microsoftKeyvaultManagedhsmKeysBackupAction',
+                'microsoftKeyVaultManagedHsmKeysBackupAction',
             'Microsoft.KeyVault/managedHsm/keys/create':
-                'microsoftKeyvaultManagedhsmKeysCreate',
+                'microsoftKeyVaultManagedHsmKeysCreate',
             'Microsoft.KeyVault/managedHsm/keys/decrypt/action':
-                'microsoftKeyvaultManagedhsmKeysDecryptAction',
+                'microsoftKeyVaultManagedHsmKeysDecryptAction',
             'Microsoft.KeyVault/managedHsm/keys/delete':
-                'microsoftKeyvaultManagedhsmKeysDelete',
+                'microsoftKeyVaultManagedHsmKeysDelete',
             'Microsoft.KeyVault/managedHsm/roleAssignments/delete/action':
-                'microsoftKeyvaultManagedhsmRoleassignmentsDeleteAction',
+                'microsoftKeyVaultManagedHsmRoleAssignmentsDeleteAction',
             'Microsoft.KeyVault/managedHsm/roleDefinitions/delete/action':
-                'microsoftKeyvaultManagedhsmRoledefinitionsDeleteAction',
+                'microsoftKeyVaultManagedHsmRoleDefinitionsDeleteAction',
             'Microsoft.KeyVault/managedHsm/securitydomain/download/action':
-                'microsoftKeyvaultManagedhsmSecuritydomainDownloadAction',
+                'microsoftKeyVaultManagedHsmSecuritydomainDownloadAction',
             'Microsoft.KeyVault/managedHsm/securitydomain/download/read':
-                'microsoftKeyvaultManagedhsmSecuritydomainDownloadRead',
+                'microsoftKeyVaultManagedHsmSecuritydomainDownloadRead',
             'Microsoft.KeyVault/managedHsm/keys/encrypt/action':
-                'microsoftKeyvaultManagedhsmKeysEncryptAction',
+                'microsoftKeyVaultManagedHsmKeysEncryptAction',
             'Microsoft.KeyVault/managedHsm/keys/export/action':
-                'microsoftKeyvaultManagedhsmKeysExportAction',
+                'microsoftKeyVaultManagedHsmKeysExportAction',
             'Microsoft.KeyVault/managedHsm/roleAssignments/read/action':
-                'microsoftKeyvaultManagedhsmRoleassignmentsReadAction',
+                'microsoftKeyVaultManagedHsmRoleAssignmentsReadAction',
             'Microsoft.KeyVault/managedHsm/keys/import/action':
-                'microsoftKeyvaultManagedhsmKeysImportAction',
+                'microsoftKeyVaultManagedHsmKeysImportAction',
             'Microsoft.KeyVault/managedHsm/keys/deletedKeys/delete':
-                'microsoftKeyvaultManagedhsmKeysDeletedkeysDelete',
+                'microsoftKeyVaultManagedHsmKeysDeletedKeysDelete',
             'Microsoft.KeyVault/managedHsm/rng/action':
-                'microsoftKeyvaultManagedhsmRngAction',
+                'microsoftKeyVaultManagedHsmRngAction',
             'Microsoft.KeyVault/managedHsm/keys/deletedKeys/read/action':
-                'microsoftKeyvaultManagedhsmKeysDeletedkeysReadAction',
+                'microsoftKeyVaultManagedHsmKeysDeletedKeysReadAction',
             'Microsoft.KeyVault/managedHsm/backup/status/action':
-                'microsoftKeyvaultManagedhsmBackupStatusAction',
+                'microsoftKeyVaultManagedHsmBackupStatusAction',
             'Microsoft.KeyVault/managedHsm/keys/read/action':
-                'microsoftKeyvaultManagedhsmKeysReadAction',
+                'microsoftKeyVaultManagedHsmKeysReadAction',
             'Microsoft.KeyVault/managedHsm/restore/status/action':
-                'microsoftKeyvaultManagedhsmRestoreStatusAction',
+                'microsoftKeyVaultManagedHsmRestoreStatusAction',
             'Microsoft.KeyVault/managedHsm/securitydomain/upload/read':
-                'microsoftKeyvaultManagedhsmSecuritydomainUploadRead',
+                'microsoftKeyVaultManagedHsmSecuritydomainUploadRead',
             'Microsoft.KeyVault/managedHsm/securitydomain/transferkey/read':
-                'microsoftKeyvaultManagedhsmSecuritydomainTransferkeyRead',
+                'microsoftKeyVaultManagedHsmSecuritydomainTransferkeyRead',
             'Microsoft.KeyVault/managedHsm/roleDefinitions/read/action':
-                'microsoftKeyvaultManagedhsmRoledefinitionsReadAction',
+                'microsoftKeyVaultManagedHsmRoleDefinitionsReadAction',
             'Microsoft.KeyVault/managedHsm/keys/deletedKeys/recover/action':
-                'microsoftKeyvaultManagedhsmKeysDeletedkeysRecoverAction',
+                'microsoftKeyVaultManagedHsmKeysDeletedKeysRecoverAction',
             'Microsoft.KeyVault/managedHsm/keys/release/action':
-                'microsoftKeyvaultManagedhsmKeysReleaseAction',
+                'microsoftKeyVaultManagedHsmKeysReleaseAction',
             'Microsoft.KeyVault/managedHsm/keys/restore/action':
-                'microsoftKeyvaultManagedhsmKeysRestoreAction',
+                'microsoftKeyVaultManagedHsmKeysRestoreAction',
             'Microsoft.KeyVault/managedHsm/keys/sign/action':
-                'microsoftKeyvaultManagedhsmKeysSignAction',
+                'microsoftKeyVaultManagedHsmKeysSignAction',
             'Microsoft.KeyVault/managedHsm/backup/start/action':
-                'microsoftKeyvaultManagedhsmBackupStartAction',
+                'microsoftKeyVaultManagedHsmBackupStartAction',
             'Microsoft.KeyVault/managedHsm/restore/start/action':
-                'microsoftKeyvaultManagedhsmRestoreStartAction',
+                'microsoftKeyVaultManagedHsmRestoreStartAction',
             'Microsoft.KeyVault/managedHsm/keys/unwrap/action':
-                'microsoftKeyvaultManagedhsmKeysUnwrapAction',
+                'microsoftKeyVaultManagedHsmKeysUnwrapAction',
             'Microsoft.KeyVault/managedHsm/securitydomain/upload/action':
-                'microsoftKeyvaultManagedhsmSecuritydomainUploadAction',
+                'microsoftKeyVaultManagedHsmSecuritydomainUploadAction',
             'Microsoft.KeyVault/managedHsm/keys/verify/action':
-                'microsoftKeyvaultManagedhsmKeysVerifyAction',
+                'microsoftKeyVaultManagedHsmKeysVerifyAction',
             'Microsoft.KeyVault/managedHsm/keys/wrap/action':
-                'microsoftKeyvaultManagedhsmKeysWrapAction',
+                'microsoftKeyVaultManagedHsmKeysWrapAction',
             'Microsoft.KeyVault/managedHsm/keys/write/action':
-                'microsoftKeyvaultManagedhsmKeysWriteAction',
+                'microsoftKeyVaultManagedHsmKeysWriteAction',
             'Microsoft.KeyVault/managedHsm/roleAssignments/write/action':
-                'microsoftKeyvaultManagedhsmRoleassignmentsWriteAction',
+                'microsoftKeyVaultManagedHsmRoleAssignmentsWriteAction',
             'Microsoft.KeyVault/managedHsm/roleDefinitions/write/action':
-                'microsoftKeyvaultManagedhsmRoledefinitionsWriteAction',
+                'microsoftKeyVaultManagedHsmRoleDefinitionsWriteAction',
           },
         ),
     'KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions':
@@ -244605,73 +244605,73 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
               'KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions',
           members: <String, String>{
             'Microsoft.KeyVault/managedHsm/keys/backup/action':
-                'microsoftKeyvaultManagedhsmKeysBackupAction',
+                'microsoftKeyVaultManagedHsmKeysBackupAction',
             'Microsoft.KeyVault/managedHsm/keys/create':
-                'microsoftKeyvaultManagedhsmKeysCreate',
+                'microsoftKeyVaultManagedHsmKeysCreate',
             'Microsoft.KeyVault/managedHsm/keys/decrypt/action':
-                'microsoftKeyvaultManagedhsmKeysDecryptAction',
+                'microsoftKeyVaultManagedHsmKeysDecryptAction',
             'Microsoft.KeyVault/managedHsm/keys/delete':
-                'microsoftKeyvaultManagedhsmKeysDelete',
+                'microsoftKeyVaultManagedHsmKeysDelete',
             'Microsoft.KeyVault/managedHsm/roleAssignments/delete/action':
-                'microsoftKeyvaultManagedhsmRoleassignmentsDeleteAction',
+                'microsoftKeyVaultManagedHsmRoleAssignmentsDeleteAction',
             'Microsoft.KeyVault/managedHsm/roleDefinitions/delete/action':
-                'microsoftKeyvaultManagedhsmRoledefinitionsDeleteAction',
+                'microsoftKeyVaultManagedHsmRoleDefinitionsDeleteAction',
             'Microsoft.KeyVault/managedHsm/securitydomain/download/action':
-                'microsoftKeyvaultManagedhsmSecuritydomainDownloadAction',
+                'microsoftKeyVaultManagedHsmSecuritydomainDownloadAction',
             'Microsoft.KeyVault/managedHsm/securitydomain/download/read':
-                'microsoftKeyvaultManagedhsmSecuritydomainDownloadRead',
+                'microsoftKeyVaultManagedHsmSecuritydomainDownloadRead',
             'Microsoft.KeyVault/managedHsm/keys/encrypt/action':
-                'microsoftKeyvaultManagedhsmKeysEncryptAction',
+                'microsoftKeyVaultManagedHsmKeysEncryptAction',
             'Microsoft.KeyVault/managedHsm/keys/export/action':
-                'microsoftKeyvaultManagedhsmKeysExportAction',
+                'microsoftKeyVaultManagedHsmKeysExportAction',
             'Microsoft.KeyVault/managedHsm/roleAssignments/read/action':
-                'microsoftKeyvaultManagedhsmRoleassignmentsReadAction',
+                'microsoftKeyVaultManagedHsmRoleAssignmentsReadAction',
             'Microsoft.KeyVault/managedHsm/keys/import/action':
-                'microsoftKeyvaultManagedhsmKeysImportAction',
+                'microsoftKeyVaultManagedHsmKeysImportAction',
             'Microsoft.KeyVault/managedHsm/keys/deletedKeys/delete':
-                'microsoftKeyvaultManagedhsmKeysDeletedkeysDelete',
+                'microsoftKeyVaultManagedHsmKeysDeletedKeysDelete',
             'Microsoft.KeyVault/managedHsm/rng/action':
-                'microsoftKeyvaultManagedhsmRngAction',
+                'microsoftKeyVaultManagedHsmRngAction',
             'Microsoft.KeyVault/managedHsm/keys/deletedKeys/read/action':
-                'microsoftKeyvaultManagedhsmKeysDeletedkeysReadAction',
+                'microsoftKeyVaultManagedHsmKeysDeletedKeysReadAction',
             'Microsoft.KeyVault/managedHsm/backup/status/action':
-                'microsoftKeyvaultManagedhsmBackupStatusAction',
+                'microsoftKeyVaultManagedHsmBackupStatusAction',
             'Microsoft.KeyVault/managedHsm/keys/read/action':
-                'microsoftKeyvaultManagedhsmKeysReadAction',
+                'microsoftKeyVaultManagedHsmKeysReadAction',
             'Microsoft.KeyVault/managedHsm/restore/status/action':
-                'microsoftKeyvaultManagedhsmRestoreStatusAction',
+                'microsoftKeyVaultManagedHsmRestoreStatusAction',
             'Microsoft.KeyVault/managedHsm/securitydomain/upload/read':
-                'microsoftKeyvaultManagedhsmSecuritydomainUploadRead',
+                'microsoftKeyVaultManagedHsmSecuritydomainUploadRead',
             'Microsoft.KeyVault/managedHsm/securitydomain/transferkey/read':
-                'microsoftKeyvaultManagedhsmSecuritydomainTransferkeyRead',
+                'microsoftKeyVaultManagedHsmSecuritydomainTransferkeyRead',
             'Microsoft.KeyVault/managedHsm/roleDefinitions/read/action':
-                'microsoftKeyvaultManagedhsmRoledefinitionsReadAction',
+                'microsoftKeyVaultManagedHsmRoleDefinitionsReadAction',
             'Microsoft.KeyVault/managedHsm/keys/deletedKeys/recover/action':
-                'microsoftKeyvaultManagedhsmKeysDeletedkeysRecoverAction',
+                'microsoftKeyVaultManagedHsmKeysDeletedKeysRecoverAction',
             'Microsoft.KeyVault/managedHsm/keys/release/action':
-                'microsoftKeyvaultManagedhsmKeysReleaseAction',
+                'microsoftKeyVaultManagedHsmKeysReleaseAction',
             'Microsoft.KeyVault/managedHsm/keys/restore/action':
-                'microsoftKeyvaultManagedhsmKeysRestoreAction',
+                'microsoftKeyVaultManagedHsmKeysRestoreAction',
             'Microsoft.KeyVault/managedHsm/keys/sign/action':
-                'microsoftKeyvaultManagedhsmKeysSignAction',
+                'microsoftKeyVaultManagedHsmKeysSignAction',
             'Microsoft.KeyVault/managedHsm/backup/start/action':
-                'microsoftKeyvaultManagedhsmBackupStartAction',
+                'microsoftKeyVaultManagedHsmBackupStartAction',
             'Microsoft.KeyVault/managedHsm/restore/start/action':
-                'microsoftKeyvaultManagedhsmRestoreStartAction',
+                'microsoftKeyVaultManagedHsmRestoreStartAction',
             'Microsoft.KeyVault/managedHsm/keys/unwrap/action':
-                'microsoftKeyvaultManagedhsmKeysUnwrapAction',
+                'microsoftKeyVaultManagedHsmKeysUnwrapAction',
             'Microsoft.KeyVault/managedHsm/securitydomain/upload/action':
-                'microsoftKeyvaultManagedhsmSecuritydomainUploadAction',
+                'microsoftKeyVaultManagedHsmSecuritydomainUploadAction',
             'Microsoft.KeyVault/managedHsm/keys/verify/action':
-                'microsoftKeyvaultManagedhsmKeysVerifyAction',
+                'microsoftKeyVaultManagedHsmKeysVerifyAction',
             'Microsoft.KeyVault/managedHsm/keys/wrap/action':
-                'microsoftKeyvaultManagedhsmKeysWrapAction',
+                'microsoftKeyVaultManagedHsmKeysWrapAction',
             'Microsoft.KeyVault/managedHsm/keys/write/action':
-                'microsoftKeyvaultManagedhsmKeysWriteAction',
+                'microsoftKeyVaultManagedHsmKeysWriteAction',
             'Microsoft.KeyVault/managedHsm/roleAssignments/write/action':
-                'microsoftKeyvaultManagedhsmRoleassignmentsWriteAction',
+                'microsoftKeyVaultManagedHsmRoleAssignmentsWriteAction',
             'Microsoft.KeyVault/managedHsm/roleDefinitions/write/action':
-                'microsoftKeyvaultManagedhsmRoledefinitionsWriteAction',
+                'microsoftKeyVaultManagedHsmRoleDefinitionsWriteAction',
           },
         ),
     'KeyVaultManagedHardwareSecurityModuleSkuName': MigrateEnum(
@@ -244693,7 +244693,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'KubernetesAutomaticClusterDefaultNginxController': MigrateEnum(
       name: 'KubernetesAutomaticClusterDefaultNginxController',
       members: <String, String>{
-        'AnnotationControlled': 'annotationcontrolled',
+        'AnnotationControlled': 'annotationControlled',
         'Internal': 'internal',
         'External': 'external',
       },
@@ -244702,7 +244702,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'KubernetesAutomaticClusterProxyRedirectMechanism',
       members: <String, String>{
         'CNIChaining': 'cnichaining',
-        'InitContainers': 'initcontainers',
+        'InitContainers': 'initContainers',
       },
     ),
     'KubernetesClusterArtifactSource': MigrateEnum(
@@ -244721,8 +244721,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'KubernetesClusterBackendPoolType': MigrateEnum(
       name: 'KubernetesClusterBackendPoolType',
       members: <String, String>{
-        'NodeIP': 'nodeip',
-        'NodeIPConfiguration': 'nodeipconfiguration',
+        'NodeIP': 'nodeIp',
+        'NodeIPConfiguration': 'nodeIpconfiguration',
       },
     ),
     'KubernetesClusterDay': MigrateEnum(
@@ -244752,7 +244752,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'KubernetesClusterDefaultNginxController': MigrateEnum(
       name: 'KubernetesClusterDefaultNginxController',
       members: <String, String>{
-        'AnnotationControlled': 'annotationcontrolled',
+        'AnnotationControlled': 'annotationControlled',
         'External': 'external',
         'Internal': 'internal',
         'None': 'none',
@@ -244805,16 +244805,16 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Daily': 'daily',
         'Weekly': 'weekly',
-        'RelativeMonthly': 'relativemonthly',
-        'AbsoluteMonthly': 'absolutemonthly',
+        'RelativeMonthly': 'relativeMonthly',
+        'AbsoluteMonthly': 'absoluteMonthly',
       },
     ),
     'KubernetesClusterMaintenanceWindowNodeOsFrequency': MigrateEnum(
       name: 'KubernetesClusterMaintenanceWindowNodeOsFrequency',
       members: <String, String>{
         'Weekly': 'weekly',
-        'RelativeMonthly': 'relativemonthly',
-        'AbsoluteMonthly': 'absolutemonthly',
+        'RelativeMonthly': 'relativeMonthly',
+        'AbsoluteMonthly': 'absoluteMonthly',
         'Daily': 'daily',
       },
     ),
@@ -244852,9 +244852,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'KubernetesClusterNodeOsUpgradeChannel': MigrateEnum(
       name: 'KubernetesClusterNodeOsUpgradeChannel',
       members: <String, String>{
-        'NodeImage': 'nodeimage',
+        'NodeImage': 'nodeImage',
         'None': 'none',
-        'SecurityPatch': 'securitypatch',
+        'SecurityPatch': 'securityPatch',
         'Unmanaged': 'unmanaged',
       },
     ),
@@ -244895,8 +244895,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'KubernetesClusterNodePoolOsSku': MigrateEnum(
       name: 'KubernetesClusterNodePoolOsSku',
       members: <String, String>{
-        'AzureLinux': 'azurelinux',
-        'AzureLinux3': 'azurelinux3',
+        'AzureLinux': 'azureLinux',
+        'AzureLinux3': 'azureLinux3',
         'Ubuntu': 'ubuntu',
         'Ubuntu2204': 'ubuntu2204',
         'Ubuntu2404': 'ubuntu2404',
@@ -244955,9 +244955,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'KubernetesClusterNodePoolWorkloadRuntime': MigrateEnum(
       name: 'KubernetesClusterNodePoolWorkloadRuntime',
       members: <String, String>{
-        'KataVmIsolation': 'katavmisolation',
+        'KataVmIsolation': 'kataVmIsolation',
         'OCIContainer': 'ocicontainer',
-        'WasmWasi': 'wasmwasi',
+        'WasmWasi': 'wasmWasi',
       },
     ),
     'KubernetesClusterNodeProvisioningProfileMode': MigrateEnum(
@@ -244967,11 +244967,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'KubernetesClusterOutboundType': MigrateEnum(
       name: 'KubernetesClusterOutboundType',
       members: <String, String>{
-        'loadBalancer': 'loadbalancer',
-        'managedNATGateway': 'managednatgateway',
+        'loadBalancer': 'loadBalancer',
+        'managedNATGateway': 'managedNatgateway',
         'none': 'none',
-        'userAssignedNATGateway': 'userassignednatgateway',
-        'userDefinedRouting': 'userdefinedrouting',
+        'userAssignedNATGateway': 'userAssignedNatgateway',
+        'userDefinedRouting': 'userDefinedRouting',
       },
     ),
     'KubernetesClusterServiceMeshProfileMode': MigrateEnum(
@@ -244989,8 +244989,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'KubernetesClusterSupportPlan': MigrateEnum(
       name: 'KubernetesClusterSupportPlan',
       members: <String, String>{
-        'AKSLongTermSupport': 'akslongtermsupport',
-        'KubernetesOfficial': 'kubernetesofficial',
+        'AKSLongTermSupport': 'akslongTermSupport',
+        'KubernetesOfficial': 'kubernetesOfficial',
       },
     ),
     'KubernetesClusterWeekIndex': MigrateEnum(
@@ -245011,19 +245011,19 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'KubernetesFleetUpdateRunUpgradeType',
       members: <String, String>{
         'Full': 'full',
-        'NodeImageOnly': 'nodeimageonly',
+        'NodeImageOnly': 'nodeImageOnly',
       },
     ),
     'KubernetesFluxConfigurationKind': MigrateEnum(
       name: 'KubernetesFluxConfigurationKind',
-      members: <String, String>{'ConfigMap': 'configmap', 'Secret': 'secret'},
+      members: <String, String>{'ConfigMap': 'configMap', 'Secret': 'secret'},
     ),
     'KubernetesFluxConfigurationProvider': MigrateEnum(
       name: 'KubernetesFluxConfigurationProvider',
       members: <String, String>{
         'Azure': 'azure',
         'Generic': 'generic',
-        'GitHub': 'github',
+        'GitHub': 'gitHub',
       },
     ),
     'KubernetesFluxConfigurationReferenceType': MigrateEnum(
@@ -245052,7 +245052,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'KustoClusterImage': MigrateEnum(
       name: 'KustoClusterImage',
       members: <String, String>{
-        'PythonCustomImage': 'pythoncustomimage',
+        'PythonCustomImage': 'pythonCustomImage',
         'Python3_11_7': 'python3117',
         'Python3_11_7_DL': 'python3117Dl',
         'Python3_10_8': 'python3108',
@@ -245072,14 +245072,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'KustoClusterPrincipalAssignmentRole': MigrateEnum(
       name: 'KustoClusterPrincipalAssignmentRole',
       members: <String, String>{
-        'AllDatabasesAdmin': 'alldatabasesadmin',
-        'AllDatabasesMonitor': 'alldatabasesmonitor',
-        'AllDatabasesViewer': 'alldatabasesviewer',
+        'AllDatabasesAdmin': 'allDatabasesAdmin',
+        'AllDatabasesMonitor': 'allDatabasesMonitor',
+        'AllDatabasesViewer': 'allDatabasesViewer',
       },
     ),
     'KustoClusterPublicIpType': MigrateEnum(
       name: 'KustoClusterPublicIpType',
-      members: <String, String>{'DualStack': 'dualstack', 'IPv4': 'ipv4'},
+      members: <String, String>{'DualStack': 'dualStack', 'IPv4': 'ipv4'},
     ),
     'KustoClusterSkuName': MigrateEnum(
       name: 'KustoClusterSkuName',
@@ -245160,7 +245160,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Admin': 'admin',
         'Ingestor': 'ingestor',
         'Monitor': 'monitor',
-        'UnrestrictedViewer': 'unrestrictedviewer',
+        'UnrestrictedViewer': 'unrestrictedViewer',
         'User': 'user',
         'Viewer': 'viewer',
       },
@@ -245168,8 +245168,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'KustoEventgridDataConnectionBlobStorageEventType': MigrateEnum(
       name: 'KustoEventgridDataConnectionBlobStorageEventType',
       members: <String, String>{
-        'Microsoft.Storage.BlobCreated': 'microsoftStorageBlobcreated',
-        'Microsoft.Storage.BlobRenamed': 'microsoftStorageBlobrenamed',
+        'Microsoft.Storage.BlobCreated': 'microsoftStorageBlobCreated',
+        'Microsoft.Storage.BlobRenamed': 'microsoftStorageBlobRenamed',
       },
     ),
     'KustoEventgridDataConnectionDataFormat': MigrateEnum(
@@ -245259,9 +245259,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'KustoScriptPrincipalPermissionsAction',
       members: <String, String>{
         'RemovePermissionOnScriptCompletion':
-            'removepermissiononscriptcompletion',
+            'removePermissionOnScriptCompletion',
         'RetainPermissionOnScriptCompletion':
-            'retainpermissiononscriptcompletion',
+            'retainPermissionOnScriptCompletion',
       },
     ),
     'LbBackendAddressPoolProtocol': MigrateEnum(
@@ -245307,8 +245307,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'LbProbeNoHealthyBackendsBehavior': MigrateEnum(
       name: 'LbProbeNoHealthyBackendsBehavior',
       members: <String, String>{
-        'AllProbedDown': 'allprobeddown',
-        'AllProbedUp': 'allprobedup',
+        'AllProbedDown': 'allProbedDown',
+        'AllProbedUp': 'allProbedUp',
       },
     ),
     'LbProbeProtocol': MigrateEnum(
@@ -245343,41 +245343,41 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'LinuxFunctionAppClientCertificateMode',
       members: <String, String>{
         'Optional': 'optional',
-        'OptionalInteractiveUser': 'optionalinteractiveuser',
+        'OptionalInteractiveUser': 'optionalInteractiveUser',
         'Required': 'required',
       },
     ),
     'LinuxFunctionAppConnectionStringType': MigrateEnum(
       name: 'LinuxFunctionAppConnectionStringType',
       members: <String, String>{
-        'ApiHub': 'apihub',
+        'ApiHub': 'apiHub',
         'Custom': 'custom',
-        'DocDb': 'docdb',
-        'EventHub': 'eventhub',
-        'MySql': 'mysql',
-        'NotificationHub': 'notificationhub',
-        'PostgreSQL': 'postgresql',
-        'RedisCache': 'rediscache',
+        'DocDb': 'docDb',
+        'EventHub': 'eventHub',
+        'MySql': 'mySql',
+        'NotificationHub': 'notificationHub',
+        'PostgreSQL': 'postgreSql',
+        'RedisCache': 'redisCache',
         'SQLAzure': 'sqlazure',
         'SQLServer': 'sqlserver',
-        'ServiceBus': 'servicebus',
+        'ServiceBus': 'serviceBus',
       },
     ),
     'LinuxFunctionAppCookieExpirationConvention': MigrateEnum(
       name: 'LinuxFunctionAppCookieExpirationConvention',
       members: <String, String>{
-        'FixedTime': 'fixedtime',
-        'IdentityProviderDerived': 'identityproviderderived',
+        'FixedTime': 'fixedTime',
+        'IdentityProviderDerived': 'identityProviderDerived',
       },
     ),
     'LinuxFunctionAppDefaultProvider': MigrateEnum(
       name: 'LinuxFunctionAppDefaultProvider',
       members: <String, String>{
-        'AzureActiveDirectory': 'azureactivedirectory',
+        'AzureActiveDirectory': 'azureActiveDirectory',
         'Facebook': 'facebook',
         'Github': 'github',
         'Google': 'google',
-        'MicrosoftAccount': 'microsoftaccount',
+        'MicrosoftAccount': 'microsoftAccount',
         'Twitter': 'twitter',
       },
     ),
@@ -245397,7 +245397,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'LinuxFunctionAppForwardProxyConvention',
       members: <String, String>{
         'Custom': 'custom',
-        'NoProxy': 'noproxy',
+        'NoProxy': 'noProxy',
         'Standard': 'standard',
       },
     ),
@@ -245408,9 +245408,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'LinuxFunctionAppFtpsState': MigrateEnum(
       name: 'LinuxFunctionAppFtpsState',
       members: <String, String>{
-        'AllAllowed': 'allallowed',
+        'AllAllowed': 'allAllowed',
         'Disabled': 'disabled',
-        'FtpsOnly': 'ftpsonly',
+        'FtpsOnly': 'ftpsOnly',
       },
     ),
     'LinuxFunctionAppIpRestrictionDefaultAction': MigrateEnum(
@@ -245430,12 +245430,12 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'LinuxFunctionAppLoadBalancingMode': MigrateEnum(
       name: 'LinuxFunctionAppLoadBalancingMode',
       members: <String, String>{
-        'LeastRequests': 'leastrequests',
-        'WeightedRoundRobin': 'weightedroundrobin',
-        'LeastResponseTime': 'leastresponsetime',
-        'WeightedTotalTraffic': 'weightedtotaltraffic',
-        'RequestHash': 'requesthash',
-        'PerSiteRoundRobin': 'persiteroundrobin',
+        'LeastRequests': 'leastRequests',
+        'WeightedRoundRobin': 'weightedRoundRobin',
+        'LeastResponseTime': 'leastResponseTime',
+        'WeightedTotalTraffic': 'weightedTotalTraffic',
+        'RequestHash': 'requestHash',
+        'PerSiteRoundRobin': 'perSiteRoundRobin',
       },
     ),
     'LinuxFunctionAppManagedPipelineMode': MigrateEnum(
@@ -245542,41 +245542,41 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'LinuxFunctionAppSlotClientCertificateMode',
       members: <String, String>{
         'Optional': 'optional',
-        'OptionalInteractiveUser': 'optionalinteractiveuser',
+        'OptionalInteractiveUser': 'optionalInteractiveUser',
         'Required': 'required',
       },
     ),
     'LinuxFunctionAppSlotConnectionStringType': MigrateEnum(
       name: 'LinuxFunctionAppSlotConnectionStringType',
       members: <String, String>{
-        'ApiHub': 'apihub',
+        'ApiHub': 'apiHub',
         'Custom': 'custom',
-        'DocDb': 'docdb',
-        'EventHub': 'eventhub',
-        'MySql': 'mysql',
-        'NotificationHub': 'notificationhub',
-        'PostgreSQL': 'postgresql',
-        'RedisCache': 'rediscache',
+        'DocDb': 'docDb',
+        'EventHub': 'eventHub',
+        'MySql': 'mySql',
+        'NotificationHub': 'notificationHub',
+        'PostgreSQL': 'postgreSql',
+        'RedisCache': 'redisCache',
         'SQLAzure': 'sqlazure',
         'SQLServer': 'sqlserver',
-        'ServiceBus': 'servicebus',
+        'ServiceBus': 'serviceBus',
       },
     ),
     'LinuxFunctionAppSlotCookieExpirationConvention': MigrateEnum(
       name: 'LinuxFunctionAppSlotCookieExpirationConvention',
       members: <String, String>{
-        'FixedTime': 'fixedtime',
-        'IdentityProviderDerived': 'identityproviderderived',
+        'FixedTime': 'fixedTime',
+        'IdentityProviderDerived': 'identityProviderDerived',
       },
     ),
     'LinuxFunctionAppSlotDefaultProvider': MigrateEnum(
       name: 'LinuxFunctionAppSlotDefaultProvider',
       members: <String, String>{
-        'AzureActiveDirectory': 'azureactivedirectory',
+        'AzureActiveDirectory': 'azureActiveDirectory',
         'Facebook': 'facebook',
         'Github': 'github',
         'Google': 'google',
-        'MicrosoftAccount': 'microsoftaccount',
+        'MicrosoftAccount': 'microsoftAccount',
         'Twitter': 'twitter',
       },
     ),
@@ -245596,7 +245596,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'LinuxFunctionAppSlotForwardProxyConvention',
       members: <String, String>{
         'Custom': 'custom',
-        'NoProxy': 'noproxy',
+        'NoProxy': 'noProxy',
         'Standard': 'standard',
       },
     ),
@@ -245607,9 +245607,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'LinuxFunctionAppSlotFtpsState': MigrateEnum(
       name: 'LinuxFunctionAppSlotFtpsState',
       members: <String, String>{
-        'AllAllowed': 'allallowed',
+        'AllAllowed': 'allAllowed',
         'Disabled': 'disabled',
-        'FtpsOnly': 'ftpsonly',
+        'FtpsOnly': 'ftpsOnly',
       },
     ),
     'LinuxFunctionAppSlotIpRestrictionDefaultAction': MigrateEnum(
@@ -245629,12 +245629,12 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'LinuxFunctionAppSlotLoadBalancingMode': MigrateEnum(
       name: 'LinuxFunctionAppSlotLoadBalancingMode',
       members: <String, String>{
-        'LeastRequests': 'leastrequests',
-        'WeightedRoundRobin': 'weightedroundrobin',
-        'LeastResponseTime': 'leastresponsetime',
-        'WeightedTotalTraffic': 'weightedtotaltraffic',
-        'RequestHash': 'requesthash',
-        'PerSiteRoundRobin': 'persiteroundrobin',
+        'LeastRequests': 'leastRequests',
+        'WeightedRoundRobin': 'weightedRoundRobin',
+        'LeastResponseTime': 'leastResponseTime',
+        'WeightedTotalTraffic': 'weightedTotalTraffic',
+        'RequestHash': 'requestHash',
+        'PerSiteRoundRobin': 'perSiteRoundRobin',
       },
     ),
     'LinuxFunctionAppSlotManagedPipelineMode': MigrateEnum(
@@ -245736,15 +245736,15 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'LinuxFunctionAppSlotStorageAccountType': MigrateEnum(
       name: 'LinuxFunctionAppSlotStorageAccountType',
       members: <String, String>{
-        'AzureBlob': 'azureblob',
-        'AzureFiles': 'azurefiles',
+        'AzureBlob': 'azureBlob',
+        'AzureFiles': 'azureFiles',
       },
     ),
     'LinuxFunctionAppSlotUnauthenticatedAction': MigrateEnum(
       name: 'LinuxFunctionAppSlotUnauthenticatedAction',
       members: <String, String>{
-        'AllowAnonymous': 'allowanonymous',
-        'RedirectToLoginPage': 'redirecttologinpage',
+        'AllowAnonymous': 'allowAnonymous',
+        'RedirectToLoginPage': 'redirectToLoginPage',
         'Return401': 'return401',
         'Return403': 'return403',
       },
@@ -245752,22 +245752,22 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'LinuxFunctionAppSlotUnauthenticatedClientAction': MigrateEnum(
       name: 'LinuxFunctionAppSlotUnauthenticatedClientAction',
       members: <String, String>{
-        'AllowAnonymous': 'allowanonymous',
-        'RedirectToLoginPage': 'redirecttologinpage',
+        'AllowAnonymous': 'allowAnonymous',
+        'RedirectToLoginPage': 'redirectToLoginPage',
       },
     ),
     'LinuxFunctionAppStorageAccountType': MigrateEnum(
       name: 'LinuxFunctionAppStorageAccountType',
       members: <String, String>{
-        'AzureBlob': 'azureblob',
-        'AzureFiles': 'azurefiles',
+        'AzureBlob': 'azureBlob',
+        'AzureFiles': 'azureFiles',
       },
     ),
     'LinuxFunctionAppUnauthenticatedAction': MigrateEnum(
       name: 'LinuxFunctionAppUnauthenticatedAction',
       members: <String, String>{
-        'AllowAnonymous': 'allowanonymous',
-        'RedirectToLoginPage': 'redirecttologinpage',
+        'AllowAnonymous': 'allowAnonymous',
+        'RedirectToLoginPage': 'redirectToLoginPage',
         'Return401': 'return401',
         'Return403': 'return403',
       },
@@ -245775,16 +245775,16 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'LinuxFunctionAppUnauthenticatedClientAction': MigrateEnum(
       name: 'LinuxFunctionAppUnauthenticatedClientAction',
       members: <String, String>{
-        'AllowAnonymous': 'allowanonymous',
-        'RedirectToLoginPage': 'redirecttologinpage',
+        'AllowAnonymous': 'allowAnonymous',
+        'RedirectToLoginPage': 'redirectToLoginPage',
       },
     ),
     'LinuxVirtualMachineCaching': MigrateEnum(
       name: 'LinuxVirtualMachineCaching',
       members: <String, String>{
         'None': 'none',
-        'ReadOnly': 'readonly',
-        'ReadWrite': 'readwrite',
+        'ReadOnly': 'readOnly',
+        'ReadWrite': 'readWrite',
       },
     ),
     'LinuxVirtualMachineDiskControllerType': MigrateEnum(
@@ -245818,23 +245818,23 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'LinuxVirtualMachinePatchAssessmentMode': MigrateEnum(
       name: 'LinuxVirtualMachinePatchAssessmentMode',
       members: <String, String>{
-        'AutomaticByPlatform': 'automaticbyplatform',
-        'ImageDefault': 'imagedefault',
+        'AutomaticByPlatform': 'automaticByPlatform',
+        'ImageDefault': 'imageDefault',
       },
     ),
     'LinuxVirtualMachinePatchMode': MigrateEnum(
       name: 'LinuxVirtualMachinePatchMode',
       members: <String, String>{
-        'AutomaticByPlatform': 'automaticbyplatform',
-        'ImageDefault': 'imagedefault',
+        'AutomaticByPlatform': 'automaticByPlatform',
+        'ImageDefault': 'imageDefault',
       },
     ),
     'LinuxVirtualMachinePlacement': MigrateEnum(
       name: 'LinuxVirtualMachinePlacement',
       members: <String, String>{
-        'CacheDisk': 'cachedisk',
-        'NvmeDisk': 'nvmedisk',
-        'ResourceDisk': 'resourcedisk',
+        'CacheDisk': 'cacheDisk',
+        'NvmeDisk': 'nvmeDisk',
+        'ResourceDisk': 'resourceDisk',
       },
     ),
     'LinuxVirtualMachinePriority': MigrateEnum(
@@ -245845,7 +245845,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'LinuxVirtualMachineRebootSetting',
       members: <String, String>{
         'Always': 'always',
-        'IfRequired': 'ifrequired',
+        'IfRequired': 'ifRequired',
         'Never': 'never',
       },
     ),
@@ -245860,7 +245860,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'LinuxVirtualMachineScaleSetAuxiliaryMode': MigrateEnum(
       name: 'LinuxVirtualMachineScaleSetAuxiliaryMode',
       members: <String, String>{
-        'AcceleratedConnections': 'acceleratedconnections',
+        'AcceleratedConnections': 'acceleratedConnections',
         'Floating': 'floating',
       },
     ),
@@ -245872,24 +245872,24 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'LinuxVirtualMachineScaleSetCaching',
       members: <String, String>{
         'None': 'none',
-        'ReadOnly': 'readonly',
-        'ReadWrite': 'readwrite',
+        'ReadOnly': 'readOnly',
+        'ReadWrite': 'readWrite',
       },
     ),
     'LinuxVirtualMachineScaleSetCreateOption': MigrateEnum(
       name: 'LinuxVirtualMachineScaleSetCreateOption',
-      members: <String, String>{'Empty': 'empty', 'FromImage': 'fromimage'},
+      members: <String, String>{'Empty': 'empty', 'FromImage': 'fromImage'},
     ),
     'LinuxVirtualMachineScaleSetDataDiskStorageAccountType': MigrateEnum(
       name: 'LinuxVirtualMachineScaleSetDataDiskStorageAccountType',
       members: <String, String>{
         'Premium_LRS': 'premiumLrs',
-        'PremiumV2_LRS': 'premiumv2Lrs',
+        'PremiumV2_LRS': 'premiumV2Lrs',
         'Premium_ZRS': 'premiumZrs',
         'Standard_LRS': 'standardLrs',
-        'StandardSSD_LRS': 'standardssdLrs',
-        'StandardSSD_ZRS': 'standardssdZrs',
-        'UltraSSD_LRS': 'ultrassdLrs',
+        'StandardSSD_LRS': 'standardSsdLrs',
+        'StandardSSD_ZRS': 'standardSsdZrs',
+        'UltraSSD_LRS': 'ultraSsdLrs',
       },
     ),
     'LinuxVirtualMachineScaleSetEvictionPolicy': MigrateEnum(
@@ -245906,16 +245906,16 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Premium_LRS': 'premiumLrs',
         'Premium_ZRS': 'premiumZrs',
         'Standard_LRS': 'standardLrs',
-        'StandardSSD_LRS': 'standardssdLrs',
-        'StandardSSD_ZRS': 'standardssdZrs',
+        'StandardSSD_LRS': 'standardSsdLrs',
+        'StandardSSD_ZRS': 'standardSsdZrs',
       },
     ),
     'LinuxVirtualMachineScaleSetPlacement': MigrateEnum(
       name: 'LinuxVirtualMachineScaleSetPlacement',
       members: <String, String>{
-        'CacheDisk': 'cachedisk',
-        'NvmeDisk': 'nvmedisk',
-        'ResourceDisk': 'resourcedisk',
+        'CacheDisk': 'cacheDisk',
+        'NvmeDisk': 'nvmeDisk',
+        'ResourceDisk': 'resourceDisk',
       },
     ),
     'LinuxVirtualMachineScaleSetPriority': MigrateEnum(
@@ -245926,15 +245926,15 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'LinuxVirtualMachineScaleSetRule',
       members: <String, String>{
         'Default': 'defaultCase',
-        'NewestVM': 'newestvm',
-        'OldestVM': 'oldestvm',
+        'NewestVM': 'newestVm',
+        'OldestVM': 'oldestVm',
       },
     ),
     'LinuxVirtualMachineScaleSetSecurityEncryptionType': MigrateEnum(
       name: 'LinuxVirtualMachineScaleSetSecurityEncryptionType',
       members: <String, String>{
-        'VMGuestStateOnly': 'vmgueststateonly',
-        'DiskWithVMGuestState': 'diskwithvmgueststate',
+        'VMGuestStateOnly': 'vmguestStateOnly',
+        'DiskWithVMGuestState': 'diskWithVmguestState',
       },
     ),
     'LinuxVirtualMachineScaleSetUpgradeMode': MigrateEnum(
@@ -245952,8 +245952,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'LinuxVirtualMachineSecurityEncryptionType': MigrateEnum(
       name: 'LinuxVirtualMachineSecurityEncryptionType',
       members: <String, String>{
-        'VMGuestStateOnly': 'vmgueststateonly',
-        'DiskWithVMGuestState': 'diskwithvmgueststate',
+        'VMGuestStateOnly': 'vmguestStateOnly',
+        'DiskWithVMGuestState': 'diskWithVmguestState',
       },
     ),
     'LinuxVirtualMachineStorageAccountType': MigrateEnum(
@@ -245961,8 +245961,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Premium_LRS': 'premiumLrs',
         'Standard_LRS': 'standardLrs',
-        'StandardSSD_LRS': 'standardssdLrs',
-        'StandardSSD_ZRS': 'standardssdZrs',
+        'StandardSSD_LRS': 'standardSsdLrs',
+        'StandardSSD_ZRS': 'standardSsdZrs',
         'Premium_ZRS': 'premiumZrs',
       },
     ),
@@ -245978,41 +245978,41 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'LinuxWebAppClientCertificateMode',
       members: <String, String>{
         'Optional': 'optional',
-        'OptionalInteractiveUser': 'optionalinteractiveuser',
+        'OptionalInteractiveUser': 'optionalInteractiveUser',
         'Required': 'required',
       },
     ),
     'LinuxWebAppConnectionStringType': MigrateEnum(
       name: 'LinuxWebAppConnectionStringType',
       members: <String, String>{
-        'ApiHub': 'apihub',
+        'ApiHub': 'apiHub',
         'Custom': 'custom',
-        'DocDb': 'docdb',
-        'EventHub': 'eventhub',
-        'MySql': 'mysql',
-        'NotificationHub': 'notificationhub',
-        'PostgreSQL': 'postgresql',
-        'RedisCache': 'rediscache',
+        'DocDb': 'docDb',
+        'EventHub': 'eventHub',
+        'MySql': 'mySql',
+        'NotificationHub': 'notificationHub',
+        'PostgreSQL': 'postgreSql',
+        'RedisCache': 'redisCache',
         'SQLAzure': 'sqlazure',
         'SQLServer': 'sqlserver',
-        'ServiceBus': 'servicebus',
+        'ServiceBus': 'serviceBus',
       },
     ),
     'LinuxWebAppCookieExpirationConvention': MigrateEnum(
       name: 'LinuxWebAppCookieExpirationConvention',
       members: <String, String>{
-        'FixedTime': 'fixedtime',
-        'IdentityProviderDerived': 'identityproviderderived',
+        'FixedTime': 'fixedTime',
+        'IdentityProviderDerived': 'identityProviderDerived',
       },
     ),
     'LinuxWebAppDefaultProvider': MigrateEnum(
       name: 'LinuxWebAppDefaultProvider',
       members: <String, String>{
-        'AzureActiveDirectory': 'azureactivedirectory',
+        'AzureActiveDirectory': 'azureActiveDirectory',
         'Facebook': 'facebook',
         'Github': 'github',
         'Google': 'google',
-        'MicrosoftAccount': 'microsoftaccount',
+        'MicrosoftAccount': 'microsoftAccount',
         'Twitter': 'twitter',
       },
     ),
@@ -246043,7 +246043,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'LinuxWebAppForwardProxyConvention',
       members: <String, String>{
         'Custom': 'custom',
-        'NoProxy': 'noproxy',
+        'NoProxy': 'noProxy',
         'Standard': 'standard',
       },
     ),
@@ -246054,9 +246054,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'LinuxWebAppFtpsState': MigrateEnum(
       name: 'LinuxWebAppFtpsState',
       members: <String, String>{
-        'AllAllowed': 'allallowed',
+        'AllAllowed': 'allAllowed',
         'Disabled': 'disabled',
-        'FtpsOnly': 'ftpsonly',
+        'FtpsOnly': 'ftpsOnly',
       },
     ),
     'LinuxWebAppGoVersion': MigrateEnum(
@@ -246101,12 +246101,12 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'LinuxWebAppLoadBalancingMode': MigrateEnum(
       name: 'LinuxWebAppLoadBalancingMode',
       members: <String, String>{
-        'LeastRequests': 'leastrequests',
-        'WeightedRoundRobin': 'weightedroundrobin',
-        'LeastResponseTime': 'leastresponsetime',
-        'WeightedTotalTraffic': 'weightedtotaltraffic',
-        'RequestHash': 'requesthash',
-        'PerSiteRoundRobin': 'persiteroundrobin',
+        'LeastRequests': 'leastRequests',
+        'WeightedRoundRobin': 'weightedRoundRobin',
+        'LeastResponseTime': 'leastResponseTime',
+        'WeightedTotalTraffic': 'weightedTotalTraffic',
+        'RequestHash': 'requestHash',
+        'PerSiteRoundRobin': 'perSiteRoundRobin',
       },
     ),
     'LinuxWebAppManagedPipelineMode': MigrateEnum(
@@ -246217,41 +246217,41 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'LinuxWebAppSlotClientCertificateMode',
       members: <String, String>{
         'Optional': 'optional',
-        'OptionalInteractiveUser': 'optionalinteractiveuser',
+        'OptionalInteractiveUser': 'optionalInteractiveUser',
         'Required': 'required',
       },
     ),
     'LinuxWebAppSlotConnectionStringType': MigrateEnum(
       name: 'LinuxWebAppSlotConnectionStringType',
       members: <String, String>{
-        'ApiHub': 'apihub',
+        'ApiHub': 'apiHub',
         'Custom': 'custom',
-        'DocDb': 'docdb',
-        'EventHub': 'eventhub',
-        'MySql': 'mysql',
-        'NotificationHub': 'notificationhub',
-        'PostgreSQL': 'postgresql',
-        'RedisCache': 'rediscache',
+        'DocDb': 'docDb',
+        'EventHub': 'eventHub',
+        'MySql': 'mySql',
+        'NotificationHub': 'notificationHub',
+        'PostgreSQL': 'postgreSql',
+        'RedisCache': 'redisCache',
         'SQLAzure': 'sqlazure',
         'SQLServer': 'sqlserver',
-        'ServiceBus': 'servicebus',
+        'ServiceBus': 'serviceBus',
       },
     ),
     'LinuxWebAppSlotCookieExpirationConvention': MigrateEnum(
       name: 'LinuxWebAppSlotCookieExpirationConvention',
       members: <String, String>{
-        'FixedTime': 'fixedtime',
-        'IdentityProviderDerived': 'identityproviderderived',
+        'FixedTime': 'fixedTime',
+        'IdentityProviderDerived': 'identityProviderDerived',
       },
     ),
     'LinuxWebAppSlotDefaultProvider': MigrateEnum(
       name: 'LinuxWebAppSlotDefaultProvider',
       members: <String, String>{
-        'AzureActiveDirectory': 'azureactivedirectory',
+        'AzureActiveDirectory': 'azureActiveDirectory',
         'Facebook': 'facebook',
         'Github': 'github',
         'Google': 'google',
-        'MicrosoftAccount': 'microsoftaccount',
+        'MicrosoftAccount': 'microsoftAccount',
         'Twitter': 'twitter',
       },
     ),
@@ -246282,7 +246282,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'LinuxWebAppSlotForwardProxyConvention',
       members: <String, String>{
         'Custom': 'custom',
-        'NoProxy': 'noproxy',
+        'NoProxy': 'noProxy',
         'Standard': 'standard',
       },
     ),
@@ -246293,9 +246293,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'LinuxWebAppSlotFtpsState': MigrateEnum(
       name: 'LinuxWebAppSlotFtpsState',
       members: <String, String>{
-        'AllAllowed': 'allallowed',
+        'AllAllowed': 'allAllowed',
         'Disabled': 'disabled',
-        'FtpsOnly': 'ftpsonly',
+        'FtpsOnly': 'ftpsOnly',
       },
     ),
     'LinuxWebAppSlotGoVersion': MigrateEnum(
@@ -246340,12 +246340,12 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'LinuxWebAppSlotLoadBalancingMode': MigrateEnum(
       name: 'LinuxWebAppSlotLoadBalancingMode',
       members: <String, String>{
-        'LeastRequests': 'leastrequests',
-        'LeastResponseTime': 'leastresponsetime',
-        'PerSiteRoundRobin': 'persiteroundrobin',
-        'RequestHash': 'requesthash',
-        'WeightedRoundRobin': 'weightedroundrobin',
-        'WeightedTotalTraffic': 'weightedtotaltraffic',
+        'LeastRequests': 'leastRequests',
+        'LeastResponseTime': 'leastResponseTime',
+        'PerSiteRoundRobin': 'perSiteRoundRobin',
+        'RequestHash': 'requestHash',
+        'WeightedRoundRobin': 'weightedRoundRobin',
+        'WeightedTotalTraffic': 'weightedTotalTraffic',
       },
     ),
     'LinuxWebAppSlotManagedPipelineMode': MigrateEnum(
@@ -246451,15 +246451,15 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'LinuxWebAppSlotStorageAccountType': MigrateEnum(
       name: 'LinuxWebAppSlotStorageAccountType',
       members: <String, String>{
-        'AzureBlob': 'azureblob',
-        'AzureFiles': 'azurefiles',
+        'AzureBlob': 'azureBlob',
+        'AzureFiles': 'azureFiles',
       },
     ),
     'LinuxWebAppSlotUnauthenticatedAction': MigrateEnum(
       name: 'LinuxWebAppSlotUnauthenticatedAction',
       members: <String, String>{
-        'AllowAnonymous': 'allowanonymous',
-        'RedirectToLoginPage': 'redirecttologinpage',
+        'AllowAnonymous': 'allowAnonymous',
+        'RedirectToLoginPage': 'redirectToLoginPage',
         'Return401': 'return401',
         'Return403': 'return403',
       },
@@ -246467,22 +246467,22 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'LinuxWebAppSlotUnauthenticatedClientAction': MigrateEnum(
       name: 'LinuxWebAppSlotUnauthenticatedClientAction',
       members: <String, String>{
-        'AllowAnonymous': 'allowanonymous',
-        'RedirectToLoginPage': 'redirecttologinpage',
+        'AllowAnonymous': 'allowAnonymous',
+        'RedirectToLoginPage': 'redirectToLoginPage',
       },
     ),
     'LinuxWebAppStorageAccountType': MigrateEnum(
       name: 'LinuxWebAppStorageAccountType',
       members: <String, String>{
-        'AzureBlob': 'azureblob',
-        'AzureFiles': 'azurefiles',
+        'AzureBlob': 'azureBlob',
+        'AzureFiles': 'azureFiles',
       },
     ),
     'LinuxWebAppUnauthenticatedAction': MigrateEnum(
       name: 'LinuxWebAppUnauthenticatedAction',
       members: <String, String>{
-        'AllowAnonymous': 'allowanonymous',
-        'RedirectToLoginPage': 'redirecttologinpage',
+        'AllowAnonymous': 'allowAnonymous',
+        'RedirectToLoginPage': 'redirectToLoginPage',
         'Return401': 'return401',
         'Return403': 'return403',
       },
@@ -246490,15 +246490,15 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'LinuxWebAppUnauthenticatedClientAction': MigrateEnum(
       name: 'LinuxWebAppUnauthenticatedClientAction',
       members: <String, String>{
-        'AllowAnonymous': 'allowanonymous',
-        'RedirectToLoginPage': 'redirecttologinpage',
+        'AllowAnonymous': 'allowAnonymous',
+        'RedirectToLoginPage': 'redirectToLoginPage',
       },
     ),
     'LoadTestType': MigrateEnum(
       name: 'LoadTestType',
       members: <String, String>{
-        'SystemAssigned': 'systemassigned',
-        'UserAssigned': 'userassigned',
+        'SystemAssigned': 'systemAssigned',
+        'UserAssigned': 'userAssigned',
       },
     ),
     'LogAnalyticsDatasourceWindowsEventTypes': MigrateEnum(
@@ -246513,8 +246513,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'LogAnalyticsLinkedStorageAccountDataSourceType',
       members: <String, String>{
         'Alerts': 'alerts',
-        'AzureWatson': 'azurewatson',
-        'CustomLogs': 'customlogs',
+        'AzureWatson': 'azureWatson',
+        'CustomLogs': 'customLogs',
         'Ingestion': 'ingestion',
         'Query': 'query',
       },
@@ -246746,66 +246746,66 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'LogAnalyticsQueryPackQuerySolutions': MigrateEnum(
       name: 'LogAnalyticsQueryPackQuerySolutions',
       members: <String, String>{
-        'AADDomainServices': 'aaddomainservices',
+        'AADDomainServices': 'aaddomainServices',
         'ADAssessment': 'adassessment',
-        'ADAssessmentPlus': 'adassessmentplus',
+        'ADAssessmentPlus': 'adassessmentPlus',
         'ADReplication': 'adreplication',
-        'ADSecurityAssessment': 'adsecurityassessment',
-        'AlertManagement': 'alertmanagement',
-        'AntiMalware': 'antimalware',
-        'ApplicationInsights': 'applicationinsights',
-        'AzureAssessment': 'azureassessment',
-        'AzureSecurityOfThings': 'azuresecurityofthings',
-        'AzureSentinelDSRE': 'azuresentineldsre',
-        'AzureSentinelPrivatePreview': 'azuresentinelprivatepreview',
-        'BehaviorAnalyticsInsights': 'behavioranalyticsinsights',
-        'ChangeTracking': 'changetracking',
-        'CompatibilityAssessment': 'compatibilityassessment',
-        'ContainerInsights': 'containerinsights',
+        'ADSecurityAssessment': 'adsecurityAssessment',
+        'AlertManagement': 'alertManagement',
+        'AntiMalware': 'antiMalware',
+        'ApplicationInsights': 'applicationInsights',
+        'AzureAssessment': 'azureAssessment',
+        'AzureSecurityOfThings': 'azureSecurityOfThings',
+        'AzureSentinelDSRE': 'azureSentinelDsre',
+        'AzureSentinelPrivatePreview': 'azureSentinelPrivatePreview',
+        'BehaviorAnalyticsInsights': 'behaviorAnalyticsInsights',
+        'ChangeTracking': 'changeTracking',
+        'CompatibilityAssessment': 'compatibilityAssessment',
+        'ContainerInsights': 'containerInsights',
         'Containers': 'containers',
-        'CustomizedWindowsEventsFiltering': 'customizedwindowseventsfiltering',
-        'DeviceHealthProd': 'devicehealthprod',
-        'DnsAnalytics': 'dnsanalytics',
-        'ExchangeAssessment': 'exchangeassessment',
-        'ExchangeOnlineAssessment': 'exchangeonlineassessment',
-        'IISAssessmentPlus': 'iisassessmentplus',
-        'InfrastructureInsights': 'infrastructureinsights',
-        'InternalWindowsEvent': 'internalwindowsevent',
-        'LogManagement': 'logmanagement',
+        'CustomizedWindowsEventsFiltering': 'customizedWindowsEventsFiltering',
+        'DeviceHealthProd': 'deviceHealthProd',
+        'DnsAnalytics': 'dnsAnalytics',
+        'ExchangeAssessment': 'exchangeAssessment',
+        'ExchangeOnlineAssessment': 'exchangeOnlineAssessment',
+        'IISAssessmentPlus': 'iisassessmentPlus',
+        'InfrastructureInsights': 'infrastructureInsights',
+        'InternalWindowsEvent': 'internalWindowsEvent',
+        'LogManagement': 'logManagement',
         'Microsoft365Analytics': 'microsoft365analytics',
-        'NetworkMonitoring': 'networkmonitoring',
-        'SCCMAssessmentPlus': 'sccmassessmentplus',
+        'NetworkMonitoring': 'networkMonitoring',
+        'SCCMAssessmentPlus': 'sccmassessmentPlus',
         'SCOMAssessment': 'scomassessment',
-        'SCOMAssessmentPlus': 'scomassessmentplus',
+        'SCOMAssessmentPlus': 'scomassessmentPlus',
         'Security': 'security',
-        'SecurityCenter': 'securitycenter',
-        'SecurityCenterFree': 'securitycenterfree',
-        'SecurityInsights': 'securityinsights',
-        'ServiceMap': 'servicemap',
-        'SfBAssessment': 'sfbassessment',
-        'SfBOnlineAssessment': 'sfbonlineassessment',
-        'SharePointOnlineAssessment': 'sharepointonlineassessment',
+        'SecurityCenter': 'securityCenter',
+        'SecurityCenterFree': 'securityCenterFree',
+        'SecurityInsights': 'securityInsights',
+        'ServiceMap': 'serviceMap',
+        'SfBAssessment': 'sfBassessment',
+        'SfBOnlineAssessment': 'sfBonlineAssessment',
+        'SharePointOnlineAssessment': 'sharePointOnlineAssessment',
         'SPAssessment': 'spassessment',
-        'SQLAdvancedThreatProtection': 'sqladvancedthreatprotection',
+        'SQLAdvancedThreatProtection': 'sqladvancedThreatProtection',
         'SQLAssessment': 'sqlassessment',
-        'SQLAssessmentPlus': 'sqlassessmentplus',
-        'SQLDataClassification': 'sqldataclassification',
-        'SQLThreatDetection': 'sqlthreatdetection',
-        'SQLVulnerabilityAssessment': 'sqlvulnerabilityassessment',
-        'SurfaceHub': 'surfacehub',
+        'SQLAssessmentPlus': 'sqlassessmentPlus',
+        'SQLDataClassification': 'sqldataClassification',
+        'SQLThreatDetection': 'sqlthreatDetection',
+        'SQLVulnerabilityAssessment': 'sqlvulnerabilityAssessment',
+        'SurfaceHub': 'surfaceHub',
         'Updates': 'updates',
         'VMInsights': 'vminsights',
-        'WEFInternalUat': 'wefinternaluat',
+        'WEFInternalUat': 'wefinternalUat',
         'WEF_10x': 'wef10x',
-        'WEF_10xDSRE': 'wef10xdsre',
-        'WaaSUpdateInsights': 'waasupdateinsights',
-        'WinLog': 'winlog',
-        'WindowsClientAssessmentPlus': 'windowsclientassessmentplus',
-        'WindowsEventForwarding': 'windowseventforwarding',
-        'WindowsFirewall': 'windowsfirewall',
-        'WindowsServerAssessment': 'windowsserverassessment',
-        'WireData': 'wiredata',
-        'WireData2': 'wiredata2',
+        'WEF_10xDSRE': 'wef10xDsre',
+        'WaaSUpdateInsights': 'waaSupdateInsights',
+        'WinLog': 'winLog',
+        'WindowsClientAssessmentPlus': 'windowsClientAssessmentPlus',
+        'WindowsEventForwarding': 'windowsEventForwarding',
+        'WindowsFirewall': 'windowsFirewall',
+        'WindowsServerAssessment': 'windowsServerAssessment',
+        'WireData': 'wireData',
+        'WireData2': 'wireData2',
       },
     ),
     'LogAnalyticsWorkspaceInternetIngestionAccessType': MigrateEnum(
@@ -246813,7 +246813,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Disabled': 'disabled',
         'Enabled': 'enabled',
-        'SecuredByPerimeter': 'securedbyperimeter',
+        'SecuredByPerimeter': 'securedByPerimeter',
       },
     ),
     'LogAnalyticsWorkspaceInternetQueryAccessType': MigrateEnum(
@@ -246821,18 +246821,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Disabled': 'disabled',
         'Enabled': 'enabled',
-        'SecuredByPerimeter': 'securedbyperimeter',
+        'SecuredByPerimeter': 'securedByPerimeter',
       },
     ),
     'LogAnalyticsWorkspaceSku': MigrateEnum(
       name: 'LogAnalyticsWorkspaceSku',
       members: <String, String>{
-        'PerGB2018': 'pergb2018',
-        'PerNode': 'pernode',
+        'PerGB2018': 'perGb2018',
+        'PerNode': 'perNode',
         'Premium': 'premium',
         'Standalone': 'standalone',
         'Standard': 'standard',
-        'CapacityReservation': 'capacityreservation',
+        'CapacityReservation': 'capacityReservation',
         'LACluster': 'lacluster',
         'Unlimited': 'unlimited',
       },
@@ -246845,7 +246845,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'LogAnalyticsWorkspaceTableCustomLogType',
       members: <String, String>{
         'boolean': 'boolean',
-        'dateTime': 'datetime',
+        'dateTime': 'dateTime',
         'dynamic': 'dynamic',
         'guid': 'guid',
         'int': 'int',
@@ -246858,9 +246858,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'LogAnalyticsWorkspaceTableMicrosoftName',
       members: <String, String>{
         'Alert': 'alert',
-        'AppCenterError': 'appcentererror',
-        'ComputerGroup': 'computergroup',
-        'InsightsMetrics': 'insightsmetrics',
+        'AppCenterError': 'appCenterError',
+        'ComputerGroup': 'computerGroup',
+        'InsightsMetrics': 'insightsMetrics',
         'Operation': 'operation',
         'Usage': 'usage',
       },
@@ -246869,7 +246869,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'LogAnalyticsWorkspaceTableMicrosoftType',
       members: <String, String>{
         'boolean': 'boolean',
-        'dateTime': 'datetime',
+        'dateTime': 'dateTime',
         'dynamic': 'dynamic',
         'guid': 'guid',
         'int': 'int',
@@ -246888,7 +246888,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Succeeded': 'succeeded',
         'Failed': 'failed',
         'Skipped': 'skipped',
-        'TimedOut': 'timedout',
+        'TimedOut': 'timedOut',
       },
     ),
     'LogicAppActionHttpMethod': MigrateEnum(
@@ -246916,7 +246916,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Hour': 'hour',
         'Minute': 'minute',
         'Month': 'month',
-        'NotSpecified': 'notspecified',
+        'NotSpecified': 'notSpecified',
         'Second': 'second',
         'Week': 'week',
         'Year': 'year',
@@ -246950,7 +246950,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'LogicAppIntegrationAccountMapType',
       members: <String, String>{
         'Liquid': 'liquid',
-        'NotSpecified': 'notspecified',
+        'NotSpecified': 'notSpecified',
         'Xslt': 'xslt',
         'Xslt30': 'xslt30',
         'Xslt20': 'xslt20',
@@ -246972,7 +246972,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'LogicAppStandardClientCertificateMode',
       members: <String, String>{
         'Optional': 'optional',
-        'OptionalInteractiveUser': 'optionalinteractiveuser',
+        'OptionalInteractiveUser': 'optionalInteractiveUser',
         'Required': 'required',
       },
     ),
@@ -246989,9 +246989,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'LogicAppStandardFtpsState': MigrateEnum(
       name: 'LogicAppStandardFtpsState',
       members: <String, String>{
-        'AllAllowed': 'allallowed',
+        'AllAllowed': 'allAllowed',
         'Disabled': 'disabled',
-        'FtpsOnly': 'ftpsonly',
+        'FtpsOnly': 'ftpsOnly',
       },
     ),
     'LogicAppStandardIpRestrictionDefaultAction': MigrateEnum(
@@ -247017,17 +247017,17 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'LogicAppStandardScmType': MigrateEnum(
       name: 'LogicAppStandardScmType',
       members: <String, String>{
-        'BitbucketGit': 'bitbucketgit',
-        'BitbucketHg': 'bitbuckethg',
-        'CodePlexGit': 'codeplexgit',
-        'CodePlexHg': 'codeplexhg',
+        'BitbucketGit': 'bitbucketGit',
+        'BitbucketHg': 'bitbucketHg',
+        'CodePlexGit': 'codePlexGit',
+        'CodePlexHg': 'codePlexHg',
         'Dropbox': 'dropbox',
-        'ExternalGit': 'externalgit',
-        'ExternalHg': 'externalhg',
-        'GitHub': 'github',
-        'LocalGit': 'localgit',
+        'ExternalGit': 'externalGit',
+        'ExternalHg': 'externalHg',
+        'GitHub': 'gitHub',
+        'LocalGit': 'localGit',
         'None': 'none',
-        'OneDrive': 'onedrive',
+        'OneDrive': 'oneDrive',
         'Tfs': 'tfs',
         'VSO': 'vso',
         'VSTSRM': 'vstsrm',
@@ -247036,17 +247036,17 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'LogicAppStandardType': MigrateEnum(
       name: 'LogicAppStandardType',
       members: <String, String>{
-        'ApiHub': 'apihub',
+        'ApiHub': 'apiHub',
         'Custom': 'custom',
-        'DocDb': 'docdb',
-        'EventHub': 'eventhub',
-        'MySql': 'mysql',
-        'NotificationHub': 'notificationhub',
-        'PostgreSQL': 'postgresql',
-        'RedisCache': 'rediscache',
+        'DocDb': 'docDb',
+        'EventHub': 'eventHub',
+        'MySql': 'mySql',
+        'NotificationHub': 'notificationHub',
+        'PostgreSQL': 'postgreSql',
+        'RedisCache': 'redisCache',
         'SQLAzure': 'sqlazure',
         'SQLServer': 'sqlserver',
-        'ServiceBus': 'servicebus',
+        'ServiceBus': 'serviceBus',
       },
     ),
     'LogicAppTriggerHttpRequestMethod': MigrateEnum(
@@ -247086,7 +247086,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'MachineLearningComputeClusterVmPriority',
       members: <String, String>{
         'Dedicated': 'dedicated',
-        'LowPriority': 'lowpriority',
+        'LowPriority': 'lowPriority',
       },
     ),
     'MachineLearningComputeInstanceAuthorizationType': MigrateEnum(
@@ -247097,32 +247097,32 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'MachineLearningDatastoreBlobstorageServiceDataAuthIdentity',
       members: <String, String>{
         'None': 'none',
-        'WorkspaceSystemAssignedIdentity': 'workspacesystemassignedidentity',
-        'WorkspaceUserAssignedIdentity': 'workspaceuserassignedidentity',
+        'WorkspaceSystemAssignedIdentity': 'workspaceSystemAssignedIdentity',
+        'WorkspaceUserAssignedIdentity': 'workspaceUserAssignedIdentity',
       },
     ),
     'MachineLearningDatastoreDatalakeGen2ServiceDataIdentity': MigrateEnum(
       name: 'MachineLearningDatastoreDatalakeGen2ServiceDataIdentity',
       members: <String, String>{
         'None': 'none',
-        'WorkspaceSystemAssignedIdentity': 'workspacesystemassignedidentity',
-        'WorkspaceUserAssignedIdentity': 'workspaceuserassignedidentity',
+        'WorkspaceSystemAssignedIdentity': 'workspaceSystemAssignedIdentity',
+        'WorkspaceUserAssignedIdentity': 'workspaceUserAssignedIdentity',
       },
     ),
     'MachineLearningDatastoreFileshareServiceDataIdentity': MigrateEnum(
       name: 'MachineLearningDatastoreFileshareServiceDataIdentity',
       members: <String, String>{
         'None': 'none',
-        'WorkspaceSystemAssignedIdentity': 'workspacesystemassignedidentity',
-        'WorkspaceUserAssignedIdentity': 'workspaceuserassignedidentity',
+        'WorkspaceSystemAssignedIdentity': 'workspaceSystemAssignedIdentity',
+        'WorkspaceUserAssignedIdentity': 'workspaceUserAssignedIdentity',
       },
     ),
     'MachineLearningInferenceClusterPurpose': MigrateEnum(
       name: 'MachineLearningInferenceClusterPurpose',
       members: <String, String>{
-        'DenseProd': 'denseprod',
-        'DevTest': 'devtest',
-        'FastProd': 'fastprod',
+        'DenseProd': 'denseProd',
+        'DevTest': 'devTest',
+        'FastProd': 'fastProd',
       },
     ),
     'MachineLearningRegistryPublicNetworkAccess': MigrateEnum(
@@ -247160,8 +247160,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'MachineLearningWorkspaceIsolationMode': MigrateEnum(
       name: 'MachineLearningWorkspaceIsolationMode',
       members: <String, String>{
-        'AllowInternetOutbound': 'allowinternetoutbound',
-        'AllowOnlyApprovedOutbound': 'allowonlyapprovedoutbound',
+        'AllowInternetOutbound': 'allowInternetOutbound',
+        'AllowOnlyApprovedOutbound': 'allowOnlyApprovedOutbound',
         'Disabled': 'disabled',
       },
     ),
@@ -247169,7 +247169,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'MachineLearningWorkspaceKind',
       members: <String, String>{
         'Default': 'defaultCase',
-        'FeatureStore': 'featurestore',
+        'FeatureStore': 'featureStore',
       },
     ),
     'MachineLearningWorkspaceNetworkOutboundRulePrivateEndpointSubResourceTarget':
@@ -247186,88 +247186,88 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
             'file': 'file',
             'web': 'web',
             'dfs': 'dfs',
-            'redisCache': 'rediscache',
+            'redisCache': 'redisCache',
           },
         ),
     'MachineLearningWorkspaceNetworkOutboundRuleServiceTag': MigrateEnum(
       name: 'MachineLearningWorkspaceNetworkOutboundRuleServiceTag',
       members: <String, String>{
-        'AppConfiguration': 'appconfiguration',
-        'AppService': 'appservice',
-        'AzureActiveDirectory': 'azureactivedirectory',
-        'AzureAdvancedThreatProtection': 'azureadvancedthreatprotection',
-        'AzureArcInfrastructure': 'azurearcinfrastructure',
-        'AzureAttestation': 'azureattestation',
-        'AzureBackup': 'azurebackup',
-        'AzureBotService': 'azurebotservice',
-        'AzureContainerRegistry': 'azurecontainerregistry',
-        'AzureCosmosDB': 'azurecosmosdb',
-        'AzureDataLake': 'azuredatalake',
-        'AzureDevSpaces': 'azuredevspaces',
-        'AzureInformationProtection': 'azureinformationprotection',
-        'AzureIoTHub': 'azureiothub',
-        'AzureKeyVault': 'azurekeyvault',
-        'AzureManagedGrafana': 'azuremanagedgrafana',
-        'AzureMonitor': 'azuremonitor',
-        'AzureOpenDatasets': 'azureopendatasets',
-        'AzurePlatformDNS': 'azureplatformdns',
-        'AzurePlatformIMDS': 'azureplatformimds',
-        'AzurePlatformLKM': 'azureplatformlkm',
-        'AzureResourceManager': 'azureresourcemanager',
-        'AzureSignalR': 'azuresignalr',
-        'AzureSiteRecovery': 'azuresiterecovery',
-        'AzureSpringCloud': 'azurespringcloud',
-        'AzureStack': 'azurestack',
-        'AzureUpdateDelivery': 'azureupdatedelivery',
-        'DataFactoryManagement': 'datafactorymanagement',
-        'EventHub': 'eventhub',
-        'GuestAndHybridManagement': 'guestandhybridmanagement',
-        'M365ManagementActivityApi': 'm365managementactivityapi2',
-        'MicrosoftAzureFluidRelay': 'microsoftazurefluidrelay',
-        'MicrosoftCloudAppSecurity': 'microsoftcloudappsecurity',
-        'MicrosoftContainerRegistry': 'microsoftcontainerregistry',
-        'PowerPlatformInfra': 'powerplatforminfra',
-        'ServiceBus': 'servicebus',
+        'AppConfiguration': 'appConfiguration',
+        'AppService': 'appService',
+        'AzureActiveDirectory': 'azureActiveDirectory',
+        'AzureAdvancedThreatProtection': 'azureAdvancedThreatProtection',
+        'AzureArcInfrastructure': 'azureArcInfrastructure',
+        'AzureAttestation': 'azureAttestation',
+        'AzureBackup': 'azureBackup',
+        'AzureBotService': 'azureBotService',
+        'AzureContainerRegistry': 'azureContainerRegistry',
+        'AzureCosmosDB': 'azureCosmosDb',
+        'AzureDataLake': 'azureDataLake',
+        'AzureDevSpaces': 'azureDevSpaces',
+        'AzureInformationProtection': 'azureInformationProtection',
+        'AzureIoTHub': 'azureIoThub',
+        'AzureKeyVault': 'azureKeyVault',
+        'AzureManagedGrafana': 'azureManagedGrafana',
+        'AzureMonitor': 'azureMonitor',
+        'AzureOpenDatasets': 'azureOpenDatasets',
+        'AzurePlatformDNS': 'azurePlatformDns',
+        'AzurePlatformIMDS': 'azurePlatformImds',
+        'AzurePlatformLKM': 'azurePlatformLkm',
+        'AzureResourceManager': 'azureResourceManager',
+        'AzureSignalR': 'azureSignalR',
+        'AzureSiteRecovery': 'azureSiteRecovery',
+        'AzureSpringCloud': 'azureSpringCloud',
+        'AzureStack': 'azureStack',
+        'AzureUpdateDelivery': 'azureUpdateDelivery',
+        'DataFactoryManagement': 'dataFactoryManagement',
+        'EventHub': 'eventHub',
+        'GuestAndHybridManagement': 'guestAndHybridManagement',
+        'M365ManagementActivityApi': 'm365managementActivityApi2',
+        'MicrosoftAzureFluidRelay': 'microsoftAzureFluidRelay',
+        'MicrosoftCloudAppSecurity': 'microsoftCloudAppSecurity',
+        'MicrosoftContainerRegistry': 'microsoftContainerRegistry',
+        'PowerPlatformInfra': 'powerPlatformInfra',
+        'ServiceBus': 'serviceBus',
         'Sql': 'sql',
         'Storage': 'storage',
-        'WindowsAdminCenter': 'windowsadmincenter',
-        'AppServiceManagement': 'appservicemanagement',
-        'AutonomousDevelopmentPlatform': 'autonomousdevelopmentplatform',
+        'WindowsAdminCenter': 'windowsAdminCenter',
+        'AppServiceManagement': 'appServiceManagement',
+        'AutonomousDevelopmentPlatform': 'autonomousDevelopmentPlatform',
         'AzureActiveDirectoryDomainServices':
-            'azureactivedirectorydomainservices',
-        'AzureCloud': 'azurecloud',
-        'AzureConnectors': 'azureconnectors',
-        'AzureContainerAppsService': 'azurecontainerappsservice',
-        'AzureDatabricks': 'azuredatabricks',
-        'AzureDeviceUpdate': 'azuredeviceupdate',
-        'AzureEventGrid': 'azureeventgrid',
-        'AzureFrontDoor.Frontend': 'azurefrontdoorFrontend',
-        'AzureFrontDoor.Backend': 'azurefrontdoorBackend',
-        'AzureFrontDoor.FirstParty': 'azurefrontdoorFirstparty',
-        'AzureHealthcareAPIs': 'azurehealthcareapis',
-        'AzureLoadBalancer': 'azureloadbalancer',
-        'AzureMachineLearning': 'azuremachinelearning',
-        'AzureSphere': 'azuresphere',
-        'AzureWebPubSub': 'azurewebpubsub',
-        'BatchNodeManagement': 'batchnodemanagement',
-        'ChaosStudio': 'chaosstudio',
-        'CognitiveServicesFrontend': 'cognitiveservicesfrontend',
-        'CognitiveServicesManagement': 'cognitiveservicesmanagement',
-        'DataFactory': 'datafactory',
-        'Dynamics365ForMarketingEmail': 'dynamics365formarketingemail',
-        'Dynamics365BusinessCentral': 'dynamics365businesscentral',
-        'EOPExternalPublishedIPs': 'eopexternalpublishedips',
+            'azureActiveDirectoryDomainServices',
+        'AzureCloud': 'azureCloud',
+        'AzureConnectors': 'azureConnectors',
+        'AzureContainerAppsService': 'azureContainerAppsService',
+        'AzureDatabricks': 'azureDatabricks',
+        'AzureDeviceUpdate': 'azureDeviceUpdate',
+        'AzureEventGrid': 'azureEventGrid',
+        'AzureFrontDoor.Frontend': 'azureFrontDoorFrontend',
+        'AzureFrontDoor.Backend': 'azureFrontDoorBackend',
+        'AzureFrontDoor.FirstParty': 'azureFrontDoorFirstParty',
+        'AzureHealthcareAPIs': 'azureHealthcareApis',
+        'AzureLoadBalancer': 'azureLoadBalancer',
+        'AzureMachineLearning': 'azureMachineLearning',
+        'AzureSphere': 'azureSphere',
+        'AzureWebPubSub': 'azureWebPubSub',
+        'BatchNodeManagement': 'batchNodeManagement',
+        'ChaosStudio': 'chaosStudio',
+        'CognitiveServicesFrontend': 'cognitiveServicesFrontend',
+        'CognitiveServicesManagement': 'cognitiveServicesManagement',
+        'DataFactory': 'dataFactory',
+        'Dynamics365ForMarketingEmail': 'dynamics365forMarketingEmail',
+        'Dynamics365BusinessCentral': 'dynamics365businessCentral',
+        'EOPExternalPublishedIPs': 'eopexternalPublishedIps',
         'Internet': 'internet',
-        'LogicApps': 'logicapps',
+        'LogicApps': 'logicApps',
         'Marketplace': 'marketplace',
-        'MicrosoftDefenderForEndpoint': 'microsoftdefenderforendpoint',
-        'PowerBI': 'powerbi',
-        'PowerQueryOnline': 'powerqueryonline',
-        'ServiceFabric': 'servicefabric',
-        'SqlManagement': 'sqlmanagement',
-        'StorageSyncService': 'storagesyncservice',
-        'WindowsVirtualDesktop': 'windowsvirtualdesktop',
-        'VirtualNetwork': 'virtualnetwork',
+        'MicrosoftDefenderForEndpoint': 'microsoftDefenderForEndpoint',
+        'PowerBI': 'powerBi',
+        'PowerQueryOnline': 'powerQueryOnline',
+        'ServiceFabric': 'serviceFabric',
+        'SqlManagement': 'sqlManagement',
+        'StorageSyncService': 'storageSyncService',
+        'WindowsVirtualDesktop': 'windowsVirtualDesktop',
+        'VirtualNetwork': 'virtualNetwork',
       },
     ),
     'MachineLearningWorkspaceNetworkOutboundRuleServiceTagProtocol':
@@ -247287,7 +247287,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'MachineLearningWorkspaceStorageAccountAccessType': MigrateEnum(
       name: 'MachineLearningWorkspaceStorageAccountAccessType',
       members: <String, String>{
-        'AccessKey': 'accesskey',
+        'AccessKey': 'accessKey',
         'Identity': 'identity',
       },
     ),
@@ -247298,8 +247298,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'MaintenanceAssignmentDynamicScopeResourceTypes': MigrateEnum(
       name: 'MaintenanceAssignmentDynamicScopeResourceTypes',
       members: <String, String>{
-        'Microsoft.Compute/virtualMachines': 'microsoftComputeVirtualmachines',
-        'Microsoft.HybridCompute/machines': 'microsoftHybridcomputeMachines',
+        'Microsoft.Compute/virtualMachines': 'microsoftComputeVirtualMachines',
+        'Microsoft.HybridCompute/machines': 'microsoftHybridComputeMachines',
       },
     ),
     'MaintenanceAssignmentDynamicScopeTagFilter': MigrateEnum(
@@ -247322,7 +247322,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'MaintenanceConfigurationReboot',
       members: <String, String>{
         'Always': 'always',
-        'IfRequired': 'ifrequired',
+        'IfRequired': 'ifRequired',
         'Never': 'never',
       },
     ),
@@ -247331,10 +247331,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Extension': 'extension',
         'Host': 'host',
-        'InGuestPatch': 'inguestpatch',
+        'InGuestPatch': 'inGuestPatch',
         'OSImage': 'osimage',
         'SQLDB': 'sqldb',
-        'SQLManagedInstance': 'sqlmanagedinstance',
+        'SQLManagedInstance': 'sqlmanagedInstance',
       },
     ),
     'MaintenanceConfigurationVisibility': MigrateEnum(
@@ -247346,9 +247346,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Critical': 'critical',
         'Security': 'security',
-        'UpdateRollup': 'updaterollup',
-        'FeaturePack': 'featurepack',
-        'ServicePack': 'servicepack',
+        'UpdateRollup': 'updateRollup',
+        'FeaturePack': 'featurePack',
+        'ServicePack': 'servicePack',
         'Definition': 'definition',
         'Tools': 'tools',
         'Updates': 'updates',
@@ -247357,23 +247357,23 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'ManagedApplicationDefinitionLockLevel': MigrateEnum(
       name: 'ManagedApplicationDefinitionLockLevel',
       members: <String, String>{
-        'CanNotDelete': 'cannotdelete',
+        'CanNotDelete': 'canNotDelete',
         'None': 'none',
-        'ReadOnly': 'readonly',
+        'ReadOnly': 'readOnly',
       },
     ),
     'ManagedApplicationKind': MigrateEnum(
       name: 'ManagedApplicationKind',
       members: <String, String>{
-        'MarketPlace': 'marketplace',
-        'ServiceCatalog': 'servicecatalog',
+        'MarketPlace': 'marketPlace',
+        'ServiceCatalog': 'serviceCatalog',
       },
     ),
     'ManagedDevopsPoolCaching': MigrateEnum(
       name: 'ManagedDevopsPoolCaching',
       members: <String, String>{
-        'ReadOnly': 'readonly',
-        'ReadWrite': 'readwrite',
+        'ReadOnly': 'readOnly',
+        'ReadWrite': 'readWrite',
       },
     ),
     'ManagedDevopsPoolCertificateStoreName': MigrateEnum(
@@ -247383,9 +247383,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'ManagedDevopsPoolKind': MigrateEnum(
       name: 'ManagedDevopsPoolKind',
       members: <String, String>{
-        'CreatorOnly': 'creatoronly',
+        'CreatorOnly': 'creatorOnly',
         'Inherit': 'inherit',
-        'SpecificAccounts': 'specificaccounts',
+        'SpecificAccounts': 'specificAccounts',
       },
     ),
     'ManagedDevopsPoolOsDiskStorageAccountType': MigrateEnum(
@@ -247393,17 +247393,17 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Premium': 'premium',
         'Standard': 'standard',
-        'StandardSSD': 'standardssd',
+        'StandardSSD': 'standardSsd',
       },
     ),
     'ManagedDevopsPoolPredictionPreference': MigrateEnum(
       name: 'ManagedDevopsPoolPredictionPreference',
       members: <String, String>{
         'Balanced': 'balanced',
-        'BestPerformance': 'bestperformance',
-        'MoreCostEffective': 'morecosteffective',
-        'MorePerformance': 'moreperformance',
-        'MostCostEffective': 'mostcosteffective',
+        'BestPerformance': 'bestPerformance',
+        'MoreCostEffective': 'moreCostEffective',
+        'MorePerformance': 'morePerformance',
+        'MostCostEffective': 'mostCostEffective',
       },
     ),
     'ManagedDevopsPoolStorageAccountType': MigrateEnum(
@@ -247412,8 +247412,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Premium_LRS': 'premiumLrs',
         'Premium_ZRS': 'premiumZrs',
         'Standard_LRS': 'standardLrs',
-        'StandardSSD_LRS': 'standardssdLrs',
-        'StandardSSD_ZRS': 'standardssdZrs',
+        'StandardSSD_LRS': 'standardSsdLrs',
+        'StandardSSD_ZRS': 'standardSsdZrs',
       },
     ),
     'ManagedDiskCreateOption': MigrateEnum(
@@ -247421,9 +247421,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Copy': 'copy',
         'Empty': 'empty',
-        'FromImage': 'fromimage',
+        'FromImage': 'fromImage',
         'Import': 'import',
-        'ImportSecure': 'importsecure',
+        'ImportSecure': 'importSecure',
         'Restore': 'restore',
         'Upload': 'upload',
       },
@@ -247435,9 +247435,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'ManagedDiskNetworkAccessPolicy': MigrateEnum(
       name: 'ManagedDiskNetworkAccessPolicy',
       members: <String, String>{
-        'AllowAll': 'allowall',
-        'AllowPrivate': 'allowprivate',
-        'DenyAll': 'denyall',
+        'AllowAll': 'allowAll',
+        'AllowPrivate': 'allowPrivate',
+        'DenyAll': 'denyAll',
       },
     ),
     'ManagedDiskOsType': MigrateEnum(
@@ -247452,23 +247452,23 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'ManagedDiskSecurityType',
       members: <String, String>{
         'ConfidentialVM_VMGuestStateOnlyEncryptedWithPlatformKey':
-            'confidentialvmVmgueststateonlyencryptedwithplatformkey',
+            'confidentialVmVmguestStateOnlyEncryptedWithPlatformKey',
         'ConfidentialVM_DiskEncryptedWithPlatformKey':
-            'confidentialvmDiskencryptedwithplatformkey',
+            'confidentialVmDiskEncryptedWithPlatformKey',
         'ConfidentialVM_DiskEncryptedWithCustomerKey':
-            'confidentialvmDiskencryptedwithcustomerkey',
+            'confidentialVmDiskEncryptedWithCustomerKey',
       },
     ),
     'ManagedDiskStorageAccountType': MigrateEnum(
       name: 'ManagedDiskStorageAccountType',
       members: <String, String>{
         'Premium_LRS': 'premiumLrs',
-        'PremiumV2_LRS': 'premiumv2Lrs',
+        'PremiumV2_LRS': 'premiumV2Lrs',
         'Premium_ZRS': 'premiumZrs',
         'Standard_LRS': 'standardLrs',
-        'StandardSSD_LRS': 'standardssdLrs',
-        'StandardSSD_ZRS': 'standardssdZrs',
-        'UltraSSD_LRS': 'ultrassdLrs',
+        'StandardSSD_LRS': 'standardSsdLrs',
+        'StandardSSD_ZRS': 'standardSsdZrs',
+        'UltraSSD_LRS': 'ultraSsdLrs',
       },
     ),
     'ManagedLustreFileSystemDayOfWeek': MigrateEnum(
@@ -247485,7 +247485,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     ),
     'ManagedLustreFileSystemMode': MigrateEnum(
       name: 'ManagedLustreFileSystemMode',
-      members: <String, String>{'All': 'all', 'RootOnly': 'rootonly'},
+      members: <String, String>{'All': 'all', 'RootOnly': 'rootOnly'},
     ),
     'ManagedLustreFileSystemSkuName': MigrateEnum(
       name: 'ManagedLustreFileSystemSkuName',
@@ -247506,31 +247506,31 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'ManagedRedisClusteringPolicy': MigrateEnum(
       name: 'ManagedRedisClusteringPolicy',
       members: <String, String>{
-        'EnterpriseCluster': 'enterprisecluster',
-        'NoCluster': 'nocluster',
+        'EnterpriseCluster': 'enterpriseCluster',
+        'NoCluster': 'noCluster',
         'OSSCluster': 'osscluster',
       },
     ),
     'ManagedRedisEvictionPolicy': MigrateEnum(
       name: 'ManagedRedisEvictionPolicy',
       members: <String, String>{
-        'AllKeysLFU': 'allkeyslfu',
-        'AllKeysLRU': 'allkeyslru',
-        'AllKeysRandom': 'allkeysrandom',
-        'NoEviction': 'noeviction',
-        'VolatileLFU': 'volatilelfu',
-        'VolatileLRU': 'volatilelru',
-        'VolatileRandom': 'volatilerandom',
-        'VolatileTTL': 'volatilettl',
+        'AllKeysLFU': 'allKeysLfu',
+        'AllKeysLRU': 'allKeysLru',
+        'AllKeysRandom': 'allKeysRandom',
+        'NoEviction': 'noEviction',
+        'VolatileLFU': 'volatileLfu',
+        'VolatileLRU': 'volatileLru',
+        'VolatileRandom': 'volatileRandom',
+        'VolatileTTL': 'volatileTtl',
       },
     ),
     'ManagedRedisModuleName': MigrateEnum(
       name: 'ManagedRedisModuleName',
       members: <String, String>{
-        'RedisBloom': 'redisbloom',
-        'RedisTimeSeries': 'redistimeseries',
-        'RediSearch': 'redisearch',
-        'RedisJSON': 'redisjson',
+        'RedisBloom': 'redisBloom',
+        'RedisTimeSeries': 'redisTimeSeries',
+        'RediSearch': 'rediSearch',
+        'RedisJSON': 'redisJson',
       },
     ),
     'ManagedRedisPersistenceAppendOnlyFileBackupFrequency': MigrateEnum(
@@ -247562,44 +247562,44 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Balanced_B50': 'balancedB50',
         'Balanced_B500': 'balancedB500',
         'Balanced_B700': 'balancedB700',
-        'ComputeOptimized_X10': 'computeoptimizedX10',
-        'ComputeOptimized_X100': 'computeoptimizedX100',
-        'ComputeOptimized_X150': 'computeoptimizedX150',
-        'ComputeOptimized_X20': 'computeoptimizedX20',
-        'ComputeOptimized_X250': 'computeoptimizedX250',
-        'ComputeOptimized_X3': 'computeoptimizedX3',
-        'ComputeOptimized_X350': 'computeoptimizedX350',
-        'ComputeOptimized_X5': 'computeoptimizedX5',
-        'ComputeOptimized_X50': 'computeoptimizedX50',
-        'ComputeOptimized_X500': 'computeoptimizedX500',
-        'ComputeOptimized_X700': 'computeoptimizedX700',
-        'FlashOptimized_A1000': 'flashoptimizedA1000',
-        'FlashOptimized_A1500': 'flashoptimizedA1500',
-        'FlashOptimized_A2000': 'flashoptimizedA2000',
-        'FlashOptimized_A250': 'flashoptimizedA250',
-        'FlashOptimized_A4500': 'flashoptimizedA4500',
-        'FlashOptimized_A500': 'flashoptimizedA500',
-        'FlashOptimized_A700': 'flashoptimizedA700',
-        'MemoryOptimized_M10': 'memoryoptimizedM10',
-        'MemoryOptimized_M100': 'memoryoptimizedM100',
-        'MemoryOptimized_M1000': 'memoryoptimizedM1000',
-        'MemoryOptimized_M150': 'memoryoptimizedM150',
-        'MemoryOptimized_M1500': 'memoryoptimizedM1500',
-        'MemoryOptimized_M20': 'memoryoptimizedM20',
-        'MemoryOptimized_M2000': 'memoryoptimizedM2000',
-        'MemoryOptimized_M250': 'memoryoptimizedM250',
-        'MemoryOptimized_M350': 'memoryoptimizedM350',
-        'MemoryOptimized_M50': 'memoryoptimizedM50',
-        'MemoryOptimized_M500': 'memoryoptimizedM500',
-        'MemoryOptimized_M700': 'memoryoptimizedM700',
+        'ComputeOptimized_X10': 'computeOptimizedX10',
+        'ComputeOptimized_X100': 'computeOptimizedX100',
+        'ComputeOptimized_X150': 'computeOptimizedX150',
+        'ComputeOptimized_X20': 'computeOptimizedX20',
+        'ComputeOptimized_X250': 'computeOptimizedX250',
+        'ComputeOptimized_X3': 'computeOptimizedX3',
+        'ComputeOptimized_X350': 'computeOptimizedX350',
+        'ComputeOptimized_X5': 'computeOptimizedX5',
+        'ComputeOptimized_X50': 'computeOptimizedX50',
+        'ComputeOptimized_X500': 'computeOptimizedX500',
+        'ComputeOptimized_X700': 'computeOptimizedX700',
+        'FlashOptimized_A1000': 'flashOptimizedA1000',
+        'FlashOptimized_A1500': 'flashOptimizedA1500',
+        'FlashOptimized_A2000': 'flashOptimizedA2000',
+        'FlashOptimized_A250': 'flashOptimizedA250',
+        'FlashOptimized_A4500': 'flashOptimizedA4500',
+        'FlashOptimized_A500': 'flashOptimizedA500',
+        'FlashOptimized_A700': 'flashOptimizedA700',
+        'MemoryOptimized_M10': 'memoryOptimizedM10',
+        'MemoryOptimized_M100': 'memoryOptimizedM100',
+        'MemoryOptimized_M1000': 'memoryOptimizedM1000',
+        'MemoryOptimized_M150': 'memoryOptimizedM150',
+        'MemoryOptimized_M1500': 'memoryOptimizedM1500',
+        'MemoryOptimized_M20': 'memoryOptimizedM20',
+        'MemoryOptimized_M2000': 'memoryOptimizedM2000',
+        'MemoryOptimized_M250': 'memoryOptimizedM250',
+        'MemoryOptimized_M350': 'memoryOptimizedM350',
+        'MemoryOptimized_M50': 'memoryOptimizedM50',
+        'MemoryOptimized_M500': 'memoryOptimizedM500',
+        'MemoryOptimized_M700': 'memoryOptimizedM700',
       },
     ),
     'ManagementGroupPolicySetDefinitionPolicyType': MigrateEnum(
       name: 'ManagementGroupPolicySetDefinitionPolicyType',
       members: <String, String>{
-        'BuiltIn': 'builtin',
+        'BuiltIn': 'builtIn',
         'Custom': 'custom',
-        'NotSpecified': 'notspecified',
+        'NotSpecified': 'notSpecified',
         'Static': 'static',
       },
     ),
@@ -247607,16 +247607,16 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'ManagementGroupTemplateDeploymentDebugLevel',
       members: <String, String>{
         'none': 'none',
-        'requestContent': 'requestcontent',
-        'responseContent': 'responsecontent',
-        'requestContent, responseContent': 'requestcontentResponsecontent',
+        'requestContent': 'requestContent',
+        'responseContent': 'responseContent',
+        'requestContent, responseContent': 'requestContentResponseContent',
       },
     ),
     'ManagementLockLevel': MigrateEnum(
       name: 'ManagementLockLevel',
       members: <String, String>{
-        'CanNotDelete': 'cannotdelete',
-        'ReadOnly': 'readonly',
+        'CanNotDelete': 'canNotDelete',
+        'ReadOnly': 'readOnly',
       },
     ),
     'MapsAccountSkuName': MigrateEnum(
@@ -247630,8 +247630,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'MongoClusterAuthenticationMethods': MigrateEnum(
       name: 'MongoClusterAuthenticationMethods',
       members: <String, String>{
-        'MicrosoftEntraID': 'microsoftentraid',
-        'NativeAuth': 'nativeauth',
+        'MicrosoftEntraID': 'microsoftEntraId',
+        'NativeAuth': 'nativeAuth',
       },
     ),
     'MongoClusterComputeTier': MigrateEnum(
@@ -247653,15 +247653,15 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'MongoClusterCreateMode',
       members: <String, String>{
         'Default': 'defaultCase',
-        'GeoReplica': 'georeplica',
-        'PointInTimeRestore': 'pointintimerestore',
+        'GeoReplica': 'geoReplica',
+        'PointInTimeRestore': 'pointInTimeRestore',
       },
     ),
     'MongoClusterHighAvailabilityMode': MigrateEnum(
       name: 'MongoClusterHighAvailabilityMode',
       members: <String, String>{
         'Disabled': 'disabled',
-        'ZoneRedundantPreferred': 'zoneredundantpreferred',
+        'ZoneRedundantPreferred': 'zoneRedundantPreferred',
       },
     ),
     'MongoClusterPublicNetworkAccess': MigrateEnum(
@@ -247671,13 +247671,13 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'MongoClusterStorageType': MigrateEnum(
       name: 'MongoClusterStorageType',
       members: <String, String>{
-        'PremiumSSD': 'premiumssd',
-        'PremiumSSDv2': 'premiumssdv2',
+        'PremiumSSD': 'premiumSsd',
+        'PremiumSSDv2': 'premiumSsdv2',
       },
     ),
     'MongoClusterUserIdentityProviderType': MigrateEnum(
       name: 'MongoClusterUserIdentityProviderType',
-      members: <String, String>{'MicrosoftEntraID': 'microsoftentraid'},
+      members: <String, String>{'MicrosoftEntraID': 'microsoftEntraId'},
     ),
     'MongoClusterUserName': MigrateEnum(
       name: 'MongoClusterUserName',
@@ -247686,7 +247686,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'MongoClusterUserPrincipalType': MigrateEnum(
       name: 'MongoClusterUserPrincipalType',
       members: <String, String>{
-        'servicePrincipal': 'serviceprincipal',
+        'servicePrincipal': 'servicePrincipal',
         'user': 'user',
       },
     ),
@@ -247706,9 +247706,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Autoscale': 'autoscale',
         'Policy': 'policy',
         'Recommendation': 'recommendation',
-        'ResourceHealth': 'resourcehealth',
+        'ResourceHealth': 'resourceHealth',
         'Security': 'security',
-        'ServiceHealth': 'servicehealth',
+        'ServiceHealth': 'serviceHealth',
       },
     ),
     'MonitorActivityLogAlertCurrent': MigrateEnum(
@@ -247726,7 +247726,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Incident': 'incident',
         'Maintenance': 'maintenance',
         'Informational': 'informational',
-        'ActionRequired': 'actionrequired',
+        'ActionRequired': 'actionRequired',
         'Security': 'security',
       },
     ),
@@ -247762,8 +247762,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'MonitorActivityLogAlertReason': MigrateEnum(
       name: 'MonitorActivityLogAlertReason',
       members: <String, String>{
-        'PlatformInitiated': 'platforminitiated',
-        'UserInitiated': 'userinitiated',
+        'PlatformInitiated': 'platformInitiated',
+        'UserInitiated': 'userInitiated',
         'Unknown': 'unknown',
       },
     ),
@@ -247772,9 +247772,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Cost': 'cost',
         'Reliability': 'reliability',
-        'OperationalExcellence': 'operationalexcellence',
+        'OperationalExcellence': 'operationalExcellence',
         'Performance': 'performance',
-        'HighAvailability': 'highavailability',
+        'HighAvailability': 'highAvailability',
         'Security': 'security',
       },
     ),
@@ -247800,7 +247800,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     ),
     'MonitorAutoscaleSettingDimensionsOperator': MigrateEnum(
       name: 'MonitorAutoscaleSettingDimensionsOperator',
-      members: <String, String>{'Equals': 'equals', 'NotEquals': 'notequals'},
+      members: <String, String>{'Equals': 'equals', 'NotEquals': 'notEquals'},
     ),
     'MonitorAutoscaleSettingDirection': MigrateEnum(
       name: 'MonitorAutoscaleSettingDirection',
@@ -247810,18 +247810,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'MonitorAutoscaleSettingOperator',
       members: <String, String>{
         'Equals': 'equals',
-        'GreaterThan': 'greaterthan',
-        'GreaterThanOrEqual': 'greaterthanorequal',
-        'LessThan': 'lessthan',
-        'LessThanOrEqual': 'lessthanorequal',
-        'NotEquals': 'notequals',
+        'GreaterThan': 'greaterThan',
+        'GreaterThanOrEqual': 'greaterThanOrEqual',
+        'LessThan': 'lessThan',
+        'LessThanOrEqual': 'lessThanOrEqual',
+        'NotEquals': 'notEquals',
       },
     ),
     'MonitorAutoscaleSettingScaleMode': MigrateEnum(
       name: 'MonitorAutoscaleSettingScaleMode',
       members: <String, String>{
         'Enabled': 'enabled',
-        'ForecastOnly': 'forecastonly',
+        'ForecastOnly': 'forecastOnly',
       },
     ),
     'MonitorAutoscaleSettingStatistic': MigrateEnum(
@@ -247847,10 +247847,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'MonitorAutoscaleSettingType': MigrateEnum(
       name: 'MonitorAutoscaleSettingType',
       members: <String, String>{
-        'ChangeCount': 'changecount',
-        'ExactCount': 'exactcount',
-        'PercentChangeCount': 'percentchangecount',
-        'ServiceAllowedNextValue': 'serviceallowednextvalue',
+        'ChangeCount': 'changeCount',
+        'ExactCount': 'exactCount',
+        'PercentChangeCount': 'percentChangeCount',
+        'ServiceAllowedNextValue': 'serviceAllowedNextValue',
       },
     ),
     'MonitorDataCollectionEndpointKind': MigrateEnum(
@@ -247898,8 +247898,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Linux': 'linux',
         'Windows': 'windows',
-        'AgentDirectToStore': 'agentdirecttostore',
-        'WorkspaceTransforms': 'workspacetransforms',
+        'AgentDirectToStore': 'agentDirectToStore',
+        'WorkspaceTransforms': 'workspaceTransforms',
         'Direct': 'direct',
       },
     ),
@@ -247927,20 +247927,20 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'MonitorDataCollectionRuleRecordStartTimestampFormat',
       members: <String, String>{
         'dd/MMM/yyyy:HH:mm:ss zzz': 'ddMmmYyyyHhMmSsZzz',
-        'ddMMyy HH:mm:ss': 'ddmmyyHhMmSs',
+        'ddMMyy HH:mm:ss': 'ddMmyyHhMmSs',
         'ISO 8601': 'iso8601',
         'M/D/YYYY HH:MM:SS AM/PM': 'mDYyyyHhMmSsAmPm',
         'MMM d hh:mm:ss': 'mmmDHhMmSs',
         'Mon DD, YYYY HH:MM:SS': 'monDdYyyyHhMmSs',
         'YYYY-MM-DD HH:MM:SS': 'yyyyMmDdHhMmSs',
-        'yyMMdd HH:mm:ss': 'yymmddHhMmSs',
-        'yyyy-MM-ddTHH:mm:ssK': 'yyyyMmDdthhMmSsk',
+        'yyMMdd HH:mm:ss': 'yyMmddHhMmSs',
+        'yyyy-MM-ddTHH:mm:ssK': 'yyyyMmDdThhMmSsK',
       },
     ),
     'MonitorDataCollectionRuleStreams': MigrateEnum(
       name: 'MonitorDataCollectionRuleStreams',
       members: <String, String>{
-        'Microsoft-PrometheusMetrics': 'microsoftPrometheusmetrics',
+        'Microsoft-PrometheusMetrics': 'microsoftPrometheusMetrics',
       },
     ),
     'MonitorDataCollectionRuleType': MigrateEnum(
@@ -247959,7 +247959,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'MonitorDiagnosticSettingLogAnalyticsDestinationType',
       members: <String, String>{
         'Dedicated': 'dedicated',
-        'AzureDiagnostics': 'azurediagnostics',
+        'AzureDiagnostics': 'azureDiagnostics',
       },
     ),
     'MonitorMetricAlertAggregation': MigrateEnum(
@@ -247976,10 +247976,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'MonitorMetricAlertCriteriaOperator',
       members: <String, String>{
         'Equals': 'equals',
-        'GreaterThan': 'greaterthan',
-        'GreaterThanOrEqual': 'greaterthanorequal',
-        'LessThan': 'lessthan',
-        'LessThanOrEqual': 'lessthanorequal',
+        'GreaterThan': 'greaterThan',
+        'GreaterThanOrEqual': 'greaterThanOrEqual',
+        'LessThan': 'lessThan',
+        'LessThanOrEqual': 'lessThanOrEqual',
       },
     ),
     'MonitorMetricAlertDimensionOperator': MigrateEnum(
@@ -247987,15 +247987,15 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Include': 'include',
         'Exclude': 'exclude',
-        'StartsWith': 'startswith',
+        'StartsWith': 'startsWith',
       },
     ),
     'MonitorMetricAlertDynamicCriteriaOperator': MigrateEnum(
       name: 'MonitorMetricAlertDynamicCriteriaOperator',
       members: <String, String>{
-        'GreaterOrLessThan': 'greaterorlessthan',
-        'GreaterThan': 'greaterthan',
-        'LessThan': 'lessthan',
+        'GreaterOrLessThan': 'greaterOrLessThan',
+        'GreaterThan': 'greaterThan',
+        'LessThan': 'lessThan',
       },
     ),
     'MonitorMetricAlertFrequency': MigrateEnum(
@@ -248031,11 +248031,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     ),
     'MonitorPrivateLinkScopeIngestionAccessMode': MigrateEnum(
       name: 'MonitorPrivateLinkScopeIngestionAccessMode',
-      members: <String, String>{'Open': 'open', 'PrivateOnly': 'privateonly'},
+      members: <String, String>{'Open': 'open', 'PrivateOnly': 'privateOnly'},
     ),
     'MonitorPrivateLinkScopeQueryAccessMode': MigrateEnum(
       name: 'MonitorPrivateLinkScopeQueryAccessMode',
-      members: <String, String>{'Open': 'open', 'PrivateOnly': 'privateonly'},
+      members: <String, String>{'Open': 'open', 'PrivateOnly': 'privateOnly'},
     ),
     'MonitorScheduledQueryRulesAlertMetricTriggerType': MigrateEnum(
       name: 'MonitorScheduledQueryRulesAlertMetricTriggerType',
@@ -248044,17 +248044,17 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'MonitorScheduledQueryRulesAlertOperator': MigrateEnum(
       name: 'MonitorScheduledQueryRulesAlertOperator',
       members: <String, String>{
-        'GreaterThan': 'greaterthan',
-        'GreaterThanOrEqual': 'greaterthanorequal',
-        'LessThan': 'lessthan',
-        'LessThanOrEqual': 'lessthanorequal',
+        'GreaterThan': 'greaterThan',
+        'GreaterThanOrEqual': 'greaterThanOrEqual',
+        'LessThan': 'lessThan',
+        'LessThanOrEqual': 'lessThanOrEqual',
         'Equal': 'equal',
       },
     ),
     'MonitorScheduledQueryRulesAlertQueryType': MigrateEnum(
       name: 'MonitorScheduledQueryRulesAlertQueryType',
       members: <String, String>{
-        'ResultCount': 'resultcount',
+        'ResultCount': 'resultCount',
         'Number': 'number',
       },
     ),
@@ -248104,10 +248104,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'MonitorScheduledQueryRulesAlertV2Operator',
       members: <String, String>{
         'Equal': 'equal',
-        'GreaterThan': 'greaterthan',
-        'GreaterThanOrEqual': 'greaterthanorequal',
-        'LessThan': 'lessthan',
-        'LessThanOrEqual': 'lessthanorequal',
+        'GreaterThan': 'greaterThan',
+        'GreaterThanOrEqual': 'greaterThanOrEqual',
+        'LessThan': 'lessThan',
+        'LessThanOrEqual': 'lessThanOrEqual',
       },
     ),
     'MonitorScheduledQueryRulesAlertV2QueryTimeRangeOverride': MigrateEnum(
@@ -248165,14 +248165,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'MonitorSmartDetectorAlertRuleDetectorType': MigrateEnum(
       name: 'MonitorSmartDetectorAlertRuleDetectorType',
       members: <String, String>{
-        'FailureAnomaliesDetector': 'failureanomaliesdetector',
+        'FailureAnomaliesDetector': 'failureAnomaliesDetector',
         'RequestPerformanceDegradationDetector':
-            'requestperformancedegradationdetector',
+            'requestPerformanceDegradationDetector',
         'DependencyPerformanceDegradationDetector':
-            'dependencyperformancedegradationdetector',
-        'ExceptionVolumeChangedDetector': 'exceptionvolumechangeddetector',
-        'TraceSeverityDetector': 'traceseveritydetector',
-        'MemoryLeakDetector': 'memoryleakdetector',
+            'dependencyPerformanceDegradationDetector',
+        'ExceptionVolumeChangedDetector': 'exceptionVolumeChangedDetector',
+        'TraceSeverityDetector': 'traceSeverityDetector',
+        'MemoryLeakDetector': 'memoryLeakDetector',
       },
     ),
     'MonitorSmartDetectorAlertRuleSeverity': MigrateEnum(
@@ -248194,13 +248194,13 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Copy': 'copy',
         'Default': 'defaultCase',
-        'OnlineSecondary': 'onlinesecondary',
-        'PointInTimeRestore': 'pointintimerestore',
+        'OnlineSecondary': 'onlineSecondary',
+        'PointInTimeRestore': 'pointInTimeRestore',
         'Recovery': 'recovery',
         'Restore': 'restore',
-        'RestoreExternalBackup': 'restoreexternalbackup',
-        'RestoreExternalBackupSecondary': 'restoreexternalbackupsecondary',
-        'RestoreLongTermRetentionBackup': 'restorelongtermretentionbackup',
+        'RestoreExternalBackup': 'restoreExternalBackup',
+        'RestoreExternalBackupSecondary': 'restoreExternalBackupSecondary',
+        'RestoreLongTermRetentionBackup': 'restoreLongTermRetentionBackup',
         'Secondary': 'secondary',
       },
     ),
@@ -248219,83 +248219,83 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'MssqlDatabaseLicenseType': MigrateEnum(
       name: 'MssqlDatabaseLicenseType',
       members: <String, String>{
-        'BasePrice': 'baseprice',
-        'LicenseIncluded': 'licenseincluded',
+        'BasePrice': 'basePrice',
+        'LicenseIncluded': 'licenseIncluded',
       },
     ),
     'MssqlDatabaseMaintenanceConfigurationName': MigrateEnum(
       name: 'MssqlDatabaseMaintenanceConfigurationName',
       members: <String, String>{
         'SQL_Default': 'sqlDefault',
-        'SQL_EastUS_DB_1': 'sqlEastusDb1',
-        'SQL_EastUS2_DB_1': 'sqlEastus2Db1',
-        'SQL_SoutheastAsia_DB_1': 'sqlSoutheastasiaDb1',
-        'SQL_AustraliaEast_DB_1': 'sqlAustraliaeastDb1',
-        'SQL_NorthEurope_DB_1': 'sqlNortheuropeDb1',
-        'SQL_SouthCentralUS_DB_1': 'sqlSouthcentralusDb1',
-        'SQL_WestUS2_DB_1': 'sqlWestus2Db1',
+        'SQL_EastUS_DB_1': 'sqlEastUsDb1',
+        'SQL_EastUS2_DB_1': 'sqlEastUs2Db1',
+        'SQL_SoutheastAsia_DB_1': 'sqlSoutheastAsiaDb1',
+        'SQL_AustraliaEast_DB_1': 'sqlAustraliaEastDb1',
+        'SQL_NorthEurope_DB_1': 'sqlNorthEuropeDb1',
+        'SQL_SouthCentralUS_DB_1': 'sqlSouthCentralUsDb1',
+        'SQL_WestUS2_DB_1': 'sqlWestUs2Db1',
         'SQL_UKSouth_DB_1': 'sqlUksouthDb1',
-        'SQL_WestEurope_DB_1': 'sqlWesteuropeDb1',
-        'SQL_EastUS_DB_2': 'sqlEastusDb2',
-        'SQL_EastUS2_DB_2': 'sqlEastus2Db2',
-        'SQL_WestUS2_DB_2': 'sqlWestus2Db2',
-        'SQL_SoutheastAsia_DB_2': 'sqlSoutheastasiaDb2',
-        'SQL_AustraliaEast_DB_2': 'sqlAustraliaeastDb2',
-        'SQL_NorthEurope_DB_2': 'sqlNortheuropeDb2',
-        'SQL_SouthCentralUS_DB_2': 'sqlSouthcentralusDb2',
+        'SQL_WestEurope_DB_1': 'sqlWestEuropeDb1',
+        'SQL_EastUS_DB_2': 'sqlEastUsDb2',
+        'SQL_EastUS2_DB_2': 'sqlEastUs2Db2',
+        'SQL_WestUS2_DB_2': 'sqlWestUs2Db2',
+        'SQL_SoutheastAsia_DB_2': 'sqlSoutheastAsiaDb2',
+        'SQL_AustraliaEast_DB_2': 'sqlAustraliaEastDb2',
+        'SQL_NorthEurope_DB_2': 'sqlNorthEuropeDb2',
+        'SQL_SouthCentralUS_DB_2': 'sqlSouthCentralUsDb2',
         'SQL_UKSouth_DB_2': 'sqlUksouthDb2',
-        'SQL_WestEurope_DB_2': 'sqlWesteuropeDb2',
-        'SQL_AustraliaSoutheast_DB_1': 'sqlAustraliasoutheastDb1',
-        'SQL_BrazilSouth_DB_1': 'sqlBrazilsouthDb1',
-        'SQL_CanadaCentral_DB_1': 'sqlCanadacentralDb1',
-        'SQL_CanadaEast_DB_1': 'sqlCanadaeastDb1',
-        'SQL_CentralUS_DB_1': 'sqlCentralusDb1',
-        'SQL_EastAsia_DB_1': 'sqlEastasiaDb1',
-        'SQL_FranceCentral_DB_1': 'sqlFrancecentralDb1',
-        'SQL_GermanyWestCentral_DB_1': 'sqlGermanywestcentralDb1',
-        'SQL_CentralIndia_DB_1': 'sqlCentralindiaDb1',
-        'SQL_SouthIndia_DB_1': 'sqlSouthindiaDb1',
-        'SQL_JapanEast_DB_1': 'sqlJapaneastDb1',
-        'SQL_JapanWest_DB_1': 'sqlJapanwestDb1',
-        'SQL_NorthCentralUS_DB_1': 'sqlNorthcentralusDb1',
+        'SQL_WestEurope_DB_2': 'sqlWestEuropeDb2',
+        'SQL_AustraliaSoutheast_DB_1': 'sqlAustraliaSoutheastDb1',
+        'SQL_BrazilSouth_DB_1': 'sqlBrazilSouthDb1',
+        'SQL_CanadaCentral_DB_1': 'sqlCanadaCentralDb1',
+        'SQL_CanadaEast_DB_1': 'sqlCanadaEastDb1',
+        'SQL_CentralUS_DB_1': 'sqlCentralUsDb1',
+        'SQL_EastAsia_DB_1': 'sqlEastAsiaDb1',
+        'SQL_FranceCentral_DB_1': 'sqlFranceCentralDb1',
+        'SQL_GermanyWestCentral_DB_1': 'sqlGermanyWestCentralDb1',
+        'SQL_CentralIndia_DB_1': 'sqlCentralIndiaDb1',
+        'SQL_SouthIndia_DB_1': 'sqlSouthIndiaDb1',
+        'SQL_JapanEast_DB_1': 'sqlJapanEastDb1',
+        'SQL_JapanWest_DB_1': 'sqlJapanWestDb1',
+        'SQL_NorthCentralUS_DB_1': 'sqlNorthCentralUsDb1',
         'SQL_UKWest_DB_1': 'sqlUkwestDb1',
-        'SQL_WestUS_DB_1': 'sqlWestusDb1',
-        'SQL_AustraliaSoutheast_DB_2': 'sqlAustraliasoutheastDb2',
-        'SQL_BrazilSouth_DB_2': 'sqlBrazilsouthDb2',
-        'SQL_CanadaCentral_DB_2': 'sqlCanadacentralDb2',
-        'SQL_CanadaEast_DB_2': 'sqlCanadaeastDb2',
-        'SQL_CentralUS_DB_2': 'sqlCentralusDb2',
-        'SQL_EastAsia_DB_2': 'sqlEastasiaDb2',
-        'SQL_FranceCentral_DB_2': 'sqlFrancecentralDb2',
-        'SQL_GermanyWestCentral_DB_2': 'sqlGermanywestcentralDb2',
-        'SQL_CentralIndia_DB_2': 'sqlCentralindiaDb2',
-        'SQL_SouthIndia_DB_2': 'sqlSouthindiaDb2',
-        'SQL_JapanEast_DB_2': 'sqlJapaneastDb2',
-        'SQL_JapanWest_DB_2': 'sqlJapanwestDb2',
-        'SQL_NorthCentralUS_DB_2': 'sqlNorthcentralusDb2',
+        'SQL_WestUS_DB_1': 'sqlWestUsDb1',
+        'SQL_AustraliaSoutheast_DB_2': 'sqlAustraliaSoutheastDb2',
+        'SQL_BrazilSouth_DB_2': 'sqlBrazilSouthDb2',
+        'SQL_CanadaCentral_DB_2': 'sqlCanadaCentralDb2',
+        'SQL_CanadaEast_DB_2': 'sqlCanadaEastDb2',
+        'SQL_CentralUS_DB_2': 'sqlCentralUsDb2',
+        'SQL_EastAsia_DB_2': 'sqlEastAsiaDb2',
+        'SQL_FranceCentral_DB_2': 'sqlFranceCentralDb2',
+        'SQL_GermanyWestCentral_DB_2': 'sqlGermanyWestCentralDb2',
+        'SQL_CentralIndia_DB_2': 'sqlCentralIndiaDb2',
+        'SQL_SouthIndia_DB_2': 'sqlSouthIndiaDb2',
+        'SQL_JapanEast_DB_2': 'sqlJapanEastDb2',
+        'SQL_JapanWest_DB_2': 'sqlJapanWestDb2',
+        'SQL_NorthCentralUS_DB_2': 'sqlNorthCentralUsDb2',
         'SQL_UKWest_DB_2': 'sqlUkwestDb2',
-        'SQL_WestUS_DB_2': 'sqlWestusDb2',
-        'SQL_WestCentralUS_DB_1': 'sqlWestcentralusDb1',
-        'SQL_FranceSouth_DB_1': 'sqlFrancesouthDb1',
-        'SQL_WestCentralUS_DB_2': 'sqlWestcentralusDb2',
-        'SQL_FranceSouth_DB_2': 'sqlFrancesouthDb2',
-        'SQL_SwitzerlandNorth_DB_1': 'sqlSwitzerlandnorthDb1',
-        'SQL_SwitzerlandNorth_DB_2': 'sqlSwitzerlandnorthDb2',
-        'SQL_BrazilSoutheast_DB_1': 'sqlBrazilsoutheastDb1',
+        'SQL_WestUS_DB_2': 'sqlWestUsDb2',
+        'SQL_WestCentralUS_DB_1': 'sqlWestCentralUsDb1',
+        'SQL_FranceSouth_DB_1': 'sqlFranceSouthDb1',
+        'SQL_WestCentralUS_DB_2': 'sqlWestCentralUsDb2',
+        'SQL_FranceSouth_DB_2': 'sqlFranceSouthDb2',
+        'SQL_SwitzerlandNorth_DB_1': 'sqlSwitzerlandNorthDb1',
+        'SQL_SwitzerlandNorth_DB_2': 'sqlSwitzerlandNorthDb2',
+        'SQL_BrazilSoutheast_DB_1': 'sqlBrazilSoutheastDb1',
         'SQL_UAENorth_DB_1': 'sqlUaenorthDb1',
-        'SQL_BrazilSoutheast_DB_2': 'sqlBrazilsoutheastDb2',
+        'SQL_BrazilSoutheast_DB_2': 'sqlBrazilSoutheastDb2',
         'SQL_UAENorth_DB_2': 'sqlUaenorthDb2',
-        'SQL_SouthAfricaNorth_DB_1': 'sqlSouthafricanorthDb1',
-        'SQL_SouthAfricaNorth_DB_2': 'sqlSouthafricanorthDb2',
-        'SQL_WestUS3_DB_1': 'sqlWestus3Db1',
-        'SQL_WestUS3_DB_2': 'sqlWestus3Db2',
-        'SQL_SwedenCentral_DB_1': 'sqlSwedencentralDb1',
-        'SQL_SwedenCentral_DB_2': 'sqlSwedencentralDb2',
+        'SQL_SouthAfricaNorth_DB_1': 'sqlSouthAfricaNorthDb1',
+        'SQL_SouthAfricaNorth_DB_2': 'sqlSouthAfricaNorthDb2',
+        'SQL_WestUS3_DB_1': 'sqlWestUs3Db1',
+        'SQL_WestUS3_DB_2': 'sqlWestUs3Db2',
+        'SQL_SwedenCentral_DB_1': 'sqlSwedenCentralDb1',
+        'SQL_SwedenCentral_DB_2': 'sqlSwedenCentralDb2',
       },
     ),
     'MssqlDatabaseSampleName': MigrateEnum(
       name: 'MssqlDatabaseSampleName',
-      members: <String, String>{'AdventureWorksLT': 'adventureworkslt'},
+      members: <String, String>{'AdventureWorksLT': 'adventureWorksLt'},
     ),
     'MssqlDatabaseSecondaryType': MigrateEnum(
       name: 'MssqlDatabaseSecondaryType',
@@ -248313,7 +248313,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'MssqlDatabaseStorageAccountType',
       members: <String, String>{
         'Geo': 'geo',
-        'GeoZone': 'geozone',
+        'GeoZone': 'geoZone',
         'Local': 'local',
         'Zone': 'zone',
       },
@@ -248321,8 +248321,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'MssqlDatabaseStorageKeyType': MigrateEnum(
       name: 'MssqlDatabaseStorageKeyType',
       members: <String, String>{
-        'SharedAccessKey': 'sharedaccesskey',
-        'StorageAccessKey': 'storageaccesskey',
+        'SharedAccessKey': 'sharedAccessKey',
+        'StorageAccessKey': 'storageAccessKey',
       },
     ),
     'MssqlDatabaseVulnerabilityAssessmentRuleBaselineName': MigrateEnum(
@@ -248347,86 +248347,86 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'MssqlElasticpoolLicenseType': MigrateEnum(
       name: 'MssqlElasticpoolLicenseType',
       members: <String, String>{
-        'BasePrice': 'baseprice',
-        'LicenseIncluded': 'licenseincluded',
+        'BasePrice': 'basePrice',
+        'LicenseIncluded': 'licenseIncluded',
       },
     ),
     'MssqlElasticpoolMaintenanceConfigurationName': MigrateEnum(
       name: 'MssqlElasticpoolMaintenanceConfigurationName',
       members: <String, String>{
         'SQL_Default': 'sqlDefault',
-        'SQL_EastUS_DB_1': 'sqlEastusDb1',
-        'SQL_EastUS2_DB_1': 'sqlEastus2Db1',
-        'SQL_SoutheastAsia_DB_1': 'sqlSoutheastasiaDb1',
-        'SQL_AustraliaEast_DB_1': 'sqlAustraliaeastDb1',
-        'SQL_NorthEurope_DB_1': 'sqlNortheuropeDb1',
-        'SQL_SouthCentralUS_DB_1': 'sqlSouthcentralusDb1',
-        'SQL_WestUS2_DB_1': 'sqlWestus2Db1',
+        'SQL_EastUS_DB_1': 'sqlEastUsDb1',
+        'SQL_EastUS2_DB_1': 'sqlEastUs2Db1',
+        'SQL_SoutheastAsia_DB_1': 'sqlSoutheastAsiaDb1',
+        'SQL_AustraliaEast_DB_1': 'sqlAustraliaEastDb1',
+        'SQL_NorthEurope_DB_1': 'sqlNorthEuropeDb1',
+        'SQL_SouthCentralUS_DB_1': 'sqlSouthCentralUsDb1',
+        'SQL_WestUS2_DB_1': 'sqlWestUs2Db1',
         'SQL_UKSouth_DB_1': 'sqlUksouthDb1',
-        'SQL_WestEurope_DB_1': 'sqlWesteuropeDb1',
-        'SQL_EastUS_DB_2': 'sqlEastusDb2',
-        'SQL_EastUS2_DB_2': 'sqlEastus2Db2',
-        'SQL_WestUS2_DB_2': 'sqlWestus2Db2',
-        'SQL_SoutheastAsia_DB_2': 'sqlSoutheastasiaDb2',
-        'SQL_AustraliaEast_DB_2': 'sqlAustraliaeastDb2',
-        'SQL_NorthEurope_DB_2': 'sqlNortheuropeDb2',
-        'SQL_SouthCentralUS_DB_2': 'sqlSouthcentralusDb2',
+        'SQL_WestEurope_DB_1': 'sqlWestEuropeDb1',
+        'SQL_EastUS_DB_2': 'sqlEastUsDb2',
+        'SQL_EastUS2_DB_2': 'sqlEastUs2Db2',
+        'SQL_WestUS2_DB_2': 'sqlWestUs2Db2',
+        'SQL_SoutheastAsia_DB_2': 'sqlSoutheastAsiaDb2',
+        'SQL_AustraliaEast_DB_2': 'sqlAustraliaEastDb2',
+        'SQL_NorthEurope_DB_2': 'sqlNorthEuropeDb2',
+        'SQL_SouthCentralUS_DB_2': 'sqlSouthCentralUsDb2',
         'SQL_UKSouth_DB_2': 'sqlUksouthDb2',
-        'SQL_WestEurope_DB_2': 'sqlWesteuropeDb2',
-        'SQL_AustraliaSoutheast_DB_1': 'sqlAustraliasoutheastDb1',
-        'SQL_BrazilSouth_DB_1': 'sqlBrazilsouthDb1',
-        'SQL_CanadaCentral_DB_1': 'sqlCanadacentralDb1',
-        'SQL_CanadaEast_DB_1': 'sqlCanadaeastDb1',
-        'SQL_CentralUS_DB_1': 'sqlCentralusDb1',
-        'SQL_EastAsia_DB_1': 'sqlEastasiaDb1',
-        'SQL_FranceCentral_DB_1': 'sqlFrancecentralDb1',
-        'SQL_GermanyWestCentral_DB_1': 'sqlGermanywestcentralDb1',
-        'SQL_CentralIndia_DB_1': 'sqlCentralindiaDb1',
-        'SQL_SouthIndia_DB_1': 'sqlSouthindiaDb1',
-        'SQL_JapanEast_DB_1': 'sqlJapaneastDb1',
-        'SQL_JapanWest_DB_1': 'sqlJapanwestDb1',
-        'SQL_NorthCentralUS_DB_1': 'sqlNorthcentralusDb1',
+        'SQL_WestEurope_DB_2': 'sqlWestEuropeDb2',
+        'SQL_AustraliaSoutheast_DB_1': 'sqlAustraliaSoutheastDb1',
+        'SQL_BrazilSouth_DB_1': 'sqlBrazilSouthDb1',
+        'SQL_CanadaCentral_DB_1': 'sqlCanadaCentralDb1',
+        'SQL_CanadaEast_DB_1': 'sqlCanadaEastDb1',
+        'SQL_CentralUS_DB_1': 'sqlCentralUsDb1',
+        'SQL_EastAsia_DB_1': 'sqlEastAsiaDb1',
+        'SQL_FranceCentral_DB_1': 'sqlFranceCentralDb1',
+        'SQL_GermanyWestCentral_DB_1': 'sqlGermanyWestCentralDb1',
+        'SQL_CentralIndia_DB_1': 'sqlCentralIndiaDb1',
+        'SQL_SouthIndia_DB_1': 'sqlSouthIndiaDb1',
+        'SQL_JapanEast_DB_1': 'sqlJapanEastDb1',
+        'SQL_JapanWest_DB_1': 'sqlJapanWestDb1',
+        'SQL_NorthCentralUS_DB_1': 'sqlNorthCentralUsDb1',
         'SQL_UKWest_DB_1': 'sqlUkwestDb1',
-        'SQL_WestUS_DB_1': 'sqlWestusDb1',
-        'SQL_AustraliaSoutheast_DB_2': 'sqlAustraliasoutheastDb2',
-        'SQL_BrazilSouth_DB_2': 'sqlBrazilsouthDb2',
-        'SQL_CanadaCentral_DB_2': 'sqlCanadacentralDb2',
-        'SQL_CanadaEast_DB_2': 'sqlCanadaeastDb2',
-        'SQL_CentralUS_DB_2': 'sqlCentralusDb2',
-        'SQL_EastAsia_DB_2': 'sqlEastasiaDb2',
-        'SQL_FranceCentral_DB_2': 'sqlFrancecentralDb2',
-        'SQL_GermanyWestCentral_DB_2': 'sqlGermanywestcentralDb2',
-        'SQL_CentralIndia_DB_2': 'sqlCentralindiaDb2',
-        'SQL_SouthIndia_DB_2': 'sqlSouthindiaDb2',
-        'SQL_JapanEast_DB_2': 'sqlJapaneastDb2',
-        'SQL_JapanWest_DB_2': 'sqlJapanwestDb2',
-        'SQL_NorthCentralUS_DB_2': 'sqlNorthcentralusDb2',
+        'SQL_WestUS_DB_1': 'sqlWestUsDb1',
+        'SQL_AustraliaSoutheast_DB_2': 'sqlAustraliaSoutheastDb2',
+        'SQL_BrazilSouth_DB_2': 'sqlBrazilSouthDb2',
+        'SQL_CanadaCentral_DB_2': 'sqlCanadaCentralDb2',
+        'SQL_CanadaEast_DB_2': 'sqlCanadaEastDb2',
+        'SQL_CentralUS_DB_2': 'sqlCentralUsDb2',
+        'SQL_EastAsia_DB_2': 'sqlEastAsiaDb2',
+        'SQL_FranceCentral_DB_2': 'sqlFranceCentralDb2',
+        'SQL_GermanyWestCentral_DB_2': 'sqlGermanyWestCentralDb2',
+        'SQL_CentralIndia_DB_2': 'sqlCentralIndiaDb2',
+        'SQL_SouthIndia_DB_2': 'sqlSouthIndiaDb2',
+        'SQL_JapanEast_DB_2': 'sqlJapanEastDb2',
+        'SQL_JapanWest_DB_2': 'sqlJapanWestDb2',
+        'SQL_NorthCentralUS_DB_2': 'sqlNorthCentralUsDb2',
         'SQL_UKWest_DB_2': 'sqlUkwestDb2',
-        'SQL_WestUS_DB_2': 'sqlWestusDb2',
-        'SQL_WestCentralUS_DB_1': 'sqlWestcentralusDb1',
-        'SQL_FranceSouth_DB_1': 'sqlFrancesouthDb1',
-        'SQL_WestCentralUS_DB_2': 'sqlWestcentralusDb2',
-        'SQL_FranceSouth_DB_2': 'sqlFrancesouthDb2',
-        'SQL_SwitzerlandNorth_DB_1': 'sqlSwitzerlandnorthDb1',
-        'SQL_SwitzerlandNorth_DB_2': 'sqlSwitzerlandnorthDb2',
-        'SQL_BrazilSoutheast_DB_1': 'sqlBrazilsoutheastDb1',
+        'SQL_WestUS_DB_2': 'sqlWestUsDb2',
+        'SQL_WestCentralUS_DB_1': 'sqlWestCentralUsDb1',
+        'SQL_FranceSouth_DB_1': 'sqlFranceSouthDb1',
+        'SQL_WestCentralUS_DB_2': 'sqlWestCentralUsDb2',
+        'SQL_FranceSouth_DB_2': 'sqlFranceSouthDb2',
+        'SQL_SwitzerlandNorth_DB_1': 'sqlSwitzerlandNorthDb1',
+        'SQL_SwitzerlandNorth_DB_2': 'sqlSwitzerlandNorthDb2',
+        'SQL_BrazilSoutheast_DB_1': 'sqlBrazilSoutheastDb1',
         'SQL_UAENorth_DB_1': 'sqlUaenorthDb1',
-        'SQL_BrazilSoutheast_DB_2': 'sqlBrazilsoutheastDb2',
+        'SQL_BrazilSoutheast_DB_2': 'sqlBrazilSoutheastDb2',
         'SQL_UAENorth_DB_2': 'sqlUaenorthDb2',
-        'SQL_SouthAfricaNorth_DB_1': 'sqlSouthafricanorthDb1',
-        'SQL_SouthAfricaNorth_DB_2': 'sqlSouthafricanorthDb2',
-        'SQL_WestUS3_DB_1': 'sqlWestus3Db1',
-        'SQL_WestUS3_DB_2': 'sqlWestus3Db2',
-        'SQL_SwedenCentral_DB_1': 'sqlSwedencentralDb1',
-        'SQL_SwedenCentral_DB_2': 'sqlSwedencentralDb2',
+        'SQL_SouthAfricaNorth_DB_1': 'sqlSouthAfricaNorthDb1',
+        'SQL_SouthAfricaNorth_DB_2': 'sqlSouthAfricaNorthDb2',
+        'SQL_WestUS3_DB_1': 'sqlWestUs3Db1',
+        'SQL_WestUS3_DB_2': 'sqlWestUs3Db2',
+        'SQL_SwedenCentral_DB_1': 'sqlSwedenCentralDb1',
+        'SQL_SwedenCentral_DB_2': 'sqlSwedenCentralDb2',
       },
     ),
     'MssqlElasticpoolSkuName': MigrateEnum(
       name: 'MssqlElasticpoolSkuName',
       members: <String, String>{
-        'BasicPool': 'basicpool',
-        'StandardPool': 'standardpool',
-        'PremiumPool': 'premiumpool',
+        'BasicPool': 'basicPool',
+        'StandardPool': 'standardPool',
+        'PremiumPool': 'premiumPool',
         'GP_Gen4': 'gpGen4',
         'GP_Gen5': 'gpGen5',
         'GP_Fsv2': 'gpFsv2',
@@ -248445,8 +248445,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Basic': 'basic',
         'Standard': 'standard',
         'Premium': 'premium',
-        'GeneralPurpose': 'generalpurpose',
-        'BusinessCritical': 'businesscritical',
+        'GeneralPurpose': 'generalPurpose',
+        'BusinessCritical': 'businessCritical',
         'Hyperscale': 'hyperscale',
       },
     ),
@@ -248474,7 +248474,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'MssqlManagedInstanceDatabaseFormat': MigrateEnum(
       name: 'MssqlManagedInstanceDatabaseFormat',
       members: <String, String>{
-        'AlwaysUpToDate': 'alwaysuptodate',
+        'AlwaysUpToDate': 'alwaysUpToDate',
         'SQLServer2025': 'sqlserver2025',
         'SQLServer2022': 'sqlserver2022',
       },
@@ -248494,8 +248494,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'MssqlManagedInstanceLicenseType': MigrateEnum(
       name: 'MssqlManagedInstanceLicenseType',
       members: <String, String>{
-        'LicenseIncluded': 'licenseincluded',
-        'BasePrice': 'baseprice',
+        'LicenseIncluded': 'licenseIncluded',
+        'BasePrice': 'basePrice',
       },
     ),
     'MssqlManagedInstanceMinimumTlsVersion': MigrateEnum(
@@ -248527,7 +248527,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     ),
     'MssqlManagedInstanceServicePrincipalType': MigrateEnum(
       name: 'MssqlManagedInstanceServicePrincipalType',
-      members: <String, String>{'SystemAssigned': 'systemassigned'},
+      members: <String, String>{'SystemAssigned': 'systemAssigned'},
     ),
     'MssqlManagedInstanceSkuName': MigrateEnum(
       name: 'MssqlManagedInstanceSkuName',
@@ -248668,8 +248668,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'MssqlVirtualMachineGroupClusterSubnetType': MigrateEnum(
       name: 'MssqlVirtualMachineGroupClusterSubnetType',
       members: <String, String>{
-        'MultiSubnet': 'multisubnet',
-        'SingleSubnet': 'singlesubnet',
+        'MultiSubnet': 'multiSubnet',
+        'SingleSubnet': 'singleSubnet',
       },
     ),
     'MssqlVirtualMachineGroupSqlImageSku': MigrateEnum(
@@ -248715,16 +248715,16 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'MysqlFlexibleServerCreateMode',
       members: <String, String>{
         'Default': 'defaultCase',
-        'GeoRestore': 'georestore',
-        'PointInTimeRestore': 'pointintimerestore',
+        'GeoRestore': 'geoRestore',
+        'PointInTimeRestore': 'pointInTimeRestore',
         'Replica': 'replica',
       },
     ),
     'MysqlFlexibleServerMode': MigrateEnum(
       name: 'MysqlFlexibleServerMode',
       members: <String, String>{
-        'ZoneRedundant': 'zoneredundant',
-        'SameZone': 'samezone',
+        'ZoneRedundant': 'zoneRedundant',
+        'SameZone': 'sameZone',
       },
     ),
     'MysqlFlexibleServerPublicNetworkAccess': MigrateEnum(
@@ -248747,7 +248747,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'NatGatewaySkuName',
       members: <String, String>{
         'Standard': 'standard',
-        'StandardV2': 'standardv2',
+        'StandardV2': 'standardV2',
       },
     ),
     'NetappPoolEncryptionType': MigrateEnum(
@@ -248774,8 +248774,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'NetappVolumeEncryptionKeySource': MigrateEnum(
       name: 'NetappVolumeEncryptionKeySource',
       members: <String, String>{
-        'Microsoft.KeyVault': 'microsoftKeyvault',
-        'Microsoft.NetApp': 'microsoftNetapp',
+        'Microsoft.KeyVault': 'microsoftKeyVault',
+        'Microsoft.NetApp': 'microsoftNetApp',
       },
     ),
     'NetappVolumeEndpointType': MigrateEnum(
@@ -248785,8 +248785,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'NetappVolumeGroupOracleEncryptionKeySource': MigrateEnum(
       name: 'NetappVolumeGroupOracleEncryptionKeySource',
       members: <String, String>{
-        'Microsoft.KeyVault': 'microsoftKeyvault',
-        'Microsoft.NetApp': 'microsoftNetapp',
+        'Microsoft.KeyVault': 'microsoftKeyVault',
+        'Microsoft.NetApp': 'microsoftNetApp',
       },
     ),
     'NetappVolumeGroupOracleEndpointType': MigrateEnum(
@@ -248847,8 +248847,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'NetappVolumeGroupSapHanaEncryptionKeySource': MigrateEnum(
       name: 'NetappVolumeGroupSapHanaEncryptionKeySource',
       members: <String, String>{
-        'Microsoft.KeyVault': 'microsoftKeyvault',
-        'Microsoft.NetApp': 'microsoftNetapp',
+        'Microsoft.KeyVault': 'microsoftKeyVault',
+        'Microsoft.NetApp': 'microsoftNetApp',
       },
     ),
     'NetappVolumeGroupSapHanaEndpointType': MigrateEnum(
@@ -248922,10 +248922,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'NetappVolumeQuotaRuleQuotaType': MigrateEnum(
       name: 'NetappVolumeQuotaRuleQuotaType',
       members: <String, String>{
-        'DefaultGroupQuota': 'defaultgroupquota',
-        'DefaultUserQuota': 'defaultuserquota',
-        'IndividualGroupQuota': 'individualgroupquota',
-        'IndividualUserQuota': 'individualuserquota',
+        'DefaultGroupQuota': 'defaultGroupQuota',
+        'DefaultUserQuota': 'defaultUserQuota',
+        'IndividualGroupQuota': 'individualGroupQuota',
+        'IndividualUserQuota': 'individualUserQuota',
       },
     ),
     'NetappVolumeReplicationFrequency': MigrateEnum(
@@ -248941,7 +248941,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Default': 'defaultCase',
         'Never': 'never',
-        'OnRead': 'onread',
+        'OnRead': 'onRead',
       },
     ),
     'NetappVolumeServiceLevel': MigrateEnum(
@@ -248956,9 +248956,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'NetworkConnectionMonitorCoverageLevel': MigrateEnum(
       name: 'NetworkConnectionMonitorCoverageLevel',
       members: <String, String>{
-        'AboveAverage': 'aboveaverage',
+        'AboveAverage': 'aboveAverage',
         'Average': 'average',
-        'BelowAverage': 'belowaverage',
+        'BelowAverage': 'belowAverage',
         'Default': 'defaultCase',
         'Full': 'full',
         'Low': 'low',
@@ -248967,13 +248967,13 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'NetworkConnectionMonitorDestinationPortBehavior': MigrateEnum(
       name: 'NetworkConnectionMonitorDestinationPortBehavior',
       members: <String, String>{
-        'ListenIfAvailable': 'listenifavailable',
+        'ListenIfAvailable': 'listenIfAvailable',
         'None': 'none',
       },
     ),
     'NetworkConnectionMonitorItemType': MigrateEnum(
       name: 'NetworkConnectionMonitorItemType',
-      members: <String, String>{'AgentAddress': 'agentaddress'},
+      members: <String, String>{'AgentAddress': 'agentAddress'},
     ),
     'NetworkConnectionMonitorMethod': MigrateEnum(
       name: 'NetworkConnectionMonitorMethod',
@@ -248990,13 +248990,13 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'NetworkConnectionMonitorTargetResourceType': MigrateEnum(
       name: 'NetworkConnectionMonitorTargetResourceType',
       members: <String, String>{
-        'AzureArcVM': 'azurearcvm',
-        'AzureSubnet': 'azuresubnet',
-        'AzureVM': 'azurevm',
-        'AzureVNet': 'azurevnet',
-        'ExternalAddress': 'externaladdress',
-        'MMAWorkspaceMachine': 'mmaworkspacemachine',
-        'MMAWorkspaceNetwork': 'mmaworkspacenetwork',
+        'AzureArcVM': 'azureArcVm',
+        'AzureSubnet': 'azureSubnet',
+        'AzureVM': 'azureVm',
+        'AzureVNet': 'azureVnet',
+        'ExternalAddress': 'externalAddress',
+        'MMAWorkspaceMachine': 'mmaworkspaceMachine',
+        'MMAWorkspaceNetwork': 'mmaworkspaceNetwork',
       },
     ),
     'NetworkConnectionMonitorType': MigrateEnum(
@@ -249005,14 +249005,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     ),
     'NetworkFunctionCollectorPolicyDestinationTypes': MigrateEnum(
       name: 'NetworkFunctionCollectorPolicyDestinationTypes',
-      members: <String, String>{'AzureMonitor': 'azuremonitor'},
+      members: <String, String>{'AzureMonitor': 'azureMonitor'},
     ),
     'NetworkInterfaceAuxiliaryMode': MigrateEnum(
       name: 'NetworkInterfaceAuxiliaryMode',
       members: <String, String>{
-        'AcceleratedConnections': 'acceleratedconnections',
+        'AcceleratedConnections': 'acceleratedConnections',
         'Floating': 'floating',
-        'MaxConnections': 'maxconnections',
+        'MaxConnections': 'maxConnections',
       },
     ),
     'NetworkInterfaceAuxiliarySku': MigrateEnum(
@@ -249031,7 +249031,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'NetworkManagerAdminRuleAction',
       members: <String, String>{
         'Allow': 'allow',
-        'AlwaysAllow': 'alwaysallow',
+        'AlwaysAllow': 'alwaysAllow',
         'Deny': 'deny',
       },
     ),
@@ -249039,7 +249039,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'NetworkManagerAdminRuleAddressPrefixType',
       members: <String, String>{
         'IPPrefix': 'ipprefix',
-        'ServiceTag': 'servicetag',
+        'ServiceTag': 'serviceTag',
       },
     ),
     'NetworkManagerAdminRuleDirection': MigrateEnum(
@@ -249062,18 +249062,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
           name:
               'NetworkManagerConnectivityConfigurationConnectedGroupPrivateEndpointsScale',
           members: <String, String>{
-            'HighScale': 'highscale',
+            'HighScale': 'highScale',
             'Standard': 'standard',
           },
         ),
     'NetworkManagerConnectivityConfigurationConnectivityTopology': MigrateEnum(
       name: 'NetworkManagerConnectivityConfigurationConnectivityTopology',
-      members: <String, String>{'HubAndSpoke': 'hubandspoke', 'Mesh': 'mesh'},
+      members: <String, String>{'HubAndSpoke': 'hubAndSpoke', 'Mesh': 'mesh'},
     ),
     'NetworkManagerConnectivityConfigurationGroupConnectivity': MigrateEnum(
       name: 'NetworkManagerConnectivityConfigurationGroupConnectivity',
       members: <String, String>{
-        'DirectlyConnected': 'directlyconnected',
+        'DirectlyConnected': 'directlyConnected',
         'None': 'none',
       },
     ),
@@ -249081,7 +249081,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'NetworkManagerDeploymentScopeAccess',
       members: <String, String>{
         'Connectivity': 'connectivity',
-        'SecurityAdmin': 'securityadmin',
+        'SecurityAdmin': 'securityAdmin',
         'Routing': 'routing',
       },
     ),
@@ -249089,31 +249089,31 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'NetworkManagerNetworkGroupMemberType',
       members: <String, String>{
         'Subnet': 'subnet',
-        'VirtualNetwork': 'virtualnetwork',
+        'VirtualNetwork': 'virtualNetwork',
       },
     ),
     'NetworkManagerRoutingConfigurationRouteTableUsageMode': MigrateEnum(
       name: 'NetworkManagerRoutingConfigurationRouteTableUsageMode',
       members: <String, String>{
-        'ManagedOnly': 'managedonly',
-        'UseExisting': 'useexisting',
+        'ManagedOnly': 'managedOnly',
+        'UseExisting': 'useExisting',
       },
     ),
     'NetworkManagerRoutingRuleDestinationType': MigrateEnum(
       name: 'NetworkManagerRoutingRuleDestinationType',
       members: <String, String>{
-        'AddressPrefix': 'addressprefix',
-        'ServiceTag': 'servicetag',
+        'AddressPrefix': 'addressPrefix',
+        'ServiceTag': 'serviceTag',
       },
     ),
     'NetworkManagerRoutingRuleNextHopType': MigrateEnum(
       name: 'NetworkManagerRoutingRuleNextHopType',
       members: <String, String>{
         'Internet': 'internet',
-        'NoNextHop': 'nonexthop',
-        'VirtualAppliance': 'virtualappliance',
-        'VirtualNetworkGateway': 'virtualnetworkgateway',
-        'VnetLocal': 'vnetlocal',
+        'NoNextHop': 'noNextHop',
+        'VirtualAppliance': 'virtualAppliance',
+        'VirtualNetworkGateway': 'virtualNetworkGateway',
+        'VnetLocal': 'vnetLocal',
       },
     ),
     'NetworkManagerScopeAccesses': MigrateEnum(
@@ -249121,7 +249121,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Connectivity': 'connectivity',
         'Routing': 'routing',
-        'SecurityAdmin': 'securityadmin',
+        'SecurityAdmin': 'securityAdmin',
       },
     ),
     'NetworkManagerSecurityAdminConfigurationApplyOnNetworkIntentPolicyBasedServices':
@@ -249130,7 +249130,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
               'NetworkManagerSecurityAdminConfigurationApplyOnNetworkIntentPolicyBasedServices',
           members: <String, String>{
             'All': 'all',
-            'AllowRulesOnly': 'allowrulesonly',
+            'AllowRulesOnly': 'allowRulesOnly',
             'None': 'none',
           },
         ),
@@ -249224,14 +249224,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'NotificationHubNamespaceReplicationRegion': MigrateEnum(
       name: 'NotificationHubNamespaceReplicationRegion',
       members: <String, String>{
-        'AustraliaEast': 'australiaeast',
-        'BrazilSouth': 'brazilsouth',
+        'AustraliaEast': 'australiaEast',
+        'BrazilSouth': 'brazilSouth',
         'Default': 'defaultCase',
         'None': 'none',
-        'NorthEurope': 'northeurope',
-        'SouthAfricaNorth': 'southafricanorth',
-        'SouthEastAsia': 'southeastasia',
-        'WestUs2': 'westus2',
+        'NorthEurope': 'northEurope',
+        'SouthAfricaNorth': 'southAfricaNorth',
+        'SouthEastAsia': 'southEastAsia',
+        'WestUs2': 'westUs2',
       },
     ),
     'NotificationHubNamespaceSkuName': MigrateEnum(
@@ -249246,12 +249246,12 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'NotificationHubNamespaceType',
       members: <String, String>{
         'Messaging': 'messaging',
-        'NotificationHub': 'notificationhub',
+        'NotificationHub': 'notificationHub',
       },
     ),
     'OracleAutonomousDatabaseBackupType': MigrateEnum(
       name: 'OracleAutonomousDatabaseBackupType',
-      members: <String, String>{'LongTerm': 'longterm'},
+      members: <String, String>{'LongTerm': 'longTerm'},
     ),
     'OracleAutonomousDatabaseCloneFromBackupCloneType': MigrateEnum(
       name: 'OracleAutonomousDatabaseCloneFromBackupCloneType',
@@ -249269,8 +249269,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'OracleAutonomousDatabaseCloneFromBackupLicenseModel': MigrateEnum(
       name: 'OracleAutonomousDatabaseCloneFromBackupLicenseModel',
       members: <String, String>{
-        'BringYourOwnLicense': 'bringyourownlicense',
-        'LicenseIncluded': 'licenseincluded',
+        'BringYourOwnLicense': 'bringYourOwnLicense',
+        'LicenseIncluded': 'licenseIncluded',
       },
     ),
     'OracleAutonomousDatabaseCloneFromDatabaseCloneType': MigrateEnum(
@@ -249280,8 +249280,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'OracleAutonomousDatabaseCloneFromDatabaseLicenseModel': MigrateEnum(
       name: 'OracleAutonomousDatabaseCloneFromDatabaseLicenseModel',
       members: <String, String>{
-        'BringYourOwnLicense': 'bringyourownlicense',
-        'LicenseIncluded': 'licenseincluded',
+        'BringYourOwnLicense': 'bringYourOwnLicense',
+        'LicenseIncluded': 'licenseIncluded',
       },
     ),
     'OracleAutonomousDatabaseCloneFromDatabaseRefreshableModel': MigrateEnum(
@@ -249309,8 +249309,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'OracleAutonomousDatabaseLicenseModel': MigrateEnum(
       name: 'OracleAutonomousDatabaseLicenseModel',
       members: <String, String>{
-        'BringYourOwnLicense': 'bringyourownlicense',
-        'LicenseIncluded': 'licenseincluded',
+        'BringYourOwnLicense': 'bringYourOwnLicense',
+        'LicenseIncluded': 'licenseIncluded',
       },
     ),
     'OracleAutonomousDatabaseMaintenancePatchLevel': MigrateEnum(
@@ -249321,7 +249321,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'OracleAutonomousDatabaseRepeatCadence',
       members: <String, String>{
         'Monthly': 'monthly',
-        'OneTime': 'onetime',
+        'OneTime': 'oneTime',
         'Weekly': 'weekly',
         'Yearly': 'yearly',
       },
@@ -249329,8 +249329,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'OracleCloudVmClusterLicenseModel': MigrateEnum(
       name: 'OracleCloudVmClusterLicenseModel',
       members: <String, String>{
-        'BringYourOwnLicense': 'bringyourownlicense',
-        'LicenseIncluded': 'licenseincluded',
+        'BringYourOwnLicense': 'bringYourOwnLicense',
+        'LicenseIncluded': 'licenseIncluded',
       },
     ),
     'OracleExadataInfrastructurePatchingMode': MigrateEnum(
@@ -249351,15 +249351,15 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'OrchestratedVirtualMachineScaleSetAllocationStrategy': MigrateEnum(
       name: 'OrchestratedVirtualMachineScaleSetAllocationStrategy',
       members: <String, String>{
-        'CapacityOptimized': 'capacityoptimized',
-        'LowestPrice': 'lowestprice',
+        'CapacityOptimized': 'capacityOptimized',
+        'LowestPrice': 'lowestPrice',
         'Prioritized': 'prioritized',
       },
     ),
     'OrchestratedVirtualMachineScaleSetAuxiliaryMode': MigrateEnum(
       name: 'OrchestratedVirtualMachineScaleSetAuxiliaryMode',
       members: <String, String>{
-        'AcceleratedConnections': 'acceleratedconnections',
+        'AcceleratedConnections': 'acceleratedConnections',
         'Floating': 'floating',
       },
     ),
@@ -249371,24 +249371,24 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'OrchestratedVirtualMachineScaleSetCaching',
       members: <String, String>{
         'None': 'none',
-        'ReadOnly': 'readonly',
-        'ReadWrite': 'readwrite',
+        'ReadOnly': 'readOnly',
+        'ReadWrite': 'readWrite',
       },
     ),
     'OrchestratedVirtualMachineScaleSetCreateOption': MigrateEnum(
       name: 'OrchestratedVirtualMachineScaleSetCreateOption',
-      members: <String, String>{'Empty': 'empty', 'FromImage': 'fromimage'},
+      members: <String, String>{'Empty': 'empty', 'FromImage': 'fromImage'},
     ),
     'OrchestratedVirtualMachineScaleSetDataDiskStorageAccountType': MigrateEnum(
       name: 'OrchestratedVirtualMachineScaleSetDataDiskStorageAccountType',
       members: <String, String>{
         'Premium_LRS': 'premiumLrs',
-        'PremiumV2_LRS': 'premiumv2Lrs',
+        'PremiumV2_LRS': 'premiumV2Lrs',
         'Premium_ZRS': 'premiumZrs',
         'Standard_LRS': 'standardLrs',
-        'StandardSSD_LRS': 'standardssdLrs',
-        'StandardSSD_ZRS': 'standardssdZrs',
-        'UltraSSD_LRS': 'ultrassdLrs',
+        'StandardSSD_LRS': 'standardSsdLrs',
+        'StandardSSD_ZRS': 'standardSsdZrs',
+        'UltraSSD_LRS': 'ultraSsdLrs',
       },
     ),
     'OrchestratedVirtualMachineScaleSetEvictionPolicy': MigrateEnum(
@@ -249407,8 +249407,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateEnum(
           name: 'OrchestratedVirtualMachineScaleSetLinuxConfigurationPatchMode',
           members: <String, String>{
-            'AutomaticByPlatform': 'automaticbyplatform',
-            'ImageDefault': 'imagedefault',
+            'AutomaticByPlatform': 'automaticByPlatform',
+            'ImageDefault': 'imageDefault',
           },
         ),
     'OrchestratedVirtualMachineScaleSetNetworkApiVersion': MigrateEnum(
@@ -249428,23 +249428,23 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Premium_LRS': 'premiumLrs',
         'Premium_ZRS': 'premiumZrs',
         'Standard_LRS': 'standardLrs',
-        'StandardSSD_LRS': 'standardssdLrs',
-        'StandardSSD_ZRS': 'standardssdZrs',
+        'StandardSSD_LRS': 'standardSsdLrs',
+        'StandardSSD_ZRS': 'standardSsdZrs',
       },
     ),
     'OrchestratedVirtualMachineScaleSetPatchAssessmentMode': MigrateEnum(
       name: 'OrchestratedVirtualMachineScaleSetPatchAssessmentMode',
       members: <String, String>{
-        'AutomaticByPlatform': 'automaticbyplatform',
-        'ImageDefault': 'imagedefault',
+        'AutomaticByPlatform': 'automaticByPlatform',
+        'ImageDefault': 'imageDefault',
       },
     ),
     'OrchestratedVirtualMachineScaleSetPlacement': MigrateEnum(
       name: 'OrchestratedVirtualMachineScaleSetPlacement',
       members: <String, String>{
-        'CacheDisk': 'cachedisk',
-        'NvmeDisk': 'nvmedisk',
-        'ResourceDisk': 'resourcedisk',
+        'CacheDisk': 'cacheDisk',
+        'NvmeDisk': 'nvmeDisk',
+        'ResourceDisk': 'resourceDisk',
       },
     ),
     'OrchestratedVirtualMachineScaleSetPriority': MigrateEnum(
@@ -249458,8 +249458,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'OrchestratedVirtualMachineScaleSetSetting': MigrateEnum(
       name: 'OrchestratedVirtualMachineScaleSetSetting',
       members: <String, String>{
-        'AutoLogon': 'autologon',
-        'FirstLogonCommands': 'firstlogoncommands',
+        'AutoLogon': 'autoLogon',
+        'FirstLogonCommands': 'firstLogonCommands',
       },
     ),
     'OrchestratedVirtualMachineScaleSetUpgradeMode': MigrateEnum(
@@ -249479,8 +249479,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
           name:
               'OrchestratedVirtualMachineScaleSetWindowsConfigurationPatchMode',
           members: <String, String>{
-            'AutomaticByOS': 'automaticbyos',
-            'AutomaticByPlatform': 'automaticbyplatform',
+            'AutomaticByOS': 'automaticByOs',
+            'AutomaticByPlatform': 'automaticByPlatform',
             'Manual': 'manual',
           },
         ),
@@ -249488,59 +249488,59 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'PaloAltoLocalRulestackAntiSpywareProfile',
       members: <String, String>{
         'Custom': 'custom',
-        'BestPractice': 'bestpractice',
+        'BestPractice': 'bestPractice',
       },
     ),
     'PaloAltoLocalRulestackAntiVirusProfile': MigrateEnum(
       name: 'PaloAltoLocalRulestackAntiVirusProfile',
       members: <String, String>{
         'Custom': 'custom',
-        'BestPractice': 'bestpractice',
+        'BestPractice': 'bestPractice',
       },
     ),
     'PaloAltoLocalRulestackDnsSubscription': MigrateEnum(
       name: 'PaloAltoLocalRulestackDnsSubscription',
       members: <String, String>{
         'Custom': 'custom',
-        'BestPractice': 'bestpractice',
+        'BestPractice': 'bestPractice',
       },
     ),
     'PaloAltoLocalRulestackFileBlockingProfile': MigrateEnum(
       name: 'PaloAltoLocalRulestackFileBlockingProfile',
       members: <String, String>{
         'Custom': 'custom',
-        'BestPractice': 'bestpractice',
+        'BestPractice': 'bestPractice',
       },
     ),
     'PaloAltoLocalRulestackRuleAction': MigrateEnum(
       name: 'PaloAltoLocalRulestackRuleAction',
       members: <String, String>{
         'Allow': 'allow',
-        'DenyResetBoth': 'denyresetboth',
-        'DenyResetServer': 'denyresetserver',
-        'DenySilent': 'denysilent',
+        'DenyResetBoth': 'denyResetBoth',
+        'DenyResetServer': 'denyResetServer',
+        'DenySilent': 'denySilent',
       },
     ),
     'PaloAltoLocalRulestackRuleDecryptionRuleType': MigrateEnum(
       name: 'PaloAltoLocalRulestackRuleDecryptionRuleType',
       members: <String, String>{
         'None': 'none',
-        'SSLInboundInspection': 'sslinboundinspection',
-        'SSLOutboundInspection': 'ssloutboundinspection',
+        'SSLInboundInspection': 'sslinboundInspection',
+        'SSLOutboundInspection': 'ssloutboundInspection',
       },
     ),
     'PaloAltoLocalRulestackUrlFilteringProfile': MigrateEnum(
       name: 'PaloAltoLocalRulestackUrlFilteringProfile',
       members: <String, String>{
         'Custom': 'custom',
-        'BestPractice': 'bestpractice',
+        'BestPractice': 'bestPractice',
       },
     ),
     'PaloAltoLocalRulestackVulnerabilityProfile': MigrateEnum(
       name: 'PaloAltoLocalRulestackVulnerabilityProfile',
       members: <String, String>{
         'Custom': 'custom',
-        'BestPractice': 'bestpractice',
+        'BestPractice': 'bestPractice',
       },
     ),
     'PaloAltoNextGenerationFirewallVirtualHubLocalRulestackProtocol':
@@ -249584,13 +249584,13 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'All': 'all',
         'Indexed': 'indexed',
-        'Microsoft.ContainerService.Data': 'microsoftContainerserviceData',
-        'Microsoft.CustomerLockbox.Data': 'microsoftCustomerlockboxData',
-        'Microsoft.DataCatalog.Data': 'microsoftDatacatalogData',
-        'Microsoft.KeyVault.Data': 'microsoftKeyvaultData',
+        'Microsoft.ContainerService.Data': 'microsoftContainerServiceData',
+        'Microsoft.CustomerLockbox.Data': 'microsoftCustomerLockboxData',
+        'Microsoft.DataCatalog.Data': 'microsoftDataCatalogData',
+        'Microsoft.KeyVault.Data': 'microsoftKeyVaultData',
         'Microsoft.Kubernetes.Data': 'microsoftKubernetesData',
         'Microsoft.MachineLearningServices.Data':
-            'microsoftMachinelearningservicesData',
+            'microsoftMachineLearningServicesData',
         'Microsoft.Network.Data': 'microsoftNetworkData',
         'Microsoft.Synapse.Data': 'microsoftSynapseData',
       },
@@ -249598,19 +249598,19 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'PolicySetDefinitionPolicyType': MigrateEnum(
       name: 'PolicySetDefinitionPolicyType',
       members: <String, String>{
-        'BuiltIn': 'builtin',
+        'BuiltIn': 'builtIn',
         'Custom': 'custom',
-        'NotSpecified': 'notspecified',
+        'NotSpecified': 'notSpecified',
         'Static': 'static',
       },
     ),
     'PolicyVirtualMachineConfigurationAssignmentType': MigrateEnum(
       name: 'PolicyVirtualMachineConfigurationAssignmentType',
       members: <String, String>{
-        'ApplyAndAutoCorrect': 'applyandautocorrect',
-        'ApplyAndMonitor': 'applyandmonitor',
+        'ApplyAndAutoCorrect': 'applyAndAutoCorrect',
+        'ApplyAndMonitor': 'applyAndMonitor',
         'Audit': 'audit',
-        'DeployAndAutoCorrect': 'deployandautocorrect',
+        'DeployAndAutoCorrect': 'deployAndAutoCorrect',
       },
     ),
     'PostgresqlFlexibleServerActiveDirectoryAdministratorPrincipalType':
@@ -249619,7 +249619,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
               'PostgresqlFlexibleServerActiveDirectoryAdministratorPrincipalType',
           members: <String, String>{
             'Group': 'group',
-            'ServicePrincipal': 'serviceprincipal',
+            'ServicePrincipal': 'servicePrincipal',
             'User': 'user',
           },
         ),
@@ -249627,18 +249627,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'PostgresqlFlexibleServerCreateMode',
       members: <String, String>{
         'Default': 'defaultCase',
-        'PointInTimeRestore': 'pointintimerestore',
+        'PointInTimeRestore': 'pointInTimeRestore',
         'Replica': 'replica',
-        'ReviveDropped': 'revivedropped',
-        'GeoRestore': 'georestore',
+        'ReviveDropped': 'reviveDropped',
+        'GeoRestore': 'geoRestore',
         'Update': 'update',
       },
     ),
     'PostgresqlFlexibleServerMode': MigrateEnum(
       name: 'PostgresqlFlexibleServerMode',
       members: <String, String>{
-        'SameZone': 'samezone',
-        'ZoneRedundant': 'zoneredundant',
+        'SameZone': 'sameZone',
+        'ZoneRedundant': 'zoneRedundant',
       },
     ),
     'PostgresqlFlexibleServerReplicationRole': MigrateEnum(
@@ -249665,7 +249665,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'PostgresqlFlexibleServerStorageType',
       members: <String, String>{
         'Premium_LRS': 'premiumLrs',
-        'PremiumV2_LRS': 'premiumv2Lrs',
+        'PremiumV2_LRS': 'premiumV2Lrs',
       },
     ),
     'PostgresqlFlexibleServerVersion': MigrateEnum(
@@ -249683,7 +249683,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     ),
     'PostgresqlFlexibleServerVirtualEndpointType': MigrateEnum(
       name: 'PostgresqlFlexibleServerVirtualEndpointType',
-      members: <String, String>{'ReadWrite': 'readwrite'},
+      members: <String, String>{'ReadWrite': 'readWrite'},
     ),
     'PowerbiEmbeddedMode': MigrateEnum(
       name: 'PowerbiEmbeddedMode',
@@ -249710,13 +249710,13 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'PrivateDnsZoneVirtualNetworkLinkResolutionPolicy',
       members: <String, String>{
         'Default': 'defaultCase',
-        'NxDomainRedirect': 'nxdomainredirect',
+        'NxDomainRedirect': 'nxDomainRedirect',
       },
     ),
     'PrivateEndpointIpVersionType': MigrateEnum(
       name: 'PrivateEndpointIpVersionType',
       members: <String, String>{
-        'DualStack': 'dualstack',
+        'DualStack': 'dualStack',
         'IPv4': 'ipv4',
         'IPv6': 'ipv6',
       },
@@ -249734,16 +249734,16 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Disabled': 'disabled',
         'Enabled': 'enabled',
-        'VirtualNetworkInherited': 'virtualnetworkinherited',
+        'VirtualNetworkInherited': 'virtualNetworkInherited',
       },
     ),
     'PublicIpDomainNameLabelScope': MigrateEnum(
       name: 'PublicIpDomainNameLabelScope',
       members: <String, String>{
-        'NoReuse': 'noreuse',
-        'ResourceGroupReuse': 'resourcegroupreuse',
-        'SubscriptionReuse': 'subscriptionreuse',
-        'TenantReuse': 'tenantreuse',
+        'NoReuse': 'noReuse',
+        'ResourceGroupReuse': 'resourceGroupReuse',
+        'SubscriptionReuse': 'subscriptionReuse',
+        'TenantReuse': 'tenantReuse',
       },
     ),
     'PublicIpPrefixIpVersion': MigrateEnum(
@@ -249754,7 +249754,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'PublicIpPrefixSku',
       members: <String, String>{
         'Standard': 'standard',
-        'StandardV2': 'standardv2',
+        'StandardV2': 'standardV2',
       },
     ),
     'PublicIpPrefixSkuTier': MigrateEnum(
@@ -249766,7 +249766,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Basic': 'basic',
         'Standard': 'standard',
-        'StandardV2': 'standardv2',
+        'StandardV2': 'standardV2',
       },
     ),
     'PublicIpSkuTier': MigrateEnum(
@@ -249800,21 +249800,21 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'RecoveryServicesVaultStorageModeType': MigrateEnum(
       name: 'RecoveryServicesVaultStorageModeType',
       members: <String, String>{
-        'GeoRedundant': 'georedundant',
-        'LocallyRedundant': 'locallyredundant',
-        'ZoneRedundant': 'zoneredundant',
+        'GeoRedundant': 'geoRedundant',
+        'LocallyRedundant': 'locallyRedundant',
+        'ZoneRedundant': 'zoneRedundant',
       },
     ),
     'RedhatOpenshiftClusterOutboundType': MigrateEnum(
       name: 'RedhatOpenshiftClusterOutboundType',
       members: <String, String>{
         'Loadbalancer': 'loadbalancer',
-        'UserDefinedRouting': 'userdefinedrouting',
+        'UserDefinedRouting': 'userDefinedRouting',
       },
     ),
     'RedhatOpenshiftClusterType': MigrateEnum(
       name: 'RedhatOpenshiftClusterType',
-      members: <String, String>{'UserAssigned': 'userassigned'},
+      members: <String, String>{'UserAssigned': 'userAssigned'},
     ),
     'RedhatOpenshiftClusterVisibility': MigrateEnum(
       name: 'RedhatOpenshiftClusterVisibility',
@@ -249824,7 +249824,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'RedisCacheDataPersistenceAuthenticationMethod',
       members: <String, String>{
         'SAS': 'sas',
-        'ManagedIdentity': 'managedidentity',
+        'ManagedIdentity': 'managedIdentity',
       },
     ),
     'RedisCacheFamily': MigrateEnum(
@@ -249858,24 +249858,24 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'ResourceGroupPolicyRemediationResourceDiscoveryMode': MigrateEnum(
       name: 'ResourceGroupPolicyRemediationResourceDiscoveryMode',
       members: <String, String>{
-        'ExistingNonCompliant': 'existingnoncompliant',
-        'ReEvaluateCompliance': 'reevaluatecompliance',
+        'ExistingNonCompliant': 'existingNonCompliant',
+        'ReEvaluateCompliance': 'reEvaluateCompliance',
       },
     ),
     'ResourceGroupTemplateDeploymentDebugLevel': MigrateEnum(
       name: 'ResourceGroupTemplateDeploymentDebugLevel',
       members: <String, String>{
         'none': 'none',
-        'requestContent': 'requestcontent',
-        'responseContent': 'responsecontent',
-        'requestContent, responseContent': 'requestcontentResponsecontent',
+        'requestContent': 'requestContent',
+        'responseContent': 'responseContent',
+        'requestContent, responseContent': 'requestContentResponseContent',
       },
     ),
     'ResourcePolicyRemediationResourceDiscoveryMode': MigrateEnum(
       name: 'ResourcePolicyRemediationResourceDiscoveryMode',
       members: <String, String>{
-        'ExistingNonCompliant': 'existingnoncompliant',
-        'ReEvaluateCompliance': 'reevaluatecompliance',
+        'ExistingNonCompliant': 'existingNonCompliant',
+        'ReEvaluateCompliance': 'reEvaluateCompliance',
       },
     ),
     'RoleAssignmentConditionVersion': MigrateEnum(
@@ -249887,7 +249887,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'User': 'user',
         'Group': 'group',
-        'ServicePrincipal': 'serviceprincipal',
+        'ServicePrincipal': 'servicePrincipal',
       },
     ),
     'RoleManagementPolicyExpireAfter': MigrateEnum(
@@ -249966,8 +249966,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Contains': 'contains',
         'Equals': 'equals',
-        'NotContains': 'notcontains',
-        'NotEquals': 'notequals',
+        'NotContains': 'notContains',
+        'NotEquals': 'notEquals',
         'Unknown': 'unknown',
       },
     ),
@@ -249994,18 +249994,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Internet': 'internet',
         'None': 'none',
-        'VirtualAppliance': 'virtualappliance',
-        'VirtualApplianceEcmp': 'virtualapplianceecmp',
-        'VirtualNetworkGateway': 'virtualnetworkgateway',
-        'VnetLocal': 'vnetlocal',
+        'VirtualAppliance': 'virtualAppliance',
+        'VirtualApplianceEcmp': 'virtualApplianceEcmp',
+        'VirtualNetworkGateway': 'virtualNetworkGateway',
+        'VnetLocal': 'vnetLocal',
       },
     ),
     'RouteServerHubRoutingPreference': MigrateEnum(
       name: 'RouteServerHubRoutingPreference',
       members: <String, String>{
         'ASPath': 'aspath',
-        'ExpressRoute': 'expressroute',
-        'VpnGateway': 'vpngateway',
+        'ExpressRoute': 'expressRoute',
+        'VpnGateway': 'vpnGateway',
       },
     ),
     'RouteServerSku': MigrateEnum(
@@ -250015,7 +250015,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'SearchServiceAuthenticationFailureMode': MigrateEnum(
       name: 'SearchServiceAuthenticationFailureMode',
       members: <String, String>{
-        'http401WithBearerChallenge': 'http401withbearerchallenge',
+        'http401WithBearerChallenge': 'http401withBearerChallenge',
         'http403': 'http403',
       },
     ),
@@ -250023,13 +250023,13 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'SearchServiceHostingMode',
       members: <String, String>{
         'Default': 'defaultCase',
-        'HighDensity': 'highdensity',
+        'HighDensity': 'highDensity',
       },
     ),
     'SearchServiceNetworkRuleBypassOption': MigrateEnum(
       name: 'SearchServiceNetworkRuleBypassOption',
       members: <String, String>{
-        'AzureServices': 'azureservices',
+        'AzureServices': 'azureServices',
         'None': 'none',
       },
     ),
@@ -250055,22 +250055,22 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Unknown': 'unknown',
         'Compute': 'compute',
         'Data': 'data',
-        'IdentityAndAccess': 'identityandaccess',
-        'IoT': 'iot',
+        'IdentityAndAccess': 'identityAndAccess',
+        'IoT': 'ioT',
         'Networking': 'networking',
       },
     ),
     'SecurityCenterAssessmentPolicyThreats': MigrateEnum(
       name: 'SecurityCenterAssessmentPolicyThreats',
       members: <String, String>{
-        'AccountBreach': 'accountbreach',
-        'DataExfiltration': 'dataexfiltration',
-        'DataSpillage': 'dataspillage',
-        'MaliciousInsider': 'maliciousinsider',
-        'ElevationOfPrivilege': 'elevationofprivilege',
-        'ThreatResistance': 'threatresistance',
-        'MissingCoverage': 'missingcoverage',
-        'DenialOfService': 'denialofservice',
+        'AccountBreach': 'accountBreach',
+        'DataExfiltration': 'dataExfiltration',
+        'DataSpillage': 'dataSpillage',
+        'MaliciousInsider': 'maliciousInsider',
+        'ElevationOfPrivilege': 'elevationOfPrivilege',
+        'ThreatResistance': 'threatResistance',
+        'MissingCoverage': 'missingCoverage',
+        'DenialOfService': 'denialOfService',
       },
     ),
     'SecurityCenterAutomationEventSource': MigrateEnum(
@@ -250078,30 +250078,30 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Alerts': 'alerts',
         'Assessments': 'assessments',
-        'AssessmentsSnapshot': 'assessmentssnapshot',
-        'RegulatoryComplianceAssessment': 'regulatorycomplianceassessment',
+        'AssessmentsSnapshot': 'assessmentsSnapshot',
+        'RegulatoryComplianceAssessment': 'regulatoryComplianceAssessment',
         'RegulatoryComplianceAssessmentSnapshot':
-            'regulatorycomplianceassessmentsnapshot',
-        'SecureScoreControls': 'securescorecontrols',
-        'SecureScoreControlsSnapshot': 'securescorecontrolssnapshot',
-        'SecureScores': 'securescores',
-        'SecureScoresSnapshot': 'securescoressnapshot',
-        'SubAssessments': 'subassessments',
-        'SubAssessmentsSnapshot': 'subassessmentssnapshot',
+            'regulatoryComplianceAssessmentSnapshot',
+        'SecureScoreControls': 'secureScoreControls',
+        'SecureScoreControlsSnapshot': 'secureScoreControlsSnapshot',
+        'SecureScores': 'secureScores',
+        'SecureScoresSnapshot': 'secureScoresSnapshot',
+        'SubAssessments': 'subAssessments',
+        'SubAssessmentsSnapshot': 'subAssessmentsSnapshot',
       },
     ),
     'SecurityCenterAutomationOperator': MigrateEnum(
       name: 'SecurityCenterAutomationOperator',
       members: <String, String>{
         'Contains': 'contains',
-        'EndsWith': 'endswith',
+        'EndsWith': 'endsWith',
         'Equals': 'equals',
-        'GreaterThan': 'greaterthan',
-        'GreaterThanOrEqualTo': 'greaterthanorequalto',
-        'LesserThan': 'lesserthan',
-        'LesserThanOrEqualTo': 'lesserthanorequalto',
-        'NotEquals': 'notequals',
-        'StartsWith': 'startswith',
+        'GreaterThan': 'greaterThan',
+        'GreaterThanOrEqualTo': 'greaterThanOrEqualTo',
+        'LesserThan': 'lesserThan',
+        'LesserThanOrEqualTo': 'lesserThanOrEqualTo',
+        'NotEquals': 'notEquals',
+        'StartsWith': 'startsWith',
       },
     ),
     'SecurityCenterAutomationPropertyType': MigrateEnum(
@@ -250116,8 +250116,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'SecurityCenterAutomationType': MigrateEnum(
       name: 'SecurityCenterAutomationType',
       members: <String, String>{
-        'EventHub': 'eventhub',
-        'LogicApp': 'logicapp',
+        'EventHub': 'eventHub',
+        'LogicApp': 'logicApp',
         'Workspace': 'workspace',
       },
     ),
@@ -250125,7 +250125,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateEnum(
           name:
               'SecurityCenterServerVulnerabilityAssessmentsSettingVulnerabilityAssessmentProvider',
-          members: <String, String>{'MdeTvm': 'mdetvm'},
+          members: <String, String>{'MdeTvm': 'mdeTvm'},
         ),
     'SecurityCenterSettingName': MigrateEnum(
       name: 'SecurityCenterSettingName',
@@ -250143,20 +250143,20 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'AI': 'ai',
         'Api': 'api',
-        'AppServices': 'appservices',
-        'ContainerRegistry': 'containerregistry',
-        'KeyVaults': 'keyvaults',
-        'KubernetesService': 'kubernetesservice',
-        'SqlServers': 'sqlservers',
-        'SqlServerVirtualMachines': 'sqlservervirtualmachines',
-        'StorageAccounts': 'storageaccounts',
-        'VirtualMachines': 'virtualmachines',
+        'AppServices': 'appServices',
+        'ContainerRegistry': 'containerRegistry',
+        'KeyVaults': 'keyVaults',
+        'KubernetesService': 'kubernetesService',
+        'SqlServers': 'sqlServers',
+        'SqlServerVirtualMachines': 'sqlServerVirtualMachines',
+        'StorageAccounts': 'storageAccounts',
+        'VirtualMachines': 'virtualMachines',
         'Arm': 'arm',
         'Dns': 'dns',
-        'OpenSourceRelationalDatabases': 'opensourcerelationaldatabases',
+        'OpenSourceRelationalDatabases': 'openSourceRelationalDatabases',
         'Containers': 'containers',
-        'CosmosDbs': 'cosmosdbs',
-        'CloudPosture': 'cloudposture',
+        'CosmosDbs': 'cosmosDbs',
+        'CloudPosture': 'cloudPosture',
       },
     ),
     'SentinelAlertRuleAnomalyBuiltInMode': MigrateEnum(
@@ -250189,7 +250189,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
             'azureActiveDirectoryIdentityProtection',
         'Azure Advanced Threat Protection': 'azureAdvancedThreatProtection',
         'Azure Security Center': 'azureSecurityCenter',
-        'Azure Security Center for IoT': 'azureSecurityCenterForIot',
+        'Azure Security Center for IoT': 'azureSecurityCenterForIoT',
         'Microsoft Cloud App Security': 'microsoftCloudAppSecurity',
         'Microsoft Defender Advanced Threat Protection':
             'microsoftDefenderAdvancedThreatProtection',
@@ -250209,14 +250209,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'SentinelAlertRuleNrtAggregationMethod': MigrateEnum(
       name: 'SentinelAlertRuleNrtAggregationMethod',
       members: <String, String>{
-        'AlertPerResult': 'alertperresult',
-        'SingleAlert': 'singlealert',
+        'AlertPerResult': 'alertPerResult',
+        'SingleAlert': 'singleAlert',
       },
     ),
     'SentinelAlertRuleNrtByAlertDetails': MigrateEnum(
       name: 'SentinelAlertRuleNrtByAlertDetails',
       members: <String, String>{
-        'DisplayName': 'displayname',
+        'DisplayName': 'displayName',
         'Severity': 'severity',
       },
     ),
@@ -250224,45 +250224,45 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'SentinelAlertRuleNrtByEntities',
       members: <String, String>{
         'Account': 'account',
-        'AzureResource': 'azureresource',
-        'CloudApplication': 'cloudapplication',
+        'AzureResource': 'azureResource',
+        'CloudApplication': 'cloudApplication',
         'DNS': 'dns',
         'File': 'file',
-        'FileHash': 'filehash',
+        'FileHash': 'fileHash',
         'Host': 'host',
         'IP': 'ip',
-        'MailCluster': 'mailcluster',
-        'MailMessage': 'mailmessage',
+        'MailCluster': 'mailCluster',
+        'MailMessage': 'mailMessage',
         'Mailbox': 'mailbox',
         'Malware': 'malware',
         'Process': 'process',
-        'RegistryKey': 'registrykey',
-        'RegistryValue': 'registryvalue',
-        'SecurityGroup': 'securitygroup',
-        'SubmissionMail': 'submissionmail',
+        'RegistryKey': 'registryKey',
+        'RegistryValue': 'registryValue',
+        'SecurityGroup': 'securityGroup',
+        'SubmissionMail': 'submissionMail',
         'URL': 'url',
       },
     ),
     'SentinelAlertRuleNrtDynamicPropertyName': MigrateEnum(
       name: 'SentinelAlertRuleNrtDynamicPropertyName',
       members: <String, String>{
-        'AlertLink': 'alertlink',
-        'ConfidenceLevel': 'confidencelevel',
-        'ConfidenceScore': 'confidencescore',
-        'ExtendedLinks': 'extendedlinks',
-        'ProductComponentName': 'productcomponentname',
-        'ProductName': 'productname',
-        'ProviderName': 'providername',
-        'RemediationSteps': 'remediationsteps',
-        'SubTechniques': 'subtechniques',
+        'AlertLink': 'alertLink',
+        'ConfidenceLevel': 'confidenceLevel',
+        'ConfidenceScore': 'confidenceScore',
+        'ExtendedLinks': 'extendedLinks',
+        'ProductComponentName': 'productComponentName',
+        'ProductName': 'productName',
+        'ProviderName': 'providerName',
+        'RemediationSteps': 'remediationSteps',
+        'SubTechniques': 'subTechniques',
         'Techniques': 'techniques',
       },
     ),
     'SentinelAlertRuleNrtEntityMatchingMethod': MigrateEnum(
       name: 'SentinelAlertRuleNrtEntityMatchingMethod',
       members: <String, String>{
-        'AllEntities': 'allentities',
-        'AnyAlert': 'anyalert',
+        'AllEntities': 'allEntities',
+        'AnyAlert': 'anyAlert',
         'Selected': 'selected',
       },
     ),
@@ -250270,22 +250270,22 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'SentinelAlertRuleNrtEntityType',
       members: <String, String>{
         'Account': 'account',
-        'AzureResource': 'azureresource',
-        'CloudApplication': 'cloudapplication',
+        'AzureResource': 'azureResource',
+        'CloudApplication': 'cloudApplication',
         'DNS': 'dns',
         'File': 'file',
-        'FileHash': 'filehash',
+        'FileHash': 'fileHash',
         'Host': 'host',
         'IP': 'ip',
-        'MailCluster': 'mailcluster',
-        'MailMessage': 'mailmessage',
+        'MailCluster': 'mailCluster',
+        'MailMessage': 'mailMessage',
         'Mailbox': 'mailbox',
         'Malware': 'malware',
         'Process': 'process',
-        'RegistryKey': 'registrykey',
-        'RegistryValue': 'registryvalue',
-        'SecurityGroup': 'securitygroup',
-        'SubmissionMail': 'submissionmail',
+        'RegistryKey': 'registryKey',
+        'RegistryValue': 'registryValue',
+        'SecurityGroup': 'securityGroup',
+        'SubmissionMail': 'submissionMail',
         'URL': 'url',
       },
     ),
@@ -250302,35 +250302,35 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'SentinelAlertRuleNrtTactics',
       members: <String, String>{
         'Collection': 'collection',
-        'CommandAndControl': 'commandandcontrol',
-        'CredentialAccess': 'credentialaccess',
-        'DefenseEvasion': 'defenseevasion',
+        'CommandAndControl': 'commandAndControl',
+        'CredentialAccess': 'credentialAccess',
+        'DefenseEvasion': 'defenseEvasion',
         'Discovery': 'discovery',
         'Execution': 'execution',
         'Exfiltration': 'exfiltration',
         'Impact': 'impact',
-        'ImpairProcessControl': 'impairprocesscontrol',
-        'InhibitResponseFunction': 'inhibitresponsefunction',
-        'InitialAccess': 'initialaccess',
-        'LateralMovement': 'lateralmovement',
+        'ImpairProcessControl': 'impairProcessControl',
+        'InhibitResponseFunction': 'inhibitResponseFunction',
+        'InitialAccess': 'initialAccess',
+        'LateralMovement': 'lateralMovement',
         'Persistence': 'persistence',
-        'PreAttack': 'preattack',
-        'PrivilegeEscalation': 'privilegeescalation',
+        'PreAttack': 'preAttack',
+        'PrivilegeEscalation': 'privilegeEscalation',
         'Reconnaissance': 'reconnaissance',
-        'ResourceDevelopment': 'resourcedevelopment',
+        'ResourceDevelopment': 'resourceDevelopment',
       },
     ),
     'SentinelAlertRuleScheduledAggregationMethod': MigrateEnum(
       name: 'SentinelAlertRuleScheduledAggregationMethod',
       members: <String, String>{
-        'AlertPerResult': 'alertperresult',
-        'SingleAlert': 'singlealert',
+        'AlertPerResult': 'alertPerResult',
+        'SingleAlert': 'singleAlert',
       },
     ),
     'SentinelAlertRuleScheduledByAlertDetails': MigrateEnum(
       name: 'SentinelAlertRuleScheduledByAlertDetails',
       members: <String, String>{
-        'DisplayName': 'displayname',
+        'DisplayName': 'displayName',
         'Severity': 'severity',
       },
     ),
@@ -250338,45 +250338,45 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'SentinelAlertRuleScheduledByEntities',
       members: <String, String>{
         'Account': 'account',
-        'AzureResource': 'azureresource',
-        'CloudApplication': 'cloudapplication',
+        'AzureResource': 'azureResource',
+        'CloudApplication': 'cloudApplication',
         'DNS': 'dns',
         'File': 'file',
-        'FileHash': 'filehash',
+        'FileHash': 'fileHash',
         'Host': 'host',
         'IP': 'ip',
-        'MailCluster': 'mailcluster',
-        'MailMessage': 'mailmessage',
+        'MailCluster': 'mailCluster',
+        'MailMessage': 'mailMessage',
         'Mailbox': 'mailbox',
         'Malware': 'malware',
         'Process': 'process',
-        'RegistryKey': 'registrykey',
-        'RegistryValue': 'registryvalue',
-        'SecurityGroup': 'securitygroup',
-        'SubmissionMail': 'submissionmail',
+        'RegistryKey': 'registryKey',
+        'RegistryValue': 'registryValue',
+        'SecurityGroup': 'securityGroup',
+        'SubmissionMail': 'submissionMail',
         'URL': 'url',
       },
     ),
     'SentinelAlertRuleScheduledDynamicPropertyName': MigrateEnum(
       name: 'SentinelAlertRuleScheduledDynamicPropertyName',
       members: <String, String>{
-        'AlertLink': 'alertlink',
-        'ConfidenceLevel': 'confidencelevel',
-        'ConfidenceScore': 'confidencescore',
-        'ExtendedLinks': 'extendedlinks',
-        'ProductComponentName': 'productcomponentname',
-        'ProductName': 'productname',
-        'ProviderName': 'providername',
-        'RemediationSteps': 'remediationsteps',
-        'SubTechniques': 'subtechniques',
+        'AlertLink': 'alertLink',
+        'ConfidenceLevel': 'confidenceLevel',
+        'ConfidenceScore': 'confidenceScore',
+        'ExtendedLinks': 'extendedLinks',
+        'ProductComponentName': 'productComponentName',
+        'ProductName': 'productName',
+        'ProviderName': 'providerName',
+        'RemediationSteps': 'remediationSteps',
+        'SubTechniques': 'subTechniques',
         'Techniques': 'techniques',
       },
     ),
     'SentinelAlertRuleScheduledEntityMatchingMethod': MigrateEnum(
       name: 'SentinelAlertRuleScheduledEntityMatchingMethod',
       members: <String, String>{
-        'AllEntities': 'allentities',
-        'AnyAlert': 'anyalert',
+        'AllEntities': 'allEntities',
+        'AnyAlert': 'anyAlert',
         'Selected': 'selected',
       },
     ),
@@ -250384,22 +250384,22 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'SentinelAlertRuleScheduledEntityType',
       members: <String, String>{
         'Account': 'account',
-        'AzureResource': 'azureresource',
-        'CloudApplication': 'cloudapplication',
+        'AzureResource': 'azureResource',
+        'CloudApplication': 'cloudApplication',
         'DNS': 'dns',
         'File': 'file',
-        'FileHash': 'filehash',
+        'FileHash': 'fileHash',
         'Host': 'host',
         'IP': 'ip',
-        'MailCluster': 'mailcluster',
-        'MailMessage': 'mailmessage',
+        'MailCluster': 'mailCluster',
+        'MailMessage': 'mailMessage',
         'Mailbox': 'mailbox',
         'Malware': 'malware',
         'Process': 'process',
-        'RegistryKey': 'registrykey',
-        'RegistryValue': 'registryvalue',
-        'SecurityGroup': 'securitygroup',
-        'SubmissionMail': 'submissionmail',
+        'RegistryKey': 'registryKey',
+        'RegistryValue': 'registryValue',
+        'SecurityGroup': 'securityGroup',
+        'SubmissionMail': 'submissionMail',
         'URL': 'url',
       },
     ),
@@ -250416,31 +250416,31 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'SentinelAlertRuleScheduledTactics',
       members: <String, String>{
         'Collection': 'collection',
-        'CommandAndControl': 'commandandcontrol',
-        'CredentialAccess': 'credentialaccess',
-        'DefenseEvasion': 'defenseevasion',
+        'CommandAndControl': 'commandAndControl',
+        'CredentialAccess': 'credentialAccess',
+        'DefenseEvasion': 'defenseEvasion',
         'Discovery': 'discovery',
         'Execution': 'execution',
         'Exfiltration': 'exfiltration',
         'Impact': 'impact',
-        'ImpairProcessControl': 'impairprocesscontrol',
-        'InhibitResponseFunction': 'inhibitresponsefunction',
-        'InitialAccess': 'initialaccess',
-        'LateralMovement': 'lateralmovement',
+        'ImpairProcessControl': 'impairProcessControl',
+        'InhibitResponseFunction': 'inhibitResponseFunction',
+        'InitialAccess': 'initialAccess',
+        'LateralMovement': 'lateralMovement',
         'Persistence': 'persistence',
-        'PreAttack': 'preattack',
-        'PrivilegeEscalation': 'privilegeescalation',
+        'PreAttack': 'preAttack',
+        'PrivilegeEscalation': 'privilegeEscalation',
         'Reconnaissance': 'reconnaissance',
-        'ResourceDevelopment': 'resourcedevelopment',
+        'ResourceDevelopment': 'resourceDevelopment',
       },
     ),
     'SentinelAlertRuleScheduledTriggerOperator': MigrateEnum(
       name: 'SentinelAlertRuleScheduledTriggerOperator',
       members: <String, String>{
         'Equal': 'equal',
-        'GreaterThan': 'greaterthan',
-        'LessThan': 'lessthan',
-        'NotEqual': 'notequal',
+        'GreaterThan': 'greaterThan',
+        'LessThan': 'lessThan',
+        'NotEqual': 'notEqual',
       },
     ),
     'SentinelAutomationRuleClassification': MigrateEnum(
@@ -250448,10 +250448,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Undetermined': 'undetermined',
         'BenignPositive_SuspiciousButExpected':
-            'benignpositiveSuspiciousbutexpected',
-        'FalsePositive_IncorrectAlertLogic': 'falsepositiveIncorrectalertlogic',
-        'FalsePositive_InaccurateData': 'falsepositiveInaccuratedata',
-        'TruePositive_SuspiciousActivity': 'truepositiveSuspiciousactivity',
+            'benignPositiveSuspiciousButExpected',
+        'FalsePositive_IncorrectAlertLogic': 'falsePositiveIncorrectAlertLogic',
+        'FalsePositive_InaccurateData': 'falsePositiveInaccurateData',
+        'TruePositive_SuspiciousActivity': 'truePositiveSuspiciousActivity',
       },
     ),
     'SentinelAutomationRuleSeverity': MigrateEnum(
@@ -250482,61 +250482,61 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'SentinelDataConnectorThreatIntelligenceTaxiiPollingFrequency': MigrateEnum(
       name: 'SentinelDataConnectorThreatIntelligenceTaxiiPollingFrequency',
       members: <String, String>{
-        'OnceADay': 'onceaday',
-        'OnceAMinute': 'onceaminute',
-        'OnceAnHour': 'onceanhour',
+        'OnceADay': 'onceAday',
+        'OnceAMinute': 'onceAminute',
+        'OnceAnHour': 'onceAnHour',
       },
     ),
     'SentinelMetadataKind': MigrateEnum(
       name: 'SentinelMetadataKind',
       members: <String, String>{
-        'AnalyticsRule': 'analyticsrule',
-        'AnalyticsRuleTemplate': 'analyticsruletemplate',
-        'AutomationRule': 'automationrule',
-        'AzureFunction': 'azurefunction',
-        'DataConnector': 'dataconnector',
-        'DataType': 'datatype',
-        'HuntingQuery': 'huntingquery',
-        'InvestigationQuery': 'investigationquery',
-        'LogicAppsCustomConnector': 'logicappscustomconnector',
+        'AnalyticsRule': 'analyticsRule',
+        'AnalyticsRuleTemplate': 'analyticsRuleTemplate',
+        'AutomationRule': 'automationRule',
+        'AzureFunction': 'azureFunction',
+        'DataConnector': 'dataConnector',
+        'DataType': 'dataType',
+        'HuntingQuery': 'huntingQuery',
+        'InvestigationQuery': 'investigationQuery',
+        'LogicAppsCustomConnector': 'logicAppsCustomConnector',
         'Parser': 'parser',
         'Playbook': 'playbook',
-        'PlaybookTemplate': 'playbooktemplate',
+        'PlaybookTemplate': 'playbookTemplate',
         'Solution': 'solution',
         'Watchlist': 'watchlist',
-        'WatchlistTemplate': 'watchlisttemplate',
+        'WatchlistTemplate': 'watchlistTemplate',
         'Workbook': 'workbook',
-        'WorkbookTemplate': 'workbooktemplate',
+        'WorkbookTemplate': 'workbookTemplate',
       },
     ),
     'SentinelMetadataSourceKind': MigrateEnum(
       name: 'SentinelMetadataSourceKind',
       members: <String, String>{
         'Community': 'community',
-        'LocalWorkspace': 'localworkspace',
+        'LocalWorkspace': 'localWorkspace',
         'Solution': 'solution',
-        'SourceRepository': 'sourcerepository',
+        'SourceRepository': 'sourceRepository',
       },
     ),
     'SentinelMetadataThreatAnalysisTactics': MigrateEnum(
       name: 'SentinelMetadataThreatAnalysisTactics',
       members: <String, String>{
         'Reconnaissance': 'reconnaissance',
-        'ResourceDevelopment': 'resourcedevelopment',
-        'InitialAccess': 'initialaccess',
+        'ResourceDevelopment': 'resourceDevelopment',
+        'InitialAccess': 'initialAccess',
         'Execution': 'execution',
         'Persistence': 'persistence',
-        'PrivilegeEscalation': 'privilegeescalation',
-        'DefenseEvasion': 'defenseevasion',
-        'CredentialAccess': 'credentialaccess',
+        'PrivilegeEscalation': 'privilegeEscalation',
+        'DefenseEvasion': 'defenseEvasion',
+        'CredentialAccess': 'credentialAccess',
         'Discovery': 'discovery',
-        'LateralMovement': 'lateralmovement',
+        'LateralMovement': 'lateralMovement',
         'Collection': 'collection',
-        'CommandAndControl': 'commandandcontrol',
+        'CommandAndControl': 'commandAndControl',
         'Exfiltration': 'exfiltration',
         'Impact': 'impact',
-        'ImpairProcessControl': 'impairprocesscontrol',
-        'InhibitResponseFunction': 'inhibitresponsefunction',
+        'ImpairProcessControl': 'impairProcessControl',
+        'InhibitResponseFunction': 'inhibitResponseFunction',
       },
     ),
     'SentinelMetadataTier': MigrateEnum(
@@ -250598,7 +250598,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Premium_LRS': 'premiumLrs',
         'Standard_LRS': 'standardLrs',
-        'StandardSSD_LRS': 'standardssdLrs',
+        'StandardSSD_LRS': 'standardSsdLrs',
       },
     ),
     'ServiceFabricManagedClusterProbeProtocol': MigrateEnum(
@@ -250616,8 +250616,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'ServiceFabricManagedClusterType': MigrateEnum(
       name: 'ServiceFabricManagedClusterType',
       members: <String, String>{
-        'AdminClient': 'adminclient',
-        'ReadOnlyClient': 'readonlyclient',
+        'AdminClient': 'adminClient',
+        'ReadOnlyClient': 'readOnlyClient',
       },
     ),
     'ServiceFabricManagedClusterUpgradeWave': MigrateEnum(
@@ -250633,7 +250633,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Linux': 'linux',
         'Windows': 'windows',
-        'WindowsContainer': 'windowscontainer',
+        'WindowsContainer': 'windowsContainer',
       },
     ),
     'ServicePlanSkuName': MigrateEnum(
@@ -250716,17 +250716,17 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Creating': 'creating',
         'Deleting': 'deleting',
         'Disabled': 'disabled',
-        'ReceiveDisabled': 'receivedisabled',
+        'ReceiveDisabled': 'receiveDisabled',
         'Renaming': 'renaming',
-        'SendDisabled': 'senddisabled',
+        'SendDisabled': 'sendDisabled',
         'Unknown': 'unknown',
       },
     ),
     'ServicebusSubscriptionRuleFilterType': MigrateEnum(
       name: 'ServicebusSubscriptionRuleFilterType',
       members: <String, String>{
-        'CorrelationFilter': 'correlationfilter',
-        'SqlFilter': 'sqlfilter',
+        'CorrelationFilter': 'correlationFilter',
+        'SqlFilter': 'sqlFilter',
       },
     ),
     'ServicebusSubscriptionStatus': MigrateEnum(
@@ -250734,7 +250734,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Active': 'active',
         'Disabled': 'disabled',
-        'ReceiveDisabled': 'receivedisabled',
+        'ReceiveDisabled': 'receiveDisabled',
       },
     ),
     'ServicebusTopicStatus': MigrateEnum(
@@ -250776,9 +250776,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'SharedImageVersionSignatureTemplateNames',
       members: <String, String>{
         'MicrosoftUefiCertificateAuthorityTemplate':
-            'microsoftueficertificateauthoritytemplate',
-        'MicrosoftWindowsTemplate': 'microsoftwindowstemplate',
-        'NoSignatureTemplate': 'nosignaturetemplate',
+            'microsoftUefiCertificateAuthorityTemplate',
+        'MicrosoftWindowsTemplate': 'microsoftWindowsTemplate',
+        'NoSignatureTemplate': 'noSignatureTemplate',
       },
     ),
     'SharedImageVersionStorageAccountType': MigrateEnum(
@@ -250800,9 +250800,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'SignalrServiceNetworkAclAllowedRequestTypes': MigrateEnum(
       name: 'SignalrServiceNetworkAclAllowedRequestTypes',
       members: <String, String>{
-        'ClientConnection': 'clientconnection',
+        'ClientConnection': 'clientConnection',
         'RESTAPI': 'restapi',
-        'ServerConnection': 'serverconnection',
+        'ServerConnection': 'serverConnection',
         'Trace': 'trace',
       },
     ),
@@ -250813,9 +250813,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'SignalrServiceNetworkAclDeniedRequestTypes': MigrateEnum(
       name: 'SignalrServiceNetworkAclDeniedRequestTypes',
       members: <String, String>{
-        'ClientConnection': 'clientconnection',
+        'ClientConnection': 'clientConnection',
         'RESTAPI': 'restapi',
-        'ServerConnection': 'serverconnection',
+        'ServerConnection': 'serverConnection',
         'Trace': 'trace',
       },
     ),
@@ -250831,44 +250831,44 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'SiteRecoveryProtectionContainerMappingAuthenticationType': MigrateEnum(
       name: 'SiteRecoveryProtectionContainerMappingAuthenticationType',
       members: <String, String>{
-        'RunAsAccount': 'runasaccount',
-        'SystemAssignedIdentity': 'systemassignedidentity',
+        'RunAsAccount': 'runAsAccount',
+        'SystemAssignedIdentity': 'systemAssignedIdentity',
       },
     ),
     'SiteRecoveryVmwareReplicatedVmDefaultRecoveryDiskType': MigrateEnum(
       name: 'SiteRecoveryVmwareReplicatedVmDefaultRecoveryDiskType',
       members: <String, String>{
         'Premium_LRS': 'premiumLrs',
-        'PremiumV2_LRS': 'premiumv2Lrs',
+        'PremiumV2_LRS': 'premiumV2Lrs',
         'Premium_ZRS': 'premiumZrs',
         'Standard_LRS': 'standardLrs',
-        'StandardSSD_LRS': 'standardssdLrs',
-        'StandardSSD_ZRS': 'standardssdZrs',
-        'UltraSSD_LRS': 'ultrassdLrs',
+        'StandardSSD_LRS': 'standardSsdLrs',
+        'StandardSSD_ZRS': 'standardSsdZrs',
+        'UltraSSD_LRS': 'ultraSsdLrs',
       },
     ),
     'SiteRecoveryVmwareReplicatedVmLicenseType': MigrateEnum(
       name: 'SiteRecoveryVmwareReplicatedVmLicenseType',
       members: <String, String>{
-        'NoLicenseType': 'nolicensetype',
-        'NotSpecified': 'notspecified',
-        'WindowsServer': 'windowsserver',
+        'NoLicenseType': 'noLicenseType',
+        'NotSpecified': 'notSpecified',
+        'WindowsServer': 'windowsServer',
       },
     ),
     'SnapshotCreateOption': MigrateEnum(
       name: 'SnapshotCreateOption',
       members: <String, String>{
         'Copy': 'copy',
-        'CopyStart': 'copystart',
+        'CopyStart': 'copyStart',
         'Import': 'import',
       },
     ),
     'SnapshotNetworkAccessPolicy': MigrateEnum(
       name: 'SnapshotNetworkAccessPolicy',
       members: <String, String>{
-        'AllowAll': 'allowall',
-        'AllowPrivate': 'allowprivate',
-        'DenyAll': 'denyall',
+        'AllowAll': 'allowAll',
+        'AllowPrivate': 'allowPrivate',
+        'DenyAll': 'denyAll',
       },
     ),
     'SourceControlTokenType': MigrateEnum(
@@ -250876,8 +250876,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Bitbucket': 'bitbucket',
         'Dropbox': 'dropbox',
-        'GitHub': 'github',
-        'OneDrive': 'onedrive',
+        'GitHub': 'gitHub',
+        'OneDrive': 'oneDrive',
       },
     ),
     'SpringCloudAcceleratorName': MigrateEnum(
@@ -250905,12 +250905,12 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'SpringCloudBuildPackBindingType': MigrateEnum(
       name: 'SpringCloudBuildPackBindingType',
       members: <String, String>{
-        'ApplicationInsights': 'applicationinsights',
-        'ApacheSkyWalking': 'apacheskywalking',
-        'AppDynamics': 'appdynamics',
+        'ApplicationInsights': 'applicationInsights',
+        'ApacheSkyWalking': 'apacheSkyWalking',
+        'AppDynamics': 'appDynamics',
         'Dynatrace': 'dynatrace',
-        'NewRelic': 'newrelic',
-        'ElasticAPM': 'elasticapm',
+        'NewRelic': 'newRelic',
+        'ElasticAPM': 'elasticApm',
       },
     ),
     'SpringCloudConfigurationServiceGeneration': MigrateEnum(
@@ -250932,24 +250932,24 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'ruby': 'ruby',
         'django': 'django',
         'nodejs': 'nodejs',
-        'springBoot': 'springboot',
+        'springBoot': 'springBoot',
       },
     ),
     'SpringCloudConnectionType': MigrateEnum(
       name: 'SpringCloudConnectionType',
       members: <String, String>{
         'secret': 'secret',
-        'servicePrincipalSecret': 'serviceprincipalsecret',
-        'servicePrincipalCertificate': 'serviceprincipalcertificate',
-        'systemAssignedIdentity': 'systemassignedidentity',
-        'userAssignedIdentity': 'userassignedidentity',
+        'servicePrincipalSecret': 'servicePrincipalSecret',
+        'servicePrincipalCertificate': 'servicePrincipalCertificate',
+        'systemAssignedIdentity': 'systemAssignedIdentity',
+        'userAssignedIdentity': 'userAssignedIdentity',
       },
     ),
     'SpringCloudConnectionVnetSolution': MigrateEnum(
       name: 'SpringCloudConnectionVnetSolution',
       members: <String, String>{
-        'privateLink': 'privatelink',
-        'serviceEndpoint': 'serviceendpoint',
+        'privateLink': 'privateLink',
+        'serviceEndpoint': 'serviceEndpoint',
       },
     ),
     'SpringCloudContainerDeploymentLanguageFramework': MigrateEnum(
@@ -250982,11 +250982,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'SpringCloudGatewayApplicationPerformanceMonitoringTypes': MigrateEnum(
       name: 'SpringCloudGatewayApplicationPerformanceMonitoringTypes',
       members: <String, String>{
-        'AppDynamics': 'appdynamics',
-        'ApplicationInsights': 'applicationinsights',
+        'AppDynamics': 'appDynamics',
+        'ApplicationInsights': 'applicationInsights',
         'Dynatrace': 'dynatrace',
-        'ElasticAPM': 'elasticapm',
-        'NewRelic': 'newrelic',
+        'ElasticAPM': 'elasticApm',
+        'NewRelic': 'newRelic',
       },
     ),
     'SpringCloudGatewayName': MigrateEnum(
@@ -251024,8 +251024,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'SpringCloudServiceOutboundType': MigrateEnum(
       name: 'SpringCloudServiceOutboundType',
       members: <String, String>{
-        'loadBalancer': 'loadbalancer',
-        'userDefinedRouting': 'userdefinedrouting',
+        'loadBalancer': 'loadBalancer',
+        'userDefinedRouting': 'userDefinedRouting',
       },
     ),
     'SpringCloudServiceSkuName': MigrateEnum(
@@ -251038,15 +251038,15 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Basic': 'basic',
         'Enterprise': 'enterprise',
         'Standard': 'standard',
-        'StandardGen2': 'standardgen2',
+        'StandardGen2': 'standardGen2',
       },
     ),
     'StackHciDeploymentSettingConfigurationMode': MigrateEnum(
       name: 'StackHciDeploymentSettingConfigurationMode',
       members: <String, String>{
         'Express': 'express',
-        'InfraOnly': 'infraonly',
-        'KeepStorage': 'keepstorage',
+        'InfraOnly': 'infraOnly',
+        'KeepStorage': 'keepStorage',
       },
     ),
     'StackHciDeploymentSettingTrafficType': MigrateEnum(
@@ -251059,7 +251059,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     ),
     'StackHciDeploymentSettingWitnessType': MigrateEnum(
       name: 'StackHciDeploymentSettingWitnessType',
-      members: <String, String>{'Cloud': 'cloud', 'FileShare': 'fileshare'},
+      members: <String, String>{'Cloud': 'cloud', 'FileShare': 'fileShare'},
     ),
     'StackHciLogicalNetworkIpAllocationMethod': MigrateEnum(
       name: 'StackHciLogicalNetworkIpAllocationMethod',
@@ -251091,8 +251091,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'StaticWebAppEnvironments': MigrateEnum(
       name: 'StaticWebAppEnvironments',
       members: <String, String>{
-        'AllEnvironments': 'allenvironments',
-        'StagingEnvironments': 'stagingenvironments',
+        'AllEnvironments': 'allEnvironments',
+        'StagingEnvironments': 'stagingEnvironments',
       },
     ),
     'StaticWebAppSkuSize': MigrateEnum(
@@ -251118,7 +251118,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'AAD': 'aad',
         'All': 'all',
-        'PrivateLink': 'privatelink',
+        'PrivateLink': 'privateLink',
       },
     ),
     'StorageAccountAllowedMethods': MigrateEnum(
@@ -251140,7 +251140,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'StorageAccountBypass': MigrateEnum(
       name: 'StorageAccountBypass',
       members: <String, String>{
-        'AzureServices': 'azureservices',
+        'AzureServices': 'azureServices',
         'Logging': 'logging',
         'Metrics': 'metrics',
         'None': 'none',
@@ -251157,8 +251157,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'StorageAccountChoice': MigrateEnum(
       name: 'StorageAccountChoice',
       members: <String, String>{
-        'InternetRouting': 'internetrouting',
-        'MicrosoftRouting': 'microsoftrouting',
+        'InternetRouting': 'internetRouting',
+        'MicrosoftRouting': 'microsoftRouting',
       },
     ),
     'StorageAccountDefaultAction': MigrateEnum(
@@ -251170,10 +251170,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'None': 'none',
         'StorageFileDataSmbShareContributor':
-            'storagefiledatasmbsharecontributor',
+            'storageFileDataSmbShareContributor',
         'StorageFileDataSmbShareElevatedContributor':
-            'storagefiledatasmbshareelevatedcontributor',
-        'StorageFileDataSmbShareReader': 'storagefiledatasmbsharereader',
+            'storageFileDataSmbShareElevatedContributor',
+        'StorageFileDataSmbShareReader': 'storageFileDataSmbShareReader',
       },
     ),
     'StorageAccountDirectoryType': MigrateEnum(
@@ -251187,7 +251187,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'StorageAccountDnsEndpointType': MigrateEnum(
       name: 'StorageAccountDnsEndpointType',
       members: <String, String>{
-        'AzureDnsZone': 'azurednszone',
+        'AzureDnsZone': 'azureDnsZone',
         'Standard': 'standard',
       },
     ),
@@ -251202,9 +251202,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'StorageAccountKind': MigrateEnum(
       name: 'StorageAccountKind',
       members: <String, String>{
-        'BlockBlobStorage': 'blockblobstorage',
-        'FileStorage': 'filestorage',
-        'StorageV2': 'storagev2',
+        'BlockBlobStorage': 'blockBlobStorage',
+        'FileStorage': 'fileStorage',
+        'StorageV2': 'storageV2',
       },
     ),
     'StorageAccountLocalUserService': MigrateEnum(
@@ -251218,7 +251218,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'StorageAccountNetworkRulesBypass': MigrateEnum(
       name: 'StorageAccountNetworkRulesBypass',
       members: <String, String>{
-        'AzureServices': 'azureservices',
+        'AzureServices': 'azureServices',
         'Logging': 'logging',
         'Metrics': 'metrics',
         'None': 'none',
@@ -251237,7 +251237,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Disabled': 'disabled',
         'Enabled': 'enabled',
-        'SecuredByPerimeter': 'securedbyperimeter',
+        'SecuredByPerimeter': 'securedByPerimeter',
       },
     ),
     'StorageAccountQueueEncryptionKeyType': MigrateEnum(
@@ -251314,9 +251314,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'StorageBlobInventoryPolicyBlobTypes': MigrateEnum(
       name: 'StorageBlobInventoryPolicyBlobTypes',
       members: <String, String>{
-        'blockBlob': 'blockblob',
-        'appendBlob': 'appendblob',
-        'pageBlob': 'pageblob',
+        'blockBlob': 'blockBlob',
+        'appendBlob': 'appendBlob',
+        'pageBlob': 'pageBlob',
       },
     ),
     'StorageBlobInventoryPolicyFormat': MigrateEnum(
@@ -251380,7 +251380,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'StorageDiscoveryWorkspaceResourceTypes': MigrateEnum(
       name: 'StorageDiscoveryWorkspaceResourceTypes',
       members: <String, String>{
-        'Microsoft.Storage/storageAccounts': 'microsoftStorageStorageaccounts',
+        'Microsoft.Storage/storageAccounts': 'microsoftStorageStorageAccounts',
       },
     ),
     'StorageDiscoveryWorkspaceSku': MigrateEnum(
@@ -251390,15 +251390,15 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'StorageEncryptionScopeSource': MigrateEnum(
       name: 'StorageEncryptionScopeSource',
       members: <String, String>{
-        'Microsoft.KeyVault': 'microsoftKeyvault',
+        'Microsoft.KeyVault': 'microsoftKeyVault',
         'Microsoft.Storage': 'microsoftStorage',
       },
     ),
     'StorageManagementPolicyBlobTypes': MigrateEnum(
       name: 'StorageManagementPolicyBlobTypes',
       members: <String, String>{
-        'blockBlob': 'blockblob',
-        'appendBlob': 'appendblob',
+        'blockBlob': 'blockBlob',
+        'appendBlob': 'appendBlob',
       },
     ),
     'StorageManagementPolicyOperation': MigrateEnum(
@@ -251423,7 +251423,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Premium': 'premium',
         'Hot': 'hot',
         'Cool': 'cool',
-        'TransactionOptimized': 'transactionoptimized',
+        'TransactionOptimized': 'transactionOptimized',
       },
     ),
     'StorageShareEnabledProtocol': MigrateEnum(
@@ -251433,23 +251433,23 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'StorageSyncIncomingTrafficPolicy': MigrateEnum(
       name: 'StorageSyncIncomingTrafficPolicy',
       members: <String, String>{
-        'AllowAllTraffic': 'allowalltraffic',
-        'AllowVirtualNetworksOnly': 'allowvirtualnetworksonly',
+        'AllowAllTraffic': 'allowAllTraffic',
+        'AllowVirtualNetworksOnly': 'allowVirtualNetworksOnly',
       },
     ),
     'StorageSyncServerEndpointInitialDownloadPolicy': MigrateEnum(
       name: 'StorageSyncServerEndpointInitialDownloadPolicy',
       members: <String, String>{
-        'AvoidTieredFiles': 'avoidtieredfiles',
-        'NamespaceOnly': 'namespaceonly',
-        'NamespaceThenModifiedFiles': 'namespacethenmodifiedfiles',
+        'AvoidTieredFiles': 'avoidTieredFiles',
+        'NamespaceOnly': 'namespaceOnly',
+        'NamespaceThenModifiedFiles': 'namespaceThenModifiedFiles',
       },
     ),
     'StorageSyncServerEndpointLocalCacheMode': MigrateEnum(
       name: 'StorageSyncServerEndpointLocalCacheMode',
       members: <String, String>{
-        'DownloadNewAndModifiedFiles': 'downloadnewandmodifiedfiles',
-        'UpdateLocallyCachedFiles': 'updatelocallycachedfiles',
+        'DownloadNewAndModifiedFiles': 'downloadNewAndModifiedFiles',
+        'UpdateLocallyCachedFiles': 'updateLocallyCachedFiles',
       },
     ),
     'StreamAnalyticsFunctionJavascriptUdaType': MigrateEnum(
@@ -251479,7 +251479,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'StreamAnalyticsJobAuthenticationMode': MigrateEnum(
       name: 'StreamAnalyticsJobAuthenticationMode',
       members: <String, String>{
-        'ConnectionString': 'connectionstring',
+        'ConnectionString': 'connectionString',
         'Msi': 'msi',
       },
     ),
@@ -251490,8 +251490,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'StreamAnalyticsJobContentStoragePolicy': MigrateEnum(
       name: 'StreamAnalyticsJobContentStoragePolicy',
       members: <String, String>{
-        'JobStorageAccount': 'jobstorageaccount',
-        'SystemAccount': 'systemaccount',
+        'JobStorageAccount': 'jobStorageAccount',
+        'SystemAccount': 'systemAccount',
       },
     ),
     'StreamAnalyticsJobEventsOutOfOrderPolicy': MigrateEnum(
@@ -251505,23 +251505,23 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'StreamAnalyticsJobScheduleStartMode': MigrateEnum(
       name: 'StreamAnalyticsJobScheduleStartMode',
       members: <String, String>{
-        'CustomTime': 'customtime',
-        'JobStartTime': 'jobstarttime',
-        'LastOutputEventTime': 'lastoutputeventtime',
+        'CustomTime': 'customTime',
+        'JobStartTime': 'jobStartTime',
+        'LastOutputEventTime': 'lastOutputEventTime',
       },
     ),
     'StreamAnalyticsJobSkuName': MigrateEnum(
       name: 'StreamAnalyticsJobSkuName',
       members: <String, String>{
         'Standard': 'standard',
-        'StandardV2': 'standardv2',
+        'StandardV2': 'standardV2',
       },
     ),
     'StreamAnalyticsJobStorageAccountAuthenticationMode': MigrateEnum(
       name: 'StreamAnalyticsJobStorageAccountAuthenticationMode',
       members: <String, String>{
         'Msi': 'msi',
-        'ConnectionString': 'connectionstring',
+        'ConnectionString': 'connectionString',
       },
     ),
     'StreamAnalyticsJobType': MigrateEnum(
@@ -251531,7 +251531,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'StreamAnalyticsOutputBlobAuthenticationMode': MigrateEnum(
       name: 'StreamAnalyticsOutputBlobAuthenticationMode',
       members: <String, String>{
-        'ConnectionString': 'connectionstring',
+        'ConnectionString': 'connectionString',
         'Msi': 'msi',
       },
     ),
@@ -251553,7 +251553,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'StreamAnalyticsOutputBlobFormat',
       members: <String, String>{
         'Array': 'array',
-        'LineSeparated': 'lineseparated',
+        'LineSeparated': 'lineSeparated',
       },
     ),
     'StreamAnalyticsOutputBlobType': MigrateEnum(
@@ -251572,7 +251572,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'StreamAnalyticsOutputCosmosdbAuthenticationMode': MigrateEnum(
       name: 'StreamAnalyticsOutputCosmosdbAuthenticationMode',
       members: <String, String>{
-        'ConnectionString': 'connectionstring',
+        'ConnectionString': 'connectionString',
         'Msi': 'msi',
       },
     ),
@@ -251580,7 +251580,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'StreamAnalyticsOutputEventhubAuthenticationMode',
       members: <String, String>{
         'Msi': 'msi',
-        'ConnectionString': 'connectionstring',
+        'ConnectionString': 'connectionString',
       },
     ),
     'StreamAnalyticsOutputEventhubEncoding': MigrateEnum(
@@ -251601,7 +251601,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'StreamAnalyticsOutputEventhubFormat',
       members: <String, String>{
         'Array': 'array',
-        'LineSeparated': 'lineseparated',
+        'LineSeparated': 'lineSeparated',
       },
     ),
     'StreamAnalyticsOutputEventhubType': MigrateEnum(
@@ -251617,13 +251617,13 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'StreamAnalyticsOutputMssqlAuthenticationMode',
       members: <String, String>{
         'Msi': 'msi',
-        'ConnectionString': 'connectionstring',
+        'ConnectionString': 'connectionString',
       },
     ),
     'StreamAnalyticsOutputServicebusQueueAuthenticationMode': MigrateEnum(
       name: 'StreamAnalyticsOutputServicebusQueueAuthenticationMode',
       members: <String, String>{
-        'ConnectionString': 'connectionstring',
+        'ConnectionString': 'connectionString',
         'Msi': 'msi',
       },
     ),
@@ -251645,7 +251645,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'StreamAnalyticsOutputServicebusQueueFormat',
       members: <String, String>{
         'Array': 'array',
-        'LineSeparated': 'lineseparated',
+        'LineSeparated': 'lineSeparated',
       },
     ),
     'StreamAnalyticsOutputServicebusQueueType': MigrateEnum(
@@ -251661,7 +251661,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'StreamAnalyticsOutputServicebusTopicAuthenticationMode',
       members: <String, String>{
         'Msi': 'msi',
-        'ConnectionString': 'connectionstring',
+        'ConnectionString': 'connectionString',
       },
     ),
     'StreamAnalyticsOutputServicebusTopicEncoding': MigrateEnum(
@@ -251682,7 +251682,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'StreamAnalyticsOutputServicebusTopicFormat',
       members: <String, String>{
         'Array': 'array',
-        'LineSeparated': 'lineseparated',
+        'LineSeparated': 'lineSeparated',
       },
     ),
     'StreamAnalyticsOutputServicebusTopicType': MigrateEnum(
@@ -251697,7 +251697,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'StreamAnalyticsReferenceInputBlobAuthenticationMode': MigrateEnum(
       name: 'StreamAnalyticsReferenceInputBlobAuthenticationMode',
       members: <String, String>{
-        'ConnectionString': 'connectionstring',
+        'ConnectionString': 'connectionString',
         'Msi': 'msi',
       },
     ),
@@ -251723,14 +251723,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'StreamAnalyticsReferenceInputMssqlRefreshType',
       members: <String, String>{
         'Static': 'static',
-        'RefreshPeriodicallyWithFull': 'refreshperiodicallywithfull',
-        'RefreshPeriodicallyWithDelta': 'refreshperiodicallywithdelta',
+        'RefreshPeriodicallyWithFull': 'refreshPeriodicallyWithFull',
+        'RefreshPeriodicallyWithDelta': 'refreshPeriodicallyWithDelta',
       },
     ),
     'StreamAnalyticsStreamInputBlobAuthenticationMode': MigrateEnum(
       name: 'StreamAnalyticsStreamInputBlobAuthenticationMode',
       members: <String, String>{
-        'ConnectionString': 'connectionstring',
+        'ConnectionString': 'connectionString',
         'Msi': 'msi',
       },
     ),
@@ -251756,7 +251756,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'StreamAnalyticsStreamInputEventhubAuthenticationMode',
       members: <String, String>{
         'Msi': 'msi',
-        'ConnectionString': 'connectionstring',
+        'ConnectionString': 'connectionString',
       },
     ),
     'StreamAnalyticsStreamInputEventhubEncoding': MigrateEnum(
@@ -251781,7 +251781,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'StreamAnalyticsStreamInputEventhubV2AuthenticationMode',
       members: <String, String>{
         'Msi': 'msi',
-        'ConnectionString': 'connectionstring',
+        'ConnectionString': 'connectionString',
       },
     ),
     'StreamAnalyticsStreamInputEventhubV2Encoding': MigrateEnum(
@@ -251826,19 +251826,19 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Microsoft.Network/networkinterfaces/*':
             'microsoftNetworkNetworkinterfaces',
         'Microsoft.Network/publicIPAddresses/join/action':
-            'microsoftNetworkPublicipaddressesJoinAction',
+            'microsoftNetworkPublicIpaddressesJoinAction',
         'Microsoft.Network/publicIPAddresses/read':
-            'microsoftNetworkPublicipaddressesRead',
+            'microsoftNetworkPublicIpaddressesRead',
         'Microsoft.Network/virtualNetworks/read':
-            'microsoftNetworkVirtualnetworksRead',
+            'microsoftNetworkVirtualNetworksRead',
         'Microsoft.Network/virtualNetworks/subnets/action':
-            'microsoftNetworkVirtualnetworksSubnetsAction',
+            'microsoftNetworkVirtualNetworksSubnetsAction',
         'Microsoft.Network/virtualNetworks/subnets/join/action':
-            'microsoftNetworkVirtualnetworksSubnetsJoinAction',
+            'microsoftNetworkVirtualNetworksSubnetsJoinAction',
         'Microsoft.Network/virtualNetworks/subnets/prepareNetworkPolicies/action':
-            'microsoftNetworkVirtualnetworksSubnetsPreparenetworkpoliciesAction',
+            'microsoftNetworkVirtualNetworksSubnetsPrepareNetworkPoliciesAction',
         'Microsoft.Network/virtualNetworks/subnets/unprepareNetworkPolicies/action':
-            'microsoftNetworkVirtualnetworksSubnetsUnpreparenetworkpoliciesAction',
+            'microsoftNetworkVirtualNetworksSubnetsUnprepareNetworkPoliciesAction',
       },
     ),
     'SubnetPrivateEndpointNetworkPolicies': MigrateEnum(
@@ -251846,117 +251846,117 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Disabled': 'disabled',
         'Enabled': 'enabled',
-        'NetworkSecurityGroupEnabled': 'networksecuritygroupenabled',
-        'RouteTableEnabled': 'routetableenabled',
+        'NetworkSecurityGroupEnabled': 'networkSecurityGroupEnabled',
+        'RouteTableEnabled': 'routeTableEnabled',
       },
     ),
     'SubnetServiceDelegationName': MigrateEnum(
       name: 'SubnetServiceDelegationName',
       members: <String, String>{
-        'GitHub.Network/networkSettings': 'githubNetworkNetworksettings',
+        'GitHub.Network/networkSettings': 'gitHubNetworkNetworkSettings',
         'Informatica.DataManagement/organizations':
-            'informaticaDatamanagementOrganizations',
-        'Microsoft.ApiManagement/service': 'microsoftApimanagementService',
+            'informaticaDataManagementOrganizations',
+        'Microsoft.ApiManagement/service': 'microsoftApiManagementService',
         'Microsoft.Apollo/npu': 'microsoftApolloNpu',
         'Microsoft.App/environments': 'microsoftAppEnvironments',
-        'Microsoft.App/testClients': 'microsoftAppTestclients',
-        'Microsoft.AVS/PrivateClouds': 'microsoftAvsPrivateclouds',
-        'Microsoft.AzureCosmosDB/clusters': 'microsoftAzurecosmosdbClusters',
+        'Microsoft.App/testClients': 'microsoftAppTestClients',
+        'Microsoft.AVS/PrivateClouds': 'microsoftAvsPrivateClouds',
+        'Microsoft.AzureCosmosDB/clusters': 'microsoftAzureCosmosDbClusters',
         'Microsoft.BareMetal/AzureHostedService':
-            'microsoftBaremetalAzurehostedservice',
-        'Microsoft.BareMetal/AzureHPC': 'microsoftBaremetalAzurehpc',
+            'microsoftBareMetalAzureHostedService',
+        'Microsoft.BareMetal/AzureHPC': 'microsoftBareMetalAzureHpc',
         'Microsoft.BareMetal/AzurePaymentHSM':
-            'microsoftBaremetalAzurepaymenthsm',
-        'Microsoft.BareMetal/AzureVMware': 'microsoftBaremetalAzurevmware',
-        'Microsoft.BareMetal/CrayServers': 'microsoftBaremetalCrayservers',
+            'microsoftBareMetalAzurePaymentHsm',
+        'Microsoft.BareMetal/AzureVMware': 'microsoftBareMetalAzureVmware',
+        'Microsoft.BareMetal/CrayServers': 'microsoftBareMetalCrayServers',
         'Microsoft.BareMetal/MonitoringServers':
-            'microsoftBaremetalMonitoringservers',
-        'Microsoft.Batch/batchAccounts': 'microsoftBatchBatchaccounts',
-        'Microsoft.CloudTest/hostedpools': 'microsoftCloudtestHostedpools',
-        'Microsoft.CloudTest/images': 'microsoftCloudtestImages',
-        'Microsoft.CloudTest/pools': 'microsoftCloudtestPools',
+            'microsoftBareMetalMonitoringServers',
+        'Microsoft.Batch/batchAccounts': 'microsoftBatchBatchAccounts',
+        'Microsoft.CloudTest/hostedpools': 'microsoftCloudTestHostedpools',
+        'Microsoft.CloudTest/images': 'microsoftCloudTestImages',
+        'Microsoft.CloudTest/pools': 'microsoftCloudTestPools',
         'Microsoft.Codespaces/plans': 'microsoftCodespacesPlans',
         'Microsoft.ContainerInstance/containerGroups':
-            'microsoftContainerinstanceContainergroups',
+            'microsoftContainerInstanceContainerGroups',
         'Microsoft.ContainerService/managedClusters':
-            'microsoftContainerserviceManagedclusters',
+            'microsoftContainerServiceManagedClusters',
         'Microsoft.ContainerService/TestClients':
-            'microsoftContainerserviceTestclients',
+            'microsoftContainerServiceTestClients',
         'Microsoft.Databricks/workspaces': 'microsoftDatabricksWorkspaces',
         'Microsoft.DBforMySQL/flexibleServers':
-            'microsoftDbformysqlFlexibleservers',
-        'Microsoft.DBforMySQL/servers': 'microsoftDbformysqlServers',
-        'Microsoft.DBforMySQL/serversv2': 'microsoftDbformysqlServersv2',
+            'microsoftDbforMySqlFlexibleServers',
+        'Microsoft.DBforMySQL/servers': 'microsoftDbforMySqlServers',
+        'Microsoft.DBforMySQL/serversv2': 'microsoftDbforMySqlServersv2',
         'Microsoft.DBforPostgreSQL/flexibleServers':
-            'microsoftDbforpostgresqlFlexibleservers',
+            'microsoftDbforPostgreSqlFlexibleServers',
         'Microsoft.DBforPostgreSQL/serversv2':
-            'microsoftDbforpostgresqlServersv2',
+            'microsoftDbforPostgreSqlServersv2',
         'Microsoft.DBforPostgreSQL/singleServers':
-            'microsoftDbforpostgresqlSingleservers',
+            'microsoftDbforPostgreSqlSingleServers',
         'Microsoft.DelegatedNetwork/controller':
-            'microsoftDelegatednetworkController',
+            'microsoftDelegatedNetworkController',
         'Microsoft.DevCenter/networkConnection':
-            'microsoftDevcenterNetworkconnection',
+            'microsoftDevCenterNetworkConnection',
         'Microsoft.DevOpsInfrastructure/pools':
-            'microsoftDevopsinfrastructurePools',
+            'microsoftDevOpsInfrastructurePools',
         'Microsoft.DocumentDB/cassandraClusters':
-            'microsoftDocumentdbCassandraclusters',
-        'Microsoft.Fidalgo/networkSettings': 'microsoftFidalgoNetworksettings',
+            'microsoftDocumentDbCassandraClusters',
+        'Microsoft.Fidalgo/networkSettings': 'microsoftFidalgoNetworkSettings',
         'Microsoft.HardwareSecurityModules/dedicatedHSMs':
-            'microsoftHardwaresecuritymodulesDedicatedhsms',
+            'microsoftHardwareSecurityModulesDedicatedHsms',
         'Microsoft.Kusto/clusters': 'microsoftKustoClusters',
-        'Microsoft.LabServices/labplans': 'microsoftLabservicesLabplans',
+        'Microsoft.LabServices/labplans': 'microsoftLabServicesLabplans',
         'Microsoft.Logic/integrationServiceEnvironments':
-            'microsoftLogicIntegrationserviceenvironments',
+            'microsoftLogicIntegrationServiceEnvironments',
         'Microsoft.MachineLearningServices/workspaces':
-            'microsoftMachinelearningservicesWorkspaces',
+            'microsoftMachineLearningServicesWorkspaces',
         'Microsoft.MessagingConnectors/connectors':
-            'microsoftMessagingconnectorsConnectors',
+            'microsoftMessagingConnectorsConnectors',
         'Microsoft.Netapp/volumes': 'microsoftNetappVolumes',
         'Microsoft.Network/applicationGateways':
-            'microsoftNetworkApplicationgateways',
-        'Microsoft.Network/dnsResolvers': 'microsoftNetworkDnsresolvers',
+            'microsoftNetworkApplicationGateways',
+        'Microsoft.Network/dnsResolvers': 'microsoftNetworkDnsResolvers',
         'Microsoft.Network/managedResolvers':
-            'microsoftNetworkManagedresolvers',
+            'microsoftNetworkManagedResolvers',
         'Microsoft.Network/fpgaNetworkInterfaces':
-            'microsoftNetworkFpganetworkinterfaces',
-        'Microsoft.Network/networkWatchers.': 'microsoftNetworkNetworkwatchers',
+            'microsoftNetworkFpgaNetworkInterfaces',
+        'Microsoft.Network/networkWatchers.': 'microsoftNetworkNetworkWatchers',
         'Microsoft.Network/virtualNetworkGateways':
-            'microsoftNetworkVirtualnetworkgateways',
-        'Microsoft.Orbital/orbitalGateways': 'microsoftOrbitalOrbitalgateways',
-        'Microsoft.PowerAutomate/hostedRpa': 'microsoftPowerautomateHostedrpa',
+            'microsoftNetworkVirtualNetworkGateways',
+        'Microsoft.Orbital/orbitalGateways': 'microsoftOrbitalOrbitalGateways',
+        'Microsoft.PowerAutomate/hostedRpa': 'microsoftPowerAutomateHostedRpa',
         'Microsoft.PowerPlatform/enterprisePolicies':
-            'microsoftPowerplatformEnterprisepolicies',
+            'microsoftPowerPlatformEnterprisePolicies',
         'Microsoft.PowerPlatform/vnetaccesslinks':
-            'microsoftPowerplatformVnetaccesslinks',
+            'microsoftPowerPlatformVnetaccesslinks',
         'Microsoft.ServiceFabricMesh/networks':
-            'microsoftServicefabricmeshNetworks',
+            'microsoftServiceFabricMeshNetworks',
         'Microsoft.ServiceNetworking/trafficControllers':
-            'microsoftServicenetworkingTrafficcontrollers',
+            'microsoftServiceNetworkingTrafficControllers',
         'Microsoft.Singularity/accounts/networks':
             'microsoftSingularityAccountsNetworks',
         'Microsoft.Singularity/accounts/npu': 'microsoftSingularityAccountsNpu',
-        'Microsoft.Sql/managedInstances': 'microsoftSqlManagedinstances',
+        'Microsoft.Sql/managedInstances': 'microsoftSqlManagedInstances',
         'Microsoft.Sql/managedInstancesOnebox':
-            'microsoftSqlManagedinstancesonebox',
+            'microsoftSqlManagedInstancesOnebox',
         'Microsoft.Sql/managedInstancesStage':
-            'microsoftSqlManagedinstancesstage',
+            'microsoftSqlManagedInstancesStage',
         'Microsoft.Sql/managedInstancesTest':
-            'microsoftSqlManagedinstancestest',
+            'microsoftSqlManagedInstancesTest',
         'Microsoft.Sql/servers': 'microsoftSqlServers',
-        'Microsoft.StoragePool/diskPools': 'microsoftStoragepoolDiskpools',
+        'Microsoft.StoragePool/diskPools': 'microsoftStoragePoolDiskPools',
         'Microsoft.StreamAnalytics/streamingJobs':
-            'microsoftStreamanalyticsStreamingjobs',
+            'microsoftStreamAnalyticsStreamingJobs',
         'Microsoft.Synapse/workspaces': 'microsoftSynapseWorkspaces',
-        'Microsoft.Web/hostingEnvironments': 'microsoftWebHostingenvironments',
-        'Microsoft.Web/serverFarms': 'microsoftWebServerfarms',
-        'NGINX.NGINXPLUS/nginxDeployments': 'nginxNginxplusNginxdeployments',
+        'Microsoft.Web/hostingEnvironments': 'microsoftWebHostingEnvironments',
+        'Microsoft.Web/serverFarms': 'microsoftWebServerFarms',
+        'NGINX.NGINXPLUS/nginxDeployments': 'nginxNginxplusNginxDeployments',
         'Oracle.Database/networkAttachments':
-            'oracleDatabaseNetworkattachments',
+            'oracleDatabaseNetworkAttachments',
         'PaloAltoNetworks.Cloudngfw/firewalls':
-            'paloaltonetworksCloudngfwFirewalls',
-        'Qumulo.Storage/fileSystems': 'qumuloStorageFilesystems',
-        'PureStorage.Block/storagePools': 'purestorageBlockStoragepools',
+            'paloAltoNetworksCloudngfwFirewalls',
+        'Qumulo.Storage/fileSystems': 'qumuloStorageFileSystems',
+        'PureStorage.Block/storagePools': 'pureStorageBlockStoragePools',
       },
     ),
     'SubnetServiceEndpointStoragePolicyService': MigrateEnum(
@@ -251973,23 +251973,23 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'SubscriptionPolicyRemediationResourceDiscoveryMode': MigrateEnum(
       name: 'SubscriptionPolicyRemediationResourceDiscoveryMode',
       members: <String, String>{
-        'ExistingNonCompliant': 'existingnoncompliant',
-        'ReEvaluateCompliance': 'reevaluatecompliance',
+        'ExistingNonCompliant': 'existingNonCompliant',
+        'ReEvaluateCompliance': 'reEvaluateCompliance',
       },
     ),
     'SubscriptionTemplateDeploymentDebugLevel': MigrateEnum(
       name: 'SubscriptionTemplateDeploymentDebugLevel',
       members: <String, String>{
         'none': 'none',
-        'requestContent': 'requestcontent',
-        'responseContent': 'responsecontent',
-        'requestContent, responseContent': 'requestcontentResponsecontent',
+        'requestContent': 'requestContent',
+        'responseContent': 'responseContent',
+        'requestContent, responseContent': 'requestContentResponseContent',
       },
     ),
     'SubscriptionWorkload': MigrateEnum(
       name: 'SubscriptionWorkload',
       members: <String, String>{
-        'DevTest': 'devtest',
+        'DevTest': 'devTest',
         'Production': 'production',
       },
     ),
@@ -251998,7 +251998,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'User': 'user',
         'Group': 'group',
-        'ServicePrincipal': 'serviceprincipal',
+        'ServicePrincipal': 'servicePrincipal',
       },
     ),
     'SynapseRoleAssignmentRoleName': MigrateEnum(
@@ -252032,9 +252032,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'SynapseSparkPoolNodeSizeFamily': MigrateEnum(
       name: 'SynapseSparkPoolNodeSizeFamily',
       members: <String, String>{
-        'HardwareAcceleratedFPGA': 'hardwareacceleratedfpga',
-        'HardwareAcceleratedGPU': 'hardwareacceleratedgpu',
-        'MemoryOptimized': 'memoryoptimized',
+        'HardwareAcceleratedFPGA': 'hardwareAcceleratedFpga',
+        'HardwareAcceleratedGPU': 'hardwareAcceleratedGpu',
+        'MemoryOptimized': 'memoryOptimized',
         'None': 'none',
       },
     ),
@@ -252047,7 +252047,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Default': 'defaultCase',
         'Recovery': 'recovery',
-        'PointInTimeRestore': 'pointintimerestore',
+        'PointInTimeRestore': 'pointInTimeRestore',
       },
     ),
     'SynapseSqlPoolSecurityAlertPolicyDisabledAlerts': MigrateEnum(
@@ -252114,7 +252114,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
           members: <String, String>{
             'Disabled': 'disabled',
             'Production': 'production',
-            'ProductionOnly': 'productiononly',
+            'ProductionOnly': 'productionOnly',
             'Standard': 'standard',
           },
         ),
@@ -252156,9 +252156,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'TenantTemplateDeploymentDebugLevel',
       members: <String, String>{
         'none': 'none',
-        'requestContent': 'requestcontent',
-        'responseContent': 'responsecontent',
-        'requestContent, responseContent': 'requestcontentResponsecontent',
+        'requestContent': 'requestContent',
+        'responseContent': 'responseContent',
+        'requestContent, responseContent': 'requestContentResponseContent',
       },
     ),
     'TrafficManagerProfileProtocol': MigrateEnum(
@@ -252173,7 +252173,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'TrafficManagerProfileTrafficRoutingMethod',
       members: <String, String>{
         'Geographic': 'geographic',
-        'MultiValue': 'multivalue',
+        'MultiValue': 'multiValue',
         'Performance': 'performance',
         'Priority': 'priority',
         'Subnet': 'subnet',
@@ -252196,13 +252196,13 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'VirtualDesktopApplicationCommandLineArgumentPolicy',
       members: <String, String>{
         'Allow': 'allow',
-        'DoNotAllow': 'donotallow',
+        'DoNotAllow': 'doNotAllow',
         'Require': 'require',
       },
     ),
     'VirtualDesktopApplicationGroupType': MigrateEnum(
       name: 'VirtualDesktopApplicationGroupType',
-      members: <String, String>{'Desktop': 'desktop', 'RemoteApp': 'remoteapp'},
+      members: <String, String>{'Desktop': 'desktop', 'RemoteApp': 'remoteApp'},
     ),
     'VirtualDesktopHostPoolDayOfWeek': MigrateEnum(
       name: 'VirtualDesktopHostPoolDayOfWeek',
@@ -252219,9 +252219,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'VirtualDesktopHostPoolLoadBalancerType': MigrateEnum(
       name: 'VirtualDesktopHostPoolLoadBalancerType',
       members: <String, String>{
-        'BreadthFirst': 'breadthfirst',
-        'DepthFirst': 'depthfirst',
-        'MultiplePersistent': 'multiplepersistent',
+        'BreadthFirst': 'breadthFirst',
+        'DepthFirst': 'depthFirst',
+        'MultiplePersistent': 'multiplePersistent',
         'Persistent': 'persistent',
       },
     ),
@@ -252234,7 +252234,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Desktop': 'desktop',
         'None': 'none',
-        'RailApplications': 'railapplications',
+        'RailApplications': 'railApplications',
       },
     ),
     'VirtualDesktopHostPoolPublicNetworkAccess': MigrateEnum(
@@ -252242,8 +252242,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Disabled': 'disabled',
         'Enabled': 'enabled',
-        'EnabledForClientsOnly': 'enabledforclientsonly',
-        'EnabledForSessionHostsOnly': 'enabledforsessionhostsonly',
+        'EnabledForClientsOnly': 'enabledForClientsOnly',
+        'EnabledForSessionHostsOnly': 'enabledForSessionHostsOnly',
       },
     ),
     'VirtualDesktopHostPoolType': MigrateEnum(
@@ -252265,36 +252265,36 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'VirtualDesktopScalingPlanOffPeakLoadBalancingAlgorithm': MigrateEnum(
       name: 'VirtualDesktopScalingPlanOffPeakLoadBalancingAlgorithm',
       members: <String, String>{
-        'BreadthFirst': 'breadthfirst',
-        'DepthFirst': 'depthfirst',
+        'BreadthFirst': 'breadthFirst',
+        'DepthFirst': 'depthFirst',
       },
     ),
     'VirtualDesktopScalingPlanPeakLoadBalancingAlgorithm': MigrateEnum(
       name: 'VirtualDesktopScalingPlanPeakLoadBalancingAlgorithm',
       members: <String, String>{
-        'BreadthFirst': 'breadthfirst',
-        'DepthFirst': 'depthfirst',
+        'BreadthFirst': 'breadthFirst',
+        'DepthFirst': 'depthFirst',
       },
     ),
     'VirtualDesktopScalingPlanRampDownLoadBalancingAlgorithm': MigrateEnum(
       name: 'VirtualDesktopScalingPlanRampDownLoadBalancingAlgorithm',
       members: <String, String>{
-        'BreadthFirst': 'breadthfirst',
-        'DepthFirst': 'depthfirst',
+        'BreadthFirst': 'breadthFirst',
+        'DepthFirst': 'depthFirst',
       },
     ),
     'VirtualDesktopScalingPlanRampDownStopHostsWhen': MigrateEnum(
       name: 'VirtualDesktopScalingPlanRampDownStopHostsWhen',
       members: <String, String>{
-        'ZeroActiveSessions': 'zeroactivesessions',
-        'ZeroSessions': 'zerosessions',
+        'ZeroActiveSessions': 'zeroActiveSessions',
+        'ZeroSessions': 'zeroSessions',
       },
     ),
     'VirtualDesktopScalingPlanRampUpLoadBalancingAlgorithm': MigrateEnum(
       name: 'VirtualDesktopScalingPlanRampUpLoadBalancingAlgorithm',
       members: <String, String>{
-        'BreadthFirst': 'breadthfirst',
-        'DepthFirst': 'depthfirst',
+        'BreadthFirst': 'breadthFirst',
+        'DepthFirst': 'depthFirst',
       },
     ),
     'VirtualHubConnectionStaticVnetLocalRouteOverrideCriteria': MigrateEnum(
@@ -252309,39 +252309,39 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'VirtualHubRouteTableDestinationsType',
       members: <String, String>{
         'CIDR': 'cidr',
-        'ResourceId': 'resourceid',
+        'ResourceId': 'resourceId',
         'Service': 'service',
       },
     ),
     'VirtualHubRouteTableNextHopType': MigrateEnum(
       name: 'VirtualHubRouteTableNextHopType',
-      members: <String, String>{'ResourceId': 'resourceid'},
+      members: <String, String>{'ResourceId': 'resourceId'},
     ),
     'VirtualHubRouteTableRouteDestinationsType': MigrateEnum(
       name: 'VirtualHubRouteTableRouteDestinationsType',
       members: <String, String>{
         'CIDR': 'cidr',
-        'ResourceId': 'resourceid',
+        'ResourceId': 'resourceId',
         'Service': 'service',
       },
     ),
     'VirtualHubRouteTableRouteNextHopType': MigrateEnum(
       name: 'VirtualHubRouteTableRouteNextHopType',
-      members: <String, String>{'ResourceId': 'resourceid'},
+      members: <String, String>{'ResourceId': 'resourceId'},
     ),
     'VirtualHubRoutingIntentDestinations': MigrateEnum(
       name: 'VirtualHubRoutingIntentDestinations',
       members: <String, String>{
         'Internet': 'internet',
-        'PrivateTraffic': 'privatetraffic',
+        'PrivateTraffic': 'privateTraffic',
       },
     ),
     'VirtualHubRoutingPreference': MigrateEnum(
       name: 'VirtualHubRoutingPreference',
       members: <String, String>{
         'ASPath': 'aspath',
-        'ExpressRoute': 'expressroute',
-        'VpnGateway': 'vpngateway',
+        'ExpressRoute': 'expressRoute',
+        'VpnGateway': 'vpnGateway',
       },
     ),
     'VirtualHubSecurityPartnerProviderSecurityProviderName': MigrateEnum(
@@ -252366,8 +252366,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'VirtualMachineDataDiskAttachmentCaching',
       members: <String, String>{
         'None': 'none',
-        'ReadOnly': 'readonly',
-        'ReadWrite': 'readwrite',
+        'ReadOnly': 'readOnly',
+        'ReadWrite': 'readWrite',
       },
     ),
     'VirtualMachineDataDiskAttachmentCreateOption': MigrateEnum(
@@ -252377,8 +252377,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'VirtualMachineImplicitDataDiskFromSourceCaching': MigrateEnum(
       name: 'VirtualMachineImplicitDataDiskFromSourceCaching',
       members: <String, String>{
-        'ReadOnly': 'readonly',
-        'ReadWrite': 'readwrite',
+        'ReadOnly': 'readOnly',
+        'ReadWrite': 'readWrite',
       },
     ),
     'VirtualMachineImplicitDataDiskFromSourceCreateOption': MigrateEnum(
@@ -252402,7 +252402,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     ),
     'VirtualMachinePass': MigrateEnum(
       name: 'VirtualMachinePass',
-      members: <String, String>{'oobeSystem': 'oobesystem'},
+      members: <String, String>{'oobeSystem': 'oobeSystem'},
     ),
     'VirtualMachineProtocol': MigrateEnum(
       name: 'VirtualMachineProtocol',
@@ -252424,7 +252424,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Premium_LRS': 'premiumLrs',
         'Standard_LRS': 'standardLrs',
-        'StandardSSD_LRS': 'standardssdLrs',
+        'StandardSSD_LRS': 'standardSsdLrs',
       },
     ),
     'VirtualMachineScaleSetPacketCaptureProtocol': MigrateEnum(
@@ -252454,8 +252454,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'VirtualMachineSettingName': MigrateEnum(
       name: 'VirtualMachineSettingName',
       members: <String, String>{
-        'AutoLogon': 'autologon',
-        'FirstLogonCommands': 'firstlogoncommands',
+        'AutoLogon': 'autoLogon',
+        'FirstLogonCommands': 'firstLogonCommands',
       },
     ),
     'VirtualMachineStorageDataDiskManagedDiskType': MigrateEnum(
@@ -252463,8 +252463,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Premium_LRS': 'premiumLrs',
         'Standard_LRS': 'standardLrs',
-        'StandardSSD_LRS': 'standardssdLrs',
-        'UltraSSD_LRS': 'ultrassdLrs',
+        'StandardSSD_LRS': 'standardSsdLrs',
+        'UltraSSD_LRS': 'ultraSsdLrs',
       },
     ),
     'VirtualMachineStorageOsDiskManagedDiskType': MigrateEnum(
@@ -252472,14 +252472,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Premium_LRS': 'premiumLrs',
         'Standard_LRS': 'standardLrs',
-        'StandardSSD_LRS': 'standardssdLrs',
+        'StandardSSD_LRS': 'standardSsdLrs',
       },
     ),
     'VirtualNetworkEnforcement': MigrateEnum(
       name: 'VirtualNetworkEnforcement',
       members: <String, String>{
-        'AllowUnencrypted': 'allowunencrypted',
-        'DropUnencrypted': 'dropunencrypted',
+        'AllowUnencrypted': 'allowUnencrypted',
+        'DropUnencrypted': 'dropUnencrypted',
       },
     ),
     'VirtualNetworkGatewayConnectionDhGroup': MigrateEnum(
@@ -252547,8 +252547,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'VirtualNetworkGatewayConnectionMode',
       members: <String, String>{
         'Default': 'defaultCase',
-        'InitiatorOnly': 'initiatoronly',
-        'ResponderOnly': 'responderonly',
+        'InitiatorOnly': 'initiatorOnly',
+        'ResponderOnly': 'responderOnly',
       },
     ),
     'VirtualNetworkGatewayConnectionPfsGroup': MigrateEnum(
@@ -252572,7 +252572,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'VirtualNetworkGatewayConnectionType': MigrateEnum(
       name: 'VirtualNetworkGatewayConnectionType',
       members: <String, String>{
-        'ExpressRoute': 'expressroute',
+        'ExpressRoute': 'expressRoute',
         'IPsec': 'ipsec',
         'Vnet2Vnet': 'vnet2vnet',
       },
@@ -252649,8 +252649,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'VirtualNetworkGatewayNatRuleMode': MigrateEnum(
       name: 'VirtualNetworkGatewayNatRuleMode',
       members: <String, String>{
-        'EgressSnat': 'egresssnat',
-        'IngressSnat': 'ingresssnat',
+        'EgressSnat': 'egressSnat',
+        'IngressSnat': 'ingressSnat',
       },
     ),
     'VirtualNetworkGatewayNatRuleType': MigrateEnum(
@@ -252674,9 +252674,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'VirtualNetworkGatewayPolicyMemberType': MigrateEnum(
       name: 'VirtualNetworkGatewayPolicyMemberType',
       members: <String, String>{
-        'AADGroupId': 'aadgroupid',
-        'CertificateGroupId': 'certificategroupid',
-        'RadiusAzureGroupId': 'radiusazuregroupid',
+        'AADGroupId': 'aadgroupId',
+        'CertificateGroupId': 'certificateGroupId',
+        'RadiusAzureGroupId': 'radiusAzureGroupId',
       },
     ),
     'VirtualNetworkGatewayPrivateIpAddressAllocation': MigrateEnum(
@@ -252685,7 +252685,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     ),
     'VirtualNetworkGatewayType': MigrateEnum(
       name: 'VirtualNetworkGatewayType',
-      members: <String, String>{'ExpressRoute': 'expressroute', 'Vpn': 'vpn'},
+      members: <String, String>{'ExpressRoute': 'expressRoute', 'Vpn': 'vpn'},
     ),
     'VirtualNetworkGatewayVpnAuthTypes': MigrateEnum(
       name: 'VirtualNetworkGatewayVpnAuthTypes',
@@ -252698,16 +252698,16 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'VirtualNetworkGatewayVpnClientProtocols': MigrateEnum(
       name: 'VirtualNetworkGatewayVpnClientProtocols',
       members: <String, String>{
-        'IkeV2': 'ikev2',
-        'OpenVPN': 'openvpn',
+        'IkeV2': 'ikeV2',
+        'OpenVPN': 'openVpn',
         'SSTP': 'sstp',
       },
     ),
     'VirtualNetworkGatewayVpnType': MigrateEnum(
       name: 'VirtualNetworkGatewayVpnType',
       members: <String, String>{
-        'PolicyBased': 'policybased',
-        'RouteBased': 'routebased',
+        'PolicyBased': 'policyBased',
+        'RouteBased': 'routeBased',
       },
     ),
     'VirtualNetworkPrivateEndpointVnetPolicies': MigrateEnum(
@@ -252720,7 +252720,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'All': 'all',
         'None': 'none',
         'Optimize': 'optimize',
-        'OptimizeAndAllow': 'optimizeandallow',
+        'OptimizeAndAllow': 'optimizeAndAllow',
       },
     ),
     'VmwareClusterSkuName': MigrateEnum(
@@ -252818,8 +252818,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'VpnGatewayConnectionMode',
       members: <String, String>{
         'Default': 'defaultCase',
-        'InitiatorOnly': 'initiatoronly',
-        'ResponderOnly': 'responderonly',
+        'InitiatorOnly': 'initiatorOnly',
+        'ResponderOnly': 'responderOnly',
       },
     ),
     'VpnGatewayConnectionPfsGroup': MigrateEnum(
@@ -252850,8 +252850,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'VpnGatewayNatRuleMode': MigrateEnum(
       name: 'VpnGatewayNatRuleMode',
       members: <String, String>{
-        'EgressSnat': 'egresssnat',
-        'IngressSnat': 'ingresssnat',
+        'EgressSnat': 'egressSnat',
+        'IngressSnat': 'ingressSnat',
       },
     ),
     'VpnGatewayNatRuleType': MigrateEnum(
@@ -252943,9 +252943,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'VpnServerConfigurationPolicyGroupType': MigrateEnum(
       name: 'VpnServerConfigurationPolicyGroupType',
       members: <String, String>{
-        'AADGroupId': 'aadgroupid',
-        'CertificateGroupId': 'certificategroupid',
-        'RadiusAzureGroupId': 'radiusazuregroupid',
+        'AADGroupId': 'aadgroupId',
+        'CertificateGroupId': 'certificateGroupId',
+        'RadiusAzureGroupId': 'radiusAzureGroupId',
       },
     ),
     'VpnServerConfigurationVpnAuthenticationTypes': MigrateEnum(
@@ -252958,7 +252958,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     ),
     'VpnServerConfigurationVpnProtocols': MigrateEnum(
       name: 'VpnServerConfigurationVpnProtocols',
-      members: <String, String>{'IkeV2': 'ikev2', 'OpenVPN': 'openvpn'},
+      members: <String, String>{'IkeV2': 'ikeV2', 'OpenVPN': 'openVpn'},
     ),
     'WebApplicationFirewallPolicyAction': MigrateEnum(
       name: 'WebApplicationFirewallPolicyAction',
@@ -252972,51 +252972,51 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'WebApplicationFirewallPolicyExceptionMatchVariable': MigrateEnum(
       name: 'WebApplicationFirewallPolicyExceptionMatchVariable',
       members: <String, String>{
-        'RemoteAddr': 'remoteaddr',
-        'RequestHeader': 'requestheader',
-        'RequestURI': 'requesturi',
+        'RemoteAddr': 'remoteAddr',
+        'RequestHeader': 'requestHeader',
+        'RequestURI': 'requestUri',
       },
     ),
     'WebApplicationFirewallPolicyExceptionSelectorMatchOperator': MigrateEnum(
       name: 'WebApplicationFirewallPolicyExceptionSelectorMatchOperator',
       members: <String, String>{
         'Contains': 'contains',
-        'EndsWith': 'endswith',
+        'EndsWith': 'endsWith',
         'Equals': 'equals',
-        'StartsWith': 'startswith',
+        'StartsWith': 'startsWith',
       },
     ),
     'WebApplicationFirewallPolicyExclusionMatchVariable': MigrateEnum(
       name: 'WebApplicationFirewallPolicyExclusionMatchVariable',
       members: <String, String>{
-        'RequestArgKeys': 'requestargkeys',
-        'RequestArgNames': 'requestargnames',
-        'RequestArgValues': 'requestargvalues',
-        'RequestCookieKeys': 'requestcookiekeys',
-        'RequestCookieNames': 'requestcookienames',
-        'RequestCookieValues': 'requestcookievalues',
-        'RequestHeaderKeys': 'requestheaderkeys',
-        'RequestHeaderNames': 'requestheadernames',
-        'RequestHeaderValues': 'requestheadervalues',
+        'RequestArgKeys': 'requestArgKeys',
+        'RequestArgNames': 'requestArgNames',
+        'RequestArgValues': 'requestArgValues',
+        'RequestCookieKeys': 'requestCookieKeys',
+        'RequestCookieNames': 'requestCookieNames',
+        'RequestCookieValues': 'requestCookieValues',
+        'RequestHeaderKeys': 'requestHeaderKeys',
+        'RequestHeaderNames': 'requestHeaderNames',
+        'RequestHeaderValues': 'requestHeaderValues',
       },
     ),
     'WebApplicationFirewallPolicyExclusionSelectorMatchOperator': MigrateEnum(
       name: 'WebApplicationFirewallPolicyExclusionSelectorMatchOperator',
       members: <String, String>{
         'Contains': 'contains',
-        'EndsWith': 'endswith',
+        'EndsWith': 'endsWith',
         'Equals': 'equals',
-        'EqualsAny': 'equalsany',
-        'StartsWith': 'startswith',
+        'EqualsAny': 'equalsAny',
+        'StartsWith': 'startsWith',
       },
     ),
     'WebApplicationFirewallPolicyGroupRateLimitBy': MigrateEnum(
       name: 'WebApplicationFirewallPolicyGroupRateLimitBy',
       members: <String, String>{
-        'ClientAddr': 'clientaddr',
-        'ClientAddrXFFHeader': 'clientaddrxffheader',
-        'GeoLocation': 'geolocation',
-        'GeoLocationXFFHeader': 'geolocationxffheader',
+        'ClientAddr': 'clientAddr',
+        'ClientAddrXFFHeader': 'clientAddrXffheader',
+        'GeoLocation': 'geoLocation',
+        'GeoLocationXFFHeader': 'geoLocationXffheader',
         'None': 'none',
       },
     ),
@@ -253031,28 +253031,28 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'WebApplicationFirewallPolicyOperator',
       members: <String, String>{
         'Any': 'any',
-        'BeginsWith': 'beginswith',
+        'BeginsWith': 'beginsWith',
         'Contains': 'contains',
-        'EndsWith': 'endswith',
+        'EndsWith': 'endsWith',
         'Equal': 'equal',
-        'GeoMatch': 'geomatch',
-        'GreaterThan': 'greaterthan',
-        'GreaterThanOrEqual': 'greaterthanorequal',
+        'GeoMatch': 'geoMatch',
+        'GreaterThan': 'greaterThan',
+        'GreaterThanOrEqual': 'greaterThanOrEqual',
         'IPMatch': 'ipmatch',
-        'LessThan': 'lessthan',
-        'LessThanOrEqual': 'lessthanorequal',
+        'LessThan': 'lessThan',
+        'LessThanOrEqual': 'lessThanOrEqual',
         'Regex': 'regex',
       },
     ),
     'WebApplicationFirewallPolicyRateLimitDuration': MigrateEnum(
       name: 'WebApplicationFirewallPolicyRateLimitDuration',
-      members: <String, String>{'FiveMins': 'fivemins', 'OneMin': 'onemin'},
+      members: <String, String>{'FiveMins': 'fiveMins', 'OneMin': 'oneMin'},
     ),
     'WebApplicationFirewallPolicyRuleAction': MigrateEnum(
       name: 'WebApplicationFirewallPolicyRuleAction',
       members: <String, String>{
         'Allow': 'allow',
-        'AnomalyScoring': 'anomalyscoring',
+        'AnomalyScoring': 'anomalyScoring',
         'Block': 'block',
         'CAPTCHA': 'captcha',
         'JSChallenge': 'jschallenge',
@@ -253062,35 +253062,35 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'WebApplicationFirewallPolicyRuleMatchVariable': MigrateEnum(
       name: 'WebApplicationFirewallPolicyRuleMatchVariable',
       members: <String, String>{
-        'RequestArgNames': 'requestargnames',
-        'RequestCookieNames': 'requestcookienames',
-        'RequestHeaderNames': 'requestheadernames',
-        'RequestIPAddress': 'requestipaddress',
-        'RequestJSONArgNames': 'requestjsonargnames',
-        'RequestPostArgNames': 'requestpostargnames',
+        'RequestArgNames': 'requestArgNames',
+        'RequestCookieNames': 'requestCookieNames',
+        'RequestHeaderNames': 'requestHeaderNames',
+        'RequestIPAddress': 'requestIpaddress',
+        'RequestJSONArgNames': 'requestJsonargNames',
+        'RequestPostArgNames': 'requestPostArgNames',
       },
     ),
     'WebApplicationFirewallPolicyRuleSelectorMatchOperator': MigrateEnum(
       name: 'WebApplicationFirewallPolicyRuleSelectorMatchOperator',
-      members: <String, String>{'Equals': 'equals', 'EqualsAny': 'equalsany'},
+      members: <String, String>{'Equals': 'equals', 'EqualsAny': 'equalsAny'},
     ),
     'WebApplicationFirewallPolicyRuleType': MigrateEnum(
       name: 'WebApplicationFirewallPolicyRuleType',
       members: <String, String>{
         'Invalid': 'invalid',
-        'MatchRule': 'matchrule',
-        'RateLimitRule': 'ratelimitrule',
+        'MatchRule': 'matchRule',
+        'RateLimitRule': 'rateLimitRule',
       },
     ),
     'WebApplicationFirewallPolicyTransforms': MigrateEnum(
       name: 'WebApplicationFirewallPolicyTransforms',
       members: <String, String>{
-        'HtmlEntityDecode': 'htmlentitydecode',
+        'HtmlEntityDecode': 'htmlEntityDecode',
         'Lowercase': 'lowercase',
-        'RemoveNulls': 'removenulls',
+        'RemoveNulls': 'removeNulls',
         'Trim': 'trim',
-        'UrlDecode': 'urldecode',
-        'UrlEncode': 'urlencode',
+        'UrlDecode': 'urlDecode',
+        'UrlEncode': 'urlEncode',
         'Uppercase': 'uppercase',
       },
     ),
@@ -253098,23 +253098,23 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'WebApplicationFirewallPolicyValueMatchOperator',
       members: <String, String>{
         'Contains': 'contains',
-        'EndsWith': 'endswith',
+        'EndsWith': 'endsWith',
         'Equals': 'equals',
         'IPMatch': 'ipmatch',
-        'StartsWith': 'startswith',
+        'StartsWith': 'startsWith',
       },
     ),
     'WebApplicationFirewallPolicyVariableName': MigrateEnum(
       name: 'WebApplicationFirewallPolicyVariableName',
       members: <String, String>{
-        'PostArgs': 'postargs',
-        'QueryString': 'querystring',
-        'RemoteAddr': 'remoteaddr',
-        'RequestBody': 'requestbody',
-        'RequestCookies': 'requestcookies',
-        'RequestHeaders': 'requestheaders',
-        'RequestMethod': 'requestmethod',
-        'RequestUri': 'requesturi',
+        'PostArgs': 'postArgs',
+        'QueryString': 'queryString',
+        'RemoteAddr': 'remoteAddr',
+        'RequestBody': 'requestBody',
+        'RequestCookies': 'requestCookies',
+        'RequestHeaders': 'requestHeaders',
+        'RequestMethod': 'requestMethod',
+        'RequestUri': 'requestUri',
       },
     ),
     'WebPubsubHubSystemEventNameFilter': MigrateEnum(
@@ -253135,9 +253135,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'WebPubsubNetworkAclAllowedRequestTypes': MigrateEnum(
       name: 'WebPubsubNetworkAclAllowedRequestTypes',
       members: <String, String>{
-        'ClientConnection': 'clientconnection',
+        'ClientConnection': 'clientConnection',
         'RESTAPI': 'restapi',
-        'ServerConnection': 'serverconnection',
+        'ServerConnection': 'serverConnection',
         'Trace': 'trace',
       },
     ),
@@ -253148,9 +253148,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'WebPubsubNetworkAclDeniedRequestTypes': MigrateEnum(
       name: 'WebPubsubNetworkAclDeniedRequestTypes',
       members: <String, String>{
-        'ClientConnection': 'clientconnection',
+        'ClientConnection': 'clientConnection',
         'RESTAPI': 'restapi',
-        'ServerConnection': 'serverconnection',
+        'ServerConnection': 'serverConnection',
         'Trace': 'trace',
       },
     ),
@@ -253191,41 +253191,41 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'WindowsFunctionAppClientCertificateMode',
       members: <String, String>{
         'Optional': 'optional',
-        'OptionalInteractiveUser': 'optionalinteractiveuser',
+        'OptionalInteractiveUser': 'optionalInteractiveUser',
         'Required': 'required',
       },
     ),
     'WindowsFunctionAppConnectionStringType': MigrateEnum(
       name: 'WindowsFunctionAppConnectionStringType',
       members: <String, String>{
-        'ApiHub': 'apihub',
+        'ApiHub': 'apiHub',
         'Custom': 'custom',
-        'DocDb': 'docdb',
-        'EventHub': 'eventhub',
-        'MySql': 'mysql',
-        'NotificationHub': 'notificationhub',
-        'PostgreSQL': 'postgresql',
-        'RedisCache': 'rediscache',
+        'DocDb': 'docDb',
+        'EventHub': 'eventHub',
+        'MySql': 'mySql',
+        'NotificationHub': 'notificationHub',
+        'PostgreSQL': 'postgreSql',
+        'RedisCache': 'redisCache',
         'SQLAzure': 'sqlazure',
         'SQLServer': 'sqlserver',
-        'ServiceBus': 'servicebus',
+        'ServiceBus': 'serviceBus',
       },
     ),
     'WindowsFunctionAppCookieExpirationConvention': MigrateEnum(
       name: 'WindowsFunctionAppCookieExpirationConvention',
       members: <String, String>{
-        'FixedTime': 'fixedtime',
-        'IdentityProviderDerived': 'identityproviderderived',
+        'FixedTime': 'fixedTime',
+        'IdentityProviderDerived': 'identityProviderDerived',
       },
     ),
     'WindowsFunctionAppDefaultProvider': MigrateEnum(
       name: 'WindowsFunctionAppDefaultProvider',
       members: <String, String>{
-        'AzureActiveDirectory': 'azureactivedirectory',
+        'AzureActiveDirectory': 'azureActiveDirectory',
         'Facebook': 'facebook',
         'Github': 'github',
         'Google': 'google',
-        'MicrosoftAccount': 'microsoftaccount',
+        'MicrosoftAccount': 'microsoftAccount',
         'Twitter': 'twitter',
       },
     ),
@@ -253246,7 +253246,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'WindowsFunctionAppForwardProxyConvention',
       members: <String, String>{
         'Custom': 'custom',
-        'NoProxy': 'noproxy',
+        'NoProxy': 'noProxy',
         'Standard': 'standard',
       },
     ),
@@ -253257,9 +253257,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'WindowsFunctionAppFtpsState': MigrateEnum(
       name: 'WindowsFunctionAppFtpsState',
       members: <String, String>{
-        'AllAllowed': 'allallowed',
+        'AllAllowed': 'allAllowed',
         'Disabled': 'disabled',
-        'FtpsOnly': 'ftpsonly',
+        'FtpsOnly': 'ftpsOnly',
       },
     ),
     'WindowsFunctionAppIpRestrictionDefaultAction': MigrateEnum(
@@ -253279,12 +253279,12 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'WindowsFunctionAppLoadBalancingMode': MigrateEnum(
       name: 'WindowsFunctionAppLoadBalancingMode',
       members: <String, String>{
-        'LeastRequests': 'leastrequests',
-        'WeightedRoundRobin': 'weightedroundrobin',
-        'LeastResponseTime': 'leastresponsetime',
-        'WeightedTotalTraffic': 'weightedtotaltraffic',
-        'RequestHash': 'requesthash',
-        'PerSiteRoundRobin': 'persiteroundrobin',
+        'LeastRequests': 'leastRequests',
+        'WeightedRoundRobin': 'weightedRoundRobin',
+        'LeastResponseTime': 'leastResponseTime',
+        'WeightedTotalTraffic': 'weightedTotalTraffic',
+        'RequestHash': 'requestHash',
+        'PerSiteRoundRobin': 'perSiteRoundRobin',
       },
     ),
     'WindowsFunctionAppManagedPipelineMode': MigrateEnum(
@@ -253378,41 +253378,41 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'WindowsFunctionAppSlotClientCertificateMode',
       members: <String, String>{
         'Optional': 'optional',
-        'OptionalInteractiveUser': 'optionalinteractiveuser',
+        'OptionalInteractiveUser': 'optionalInteractiveUser',
         'Required': 'required',
       },
     ),
     'WindowsFunctionAppSlotConnectionStringType': MigrateEnum(
       name: 'WindowsFunctionAppSlotConnectionStringType',
       members: <String, String>{
-        'ApiHub': 'apihub',
+        'ApiHub': 'apiHub',
         'Custom': 'custom',
-        'DocDb': 'docdb',
-        'EventHub': 'eventhub',
-        'MySql': 'mysql',
-        'NotificationHub': 'notificationhub',
-        'PostgreSQL': 'postgresql',
-        'RedisCache': 'rediscache',
+        'DocDb': 'docDb',
+        'EventHub': 'eventHub',
+        'MySql': 'mySql',
+        'NotificationHub': 'notificationHub',
+        'PostgreSQL': 'postgreSql',
+        'RedisCache': 'redisCache',
         'SQLAzure': 'sqlazure',
         'SQLServer': 'sqlserver',
-        'ServiceBus': 'servicebus',
+        'ServiceBus': 'serviceBus',
       },
     ),
     'WindowsFunctionAppSlotCookieExpirationConvention': MigrateEnum(
       name: 'WindowsFunctionAppSlotCookieExpirationConvention',
       members: <String, String>{
-        'FixedTime': 'fixedtime',
-        'IdentityProviderDerived': 'identityproviderderived',
+        'FixedTime': 'fixedTime',
+        'IdentityProviderDerived': 'identityProviderDerived',
       },
     ),
     'WindowsFunctionAppSlotDefaultProvider': MigrateEnum(
       name: 'WindowsFunctionAppSlotDefaultProvider',
       members: <String, String>{
-        'AzureActiveDirectory': 'azureactivedirectory',
+        'AzureActiveDirectory': 'azureActiveDirectory',
         'Facebook': 'facebook',
         'Github': 'github',
         'Google': 'google',
-        'MicrosoftAccount': 'microsoftaccount',
+        'MicrosoftAccount': 'microsoftAccount',
         'Twitter': 'twitter',
       },
     ),
@@ -253433,7 +253433,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'WindowsFunctionAppSlotForwardProxyConvention',
       members: <String, String>{
         'Custom': 'custom',
-        'NoProxy': 'noproxy',
+        'NoProxy': 'noProxy',
         'Standard': 'standard',
       },
     ),
@@ -253444,9 +253444,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'WindowsFunctionAppSlotFtpsState': MigrateEnum(
       name: 'WindowsFunctionAppSlotFtpsState',
       members: <String, String>{
-        'AllAllowed': 'allallowed',
+        'AllAllowed': 'allAllowed',
         'Disabled': 'disabled',
-        'FtpsOnly': 'ftpsonly',
+        'FtpsOnly': 'ftpsOnly',
       },
     ),
     'WindowsFunctionAppSlotIpRestrictionDefaultAction': MigrateEnum(
@@ -253466,12 +253466,12 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'WindowsFunctionAppSlotLoadBalancingMode': MigrateEnum(
       name: 'WindowsFunctionAppSlotLoadBalancingMode',
       members: <String, String>{
-        'LeastRequests': 'leastrequests',
-        'WeightedRoundRobin': 'weightedroundrobin',
-        'LeastResponseTime': 'leastresponsetime',
-        'WeightedTotalTraffic': 'weightedtotaltraffic',
-        'RequestHash': 'requesthash',
-        'PerSiteRoundRobin': 'persiteroundrobin',
+        'LeastRequests': 'leastRequests',
+        'WeightedRoundRobin': 'weightedRoundRobin',
+        'LeastResponseTime': 'leastResponseTime',
+        'WeightedTotalTraffic': 'weightedTotalTraffic',
+        'RequestHash': 'requestHash',
+        'PerSiteRoundRobin': 'perSiteRoundRobin',
       },
     ),
     'WindowsFunctionAppSlotManagedPipelineMode': MigrateEnum(
@@ -253559,13 +253559,13 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     ),
     'WindowsFunctionAppSlotStorageAccountType': MigrateEnum(
       name: 'WindowsFunctionAppSlotStorageAccountType',
-      members: <String, String>{'AzureFiles': 'azurefiles'},
+      members: <String, String>{'AzureFiles': 'azureFiles'},
     ),
     'WindowsFunctionAppSlotUnauthenticatedAction': MigrateEnum(
       name: 'WindowsFunctionAppSlotUnauthenticatedAction',
       members: <String, String>{
-        'AllowAnonymous': 'allowanonymous',
-        'RedirectToLoginPage': 'redirecttologinpage',
+        'AllowAnonymous': 'allowAnonymous',
+        'RedirectToLoginPage': 'redirectToLoginPage',
         'Return401': 'return401',
         'Return403': 'return403',
       },
@@ -253573,19 +253573,19 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'WindowsFunctionAppSlotUnauthenticatedClientAction': MigrateEnum(
       name: 'WindowsFunctionAppSlotUnauthenticatedClientAction',
       members: <String, String>{
-        'AllowAnonymous': 'allowanonymous',
-        'RedirectToLoginPage': 'redirecttologinpage',
+        'AllowAnonymous': 'allowAnonymous',
+        'RedirectToLoginPage': 'redirectToLoginPage',
       },
     ),
     'WindowsFunctionAppStorageAccountType': MigrateEnum(
       name: 'WindowsFunctionAppStorageAccountType',
-      members: <String, String>{'AzureFiles': 'azurefiles'},
+      members: <String, String>{'AzureFiles': 'azureFiles'},
     ),
     'WindowsFunctionAppUnauthenticatedAction': MigrateEnum(
       name: 'WindowsFunctionAppUnauthenticatedAction',
       members: <String, String>{
-        'AllowAnonymous': 'allowanonymous',
-        'RedirectToLoginPage': 'redirecttologinpage',
+        'AllowAnonymous': 'allowAnonymous',
+        'RedirectToLoginPage': 'redirectToLoginPage',
         'Return401': 'return401',
         'Return403': 'return403',
       },
@@ -253593,16 +253593,16 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'WindowsFunctionAppUnauthenticatedClientAction': MigrateEnum(
       name: 'WindowsFunctionAppUnauthenticatedClientAction',
       members: <String, String>{
-        'AllowAnonymous': 'allowanonymous',
-        'RedirectToLoginPage': 'redirecttologinpage',
+        'AllowAnonymous': 'allowAnonymous',
+        'RedirectToLoginPage': 'redirectToLoginPage',
       },
     ),
     'WindowsVirtualMachineCaching': MigrateEnum(
       name: 'WindowsVirtualMachineCaching',
       members: <String, String>{
         'None': 'none',
-        'ReadOnly': 'readonly',
-        'ReadWrite': 'readwrite',
+        'ReadOnly': 'readOnly',
+        'ReadWrite': 'readWrite',
       },
     ),
     'WindowsVirtualMachineDiskControllerType': MigrateEnum(
@@ -253628,24 +253628,24 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'WindowsVirtualMachinePatchAssessmentMode': MigrateEnum(
       name: 'WindowsVirtualMachinePatchAssessmentMode',
       members: <String, String>{
-        'AutomaticByPlatform': 'automaticbyplatform',
-        'ImageDefault': 'imagedefault',
+        'AutomaticByPlatform': 'automaticByPlatform',
+        'ImageDefault': 'imageDefault',
       },
     ),
     'WindowsVirtualMachinePatchMode': MigrateEnum(
       name: 'WindowsVirtualMachinePatchMode',
       members: <String, String>{
-        'AutomaticByOS': 'automaticbyos',
-        'AutomaticByPlatform': 'automaticbyplatform',
+        'AutomaticByOS': 'automaticByOs',
+        'AutomaticByPlatform': 'automaticByPlatform',
         'Manual': 'manual',
       },
     ),
     'WindowsVirtualMachinePlacement': MigrateEnum(
       name: 'WindowsVirtualMachinePlacement',
       members: <String, String>{
-        'CacheDisk': 'cachedisk',
-        'NvmeDisk': 'nvmedisk',
-        'ResourceDisk': 'resourcedisk',
+        'CacheDisk': 'cacheDisk',
+        'NvmeDisk': 'nvmeDisk',
+        'ResourceDisk': 'resourceDisk',
       },
     ),
     'WindowsVirtualMachinePriority': MigrateEnum(
@@ -253660,7 +253660,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'WindowsVirtualMachineRebootSetting',
       members: <String, String>{
         'Always': 'always',
-        'IfRequired': 'ifrequired',
+        'IfRequired': 'ifRequired',
         'Never': 'never',
       },
     ),
@@ -253675,7 +253675,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'WindowsVirtualMachineScaleSetAuxiliaryMode': MigrateEnum(
       name: 'WindowsVirtualMachineScaleSetAuxiliaryMode',
       members: <String, String>{
-        'AcceleratedConnections': 'acceleratedconnections',
+        'AcceleratedConnections': 'acceleratedConnections',
         'Floating': 'floating',
       },
     ),
@@ -253687,24 +253687,24 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'WindowsVirtualMachineScaleSetCaching',
       members: <String, String>{
         'None': 'none',
-        'ReadOnly': 'readonly',
-        'ReadWrite': 'readwrite',
+        'ReadOnly': 'readOnly',
+        'ReadWrite': 'readWrite',
       },
     ),
     'WindowsVirtualMachineScaleSetCreateOption': MigrateEnum(
       name: 'WindowsVirtualMachineScaleSetCreateOption',
-      members: <String, String>{'Empty': 'empty', 'FromImage': 'fromimage'},
+      members: <String, String>{'Empty': 'empty', 'FromImage': 'fromImage'},
     ),
     'WindowsVirtualMachineScaleSetDataDiskStorageAccountType': MigrateEnum(
       name: 'WindowsVirtualMachineScaleSetDataDiskStorageAccountType',
       members: <String, String>{
         'Premium_LRS': 'premiumLrs',
-        'PremiumV2_LRS': 'premiumv2Lrs',
+        'PremiumV2_LRS': 'premiumV2Lrs',
         'Premium_ZRS': 'premiumZrs',
         'Standard_LRS': 'standardLrs',
-        'StandardSSD_LRS': 'standardssdLrs',
-        'StandardSSD_ZRS': 'standardssdZrs',
-        'UltraSSD_LRS': 'ultrassdLrs',
+        'StandardSSD_LRS': 'standardSsdLrs',
+        'StandardSSD_ZRS': 'standardSsdZrs',
+        'UltraSSD_LRS': 'ultraSsdLrs',
       },
     ),
     'WindowsVirtualMachineScaleSetEvictionPolicy': MigrateEnum(
@@ -253729,16 +253729,16 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Premium_LRS': 'premiumLrs',
         'Premium_ZRS': 'premiumZrs',
         'Standard_LRS': 'standardLrs',
-        'StandardSSD_LRS': 'standardssdLrs',
-        'StandardSSD_ZRS': 'standardssdZrs',
+        'StandardSSD_LRS': 'standardSsdLrs',
+        'StandardSSD_ZRS': 'standardSsdZrs',
       },
     ),
     'WindowsVirtualMachineScaleSetPlacement': MigrateEnum(
       name: 'WindowsVirtualMachineScaleSetPlacement',
       members: <String, String>{
-        'CacheDisk': 'cachedisk',
-        'NvmeDisk': 'nvmedisk',
-        'ResourceDisk': 'resourcedisk',
+        'CacheDisk': 'cacheDisk',
+        'NvmeDisk': 'nvmeDisk',
+        'ResourceDisk': 'resourceDisk',
       },
     ),
     'WindowsVirtualMachineScaleSetPriority': MigrateEnum(
@@ -253753,22 +253753,22 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'WindowsVirtualMachineScaleSetRule',
       members: <String, String>{
         'Default': 'defaultCase',
-        'NewestVM': 'newestvm',
-        'OldestVM': 'oldestvm',
+        'NewestVM': 'newestVm',
+        'OldestVM': 'oldestVm',
       },
     ),
     'WindowsVirtualMachineScaleSetSecurityEncryptionType': MigrateEnum(
       name: 'WindowsVirtualMachineScaleSetSecurityEncryptionType',
       members: <String, String>{
-        'VMGuestStateOnly': 'vmgueststateonly',
-        'DiskWithVMGuestState': 'diskwithvmgueststate',
+        'VMGuestStateOnly': 'vmguestStateOnly',
+        'DiskWithVMGuestState': 'diskWithVmguestState',
       },
     ),
     'WindowsVirtualMachineScaleSetSetting': MigrateEnum(
       name: 'WindowsVirtualMachineScaleSetSetting',
       members: <String, String>{
-        'AutoLogon': 'autologon',
-        'FirstLogonCommands': 'firstlogoncommands',
+        'AutoLogon': 'autoLogon',
+        'FirstLogonCommands': 'firstLogonCommands',
       },
     ),
     'WindowsVirtualMachineScaleSetUpgradeMode': MigrateEnum(
@@ -253786,15 +253786,15 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'WindowsVirtualMachineSecurityEncryptionType': MigrateEnum(
       name: 'WindowsVirtualMachineSecurityEncryptionType',
       members: <String, String>{
-        'VMGuestStateOnly': 'vmgueststateonly',
-        'DiskWithVMGuestState': 'diskwithvmgueststate',
+        'VMGuestStateOnly': 'vmguestStateOnly',
+        'DiskWithVMGuestState': 'diskWithVmguestState',
       },
     ),
     'WindowsVirtualMachineSetting': MigrateEnum(
       name: 'WindowsVirtualMachineSetting',
       members: <String, String>{
-        'AutoLogon': 'autologon',
-        'FirstLogonCommands': 'firstlogoncommands',
+        'AutoLogon': 'autoLogon',
+        'FirstLogonCommands': 'firstLogonCommands',
       },
     ),
     'WindowsVirtualMachineStorageAccountType': MigrateEnum(
@@ -253802,8 +253802,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Premium_LRS': 'premiumLrs',
         'Standard_LRS': 'standardLrs',
-        'StandardSSD_LRS': 'standardssdLrs',
-        'StandardSSD_ZRS': 'standardssdZrs',
+        'StandardSSD_LRS': 'standardSsdLrs',
+        'StandardSSD_ZRS': 'standardSsdZrs',
         'Premium_ZRS': 'premiumZrs',
       },
     ),
@@ -253814,8 +253814,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'WindowsWebAppActionType': MigrateEnum(
       name: 'WindowsWebAppActionType',
       members: <String, String>{
-        'CustomAction': 'customaction',
-        'LogEvent': 'logevent',
+        'CustomAction': 'customAction',
+        'LogEvent': 'logEvent',
         'Recycle': 'recycle',
       },
     ),
@@ -253823,31 +253823,31 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'WindowsWebAppClientCertificateMode',
       members: <String, String>{
         'Optional': 'optional',
-        'OptionalInteractiveUser': 'optionalinteractiveuser',
+        'OptionalInteractiveUser': 'optionalInteractiveUser',
         'Required': 'required',
       },
     ),
     'WindowsWebAppConnectionStringType': MigrateEnum(
       name: 'WindowsWebAppConnectionStringType',
       members: <String, String>{
-        'ApiHub': 'apihub',
+        'ApiHub': 'apiHub',
         'Custom': 'custom',
-        'DocDb': 'docdb',
-        'EventHub': 'eventhub',
-        'MySql': 'mysql',
-        'NotificationHub': 'notificationhub',
-        'PostgreSQL': 'postgresql',
-        'RedisCache': 'rediscache',
+        'DocDb': 'docDb',
+        'EventHub': 'eventHub',
+        'MySql': 'mySql',
+        'NotificationHub': 'notificationHub',
+        'PostgreSQL': 'postgreSql',
+        'RedisCache': 'redisCache',
         'SQLAzure': 'sqlazure',
         'SQLServer': 'sqlserver',
-        'ServiceBus': 'servicebus',
+        'ServiceBus': 'serviceBus',
       },
     ),
     'WindowsWebAppCookieExpirationConvention': MigrateEnum(
       name: 'WindowsWebAppCookieExpirationConvention',
       members: <String, String>{
-        'FixedTime': 'fixedtime',
-        'IdentityProviderDerived': 'identityproviderderived',
+        'FixedTime': 'fixedTime',
+        'IdentityProviderDerived': 'identityProviderDerived',
       },
     ),
     'WindowsWebAppCurrentStack': MigrateEnum(
@@ -253864,11 +253864,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'WindowsWebAppDefaultProvider': MigrateEnum(
       name: 'WindowsWebAppDefaultProvider',
       members: <String, String>{
-        'AzureActiveDirectory': 'azureactivedirectory',
+        'AzureActiveDirectory': 'azureActiveDirectory',
         'Facebook': 'facebook',
         'Github': 'github',
         'Google': 'google',
-        'MicrosoftAccount': 'microsoftaccount',
+        'MicrosoftAccount': 'microsoftAccount',
         'Twitter': 'twitter',
       },
     ),
@@ -253905,7 +253905,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'WindowsWebAppForwardProxyConvention',
       members: <String, String>{
         'Custom': 'custom',
-        'NoProxy': 'noproxy',
+        'NoProxy': 'noProxy',
         'Standard': 'standard',
       },
     ),
@@ -253916,9 +253916,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'WindowsWebAppFtpsState': MigrateEnum(
       name: 'WindowsWebAppFtpsState',
       members: <String, String>{
-        'AllAllowed': 'allallowed',
+        'AllAllowed': 'allAllowed',
         'Disabled': 'disabled',
-        'FtpsOnly': 'ftpsonly',
+        'FtpsOnly': 'ftpsOnly',
       },
     ),
     'WindowsWebAppIpRestrictionAction': MigrateEnum(
@@ -253949,12 +253949,12 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'WindowsWebAppLoadBalancingMode': MigrateEnum(
       name: 'WindowsWebAppLoadBalancingMode',
       members: <String, String>{
-        'LeastRequests': 'leastrequests',
-        'LeastResponseTime': 'leastresponsetime',
-        'PerSiteRoundRobin': 'persiteroundrobin',
-        'RequestHash': 'requesthash',
-        'WeightedRoundRobin': 'weightedroundrobin',
-        'WeightedTotalTraffic': 'weightedtotaltraffic',
+        'LeastRequests': 'leastRequests',
+        'LeastResponseTime': 'leastResponseTime',
+        'PerSiteRoundRobin': 'perSiteRoundRobin',
+        'RequestHash': 'requestHash',
+        'WeightedRoundRobin': 'weightedRoundRobin',
+        'WeightedTotalTraffic': 'weightedTotalTraffic',
       },
     ),
     'WindowsWebAppManagedPipelineMode': MigrateEnum(
@@ -254037,8 +254037,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'WindowsWebAppSlotActionType': MigrateEnum(
       name: 'WindowsWebAppSlotActionType',
       members: <String, String>{
-        'CustomAction': 'customaction',
-        'LogEvent': 'logevent',
+        'CustomAction': 'customAction',
+        'LogEvent': 'logEvent',
         'Recycle': 'recycle',
       },
     ),
@@ -254046,31 +254046,31 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'WindowsWebAppSlotClientCertificateMode',
       members: <String, String>{
         'Optional': 'optional',
-        'OptionalInteractiveUser': 'optionalinteractiveuser',
+        'OptionalInteractiveUser': 'optionalInteractiveUser',
         'Required': 'required',
       },
     ),
     'WindowsWebAppSlotConnectionStringType': MigrateEnum(
       name: 'WindowsWebAppSlotConnectionStringType',
       members: <String, String>{
-        'ApiHub': 'apihub',
+        'ApiHub': 'apiHub',
         'Custom': 'custom',
-        'DocDb': 'docdb',
-        'EventHub': 'eventhub',
-        'MySql': 'mysql',
-        'NotificationHub': 'notificationhub',
-        'PostgreSQL': 'postgresql',
-        'RedisCache': 'rediscache',
+        'DocDb': 'docDb',
+        'EventHub': 'eventHub',
+        'MySql': 'mySql',
+        'NotificationHub': 'notificationHub',
+        'PostgreSQL': 'postgreSql',
+        'RedisCache': 'redisCache',
         'SQLAzure': 'sqlazure',
         'SQLServer': 'sqlserver',
-        'ServiceBus': 'servicebus',
+        'ServiceBus': 'serviceBus',
       },
     ),
     'WindowsWebAppSlotCookieExpirationConvention': MigrateEnum(
       name: 'WindowsWebAppSlotCookieExpirationConvention',
       members: <String, String>{
-        'FixedTime': 'fixedtime',
-        'IdentityProviderDerived': 'identityproviderderived',
+        'FixedTime': 'fixedTime',
+        'IdentityProviderDerived': 'identityProviderDerived',
       },
     ),
     'WindowsWebAppSlotCurrentStack': MigrateEnum(
@@ -254087,11 +254087,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'WindowsWebAppSlotDefaultProvider': MigrateEnum(
       name: 'WindowsWebAppSlotDefaultProvider',
       members: <String, String>{
-        'AzureActiveDirectory': 'azureactivedirectory',
+        'AzureActiveDirectory': 'azureActiveDirectory',
         'Facebook': 'facebook',
         'Github': 'github',
         'Google': 'google',
-        'MicrosoftAccount': 'microsoftaccount',
+        'MicrosoftAccount': 'microsoftAccount',
         'Twitter': 'twitter',
       },
     ),
@@ -254128,7 +254128,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'WindowsWebAppSlotForwardProxyConvention',
       members: <String, String>{
         'Custom': 'custom',
-        'NoProxy': 'noproxy',
+        'NoProxy': 'noProxy',
         'Standard': 'standard',
       },
     ),
@@ -254139,9 +254139,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'WindowsWebAppSlotFtpsState': MigrateEnum(
       name: 'WindowsWebAppSlotFtpsState',
       members: <String, String>{
-        'AllAllowed': 'allallowed',
+        'AllAllowed': 'allAllowed',
         'Disabled': 'disabled',
-        'FtpsOnly': 'ftpsonly',
+        'FtpsOnly': 'ftpsOnly',
       },
     ),
     'WindowsWebAppSlotIpRestrictionAction': MigrateEnum(
@@ -254172,12 +254172,12 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'WindowsWebAppSlotLoadBalancingMode': MigrateEnum(
       name: 'WindowsWebAppSlotLoadBalancingMode',
       members: <String, String>{
-        'LeastRequests': 'leastrequests',
-        'LeastResponseTime': 'leastresponsetime',
-        'PerSiteRoundRobin': 'persiteroundrobin',
-        'RequestHash': 'requesthash',
-        'WeightedRoundRobin': 'weightedroundrobin',
-        'WeightedTotalTraffic': 'weightedtotaltraffic',
+        'LeastRequests': 'leastRequests',
+        'LeastResponseTime': 'leastResponseTime',
+        'PerSiteRoundRobin': 'perSiteRoundRobin',
+        'RequestHash': 'requestHash',
+        'WeightedRoundRobin': 'weightedRoundRobin',
+        'WeightedTotalTraffic': 'weightedTotalTraffic',
       },
     ),
     'WindowsWebAppSlotManagedPipelineMode': MigrateEnum(
@@ -254259,13 +254259,13 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     ),
     'WindowsWebAppSlotStorageAccountType': MigrateEnum(
       name: 'WindowsWebAppSlotStorageAccountType',
-      members: <String, String>{'AzureFiles': 'azurefiles'},
+      members: <String, String>{'AzureFiles': 'azureFiles'},
     ),
     'WindowsWebAppSlotUnauthenticatedAction': MigrateEnum(
       name: 'WindowsWebAppSlotUnauthenticatedAction',
       members: <String, String>{
-        'AllowAnonymous': 'allowanonymous',
-        'RedirectToLoginPage': 'redirecttologinpage',
+        'AllowAnonymous': 'allowAnonymous',
+        'RedirectToLoginPage': 'redirectToLoginPage',
         'Return401': 'return401',
         'Return403': 'return403',
       },
@@ -254273,19 +254273,19 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'WindowsWebAppSlotUnauthenticatedClientAction': MigrateEnum(
       name: 'WindowsWebAppSlotUnauthenticatedClientAction',
       members: <String, String>{
-        'AllowAnonymous': 'allowanonymous',
-        'RedirectToLoginPage': 'redirecttologinpage',
+        'AllowAnonymous': 'allowAnonymous',
+        'RedirectToLoginPage': 'redirectToLoginPage',
       },
     ),
     'WindowsWebAppStorageAccountType': MigrateEnum(
       name: 'WindowsWebAppStorageAccountType',
-      members: <String, String>{'AzureFiles': 'azurefiles'},
+      members: <String, String>{'AzureFiles': 'azureFiles'},
     ),
     'WindowsWebAppUnauthenticatedAction': MigrateEnum(
       name: 'WindowsWebAppUnauthenticatedAction',
       members: <String, String>{
-        'AllowAnonymous': 'allowanonymous',
-        'RedirectToLoginPage': 'redirecttologinpage',
+        'AllowAnonymous': 'allowAnonymous',
+        'RedirectToLoginPage': 'redirectToLoginPage',
         'Return401': 'return401',
         'Return403': 'return403',
       },
@@ -254293,13 +254293,13 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'WindowsWebAppUnauthenticatedClientAction': MigrateEnum(
       name: 'WindowsWebAppUnauthenticatedClientAction',
       members: <String, String>{
-        'AllowAnonymous': 'allowanonymous',
-        'RedirectToLoginPage': 'redirecttologinpage',
+        'AllowAnonymous': 'allowAnonymous',
+        'RedirectToLoginPage': 'redirectToLoginPage',
       },
     ),
     'WorkloadsSapDiscoveryVirtualInstanceEnvironment': MigrateEnum(
       name: 'WorkloadsSapDiscoveryVirtualInstanceEnvironment',
-      members: <String, String>{'NonProd': 'nonprod', 'Prod': 'prod'},
+      members: <String, String>{'NonProd': 'nonProd', 'Prod': 'prod'},
     ),
     'WorkloadsSapDiscoveryVirtualInstanceManagedResourcesNetworkAccessType':
         MigrateEnum(
@@ -254325,7 +254325,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     ),
     'WorkloadsSapSingleNodeVirtualInstanceEnvironment': MigrateEnum(
       name: 'WorkloadsSapSingleNodeVirtualInstanceEnvironment',
-      members: <String, String>{'NonProd': 'nonprod', 'Prod': 'prod'},
+      members: <String, String>{'NonProd': 'nonProd', 'Prod': 'prod'},
     ),
     'WorkloadsSapSingleNodeVirtualInstanceManagedResourcesNetworkAccessType':
         MigrateEnum(
@@ -254335,7 +254335,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         ),
     'WorkloadsSapSingleNodeVirtualInstancePublisher': MigrateEnum(
       name: 'WorkloadsSapSingleNodeVirtualInstancePublisher',
-      members: <String, String>{'RedHat': 'redhat', 'SUSE': 'suse'},
+      members: <String, String>{'RedHat': 'redHat', 'SUSE': 'suse'},
     ),
     'WorkloadsSapSingleNodeVirtualInstanceSapProduct': MigrateEnum(
       name: 'WorkloadsSapSingleNodeVirtualInstanceSapProduct',
@@ -254349,12 +254349,12 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'WorkloadsSapSingleNodeVirtualInstanceSkuName',
       members: <String, String>{
         'Premium_LRS': 'premiumLrs',
-        'PremiumV2_LRS': 'premiumv2Lrs',
+        'PremiumV2_LRS': 'premiumV2Lrs',
         'Premium_ZRS': 'premiumZrs',
         'Standard_LRS': 'standardLrs',
-        'StandardSSD_LRS': 'standardssdLrs',
-        'StandardSSD_ZRS': 'standardssdZrs',
-        'UltraSSD_LRS': 'ultrassdLrs',
+        'StandardSSD_LRS': 'standardSsdLrs',
+        'StandardSSD_ZRS': 'standardSsdZrs',
+        'UltraSSD_LRS': 'ultraSsdLrs',
       },
     ),
     'WorkloadsSapSingleNodeVirtualInstanceVolumeName': MigrateEnum(
@@ -254377,10 +254377,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'WorkloadsSapThreeTierVirtualInstanceDatabaseServerVolumeName': MigrateEnum(
       name: 'WorkloadsSapThreeTierVirtualInstanceDatabaseServerVolumeName',
       members: <String, String>{
-        'hanaData': 'hanadata',
-        'hanaLog': 'hanalog',
-        'hanaShared': 'hanashared',
-        'usrSap': 'usrsap',
+        'hanaData': 'hanaData',
+        'hanaLog': 'hanaLog',
+        'hanaShared': 'hanaShared',
+        'usrSap': 'usrSap',
       },
     ),
     'WorkloadsSapThreeTierVirtualInstanceDatabaseType': MigrateEnum(
@@ -254389,13 +254389,13 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     ),
     'WorkloadsSapThreeTierVirtualInstanceEnvironment': MigrateEnum(
       name: 'WorkloadsSapThreeTierVirtualInstanceEnvironment',
-      members: <String, String>{'NonProd': 'nonprod', 'Prod': 'prod'},
+      members: <String, String>{'NonProd': 'nonProd', 'Prod': 'prod'},
     ),
     'WorkloadsSapThreeTierVirtualInstanceHighAvailabilityType': MigrateEnum(
       name: 'WorkloadsSapThreeTierVirtualInstanceHighAvailabilityType',
       members: <String, String>{
-        'AvailabilitySet': 'availabilityset',
-        'AvailabilityZone': 'availabilityzone',
+        'AvailabilitySet': 'availabilitySet',
+        'AvailabilityZone': 'availabilityZone',
       },
     ),
     'WorkloadsSapThreeTierVirtualInstanceManagedResourcesNetworkAccessType':
@@ -254406,7 +254406,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         ),
     'WorkloadsSapThreeTierVirtualInstancePublisher': MigrateEnum(
       name: 'WorkloadsSapThreeTierVirtualInstancePublisher',
-      members: <String, String>{'RedHat': 'redhat', 'SUSE': 'suse'},
+      members: <String, String>{'RedHat': 'redHat', 'SUSE': 'suse'},
     ),
     'WorkloadsSapThreeTierVirtualInstanceSapProduct': MigrateEnum(
       name: 'WorkloadsSapThreeTierVirtualInstanceSapProduct',
@@ -254420,12 +254420,12 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'WorkloadsSapThreeTierVirtualInstanceSkuName',
       members: <String, String>{
         'Premium_LRS': 'premiumLrs',
-        'PremiumV2_LRS': 'premiumv2Lrs',
+        'PremiumV2_LRS': 'premiumV2Lrs',
         'Premium_ZRS': 'premiumZrs',
         'Standard_LRS': 'standardLrs',
-        'StandardSSD_LRS': 'standardssdLrs',
-        'StandardSSD_ZRS': 'standardssdZrs',
-        'UltraSSD_LRS': 'ultrassdLrs',
+        'StandardSSD_LRS': 'standardSsdLrs',
+        'StandardSSD_ZRS': 'standardSsdZrs',
+        'UltraSSD_LRS': 'ultraSsdLrs',
       },
     ),
     'WorkloadsSapThreeTierVirtualInstanceVolumeName': MigrateEnum(

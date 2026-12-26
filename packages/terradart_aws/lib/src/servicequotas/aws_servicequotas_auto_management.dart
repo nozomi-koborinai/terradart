@@ -35,16 +35,16 @@ extension type const ServicequotasAutoManagementOptInType._(TfArg<String> _)
   const ServicequotasAutoManagementOptInType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const notifyonly = ServicequotasAutoManagementOptInType._(
+  static const notifyOnly = ServicequotasAutoManagementOptInType._(
     TfArgLiteral('NotifyOnly'),
   );
-  static const notifyandadjust = ServicequotasAutoManagementOptInType._(
+  static const notifyAndAdjust = ServicequotasAutoManagementOptInType._(
     TfArgLiteral('NotifyAndAdjust'),
   );
 
   static const List<ServicequotasAutoManagementOptInType> values = [
-    notifyonly,
-    notifyandadjust,
+    notifyOnly,
+    notifyAndAdjust,
   ];
 }
 

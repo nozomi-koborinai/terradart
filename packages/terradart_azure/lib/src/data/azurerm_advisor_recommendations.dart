@@ -24,10 +24,10 @@ extension type const DataAdvisorRecommendationsFilterByCategory._(
   static const cost = DataAdvisorRecommendationsFilterByCategory._(
     TfArgLiteral('Cost'),
   );
-  static const highavailability = DataAdvisorRecommendationsFilterByCategory._(
+  static const highAvailability = DataAdvisorRecommendationsFilterByCategory._(
     TfArgLiteral('HighAvailability'),
   );
-  static const operationalexcellence =
+  static const operationalExcellence =
       DataAdvisorRecommendationsFilterByCategory._(
         TfArgLiteral('OperationalExcellence'),
       );
@@ -40,8 +40,8 @@ extension type const DataAdvisorRecommendationsFilterByCategory._(
 
   static const List<DataAdvisorRecommendationsFilterByCategory> values = [
     cost,
-    highavailability,
-    operationalexcellence,
+    highAvailability,
+    operationalExcellence,
     performance,
     security,
   ];

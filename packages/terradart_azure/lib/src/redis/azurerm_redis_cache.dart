@@ -213,14 +213,14 @@ extension type const RedisCacheDataPersistenceAuthenticationMethod._(
   static const sas = RedisCacheDataPersistenceAuthenticationMethod._(
     TfArgLiteral('SAS'),
   );
-  static const managedidentity =
+  static const managedIdentity =
       RedisCacheDataPersistenceAuthenticationMethod._(
         TfArgLiteral('ManagedIdentity'),
       );
 
   static const List<RedisCacheDataPersistenceAuthenticationMethod> values = [
     sas,
-    managedidentity,
+    managedIdentity,
   ];
 }
 

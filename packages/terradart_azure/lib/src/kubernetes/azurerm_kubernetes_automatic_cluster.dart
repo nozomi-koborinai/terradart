@@ -149,14 +149,14 @@ extension type const KubernetesAutomaticClusterProxyRedirectMechanism._(
   static const cnichaining = KubernetesAutomaticClusterProxyRedirectMechanism._(
     TfArgLiteral('CNIChaining'),
   );
-  static const initcontainers =
+  static const initContainers =
       KubernetesAutomaticClusterProxyRedirectMechanism._(
         TfArgLiteral('InitContainers'),
       );
 
   static const List<KubernetesAutomaticClusterProxyRedirectMechanism> values = [
     cnichaining,
-    initcontainers,
+    initContainers,
   ];
 }
 
@@ -229,7 +229,7 @@ extension type const KubernetesAutomaticClusterDefaultNginxController._(
   const KubernetesAutomaticClusterDefaultNginxController.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const annotationcontrolled =
+  static const annotationControlled =
       KubernetesAutomaticClusterDefaultNginxController._(
         TfArgLiteral('AnnotationControlled'),
       );
@@ -241,7 +241,7 @@ extension type const KubernetesAutomaticClusterDefaultNginxController._(
   );
 
   static const List<KubernetesAutomaticClusterDefaultNginxController> values = [
-    annotationcontrolled,
+    annotationControlled,
     internal,
     external,
   ];

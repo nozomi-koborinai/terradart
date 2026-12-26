@@ -62,13 +62,13 @@ extension type const WebPubsubNetworkAclAllowedRequestTypes._(TfArg<String> _)
   WebPubsubNetworkAclAllowedRequestTypes.allOf(TfArg<List<String>> whole)
     : this._(TfArgAll(whole));
 
-  static const clientconnection = WebPubsubNetworkAclAllowedRequestTypes._(
+  static const clientConnection = WebPubsubNetworkAclAllowedRequestTypes._(
     TfArgLiteral('ClientConnection'),
   );
   static const restapi = WebPubsubNetworkAclAllowedRequestTypes._(
     TfArgLiteral('RESTAPI'),
   );
-  static const serverconnection = WebPubsubNetworkAclAllowedRequestTypes._(
+  static const serverConnection = WebPubsubNetworkAclAllowedRequestTypes._(
     TfArgLiteral('ServerConnection'),
   );
   static const trace = WebPubsubNetworkAclAllowedRequestTypes._(
@@ -76,9 +76,9 @@ extension type const WebPubsubNetworkAclAllowedRequestTypes._(TfArg<String> _)
   );
 
   static const List<WebPubsubNetworkAclAllowedRequestTypes> values = [
-    clientconnection,
+    clientConnection,
     restapi,
-    serverconnection,
+    serverConnection,
     trace,
   ];
 }
@@ -95,13 +95,13 @@ extension type const WebPubsubNetworkAclDeniedRequestTypes._(TfArg<String> _)
   WebPubsubNetworkAclDeniedRequestTypes.allOf(TfArg<List<String>> whole)
     : this._(TfArgAll(whole));
 
-  static const clientconnection = WebPubsubNetworkAclDeniedRequestTypes._(
+  static const clientConnection = WebPubsubNetworkAclDeniedRequestTypes._(
     TfArgLiteral('ClientConnection'),
   );
   static const restapi = WebPubsubNetworkAclDeniedRequestTypes._(
     TfArgLiteral('RESTAPI'),
   );
-  static const serverconnection = WebPubsubNetworkAclDeniedRequestTypes._(
+  static const serverConnection = WebPubsubNetworkAclDeniedRequestTypes._(
     TfArgLiteral('ServerConnection'),
   );
   static const trace = WebPubsubNetworkAclDeniedRequestTypes._(
@@ -109,9 +109,9 @@ extension type const WebPubsubNetworkAclDeniedRequestTypes._(TfArg<String> _)
   );
 
   static const List<WebPubsubNetworkAclDeniedRequestTypes> values = [
-    clientconnection,
+    clientConnection,
     restapi,
-    serverconnection,
+    serverConnection,
     trace,
   ];
 }

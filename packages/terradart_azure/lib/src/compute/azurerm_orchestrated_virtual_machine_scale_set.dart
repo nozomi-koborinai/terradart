@@ -485,17 +485,17 @@ extension type const OrchestratedVirtualMachineScaleSetCaching._(
   static const none = OrchestratedVirtualMachineScaleSetCaching._(
     TfArgLiteral('None'),
   );
-  static const readonly = OrchestratedVirtualMachineScaleSetCaching._(
+  static const readOnly = OrchestratedVirtualMachineScaleSetCaching._(
     TfArgLiteral('ReadOnly'),
   );
-  static const readwrite = OrchestratedVirtualMachineScaleSetCaching._(
+  static const readWrite = OrchestratedVirtualMachineScaleSetCaching._(
     TfArgLiteral('ReadWrite'),
   );
 
   static const List<OrchestratedVirtualMachineScaleSetCaching> values = [
     none,
-    readonly,
-    readwrite,
+    readOnly,
+    readWrite,
   ];
 }
 
@@ -514,13 +514,13 @@ extension type const OrchestratedVirtualMachineScaleSetCreateOption._(
   static const empty = OrchestratedVirtualMachineScaleSetCreateOption._(
     TfArgLiteral('Empty'),
   );
-  static const fromimage = OrchestratedVirtualMachineScaleSetCreateOption._(
+  static const fromImage = OrchestratedVirtualMachineScaleSetCreateOption._(
     TfArgLiteral('FromImage'),
   );
 
   static const List<OrchestratedVirtualMachineScaleSetCreateOption> values = [
     empty,
-    fromimage,
+    fromImage,
   ];
 }
 
@@ -543,7 +543,7 @@ extension type const OrchestratedVirtualMachineScaleSetDataDiskStorageAccountTyp
       OrchestratedVirtualMachineScaleSetDataDiskStorageAccountType._(
         TfArgLiteral('Premium_LRS'),
       );
-  static const premiumv2Lrs =
+  static const premiumV2Lrs =
       OrchestratedVirtualMachineScaleSetDataDiskStorageAccountType._(
         TfArgLiteral('PremiumV2_LRS'),
       );
@@ -555,15 +555,15 @@ extension type const OrchestratedVirtualMachineScaleSetDataDiskStorageAccountTyp
       OrchestratedVirtualMachineScaleSetDataDiskStorageAccountType._(
         TfArgLiteral('Standard_LRS'),
       );
-  static const standardssdLrs =
+  static const standardSsdLrs =
       OrchestratedVirtualMachineScaleSetDataDiskStorageAccountType._(
         TfArgLiteral('StandardSSD_LRS'),
       );
-  static const standardssdZrs =
+  static const standardSsdZrs =
       OrchestratedVirtualMachineScaleSetDataDiskStorageAccountType._(
         TfArgLiteral('StandardSSD_ZRS'),
       );
-  static const ultrassdLrs =
+  static const ultraSsdLrs =
       OrchestratedVirtualMachineScaleSetDataDiskStorageAccountType._(
         TfArgLiteral('UltraSSD_LRS'),
       );
@@ -573,12 +573,12 @@ extension type const OrchestratedVirtualMachineScaleSetDataDiskStorageAccountTyp
   >
   values = [
     premiumLrs,
-    premiumv2Lrs,
+    premiumV2Lrs,
     premiumZrs,
     standardLrs,
-    standardssdLrs,
-    standardssdZrs,
-    ultrassdLrs,
+    standardSsdLrs,
+    standardSsdZrs,
+    ultraSsdLrs,
   ];
 }
 
@@ -811,7 +811,7 @@ extension type const OrchestratedVirtualMachineScaleSetAuxiliaryMode._(
   const OrchestratedVirtualMachineScaleSetAuxiliaryMode.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const acceleratedconnections =
+  static const acceleratedConnections =
       OrchestratedVirtualMachineScaleSetAuxiliaryMode._(
         TfArgLiteral('AcceleratedConnections'),
       );
@@ -820,7 +820,7 @@ extension type const OrchestratedVirtualMachineScaleSetAuxiliaryMode._(
   );
 
   static const List<OrchestratedVirtualMachineScaleSetAuxiliaryMode> values = [
-    acceleratedconnections,
+    acceleratedConnections,
     floating,
   ];
 }
@@ -1060,11 +1060,11 @@ extension type const OrchestratedVirtualMachineScaleSetOsDiskStorageAccountType.
       OrchestratedVirtualMachineScaleSetOsDiskStorageAccountType._(
         TfArgLiteral('Standard_LRS'),
       );
-  static const standardssdLrs =
+  static const standardSsdLrs =
       OrchestratedVirtualMachineScaleSetOsDiskStorageAccountType._(
         TfArgLiteral('StandardSSD_LRS'),
       );
-  static const standardssdZrs =
+  static const standardSsdZrs =
       OrchestratedVirtualMachineScaleSetOsDiskStorageAccountType._(
         TfArgLiteral('StandardSSD_ZRS'),
       );
@@ -1074,8 +1074,8 @@ extension type const OrchestratedVirtualMachineScaleSetOsDiskStorageAccountType.
     premiumLrs,
     premiumZrs,
     standardLrs,
-    standardssdLrs,
-    standardssdZrs,
+    standardSsdLrs,
+    standardSsdZrs,
   ];
 }
 
@@ -1128,20 +1128,20 @@ extension type const OrchestratedVirtualMachineScaleSetPlacement._(
   const OrchestratedVirtualMachineScaleSetPlacement.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const cachedisk = OrchestratedVirtualMachineScaleSetPlacement._(
+  static const cacheDisk = OrchestratedVirtualMachineScaleSetPlacement._(
     TfArgLiteral('CacheDisk'),
   );
-  static const nvmedisk = OrchestratedVirtualMachineScaleSetPlacement._(
+  static const nvmeDisk = OrchestratedVirtualMachineScaleSetPlacement._(
     TfArgLiteral('NvmeDisk'),
   );
-  static const resourcedisk = OrchestratedVirtualMachineScaleSetPlacement._(
+  static const resourceDisk = OrchestratedVirtualMachineScaleSetPlacement._(
     TfArgLiteral('ResourceDisk'),
   );
 
   static const List<OrchestratedVirtualMachineScaleSetPlacement> values = [
-    cachedisk,
-    nvmedisk,
-    resourcedisk,
+    cacheDisk,
+    nvmeDisk,
+    resourceDisk,
   ];
 }
 
@@ -1238,17 +1238,17 @@ extension type const OrchestratedVirtualMachineScaleSetPatchAssessmentMode._(
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const automaticbyplatform =
+  static const automaticByPlatform =
       OrchestratedVirtualMachineScaleSetPatchAssessmentMode._(
         TfArgLiteral('AutomaticByPlatform'),
       );
-  static const imagedefault =
+  static const imageDefault =
       OrchestratedVirtualMachineScaleSetPatchAssessmentMode._(
         TfArgLiteral('ImageDefault'),
       );
 
   static const List<OrchestratedVirtualMachineScaleSetPatchAssessmentMode>
-  values = [automaticbyplatform, imagedefault];
+  values = [automaticByPlatform, imageDefault];
 }
 
 /// `patch_mode` — derived from the provider schema description.
@@ -1266,11 +1266,11 @@ extension type const OrchestratedVirtualMachineScaleSetLinuxConfigurationPatchMo
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const automaticbyplatform =
+  static const automaticByPlatform =
       OrchestratedVirtualMachineScaleSetLinuxConfigurationPatchMode._(
         TfArgLiteral('AutomaticByPlatform'),
       );
-  static const imagedefault =
+  static const imageDefault =
       OrchestratedVirtualMachineScaleSetLinuxConfigurationPatchMode._(
         TfArgLiteral('ImageDefault'),
       );
@@ -1278,7 +1278,7 @@ extension type const OrchestratedVirtualMachineScaleSetLinuxConfigurationPatchMo
   static const List<
     OrchestratedVirtualMachineScaleSetLinuxConfigurationPatchMode
   >
-  values = [automaticbyplatform, imagedefault];
+  values = [automaticByPlatform, imageDefault];
 }
 
 /// Typed helper for the `os_profile.linux_configuration.admin_ssh_key` block of
@@ -1419,11 +1419,11 @@ extension type const OrchestratedVirtualMachineScaleSetWindowsConfigurationPatch
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const automaticbyos =
+  static const automaticByOs =
       OrchestratedVirtualMachineScaleSetWindowsConfigurationPatchMode._(
         TfArgLiteral('AutomaticByOS'),
       );
-  static const automaticbyplatform =
+  static const automaticByPlatform =
       OrchestratedVirtualMachineScaleSetWindowsConfigurationPatchMode._(
         TfArgLiteral('AutomaticByPlatform'),
       );
@@ -1435,7 +1435,7 @@ extension type const OrchestratedVirtualMachineScaleSetWindowsConfigurationPatch
   static const List<
     OrchestratedVirtualMachineScaleSetWindowsConfigurationPatchMode
   >
-  values = [automaticbyos, automaticbyplatform, manual];
+  values = [automaticByOs, automaticByPlatform, manual];
 }
 
 /// Typed helper for the `os_profile.windows_configuration.additional_unattend_content` block of
@@ -1470,16 +1470,16 @@ extension type const OrchestratedVirtualMachineScaleSetSetting._(
   const OrchestratedVirtualMachineScaleSetSetting.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const autologon = OrchestratedVirtualMachineScaleSetSetting._(
+  static const autoLogon = OrchestratedVirtualMachineScaleSetSetting._(
     TfArgLiteral('AutoLogon'),
   );
-  static const firstlogoncommands = OrchestratedVirtualMachineScaleSetSetting._(
+  static const firstLogonCommands = OrchestratedVirtualMachineScaleSetSetting._(
     TfArgLiteral('FirstLogonCommands'),
   );
 
   static const List<OrchestratedVirtualMachineScaleSetSetting> values = [
-    autologon,
-    firstlogoncommands,
+    autoLogon,
+    firstLogonCommands,
   ];
 }
 
@@ -1691,11 +1691,11 @@ extension type const OrchestratedVirtualMachineScaleSetAllocationStrategy._(
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const capacityoptimized =
+  static const capacityOptimized =
       OrchestratedVirtualMachineScaleSetAllocationStrategy._(
         TfArgLiteral('CapacityOptimized'),
       );
-  static const lowestprice =
+  static const lowestPrice =
       OrchestratedVirtualMachineScaleSetAllocationStrategy._(
         TfArgLiteral('LowestPrice'),
       );
@@ -1705,7 +1705,7 @@ extension type const OrchestratedVirtualMachineScaleSetAllocationStrategy._(
       );
 
   static const List<OrchestratedVirtualMachineScaleSetAllocationStrategy>
-  values = [capacityoptimized, lowestprice, prioritized];
+  values = [capacityOptimized, lowestPrice, prioritized];
 }
 
 /// Typed helper for the `sku_profile.virtual_machine_size` block of

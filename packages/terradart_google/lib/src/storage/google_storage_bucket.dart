@@ -200,16 +200,16 @@ extension type const StorageBucketRestrictionMode._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const StorageBucketRestrictionMode.arg(TfArg<String> arg) : this._(arg);
 
-  static const notrestricted = StorageBucketRestrictionMode._(
+  static const notRestricted = StorageBucketRestrictionMode._(
     TfArgLiteral('NotRestricted'),
   );
-  static const fullyrestricted = StorageBucketRestrictionMode._(
+  static const fullyRestricted = StorageBucketRestrictionMode._(
     TfArgLiteral('FullyRestricted'),
   );
 
   static const List<StorageBucketRestrictionMode> values = [
-    notrestricted,
-    fullyrestricted,
+    notRestricted,
+    fullyRestricted,
   ];
 }
 

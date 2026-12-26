@@ -18,16 +18,16 @@ extension type const AppServiceCertificateBindingSslState._(TfArg<String> _)
   const AppServiceCertificateBindingSslState.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const ipbasedenabled = AppServiceCertificateBindingSslState._(
+  static const ipBasedEnabled = AppServiceCertificateBindingSslState._(
     TfArgLiteral('IpBasedEnabled'),
   );
-  static const snienabled = AppServiceCertificateBindingSslState._(
+  static const sniEnabled = AppServiceCertificateBindingSslState._(
     TfArgLiteral('SniEnabled'),
   );
 
   static const List<AppServiceCertificateBindingSslState> values = [
-    ipbasedenabled,
-    snienabled,
+    ipBasedEnabled,
+    sniEnabled,
   ];
 }
 

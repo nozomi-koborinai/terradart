@@ -50,16 +50,16 @@ extension type const CdnFrontdoorCustomDomainCertificateType._(TfArg<String> _)
   const CdnFrontdoorCustomDomainCertificateType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const customercertificate = CdnFrontdoorCustomDomainCertificateType._(
+  static const customerCertificate = CdnFrontdoorCustomDomainCertificateType._(
     TfArgLiteral('CustomerCertificate'),
   );
-  static const managedcertificate = CdnFrontdoorCustomDomainCertificateType._(
+  static const managedCertificate = CdnFrontdoorCustomDomainCertificateType._(
     TfArgLiteral('ManagedCertificate'),
   );
 
   static const List<CdnFrontdoorCustomDomainCertificateType> values = [
-    customercertificate,
-    managedcertificate,
+    customerCertificate,
+    managedCertificate,
   ];
 }
 

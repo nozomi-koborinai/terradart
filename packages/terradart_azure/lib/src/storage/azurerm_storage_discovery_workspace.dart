@@ -65,13 +65,13 @@ extension type const StorageDiscoveryWorkspaceResourceTypes._(TfArg<String> _)
   StorageDiscoveryWorkspaceResourceTypes.allOf(TfArg<List<String>> whole)
     : this._(TfArgAll(whole));
 
-  static const microsoftStorageStorageaccounts =
+  static const microsoftStorageStorageAccounts =
       StorageDiscoveryWorkspaceResourceTypes._(
         TfArgLiteral('Microsoft.Storage/storageAccounts'),
       );
 
   static const List<StorageDiscoveryWorkspaceResourceTypes> values = [
-    microsoftStorageStorageaccounts,
+    microsoftStorageStorageAccounts,
   ];
 }
 

@@ -598,16 +598,16 @@ extension type const EcsServicePlacementConstraintsType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const EcsServicePlacementConstraintsType.arg(TfArg<String> arg) : this._(arg);
 
-  static const distinctinstance = EcsServicePlacementConstraintsType._(
+  static const distinctInstance = EcsServicePlacementConstraintsType._(
     TfArgLiteral('distinctInstance'),
   );
-  static const memberof = EcsServicePlacementConstraintsType._(
+  static const memberOf = EcsServicePlacementConstraintsType._(
     TfArgLiteral('memberOf'),
   );
 
   static const List<EcsServicePlacementConstraintsType> values = [
-    distinctinstance,
-    memberof,
+    distinctInstance,
+    memberOf,
   ];
 }
 

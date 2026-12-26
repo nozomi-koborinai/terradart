@@ -17,19 +17,19 @@ extension type const PolicySetDefinitionPolicyType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const PolicySetDefinitionPolicyType.arg(TfArg<String> arg) : this._(arg);
 
-  static const builtin = PolicySetDefinitionPolicyType._(
+  static const builtIn = PolicySetDefinitionPolicyType._(
     TfArgLiteral('BuiltIn'),
   );
   static const custom = PolicySetDefinitionPolicyType._(TfArgLiteral('Custom'));
-  static const notspecified = PolicySetDefinitionPolicyType._(
+  static const notSpecified = PolicySetDefinitionPolicyType._(
     TfArgLiteral('NotSpecified'),
   );
   static const static = PolicySetDefinitionPolicyType._(TfArgLiteral('Static'));
 
   static const List<PolicySetDefinitionPolicyType> values = [
-    builtin,
+    builtIn,
     custom,
-    notspecified,
+    notSpecified,
     static,
   ];
 }

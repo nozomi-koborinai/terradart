@@ -181,17 +181,17 @@ extension type const VirtualDesktopScalingPlanOffPeakLoadBalancingAlgorithm._(
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const breadthfirst =
+  static const breadthFirst =
       VirtualDesktopScalingPlanOffPeakLoadBalancingAlgorithm._(
         TfArgLiteral('BreadthFirst'),
       );
-  static const depthfirst =
+  static const depthFirst =
       VirtualDesktopScalingPlanOffPeakLoadBalancingAlgorithm._(
         TfArgLiteral('DepthFirst'),
       );
 
   static const List<VirtualDesktopScalingPlanOffPeakLoadBalancingAlgorithm>
-  values = [breadthfirst, depthfirst];
+  values = [breadthFirst, depthFirst];
 }
 
 /// `peak_load_balancing_algorithm` — derived from the provider schema description.
@@ -208,17 +208,17 @@ extension type const VirtualDesktopScalingPlanPeakLoadBalancingAlgorithm._(
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const breadthfirst =
+  static const breadthFirst =
       VirtualDesktopScalingPlanPeakLoadBalancingAlgorithm._(
         TfArgLiteral('BreadthFirst'),
       );
-  static const depthfirst =
+  static const depthFirst =
       VirtualDesktopScalingPlanPeakLoadBalancingAlgorithm._(
         TfArgLiteral('DepthFirst'),
       );
 
   static const List<VirtualDesktopScalingPlanPeakLoadBalancingAlgorithm>
-  values = [breadthfirst, depthfirst];
+  values = [breadthFirst, depthFirst];
 }
 
 /// `ramp_down_load_balancing_algorithm` — derived from the provider schema description.
@@ -235,17 +235,17 @@ extension type const VirtualDesktopScalingPlanRampDownLoadBalancingAlgorithm._(
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const breadthfirst =
+  static const breadthFirst =
       VirtualDesktopScalingPlanRampDownLoadBalancingAlgorithm._(
         TfArgLiteral('BreadthFirst'),
       );
-  static const depthfirst =
+  static const depthFirst =
       VirtualDesktopScalingPlanRampDownLoadBalancingAlgorithm._(
         TfArgLiteral('DepthFirst'),
       );
 
   static const List<VirtualDesktopScalingPlanRampDownLoadBalancingAlgorithm>
-  values = [breadthfirst, depthfirst];
+  values = [breadthFirst, depthFirst];
 }
 
 /// `ramp_down_stop_hosts_when` — derived from the provider schema description.
@@ -260,17 +260,17 @@ extension type const VirtualDesktopScalingPlanRampDownStopHostsWhen._(
   const VirtualDesktopScalingPlanRampDownStopHostsWhen.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const zeroactivesessions =
+  static const zeroActiveSessions =
       VirtualDesktopScalingPlanRampDownStopHostsWhen._(
         TfArgLiteral('ZeroActiveSessions'),
       );
-  static const zerosessions = VirtualDesktopScalingPlanRampDownStopHostsWhen._(
+  static const zeroSessions = VirtualDesktopScalingPlanRampDownStopHostsWhen._(
     TfArgLiteral('ZeroSessions'),
   );
 
   static const List<VirtualDesktopScalingPlanRampDownStopHostsWhen> values = [
-    zeroactivesessions,
-    zerosessions,
+    zeroActiveSessions,
+    zeroSessions,
   ];
 }
 
@@ -288,17 +288,17 @@ extension type const VirtualDesktopScalingPlanRampUpLoadBalancingAlgorithm._(
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const breadthfirst =
+  static const breadthFirst =
       VirtualDesktopScalingPlanRampUpLoadBalancingAlgorithm._(
         TfArgLiteral('BreadthFirst'),
       );
-  static const depthfirst =
+  static const depthFirst =
       VirtualDesktopScalingPlanRampUpLoadBalancingAlgorithm._(
         TfArgLiteral('DepthFirst'),
       );
 
   static const List<VirtualDesktopScalingPlanRampUpLoadBalancingAlgorithm>
-  values = [breadthfirst, depthfirst];
+  values = [breadthFirst, depthFirst];
 }
 
 /// Factory wrapper for `azurerm_virtual_desktop_scaling_plan`.

@@ -409,17 +409,17 @@ extension type const CloudwatchEventTargetPlacementConstraintType._(
   const CloudwatchEventTargetPlacementConstraintType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const distinctinstance =
+  static const distinctInstance =
       CloudwatchEventTargetPlacementConstraintType._(
         TfArgLiteral('distinctInstance'),
       );
-  static const memberof = CloudwatchEventTargetPlacementConstraintType._(
+  static const memberOf = CloudwatchEventTargetPlacementConstraintType._(
     TfArgLiteral('memberOf'),
   );
 
   static const List<CloudwatchEventTargetPlacementConstraintType> values = [
-    distinctinstance,
-    memberof,
+    distinctInstance,
+    memberOf,
   ];
 }
 

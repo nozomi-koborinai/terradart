@@ -16,16 +16,16 @@ extension type const ApigeeEnvReferencesResourceType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ApigeeEnvReferencesResourceType.arg(TfArg<String> arg) : this._(arg);
 
-  static const keystore = ApigeeEnvReferencesResourceType._(
+  static const keyStore = ApigeeEnvReferencesResourceType._(
     TfArgLiteral('KeyStore'),
   );
-  static const truststore = ApigeeEnvReferencesResourceType._(
+  static const trustStore = ApigeeEnvReferencesResourceType._(
     TfArgLiteral('TrustStore'),
   );
 
   static const List<ApigeeEnvReferencesResourceType> values = [
-    keystore,
-    truststore,
+    keyStore,
+    trustStore,
   ];
 }
 

@@ -113,16 +113,16 @@ extension type const WindowsVirtualMachinePatchAssessmentMode._(TfArg<String> _)
   const WindowsVirtualMachinePatchAssessmentMode.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const automaticbyplatform = WindowsVirtualMachinePatchAssessmentMode._(
+  static const automaticByPlatform = WindowsVirtualMachinePatchAssessmentMode._(
     TfArgLiteral('AutomaticByPlatform'),
   );
-  static const imagedefault = WindowsVirtualMachinePatchAssessmentMode._(
+  static const imageDefault = WindowsVirtualMachinePatchAssessmentMode._(
     TfArgLiteral('ImageDefault'),
   );
 
   static const List<WindowsVirtualMachinePatchAssessmentMode> values = [
-    automaticbyplatform,
-    imagedefault,
+    automaticByPlatform,
+    imageDefault,
   ];
 }
 
@@ -135,10 +135,10 @@ extension type const WindowsVirtualMachinePatchMode._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const WindowsVirtualMachinePatchMode.arg(TfArg<String> arg) : this._(arg);
 
-  static const automaticbyos = WindowsVirtualMachinePatchMode._(
+  static const automaticByOs = WindowsVirtualMachinePatchMode._(
     TfArgLiteral('AutomaticByOS'),
   );
-  static const automaticbyplatform = WindowsVirtualMachinePatchMode._(
+  static const automaticByPlatform = WindowsVirtualMachinePatchMode._(
     TfArgLiteral('AutomaticByPlatform'),
   );
   static const manual = WindowsVirtualMachinePatchMode._(
@@ -146,8 +146,8 @@ extension type const WindowsVirtualMachinePatchMode._(TfArg<String> _)
   );
 
   static const List<WindowsVirtualMachinePatchMode> values = [
-    automaticbyos,
-    automaticbyplatform,
+    automaticByOs,
+    automaticByPlatform,
     manual,
   ];
 }
@@ -181,7 +181,7 @@ extension type const WindowsVirtualMachineRebootSetting._(TfArg<String> _)
   static const always = WindowsVirtualMachineRebootSetting._(
     TfArgLiteral('Always'),
   );
-  static const ifrequired = WindowsVirtualMachineRebootSetting._(
+  static const ifRequired = WindowsVirtualMachineRebootSetting._(
     TfArgLiteral('IfRequired'),
   );
   static const never = WindowsVirtualMachineRebootSetting._(
@@ -190,7 +190,7 @@ extension type const WindowsVirtualMachineRebootSetting._(TfArg<String> _)
 
   static const List<WindowsVirtualMachineRebootSetting> values = [
     always,
-    ifrequired,
+    ifRequired,
     never,
   ];
 }
@@ -489,16 +489,16 @@ extension type const WindowsVirtualMachineSetting._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const WindowsVirtualMachineSetting.arg(TfArg<String> arg) : this._(arg);
 
-  static const autologon = WindowsVirtualMachineSetting._(
+  static const autoLogon = WindowsVirtualMachineSetting._(
     TfArgLiteral('AutoLogon'),
   );
-  static const firstlogoncommands = WindowsVirtualMachineSetting._(
+  static const firstLogonCommands = WindowsVirtualMachineSetting._(
     TfArgLiteral('FirstLogonCommands'),
   );
 
   static const List<WindowsVirtualMachineSetting> values = [
-    autologon,
-    firstlogoncommands,
+    autoLogon,
+    firstLogonCommands,
   ];
 }
 
@@ -694,17 +694,17 @@ extension type const WindowsVirtualMachineCaching._(TfArg<String> _)
   const WindowsVirtualMachineCaching.arg(TfArg<String> arg) : this._(arg);
 
   static const none = WindowsVirtualMachineCaching._(TfArgLiteral('None'));
-  static const readonly = WindowsVirtualMachineCaching._(
+  static const readOnly = WindowsVirtualMachineCaching._(
     TfArgLiteral('ReadOnly'),
   );
-  static const readwrite = WindowsVirtualMachineCaching._(
+  static const readWrite = WindowsVirtualMachineCaching._(
     TfArgLiteral('ReadWrite'),
   );
 
   static const List<WindowsVirtualMachineCaching> values = [
     none,
-    readonly,
-    readwrite,
+    readOnly,
+    readWrite,
   ];
 }
 
@@ -720,17 +720,17 @@ extension type const WindowsVirtualMachineSecurityEncryptionType._(
   const WindowsVirtualMachineSecurityEncryptionType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const vmgueststateonly = WindowsVirtualMachineSecurityEncryptionType._(
+  static const vmguestStateOnly = WindowsVirtualMachineSecurityEncryptionType._(
     TfArgLiteral('VMGuestStateOnly'),
   );
-  static const diskwithvmgueststate =
+  static const diskWithVmguestState =
       WindowsVirtualMachineSecurityEncryptionType._(
         TfArgLiteral('DiskWithVMGuestState'),
       );
 
   static const List<WindowsVirtualMachineSecurityEncryptionType> values = [
-    vmgueststateonly,
-    diskwithvmgueststate,
+    vmguestStateOnly,
+    diskWithVmguestState,
   ];
 }
 
@@ -750,10 +750,10 @@ extension type const WindowsVirtualMachineStorageAccountType._(TfArg<String> _)
   static const standardLrs = WindowsVirtualMachineStorageAccountType._(
     TfArgLiteral('Standard_LRS'),
   );
-  static const standardssdLrs = WindowsVirtualMachineStorageAccountType._(
+  static const standardSsdLrs = WindowsVirtualMachineStorageAccountType._(
     TfArgLiteral('StandardSSD_LRS'),
   );
-  static const standardssdZrs = WindowsVirtualMachineStorageAccountType._(
+  static const standardSsdZrs = WindowsVirtualMachineStorageAccountType._(
     TfArgLiteral('StandardSSD_ZRS'),
   );
   static const premiumZrs = WindowsVirtualMachineStorageAccountType._(
@@ -763,8 +763,8 @@ extension type const WindowsVirtualMachineStorageAccountType._(TfArg<String> _)
   static const List<WindowsVirtualMachineStorageAccountType> values = [
     premiumLrs,
     standardLrs,
-    standardssdLrs,
-    standardssdZrs,
+    standardSsdLrs,
+    standardSsdZrs,
     premiumZrs,
   ];
 }
@@ -812,20 +812,20 @@ extension type const WindowsVirtualMachinePlacement._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const WindowsVirtualMachinePlacement.arg(TfArg<String> arg) : this._(arg);
 
-  static const cachedisk = WindowsVirtualMachinePlacement._(
+  static const cacheDisk = WindowsVirtualMachinePlacement._(
     TfArgLiteral('CacheDisk'),
   );
-  static const nvmedisk = WindowsVirtualMachinePlacement._(
+  static const nvmeDisk = WindowsVirtualMachinePlacement._(
     TfArgLiteral('NvmeDisk'),
   );
-  static const resourcedisk = WindowsVirtualMachinePlacement._(
+  static const resourceDisk = WindowsVirtualMachinePlacement._(
     TfArgLiteral('ResourceDisk'),
   );
 
   static const List<WindowsVirtualMachinePlacement> values = [
-    cachedisk,
-    nvmedisk,
-    resourcedisk,
+    cacheDisk,
+    nvmeDisk,
+    resourceDisk,
   ];
 }
 

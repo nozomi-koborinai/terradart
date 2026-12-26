@@ -87,18 +87,18 @@ extension type const MaintenanceAssignmentDynamicScopeResourceTypes._(
     TfArg<List<String>> whole,
   ) : this._(TfArgAll(whole));
 
-  static const microsoftComputeVirtualmachines =
+  static const microsoftComputeVirtualMachines =
       MaintenanceAssignmentDynamicScopeResourceTypes._(
         TfArgLiteral('Microsoft.Compute/virtualMachines'),
       );
-  static const microsoftHybridcomputeMachines =
+  static const microsoftHybridComputeMachines =
       MaintenanceAssignmentDynamicScopeResourceTypes._(
         TfArgLiteral('Microsoft.HybridCompute/machines'),
       );
 
   static const List<MaintenanceAssignmentDynamicScopeResourceTypes> values = [
-    microsoftComputeVirtualmachines,
-    microsoftHybridcomputeMachines,
+    microsoftComputeVirtualMachines,
+    microsoftHybridComputeMachines,
   ];
 }
 

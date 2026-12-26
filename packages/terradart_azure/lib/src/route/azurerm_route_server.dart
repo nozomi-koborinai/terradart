@@ -21,17 +21,17 @@ extension type const RouteServerHubRoutingPreference._(TfArg<String> _)
   static const aspath = RouteServerHubRoutingPreference._(
     TfArgLiteral('ASPath'),
   );
-  static const expressroute = RouteServerHubRoutingPreference._(
+  static const expressRoute = RouteServerHubRoutingPreference._(
     TfArgLiteral('ExpressRoute'),
   );
-  static const vpngateway = RouteServerHubRoutingPreference._(
+  static const vpnGateway = RouteServerHubRoutingPreference._(
     TfArgLiteral('VpnGateway'),
   );
 
   static const List<RouteServerHubRoutingPreference> values = [
     aspath,
-    expressroute,
-    vpngateway,
+    expressRoute,
+    vpnGateway,
   ];
 }
 

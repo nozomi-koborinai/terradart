@@ -299,44 +299,44 @@ extension type const ApplicationGatewayStatusCode._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ApplicationGatewayStatusCode.arg(TfArg<String> arg) : this._(arg);
 
-  static const httpstatus500 = ApplicationGatewayStatusCode._(
+  static const httpStatus500 = ApplicationGatewayStatusCode._(
     TfArgLiteral('HttpStatus500'),
   );
-  static const httpstatus504 = ApplicationGatewayStatusCode._(
+  static const httpStatus504 = ApplicationGatewayStatusCode._(
     TfArgLiteral('HttpStatus504'),
   );
-  static const httpstatus503 = ApplicationGatewayStatusCode._(
+  static const httpStatus503 = ApplicationGatewayStatusCode._(
     TfArgLiteral('HttpStatus503'),
   );
-  static const httpstatus502 = ApplicationGatewayStatusCode._(
+  static const httpStatus502 = ApplicationGatewayStatusCode._(
     TfArgLiteral('HttpStatus502'),
   );
-  static const httpstatus400 = ApplicationGatewayStatusCode._(
+  static const httpStatus400 = ApplicationGatewayStatusCode._(
     TfArgLiteral('HttpStatus400'),
   );
-  static const httpstatus408 = ApplicationGatewayStatusCode._(
+  static const httpStatus408 = ApplicationGatewayStatusCode._(
     TfArgLiteral('HttpStatus408'),
   );
-  static const httpstatus405 = ApplicationGatewayStatusCode._(
+  static const httpStatus405 = ApplicationGatewayStatusCode._(
     TfArgLiteral('HttpStatus405'),
   );
-  static const httpstatus404 = ApplicationGatewayStatusCode._(
+  static const httpStatus404 = ApplicationGatewayStatusCode._(
     TfArgLiteral('HttpStatus404'),
   );
-  static const httpstatus403 = ApplicationGatewayStatusCode._(
+  static const httpStatus403 = ApplicationGatewayStatusCode._(
     TfArgLiteral('HttpStatus403'),
   );
 
   static const List<ApplicationGatewayStatusCode> values = [
-    httpstatus500,
-    httpstatus504,
-    httpstatus503,
-    httpstatus502,
-    httpstatus400,
-    httpstatus408,
-    httpstatus405,
-    httpstatus404,
-    httpstatus403,
+    httpStatus500,
+    httpStatus504,
+    httpStatus503,
+    httpStatus502,
+    httpStatus400,
+    httpStatus408,
+    httpStatus405,
+    httpStatus404,
+    httpStatus403,
   ];
 }
 
@@ -782,7 +782,7 @@ extension type const ApplicationGatewayRedirectType._(TfArg<String> _)
   static const permanent = ApplicationGatewayRedirectType._(
     TfArgLiteral('Permanent'),
   );
-  static const seeother = ApplicationGatewayRedirectType._(
+  static const seeOther = ApplicationGatewayRedirectType._(
     TfArgLiteral('SeeOther'),
   );
   static const temporary = ApplicationGatewayRedirectType._(
@@ -792,7 +792,7 @@ extension type const ApplicationGatewayRedirectType._(TfArg<String> _)
   static const List<ApplicationGatewayRedirectType> values = [
     found,
     permanent,
-    seeother,
+    seeOther,
     temporary,
   ];
 }
@@ -855,13 +855,13 @@ extension type const ApplicationGatewayRuleType._(TfArg<String> _)
   const ApplicationGatewayRuleType.arg(TfArg<String> arg) : this._(arg);
 
   static const basic = ApplicationGatewayRuleType._(TfArgLiteral('Basic'));
-  static const pathbasedrouting = ApplicationGatewayRuleType._(
+  static const pathBasedRouting = ApplicationGatewayRuleType._(
     TfArgLiteral('PathBasedRouting'),
   );
 
   static const List<ApplicationGatewayRuleType> values = [
     basic,
-    pathbasedrouting,
+    pathBasedRouting,
   ];
 }
 
@@ -1443,7 +1443,7 @@ extension type const ApplicationGatewayPolicyType._(TfArg<String> _)
   const ApplicationGatewayPolicyType.arg(TfArg<String> arg) : this._(arg);
 
   static const custom = ApplicationGatewayPolicyType._(TfArgLiteral('Custom'));
-  static const customv2 = ApplicationGatewayPolicyType._(
+  static const customV2 = ApplicationGatewayPolicyType._(
     TfArgLiteral('CustomV2'),
   );
   static const predefined = ApplicationGatewayPolicyType._(
@@ -1452,7 +1452,7 @@ extension type const ApplicationGatewayPolicyType._(TfArg<String> _)
 
   static const List<ApplicationGatewayPolicyType> values = [
     custom,
-    customv2,
+    customV2,
     predefined,
   ];
 }
@@ -1792,44 +1792,44 @@ extension type const ApplicationGatewayMatchVariable._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ApplicationGatewayMatchVariable.arg(TfArg<String> arg) : this._(arg);
 
-  static const requestargkeys = ApplicationGatewayMatchVariable._(
+  static const requestArgKeys = ApplicationGatewayMatchVariable._(
     TfArgLiteral('RequestArgKeys'),
   );
-  static const requestargnames = ApplicationGatewayMatchVariable._(
+  static const requestArgNames = ApplicationGatewayMatchVariable._(
     TfArgLiteral('RequestArgNames'),
   );
-  static const requestargvalues = ApplicationGatewayMatchVariable._(
+  static const requestArgValues = ApplicationGatewayMatchVariable._(
     TfArgLiteral('RequestArgValues'),
   );
-  static const requestcookiekeys = ApplicationGatewayMatchVariable._(
+  static const requestCookieKeys = ApplicationGatewayMatchVariable._(
     TfArgLiteral('RequestCookieKeys'),
   );
-  static const requestcookienames = ApplicationGatewayMatchVariable._(
+  static const requestCookieNames = ApplicationGatewayMatchVariable._(
     TfArgLiteral('RequestCookieNames'),
   );
-  static const requestcookievalues = ApplicationGatewayMatchVariable._(
+  static const requestCookieValues = ApplicationGatewayMatchVariable._(
     TfArgLiteral('RequestCookieValues'),
   );
-  static const requestheaderkeys = ApplicationGatewayMatchVariable._(
+  static const requestHeaderKeys = ApplicationGatewayMatchVariable._(
     TfArgLiteral('RequestHeaderKeys'),
   );
-  static const requestheadernames = ApplicationGatewayMatchVariable._(
+  static const requestHeaderNames = ApplicationGatewayMatchVariable._(
     TfArgLiteral('RequestHeaderNames'),
   );
-  static const requestheadervalues = ApplicationGatewayMatchVariable._(
+  static const requestHeaderValues = ApplicationGatewayMatchVariable._(
     TfArgLiteral('RequestHeaderValues'),
   );
 
   static const List<ApplicationGatewayMatchVariable> values = [
-    requestargkeys,
-    requestargnames,
-    requestargvalues,
-    requestcookiekeys,
-    requestcookienames,
-    requestcookievalues,
-    requestheaderkeys,
-    requestheadernames,
-    requestheadervalues,
+    requestArgKeys,
+    requestArgNames,
+    requestArgValues,
+    requestCookieKeys,
+    requestCookieNames,
+    requestCookieValues,
+    requestHeaderKeys,
+    requestHeaderNames,
+    requestHeaderValues,
   ];
 }
 
@@ -1846,25 +1846,25 @@ extension type const ApplicationGatewaySelectorMatchOperator._(TfArg<String> _)
   static const contains = ApplicationGatewaySelectorMatchOperator._(
     TfArgLiteral('Contains'),
   );
-  static const endswith = ApplicationGatewaySelectorMatchOperator._(
+  static const endsWith = ApplicationGatewaySelectorMatchOperator._(
     TfArgLiteral('EndsWith'),
   );
   static const equals = ApplicationGatewaySelectorMatchOperator._(
     TfArgLiteral('Equals'),
   );
-  static const equalsany = ApplicationGatewaySelectorMatchOperator._(
+  static const equalsAny = ApplicationGatewaySelectorMatchOperator._(
     TfArgLiteral('EqualsAny'),
   );
-  static const startswith = ApplicationGatewaySelectorMatchOperator._(
+  static const startsWith = ApplicationGatewaySelectorMatchOperator._(
     TfArgLiteral('StartsWith'),
   );
 
   static const List<ApplicationGatewaySelectorMatchOperator> values = [
     contains,
-    endswith,
+    endsWith,
     equals,
-    equalsany,
-    startswith,
+    equalsAny,
+    startsWith,
   ];
 }
 

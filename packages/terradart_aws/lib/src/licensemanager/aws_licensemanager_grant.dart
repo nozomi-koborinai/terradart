@@ -17,37 +17,37 @@ extension type const LicensemanagerGrantAllowedOperations._(TfArg<String> _)
   LicensemanagerGrantAllowedOperations.allOf(TfArg<List<String>> whole)
     : this._(TfArgAll(whole));
 
-  static const creategrant = LicensemanagerGrantAllowedOperations._(
+  static const createGrant = LicensemanagerGrantAllowedOperations._(
     TfArgLiteral('CreateGrant'),
   );
-  static const checkoutlicense = LicensemanagerGrantAllowedOperations._(
+  static const checkoutLicense = LicensemanagerGrantAllowedOperations._(
     TfArgLiteral('CheckoutLicense'),
   );
-  static const checkoutborrowlicense = LicensemanagerGrantAllowedOperations._(
+  static const checkoutBorrowLicense = LicensemanagerGrantAllowedOperations._(
     TfArgLiteral('CheckoutBorrowLicense'),
   );
-  static const checkinlicense = LicensemanagerGrantAllowedOperations._(
+  static const checkInLicense = LicensemanagerGrantAllowedOperations._(
     TfArgLiteral('CheckInLicense'),
   );
-  static const extendconsumptionlicense =
+  static const extendConsumptionLicense =
       LicensemanagerGrantAllowedOperations._(
         TfArgLiteral('ExtendConsumptionLicense'),
       );
-  static const listpurchasedlicenses = LicensemanagerGrantAllowedOperations._(
+  static const listPurchasedLicenses = LicensemanagerGrantAllowedOperations._(
     TfArgLiteral('ListPurchasedLicenses'),
   );
-  static const createtoken = LicensemanagerGrantAllowedOperations._(
+  static const createToken = LicensemanagerGrantAllowedOperations._(
     TfArgLiteral('CreateToken'),
   );
 
   static const List<LicensemanagerGrantAllowedOperations> values = [
-    creategrant,
-    checkoutlicense,
-    checkoutborrowlicense,
-    checkinlicense,
-    extendconsumptionlicense,
-    listpurchasedlicenses,
-    createtoken,
+    createGrant,
+    checkoutLicense,
+    checkoutBorrowLicense,
+    checkInLicense,
+    extendConsumptionLicense,
+    listPurchasedLicenses,
+    createToken,
   ];
 }
 

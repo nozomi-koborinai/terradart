@@ -46,12 +46,12 @@ extension type const VirtualNetworkGatewayType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const VirtualNetworkGatewayType.arg(TfArg<String> arg) : this._(arg);
 
-  static const expressroute = VirtualNetworkGatewayType._(
+  static const expressRoute = VirtualNetworkGatewayType._(
     TfArgLiteral('ExpressRoute'),
   );
   static const vpn = VirtualNetworkGatewayType._(TfArgLiteral('Vpn'));
 
-  static const List<VirtualNetworkGatewayType> values = [expressroute, vpn];
+  static const List<VirtualNetworkGatewayType> values = [expressRoute, vpn];
 }
 
 /// Virtual Network Gateway Vpn enum for `vpn_type`.
@@ -63,16 +63,16 @@ extension type const VirtualNetworkGatewayVpnType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const VirtualNetworkGatewayVpnType.arg(TfArg<String> arg) : this._(arg);
 
-  static const policybased = VirtualNetworkGatewayVpnType._(
+  static const policyBased = VirtualNetworkGatewayVpnType._(
     TfArgLiteral('PolicyBased'),
   );
-  static const routebased = VirtualNetworkGatewayVpnType._(
+  static const routeBased = VirtualNetworkGatewayVpnType._(
     TfArgLiteral('RouteBased'),
   );
 
   static const List<VirtualNetworkGatewayVpnType> values = [
-    policybased,
-    routebased,
+    policyBased,
+    routeBased,
   ];
 }
 
@@ -251,20 +251,20 @@ extension type const VirtualNetworkGatewayPolicyMemberType._(TfArg<String> _)
   const VirtualNetworkGatewayPolicyMemberType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const aadgroupid = VirtualNetworkGatewayPolicyMemberType._(
+  static const aadgroupId = VirtualNetworkGatewayPolicyMemberType._(
     TfArgLiteral('AADGroupId'),
   );
-  static const certificategroupid = VirtualNetworkGatewayPolicyMemberType._(
+  static const certificateGroupId = VirtualNetworkGatewayPolicyMemberType._(
     TfArgLiteral('CertificateGroupId'),
   );
-  static const radiusazuregroupid = VirtualNetworkGatewayPolicyMemberType._(
+  static const radiusAzureGroupId = VirtualNetworkGatewayPolicyMemberType._(
     TfArgLiteral('RadiusAzureGroupId'),
   );
 
   static const List<VirtualNetworkGatewayPolicyMemberType> values = [
-    aadgroupid,
-    certificategroupid,
-    radiusazuregroupid,
+    aadgroupId,
+    certificateGroupId,
+    radiusAzureGroupId,
   ];
 }
 
@@ -377,10 +377,10 @@ extension type const VirtualNetworkGatewayVpnClientProtocols._(TfArg<String> _)
   VirtualNetworkGatewayVpnClientProtocols.allOf(TfArg<List<String>> whole)
     : this._(TfArgAll(whole));
 
-  static const ikev2 = VirtualNetworkGatewayVpnClientProtocols._(
+  static const ikeV2 = VirtualNetworkGatewayVpnClientProtocols._(
     TfArgLiteral('IkeV2'),
   );
-  static const openvpn = VirtualNetworkGatewayVpnClientProtocols._(
+  static const openVpn = VirtualNetworkGatewayVpnClientProtocols._(
     TfArgLiteral('OpenVPN'),
   );
   static const sstp = VirtualNetworkGatewayVpnClientProtocols._(
@@ -388,8 +388,8 @@ extension type const VirtualNetworkGatewayVpnClientProtocols._(TfArg<String> _)
   );
 
   static const List<VirtualNetworkGatewayVpnClientProtocols> values = [
-    ikev2,
-    openvpn,
+    ikeV2,
+    openVpn,
     sstp,
   ];
 }

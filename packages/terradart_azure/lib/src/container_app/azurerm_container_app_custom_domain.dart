@@ -27,14 +27,14 @@ extension type const ContainerAppCustomDomainCertificateBindingType._(
   static const disabled = ContainerAppCustomDomainCertificateBindingType._(
     TfArgLiteral('Disabled'),
   );
-  static const snienabled = ContainerAppCustomDomainCertificateBindingType._(
+  static const sniEnabled = ContainerAppCustomDomainCertificateBindingType._(
     TfArgLiteral('SniEnabled'),
   );
 
   static const List<ContainerAppCustomDomainCertificateBindingType> values = [
     auto,
     disabled,
-    snienabled,
+    sniEnabled,
   ];
 }
 

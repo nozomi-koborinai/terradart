@@ -59,16 +59,16 @@ extension type const DataFactoryIntegrationRuntimeAzureSsisLicenseType._(
   const DataFactoryIntegrationRuntimeAzureSsisLicenseType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const baseprice = DataFactoryIntegrationRuntimeAzureSsisLicenseType._(
+  static const basePrice = DataFactoryIntegrationRuntimeAzureSsisLicenseType._(
     TfArgLiteral('BasePrice'),
   );
-  static const licenseincluded =
+  static const licenseIncluded =
       DataFactoryIntegrationRuntimeAzureSsisLicenseType._(
         TfArgLiteral('LicenseIncluded'),
       );
 
   static const List<DataFactoryIntegrationRuntimeAzureSsisLicenseType> values =
-      [baseprice, licenseincluded];
+      [basePrice, licenseIncluded];
 }
 
 /// Data Factory Integration Runtime Azure Ssis Node enum for `node_size`.

@@ -126,16 +126,16 @@ extension type const NetappVolumeGroupOracleEncryptionKeySource._(
   const NetappVolumeGroupOracleEncryptionKeySource.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const microsoftKeyvault = NetappVolumeGroupOracleEncryptionKeySource._(
+  static const microsoftKeyVault = NetappVolumeGroupOracleEncryptionKeySource._(
     TfArgLiteral('Microsoft.KeyVault'),
   );
-  static const microsoftNetapp = NetappVolumeGroupOracleEncryptionKeySource._(
+  static const microsoftNetApp = NetappVolumeGroupOracleEncryptionKeySource._(
     TfArgLiteral('Microsoft.NetApp'),
   );
 
   static const List<NetappVolumeGroupOracleEncryptionKeySource> values = [
-    microsoftKeyvault,
-    microsoftNetapp,
+    microsoftKeyVault,
+    microsoftNetApp,
   ];
 }
 

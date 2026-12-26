@@ -35,18 +35,18 @@ extension type const OpensearchApplicationKey._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const OpensearchApplicationKey.arg(TfArg<String> arg) : this._(arg);
 
-  static const opensearchdashboardsDashboardadminUsers =
+  static const opensearchDashboardsDashboardAdminUsers =
       OpensearchApplicationKey._(
         TfArgLiteral('opensearchDashboards.dashboardAdmin.users'),
       );
-  static const opensearchdashboardsDashboardadminGroups =
+  static const opensearchDashboardsDashboardAdminGroups =
       OpensearchApplicationKey._(
         TfArgLiteral('opensearchDashboards.dashboardAdmin.groups'),
       );
 
   static const List<OpensearchApplicationKey> values = [
-    opensearchdashboardsDashboardadminUsers,
-    opensearchdashboardsDashboardadminGroups,
+    opensearchDashboardsDashboardAdminUsers,
+    opensearchDashboardsDashboardAdminGroups,
   ];
 }
 

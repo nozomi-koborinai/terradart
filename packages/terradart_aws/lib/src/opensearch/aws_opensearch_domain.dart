@@ -513,13 +513,13 @@ extension type const OpensearchDomainDeploymentStrategy._(TfArg<String> _)
   static const defaultCase = OpensearchDomainDeploymentStrategy._(
     TfArgLiteral('Default'),
   );
-  static const capacityoptimized = OpensearchDomainDeploymentStrategy._(
+  static const capacityOptimized = OpensearchDomainDeploymentStrategy._(
     TfArgLiteral('CapacityOptimized'),
   );
 
   static const List<OpensearchDomainDeploymentStrategy> values = [
     defaultCase,
-    capacityoptimized,
+    capacityOptimized,
   ];
 }
 
@@ -701,12 +701,12 @@ extension type const OpensearchDomainRolesKey._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const OpensearchDomainRolesKey.arg(TfArg<String> arg) : this._(arg);
 
-  static const groupname = OpensearchDomainRolesKey._(
+  static const groupName = OpensearchDomainRolesKey._(
     TfArgLiteral('GroupName'),
   );
-  static const groupid = OpensearchDomainRolesKey._(TfArgLiteral('GroupId'));
+  static const groupId = OpensearchDomainRolesKey._(TfArgLiteral('GroupId'));
 
-  static const List<OpensearchDomainRolesKey> values = [groupname, groupid];
+  static const List<OpensearchDomainRolesKey> values = [groupName, groupId];
 }
 
 /// `subject_key` — derived from the provider schema description.
@@ -718,15 +718,15 @@ extension type const OpensearchDomainSubjectKey._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const OpensearchDomainSubjectKey.arg(TfArg<String> arg) : this._(arg);
 
-  static const username = OpensearchDomainSubjectKey._(
+  static const userName = OpensearchDomainSubjectKey._(
     TfArgLiteral('UserName'),
   );
-  static const userid = OpensearchDomainSubjectKey._(TfArgLiteral('UserId'));
+  static const userId = OpensearchDomainSubjectKey._(TfArgLiteral('UserId'));
   static const email = OpensearchDomainSubjectKey._(TfArgLiteral('Email'));
 
   static const List<OpensearchDomainSubjectKey> values = [
-    username,
-    userid,
+    userName,
+    userId,
     email,
   ];
 }

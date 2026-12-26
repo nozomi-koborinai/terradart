@@ -2,1198 +2,3251 @@
 
 ## Unreleased
 
-### A list of references, enum members, principals or permissions is a plain Dart list
+### Enum member names keep word breaks
 
-**Breaking (`terradart_core`, `terradart_google`, `terradart_google_beta`,
-`terradart_aws`, `terradart_azure`, `terradart_cloudflare`,
-`terradart_appwrite`).** 1009 list inputs that took a
-`TfArg<List<RefTo<R>>>`, an `EnumList<E>`, a `TfArg<List<IamPrincipal>>` or a
-`TfArg<List<AppwritePermission>>` now take a `List<RefTo<R>>`, a `List<E>`, a
-`List<IamPrincipal>` or a `List<AppwritePermission>`. To rewrite a call:
-
-1. Drop the `.literal(...)` around the list.
-2. Wrap a whole list that Terraform resolves, such as a variable, an output or
-   an expression, in `[.allOf(...)]`. It can stand beside single members:
-   `[subnet.ref, .allOf(moreIds)]`.
-3. Write `List<E>` where you wrote `EnumList<E>`. The `EnumList` type is gone.
-
-A list of strings or numbers still takes `.literal([...])`. The Terraform JSON
-does not change.
+**Breaking (`terradart_appwrite`, `terradart_aws`, `terradart_azure`, `terradart_cloudflare`, `terradart_google`).** Generated enum
+member names now start a new word wherever a lower-case letter is followed by
+an upper-case one in the Terraform value (`ReadWrite` → `readWrite`,
+`FileStorage` → `fileStorage`), across 3204 members in 1025 enums.
+Nothing else about member naming changes, and the synthesized Terraform JSON is
+unchanged.
 
 | Before | After |
 |---|---|
-| `AwsCloudformationStack('app', name: .literal('app'), capabilities: .literal([.capabilityIam]))` | `AwsCloudformationStack('app', name: .literal('app'), capabilities: [.capabilityIam])` |
-| `AwsCloudformationStack('app', name: .literal('app'), capabilities: .variable('capabilities'))` | `AwsCloudformationStack('app', name: .literal('app'), capabilities: [.allOf(.variable('capabilities'))])` |
-| `LambdaFunctionVpcConfig(securityGroupIds: .literal([.literal('sg-1')]), subnetIds: .literal([AwsSubnet('app', ...).ref]))` | `LambdaFunctionVpcConfig(securityGroupIds: [.literal('sg-1')], subnetIds: [AwsSubnet('app', ...).ref])` |
-| `GoogleStorageBucketIamBinding('admins', bucket: .literal('b'), role: .literal('roles/storage.admin'), members: .literal([.group('sre@example.com')]))` | `GoogleStorageBucketIamBinding('admins', bucket: .literal('b'), role: .literal('roles/storage.admin'), members: [.group('sre@example.com')])` |
-| `AppwriteStorageBucket('files', name: .literal('files'), permissions: .literal([.read(.any)]))` | `AppwriteStorageBucket('files', name: .literal('files'), permissions: [.read(.any)])` |
-
-The inputs, by library:
+| `AwsSsmParameter('db_password', name: .literal('/app/db_password'), type: .securestring, value: .value(.variable('db_password')))` | `AwsSsmParameter('db_password', name: .literal('/app/db_password'), type: .secureString, value: .value(.variable('db_password')))` |
+| `AzurermContainerAppEnvironmentStorage('storage', accessMode: .readwrite, containerAppEnvironmentId: .literal('/subscriptions/s/resourceGroups/rg/providers/Microsoft.App/managedEnvironments/env'), name: .literal('storage'), shareName: .literal('share'))` | `AzurermContainerAppEnvironmentStorage('storage', accessMode: .readWrite, containerAppEnvironmentId: .literal('/subscriptions/s/resourceGroups/rg/providers/Microsoft.App/managedEnvironments/env'), name: .literal('storage'), shareName: .literal('share'))` |
+| `CloudflareR2BucketEventNotification('events', accountId: .literal('acc'), bucketName: .literal('bucket'), queueId: .literal('queue'), rules: [.new(actions: .literal([.putobject]))])` | `CloudflareR2BucketEventNotification('events', accountId: .literal('acc'), bucketName: .literal('bucket'), queueId: .literal('queue'), rules: [.new(actions: .literal([.putObject]))])` |
+| `GoogleFolderAccessApprovalSettings('settings', folderId: .literal('123'), enrolledServices: [.new(cloudProduct: .alloydbForPostgresql)])` | `GoogleFolderAccessApprovalSettings('settings', folderId: .literal('123'), enrolledServices: [.new(cloudProduct: .alloyDbForPostgreSql)])` |
+| `AppwriteWafRule('rule', key: .userid, name: .literal('rule'), priority: .literal(1), type: .literal('rateLimit'))` | `AppwriteWafRule('rule', key: .userId, name: .literal('rule'), priority: .literal(1), type: .rateLimit)` |
 
 #### `terradart_appwrite`
 
-- `terradart_appwrite/documentsdb.dart`:
-  `AppwriteDocumentsdbCollection.permissions`,
-  `AppwriteDocumentsdbDocument.permissions`.
-- `terradart_appwrite/storage.dart`: `AppwriteStorageBucket.permissions`,
-  `AppwriteStorageFile.permissions`.
-- `terradart_appwrite/tablesdb.dart`: `AppwriteTablesdbRow.permissions`,
-  `AppwriteTablesdbTable.permissions`.
-- `terradart_appwrite/vectorsdb.dart`:
-  `AppwriteVectorsdbCollection.permissions`,
-  `AppwriteVectorsdbDocument.permissions`.
+| Enum | Old | New |
+|---|---|---|
+| `ProjectEmailTemplateType` | `magicsession` | `magicSession` |
+| `ProjectEmailTemplateType` | `mfachallenge` | `mfaChallenge` |
+| `ProjectEmailTemplateType` | `otpsession` | `otpSession` |
+| `ProjectEmailTemplateType` | `sessionalert` | `sessionAlert` |
+| `ProjectOauthProviderName` | `paypalsandbox` | `paypalSandbox` |
+| `ProjectOauthProviderName` | `tradeshiftbox` | `tradeshiftBox` |
+| `ProjectOauthProviderName` | `vippssandbox` | `vippsSandbox` |
+| `WafRuleAction` | `ratelimit` | `rateLimit` |
+| `WafRuleKey` | `userid` | `userId` |
+| `WafRuleStrategy` | `fixedwindow` | `fixedWindow` |
+| `WafRuleStrategy` | `slidingwindow` | `slidingWindow` |
+| `WafRuleStrategy` | `tokenbucket` | `tokenBucket` |
 
 #### `terradart_aws`
 
-- `terradart_aws/accessanalyzer.dart`:
-  `AccessanalyzerAnalyzerInclusion.resourceTypes`.
-- `terradart_aws/acmpca.dart`: `AwsAcmpcaPermission.actions`.
-- `terradart_aws/agentregistry.dart`:
-  `AgentregistryRegistryApprovalConfiguration.autoApprovalRules`,
-  `AgentregistryRegistryManagedVpcResource.securityGroupIds`,
-  `AgentregistryRegistryManagedVpcResource.subnetIds`.
-- `terradart_aws/api_gateway.dart`:
-  `ApiGatewayDomainNameEndpointConfiguration.types`,
-  `ApiGatewayRestApiEndpointConfiguration.types`.
-- `terradart_aws/apigatewayv2.dart`:
-  `AwsApigatewayv2VpcLink.securityGroupIds`,
-  `AwsApigatewayv2VpcLink.subnetIds`.
-- `terradart_aws/appflow.dart`: `AppflowFlowS3PrefixConfig.prefixHierarchy`,
-  `AppflowFlowUpsolverPrefixConfig.prefixHierarchy`.
-- `terradart_aws/apprunner.dart`: `AwsApprunnerVpcConnector.securityGroups`,
-  `AwsApprunnerVpcConnector.subnets`.
-- `terradart_aws/appstream.dart`: `AppstreamFleetVpcConfig.securityGroupIds`,
-  `AppstreamFleetVpcConfig.subnetIds`,
-  `AppstreamImageBuilderVpcConfig.securityGroupIds`,
-  `AppstreamImageBuilderVpcConfig.subnetIds`.
-- `terradart_aws/autoscaling.dart`:
-  `AutoscalingGroupInstanceRequirements.acceleratorManufacturers`,
-  `AutoscalingGroupInstanceRequirements.acceleratorNames`,
-  `AutoscalingGroupInstanceRequirements.acceleratorTypes`,
-  `AutoscalingGroupInstanceRequirements.cpuManufacturers`,
-  `AutoscalingGroupInstanceRequirements.instanceGenerations`,
-  `AutoscalingGroupInstanceRequirements.localStorageTypes`,
-  `AwsLaunchConfiguration.securityGroups`.
-- `terradart_aws/backup.dart`:
-  `AwsBackupVaultNotifications.backupVaultEvents`,
-  `BackupReportPlanReportDeliveryChannel.formats`,
-  `BackupRestoreTestingPlanRecoveryPointSelection.recoveryPointTypes`.
-- `terradart_aws/batch.dart`: `AwsBatchJobDefinition.platformCapabilities`,
-  `BatchComputeEnvironmentComputeResources.securityGroupIds`,
-  `BatchComputeEnvironmentComputeResources.subnets`.
-- `terradart_aws/bedrock.dart`:
-  `BedrockCustomModelVpcConfig.securityGroupIds`,
-  `BedrockCustomModelVpcConfig.subnetIds`,
-  `BedrockGuardrailContentPolicyConfigFiltersConfig.inputModalities`,
-  `BedrockGuardrailContentPolicyConfigFiltersConfig.outputModalities`,
-  `BedrockModelInvocationJobVpcConfig.securityGroupIds`,
-  `BedrockModelInvocationJobVpcConfig.subnetIds`.
-- `terradart_aws/bedrockagentcore.dart`:
-  `BedrockagentcoreAgentRuntimeManagedVpcResource.securityGroupIds`,
-  `BedrockagentcoreAgentRuntimeManagedVpcResource.subnetIds`,
-  `BedrockagentcoreAgentRuntimeNetworkModeConfig.securityGroups`,
-  `BedrockagentcoreAgentRuntimeNetworkModeConfig.subnets`,
-  `BedrockagentcoreBrowserVpcConfig.securityGroups`,
-  `BedrockagentcoreBrowserVpcConfig.subnets`,
-  `BedrockagentcoreCodeInterpreterVpcConfig.securityGroups`,
-  `BedrockagentcoreCodeInterpreterVpcConfig.subnets`,
-  `BedrockagentcoreGatewayInterceptorConfiguration.interceptionPoints`,
-  `BedrockagentcoreGatewayManagedVpcResource.securityGroupIds`,
-  `BedrockagentcoreGatewayManagedVpcResource.subnetIds`,
-  `BedrockagentcoreGatewayTargetManagedVpcResource.securityGroupIds`,
-  `BedrockagentcoreGatewayTargetManagedVpcResource.subnetIds`,
-  `BedrockagentcoreGatewayTargetToolFilter.methods`,
-  `BedrockagentcoreHarnessManagedMemoryConfiguration.strategies`,
-  `BedrockagentcoreHarnessManagedVpcResource.securityGroupIds`,
-  `BedrockagentcoreHarnessManagedVpcResource.subnetIds`,
-  `BedrockagentcoreHarnessNetworkModeConfig.securityGroups`,
-  `BedrockagentcoreHarnessNetworkModeConfig.subnets`,
-  `BedrockagentcoreOauth2CredentialProviderManagedVpcResource.securityGroupIds`,
-  `BedrockagentcoreOauth2CredentialProviderManagedVpcResource.subnetIds`,
-  `BedrockagentcoreRegistryManagedVpcResource.securityGroupIds`,
-  `BedrockagentcoreRegistryManagedVpcResource.subnetIds`.
-- `terradart_aws/bedrockdataautomation.dart`:
-  `BedrockdataautomationProjectAudioCategory.types`,
-  `BedrockdataautomationProjectAudioGenerativeField.types`,
-  `BedrockdataautomationProjectGranularity.types`,
-  `BedrockdataautomationProjectImageCategory.types`,
-  `BedrockdataautomationProjectImageGenerativeField.types`,
-  `BedrockdataautomationProjectLanguageConfiguration.inputLanguages`,
-  `BedrockdataautomationProjectTextFormat.types`,
-  `BedrockdataautomationProjectVideoCategory.types`,
-  `BedrockdataautomationProjectVideoGenerativeField.types`.
-- `terradart_aws/budgets.dart`:
-  `BudgetsBudgetActionIamActionDefinition.roles`,
-  `BudgetsBudgetCostCategories.matchOptions`,
-  `BudgetsBudgetDimensions.matchOptions`,
-  `BudgetsBudgetFilterExpressionTags.matchOptions`,
-  `BudgetsBudgetMeasureMetrics.metrics`.
-- `terradart_aws/ce.dart`: `CeAnomalySubscriptionCostCategory.matchOptions`,
-  `CeAnomalySubscriptionDimension.matchOptions`,
-  `CeAnomalySubscriptionThresholdExpressionTags.matchOptions`,
-  `CeCostCategory.matchOptions`, `CeCostCategoryDimension.matchOptions`,
-  `CeCostCategoryRuleTags.matchOptions`.
-- `terradart_aws/chatbot.dart`:
-  `AwsChatbotSlackChannelConfiguration.snsTopicArns`,
-  `AwsChatbotTeamsChannelConfiguration.snsTopicArns`.
-- `terradart_aws/chime.dart`:
-  `AwsChimeVoiceConnectorStreaming.streamingNotificationTargets`.
-- `terradart_aws/cloudformation.dart`: `AwsCloudformationStack.capabilities`,
-  `AwsCloudformationStackSet.capabilities`.
-- `terradart_aws/cloudfront.dart`:
-  `CloudfrontDistributionCustomOriginConfig.originSslProtocols`,
-  `CloudfrontMultitenantDistributionAllowedMethods.cachedMethods`,
-  `CloudfrontMultitenantDistributionCustomOriginConfig.originSslProtocols`.
-- `terradart_aws/cloudhsm.dart`: `AwsCloudhsmV2Cluster.subnetIds`.
-- `terradart_aws/cloudwatch.dart`:
-  `AwsCloudwatchLogSubscriptionFilter.emitSystemFields`,
-  `CloudwatchEventTargetNetworkConfiguration.securityGroups`,
-  `CloudwatchEventTargetNetworkConfiguration.subnets`.
-- `terradart_aws/cloudwatchomni.dart`:
-  `AwsCloudwatchomniDomain.identityProviders`,
-  `AwsCloudwatchomniOrganizationDomain.identityProviders`,
-  `CloudwatchomniAccessGrantResource.signalTypes`,
-  `CloudwatchomniAlertTrigger.stateValues`.
-- `terradart_aws/codebuild.dart`: `CodebuildFleetVpcConfig.securityGroupIds`,
-  `CodebuildFleetVpcConfig.subnets`, `CodebuildProjectCache.modes`,
-  `CodebuildProjectDockerServer.securityGroupIds`,
-  `CodebuildProjectRestrictions.computeTypesAllowed`,
-  `CodebuildProjectVpcConfig.securityGroupIds`,
-  `CodebuildProjectVpcConfig.subnets`,
-  `CodebuildWebhookPullRequestBuildPolicy.approverRoles`.
-- `terradart_aws/codecommit.dart`: `CodecommitTrigger.events`.
-- `terradart_aws/codeconnections.dart`:
-  `CodeconnectionsHostVpcConfiguration.securityGroupIds`,
-  `CodeconnectionsHostVpcConfiguration.subnetIds`.
-- `terradart_aws/codedeploy.dart`:
-  `CodedeployDeploymentGroupTriggerConfiguration.triggerEvents`.
-- `terradart_aws/codestarconnections.dart`:
-  `CodestarconnectionsHostVpcConfiguration.securityGroupIds`,
-  `CodestarconnectionsHostVpcConfiguration.subnetIds`.
-- `terradart_aws/cognito.dart`:
-  `AwsCognitoManagedUserPoolClient.allowedOauthFlows`,
-  `AwsCognitoManagedUserPoolClient.explicitAuthFlows`,
-  `AwsCognitoUser.desiredDeliveryMediums`,
-  `AwsCognitoUserPool.autoVerifiedAttributes`,
-  `AwsCognitoUserPoolClient.allowedOauthFlows`,
-  `AwsCognitoUserPoolClient.explicitAuthFlows`,
-  `CognitoRiskConfigurationCompromisedCredentialsRiskConfiguration.eventFilter`,
-  `CognitoUserPoolSignInAttributesAliasAttributes.aliasAttributes`,
-  `CognitoUserPoolSignInAttributesUsernameAttributes.usernameAttributes`,
-  `CognitoUserPoolSignInPolicy.allowedFirstAuthFactors`,
-  `CognitoUserPoolUserAttributeUpdateSettings.attributesRequireVerificationBeforeUpdate`.
-- `terradart_aws/comprehend.dart`:
-  `ComprehendDocumentClassifierVpcConfig.securityGroupIds`,
-  `ComprehendDocumentClassifierVpcConfig.subnets`,
-  `ComprehendEntityRecognizerVpcConfig.securityGroupIds`,
-  `ComprehendEntityRecognizerVpcConfig.subnets`.
-- `terradart_aws/config.dart`:
-  `AwsConfigOrganizationCustomPolicyRule.triggerTypes`,
-  `AwsConfigOrganizationCustomRule.triggerTypes`.
-- `terradart_aws/controltower.dart`:
-  `AwsControltowerLandingZone.remediationTypes`.
-- `terradart_aws/cur.dart`: `AwsCurReportDefinition.additionalArtifacts`,
-  `AwsCurReportDefinition.additionalSchemaElements`.
-- `terradart_aws/data.dart`:
-  `DataEcsTaskExecutionNetworkConfiguration.securityGroups`,
-  `DataEcsTaskExecutionNetworkConfiguration.subnets`.
-- `terradart_aws/dax.dart`: `AwsDaxCluster.securityGroupIds`,
-  `AwsDaxSubnetGroup.subnetIds`.
-- `terradart_aws/db.dart`: `AwsDbInstance.enabledCloudwatchLogsExports`,
-  `AwsDbInstance.vpcSecurityGroupIds`, `AwsDbProxy.vpcSecurityGroupIds`,
-  `AwsDbProxyEndpoint.vpcSecurityGroupIds`, `AwsDbSubnetGroup.subnetIds`,
-  `DbProxyDefaultTargetGroupConnectionPoolConfig.sessionPinningFilters`.
-- `terradart_aws/devicefarm.dart`:
-  `DevicefarmTestGridProjectVpcConfig.securityGroupIds`,
-  `DevicefarmTestGridProjectVpcConfig.subnetIds`.
-- `terradart_aws/devopsguru.dart`:
-  `DevopsguruNotificationChannelFilters.messageTypes`,
-  `DevopsguruNotificationChannelFilters.severities`.
-- `terradart_aws/directory_service.dart`:
-  `DirectoryServiceDirectoryConnectSettings.subnetIds`,
-  `DirectoryServiceDirectoryVpcSettings.subnetIds`,
-  `DirectoryServiceRegionVpcSettings.subnetIds`.
-- `terradart_aws/dlm.dart`: `DlmLifecyclePolicyDetails.resourceLocations`,
-  `DlmLifecyclePolicyDetails.resourceTypes`,
-  `DlmLifecyclePolicyScripts.stages`.
-- `terradart_aws/dms.dart`: `AwsDmsInstanceProfile.vpcSecurityGroupIds`,
-  `AwsDmsReplicationInstance.vpcSecurityGroupIds`,
-  `AwsDmsReplicationSubnetGroup.subnetIds`,
-  `DmsReplicationConfigComputeConfig.vpcSecurityGroupIds`.
-- `terradart_aws/docdb.dart`: `AwsDocdbCluster.enabledCloudwatchLogsExports`,
-  `AwsDocdbCluster.vpcSecurityGroupIds`, `AwsDocdbSubnetGroup.subnetIds`.
-- `terradart_aws/docdbelastic.dart`: `AwsDocdbelasticCluster.subnetIds`,
-  `AwsDocdbelasticCluster.vpcSecurityGroupIds`.
-- `terradart_aws/ec2.dart`: `AwsDefaultNetworkAcl.subnetIds`,
-  `AwsEc2ClientVpnEndpoint.securityGroupIds`,
-  `AwsEc2InstanceConnectEndpoint.securityGroupIds`,
-  `AwsEc2TrafficMirrorFilter.networkServices`,
-  `AwsEc2TransitGatewayVpcAttachment.subnetIds`, `AwsInstance.securityGroups`,
-  `AwsInstance.vpcSecurityGroupIds`, `AwsNetworkAcl.subnetIds`,
-  `AwsNetworkInterface.securityGroups`,
-  `AwsSpotInstanceRequest.securityGroups`,
-  `AwsSpotInstanceRequest.vpcSecurityGroupIds`,
-  `AwsVpcEndpoint.securityGroupIds`, `AwsVpcEndpoint.subnetIds`,
-  `AwsVpcEndpointService.supportedIpAddressTypes`,
-  `AwsVpnConnection.tunnel1IkeVersions`,
-  `AwsVpnConnection.tunnel1Phase1EncryptionAlgorithms`,
-  `AwsVpnConnection.tunnel1Phase1IntegrityAlgorithms`,
-  `AwsVpnConnection.tunnel1Phase2EncryptionAlgorithms`,
-  `AwsVpnConnection.tunnel1Phase2IntegrityAlgorithms`,
-  `AwsVpnConnection.tunnel2IkeVersions`,
-  `AwsVpnConnection.tunnel2Phase1EncryptionAlgorithms`,
-  `AwsVpnConnection.tunnel2Phase1IntegrityAlgorithms`,
-  `AwsVpnConnection.tunnel2Phase2EncryptionAlgorithms`,
-  `AwsVpnConnection.tunnel2Phase2IntegrityAlgorithms`,
-  `Ec2FleetInstanceRequirements.acceleratorManufacturers`,
-  `Ec2FleetInstanceRequirements.acceleratorNames`,
-  `Ec2FleetInstanceRequirements.acceleratorTypes`,
-  `Ec2FleetInstanceRequirements.cpuManufacturers`,
-  `Ec2FleetInstanceRequirements.instanceGenerations`,
-  `Ec2FleetInstanceRequirements.localStorageTypes`,
-  `LaunchTemplateInstanceRequirements.acceleratorManufacturers`,
-  `LaunchTemplateInstanceRequirements.acceleratorNames`,
-  `LaunchTemplateInstanceRequirements.acceleratorTypes`,
-  `LaunchTemplateInstanceRequirements.cpuManufacturers`,
-  `LaunchTemplateInstanceRequirements.instanceGenerations`,
-  `LaunchTemplateInstanceRequirements.localStorageTypes`,
-  `LaunchTemplateNetworkInterfaces.securityGroups`,
-  `LaunchTemplateSecurityGroupsVpcSecurityGroupIds.vpcSecurityGroupIds`,
-  `SpotFleetRequestInstanceRequirements.acceleratorManufacturers`,
-  `SpotFleetRequestInstanceRequirements.acceleratorNames`,
-  `SpotFleetRequestInstanceRequirements.acceleratorTypes`,
-  `SpotFleetRequestInstanceRequirements.cpuManufacturers`,
-  `SpotFleetRequestInstanceRequirements.instanceGenerations`,
-  `SpotFleetRequestInstanceRequirements.localStorageTypes`,
-  `SpotFleetRequestLaunchSpecification.vpcSecurityGroupIds`.
-- `terradart_aws/ecr.dart`: `AwsEcrRepositoryCreationTemplate.appliedFor`.
-- `terradart_aws/ecs.dart`: `AwsEcsTaskDefinition.requiresCompatibilities`,
-  `EcsCapacityProviderInstanceRequirements.acceleratorManufacturers`,
-  `EcsCapacityProviderInstanceRequirements.acceleratorNames`,
-  `EcsCapacityProviderInstanceRequirements.acceleratorTypes`,
-  `EcsCapacityProviderInstanceRequirements.cpuManufacturers`,
-  `EcsCapacityProviderInstanceRequirements.instanceGenerations`,
-  `EcsCapacityProviderInstanceRequirements.localStorageTypes`,
-  `EcsCapacityProviderNetworkConfiguration.securityGroups`,
-  `EcsCapacityProviderNetworkConfiguration.subnets`,
-  `EcsDaemonTaskDefinitionDevice.permissions`,
-  `EcsServiceLifecycleHook.lifecycleStages`,
-  `EcsServiceNetworkConfiguration.securityGroups`,
-  `EcsServiceNetworkConfiguration.subnets`,
-  `EcsTaskSetNetworkConfiguration.securityGroups`,
-  `EcsTaskSetNetworkConfiguration.subnets`.
-- `terradart_aws/efs.dart`: `AwsEfsMountTarget.securityGroups`.
-- `terradart_aws/eks.dart`: `AwsEksCluster.enabledClusterLogTypes`,
-  `AwsEksFargateProfile.subnetIds`, `AwsEksNodeGroup.subnetIds`,
-  `EksClusterComputeConfig.nodePools`, `EksClusterEncryptionConfig.resources`,
-  `EksClusterVpcConfig.securityGroupIds`, `EksClusterVpcConfig.subnetIds`.
-- `terradart_aws/elasticache.dart`: `AwsElasticacheCluster.securityGroupIds`,
-  `AwsElasticacheReplicationGroup.securityGroupIds`,
-  `AwsElasticacheServerlessCache.securityGroupIds`,
-  `AwsElasticacheServerlessCache.subnetIds`,
-  `AwsElasticacheSubnetGroup.subnetIds`.
-- `terradart_aws/elasticsearch.dart`:
-  `ElasticsearchDomainVpcOptions.securityGroupIds`,
-  `ElasticsearchDomainVpcOptions.subnetIds`,
-  `ElasticsearchVpcEndpointVpcOptions.securityGroupIds`,
-  `ElasticsearchVpcEndpointVpcOptions.subnetIds`.
-- `terradart_aws/elastictranscoder.dart`:
-  `ElastictranscoderPipelineContentConfigPermissions.access`,
-  `ElastictranscoderPipelineThumbnailConfigPermissions.access`.
-- `terradart_aws/elb.dart`: `AlbSubnetSubnets.subnets`,
-  `AwsAlb.securityGroups`, `AwsElb.securityGroups`, `AwsElb.subnets`,
-  `AwsLb.securityGroups`, `LbSubnetSubnets.subnets`.
-- `terradart_aws/emr.dart`: `AwsEmrCluster.listStepsStates`,
-  `AwsEmrStudio.subnetIds`, `EmrClusterSubnetIds.subnetIds`.
-- `terradart_aws/emrserverless.dart`:
-  `EmrserverlessApplicationNetworkConfiguration.securityGroupIds`,
-  `EmrserverlessApplicationNetworkConfiguration.subnetIds`.
-- `terradart_aws/finspace.dart`:
-  `FinspaceKxClusterVpcConfiguration.securityGroupIds`,
-  `FinspaceKxClusterVpcConfiguration.subnetIds`.
-- `terradart_aws/fsx.dart`: `AwsFsxFileCache.securityGroupIds`,
-  `AwsFsxFileCache.subnetIds`, `AwsFsxLustreFileSystem.securityGroupIds`,
-  `AwsFsxLustreFileSystem.subnetIds`,
-  `AwsFsxOntapFileSystem.securityGroupIds`, `AwsFsxOntapFileSystem.subnetIds`,
-  `AwsFsxOpenzfsFileSystem.deleteOptions`,
-  `AwsFsxOpenzfsFileSystem.securityGroupIds`,
-  `AwsFsxOpenzfsFileSystem.subnetIds`,
-  `AwsFsxOpenzfsVolume.deleteVolumeOptions`,
-  `AwsFsxWindowsFileSystem.securityGroupIds`,
-  `AwsFsxWindowsFileSystem.subnetIds`,
-  `FsxDataRepositoryAssociationAutoExportPolicy.events`,
-  `FsxDataRepositoryAssociationAutoImportPolicy.events`.
-- `terradart_aws/glacier.dart`: `GlacierVaultNotification.events`.
-- `terradart_aws/globalaccelerator.dart`:
-  `GlobalacceleratorCustomRoutingEndpointGroupDestinationConfiguration.protocols`.
-- `terradart_aws/glue.dart`: `AwsGlueDevEndpoint.securityGroupIds`,
-  `GlueCatalogDatabaseCreateTableDefaultPermission.permissions`,
-  `GlueClassifierCsvClassifier.customDatatypes`,
-  `GlueCrawlerJdbcTarget.enableAdditionalMetadata`.
-- `terradart_aws/grafana.dart`: `AwsGrafanaWorkspace.authenticationProviders`,
-  `AwsGrafanaWorkspace.dataSources`,
-  `AwsGrafanaWorkspace.notificationDestinations`,
-  `GrafanaWorkspaceVpcConfiguration.securityGroupIds`,
-  `GrafanaWorkspaceVpcConfiguration.subnetIds`.
-- `terradart_aws/iam.dart`:
-  `AwsIamGroupPolicyAttachmentsExclusive.policyArns`,
-  `AwsIamOrganizationsFeatures.enabledFeatures`,
-  `AwsIamPolicyAttachment.roles`, `AwsIamRole.managedPolicyArns`,
-  `AwsIamRolePolicyAttachmentsExclusive.policyArns`,
-  `AwsIamUserPolicyAttachmentsExclusive.policyArns`.
-- `terradart_aws/imagebuilder.dart`:
-  `AwsImagebuilderInfrastructureConfiguration.securityGroupIds`.
-- `terradart_aws/inspector2.dart`: `AwsInspector2Enabler.resourceTypes`.
-- `terradart_aws/iot.dart`:
-  `IotTopicRuleDestinationVpcConfiguration.securityGroups`,
-  `IotTopicRuleDestinationVpcConfiguration.subnetIds`.
-- `terradart_aws/kinesis.dart`: `AwsKinesisStream.shardLevelMetrics`,
-  `KinesisFirehoseDeliveryStreamVpcConfig.securityGroupIds`,
-  `KinesisFirehoseDeliveryStreamVpcConfig.subnetIds`.
-- `terradart_aws/kinesisanalyticsv2.dart`:
-  `Kinesisanalyticsv2ApplicationVpcConfiguration.securityGroupIds`,
-  `Kinesisanalyticsv2ApplicationVpcConfiguration.subnetIds`.
-- `terradart_aws/kms.dart`: `AwsKmsGrant.operations`.
-- `terradart_aws/lakeformation.dart`:
-  `AwsLakeformationPermissions.permissions`,
-  `AwsLakeformationPermissions.permissionsWithGrantOption`,
-  `LakeformationDataLakeSettingsCreateDatabaseDefaultPermissions.permissions`,
-  `LakeformationDataLakeSettingsCreateTableDefaultPermissions.permissions`.
-- `terradart_aws/lambda.dart`:
-  `AwsLambdaEventSourceMapping.functionResponseTypes`,
-  `AwsLambdaFunction.architectures`,
-  `AwsLambdaLayerVersion.compatibleArchitectures`,
-  `AwsLambdaLayerVersion.compatibleRuntimes`,
-  `LambdaCapacityProviderVpcConfig.securityGroupIds`,
-  `LambdaCapacityProviderVpcConfig.subnetIds`,
-  `LambdaEventSourceMappingMetricsConfig.metrics`,
-  `LambdaFunctionVpcConfig.securityGroupIds`,
-  `LambdaFunctionVpcConfig.subnetIds`.
-- `terradart_aws/lambdacore.dart`:
-  `LambdacoreNetworkConnectorVpcEgressConfiguration.associatedComputeResourceTypes`,
-  `LambdacoreNetworkConnectorVpcEgressConfiguration.securityGroupIds`,
-  `LambdacoreNetworkConnectorVpcEgressConfiguration.subnetIds`.
-- `terradart_aws/lambdamicrovms.dart`:
-  `AwsLambdamicrovmsImage.additionalOsCapabilities`.
-- `terradart_aws/licensemanager.dart`:
-  `AwsLicensemanagerGrant.allowedOperations`.
-- `terradart_aws/m2.dart`: `AwsM2Environment.securityGroupIds`,
-  `AwsM2Environment.subnetIds`.
-- `terradart_aws/mailmanager.dart`:
-  `MailmanagerRuleSetDmarcExpression.values`,
-  `MailmanagerRuleSetVerdictExpression.values`.
-- `terradart_aws/medialive.dart`: `MedialiveChannelVpc.securityGroupIds`,
-  `MedialiveChannelVpc.subnetIds`, `MedialiveInputVpc.securityGroupIds`,
-  `MedialiveInputVpc.subnetIds`.
-- `terradart_aws/memorydb.dart`: `AwsMemorydbCluster.securityGroupIds`,
-  `AwsMemorydbSubnetGroup.subnetIds`.
-- `terradart_aws/mq.dart`: `AwsMqBroker.securityGroups`,
-  `AwsMqBroker.subnetIds`.
-- `terradart_aws/msk.dart`: `AwsMskVpcConnection.securityGroups`,
-  `MskClusterBrokerNodeGroupInfo.securityGroups`,
-  `MskReplicatorVpcConfig.subnetIds`,
-  `MskServerlessClusterVpcConfig.securityGroupIds`,
-  `MskServerlessClusterVpcConfig.subnetIds`.
-- `terradart_aws/mskconnect.dart`: `MskconnectConnectorVpc.securityGroups`,
-  `MskconnectConnectorVpc.subnets`.
-- `terradart_aws/mwaa.dart`:
-  `MwaaEnvironmentNetworkConfiguration.securityGroupIds`,
-  `MwaaEnvironmentNetworkConfiguration.subnetIds`.
-- `terradart_aws/neptune.dart`:
-  `AwsNeptuneCluster.enableCloudwatchLogsExports`,
-  `AwsNeptuneCluster.vpcSecurityGroupIds`, `AwsNeptuneSubnetGroup.subnetIds`.
-- `terradart_aws/neptunegraph.dart`:
-  `AwsNeptunegraphPrivateGraphEndpoint.subnetIds`,
-  `AwsNeptunegraphPrivateGraphEndpoint.vpcSecurityGroupIds`.
-- `terradart_aws/networkfirewall.dart`:
-  `AwsNetworkfirewallFirewall.enabledAnalysisTypes`,
-  `NetworkfirewallRuleGroupRulesSourceList.targetTypes`,
-  `NetworkfirewallRuleGroupTcpFlag.flags`,
-  `NetworkfirewallRuleGroupTcpFlag.masks`.
-- `terradart_aws/networksecuritymanager.dart`:
-  `NetworksecuritymanagerAdminAccountFirewallTypeScope.firewallTypes`.
-- `terradart_aws/oam.dart`: `AwsOamLink.resourceTypes`.
-- `terradart_aws/observabilityadmin.dart`:
-  `ObservabilityadminTelemetryRule.telemetrySourceTypes`,
-  `ObservabilityadminTelemetryRuleForOrganizationLogDeliveryParameters.logTypes`,
-  `ObservabilityadminTelemetryRuleForOrganizationRule.telemetrySourceTypes`,
-  `ObservabilityadminTelemetryRuleLogDeliveryParameters.logTypes`.
-- `terradart_aws/opensearch.dart`:
-  `OpensearchDomainVpcOptions.securityGroupIds`,
-  `OpensearchDomainVpcOptions.subnetIds`,
-  `OpensearchVpcEndpointVpcOptions.securityGroupIds`,
-  `OpensearchVpcEndpointVpcOptions.subnetIds`.
-- `terradart_aws/opensearchserverless.dart`:
-  `AwsOpensearchserverlessVpcEndpoint.securityGroupIds`,
-  `AwsOpensearchserverlessVpcEndpoint.subnetIds`.
-- `terradart_aws/organizations.dart`:
-  `AwsOrganizationsOrganization.enabledPolicyTypes`.
-- `terradart_aws/osis.dart`:
-  `OsisPipelineEndpointVpcOptions.securityGroupIds`,
-  `OsisPipelineEndpointVpcOptions.subnetIds`,
-  `OsisPipelineVpcOptions.securityGroupIds`,
-  `OsisPipelineVpcOptions.subnetIds`.
-- `terradart_aws/pinpointsmsvoicev2.dart`:
-  `AwsPinpointsmsvoicev2EventDestination.matchingEventTypes`,
-  `AwsPinpointsmsvoicev2PhoneNumber.numberCapabilities`,
-  `AwsPinpointsmsvoicev2SenderId.messageTypes`.
-- `terradart_aws/pipes.dart`: `PipesPipeAwsVpcConfiguration.securityGroups`,
-  `PipesPipeAwsVpcConfiguration.subnets`,
-  `PipesPipeLogConfiguration.includeExecutionData`,
-  `PipesPipeVpc.securityGroups`, `PipesPipeVpc.subnets`.
-- `terradart_aws/prometheus.dart`:
-  `AwsPrometheusScraperLoggingConfiguration.scraperComponents`,
-  `PrometheusScraperEks.securityGroupIds`, `PrometheusScraperEks.subnetIds`,
-  `PrometheusScraperVpc.securityGroupIds`, `PrometheusScraperVpc.subnetIds`.
-- `terradart_aws/quicksight.dart`:
-  `AwsQuicksightVpcConnection.securityGroupIds`,
-  `AwsQuicksightVpcConnection.subnetIds`.
-- `terradart_aws/rds.dart`: `AwsRdsCluster.enabledCloudwatchLogsExports`,
-  `AwsRdsCluster.vpcSecurityGroupIds`.
-- `terradart_aws/redshift.dart`: `AwsRedshiftCluster.vpcSecurityGroupIds`,
-  `AwsRedshiftEndpointAccess.vpcSecurityGroupIds`,
-  `AwsRedshiftEventSubscription.eventCategories`,
-  `AwsRedshiftLogging.logExports`, `AwsRedshiftSubnetGroup.subnetIds`.
-- `terradart_aws/redshiftserverless.dart`:
-  `AwsRedshiftserverlessEndpointAccess.subnetIds`,
-  `AwsRedshiftserverlessEndpointAccess.vpcSecurityGroupIds`,
-  `AwsRedshiftserverlessNamespace.logExports`,
-  `AwsRedshiftserverlessWorkgroup.securityGroupIds`,
-  `AwsRedshiftserverlessWorkgroup.subnetIds`.
-- `terradart_aws/rekognition.dart`:
-  `RekognitionStreamProcessorConnectedHome.labels`.
-- `terradart_aws/rolesanywhere.dart`:
-  `AwsRolesanywhereProfile.managedPolicyArns`.
-- `terradart_aws/route53.dart`: `AwsRoute53HealthCheck.regions`,
-  `AwsRoute53ResolverEndpoint.protocols`,
-  `AwsRoute53ResolverEndpoint.securityGroupIds`.
-- `terradart_aws/rum.dart`: `RumAppMonitorConfiguration.telemetries`.
-- `terradart_aws/s3.dart`: `AwsS3BucketInventory.optionalFields`,
-  `S3BucketGrant.permissions`,
-  `S3BucketServerSideEncryptionConfigurationRule.blockedEncryptionTypes`,
-  `S3ObjectCopyGrant.permissions`.
-- `terradart_aws/s3control.dart`:
-  `S3controlDirectoryBucketAccessPointScope.permissions`,
-  `S3controlObjectLambdaAccessPointConfiguration.allowedFeatures`,
-  `S3controlObjectLambdaAccessPointTransformationConfiguration.actions`.
-- `terradart_aws/s3files.dart`: `AwsS3filesMountTarget.securityGroups`.
-- `terradart_aws/sagemaker.dart`: `AwsSagemakerDomain.subnetIds`,
-  `AwsSagemakerNotebookInstance.securityGroups`,
-  `SagemakerAlgorithmInferenceSpecification.supportedRealtimeInferenceInstanceTypes`,
-  `SagemakerAlgorithmInferenceSpecification.supportedTransformInstanceTypes`,
-  `SagemakerAlgorithmTrainingChannels.supportedCompressionTypes`,
-  `SagemakerAlgorithmTrainingChannels.supportedInputModes`,
-  `SagemakerAlgorithmTrainingSpecification.supportedTrainingInstanceTypes`,
-  `SagemakerDataQualityJobDefinitionVpcConfig.securityGroupIds`,
-  `SagemakerDataQualityJobDefinitionVpcConfig.subnets`,
-  `SagemakerDomainDefaultSpaceSettings.securityGroups`,
-  `SagemakerDomainDefaultUserSettings.securityGroups`,
-  `SagemakerDomainSettings.securityGroupIds`,
-  `SagemakerDomainStudioWebPortalSettings.hiddenAppTypes`,
-  `SagemakerDomainStudioWebPortalSettings.hiddenInstanceTypes`,
-  `SagemakerDomainStudioWebPortalSettings.hiddenMlTools`,
-  `SagemakerEndpointConfigurationNotificationConfig.includeInferenceResponseIn`,
-  `SagemakerHyperParameterTuningJobVpcConfig.securityGroupIds`,
-  `SagemakerHyperParameterTuningJobVpcConfig.subnets`,
-  `SagemakerLabelingJobDataAttributes.contentClassifiers`,
-  `SagemakerLabelingJobVpcConfig.securityGroupIds`,
-  `SagemakerLabelingJobVpcConfig.subnets`,
-  `SagemakerModelVpcConfig.securityGroupIds`,
-  `SagemakerModelVpcConfig.subnets`,
-  `SagemakerMonitoringScheduleVpcConfig.securityGroupIds`,
-  `SagemakerMonitoringScheduleVpcConfig.subnets`,
-  `SagemakerTrainingJobVpcConfig.securityGroupIds`,
-  `SagemakerTrainingJobVpcConfig.subnets`,
-  `SagemakerUserProfileStudioWebPortalSettings.hiddenAppTypes`,
-  `SagemakerUserProfileStudioWebPortalSettings.hiddenInstanceTypes`,
-  `SagemakerUserProfileStudioWebPortalSettings.hiddenMlTools`,
-  `SagemakerUserProfileUserSettings.securityGroups`,
-  `SagemakerWorkforceVpcConfig.securityGroupIds`,
-  `SagemakerWorkforceVpcConfig.subnets`.
-- `terradart_aws/scheduler.dart`:
-  `SchedulerScheduleNetworkConfiguration.securityGroups`,
-  `SchedulerScheduleNetworkConfiguration.subnets`.
-- `terradart_aws/serverlessapplicationrepository.dart`:
-  `AwsServerlessapplicationrepositoryCloudformationStack.capabilities`.
-- `terradart_aws/ses.dart`: `AwsSesEventDestination.matchingTypes`.
-- `terradart_aws/sesv2.dart`:
-  `AwsSesv2AccountSuppressionAttributes.suppressedReasons`,
-  `Sesv2ConfigurationSetEventDestination.matchingEventTypes`,
-  `Sesv2ConfigurationSetSuppressionOptions.suppressedReasons`.
-- `terradart_aws/ssm.dart`:
-  `SsmMaintenanceWindowTaskNotificationConfig.notificationEvents`.
-- `terradart_aws/synthetics.dart`:
-  `SyntheticsCanaryVpcConfig.securityGroupIds`,
-  `SyntheticsCanaryVpcConfig.subnetIds`.
-- `terradart_aws/timestreaminfluxdb.dart`:
-  `AwsTimestreaminfluxdbDbCluster.vpcSecurityGroupIds`,
-  `AwsTimestreaminfluxdbDbInstance.vpcSecurityGroupIds`.
-- `terradart_aws/transfer.dart`: `AwsTransferServer.protocols`,
-  `TransferServerEndpointDetails.securityGroupIds`,
-  `TransferServerEndpointDetails.subnetIds`,
-  `TransferServerProtocolDetails.as2Transports`,
-  `TransferWebAppVpc.securityGroupIds`, `TransferWebAppVpc.subnetIds`.
-- `terradart_aws/verifiedaccess.dart`:
-  `AwsVerifiedaccessEndpoint.securityGroupIds`,
-  `VerifiedaccessEndpointCidrOptions.subnetIds`,
-  `VerifiedaccessEndpointLoadBalancerOptions.subnetIds`,
-  `VerifiedaccessEndpointRdsOptions.subnetIds`.
-- `terradart_aws/vpclattice.dart`:
-  `AwsVpclatticeResourceGateway.securityGroupIds`,
-  `AwsVpclatticeResourceGateway.subnetIds`,
-  `AwsVpclatticeServiceNetworkVpcAssociation.securityGroupIds`.
-- `terradart_aws/workspaces.dart`: `AwsWorkspacesDirectory.subnetIds`,
-  `WorkspacesDirectoryAccessEndpointConfig.internetFallbackProtocols`.
-- `terradart_aws/workspacesweb.dart`:
-  `AwsWorkspaceswebNetworkSettings.securityGroupIds`,
-  `AwsWorkspaceswebNetworkSettings.subnetIds`,
-  `WorkspaceswebSessionLoggerEventFilterInclude.include`,
-  `WorkspaceswebUserSettingsToolbarConfiguration.hiddenToolbarItems`.
+| Enum | Old | New |
+|---|---|---|
+| `AccessanalyzerAnalyzerResourceTypes` | `awsDynamodbStream` | `awsDynamoDbStream` |
+| `AccessanalyzerAnalyzerResourceTypes` | `awsDynamodbTable` | `awsDynamoDbTable` |
+| `AccessanalyzerAnalyzerResourceTypes` | `awsEfsFilesystem` | `awsEfsFileSystem` |
+| `AccessanalyzerAnalyzerResourceTypes` | `awsLambdaLayerversion` | `awsLambdaLayerVersion` |
+| `AccessanalyzerAnalyzerResourceTypes` | `awsRdsDbclustersnapshot` | `awsRdsDbclusterSnapshot` |
+| `AccessanalyzerAnalyzerResourceTypes` | `awsS3expressDirectorybucket` | `awsS3expressDirectoryBucket` |
+| `AccessanalyzerAnalyzerResourceTypes` | `awsSecretsmanagerSecret` | `awsSecretsManagerSecret` |
+| `AcmpcaPermissionActions` | `getcertificate` | `getCertificate` |
+| `AcmpcaPermissionActions` | `issuecertificate` | `issueCertificate` |
+| `AcmpcaPermissionActions` | `listpermissions` | `listPermissions` |
+| `ApiGatewayDomainNameSecurityPolicy` | `securitypolicyTls122018Edge` | `securityPolicyTls122018Edge` |
+| `ApiGatewayDomainNameSecurityPolicy` | `securitypolicyTls12Pfs2025Edge` | `securityPolicyTls12Pfs2025Edge` |
+| `ApiGatewayDomainNameSecurityPolicy` | `securitypolicyTls1312202106` | `securityPolicyTls1312202106` |
+| `ApiGatewayDomainNameSecurityPolicy` | `securitypolicyTls1312Ext2FipsPq202509` | `securityPolicyTls1312Ext2FipsPq202509` |
+| `ApiGatewayDomainNameSecurityPolicy` | `securitypolicyTls1312Ext2Pq202509` | `securityPolicyTls1312Ext2Pq202509` |
+| `ApiGatewayDomainNameSecurityPolicy` | `securitypolicyTls1312FipsPfsPq202509` | `securityPolicyTls1312FipsPfsPq202509` |
+| `ApiGatewayDomainNameSecurityPolicy` | `securitypolicyTls1312FipsPq202509` | `securityPolicyTls1312FipsPq202509` |
+| `ApiGatewayDomainNameSecurityPolicy` | `securitypolicyTls1312PfsPq202509` | `securityPolicyTls1312PfsPq202509` |
+| `ApiGatewayDomainNameSecurityPolicy` | `securitypolicyTls1312Pq202509` | `securityPolicyTls1312Pq202509` |
+| `ApiGatewayDomainNameSecurityPolicy` | `securitypolicyTls1313202509` | `securityPolicyTls1313202509` |
+| `ApiGatewayDomainNameSecurityPolicy` | `securitypolicyTls1313Fips202509` | `securityPolicyTls1313Fips202509` |
+| `ApiGatewayDomainNameSecurityPolicy` | `securitypolicyTls132025Edge` | `securityPolicyTls132025Edge` |
+| `ApiGatewayRestApiSecurityPolicy` | `securitypolicyTls122018Edge` | `securityPolicyTls122018Edge` |
+| `ApiGatewayRestApiSecurityPolicy` | `securitypolicyTls12Pfs2025Edge` | `securityPolicyTls12Pfs2025Edge` |
+| `ApiGatewayRestApiSecurityPolicy` | `securitypolicyTls1312202106` | `securityPolicyTls1312202106` |
+| `ApiGatewayRestApiSecurityPolicy` | `securitypolicyTls1312Ext2FipsPq202509` | `securityPolicyTls1312Ext2FipsPq202509` |
+| `ApiGatewayRestApiSecurityPolicy` | `securitypolicyTls1312Ext2Pq202509` | `securityPolicyTls1312Ext2Pq202509` |
+| `ApiGatewayRestApiSecurityPolicy` | `securitypolicyTls1312FipsPfsPq202509` | `securityPolicyTls1312FipsPfsPq202509` |
+| `ApiGatewayRestApiSecurityPolicy` | `securitypolicyTls1312FipsPq202509` | `securityPolicyTls1312FipsPq202509` |
+| `ApiGatewayRestApiSecurityPolicy` | `securitypolicyTls1312PfsPq202509` | `securityPolicyTls1312PfsPq202509` |
+| `ApiGatewayRestApiSecurityPolicy` | `securitypolicyTls1312Pq202509` | `securityPolicyTls1312Pq202509` |
+| `ApiGatewayRestApiSecurityPolicy` | `securitypolicyTls1313202509` | `securityPolicyTls1313202509` |
+| `ApiGatewayRestApiSecurityPolicy` | `securitypolicyTls1313Fips202509` | `securityPolicyTls1313Fips202509` |
+| `ApiGatewayRestApiSecurityPolicy` | `securitypolicyTls132025Edge` | `securityPolicyTls132025Edge` |
+| `Apigatewayv2ApiKeySelectionExpression` | `contextAuthorizerUsageidentifierkey` | `contextAuthorizerUsageIdentifierKey` |
+| `AppautoscalingPolicyAdjustmentType` | `changeincapacity` | `changeInCapacity` |
+| `AppautoscalingPolicyAdjustmentType` | `exactcapacity` | `exactCapacity` |
+| `AppautoscalingPolicyAdjustmentType` | `percentchangeincapacity` | `percentChangeInCapacity` |
+| `AppautoscalingPolicyMaxCapacityBreachBehavior` | `honormaxcapacity` | `honorMaxCapacity` |
+| `AppautoscalingPolicyMaxCapacityBreachBehavior` | `increasemaxcapacity` | `increaseMaxCapacity` |
+| `AppautoscalingPolicyMode` | `forecastandscale` | `forecastAndScale` |
+| `AppautoscalingPolicyMode` | `forecastonly` | `forecastOnly` |
+| `AppautoscalingPolicyStatistic` | `samplecount` | `sampleCount` |
+| `AppautoscalingPolicyType` | `predictivescaling` | `predictiveScaling` |
+| `AppautoscalingPolicyType` | `stepscaling` | `stepScaling` |
+| `AppautoscalingPolicyType` | `targettrackingscaling` | `targetTrackingScaling` |
+| `AppconfigConfigurationProfileType` | `awsAppconfigFeatureflags` | `awsAppConfigFeatureFlags` |
+| `AppfabricAppAuthorizationAuthType` | `apikey` | `apiKey` |
+| `AppfabricIngestionType` | `auditlog` | `auditLog` |
+| `AppflowConnectorProfileConnectorType` | `customconnector` | `customConnector` |
+| `AppflowConnectorProfileConnectorType` | `customerprofiles` | `customerProfiles` |
+| `AppflowConnectorProfileConnectorType` | `eventbridge` | `eventBridge` |
+| `AppflowConnectorProfileConnectorType` | `lookoutmetrics` | `lookoutMetrics` |
+| `AppflowFlowAggregationType` | `singlefile` | `singleFile` |
+| `AppflowFlowConnectorType` | `customconnector` | `customConnector` |
+| `AppflowFlowConnectorType` | `customerprofiles` | `customerProfiles` |
+| `AppflowFlowConnectorType` | `eventbridge` | `eventBridge` |
+| `AppflowFlowConnectorType` | `lookoutmetrics` | `lookoutMetrics` |
+| `AppflowFlowTriggerType` | `ondemand` | `onDemand` |
+| `ArcregionswitchPlanAction` | `postrecovery` | `postRecovery` |
+| `ArcregionswitchPlanAlarmType` | `applicationhealth` | `applicationHealth` |
+| `ArcregionswitchPlanBehavior` | `switchoveronly` | `switchoverOnly` |
+| `ArcregionswitchPlanEc2AsgCapacityIncreaseConfigCapacityMonitoringApproach` | `autoscalingmaxinlast24hours` | `autoscalingMaxInLast24hours` |
+| `ArcregionswitchPlanEc2AsgCapacityIncreaseConfigCapacityMonitoringApproach` | `sampledmaxinlast24hours` | `sampledMaxInLast24hours` |
+| `ArcregionswitchPlanEcsCapacityIncreaseConfigCapacityMonitoringApproach` | `containerinsightsmaxinlast24hours` | `containerInsightsMaxInLast24hours` |
+| `ArcregionswitchPlanEcsCapacityIncreaseConfigCapacityMonitoringApproach` | `sampledmaxinlast24hours` | `sampledMaxInLast24hours` |
+| `ArcregionswitchPlanEksResourceScalingConfigCapacityMonitoringApproach` | `sampledmaxinlast24hours` | `sampledMaxInLast24hours` |
+| `ArcregionswitchPlanExecutionBlockType` | `arcregionswitchplan` | `arcregionSwitchPlan` |
+| `ArcregionswitchPlanExecutionBlockType` | `arcroutingcontrol` | `arcroutingControl` |
+| `ArcregionswitchPlanExecutionBlockType` | `auroraglobaldatabase` | `auroraGlobalDatabase` |
+| `ArcregionswitchPlanExecutionBlockType` | `auroraprovisionedscaling` | `auroraProvisionedScaling` |
+| `ArcregionswitchPlanExecutionBlockType` | `auroraserverlessscaling` | `auroraServerlessScaling` |
+| `ArcregionswitchPlanExecutionBlockType` | `customactionlambda` | `customActionLambda` |
+| `ArcregionswitchPlanExecutionBlockType` | `documentdb` | `documentDb` |
+| `ArcregionswitchPlanExecutionBlockType` | `ec2autoscaling` | `ec2autoScaling` |
+| `ArcregionswitchPlanExecutionBlockType` | `ecsservicescaling` | `ecsserviceScaling` |
+| `ArcregionswitchPlanExecutionBlockType` | `eksresourcescaling` | `eksresourceScaling` |
+| `ArcregionswitchPlanExecutionBlockType` | `lambdaeventsourcemapping` | `lambdaEventSourceMapping` |
+| `ArcregionswitchPlanExecutionBlockType` | `manualapproval` | `manualApproval` |
+| `ArcregionswitchPlanExecutionBlockType` | `neptuneglobaldatabase` | `neptuneGlobalDatabase` |
+| `ArcregionswitchPlanExecutionBlockType` | `rdscreatecrossregionreplica` | `rdsCreateCrossRegionReplica` |
+| `ArcregionswitchPlanExecutionBlockType` | `rdspromotereadreplica` | `rdsPromoteReadReplica` |
+| `ArcregionswitchPlanExecutionBlockType` | `rdsswitchoverreadreplica` | `rdsSwitchoverReadReplica` |
+| `ArcregionswitchPlanExecutionBlockType` | `route53healthcheck` | `route53healthCheck` |
+| `ArcregionswitchPlanExecutionBlockType` | `ssmsendcommand` | `ssmsendCommand` |
+| `ArcregionswitchPlanRdsSwitchoverReadReplicaConfigUngracefulUngraceful` | `promotereadreplica` | `promoteReadReplica` |
+| `ArcregionswitchPlanRecoveryApproach` | `activeactive` | `activeActive` |
+| `ArcregionswitchPlanRecoveryApproach` | `activepassive` | `activePassive` |
+| `ArcregionswitchPlanRegionToRun` | `activatingregion` | `activatingRegion` |
+| `ArcregionswitchPlanRegionToRun` | `activeregion` | `activeRegion` |
+| `ArcregionswitchPlanRegionToRun` | `deactivatingregion` | `deactivatingRegion` |
+| `ArcregionswitchPlanRegionToRun` | `inactiveregion` | `inactiveRegion` |
+| `ArcregionswitchPlanWorkflowTargetAction` | `postrecovery` | `postRecovery` |
+| `AutoscalingGroupStrategy` | `replacerootvolume` | `replaceRootVolume` |
+| `AutoscalingPolicyMaxCapacityBreachBehavior` | `honormaxcapacity` | `honorMaxCapacity` |
+| `AutoscalingPolicyMaxCapacityBreachBehavior` | `increasemaxcapacity` | `increaseMaxCapacity` |
+| `AutoscalingPolicyMode` | `forecastandscale` | `forecastAndScale` |
+| `AutoscalingPolicyMode` | `forecastonly` | `forecastOnly` |
+| `AutoscalingPolicyPredefinedLoadMetricSpecificationPredefinedMetricType` | `albtargetgrouprequestcount` | `albtargetGroupRequestCount` |
+| `AutoscalingPolicyPredefinedLoadMetricSpecificationPredefinedMetricType` | `asgtotalcpuutilization` | `asgtotalCpuutilization` |
+| `AutoscalingPolicyPredefinedLoadMetricSpecificationPredefinedMetricType` | `asgtotalnetworkin` | `asgtotalNetworkIn` |
+| `AutoscalingPolicyPredefinedLoadMetricSpecificationPredefinedMetricType` | `asgtotalnetworkout` | `asgtotalNetworkOut` |
+| `AutoscalingPolicyPredefinedMetricPairSpecificationPredefinedMetricType` | `albrequestcount` | `albrequestCount` |
+| `AutoscalingPolicyPredefinedMetricPairSpecificationPredefinedMetricType` | `asgnetworkin` | `asgnetworkIn` |
+| `AutoscalingPolicyPredefinedMetricPairSpecificationPredefinedMetricType` | `asgnetworkout` | `asgnetworkOut` |
+| `AutoscalingPolicyPredefinedScalingMetricSpecificationPredefinedMetricType` | `albrequestcountpertarget` | `albrequestCountPerTarget` |
+| `AutoscalingPolicyPredefinedScalingMetricSpecificationPredefinedMetricType` | `asgaveragecpuutilization` | `asgaverageCpuutilization` |
+| `AutoscalingPolicyPredefinedScalingMetricSpecificationPredefinedMetricType` | `asgaveragenetworkin` | `asgaverageNetworkIn` |
+| `AutoscalingPolicyPredefinedScalingMetricSpecificationPredefinedMetricType` | `asgaveragenetworkout` | `asgaverageNetworkOut` |
+| `AutoscalingPolicyType` | `predictivescaling` | `predictiveScaling` |
+| `AutoscalingPolicyType` | `simplescaling` | `simpleScaling` |
+| `AutoscalingPolicyType` | `stepscaling` | `stepScaling` |
+| `AutoscalingPolicyType` | `targettrackingscaling` | `targetTrackingScaling` |
+| `AutoscalingplansScalingPlanCustomizedScalingMetricSpecificationStatistic` | `samplecount` | `sampleCount` |
+| `AutoscalingplansScalingPlanPredefinedLoadMetricType` | `albtargetgrouprequestcount` | `albtargetGroupRequestCount` |
+| `AutoscalingplansScalingPlanPredefinedLoadMetricType` | `asgtotalcpuutilization` | `asgtotalCpuutilization` |
+| `AutoscalingplansScalingPlanPredefinedLoadMetricType` | `asgtotalnetworkin` | `asgtotalNetworkIn` |
+| `AutoscalingplansScalingPlanPredefinedLoadMetricType` | `asgtotalnetworkout` | `asgtotalNetworkOut` |
+| `AutoscalingplansScalingPlanPredefinedScalingMetricType` | `albrequestcountpertarget` | `albrequestCountPerTarget` |
+| `AutoscalingplansScalingPlanPredefinedScalingMetricType` | `asgaveragecpuutilization` | `asgaverageCpuutilization` |
+| `AutoscalingplansScalingPlanPredefinedScalingMetricType` | `asgaveragenetworkin` | `asgaverageNetworkIn` |
+| `AutoscalingplansScalingPlanPredefinedScalingMetricType` | `asgaveragenetworkout` | `asgaverageNetworkOut` |
+| `AutoscalingplansScalingPlanPredefinedScalingMetricType` | `dynamodbreadcapacityutilization` | `dynamoDbreadCapacityUtilization` |
+| `AutoscalingplansScalingPlanPredefinedScalingMetricType` | `dynamodbwritecapacityutilization` | `dynamoDbwriteCapacityUtilization` |
+| `AutoscalingplansScalingPlanPredefinedScalingMetricType` | `ec2spotfleetrequestaveragecpuutilization` | `ec2spotFleetRequestAverageCpuutilization` |
+| `AutoscalingplansScalingPlanPredefinedScalingMetricType` | `ec2spotfleetrequestaveragenetworkin` | `ec2spotFleetRequestAverageNetworkIn` |
+| `AutoscalingplansScalingPlanPredefinedScalingMetricType` | `ec2spotfleetrequestaveragenetworkout` | `ec2spotFleetRequestAverageNetworkOut` |
+| `AutoscalingplansScalingPlanPredefinedScalingMetricType` | `ecsserviceaveragecpuutilization` | `ecsserviceAverageCpuutilization` |
+| `AutoscalingplansScalingPlanPredefinedScalingMetricType` | `ecsserviceaveragememoryutilization` | `ecsserviceAverageMemoryUtilization` |
+| `AutoscalingplansScalingPlanPredefinedScalingMetricType` | `rdsreaderaveragecpuutilization` | `rdsreaderAverageCpuutilization` |
+| `AutoscalingplansScalingPlanPredefinedScalingMetricType` | `rdsreaderaveragedatabaseconnections` | `rdsreaderAverageDatabaseConnections` |
+| `AutoscalingplansScalingPlanPredictiveScalingMaxCapacityBehavior` | `setforecastcapacitytomaxcapacity` | `setForecastCapacityToMaxCapacity` |
+| `AutoscalingplansScalingPlanPredictiveScalingMaxCapacityBehavior` | `setmaxcapacityaboveforecastcapacity` | `setMaxCapacityAboveForecastCapacity` |
+| `AutoscalingplansScalingPlanPredictiveScalingMaxCapacityBehavior` | `setmaxcapacitytoforecastcapacity` | `setMaxCapacityToForecastCapacity` |
+| `AutoscalingplansScalingPlanPredictiveScalingMode` | `forecastandscale` | `forecastAndScale` |
+| `AutoscalingplansScalingPlanPredictiveScalingMode` | `forecastonly` | `forecastOnly` |
+| `AutoscalingplansScalingPlanScalableDimension` | `autoscalingAutoscalinggroupDesiredcapacity` | `autoscalingAutoScalingGroupDesiredCapacity` |
+| `AutoscalingplansScalingPlanScalableDimension` | `dynamodbIndexReadcapacityunits` | `dynamodbIndexReadCapacityUnits` |
+| `AutoscalingplansScalingPlanScalableDimension` | `dynamodbIndexWritecapacityunits` | `dynamodbIndexWriteCapacityUnits` |
+| `AutoscalingplansScalingPlanScalableDimension` | `dynamodbTableReadcapacityunits` | `dynamodbTableReadCapacityUnits` |
+| `AutoscalingplansScalingPlanScalableDimension` | `dynamodbTableWritecapacityunits` | `dynamodbTableWriteCapacityUnits` |
+| `AutoscalingplansScalingPlanScalableDimension` | `ec2SpotFleetRequestTargetcapacity` | `ec2SpotFleetRequestTargetCapacity` |
+| `AutoscalingplansScalingPlanScalableDimension` | `ecsServiceDesiredcount` | `ecsServiceDesiredCount` |
+| `AutoscalingplansScalingPlanScalableDimension` | `rdsClusterReadreplicacount` | `rdsClusterReadReplicaCount` |
+| `AutoscalingplansScalingPlanScalingPolicyUpdateBehavior` | `keepexternalpolicies` | `keepExternalPolicies` |
+| `AutoscalingplansScalingPlanScalingPolicyUpdateBehavior` | `replaceexternalpolicies` | `replaceExternalPolicies` |
+| `BatchJobDefinitionDnsPolicy` | `clusterfirst` | `clusterFirst` |
+| `BatchJobDefinitionDnsPolicy` | `clusterfirstwithhostnet` | `clusterFirstWithHostNet` |
+| `BatchJobDefinitionImagePullPolicy` | `ifnotpresent` | `ifNotPresent` |
+| `BedrockEvaluationJobApplicationType` | `modelevaluation` | `modelEvaluation` |
+| `BedrockEvaluationJobApplicationType` | `ragevaluation` | `ragEvaluation` |
+| `BedrockEvaluationJobRatingMethod` | `comparisonchoice` | `comparisonChoice` |
+| `BedrockEvaluationJobRatingMethod` | `comparisonlikertscale` | `comparisonLikertScale` |
+| `BedrockEvaluationJobRatingMethod` | `comparisonrank` | `comparisonRank` |
+| `BedrockEvaluationJobRatingMethod` | `individuallikertscale` | `individualLikertScale` |
+| `BedrockEvaluationJobRatingMethod` | `thumbsupdown` | `thumbsUpDown` |
+| `BedrockEvaluationJobTaskType` | `questionandanswer` | `questionAndAnswer` |
+| `BedrockProvisionedModelThroughputCommitmentDuration` | `onemonth` | `oneMonth` |
+| `BedrockProvisionedModelThroughputCommitmentDuration` | `sixmonths` | `sixMonths` |
+| `BedrockagentAgentActionGroupParentActionGroupSignature` | `amazonCodeinterpreter` | `amazonCodeInterpreter` |
+| `BedrockagentAgentActionGroupParentActionGroupSignature` | `amazonUserinput` | `amazonUserInput` |
+| `BedrockagentAgentActionGroupParentActionGroupSignature` | `anthropicTexteditor` | `anthropicTextEditor` |
+| `BedrockagentFlowCategory` | `exitloop` | `exitLoop` |
+| `BedrockagentFlowCategory` | `loopcondition` | `loopCondition` |
+| `BedrockagentFlowCategory` | `returnvaluetoloopstart` | `returnValueToLoopStart` |
+| `BedrockagentFlowNodeType` | `inlinecode` | `inlineCode` |
+| `BedrockagentFlowNodeType` | `knowledgebase` | `knowledgeBase` |
+| `BedrockagentFlowNodeType` | `lambdafunction` | `lambdaFunction` |
+| `BedrockagentFlowNodeType` | `loopcontroller` | `loopController` |
+| `BedrockagentFlowNodeType` | `loopinput` | `loopInput` |
+| `BedrockagentcoreGatewayRuleOperator` | `stringequals` | `stringEquals` |
+| `BedrockagentcoreGatewayRuleOperator` | `stringlike` | `stringLike` |
+| `BedrockagentcoreOauth2CredentialProviderVendor` | `atlassianoauth2` | `atlassianOauth2` |
+| `BedrockagentcoreOauth2CredentialProviderVendor` | `cognitooauth2` | `cognitoOauth2` |
+| `BedrockagentcoreOauth2CredentialProviderVendor` | `customoauth2` | `customOauth2` |
+| `BedrockagentcoreOauth2CredentialProviderVendor` | `cyberarkoauth2` | `cyberArkOauth2` |
+| `BedrockagentcoreOauth2CredentialProviderVendor` | `dropboxoauth2` | `dropboxOauth2` |
+| `BedrockagentcoreOauth2CredentialProviderVendor` | `facebookoauth2` | `facebookOauth2` |
+| `BedrockagentcoreOauth2CredentialProviderVendor` | `fusionauthoauth2` | `fusionAuthOauth2` |
+| `BedrockagentcoreOauth2CredentialProviderVendor` | `githuboauth2` | `githubOauth2` |
+| `BedrockagentcoreOauth2CredentialProviderVendor` | `googleoauth2` | `googleOauth2` |
+| `BedrockagentcoreOauth2CredentialProviderVendor` | `hubspotoauth2` | `hubspotOauth2` |
+| `BedrockagentcoreOauth2CredentialProviderVendor` | `linkedinoauth2` | `linkedinOauth2` |
+| `BedrockagentcoreOauth2CredentialProviderVendor` | `microsoftoauth2` | `microsoftOauth2` |
+| `BedrockagentcoreOauth2CredentialProviderVendor` | `notionoauth2` | `notionOauth2` |
+| `BedrockagentcoreOauth2CredentialProviderVendor` | `oktaoauth2` | `oktaOauth2` |
+| `BedrockagentcoreOauth2CredentialProviderVendor` | `oneloginoauth2` | `oneLoginOauth2` |
+| `BedrockagentcoreOauth2CredentialProviderVendor` | `pingoneoauth2` | `pingOneOauth2` |
+| `BedrockagentcoreOauth2CredentialProviderVendor` | `redditoauth2` | `redditOauth2` |
+| `BedrockagentcoreOauth2CredentialProviderVendor` | `salesforceoauth2` | `salesforceOauth2` |
+| `BedrockagentcoreOauth2CredentialProviderVendor` | `slackoauth2` | `slackOauth2` |
+| `BedrockagentcoreOauth2CredentialProviderVendor` | `spotifyoauth2` | `spotifyOauth2` |
+| `BedrockagentcoreOauth2CredentialProviderVendor` | `twitchoauth2` | `twitchOauth2` |
+| `BedrockagentcoreOauth2CredentialProviderVendor` | `yandexoauth2` | `yandexOauth2` |
+| `BedrockagentcoreOauth2CredentialProviderVendor` | `zoomoauth2` | `zoomOauth2` |
+| `BedrockagentcoreOnlineEvaluationConfigOperator` | `greaterthan` | `greaterThan` |
+| `BedrockagentcoreOnlineEvaluationConfigOperator` | `greaterthanorequal` | `greaterThanOrEqual` |
+| `BedrockagentcoreOnlineEvaluationConfigOperator` | `lessthan` | `lessThan` |
+| `BedrockagentcoreOnlineEvaluationConfigOperator` | `lessthanorequal` | `lessThanOrEqual` |
+| `BedrockagentcoreOnlineEvaluationConfigOperator` | `notcontains` | `notContains` |
+| `BedrockagentcoreOnlineEvaluationConfigOperator` | `notequals` | `notEquals` |
+| `BedrockagentcoreTokenVaultCmkKeyType` | `customermanagedkey` | `customerManagedKey` |
+| `BedrockagentcoreTokenVaultCmkKeyType` | `servicemanagedkey` | `serviceManagedKey` |
+| `BudgetsBudgetMetrics` | `amortizedcost` | `amortizedCost` |
+| `BudgetsBudgetMetrics` | `blendedcost` | `blendedCost` |
+| `BudgetsBudgetMetrics` | `netamortizedcost` | `netAmortizedCost` |
+| `BudgetsBudgetMetrics` | `netunblendedcost` | `netUnblendedCost` |
+| `BudgetsBudgetMetrics` | `normalizedusageamount` | `normalizedUsageAmount` |
+| `BudgetsBudgetMetrics` | `unblendedcost` | `unblendedCost` |
+| `BudgetsBudgetMetrics` | `usagequantity` | `usageQuantity` |
+| `ChimeVoiceConnectorStreamingNotificationTargets` | `eventbridge` | `eventBridge` |
+| `ChimesdkmediapipelinesMediaInsightsPipelineConfigurationRulesType` | `issuedetection` | `issueDetection` |
+| `ChimesdkmediapipelinesMediaInsightsPipelineConfigurationRulesType` | `keywordmatch` | `keywordMatch` |
+| `ChimesdkmediapipelinesMediaInsightsPipelineConfigurationType` | `amazontranscribecallanalyticsprocessor` | `amazonTranscribeCallAnalyticsProcessor` |
+| `ChimesdkmediapipelinesMediaInsightsPipelineConfigurationType` | `amazontranscribeprocessor` | `amazonTranscribeProcessor` |
+| `ChimesdkmediapipelinesMediaInsightsPipelineConfigurationType` | `kinesisdatastreamsink` | `kinesisDataStreamSink` |
+| `ChimesdkmediapipelinesMediaInsightsPipelineConfigurationType` | `lambdafunctionsink` | `lambdaFunctionSink` |
+| `ChimesdkmediapipelinesMediaInsightsPipelineConfigurationType` | `s3recordingsink` | `s3recordingSink` |
+| `ChimesdkmediapipelinesMediaInsightsPipelineConfigurationType` | `snstopicsink` | `snsTopicSink` |
+| `ChimesdkmediapipelinesMediaInsightsPipelineConfigurationType` | `sqsqueuesink` | `sqsQueueSink` |
+| `ChimesdkmediapipelinesMediaInsightsPipelineConfigurationType` | `voiceanalyticsprocessor` | `voiceAnalyticsProcessor` |
+| `ChimesdkmediapipelinesMediaInsightsPipelineConfigurationType` | `voiceenhancementsink` | `voiceEnhancementSink` |
+| `ChimesdkvoiceSipRuleTriggerType` | `requesturihostname` | `requestUriHostname` |
+| `ChimesdkvoiceSipRuleTriggerType` | `tophonenumber` | `toPhoneNumber` |
+| `CloudfrontCachePolicyCookieBehavior` | `allexcept` | `allExcept` |
+| `CloudfrontCachePolicyQueryStringBehavior` | `allexcept` | `allExcept` |
+| `CloudfrontContinuousDeploymentPolicyType` | `singleheader` | `singleHeader` |
+| `CloudfrontContinuousDeploymentPolicyType` | `singleweight` | `singleWeight` |
+| `CloudfrontDistributionPriceClass` | `priceclass100` | `priceClass100` |
+| `CloudfrontDistributionPriceClass` | `priceclass200` | `priceClass200` |
+| `CloudfrontDistributionPriceClass` | `priceclassAll` | `priceClassAll` |
+| `CloudfrontOriginRequestPolicyCookieBehavior` | `allexcept` | `allExcept` |
+| `CloudfrontOriginRequestPolicyHeaderBehavior` | `allexcept` | `allExcept` |
+| `CloudfrontOriginRequestPolicyHeaderBehavior` | `allviewer` | `allViewer` |
+| `CloudfrontOriginRequestPolicyHeaderBehavior` | `allviewerandwhitelistcloudfront` | `allViewerAndWhitelistCloudFront` |
+| `CloudfrontOriginRequestPolicyQueryStringBehavior` | `allexcept` | `allExcept` |
+| `CloudtrailEventDataStoreField` | `errorcode` | `errorCode` |
+| `CloudtrailEventDataStoreField` | `eventcategory` | `eventCategory` |
+| `CloudtrailEventDataStoreField` | `eventname` | `eventName` |
+| `CloudtrailEventDataStoreField` | `eventsource` | `eventSource` |
+| `CloudtrailEventDataStoreField` | `eventtype` | `eventType` |
+| `CloudtrailEventDataStoreField` | `readonly` | `readOnly` |
+| `CloudtrailEventDataStoreField` | `sessioncredentialfromconsole` | `sessionCredentialFromConsole` |
+| `CloudtrailEventDataStoreField` | `useridentityArn` | `userIdentityArn` |
+| `CloudtrailEventDataStoreField` | `vpcendpointid` | `vpcEndpointId` |
+| `CloudtrailField` | `errorcode` | `errorCode` |
+| `CloudtrailField` | `eventcategory` | `eventCategory` |
+| `CloudtrailField` | `eventname` | `eventName` |
+| `CloudtrailField` | `eventsource` | `eventSource` |
+| `CloudtrailField` | `eventtype` | `eventType` |
+| `CloudtrailField` | `readonly` | `readOnly` |
+| `CloudtrailField` | `sessioncredentialfromconsole` | `sessionCredentialFromConsole` |
+| `CloudtrailField` | `useridentityArn` | `userIdentityArn` |
+| `CloudtrailField` | `vpcendpointid` | `vpcEndpointId` |
+| `CloudtrailInsightType` | `apicallrateinsight` | `apiCallRateInsight` |
+| `CloudtrailInsightType` | `apierrorrateinsight` | `apiErrorRateInsight` |
+| `CloudtrailReadWriteType` | `readonly` | `readOnly` |
+| `CloudtrailReadWriteType` | `writeonly` | `writeOnly` |
+| `CloudtrailType` | `awsDynamodbTable` | `awsDynamoDbTable` |
+| `CloudwatchEventPermissionKey` | `awsPrincipalorgid` | `awsPrincipalOrgId` |
+| `CloudwatchEventPermissionType` | `stringequals` | `stringEquals` |
+| `CloudwatchEventTargetPlacementConstraintType` | `distinctinstance` | `distinctInstance` |
+| `CloudwatchEventTargetPlacementConstraintType` | `memberof` | `memberOf` |
+| `CloudwatchLogSubscriptionFilterDistribution` | `bylogstream` | `byLogStream` |
+| `CloudwatchLogTransformerEventSource` | `cloudtrail` | `cloudTrail` |
+| `CloudwatchMetricAlarmComparisonOperator` | `greaterthanorequaltothreshold` | `greaterThanOrEqualToThreshold` |
+| `CloudwatchMetricAlarmComparisonOperator` | `greaterthanthreshold` | `greaterThanThreshold` |
+| `CloudwatchMetricAlarmComparisonOperator` | `greaterthanupperthreshold` | `greaterThanUpperThreshold` |
+| `CloudwatchMetricAlarmComparisonOperator` | `lessthanlowerorgreaterthanupperthreshold` | `lessThanLowerOrGreaterThanUpperThreshold` |
+| `CloudwatchMetricAlarmComparisonOperator` | `lessthanlowerthreshold` | `lessThanLowerThreshold` |
+| `CloudwatchMetricAlarmComparisonOperator` | `lessthanorequaltothreshold` | `lessThanOrEqualToThreshold` |
+| `CloudwatchMetricAlarmComparisonOperator` | `lessthanthreshold` | `lessThanThreshold` |
+| `CloudwatchMetricAlarmStat` | `samplecount` | `sampleCount` |
+| `CloudwatchMetricAlarmStatistic` | `samplecount` | `sampleCount` |
+| `CloudwatchMetricAlarmTreatMissingData` | `notbreaching` | `notBreaching` |
+| `CodecommitTriggerEvents` | `createreference` | `createReference` |
+| `CodecommitTriggerEvents` | `deletereference` | `deleteReference` |
+| `CodecommitTriggerEvents` | `updatereference` | `updateReference` |
+| `CodeconnectionsConnectionProviderType` | `azuredevops` | `azureDevOps` |
+| `CodeconnectionsConnectionProviderType` | `github` | `gitHub` |
+| `CodeconnectionsConnectionProviderType` | `githubenterpriseserver` | `gitHubEnterpriseServer` |
+| `CodeconnectionsConnectionProviderType` | `gitlab` | `gitLab` |
+| `CodeconnectionsConnectionProviderType` | `gitlabselfmanaged` | `gitLabSelfManaged` |
+| `CodeconnectionsHostProviderType` | `azuredevops` | `azureDevOps` |
+| `CodeconnectionsHostProviderType` | `github` | `gitHub` |
+| `CodeconnectionsHostProviderType` | `githubenterpriseserver` | `gitHubEnterpriseServer` |
+| `CodeconnectionsHostProviderType` | `gitlab` | `gitLab` |
+| `CodeconnectionsHostProviderType` | `gitlabselfmanaged` | `gitLabSelfManaged` |
+| `CodedeployDeploymentConfigTrafficRoutingConfigType` | `allatonce` | `allAtOnce` |
+| `CodedeployDeploymentConfigTrafficRoutingConfigType` | `timebasedcanary` | `timeBasedCanary` |
+| `CodedeployDeploymentConfigTrafficRoutingConfigType` | `timebasedlinear` | `timeBasedLinear` |
+| `CodedeployDeploymentGroupTriggerEvents` | `deploymentfailure` | `deploymentFailure` |
+| `CodedeployDeploymentGroupTriggerEvents` | `deploymentready` | `deploymentReady` |
+| `CodedeployDeploymentGroupTriggerEvents` | `deploymentrollback` | `deploymentRollback` |
+| `CodedeployDeploymentGroupTriggerEvents` | `deploymentstart` | `deploymentStart` |
+| `CodedeployDeploymentGroupTriggerEvents` | `deploymentstop` | `deploymentStop` |
+| `CodedeployDeploymentGroupTriggerEvents` | `deploymentsuccess` | `deploymentSuccess` |
+| `CodedeployDeploymentGroupTriggerEvents` | `instancefailure` | `instanceFailure` |
+| `CodedeployDeploymentGroupTriggerEvents` | `instanceready` | `instanceReady` |
+| `CodedeployDeploymentGroupTriggerEvents` | `instancestart` | `instanceStart` |
+| `CodedeployDeploymentGroupTriggerEvents` | `instancesuccess` | `instanceSuccess` |
+| `CodepipelineOwner` | `thirdparty` | `thirdParty` |
+| `CodestarconnectionsConnectionProviderType` | `github` | `gitHub` |
+| `CodestarconnectionsConnectionProviderType` | `githubenterpriseserver` | `gitHubEnterpriseServer` |
+| `CodestarconnectionsConnectionProviderType` | `gitlab` | `gitLab` |
+| `CodestarconnectionsConnectionProviderType` | `gitlabselfmanaged` | `gitLabSelfManaged` |
+| `CodestarconnectionsHostProviderType` | `github` | `gitHub` |
+| `CodestarconnectionsHostProviderType` | `githubenterpriseserver` | `gitHubEnterpriseServer` |
+| `CodestarconnectionsHostProviderType` | `gitlab` | `gitLab` |
+| `CodestarconnectionsHostProviderType` | `gitlabselfmanaged` | `gitLabSelfManaged` |
+| `CognitoIdentityPoolRolesAttachmentAmbiguousRoleResolution` | `authenticatedrole` | `authenticatedRole` |
+| `CognitoIdentityPoolRolesAttachmentMatchType` | `notequal` | `notEqual` |
+| `CognitoIdentityPoolRolesAttachmentMatchType` | `startswith` | `startsWith` |
+| `CognitoIdentityProviderType` | `loginwithamazon` | `loginWithAmazon` |
+| `CognitoIdentityProviderType` | `signinwithapple` | `signInWithApple` |
+| `CognitoLogDeliveryConfigurationEventSource` | `userauthevents` | `userAuthEvents` |
+| `CognitoLogDeliveryConfigurationEventSource` | `usernotification` | `userNotification` |
+| `CognitoUserPoolAttributeDataType` | `datetime` | `dateTime` |
+| `ComputeoptimizerRecommendationPreferencesMetricName` | `cpuutilization` | `cpuUtilization` |
+| `ComputeoptimizerRecommendationPreferencesMetricName` | `memoryutilization` | `memoryUtilization` |
+| `ComputeoptimizerRecommendationPreferencesPreferredResourceName` | `ec2instancetypes` | `ec2instanceTypes` |
+| `ComputeoptimizerRecommendationPreferencesResourceType` | `auroradbclusterstorage` | `auroraDbclusterStorage` |
+| `ComputeoptimizerRecommendationPreferencesResourceType` | `autoscalinggroup` | `autoScalingGroup` |
+| `ComputeoptimizerRecommendationPreferencesResourceType` | `rdsdbinstance` | `rdsDbinstance` |
+| `ComputeoptimizerRecommendationPreferencesSavingsEstimationMode` | `afterdiscounts` | `afterDiscounts` |
+| `ComputeoptimizerRecommendationPreferencesSavingsEstimationMode` | `beforediscounts` | `beforeDiscounts` |
+| `ComputeoptimizerRecommendationPreferencesScopeName` | `accountid` | `accountId` |
+| `ComputeoptimizerRecommendationPreferencesScopeName` | `resourcearn` | `resourceArn` |
+| `ComputeoptimizerRecommendationPreferencesSource` | `newrelic` | `newRelic` |
+| `ConfigConfigRuleMaximumExecutionFrequency` | `twentyfourHours` | `twentyFourHours` |
+| `ConfigConfigRuleMessageType` | `configurationitemchangenotification` | `configurationItemChangeNotification` |
+| `ConfigConfigRuleMessageType` | `configurationsnapshotdeliverycompleted` | `configurationSnapshotDeliveryCompleted` |
+| `ConfigConfigRuleMessageType` | `oversizedconfigurationitemchangenotification` | `oversizedConfigurationItemChangeNotification` |
+| `ConfigConfigRuleMessageType` | `schedulednotification` | `scheduledNotification` |
+| `ConfigConfigRuleSourceDetailMaximumExecutionFrequency` | `twentyfourHours` | `twentyFourHours` |
+| `ConfigDeliveryChannelDeliveryFrequency` | `twentyfourHours` | `twentyFourHours` |
+| `ConfigOrganizationCustomPolicyRuleMaximumExecutionFrequency` | `twentyfourHours` | `twentyFourHours` |
+| `ConfigOrganizationCustomPolicyRuleTriggerTypes` | `configurationitemchangenotification` | `configurationItemChangeNotification` |
+| `ConfigOrganizationCustomPolicyRuleTriggerTypes` | `oversizedconfigurationitemchangenotification` | `oversizedConfigurationItemChangeNotification` |
+| `ConfigOrganizationCustomRuleMaximumExecutionFrequency` | `twentyfourHours` | `twentyFourHours` |
+| `ConfigOrganizationCustomRuleTriggerTypes` | `configurationitemchangenotification` | `configurationItemChangeNotification` |
+| `ConfigOrganizationCustomRuleTriggerTypes` | `oversizedconfigurationitemchangenotification` | `oversizedConfigurationItemChangeNotification` |
+| `ConfigOrganizationCustomRuleTriggerTypes` | `schedulednotification` | `scheduledNotification` |
+| `ConfigOrganizationManagedRuleMaximumExecutionFrequency` | `twentyfourHours` | `twentyFourHours` |
+| `CostoptimizationhubPreferencesSavingsEstimationMode` | `afterdiscounts` | `afterDiscounts` |
+| `CostoptimizationhubPreferencesSavingsEstimationMode` | `beforediscounts` | `beforeDiscounts` |
+| `CurReportDefinitionFormat` | `textorcsv` | `textOrcsv` |
+| `DirectoryServiceDirectoryType` | `microsoftad` | `microsoftAd` |
+| `DirectoryServiceDirectoryType` | `sharedmicrosoftad` | `sharedMicrosoftAd` |
+| `DirectoryServiceDirectoryType` | `simplead` | `simpleAd` |
+| `DirectoryservicedataGroupScope` | `builtinlocal` | `builtinLocal` |
+| `DirectoryservicedataGroupScope` | `domainlocal` | `domainLocal` |
+| `DlmLifecyclePolicyEventType` | `sharesnapshot` | `shareSnapshot` |
+| `EcsClusterSettingName` | `containerinsights` | `containerInsights` |
+| `EcsServicePlacementConstraintsType` | `distinctinstance` | `distinctInstance` |
+| `EcsServicePlacementConstraintsType` | `memberof` | `memberOf` |
+| `EcsTaskDefinitionPlacementConstraintsType` | `memberof` | `memberOf` |
+| `EfsFileSystemPerformanceMode` | `generalpurpose` | `generalPurpose` |
+| `EfsFileSystemPerformanceMode` | `maxio` | `maxIo` |
+| `EksClusterEnabledClusterLogTypes` | `controllermanager` | `controllerManager` |
+| `EksClusterType` | `leastallocated` | `leastAllocated` |
+| `EksClusterType` | `mostallocated` | `mostAllocated` |
+| `EksNodeGroupRepairAction` | `noaction` | `noAction` |
+| `ElasticBeanstalkEnvironmentTier` | `webserver` | `webServer` |
+| `ElastictranscoderPipelineAccess` | `fullcontrol` | `fullControl` |
+| `ElastictranscoderPipelineAccess` | `readacp` | `readAcp` |
+| `ElastictranscoderPipelineAccess` | `writeacp` | `writeAcp` |
+| `ElastictranscoderPipelineStorageClass` | `reducedredundancy` | `reducedRedundancy` |
+| `ElastictranscoderPresetAudioPackingMode` | `onechannelpertrack` | `oneChannelPerTrack` |
+| `ElastictranscoderPresetAudioPackingMode` | `onechannelpertrackwithmosto8tracks` | `oneChannelPerTrackWithMosTo8tracks` |
+| `ElastictranscoderPresetAudioPackingMode` | `singletrack` | `singleTrack` |
+| `ElastictranscoderPresetBitOrder` | `littleendian` | `littleEndian` |
+| `ElastictranscoderPresetPaddingPolicy` | `nopad` | `noPad` |
+| `ElastictranscoderPresetThumbnailsSizingPolicy` | `shrinktofill` | `shrinkToFill` |
+| `ElastictranscoderPresetThumbnailsSizingPolicy` | `shrinktofit` | `shrinkToFit` |
+| `ElastictranscoderPresetVideoWatermarksSizingPolicy` | `shrinktofit` | `shrinkToFit` |
+| `EmrManagedScalingPolicyUnitType` | `instancefleetunits` | `instanceFleetUnits` |
+| `GameliftFleetNewGameSessionProtectionPolicy` | `fullprotection` | `fullProtection` |
+| `GameliftFleetNewGameSessionProtectionPolicy` | `noprotection` | `noProtection` |
+| `GlacierVaultEvents` | `archiveretrievalcompleted` | `archiveRetrievalCompleted` |
+| `GlacierVaultEvents` | `inventoryretrievalcompleted` | `inventoryRetrievalCompleted` |
+| `GlueClassifierSerde` | `lazysimpleserde` | `lazySimpleSerDe` |
+| `GlueClassifierSerde` | `opencsvserde` | `openCsvserDe` |
+| `IamOrganizationsFeaturesEnabledFeatures` | `rootcredentialsmanagement` | `rootCredentialsManagement` |
+| `IamOrganizationsFeaturesEnabledFeatures` | `rootsessions` | `rootSessions` |
+| `ImagebuilderComponentPlatform` | `macos` | `macOs` |
+| `KinesisFirehoseDeliveryStreamElasticsearchConfigurationS3BackupMode` | `alldocuments` | `allDocuments` |
+| `KinesisFirehoseDeliveryStreamElasticsearchConfigurationS3BackupMode` | `faileddocumentsonly` | `failedDocumentsOnly` |
+| `KinesisFirehoseDeliveryStreamHttpEndpointConfigurationS3BackupMode` | `alldata` | `allData` |
+| `KinesisFirehoseDeliveryStreamHttpEndpointConfigurationS3BackupMode` | `faileddataonly` | `failedDataOnly` |
+| `KinesisFirehoseDeliveryStreamIndexRotationPeriod` | `norotation` | `noRotation` |
+| `KinesisFirehoseDeliveryStreamIndexRotationPeriod` | `oneday` | `oneDay` |
+| `KinesisFirehoseDeliveryStreamIndexRotationPeriod` | `onehour` | `oneHour` |
+| `KinesisFirehoseDeliveryStreamIndexRotationPeriod` | `onemonth` | `oneMonth` |
+| `KinesisFirehoseDeliveryStreamIndexRotationPeriod` | `oneweek` | `oneWeek` |
+| `KinesisFirehoseDeliveryStreamSplunkConfigurationS3BackupMode` | `allevents` | `allEvents` |
+| `KinesisFirehoseDeliveryStreamSplunkConfigurationS3BackupMode` | `failedeventsonly` | `failedEventsOnly` |
+| `KinesisStreamShardLevelMetrics` | `incomingbytes` | `incomingBytes` |
+| `KinesisStreamShardLevelMetrics` | `incomingrecords` | `incomingRecords` |
+| `KinesisStreamShardLevelMetrics` | `iteratoragemilliseconds` | `iteratorAgeMilliseconds` |
+| `KinesisStreamShardLevelMetrics` | `outgoingbytes` | `outgoingBytes` |
+| `KinesisStreamShardLevelMetrics` | `outgoingrecords` | `outgoingRecords` |
+| `KinesisStreamShardLevelMetrics` | `readprovisionedthroughputexceeded` | `readProvisionedThroughputExceeded` |
+| `KinesisStreamShardLevelMetrics` | `writeprovisionedthroughputexceeded` | `writeProvisionedThroughputExceeded` |
+| `KmsGrantOperations` | `creategrant` | `createGrant` |
+| `KmsGrantOperations` | `derivesharedsecret` | `deriveSharedSecret` |
+| `KmsGrantOperations` | `describekey` | `describeKey` |
+| `KmsGrantOperations` | `generatedatakey` | `generateDataKey` |
+| `KmsGrantOperations` | `generatedatakeypair` | `generateDataKeyPair` |
+| `KmsGrantOperations` | `generatedatakeypairwithoutplaintext` | `generateDataKeyPairWithoutPlaintext` |
+| `KmsGrantOperations` | `generatedatakeywithoutplaintext` | `generateDataKeyWithoutPlaintext` |
+| `KmsGrantOperations` | `generatemac` | `generateMac` |
+| `KmsGrantOperations` | `getpublickey` | `getPublicKey` |
+| `KmsGrantOperations` | `reencryptfrom` | `reEncryptFrom` |
+| `KmsGrantOperations` | `reencryptto` | `reEncryptTo` |
+| `KmsGrantOperations` | `retiregrant` | `retireGrant` |
+| `KmsGrantOperations` | `verifymac` | `verifyMac` |
+| `LambdaEventSourceMappingFullDocument` | `updatelookup` | `updateLookup` |
+| `LambdaEventSourceMappingFunctionResponseTypes` | `reportbatchitemfailures` | `reportBatchItemFailures` |
+| `LambdaEventSourceMappingMetrics` | `errorcount` | `errorCount` |
+| `LambdaEventSourceMappingMetrics` | `eventcount` | `eventCount` |
+| `LambdaEventSourceMappingMetrics` | `kafkametrics` | `kafkaMetrics` |
+| `LambdaFunctionApplyOn` | `publishedversions` | `publishedVersions` |
+| `LambdaFunctionMode` | `passthrough` | `passThrough` |
+| `LambdaRuntimeManagementConfigUpdateRuntimeOn` | `functionupdate` | `functionUpdate` |
+| `LambdacoreNetworkConnectorAssociatedComputeResourceTypes` | `microvm` | `microVm` |
+| `LambdacoreNetworkConnectorAssociatedComputeResourceTypes` | `webfunction` | `webFunction` |
+| `LambdacoreNetworkConnectorNetworkProtocol` | `dualstack` | `dualStack` |
+| `LambdawebFunctionEndpointAuthType` | `applicationmanaged` | `applicationManaged` |
+| `LambdawebFunctionEndpointAuthType` | `iamauth` | `iamAuth` |
+| `LambdawebFunctionEndpointAutoDeploymentMode` | `latestrevision` | `latestRevision` |
+| `LambdawebFunctionEndpointType` | `homeregion` | `homeRegion` |
+| `LambdawebFunctionEndpointType` | `multiregion` | `multiRegion` |
+| `LambdawebFunctionEndpointType` | `perregion` | `perRegion` |
+| `LexIntentType` | `codehook` | `codeHook` |
+| `LexIntentType` | `returnintent` | `returnIntent` |
+| `Lexv2modelsBotType` | `botnetwork` | `botNetwork` |
+| `Lexv2modelsSlotTypeAudioRecognitionStrategy` | `useslotvaluesascustomvocabulary` | `useSlotValuesAsCustomVocabulary` |
+| `Lexv2modelsSlotTypeResolutionStrategy` | `originalvalue` | `originalValue` |
+| `Lexv2modelsSlotTypeResolutionStrategy` | `topresolution` | `topResolution` |
+| `LicensemanagerGrantAllowedOperations` | `checkinlicense` | `checkInLicense` |
+| `LicensemanagerGrantAllowedOperations` | `checkoutborrowlicense` | `checkoutBorrowLicense` |
+| `LicensemanagerGrantAllowedOperations` | `checkoutlicense` | `checkoutLicense` |
+| `LicensemanagerGrantAllowedOperations` | `creategrant` | `createGrant` |
+| `LicensemanagerGrantAllowedOperations` | `createtoken` | `createToken` |
+| `LicensemanagerGrantAllowedOperations` | `extendconsumptionlicense` | `extendConsumptionLicense` |
+| `LicensemanagerGrantAllowedOperations` | `listpurchasedlicenses` | `listPurchasedLicenses` |
+| `LicensemanagerLicenseConfigurationLicenseCountingType` | `vcpu` | `vCpu` |
+| `LocationPlaceIndexIntendedUse` | `singleuse` | `singleUse` |
+| `LocationTrackerPositionFiltering` | `accuracybased` | `accuracyBased` |
+| `LocationTrackerPositionFiltering` | `distancebased` | `distanceBased` |
+| `LocationTrackerPositionFiltering` | `timebased` | `timeBased` |
+| `NetworkfirewallLoggingConfigurationLogDestinationType` | `cloudwatchlogs` | `cloudWatchLogs` |
+| `NetworkfirewallLoggingConfigurationLogDestinationType` | `kinesisdatafirehose` | `kinesisDataFirehose` |
+| `NetworkflowmonitorMonitorLocalResourceType` | `awsAvailabilityzone` | `awsAvailabilityZone` |
+| `NetworkflowmonitorMonitorRemoteResourceType` | `awsAvailabilityzone` | `awsAvailabilityZone` |
+| `NetworksecuritymanagerScopeResourceType` | `awsApigatewayStage` | `awsApiGatewayStage` |
+| `NetworksecuritymanagerScopeResourceType` | `awsCloudfrontDistribution` | `awsCloudFrontDistribution` |
+| `NetworksecuritymanagerScopeResourceType` | `awsElasticloadbalancingLoadbalancer` | `awsElasticLoadBalancingLoadBalancer` |
+| `NetworksecuritymanagerScopeResourceType` | `awsElasticloadbalancingv2LoadbalancerApplication` | `awsElasticLoadBalancingV2LoadBalancerApplication` |
+| `OamLinkResourceTypes` | `awsApplicationinsightsApplication` | `awsApplicationInsightsApplication` |
+| `OamLinkResourceTypes` | `awsApplicationsignalsService` | `awsApplicationSignalsService` |
+| `OamLinkResourceTypes` | `awsApplicationsignalsServicelevelobjective` | `awsApplicationSignalsServiceLevelObjective` |
+| `OamLinkResourceTypes` | `awsCloudwatchMetric` | `awsCloudWatchMetric` |
+| `OamLinkResourceTypes` | `awsInternetmonitorMonitor` | `awsInternetMonitorMonitor` |
+| `OamLinkResourceTypes` | `awsLogsLoggroup` | `awsLogsLogGroup` |
+| `ObservabilityadminTelemetryRuleForOrganizationResourceType` | `awsBedrockKnowledgebase` | `awsBedrockKnowledgeBase` |
+| `ObservabilityadminTelemetryRuleForOrganizationResourceType` | `awsBedrockagentcoreBrowser` | `awsBedrockAgentCoreBrowser` |
+| `ObservabilityadminTelemetryRuleForOrganizationResourceType` | `awsBedrockagentcoreCodeinterpreter` | `awsBedrockAgentCoreCodeInterpreter` |
+| `ObservabilityadminTelemetryRuleForOrganizationResourceType` | `awsBedrockagentcoreGateway` | `awsBedrockAgentCoreGateway` |
+| `ObservabilityadminTelemetryRuleForOrganizationResourceType` | `awsBedrockagentcoreMemory` | `awsBedrockAgentCoreMemory` |
+| `ObservabilityadminTelemetryRuleForOrganizationResourceType` | `awsBedrockagentcorePaymentmanager` | `awsBedrockAgentCorePaymentManager` |
+| `ObservabilityadminTelemetryRuleForOrganizationResourceType` | `awsBedrockagentcoreRuntime` | `awsBedrockAgentCoreRuntime` |
+| `ObservabilityadminTelemetryRuleForOrganizationResourceType` | `awsBedrockagentcoreWorkloadidentity` | `awsBedrockAgentCoreWorkloadIdentity` |
+| `ObservabilityadminTelemetryRuleForOrganizationResourceType` | `awsCloudfrontDistribution` | `awsCloudFrontDistribution` |
+| `ObservabilityadminTelemetryRuleForOrganizationResourceType` | `awsCloudtrail` | `awsCloudTrail` |
+| `ObservabilityadminTelemetryRuleForOrganizationResourceType` | `awsCloudwatchOtelenrichment` | `awsCloudWatchOtelEnrichment` |
+| `ObservabilityadminTelemetryRuleForOrganizationResourceType` | `awsElasticloadbalancingv2Loadbalancer` | `awsElasticLoadBalancingV2LoadBalancer` |
+| `ObservabilityadminTelemetryRuleForOrganizationResourceType` | `awsRoute53resolverResolverendpoint` | `awsRoute53resolverResolverEndpoint` |
+| `ObservabilityadminTelemetryRuleForOrganizationResourceType` | `awsSecurityhubHub` | `awsSecurityHubHub` |
+| `ObservabilityadminTelemetryRuleForOrganizationResourceType` | `awsSecurityhubHubv2` | `awsSecurityHubHubV2` |
+| `ObservabilityadminTelemetryRuleForOrganizationResourceType` | `awsWafv2Webacl` | `awsWafv2WebAcl` |
+| `ObservabilityadminTelemetryRuleForOrganizationResourceType` | `awsXrayTransactionsearchconfig` | `awsXrayTransactionSearchConfig` |
+| `ObservabilityadminTelemetryRuleResourceType` | `awsBedrockKnowledgebase` | `awsBedrockKnowledgeBase` |
+| `ObservabilityadminTelemetryRuleResourceType` | `awsBedrockagentcoreBrowser` | `awsBedrockAgentCoreBrowser` |
+| `ObservabilityadminTelemetryRuleResourceType` | `awsBedrockagentcoreCodeinterpreter` | `awsBedrockAgentCoreCodeInterpreter` |
+| `ObservabilityadminTelemetryRuleResourceType` | `awsBedrockagentcoreGateway` | `awsBedrockAgentCoreGateway` |
+| `ObservabilityadminTelemetryRuleResourceType` | `awsBedrockagentcoreMemory` | `awsBedrockAgentCoreMemory` |
+| `ObservabilityadminTelemetryRuleResourceType` | `awsBedrockagentcorePaymentmanager` | `awsBedrockAgentCorePaymentManager` |
+| `ObservabilityadminTelemetryRuleResourceType` | `awsBedrockagentcoreRuntime` | `awsBedrockAgentCoreRuntime` |
+| `ObservabilityadminTelemetryRuleResourceType` | `awsBedrockagentcoreWorkloadidentity` | `awsBedrockAgentCoreWorkloadIdentity` |
+| `ObservabilityadminTelemetryRuleResourceType` | `awsCloudfrontDistribution` | `awsCloudFrontDistribution` |
+| `ObservabilityadminTelemetryRuleResourceType` | `awsCloudtrail` | `awsCloudTrail` |
+| `ObservabilityadminTelemetryRuleResourceType` | `awsCloudwatchOtelenrichment` | `awsCloudWatchOtelEnrichment` |
+| `ObservabilityadminTelemetryRuleResourceType` | `awsElasticloadbalancingv2Loadbalancer` | `awsElasticLoadBalancingV2LoadBalancer` |
+| `ObservabilityadminTelemetryRuleResourceType` | `awsRoute53resolverResolverendpoint` | `awsRoute53resolverResolverEndpoint` |
+| `ObservabilityadminTelemetryRuleResourceType` | `awsSecurityhubHub` | `awsSecurityHubHub` |
+| `ObservabilityadminTelemetryRuleResourceType` | `awsSecurityhubHubv2` | `awsSecurityHubHubV2` |
+| `ObservabilityadminTelemetryRuleResourceType` | `awsWafv2Webacl` | `awsWafv2WebAcl` |
+| `ObservabilityadminTelemetryRuleResourceType` | `awsXrayTransactionsearchconfig` | `awsXrayTransactionSearchConfig` |
+| `OpensearchApplicationKey` | `opensearchdashboardsDashboardadminGroups` | `opensearchDashboardsDashboardAdminGroups` |
+| `OpensearchApplicationKey` | `opensearchdashboardsDashboardadminUsers` | `opensearchDashboardsDashboardAdminUsers` |
+| `OpensearchDomainDeploymentStrategy` | `capacityoptimized` | `capacityOptimized` |
+| `OpensearchDomainRolesKey` | `groupid` | `groupId` |
+| `OpensearchDomainRolesKey` | `groupname` | `groupName` |
+| `OpensearchDomainSubjectKey` | `userid` | `userId` |
+| `OpensearchDomainSubjectKey` | `username` | `userName` |
+| `OpensearchserverlessSecurityConfigGroupAttribute` | `groupid` | `groupId` |
+| `OpensearchserverlessSecurityConfigGroupAttribute` | `groupname` | `groupName` |
+| `OpensearchserverlessSecurityConfigUserAttribute` | `userid` | `userId` |
+| `OpensearchserverlessSecurityConfigUserAttribute` | `username` | `userName` |
+| `PipesPipeContainerOverrideType` | `inferenceaccelerator` | `inferenceAccelerator` |
+| `PipesPipePlacementConstraintType` | `distinctinstance` | `distinctInstance` |
+| `PipesPipePlacementConstraintType` | `memberof` | `memberOf` |
+| `RdsClusterTimeoutAction` | `forceapplycapacitychange` | `forceApplyCapacityChange` |
+| `RdsClusterTimeoutAction` | `rollbackcapacitychange` | `rollbackCapacityChange` |
+| `ResiliencehubResiliencyPolicyDataLocationConstraint` | `anylocation` | `anyLocation` |
+| `ResiliencehubResiliencyPolicyDataLocationConstraint` | `samecontinent` | `sameContinent` |
+| `ResiliencehubResiliencyPolicyDataLocationConstraint` | `samecountry` | `sameCountry` |
+| `ResiliencehubResiliencyPolicyTier` | `coreservices` | `coreServices` |
+| `ResiliencehubResiliencyPolicyTier` | `missioncritical` | `missionCritical` |
+| `ResiliencehubResiliencyPolicyTier` | `noncritical` | `nonCritical` |
+| `ResiliencehubResiliencyPolicyTier` | `notapplicable` | `notApplicable` |
+| `Route53HealthCheckInsufficientDataHealthStatus` | `lastknownstatus` | `lastKnownStatus` |
+| `Route53ResolverEndpointProtocols` | `doh` | `doH` |
+| `Route53ResolverEndpointProtocols` | `dohFips` | `doHFips` |
+| `Route53ResolverRuleProtocol` | `doh` | `doH` |
+| `Route53ResolverRuleProtocol` | `dohFips` | `doHFips` |
+| `RumMetricsDestination` | `cloudwatch` | `cloudWatch` |
+| `S3BucketAclType` | `amazoncustomerbyemail` | `amazonCustomerByEmail` |
+| `S3BucketAclType` | `canonicaluser` | `canonicalUser` |
+| `S3BucketInventoryOptionalFields` | `bucketkeystatus` | `bucketKeyStatus` |
+| `S3BucketInventoryOptionalFields` | `checksumalgorithm` | `checksumAlgorithm` |
+| `S3BucketInventoryOptionalFields` | `encryptionstatus` | `encryptionStatus` |
+| `S3BucketInventoryOptionalFields` | `intelligenttieringaccesstier` | `intelligentTieringAccessTier` |
+| `S3BucketInventoryOptionalFields` | `intelligenttieringreferencedate` | `intelligentTieringReferenceDate` |
+| `S3BucketInventoryOptionalFields` | `ismultipartuploaded` | `isMultipartUploaded` |
+| `S3BucketInventoryOptionalFields` | `lastmodifieddate` | `lastModifiedDate` |
+| `S3BucketInventoryOptionalFields` | `lifecycleexpirationdate` | `lifecycleExpirationDate` |
+| `S3BucketInventoryOptionalFields` | `objectaccesscontrollist` | `objectAccessControlList` |
+| `S3BucketInventoryOptionalFields` | `objectlockeventholdduration` | `objectLockEventHoldDuration` |
+| `S3BucketInventoryOptionalFields` | `objectlockeventholdstatus` | `objectLockEventHoldStatus` |
+| `S3BucketInventoryOptionalFields` | `objectlocklegalholdstatus` | `objectLockLegalHoldStatus` |
+| `S3BucketInventoryOptionalFields` | `objectlockmode` | `objectLockMode` |
+| `S3BucketInventoryOptionalFields` | `objectlockretainuntildate` | `objectLockRetainUntilDate` |
+| `S3BucketInventoryOptionalFields` | `objectowner` | `objectOwner` |
+| `S3BucketInventoryOptionalFields` | `replicationstatus` | `replicationStatus` |
+| `S3BucketInventoryOptionalFields` | `storageclass` | `storageClass` |
+| `S3BucketLoggingPartitionDateSource` | `deliverytime` | `deliveryTime` |
+| `S3BucketLoggingPartitionDateSource` | `eventtime` | `eventTime` |
+| `S3BucketLoggingType` | `amazoncustomerbyemail` | `amazonCustomerByEmail` |
+| `S3BucketLoggingType` | `canonicaluser` | `canonicalUser` |
+| `S3BucketOwnershipControlsObjectOwnership` | `bucketownerenforced` | `bucketOwnerEnforced` |
+| `S3BucketOwnershipControlsObjectOwnership` | `bucketownerpreferred` | `bucketOwnerPreferred` |
+| `S3BucketOwnershipControlsObjectOwnership` | `objectwriter` | `objectWriter` |
+| `S3BucketRequestPayer` | `bucketowner` | `bucketOwner` |
+| `S3BucketRequestPaymentConfigurationPayer` | `bucketowner` | `bucketOwner` |
+| `S3BucketType` | `canonicaluser` | `canonicalUser` |
+| `S3ObjectCopyType` | `amazoncustomerbyemail` | `amazonCustomerByEmail` |
+| `S3ObjectCopyType` | `canonicaluser` | `canonicalUser` |
+| `S3controlDirectoryBucketAccessPointScopePermissions` | `abortmultipartupload` | `abortMultipartUpload` |
+| `S3controlDirectoryBucketAccessPointScopePermissions` | `deleteobject` | `deleteObject` |
+| `S3controlDirectoryBucketAccessPointScopePermissions` | `getobject` | `getObject` |
+| `S3controlDirectoryBucketAccessPointScopePermissions` | `getobjectattributes` | `getObjectAttributes` |
+| `S3controlDirectoryBucketAccessPointScopePermissions` | `listbucket` | `listBucket` |
+| `S3controlDirectoryBucketAccessPointScopePermissions` | `listbucketmultipartuploads` | `listBucketMultipartUploads` |
+| `S3controlDirectoryBucketAccessPointScopePermissions` | `listmultipartuploadparts` | `listMultipartUploadParts` |
+| `S3controlDirectoryBucketAccessPointScopePermissions` | `putobject` | `putObject` |
+| `S3controlObjectLambdaAccessPointActions` | `getobject` | `getObject` |
+| `S3controlObjectLambdaAccessPointActions` | `headobject` | `headObject` |
+| `S3controlObjectLambdaAccessPointActions` | `listobjects` | `listObjects` |
+| `S3controlObjectLambdaAccessPointActions` | `listobjectsv2` | `listObjectsV2` |
+| `S3controlObjectLambdaAccessPointAllowedFeatures` | `getobjectPartnumber` | `getObjectPartNumber` |
+| `S3controlObjectLambdaAccessPointAllowedFeatures` | `getobjectRange` | `getObjectRange` |
+| `S3controlObjectLambdaAccessPointAllowedFeatures` | `headobjectPartnumber` | `headObjectPartNumber` |
+| `S3controlObjectLambdaAccessPointAllowedFeatures` | `headobjectRange` | `headObjectRange` |
+| `S3outpostsEndpointAccessType` | `customerownedip` | `customerOwnedIp` |
+| `SagemakerAlgorithmBatchStrategy` | `multirecord` | `multiRecord` |
+| `SagemakerAlgorithmBatchStrategy` | `singlerecord` | `singleRecord` |
+| `SagemakerAlgorithmDataSourceS3DataType` | `augmentedmanifestfile` | `augmentedManifestFile` |
+| `SagemakerAlgorithmDataSourceS3DataType` | `manifestfile` | `manifestFile` |
+| `SagemakerAlgorithmFileSystemType` | `fsxlustre` | `fsxLustre` |
+| `SagemakerAlgorithmInputMode` | `fastfile` | `fastFile` |
+| `SagemakerAlgorithmRecordWrapperType` | `recordio` | `recordIo` |
+| `SagemakerAlgorithmS3DataDistributionType` | `fullyreplicated` | `fullyReplicated` |
+| `SagemakerAlgorithmS3DataDistributionType` | `shardedbys3key` | `shardedByS3key` |
+| `SagemakerAlgorithmSplitType` | `recordio` | `recordIo` |
+| `SagemakerAlgorithmSupportedHyperParametersType` | `freetext` | `freeText` |
+| `SagemakerAlgorithmSupportedInputModes` | `fastfile` | `fastFile` |
+| `SagemakerAlgorithmTrainingInputMode` | `fastfile` | `fastFile` |
+| `SagemakerAppType` | `codeeditor` | `codeEditor` |
+| `SagemakerAppType` | `detailedprofiler` | `detailedProfiler` |
+| `SagemakerAppType` | `jupyterlab` | `jupyterLab` |
+| `SagemakerAppType` | `jupyterserver` | `jupyterServer` |
+| `SagemakerAppType` | `kernelgateway` | `kernelGateway` |
+| `SagemakerAppType` | `rsessiongateway` | `rsessionGateway` |
+| `SagemakerAppType` | `rstudioserverpro` | `rstudioServerPro` |
+| `SagemakerAppType` | `tensorboard` | `tensorBoard` |
+| `SagemakerDataQualityJobDefinitionS3DataDistributionType` | `fullyreplicated` | `fullyReplicated` |
+| `SagemakerDataQualityJobDefinitionS3DataDistributionType` | `shardedbys3key` | `shardedByS3key` |
+| `SagemakerDataQualityJobDefinitionS3UploadMode` | `endofjob` | `endOfJob` |
+| `SagemakerDomainAppNetworkAccessType` | `publicinternetonly` | `publicInternetOnly` |
+| `SagemakerDomainAppNetworkAccessType` | `vpconly` | `vpcOnly` |
+| `SagemakerDomainAutoMountHomeEfs` | `defaultasdomain` | `defaultAsDomain` |
+| `SagemakerDomainDataSourceName` | `salesforcegenie` | `salesforceGenie` |
+| `SagemakerDomainHiddenAppTypes` | `codeeditor` | `codeEditor` |
+| `SagemakerDomainHiddenAppTypes` | `detailedprofiler` | `detailedProfiler` |
+| `SagemakerDomainHiddenAppTypes` | `jupyterlab` | `jupyterLab` |
+| `SagemakerDomainHiddenAppTypes` | `jupyterserver` | `jupyterServer` |
+| `SagemakerDomainHiddenAppTypes` | `kernelgateway` | `kernelGateway` |
+| `SagemakerDomainHiddenAppTypes` | `rsessiongateway` | `rsessionGateway` |
+| `SagemakerDomainHiddenAppTypes` | `rstudioserverpro` | `rstudioServerPro` |
+| `SagemakerDomainHiddenAppTypes` | `tensorboard` | `tensorBoard` |
+| `SagemakerDomainHiddenMlTools` | `automl` | `autoMl` |
+| `SagemakerDomainHiddenMlTools` | `datawrangler` | `dataWrangler` |
+| `SagemakerDomainHiddenMlTools` | `deepchecksllmevaluation` | `deepchecksLlmevaluation` |
+| `SagemakerDomainHiddenMlTools` | `emrclusters` | `emrClusters` |
+| `SagemakerDomainHiddenMlTools` | `featurestore` | `featureStore` |
+| `SagemakerDomainHiddenMlTools` | `hyperpodclusters` | `hyperPodClusters` |
+| `SagemakerDomainHiddenMlTools` | `inferenceoptimization` | `inferenceOptimization` |
+| `SagemakerDomainHiddenMlTools` | `inferencerecommender` | `inferenceRecommender` |
+| `SagemakerDomainHiddenMlTools` | `jumpstart` | `jumpStart` |
+| `SagemakerDomainHiddenMlTools` | `lakeraguard` | `lakeraGuard` |
+| `SagemakerDomainHiddenMlTools` | `modelevaluation` | `modelEvaluation` |
+| `SagemakerDomainHiddenMlTools` | `performanceevaluation` | `performanceEvaluation` |
+| `SagemakerDomainHiddenMlTools` | `runninginstances` | `runningInstances` |
+| `SagemakerEndpointConfigurationCaptureMode` | `inputandoutput` | `inputAndOutput` |
+| `SagemakerFeatureGroupStorageType` | `inmemory` | `inMemory` |
+| `SagemakerFeatureGroupThroughputMode` | `ondemand` | `onDemand` |
+| `SagemakerFlowDefinitionAwsManagedHumanLoopRequestSource` | `awsRekognitionDetectmoderationlabelsImageV3` | `awsRekognitionDetectModerationLabelsImageV3` |
+| `SagemakerFlowDefinitionAwsManagedHumanLoopRequestSource` | `awsTextractAnalyzedocumentFormsV1` | `awsTextractAnalyzeDocumentFormsV1` |
+| `SagemakerHyperParameterTuningJobFileSystemType` | `fsxlustre` | `fsxLustre` |
+| `SagemakerHyperParameterTuningJobInputMode` | `fastfile` | `fastFile` |
+| `SagemakerHyperParameterTuningJobRecordWrapperType` | `recordio` | `recordIo` |
+| `SagemakerHyperParameterTuningJobS3DataDistributionType` | `fullyreplicated` | `fullyReplicated` |
+| `SagemakerHyperParameterTuningJobS3DataDistributionType` | `shardedbys3key` | `shardedByS3key` |
+| `SagemakerHyperParameterTuningJobS3DataType` | `augmentedmanifestfile` | `augmentedManifestFile` |
+| `SagemakerHyperParameterTuningJobS3DataType` | `manifestfile` | `manifestFile` |
+| `SagemakerHyperParameterTuningJobScalingType` | `reverselogarithmic` | `reverseLogarithmic` |
+| `SagemakerHyperParameterTuningJobTrainingInputMode` | `fastfile` | `fastFile` |
+| `SagemakerHyperParameterTuningJobWarmStartType` | `identicaldataandalgorithm` | `identicalDataAndAlgorithm` |
+| `SagemakerHyperParameterTuningJobWarmStartType` | `transferlearning` | `transferLearning` |
+| `SagemakerLabelingJobContentClassifiers` | `freeofadultcontent` | `freeOfAdultContent` |
+| `SagemakerLabelingJobContentClassifiers` | `freeofpersonallyidentifiableinformation` | `freeOfPersonallyIdentifiableInformation` |
+| `SagemakerMlflowAppModelRegistrationMode` | `automodelregistrationdisabled` | `autoModelRegistrationDisabled` |
+| `SagemakerMlflowAppModelRegistrationMode` | `automodelregistrationenabled` | `autoModelRegistrationEnabled` |
+| `SagemakerModelCardStatus` | `pendingreview` | `pendingReview` |
+| `SagemakerModelContainerMode` | `multimodel` | `multiModel` |
+| `SagemakerModelContainerMode` | `singlemodel` | `singleModel` |
+| `SagemakerMonitoringScheduleMonitoringType` | `dataquality` | `dataQuality` |
+| `SagemakerMonitoringScheduleMonitoringType` | `modelbias` | `modelBias` |
+| `SagemakerMonitoringScheduleMonitoringType` | `modelexplainability` | `modelExplainability` |
+| `SagemakerMonitoringScheduleMonitoringType` | `modelquality` | `modelQuality` |
+| `SagemakerMonitoringScheduleS3DataDistributionType` | `fullyreplicated` | `fullyReplicated` |
+| `SagemakerMonitoringScheduleS3DataDistributionType` | `shardedbys3key` | `shardedByS3key` |
+| `SagemakerMonitoringScheduleS3UploadMode` | `endofjob` | `endOfJob` |
+| `SagemakerSpaceAppType` | `codeeditor` | `codeEditor` |
+| `SagemakerSpaceAppType` | `detailedprofiler` | `detailedProfiler` |
+| `SagemakerSpaceAppType` | `jupyterlab` | `jupyterLab` |
+| `SagemakerSpaceAppType` | `jupyterserver` | `jupyterServer` |
+| `SagemakerSpaceAppType` | `kernelgateway` | `kernelGateway` |
+| `SagemakerSpaceAppType` | `rsessiongateway` | `rsessionGateway` |
+| `SagemakerSpaceAppType` | `rstudioserverpro` | `rstudioServerPro` |
+| `SagemakerSpaceAppType` | `tensorboard` | `tensorBoard` |
+| `SagemakerStudioLifecycleConfigAppType` | `codeeditor` | `codeEditor` |
+| `SagemakerStudioLifecycleConfigAppType` | `jupyterlab` | `jupyterLab` |
+| `SagemakerStudioLifecycleConfigAppType` | `jupyterserver` | `jupyterServer` |
+| `SagemakerStudioLifecycleConfigAppType` | `kernelgateway` | `kernelGateway` |
+| `SagemakerTrainingJobEvaluationType` | `benchmarkevaluation` | `benchmarkEvaluation` |
+| `SagemakerTrainingJobEvaluationType` | `customscorerevaluation` | `customScorerEvaluation` |
+| `SagemakerTrainingJobFileSystemType` | `fsxlustre` | `fsxLustre` |
+| `SagemakerTrainingJobInputMode` | `fastfile` | `fastFile` |
+| `SagemakerTrainingJobRecordWrapperType` | `recordio` | `recordIo` |
+| `SagemakerTrainingJobS3DataDistributionType` | `fullyreplicated` | `fullyReplicated` |
+| `SagemakerTrainingJobS3DataDistributionType` | `shardedbys3key` | `shardedByS3key` |
+| `SagemakerTrainingJobS3DataType` | `augmentedmanifestfile` | `augmentedManifestFile` |
+| `SagemakerTrainingJobS3DataType` | `manifestfile` | `manifestFile` |
+| `SagemakerTrainingJobTrainingInputMode` | `fastfile` | `fastFile` |
+| `SagemakerTrainingJobType` | `finetuning` | `fineTuning` |
+| `SagemakerUserProfileAutoMountHomeEfs` | `defaultasdomain` | `defaultAsDomain` |
+| `SagemakerUserProfileDataSourceName` | `salesforcegenie` | `salesforceGenie` |
+| `SagemakerUserProfileHiddenAppTypes` | `codeeditor` | `codeEditor` |
+| `SagemakerUserProfileHiddenAppTypes` | `detailedprofiler` | `detailedProfiler` |
+| `SagemakerUserProfileHiddenAppTypes` | `jupyterlab` | `jupyterLab` |
+| `SagemakerUserProfileHiddenAppTypes` | `jupyterserver` | `jupyterServer` |
+| `SagemakerUserProfileHiddenAppTypes` | `kernelgateway` | `kernelGateway` |
+| `SagemakerUserProfileHiddenAppTypes` | `rsessiongateway` | `rsessionGateway` |
+| `SagemakerUserProfileHiddenAppTypes` | `rstudioserverpro` | `rstudioServerPro` |
+| `SagemakerUserProfileHiddenAppTypes` | `tensorboard` | `tensorBoard` |
+| `SagemakerUserProfileHiddenMlTools` | `automl` | `autoMl` |
+| `SagemakerUserProfileHiddenMlTools` | `datawrangler` | `dataWrangler` |
+| `SagemakerUserProfileHiddenMlTools` | `deepchecksllmevaluation` | `deepchecksLlmevaluation` |
+| `SagemakerUserProfileHiddenMlTools` | `emrclusters` | `emrClusters` |
+| `SagemakerUserProfileHiddenMlTools` | `featurestore` | `featureStore` |
+| `SagemakerUserProfileHiddenMlTools` | `hyperpodclusters` | `hyperPodClusters` |
+| `SagemakerUserProfileHiddenMlTools` | `inferenceoptimization` | `inferenceOptimization` |
+| `SagemakerUserProfileHiddenMlTools` | `inferencerecommender` | `inferenceRecommender` |
+| `SagemakerUserProfileHiddenMlTools` | `jumpstart` | `jumpStart` |
+| `SagemakerUserProfileHiddenMlTools` | `lakeraguard` | `lakeraGuard` |
+| `SagemakerUserProfileHiddenMlTools` | `modelevaluation` | `modelEvaluation` |
+| `SagemakerUserProfileHiddenMlTools` | `performanceevaluation` | `performanceEvaluation` |
+| `SagemakerUserProfileHiddenMlTools` | `runninginstances` | `runningInstances` |
+| `SchedulerSchedulePlacementConstraintsType` | `distinctinstance` | `distinctInstance` |
+| `SchedulerSchedulePlacementConstraintsType` | `memberof` | `memberOf` |
+| `SchemasSchemaType` | `jsonschemadraft4` | `jsonschemaDraft4` |
+| `SchemasSchemaType` | `openapi3` | `openApi3` |
+| `ServicequotasAutoManagementOptInType` | `notifyandadjust` | `notifyAndAdjust` |
+| `ServicequotasAutoManagementOptInType` | `notifyonly` | `notifyOnly` |
+| `SesDomainMailFromBehaviorOnMxFailure` | `rejectmessage` | `rejectMessage` |
+| `SesDomainMailFromBehaviorOnMxFailure` | `usedefaultvalue` | `useDefaultValue` |
+| `SesEventDestinationMatchingTypes` | `renderingfailure` | `renderingFailure` |
+| `SesEventDestinationValueSource` | `emailheader` | `emailHeader` |
+| `SesEventDestinationValueSource` | `linktag` | `linkTag` |
+| `SesEventDestinationValueSource` | `messagetag` | `messageTag` |
+| `SesReceiptRuleInvocationType` | `requestresponse` | `requestResponse` |
+| `SesReceiptRuleScope` | `ruleset` | `ruleSet` |
+| `SignerSigningProfilePermissionAction` | `signerGetsigningprofile` | `signerGetSigningProfile` |
+| `SignerSigningProfilePermissionAction` | `signerRevokesignature` | `signerRevokeSignature` |
+| `SignerSigningProfilePermissionAction` | `signerSignpayload` | `signerSignPayload` |
+| `SignerSigningProfilePermissionAction` | `signerStartsigningjob` | `signerStartSigningJob` |
+| `SignerSigningProfilePlatformId` | `amazonfreertosDefault` | `amazonFreeRtosDefault` |
+| `SignerSigningProfilePlatformId` | `amazonfreertosTiCc3220sf` | `amazonFreeRtosTiCc3220sf` |
+| `SignerSigningProfilePlatformId` | `awsiotdevicemanagementSha256Ecdsa` | `awsioTdeviceManagementSha256Ecdsa` |
+| `SpotFleetRequestAllocationStrategy` | `capacityoptimized` | `capacityOptimized` |
+| `SpotFleetRequestAllocationStrategy` | `capacityoptimizedprioritized` | `capacityOptimizedPrioritized` |
+| `SpotFleetRequestAllocationStrategy` | `lowestprice` | `lowestPrice` |
+| `SpotFleetRequestAllocationStrategy` | `pricecapacityoptimized` | `priceCapacityOptimized` |
+| `SpotFleetRequestExcessCapacityTerminationPolicy` | `notermination` | `noTermination` |
+| `SpotFleetRequestOnDemandAllocationStrategy` | `lowestprice` | `lowestPrice` |
+| `SsmDocumentKey` | `attachmentreference` | `attachmentReference` |
+| `SsmDocumentKey` | `s3fileurl` | `s3fileUrl` |
+| `SsmDocumentKey` | `sourceurl` | `sourceUrl` |
+| `SsmDocumentType` | `applicationconfiguration` | `applicationConfiguration` |
+| `SsmDocumentType` | `applicationconfigurationschema` | `applicationConfigurationSchema` |
+| `SsmDocumentType` | `autoapprovalpolicy` | `autoApprovalPolicy` |
+| `SsmDocumentType` | `automationChangetemplate` | `automationChangeTemplate` |
+| `SsmDocumentType` | `changecalendar` | `changeCalendar` |
+| `SsmDocumentType` | `cloudformation` | `cloudFormation` |
+| `SsmDocumentType` | `conformancepacktemplate` | `conformancePackTemplate` |
+| `SsmDocumentType` | `deploymentstrategy` | `deploymentStrategy` |
+| `SsmDocumentType` | `manualapprovalpolicy` | `manualApprovalPolicy` |
+| `SsmDocumentType` | `problemanalysis` | `problemAnalysis` |
+| `SsmDocumentType` | `problemanalysistemplate` | `problemAnalysisTemplate` |
+| `SsmDocumentType` | `quicksetup` | `quickSetup` |
+| `SsmMaintenanceWindowTaskNotificationEvents` | `inprogress` | `inProgress` |
+| `SsmMaintenanceWindowTaskNotificationEvents` | `timedout` | `timedOut` |
+| `SsmParameterType` | `securestring` | `secureString` |
+| `SsmParameterType` | `stringlist` | `stringList` |
+| `SsmResourceDataSyncFormat` | `jsonserde` | `jsonSerDe` |
+| `StoragegatewayGatewaySmbSecurityStrategy` | `clientspecified` | `clientSpecified` |
+| `StoragegatewayGatewaySmbSecurityStrategy` | `mandatoryencryption` | `mandatoryEncryption` |
+| `StoragegatewayGatewaySmbSecurityStrategy` | `mandatoryencryptionnoaes128` | `mandatoryEncryptionNoAes128` |
+| `StoragegatewayGatewaySmbSecurityStrategy` | `mandatorysigning` | `mandatorySigning` |
+| `StoragegatewayNfsFileShareSquash` | `allsquash` | `allSquash` |
+| `StoragegatewayNfsFileShareSquash` | `nosquash` | `noSquash` |
+| `StoragegatewayNfsFileShareSquash` | `rootsquash` | `rootSquash` |
+| `StoragegatewaySmbFileShareAuthentication` | `activedirectory` | `activeDirectory` |
+| `StoragegatewaySmbFileShareAuthentication` | `guestaccess` | `guestAccess` |
+| `StoragegatewaySmbFileShareCaseSensitivity` | `casesensitive` | `caseSensitive` |
+| `StoragegatewaySmbFileShareCaseSensitivity` | `clientspecified` | `clientSpecified` |
+| `TimestreaminfluxdbDbClusterDbStorageType` | `influxioincludedt1` | `influxIoincludedT1` |
+| `TimestreaminfluxdbDbClusterDbStorageType` | `influxioincludedt2` | `influxIoincludedT2` |
+| `TimestreaminfluxdbDbClusterDbStorageType` | `influxioincludedt3` | `influxIoincludedT3` |
+| `TimestreaminfluxdbDbInstanceDbStorageType` | `influxioincludedt1` | `influxIoincludedT1` |
+| `TimestreaminfluxdbDbInstanceDbStorageType` | `influxioincludedt2` | `influxIoincludedT2` |
+| `TimestreaminfluxdbDbInstanceDbStorageType` | `influxioincludedt3` | `influxIoincludedT3` |
+| `TranscribeLanguageModelBaseModelName` | `narrowband` | `narrowBand` |
+| `TranscribeLanguageModelBaseModelName` | `wideband` | `wideBand` |
+| `TransferServerSecurityPolicyName` | `transfersecuritypolicy201811` | `transferSecurityPolicy201811` |
+| `TransferServerSecurityPolicyName` | `transfersecuritypolicy202006` | `transferSecurityPolicy202006` |
+| `TransferServerSecurityPolicyName` | `transfersecuritypolicy202203` | `transferSecurityPolicy202203` |
+| `TransferServerSecurityPolicyName` | `transfersecuritypolicy202305` | `transferSecurityPolicy202305` |
+| `TransferServerSecurityPolicyName` | `transfersecuritypolicy202401` | `transferSecurityPolicy202401` |
+| `TransferServerSecurityPolicyName` | `transfersecuritypolicy202503` | `transferSecurityPolicy202503` |
+| `TransferServerSecurityPolicyName` | `transfersecuritypolicyAs2restricted202507` | `transferSecurityPolicyAs2restricted202507` |
+| `TransferServerSecurityPolicyName` | `transfersecuritypolicyFips202006` | `transferSecurityPolicyFips202006` |
+| `TransferServerSecurityPolicyName` | `transfersecuritypolicyFips202305` | `transferSecurityPolicyFips202305` |
+| `TransferServerSecurityPolicyName` | `transfersecuritypolicyFips202401` | `transferSecurityPolicyFips202401` |
+| `TransferServerSecurityPolicyName` | `transfersecuritypolicyFips202405` | `transferSecurityPolicyFips202405` |
+| `TransferServerSecurityPolicyName` | `transfersecuritypolicyFips202503` | `transferSecurityPolicyFips202503` |
+| `TransferServerSecurityPolicyName` | `transfersecuritypolicyPqSshExperimental202304` | `transferSecurityPolicyPqSshExperimental202304` |
+| `TransferServerSecurityPolicyName` | `transfersecuritypolicyPqSshFipsExperimental202304` | `transferSecurityPolicyPqSshFipsExperimental202304` |
+| `TransferServerSecurityPolicyName` | `transfersecuritypolicyRestricted201811` | `transferSecurityPolicyRestricted201811` |
+| `TransferServerSecurityPolicyName` | `transfersecuritypolicyRestricted202006` | `transferSecurityPolicyRestricted202006` |
+| `TransferServerSecurityPolicyName` | `transfersecuritypolicyRestricted202406` | `transferSecurityPolicyRestricted202406` |
+| `TransferServerSecurityPolicyName` | `transfersecuritypolicySshauditcompliant202502` | `transferSecurityPolicySshAuditCompliant202502` |
+| `VpcEndpointType` | `gatewayloadbalancer` | `gatewayLoadBalancer` |
+| `VpcEndpointType` | `servicenetwork` | `serviceNetwork` |
+| `VpnConnectionOutsideIpAddressType` | `privateipv4` | `privateIpv4` |
+| `VpnConnectionOutsideIpAddressType` | `publicipv4` | `publicIpv4` |
+| `VpnConnectionPresharedKeyStorage` | `secretsmanager` | `secretsManager` |
+| `WafRateBasedRuleType` | `bytematch` | `byteMatch` |
+| `WafRateBasedRuleType` | `geomatch` | `geoMatch` |
+| `WafRateBasedRuleType` | `regexmatch` | `regexMatch` |
+| `WafRateBasedRuleType` | `sizeconstraint` | `sizeConstraint` |
+| `WafRateBasedRuleType` | `sqlinjectionmatch` | `sqlInjectionMatch` |
+| `WafRateBasedRuleType` | `xssmatch` | `xssMatch` |
+| `WafRuleType` | `bytematch` | `byteMatch` |
+| `WafRuleType` | `geomatch` | `geoMatch` |
+| `WafRuleType` | `regexmatch` | `regexMatch` |
+| `WafRuleType` | `sizeconstraint` | `sizeConstraint` |
+| `WafRuleType` | `sqlinjectionmatch` | `sqlInjectionMatch` |
+| `WafRuleType` | `xssmatch` | `xssMatch` |
+| `WafregionalRateBasedRuleType` | `bytematch` | `byteMatch` |
+| `WafregionalRateBasedRuleType` | `geomatch` | `geoMatch` |
+| `WafregionalRateBasedRuleType` | `regexmatch` | `regexMatch` |
+| `WafregionalRateBasedRuleType` | `sizeconstraint` | `sizeConstraint` |
+| `WafregionalRateBasedRuleType` | `sqlinjectionmatch` | `sqlInjectionMatch` |
+| `WafregionalRateBasedRuleType` | `xssmatch` | `xssMatch` |
+| `WafregionalRuleType` | `bytematch` | `byteMatch` |
+| `WafregionalRuleType` | `geomatch` | `geoMatch` |
+| `WafregionalRuleType` | `regexmatch` | `regexMatch` |
+| `WafregionalRuleType` | `sizeconstraint` | `sizeConstraint` |
+| `WafregionalRuleType` | `sqlinjectionmatch` | `sqlInjectionMatch` |
+| `WafregionalRuleType` | `xssmatch` | `xssMatch` |
+| `WorkspaceswebDataProtectionSettingsRedactionPlaceHolderType` | `customtext` | `customText` |
+| `WorkspaceswebIdentityProviderType` | `loginwithamazon` | `loginWithAmazon` |
+| `WorkspaceswebIdentityProviderType` | `signinwithapple` | `signInWithApple` |
+| `WorkspaceswebSessionLoggerFolderStructure` | `nestedbydate` | `nestedByDate` |
+| `WorkspaceswebSessionLoggerInclude` | `contentcopyfromwebsite` | `contentCopyFromWebsite` |
+| `WorkspaceswebSessionLoggerInclude` | `contentpastetowebsite` | `contentPasteToWebsite` |
+| `WorkspaceswebSessionLoggerInclude` | `contenttransferfromlocaltoremoteclipboard` | `contentTransferFromLocalToRemoteClipboard` |
+| `WorkspaceswebSessionLoggerInclude` | `filedownloadfromsecurebrowsertoremotedisk` | `fileDownloadFromSecureBrowserToRemoteDisk` |
+| `WorkspaceswebSessionLoggerInclude` | `filetransferfromlocaltoremotedisk` | `fileTransferFromLocalToRemoteDisk` |
+| `WorkspaceswebSessionLoggerInclude` | `filetransferfromremotetolocaldisk` | `fileTransferFromRemoteToLocalDisk` |
+| `WorkspaceswebSessionLoggerInclude` | `fileuploadfromremotedisktosecurebrowser` | `fileUploadFromRemoteDiskToSecureBrowser` |
+| `WorkspaceswebSessionLoggerInclude` | `printjobsubmit` | `printJobSubmit` |
+| `WorkspaceswebSessionLoggerInclude` | `sessionconnect` | `sessionConnect` |
+| `WorkspaceswebSessionLoggerInclude` | `sessiondisconnect` | `sessionDisconnect` |
+| `WorkspaceswebSessionLoggerInclude` | `sessionend` | `sessionEnd` |
+| `WorkspaceswebSessionLoggerInclude` | `sessionstart` | `sessionStart` |
+| `WorkspaceswebSessionLoggerInclude` | `tabclose` | `tabClose` |
+| `WorkspaceswebSessionLoggerInclude` | `tabopen` | `tabOpen` |
+| `WorkspaceswebSessionLoggerInclude` | `urlblockbycontentfilter` | `urlBlockByContentFilter` |
+| `WorkspaceswebSessionLoggerInclude` | `urlload` | `urlLoad` |
+| `WorkspaceswebSessionLoggerInclude` | `websiteinteract` | `websiteInteract` |
+| `WorkspaceswebUserSettingsHiddenToolbarItems` | `dualmonitor` | `dualMonitor` |
+| `WorkspaceswebUserSettingsHiddenToolbarItems` | `fullscreen` | `fullScreen` |
+| `XrayTraceSegmentDestination` | `cloudwatchlogs` | `cloudWatchLogs` |
 
 #### `terradart_azure`
 
-- `terradart_azure/api_management.dart`:
-  `ApiManagementApiOpenidAuthentication.bearerTokenSendingMethods`,
-  `AzurermApiManagementApi.protocols`,
-  `AzurermApiManagementAuthorizationServer.authorizationMethods`,
-  `AzurermApiManagementAuthorizationServer.bearerTokenSendingMethods`,
-  `AzurermApiManagementAuthorizationServer.clientAuthenticationMethod`,
-  `AzurermApiManagementAuthorizationServer.grantTypes`.
-- `terradart_azure/application_insights.dart`:
-  `AzurermApplicationInsightsApiKey.readPermissions`,
-  `AzurermApplicationInsightsApiKey.writePermissions`.
-- `terradart_azure/automanage.dart`:
-  `AutomanageConfigurationSchedulePolicy.scheduleRunDays`.
-- `terradart_azure/automation.dart`:
-  `AutomationScheduleWeekDaysChoice.weekDays`.
-- `terradart_azure/backup.dart`:
-  `BackupPolicyFileShareRetentionMonthly.weeks`,
-  `BackupPolicyFileShareRetentionYearly.weeks`,
-  `BackupPolicyVmRetentionMonthly.weeks`,
-  `BackupPolicyVmRetentionYearly.weeks`,
-  `BackupPolicyVmWorkloadRetentionMonthly.weeks`,
-  `BackupPolicyVmWorkloadRetentionYearly.weeks`.
-- `terradart_azure/batch.dart`:
-  `AzurermBatchAccount.allowedAuthenticationModes`.
-- `terradart_azure/cdn.dart`: `AzurermCdnFrontdoorRoute.supportedProtocols`,
-  `CdnFrontdoorBatchRuleSetDeviceType.values`,
-  `CdnFrontdoorBatchRuleSetHostName.transforms`,
-  `CdnFrontdoorBatchRuleSetHttpVersion.values`,
-  `CdnFrontdoorBatchRuleSetPostArgument.transforms`,
-  `CdnFrontdoorBatchRuleSetQueryString.transforms`,
-  `CdnFrontdoorBatchRuleSetRequestBody.transforms`,
-  `CdnFrontdoorBatchRuleSetRequestCookies.transforms`,
-  `CdnFrontdoorBatchRuleSetRequestFileExtension.transforms`,
-  `CdnFrontdoorBatchRuleSetRequestFilename.transforms`,
-  `CdnFrontdoorBatchRuleSetRequestHeader.transforms`,
-  `CdnFrontdoorBatchRuleSetRequestMethod.values`,
-  `CdnFrontdoorBatchRuleSetRequestPath.transforms`,
-  `CdnFrontdoorBatchRuleSetRequestScheme.values`,
-  `CdnFrontdoorBatchRuleSetRequestUrl.transforms`,
-  `CdnFrontdoorBatchRuleSetServerPort.values`,
-  `CdnFrontdoorBatchRuleSetSslProtocol.values`,
-  `CdnFrontdoorCustomDomainCustomCiphers.tls12`,
-  `CdnFrontdoorCustomDomainCustomCiphers.tls13`,
-  `CdnFrontdoorFirewallPolicyMatchCondition.transforms`,
-  `CdnFrontdoorRouteCache.contentTypesToCompress`,
-  `CdnFrontdoorRuleDeviceType.values`, `CdnFrontdoorRuleHostName.transforms`,
-  `CdnFrontdoorRuleHttpVersion.values`,
-  `CdnFrontdoorRulePostArgument.transforms`,
-  `CdnFrontdoorRuleQueryString.transforms`,
-  `CdnFrontdoorRuleRequestBody.transforms`,
-  `CdnFrontdoorRuleRequestCookies.transforms`,
-  `CdnFrontdoorRuleRequestFileExtension.transforms`,
-  `CdnFrontdoorRuleRequestFilename.transforms`,
-  `CdnFrontdoorRuleRequestHeader.transforms`,
-  `CdnFrontdoorRuleRequestMethod.values`,
-  `CdnFrontdoorRuleRequestPath.transforms`,
-  `CdnFrontdoorRuleRequestScheme.values`,
-  `CdnFrontdoorRuleRequestUrl.transforms`,
-  `CdnFrontdoorRuleServerPort.values`, `CdnFrontdoorRuleSslProtocol.values`,
-  `CdnFrontdoorSecurityPolicyAssociation.patternsToMatch`.
-- `terradart_azure/compute.dart`: `AzurermSharedImage.diskTypesNotAllowed`,
-  `SharedImageVersionUefi.signatureTemplateNames`.
-- `terradart_azure/container_registry.dart`:
-  `AzurermContainerRegistryWebhook.actions`,
-  `ContainerRegistryTaskSourceTrigger.events`.
-- `terradart_azure/cosmosdb.dart`: `CosmosdbAccountCorsRule.allowedMethods`.
-- `terradart_azure/cost.dart`:
-  `AzurermCostManagementScheduledAction.daysOfWeek`,
-  `AzurermCostManagementScheduledAction.weeksOfMonth`.
-- `terradart_azure/data.dart`:
-  `DataAzurermAdvisorRecommendations.filterByCategory`.
-- `terradart_azure/data_factory.dart`:
-  `AzurermDataFactoryTriggerBlobEvent.events`.
-- `terradart_azure/data_protection.dart`:
-  `DataProtectionBackupPolicyBlobStorageCriteria.weeksOfMonth`,
-  `DataProtectionBackupPolicyCosmosdbAccountMonthlyRetentionRule.daysOfWeek`,
-  `DataProtectionBackupPolicyCosmosdbAccountMonthlyRetentionRule.weeksOfMonth`,
-  `DataProtectionBackupPolicyCosmosdbAccountWeeklyRetentionRule.daysOfWeek`,
-  `DataProtectionBackupPolicyCosmosdbAccountYearlyRetentionRule.daysOfWeek`,
-  `DataProtectionBackupPolicyCosmosdbAccountYearlyRetentionRule.monthsOfYear`,
-  `DataProtectionBackupPolicyCosmosdbAccountYearlyRetentionRule.weeksOfMonth`,
-  `DataProtectionBackupPolicyDataLakeStorageRetentionRule.daysOfWeek`,
-  `DataProtectionBackupPolicyDataLakeStorageRetentionRule.monthsOfYear`,
-  `DataProtectionBackupPolicyDataLakeStorageRetentionRule.weeksOfMonth`,
-  `DataProtectionBackupPolicyKubernetesClusterCriteria.weeksOfMonth`,
-  `DataProtectionBackupPolicyMysqlFlexibleServerCriteria.daysOfWeek`,
-  `DataProtectionBackupPolicyMysqlFlexibleServerCriteria.monthsOfYear`,
-  `DataProtectionBackupPolicyMysqlFlexibleServerCriteria.weeksOfMonth`,
-  `DataProtectionBackupPolicyPostgresqlFlexibleServerCriteria.daysOfWeek`,
-  `DataProtectionBackupPolicyPostgresqlFlexibleServerCriteria.monthsOfYear`,
-  `DataProtectionBackupPolicyPostgresqlFlexibleServerCriteria.weeksOfMonth`.
-- `terradart_azure/databricks.dart`:
-  `DatabricksWorkspaceEnhancedSecurityCompliance.complianceSecurityProfileStandards`.
-- `terradart_azure/dev_test.dart`: `DevTestScheduleWeeklyRecurrence.weekDays`.
-- `terradart_azure/eventgrid.dart`:
-  `EventgridNamespaceTopicSpacesConfiguration.alternativeAuthenticationNameSource`.
-- `terradart_azure/firewall.dart`: `FirewallNatRuleCollectionRule.protocols`,
-  `FirewallNetworkRuleCollectionRule.protocols`,
-  `FirewallPolicyRuleCollectionGroupNatRuleCollectionRule.protocols`,
-  `FirewallPolicyRuleCollectionGroupNetworkRuleCollectionRule.protocols`.
-- `terradart_azure/frontdoor.dart`:
-  `FrontdoorFirewallPolicyMatchCondition.transforms`,
-  `FrontdoorRoutingRule.acceptedProtocols`,
-  `FrontdoorRulesEngineMatchCondition.transform`.
-- `terradart_azure/healthcare.dart`:
-  `HealthcareFhirServiceCors.allowedMethods`,
-  `HealthcareServiceCorsConfiguration.allowedMethods`.
-- `terradart_azure/iot.dart`: `AzurermIotSecuritySolution.eventsToExport`.
-- `terradart_azure/key_vault.dart`:
-  `AzurermKeyVaultAccessPolicy.certificatePermissions`,
-  `AzurermKeyVaultAccessPolicy.keyPermissions`,
-  `AzurermKeyVaultAccessPolicy.secretPermissions`,
-  `AzurermKeyVaultAccessPolicy.storagePermissions`,
-  `AzurermKeyVaultKey.keyOpts`,
-  `AzurermKeyVaultManagedHardwareSecurityModuleKey.keyOpts`,
-  `KeyVaultManagedHardwareSecurityModuleRoleDefinitionPermission.dataActions`,
-  `KeyVaultManagedHardwareSecurityModuleRoleDefinitionPermission.notDataActions`.
-- `terradart_azure/kubernetes.dart`:
-  `KubernetesClusterNetworkProfile.ipVersions`.
-- `terradart_azure/log_analytics.dart`:
-  `AzurermLogAnalyticsDatasourceWindowsEvent.eventTypes`,
-  `AzurermLogAnalyticsQueryPackQuery.categories`,
-  `AzurermLogAnalyticsQueryPackQuery.resourceTypes`,
-  `AzurermLogAnalyticsQueryPackQuery.solutions`.
-- `terradart_azure/logic.dart`:
-  `LogicAppIntegrationAccountBatchConfigurationSchedule.weekDays`,
-  `LogicAppTriggerRecurrenceSchedule.onTheseDays`.
-- `terradart_azure/maintenance.dart`:
-  `MaintenanceAssignmentDynamicScopeFilter.osTypes`,
-  `MaintenanceAssignmentDynamicScopeFilter.resourceTypes`,
-  `MaintenanceConfigurationLinux.classificationsToInclude`,
-  `MaintenanceConfigurationWindows.classificationsToInclude`.
-- `terradart_azure/mongo.dart`: `AzurermMongoCluster.authenticationMethods`.
-- `terradart_azure/monitor.dart`:
-  `MonitorActivityLogAlertCriteriaLevelLevels.levels`,
-  `MonitorActivityLogAlertResourceHealth.current`,
-  `MonitorActivityLogAlertResourceHealth.previous`,
-  `MonitorActivityLogAlertResourceHealth.reason`,
-  `MonitorActivityLogAlertServiceHealth.events`,
-  `MonitorAutoscaleSettingRecurrence.days`,
-  `MonitorDataCollectionRulePrometheusForwarder.streams`,
-  `MonitorDataCollectionRuleSyslog.facilityNames`,
-  `MonitorDataCollectionRuleSyslog.logLevels`.
-- `terradart_azure/mssql.dart`:
-  `AzurermMssqlManagedInstanceSecurityAlertPolicy.disabledAlerts`,
-  `AzurermMssqlServerSecurityAlertPolicy.disabledAlerts`,
-  `MssqlDatabaseThreatDetectionPolicy.disabledAlerts`,
-  `MssqlVirtualMachineManualSchedule.daysOfWeek`.
-- `terradart_azure/netapp.dart`: `AzurermNetappVolume.protocols`,
-  `NetappVolumeExportPolicyRule.protocol`,
-  `NetappVolumeGroupOracleVolume.protocols`,
-  `NetappVolumeGroupSapHanaVolume.protocols`.
-- `terradart_azure/network.dart`: `ApplicationGatewaySslPolicy.cipherSuites`,
-  `ApplicationGatewaySslPolicy.disabledProtocols`,
-  `AzurermNetworkManager.scopeAccesses`,
-  `AzurermNetworkManagerSecurityAdminConfiguration.applyOnNetworkIntentPolicyBasedServices`,
-  `NetworkFunctionCollectorPolicyIpfxEmission.destinationTypes`,
-  `NetworkManagerVerifierWorkspaceReachabilityAnalysisIntentIpTraffic.protocols`,
-  `VirtualNetworkGatewayVpnClientConfiguration.vpnAuthTypes`,
-  `VirtualNetworkGatewayVpnClientConfiguration.vpnClientProtocols`,
-  `WebApplicationFirewallPolicyMatchConditions.transforms`.
-- `terradart_azure/security.dart`:
-  `AzurermSecurityCenterAssessmentPolicy.categories`,
-  `AzurermSecurityCenterAssessmentPolicy.threats`.
-- `terradart_azure/sentinel.dart`:
-  `AzurermSentinelAlertRuleMsSecurityIncident.severityFilter`,
-  `AzurermSentinelAlertRuleNrt.tactics`,
-  `AzurermSentinelAlertRuleScheduled.tactics`,
-  `AzurermSentinelMetadata.threatAnalysisTactics`,
-  `SentinelAlertRuleFusionSubType.severitiesAllowed`,
-  `SentinelAlertRuleNrtGrouping.byAlertDetails`,
-  `SentinelAlertRuleNrtGrouping.byEntities`,
-  `SentinelAlertRuleScheduledGrouping.byAlertDetails`,
-  `SentinelAlertRuleScheduledGrouping.byEntities`.
-- `terradart_azure/signalr.dart`:
-  `SignalrServiceNetworkAclPrivateEndpoint.allowedRequestTypes`,
-  `SignalrServiceNetworkAclPrivateEndpoint.deniedRequestTypes`,
-  `SignalrServiceNetworkAclPublicNetworkAllowedRequestTypes.allowedRequestTypes`,
-  `SignalrServiceNetworkAclPublicNetworkDeniedRequestTypes.deniedRequestTypes`.
-- `terradart_azure/spring_cloud.dart`:
-  `AzurermSpringCloudGateway.applicationPerformanceMonitoringTypes`,
-  `SpringCloudGatewayCors.allowedMethods`.
-- `terradart_azure/stack_hci.dart`:
-  `StackHciDeploymentSettingIntent.trafficType`.
-- `terradart_azure/storage.dart`: `AzurermStorageAccountNetworkRules.bypass`,
-  `StorageAccountCorsRule.allowedMethods`,
-  `StorageAccountNetworkRules.bypass`,
-  `StorageAccountQueuePropertiesCorsRule.allowedMethods`,
-  `StorageAccountSmb.authenticationTypes`,
-  `StorageAccountSmb.channelEncryptionType`,
-  `StorageAccountSmb.kerberosTicketEncryptionType`,
-  `StorageAccountSmb.versions`,
-  `StorageAccountTablePropertiesCorsRule.allowedMethods`,
-  `StorageBlobInventoryPolicyFilter.blobTypes`,
-  `StorageDiscoveryWorkspaceScope.resourceTypes`,
-  `StorageManagementPolicyFilters.blobTypes`.
-- `terradart_azure/subnet.dart`: `SubnetServiceDelegation.actions`.
-- `terradart_azure/synapse.dart`:
-  `AzurermSynapseSqlPoolSecurityAlertPolicy.disabledAlerts`,
-  `AzurermSynapseWorkspaceSecurityAlertPolicy.disabledAlerts`.
-- `terradart_azure/virtual_desktop.dart`:
-  `VirtualDesktopScalingPlanSchedule.daysOfWeek`.
-- `terradart_azure/virtual_wan.dart`:
-  `VirtualHubRoutingIntentRoutingPolicy.destinations`.
-- `terradart_azure/vpn.dart`:
-  `AzurermVpnServerConfiguration.vpnAuthenticationTypes`,
-  `AzurermVpnServerConfiguration.vpnProtocols`.
-- `terradart_azure/web_pubsub.dart`: `WebPubsubHubEventHandler.systemEvents`,
-  `WebPubsubHubEventListener.systemEventNameFilter`,
-  `WebPubsubNetworkAclPrivateEndpoint.allowedRequestTypes`,
-  `WebPubsubNetworkAclPrivateEndpoint.deniedRequestTypes`,
-  `WebPubsubNetworkAclPublicNetworkAllowedRequestTypes.allowedRequestTypes`,
-  `WebPubsubNetworkAclPublicNetworkDeniedRequestTypes.deniedRequestTypes`.
+| Enum | Old | New |
+|---|---|---|
+| `Aadb2cDirectorySkuName` | `premiump1` | `premiumP1` |
+| `Aadb2cDirectorySkuName` | `premiump2` | `premiumP2` |
+| `ActiveDirectoryDomainServiceDomainConfigurationType` | `fullysynced` | `fullySynced` |
+| `ActiveDirectoryDomainServiceDomainConfigurationType` | `resourcetrusting` | `resourceTrusting` |
+| `AiFoundryIsolationMode` | `allowinternetoutbound` | `allowInternetOutbound` |
+| `AiFoundryIsolationMode` | `allowonlyapprovedoutbound` | `allowOnlyApprovedOutbound` |
+| `AnalysisServicesServerQuerypoolConnectionMode` | `readonly` | `readOnly` |
+| `ApiManagementApiBearerTokenSendingMethods` | `authorizationheader` | `authorizationHeader` |
+| `ApiManagementAuthorizationServerBearerTokenSendingMethods` | `authorizationheader` | `authorizationHeader` |
+| `ApiManagementAuthorizationServerGrantTypes` | `authorizationcode` | `authorizationCode` |
+| `ApiManagementAuthorizationServerGrantTypes` | `clientcredentials` | `clientCredentials` |
+| `ApiManagementAuthorizationServerGrantTypes` | `resourceownerpassword` | `resourceOwnerPassword` |
+| `ApiManagementEmailTemplateName` | `accountcloseddeveloper` | `accountClosedDeveloper` |
+| `ApiManagementEmailTemplateName` | `applicationapprovednotificationmessage` | `applicationApprovedNotificationMessage` |
+| `ApiManagementEmailTemplateName` | `confirmsignupidentitydefault` | `confirmSignUpIdentityDefault` |
+| `ApiManagementEmailTemplateName` | `emailchangeidentitydefault` | `emailChangeIdentityDefault` |
+| `ApiManagementEmailTemplateName` | `inviteusernotificationmessage` | `inviteUserNotificationMessage` |
+| `ApiManagementEmailTemplateName` | `newcommentnotificationmessage` | `newCommentNotificationMessage` |
+| `ApiManagementEmailTemplateName` | `newdevelopernotificationmessage` | `newDeveloperNotificationMessage` |
+| `ApiManagementEmailTemplateName` | `newissuenotificationmessage` | `newIssueNotificationMessage` |
+| `ApiManagementEmailTemplateName` | `passwordresetbyadminnotificationmessage` | `passwordResetByAdminNotificationMessage` |
+| `ApiManagementEmailTemplateName` | `passwordresetidentitydefault` | `passwordResetIdentityDefault` |
+| `ApiManagementEmailTemplateName` | `purchasedevelopernotificationmessage` | `purchaseDeveloperNotificationMessage` |
+| `ApiManagementEmailTemplateName` | `quotalimitapproachingdevelopernotificationmessage` | `quotaLimitApproachingDeveloperNotificationMessage` |
+| `ApiManagementEmailTemplateName` | `rejectdevelopernotificationmessage` | `rejectDeveloperNotificationMessage` |
+| `ApiManagementEmailTemplateName` | `requestdevelopernotificationmessage` | `requestDeveloperNotificationMessage` |
+| `ApiManagementNotificationRecipientEmailNotificationType` | `accountclosedpublisher` | `accountClosedPublisher` |
+| `ApiManagementNotificationRecipientEmailNotificationType` | `newapplicationnotificationmessage` | `newApplicationNotificationMessage` |
+| `ApiManagementNotificationRecipientEmailNotificationType` | `newissuepublishernotificationmessage` | `newIssuePublisherNotificationMessage` |
+| `ApiManagementNotificationRecipientEmailNotificationType` | `purchasepublishernotificationmessage` | `purchasePublisherNotificationMessage` |
+| `ApiManagementNotificationRecipientEmailNotificationType` | `quotalimitapproachingpublishernotificationmessage` | `quotaLimitApproachingPublisherNotificationMessage` |
+| `ApiManagementNotificationRecipientEmailNotificationType` | `requestpublishernotificationmessage` | `requestPublisherNotificationMessage` |
+| `ApiManagementNotificationRecipientUserNotificationType` | `accountclosedpublisher` | `accountClosedPublisher` |
+| `ApiManagementNotificationRecipientUserNotificationType` | `newapplicationnotificationmessage` | `newApplicationNotificationMessage` |
+| `ApiManagementNotificationRecipientUserNotificationType` | `newissuepublishernotificationmessage` | `newIssuePublisherNotificationMessage` |
+| `ApiManagementNotificationRecipientUserNotificationType` | `purchasepublishernotificationmessage` | `purchasePublisherNotificationMessage` |
+| `ApiManagementNotificationRecipientUserNotificationType` | `quotalimitapproachingpublishernotificationmessage` | `quotaLimitApproachingPublisherNotificationMessage` |
+| `ApiManagementNotificationRecipientUserNotificationType` | `requestpublishernotificationmessage` | `requestPublisherNotificationMessage` |
+| `ApiManagementStandaloneGatewaySkuName` | `workspacegatewaypremium` | `workspaceGatewayPremium` |
+| `ApiManagementStoreName` | `certificateauthority` | `certificateAuthority` |
+| `AppServiceCertificateBindingSslState` | `ipbasedenabled` | `ipBasedEnabled` |
+| `AppServiceCertificateBindingSslState` | `snienabled` | `sniEnabled` |
+| `AppServiceCertificateOrderProductType` | `wildcard` | `wildCard` |
+| `AppServiceConnectionClientType` | `springboot` | `springBoot` |
+| `AppServiceConnectionType` | `serviceprincipalcertificate` | `servicePrincipalCertificate` |
+| `AppServiceConnectionType` | `serviceprincipalsecret` | `servicePrincipalSecret` |
+| `AppServiceConnectionType` | `systemassignedidentity` | `systemAssignedIdentity` |
+| `AppServiceConnectionType` | `userassignedidentity` | `userAssignedIdentity` |
+| `AppServiceConnectionVnetSolution` | `privatelink` | `privateLink` |
+| `AppServiceConnectionVnetSolution` | `serviceendpoint` | `serviceEndpoint` |
+| `AppServiceCustomHostnameBindingSslState` | `ipbasedenabled` | `ipBasedEnabled` |
+| `AppServiceCustomHostnameBindingSslState` | `snienabled` | `sniEnabled` |
+| `AppServicePublicCertificateLocation` | `currentusermy` | `currentUserMy` |
+| `AppServicePublicCertificateLocation` | `localmachinemy` | `localMachineMy` |
+| `AppServiceSlotCustomHostnameBindingSslState` | `ipbasedenabled` | `ipBasedEnabled` |
+| `AppServiceSlotCustomHostnameBindingSslState` | `snienabled` | `sniEnabled` |
+| `ApplicationGatewayMatchVariable` | `requestargkeys` | `requestArgKeys` |
+| `ApplicationGatewayMatchVariable` | `requestargnames` | `requestArgNames` |
+| `ApplicationGatewayMatchVariable` | `requestargvalues` | `requestArgValues` |
+| `ApplicationGatewayMatchVariable` | `requestcookiekeys` | `requestCookieKeys` |
+| `ApplicationGatewayMatchVariable` | `requestcookienames` | `requestCookieNames` |
+| `ApplicationGatewayMatchVariable` | `requestcookievalues` | `requestCookieValues` |
+| `ApplicationGatewayMatchVariable` | `requestheaderkeys` | `requestHeaderKeys` |
+| `ApplicationGatewayMatchVariable` | `requestheadernames` | `requestHeaderNames` |
+| `ApplicationGatewayMatchVariable` | `requestheadervalues` | `requestHeaderValues` |
+| `ApplicationGatewayPolicyType` | `customv2` | `customV2` |
+| `ApplicationGatewayRedirectType` | `seeother` | `seeOther` |
+| `ApplicationGatewayRuleType` | `pathbasedrouting` | `pathBasedRouting` |
+| `ApplicationGatewaySelectorMatchOperator` | `endswith` | `endsWith` |
+| `ApplicationGatewaySelectorMatchOperator` | `equalsany` | `equalsAny` |
+| `ApplicationGatewaySelectorMatchOperator` | `startswith` | `startsWith` |
+| `ApplicationGatewayStatusCode` | `httpstatus400` | `httpStatus400` |
+| `ApplicationGatewayStatusCode` | `httpstatus403` | `httpStatus403` |
+| `ApplicationGatewayStatusCode` | `httpstatus404` | `httpStatus404` |
+| `ApplicationGatewayStatusCode` | `httpstatus405` | `httpStatus405` |
+| `ApplicationGatewayStatusCode` | `httpstatus408` | `httpStatus408` |
+| `ApplicationGatewayStatusCode` | `httpstatus500` | `httpStatus500` |
+| `ApplicationGatewayStatusCode` | `httpstatus502` | `httpStatus502` |
+| `ApplicationGatewayStatusCode` | `httpstatus503` | `httpStatus503` |
+| `ApplicationGatewayStatusCode` | `httpstatus504` | `httpStatus504` |
+| `ApplicationInsightsApplicationType` | `mobilecenter` | `mobileCenter` |
+| `AutomanageConfigurationAssignmentType` | `applyandautocorrect` | `applyAndAutoCorrect` |
+| `AutomanageConfigurationAssignmentType` | `applyandmonitor` | `applyAndMonitor` |
+| `AutomanageConfigurationAssignmentType` | `deployandautocorrect` | `deployAndAutoCorrect` |
+| `AutomanageConfigurationRetentionPolicyType` | `longtermretentionpolicy` | `longTermRetentionPolicy` |
+| `AutomanageConfigurationSchedulePolicyType` | `simpleschedulepolicy` | `simpleSchedulePolicy` |
+| `AutomationRunbookType` | `graphpowershell` | `graphPowerShell` |
+| `AutomationRunbookType` | `graphpowershellworkflow` | `graphPowerShellWorkflow` |
+| `AutomationRunbookType` | `powershell` | `powerShell` |
+| `AutomationRunbookType` | `powershell72` | `powerShell72` |
+| `AutomationRunbookType` | `powershellworkflow` | `powerShellWorkflow` |
+| `AutomationRuntimeEnvironmentRuntimeLanguage` | `powershell` | `powerShell` |
+| `AutomationScheduleFrequency` | `onetime` | `oneTime` |
+| `AutomationSourceControlTokenType` | `personalaccesstoken` | `personalAccessToken` |
+| `AutomationSourceControlType` | `github` | `gitHub` |
+| `AutomationSourceControlType` | `vsogit` | `vsoGit` |
+| `AutomationSourceControlType` | `vsotfvc` | `vsoTfvc` |
+| `AzurermNetappVolumeTieringPolicy` | `snapshotonly` | `snapshotOnly` |
+| `BackupPolicyVmConsistencyType` | `onlycrashconsistent` | `onlyCrashConsistent` |
+| `BackupPolicyVmMode` | `tierafter` | `tierAfter` |
+| `BackupPolicyVmMode` | `tierrecommended` | `tierRecommended` |
+| `BackupPolicyVmWorkloadType` | `saphanadatabase` | `saphanaDatabase` |
+| `BackupPolicyVmWorkloadType` | `sqldatabase` | `sqldataBase` |
+| `BackupProtectedVmProtectionState` | `backupssuspended` | `backupsSuspended` |
+| `BackupProtectedVmProtectionState` | `protectionstopped` | `protectionStopped` |
+| `BatchAccountAllowedAuthenticationModes` | `sharedkey` | `sharedKey` |
+| `BatchAccountAllowedAuthenticationModes` | `taskauthenticationtoken` | `taskAuthenticationToken` |
+| `BatchAccountPoolAllocationMode` | `batchservice` | `batchService` |
+| `BatchAccountPoolAllocationMode` | `usersubscription` | `userSubscription` |
+| `BatchAccountStorageAccountAuthenticationMode` | `batchaccountmanagedidentity` | `batchAccountManagedIdentity` |
+| `BatchAccountStorageAccountAuthenticationMode` | `storagekeys` | `storageKeys` |
+| `BatchPoolCaching` | `readonly` | `readOnly` |
+| `BatchPoolCaching` | `readwrite` | `readWrite` |
+| `BatchPoolDiskEncryptionTarget` | `osdisk` | `osDisk` |
+| `BatchPoolDiskEncryptionTarget` | `temporarydisk` | `temporaryDisk` |
+| `BatchPoolElevationLevel` | `nonadmin` | `nonAdmin` |
+| `BatchPoolNodeDeallocationMethod` | `retaineddata` | `retainedData` |
+| `BatchPoolNodeDeallocationMethod` | `taskcompletion` | `taskCompletion` |
+| `BatchPoolOsDiskPlacement` | `cachedisk` | `cacheDisk` |
+| `BatchPoolPublicAddressProvisioningType` | `batchmanaged` | `batchManaged` |
+| `BatchPoolPublicAddressProvisioningType` | `nopublicipaddresses` | `noPublicIpaddresses` |
+| `BatchPoolPublicAddressProvisioningType` | `usermanaged` | `userManaged` |
+| `BatchPoolSecurityType` | `confidentialvm` | `confidentialVm` |
+| `BatchPoolSecurityType` | `trustedlaunch` | `trustedLaunch` |
+| `BatchPoolWorkingDirectory` | `containerimagedefault` | `containerImageDefault` |
+| `BatchPoolWorkingDirectory` | `taskworkingdirectory` | `taskWorkingDirectory` |
+| `BlueprintAssignmentLockMode` | `allresourcesdonotdelete` | `allResourcesDoNotDelete` |
+| `BlueprintAssignmentLockMode` | `allresourcesreadonly` | `allResourcesReadOnly` |
+| `BotChannelMsTeamsDeploymentEnvironment` | `commercialdeployment` | `commercialDeployment` |
+| `BotChannelMsTeamsDeploymentEnvironment` | `gccmoderatedeployment` | `gccmoderateDeployment` |
+| `CdnFrontdoorBatchRuleSetBehaviour` | `honororigin` | `honorOrigin` |
+| `CdnFrontdoorBatchRuleSetBehaviour` | `overridealways` | `overrideAlways` |
+| `CdnFrontdoorBatchRuleSetBehaviour` | `overrideiforiginmissing` | `overrideIfOriginMissing` |
+| `CdnFrontdoorBatchRuleSetClientPortOperator` | `beginswith` | `beginsWith` |
+| `CdnFrontdoorBatchRuleSetClientPortOperator` | `endswith` | `endsWith` |
+| `CdnFrontdoorBatchRuleSetClientPortOperator` | `greaterthan` | `greaterThan` |
+| `CdnFrontdoorBatchRuleSetClientPortOperator` | `greaterthanorequal` | `greaterThanOrEqual` |
+| `CdnFrontdoorBatchRuleSetClientPortOperator` | `lessthan` | `lessThan` |
+| `CdnFrontdoorBatchRuleSetClientPortOperator` | `lessthanorequal` | `lessThanOrEqual` |
+| `CdnFrontdoorBatchRuleSetClientPortOperator` | `notany` | `notAny` |
+| `CdnFrontdoorBatchRuleSetClientPortOperator` | `notbeginswith` | `notBeginsWith` |
+| `CdnFrontdoorBatchRuleSetClientPortOperator` | `notcontains` | `notContains` |
+| `CdnFrontdoorBatchRuleSetClientPortOperator` | `notendswith` | `notEndsWith` |
+| `CdnFrontdoorBatchRuleSetClientPortOperator` | `notequal` | `notEqual` |
+| `CdnFrontdoorBatchRuleSetClientPortOperator` | `notgreaterthan` | `notGreaterThan` |
+| `CdnFrontdoorBatchRuleSetClientPortOperator` | `notgreaterthanorequal` | `notGreaterThanOrEqual` |
+| `CdnFrontdoorBatchRuleSetClientPortOperator` | `notlessthan` | `notLessThan` |
+| `CdnFrontdoorBatchRuleSetClientPortOperator` | `notlessthanorequal` | `notLessThanOrEqual` |
+| `CdnFrontdoorBatchRuleSetClientPortOperator` | `notregex` | `notRegEx` |
+| `CdnFrontdoorBatchRuleSetClientPortOperator` | `regex` | `regEx` |
+| `CdnFrontdoorBatchRuleSetDeviceTypeOperator` | `notequal` | `notEqual` |
+| `CdnFrontdoorBatchRuleSetForwardingProtocol` | `httponly` | `httpOnly` |
+| `CdnFrontdoorBatchRuleSetForwardingProtocol` | `httpsonly` | `httpsOnly` |
+| `CdnFrontdoorBatchRuleSetForwardingProtocol` | `matchrequest` | `matchRequest` |
+| `CdnFrontdoorBatchRuleSetQueryStringBehaviour` | `ignorequerystring` | `ignoreQueryString` |
+| `CdnFrontdoorBatchRuleSetQueryStringBehaviour` | `ignorespecifiedquerystrings` | `ignoreSpecifiedQueryStrings` |
+| `CdnFrontdoorBatchRuleSetQueryStringBehaviour` | `includespecifiedquerystrings` | `includeSpecifiedQueryStrings` |
+| `CdnFrontdoorBatchRuleSetQueryStringBehaviour` | `usequerystring` | `useQueryString` |
+| `CdnFrontdoorBatchRuleSetRedirectProtocol` | `matchrequest` | `matchRequest` |
+| `CdnFrontdoorBatchRuleSetRedirectType` | `permanentredirect` | `permanentRedirect` |
+| `CdnFrontdoorBatchRuleSetRedirectType` | `temporaryredirect` | `temporaryRedirect` |
+| `CdnFrontdoorBatchRuleSetRemoteAddressOperator` | `geomatch` | `geoMatch` |
+| `CdnFrontdoorBatchRuleSetRemoteAddressOperator` | `notgeomatch` | `notGeoMatch` |
+| `CdnFrontdoorBatchRuleSetRemoteAddressOperator` | `notipmatch` | `notIpmatch` |
+| `CdnFrontdoorBatchRuleSetRequestPathOperator` | `beginswith` | `beginsWith` |
+| `CdnFrontdoorBatchRuleSetRequestPathOperator` | `endswith` | `endsWith` |
+| `CdnFrontdoorBatchRuleSetRequestPathOperator` | `greaterthan` | `greaterThan` |
+| `CdnFrontdoorBatchRuleSetRequestPathOperator` | `greaterthanorequal` | `greaterThanOrEqual` |
+| `CdnFrontdoorBatchRuleSetRequestPathOperator` | `lessthan` | `lessThan` |
+| `CdnFrontdoorBatchRuleSetRequestPathOperator` | `lessthanorequal` | `lessThanOrEqual` |
+| `CdnFrontdoorBatchRuleSetRequestPathOperator` | `notany` | `notAny` |
+| `CdnFrontdoorBatchRuleSetRequestPathOperator` | `notbeginswith` | `notBeginsWith` |
+| `CdnFrontdoorBatchRuleSetRequestPathOperator` | `notcontains` | `notContains` |
+| `CdnFrontdoorBatchRuleSetRequestPathOperator` | `notendswith` | `notEndsWith` |
+| `CdnFrontdoorBatchRuleSetRequestPathOperator` | `notequal` | `notEqual` |
+| `CdnFrontdoorBatchRuleSetRequestPathOperator` | `notgreaterthan` | `notGreaterThan` |
+| `CdnFrontdoorBatchRuleSetRequestPathOperator` | `notgreaterthanorequal` | `notGreaterThanOrEqual` |
+| `CdnFrontdoorBatchRuleSetRequestPathOperator` | `notlessthan` | `notLessThan` |
+| `CdnFrontdoorBatchRuleSetRequestPathOperator` | `notlessthanorequal` | `notLessThanOrEqual` |
+| `CdnFrontdoorBatchRuleSetRequestPathOperator` | `notregex` | `notRegEx` |
+| `CdnFrontdoorBatchRuleSetRequestPathOperator` | `notwildcard` | `notWildcard` |
+| `CdnFrontdoorBatchRuleSetRequestPathOperator` | `regex` | `regEx` |
+| `CdnFrontdoorBatchRuleSetSocketAddressOperator` | `notipmatch` | `notIpmatch` |
+| `CdnFrontdoorBatchRuleSetTransforms` | `removenulls` | `removeNulls` |
+| `CdnFrontdoorBatchRuleSetTransforms` | `urldecode` | `urlDecode` |
+| `CdnFrontdoorBatchRuleSetTransforms` | `urlencode` | `urlEncode` |
+| `CdnFrontdoorCustomDomainCertificateType` | `customercertificate` | `customerCertificate` |
+| `CdnFrontdoorCustomDomainCertificateType` | `managedcertificate` | `managedCertificate` |
+| `CdnFrontdoorFirewallPolicyExclusionMatchVariable` | `querystringargnames` | `queryStringArgNames` |
+| `CdnFrontdoorFirewallPolicyExclusionMatchVariable` | `requestbodyjsonargnames` | `requestBodyJsonArgNames` |
+| `CdnFrontdoorFirewallPolicyExclusionMatchVariable` | `requestbodypostargnames` | `requestBodyPostArgNames` |
+| `CdnFrontdoorFirewallPolicyExclusionMatchVariable` | `requestcookienames` | `requestCookieNames` |
+| `CdnFrontdoorFirewallPolicyExclusionMatchVariable` | `requestheadernames` | `requestHeaderNames` |
+| `CdnFrontdoorFirewallPolicyExclusionOperator` | `endswith` | `endsWith` |
+| `CdnFrontdoorFirewallPolicyExclusionOperator` | `equalsany` | `equalsAny` |
+| `CdnFrontdoorFirewallPolicyExclusionOperator` | `startswith` | `startsWith` |
+| `CdnFrontdoorFirewallPolicyMatchConditionMatchVariable` | `postargs` | `postArgs` |
+| `CdnFrontdoorFirewallPolicyMatchConditionMatchVariable` | `querystring` | `queryString` |
+| `CdnFrontdoorFirewallPolicyMatchConditionMatchVariable` | `remoteaddr` | `remoteAddr` |
+| `CdnFrontdoorFirewallPolicyMatchConditionMatchVariable` | `requestbody` | `requestBody` |
+| `CdnFrontdoorFirewallPolicyMatchConditionMatchVariable` | `requestheader` | `requestHeader` |
+| `CdnFrontdoorFirewallPolicyMatchConditionMatchVariable` | `requestmethod` | `requestMethod` |
+| `CdnFrontdoorFirewallPolicyMatchConditionMatchVariable` | `requesturi` | `requestUri` |
+| `CdnFrontdoorFirewallPolicyMatchConditionMatchVariable` | `socketaddr` | `socketAddr` |
+| `CdnFrontdoorFirewallPolicyMatchConditionOperator` | `beginswith` | `beginsWith` |
+| `CdnFrontdoorFirewallPolicyMatchConditionOperator` | `endswith` | `endsWith` |
+| `CdnFrontdoorFirewallPolicyMatchConditionOperator` | `geomatch` | `geoMatch` |
+| `CdnFrontdoorFirewallPolicyMatchConditionOperator` | `greaterthan` | `greaterThan` |
+| `CdnFrontdoorFirewallPolicyMatchConditionOperator` | `greaterthanorequal` | `greaterThanOrEqual` |
+| `CdnFrontdoorFirewallPolicyMatchConditionOperator` | `lessthan` | `lessThan` |
+| `CdnFrontdoorFirewallPolicyMatchConditionOperator` | `lessthanorequal` | `lessThanOrEqual` |
+| `CdnFrontdoorFirewallPolicyMatchConditionOperator` | `regex` | `regEx` |
+| `CdnFrontdoorFirewallPolicyRuleAction` | `anomalyscoring` | `anomalyScoring` |
+| `CdnFrontdoorFirewallPolicyScrubbingRuleMatchVariable` | `querystringargnames` | `queryStringArgNames` |
+| `CdnFrontdoorFirewallPolicyScrubbingRuleMatchVariable` | `requestbodyjsonargnames` | `requestBodyJsonArgNames` |
+| `CdnFrontdoorFirewallPolicyScrubbingRuleMatchVariable` | `requestbodypostargnames` | `requestBodyPostArgNames` |
+| `CdnFrontdoorFirewallPolicyScrubbingRuleMatchVariable` | `requestcookienames` | `requestCookieNames` |
+| `CdnFrontdoorFirewallPolicyScrubbingRuleMatchVariable` | `requestheadernames` | `requestHeaderNames` |
+| `CdnFrontdoorFirewallPolicyScrubbingRuleMatchVariable` | `requestipaddress` | `requestIpaddress` |
+| `CdnFrontdoorFirewallPolicyScrubbingRuleMatchVariable` | `requesturi` | `requestUri` |
+| `CdnFrontdoorFirewallPolicyScrubbingRuleOperator` | `equalsany` | `equalsAny` |
+| `CdnFrontdoorFirewallPolicySkuName` | `premiumAzurefrontdoor` | `premiumAzureFrontDoor` |
+| `CdnFrontdoorFirewallPolicySkuName` | `standardAzurefrontdoor` | `standardAzureFrontDoor` |
+| `CdnFrontdoorFirewallPolicyTransforms` | `removenulls` | `removeNulls` |
+| `CdnFrontdoorFirewallPolicyTransforms` | `urldecode` | `urlDecode` |
+| `CdnFrontdoorFirewallPolicyTransforms` | `urlencode` | `urlEncode` |
+| `CdnFrontdoorFirewallPolicyType` | `matchrule` | `matchRule` |
+| `CdnFrontdoorFirewallPolicyType` | `ratelimitrule` | `rateLimitRule` |
+| `CdnFrontdoorOriginTargetType` | `managedenvironments` | `managedEnvironments` |
+| `CdnFrontdoorProfileMatchVariable` | `querystringargnames` | `queryStringArgNames` |
+| `CdnFrontdoorProfileMatchVariable` | `requestipaddress` | `requestIpaddress` |
+| `CdnFrontdoorProfileMatchVariable` | `requesturi` | `requestUri` |
+| `CdnFrontdoorProfileSkuName` | `premiumAzurefrontdoor` | `premiumAzureFrontDoor` |
+| `CdnFrontdoorProfileSkuName` | `standardAzurefrontdoor` | `standardAzureFrontDoor` |
+| `CdnFrontdoorRouteForwardingProtocol` | `httponly` | `httpOnly` |
+| `CdnFrontdoorRouteForwardingProtocol` | `httpsonly` | `httpsOnly` |
+| `CdnFrontdoorRouteForwardingProtocol` | `matchrequest` | `matchRequest` |
+| `CdnFrontdoorRouteQueryStringCachingBehavior` | `ignorequerystring` | `ignoreQueryString` |
+| `CdnFrontdoorRouteQueryStringCachingBehavior` | `ignorespecifiedquerystrings` | `ignoreSpecifiedQueryStrings` |
+| `CdnFrontdoorRouteQueryStringCachingBehavior` | `includespecifiedquerystrings` | `includeSpecifiedQueryStrings` |
+| `CdnFrontdoorRouteQueryStringCachingBehavior` | `usequerystring` | `useQueryString` |
+| `CdnFrontdoorRuleBehaviour` | `honororigin` | `honorOrigin` |
+| `CdnFrontdoorRuleBehaviour` | `overridealways` | `overrideAlways` |
+| `CdnFrontdoorRuleBehaviour` | `overrideiforiginmissing` | `overrideIfOriginMissing` |
+| `CdnFrontdoorRuleClientPortOperator` | `beginswith` | `beginsWith` |
+| `CdnFrontdoorRuleClientPortOperator` | `endswith` | `endsWith` |
+| `CdnFrontdoorRuleClientPortOperator` | `greaterthan` | `greaterThan` |
+| `CdnFrontdoorRuleClientPortOperator` | `greaterthanorequal` | `greaterThanOrEqual` |
+| `CdnFrontdoorRuleClientPortOperator` | `lessthan` | `lessThan` |
+| `CdnFrontdoorRuleClientPortOperator` | `lessthanorequal` | `lessThanOrEqual` |
+| `CdnFrontdoorRuleClientPortOperator` | `notany` | `notAny` |
+| `CdnFrontdoorRuleClientPortOperator` | `notbeginswith` | `notBeginsWith` |
+| `CdnFrontdoorRuleClientPortOperator` | `notcontains` | `notContains` |
+| `CdnFrontdoorRuleClientPortOperator` | `notendswith` | `notEndsWith` |
+| `CdnFrontdoorRuleClientPortOperator` | `notequal` | `notEqual` |
+| `CdnFrontdoorRuleClientPortOperator` | `notgreaterthan` | `notGreaterThan` |
+| `CdnFrontdoorRuleClientPortOperator` | `notgreaterthanorequal` | `notGreaterThanOrEqual` |
+| `CdnFrontdoorRuleClientPortOperator` | `notlessthan` | `notLessThan` |
+| `CdnFrontdoorRuleClientPortOperator` | `notlessthanorequal` | `notLessThanOrEqual` |
+| `CdnFrontdoorRuleClientPortOperator` | `notregex` | `notRegEx` |
+| `CdnFrontdoorRuleClientPortOperator` | `regex` | `regEx` |
+| `CdnFrontdoorRuleDeviceTypeOperator` | `notequal` | `notEqual` |
+| `CdnFrontdoorRuleForwardingProtocol` | `httponly` | `httpOnly` |
+| `CdnFrontdoorRuleForwardingProtocol` | `httpsonly` | `httpsOnly` |
+| `CdnFrontdoorRuleForwardingProtocol` | `matchrequest` | `matchRequest` |
+| `CdnFrontdoorRuleQueryStringBehaviour` | `ignorequerystring` | `ignoreQueryString` |
+| `CdnFrontdoorRuleQueryStringBehaviour` | `ignorespecifiedquerystrings` | `ignoreSpecifiedQueryStrings` |
+| `CdnFrontdoorRuleQueryStringBehaviour` | `includespecifiedquerystrings` | `includeSpecifiedQueryStrings` |
+| `CdnFrontdoorRuleQueryStringBehaviour` | `usequerystring` | `useQueryString` |
+| `CdnFrontdoorRuleRedirectProtocol` | `matchrequest` | `matchRequest` |
+| `CdnFrontdoorRuleRedirectType` | `permanentredirect` | `permanentRedirect` |
+| `CdnFrontdoorRuleRedirectType` | `temporaryredirect` | `temporaryRedirect` |
+| `CdnFrontdoorRuleRemoteAddressOperator` | `geomatch` | `geoMatch` |
+| `CdnFrontdoorRuleRemoteAddressOperator` | `notgeomatch` | `notGeoMatch` |
+| `CdnFrontdoorRuleRemoteAddressOperator` | `notipmatch` | `notIpmatch` |
+| `CdnFrontdoorRuleRequestPathOperator` | `beginswith` | `beginsWith` |
+| `CdnFrontdoorRuleRequestPathOperator` | `endswith` | `endsWith` |
+| `CdnFrontdoorRuleRequestPathOperator` | `greaterthan` | `greaterThan` |
+| `CdnFrontdoorRuleRequestPathOperator` | `greaterthanorequal` | `greaterThanOrEqual` |
+| `CdnFrontdoorRuleRequestPathOperator` | `lessthan` | `lessThan` |
+| `CdnFrontdoorRuleRequestPathOperator` | `lessthanorequal` | `lessThanOrEqual` |
+| `CdnFrontdoorRuleRequestPathOperator` | `notany` | `notAny` |
+| `CdnFrontdoorRuleRequestPathOperator` | `notbeginswith` | `notBeginsWith` |
+| `CdnFrontdoorRuleRequestPathOperator` | `notcontains` | `notContains` |
+| `CdnFrontdoorRuleRequestPathOperator` | `notendswith` | `notEndsWith` |
+| `CdnFrontdoorRuleRequestPathOperator` | `notequal` | `notEqual` |
+| `CdnFrontdoorRuleRequestPathOperator` | `notgreaterthan` | `notGreaterThan` |
+| `CdnFrontdoorRuleRequestPathOperator` | `notgreaterthanorequal` | `notGreaterThanOrEqual` |
+| `CdnFrontdoorRuleRequestPathOperator` | `notlessthan` | `notLessThan` |
+| `CdnFrontdoorRuleRequestPathOperator` | `notlessthanorequal` | `notLessThanOrEqual` |
+| `CdnFrontdoorRuleRequestPathOperator` | `notregex` | `notRegEx` |
+| `CdnFrontdoorRuleRequestPathOperator` | `notwildcard` | `notWildcard` |
+| `CdnFrontdoorRuleRequestPathOperator` | `regex` | `regEx` |
+| `CdnFrontdoorRuleSocketAddressOperator` | `notipmatch` | `notIpmatch` |
+| `CdnFrontdoorRuleTransforms` | `removenulls` | `removeNulls` |
+| `CdnFrontdoorRuleTransforms` | `urldecode` | `urlDecode` |
+| `CdnFrontdoorRuleTransforms` | `urlencode` | `urlEncode` |
+| `CdnProfileSku` | `standardChinacdn` | `standardChinaCdn` |
+| `CognitiveAccountBypass` | `azureservices` | `azureServices` |
+| `CognitiveAccountConnectionAccountKeyCategory` | `azurestorageaccount` | `azureStorageAccount` |
+| `CognitiveAccountConnectionAccountManagedIdentityCategory` | `azurekeyvault` | `azureKeyVault` |
+| `CognitiveAccountConnectionAccountManagedIdentityCategory` | `azureopenai` | `azureOpenAi` |
+| `CognitiveAccountConnectionAccountManagedIdentityCategory` | `azurestorageaccount` | `azureStorageAccount` |
+| `CognitiveAccountConnectionApiKeyCategory` | `apikey` | `apiKey` |
+| `CognitiveAccountConnectionApiKeyCategory` | `apimanagement` | `apiManagement` |
+| `CognitiveAccountConnectionApiKeyCategory` | `appconfig` | `appConfig` |
+| `CognitiveAccountConnectionApiKeyCategory` | `appinsights` | `appInsights` |
+| `CognitiveAccountConnectionApiKeyCategory` | `azureopenai` | `azureOpenAi` |
+| `CognitiveAccountConnectionApiKeyCategory` | `bingllmsearch` | `bingLlmsearch` |
+| `CognitiveAccountConnectionApiKeyCategory` | `cognitivesearch` | `cognitiveSearch` |
+| `CognitiveAccountConnectionApiKeyCategory` | `cognitiveservice` | `cognitiveService` |
+| `CognitiveAccountConnectionApiKeyCategory` | `groundingwithbingsearch` | `groundingWithBingSearch` |
+| `CognitiveAccountConnectionApiKeyCategory` | `groundingwithcustomsearch` | `groundingWithCustomSearch` |
+| `CognitiveAccountConnectionApiKeyCategory` | `modelgateway` | `modelGateway` |
+| `CognitiveAccountConnectionApiKeyCategory` | `openai` | `openAi` |
+| `CognitiveAccountConnectionCustomKeysCategory` | `customkeys` | `customKeys` |
+| `CognitiveAccountConnectionCustomKeysCategory` | `remotea2a` | `remoteA2a` |
+| `CognitiveAccountConnectionCustomKeysCategory` | `remotetool` | `remoteTool` |
+| `CognitiveAccountConnectionEntraIdCategory` | `apimanagement` | `apiManagement` |
+| `CognitiveAccountConnectionEntraIdCategory` | `appconfig` | `appConfig` |
+| `CognitiveAccountConnectionEntraIdCategory` | `azureopenai` | `azureOpenAi` |
+| `CognitiveAccountConnectionEntraIdCategory` | `azurestorageaccount` | `azureStorageAccount` |
+| `CognitiveAccountConnectionEntraIdCategory` | `cognitivesearch` | `cognitiveSearch` |
+| `CognitiveAccountConnectionEntraIdCategory` | `cognitiveservice` | `cognitiveService` |
+| `CognitiveAccountConnectionEntraIdCategory` | `cosmosdb` | `cosmosDb` |
+| `CognitiveAccountConnectionEntraIdCategory` | `managedonlineendpoint` | `managedOnlineEndpoint` |
+| `CognitiveAccountConnectionEntraIdCategory` | `microsoftfabric` | `microsoftFabric` |
+| `CognitiveAccountKind` | `anomalydetector` | `anomalyDetector` |
+| `CognitiveAccountKind` | `bingCustomsearch` | `bingCustomSearch` |
+| `CognitiveAccountKind` | `bingSpellcheck` | `bingSpellCheck` |
+| `CognitiveAccountKind` | `bingSpellcheckV7` | `bingSpellCheckV7` |
+| `CognitiveAccountKind` | `cognitiveservices` | `cognitiveServices` |
+| `CognitiveAccountKind` | `computervision` | `computerVision` |
+| `CognitiveAccountKind` | `contentmoderator` | `contentModerator` |
+| `CognitiveAccountKind` | `contentsafety` | `contentSafety` |
+| `CognitiveAccountKind` | `conversationallanguageunderstanding` | `conversationalLanguageUnderstanding` |
+| `CognitiveAccountKind` | `customspeech` | `customSpeech` |
+| `CognitiveAccountKind` | `customvisionPrediction` | `customVisionPrediction` |
+| `CognitiveAccountKind` | `customvisionTraining` | `customVisionTraining` |
+| `CognitiveAccountKind` | `formrecognizer` | `formRecognizer` |
+| `CognitiveAccountKind` | `immersivereader` | `immersiveReader` |
+| `CognitiveAccountKind` | `metricsadvisor` | `metricsAdvisor` |
+| `CognitiveAccountKind` | `openai` | `openAi` |
+| `CognitiveAccountKind` | `qnamaker` | `qnAmaker` |
+| `CognitiveAccountKind` | `speakerrecognition` | `speakerRecognition` |
+| `CognitiveAccountKind` | `speechservices` | `speechServices` |
+| `CognitiveAccountKind` | `speechtranslation` | `speechTranslation` |
+| `CognitiveAccountKind` | `textanalytics` | `textAnalytics` |
+| `CognitiveAccountKind` | `texttranslation` | `textTranslation` |
+| `CognitiveAccountKind` | `weblm` | `webLm` |
+| `CognitiveAccountProjectConnectionEntraIdCategory` | `apimanagement` | `apiManagement` |
+| `CognitiveAccountProjectConnectionEntraIdCategory` | `appconfig` | `appConfig` |
+| `CognitiveAccountProjectConnectionEntraIdCategory` | `azureopenai` | `azureOpenAi` |
+| `CognitiveAccountProjectConnectionEntraIdCategory` | `azurestorageaccount` | `azureStorageAccount` |
+| `CognitiveAccountProjectConnectionEntraIdCategory` | `cognitivesearch` | `cognitiveSearch` |
+| `CognitiveAccountProjectConnectionEntraIdCategory` | `cognitiveservice` | `cognitiveService` |
+| `CognitiveAccountProjectConnectionEntraIdCategory` | `cosmosdb` | `cosmosDb` |
+| `CognitiveAccountProjectConnectionEntraIdCategory` | `managedonlineendpoint` | `managedOnlineEndpoint` |
+| `CognitiveAccountProjectConnectionEntraIdCategory` | `microsoftfabric` | `microsoftFabric` |
+| `CognitiveAccountRaiPolicySource` | `postrun` | `postRun` |
+| `CognitiveAccountRaiPolicySource` | `posttoolcall` | `postToolCall` |
+| `CognitiveAccountRaiPolicySource` | `prerun` | `preRun` |
+| `CognitiveAccountRaiPolicySource` | `pretoolcall` | `preToolCall` |
+| `CognitiveDeploymentSkuName` | `datazonebatch` | `dataZoneBatch` |
+| `CognitiveDeploymentSkuName` | `datazoneprovisionedmanaged` | `dataZoneProvisionedManaged` |
+| `CognitiveDeploymentSkuName` | `datazonestandard` | `dataZoneStandard` |
+| `CognitiveDeploymentSkuName` | `globalbatch` | `globalBatch` |
+| `CognitiveDeploymentSkuName` | `globalprovisionedmanaged` | `globalProvisionedManaged` |
+| `CognitiveDeploymentSkuName` | `globalstandard` | `globalStandard` |
+| `CognitiveDeploymentSkuName` | `provisionedmanaged` | `provisionedManaged` |
+| `CognitiveDeploymentVersionUpgradeOption` | `noautoupgrade` | `noAutoUpgrade` |
+| `CognitiveDeploymentVersionUpgradeOption` | `oncecurrentversionexpired` | `onceCurrentVersionExpired` |
+| `CognitiveDeploymentVersionUpgradeOption` | `oncenewdefaultversionavailable` | `onceNewDefaultVersionAvailable` |
+| `ConsumptionBudgetManagementGroupOperator` | `equalto` | `equalTo` |
+| `ConsumptionBudgetManagementGroupOperator` | `greaterthan` | `greaterThan` |
+| `ConsumptionBudgetManagementGroupOperator` | `greaterthanorequalto` | `greaterThanOrEqualTo` |
+| `ContainerAppCustomDomainCertificateBindingType` | `snienabled` | `sniEnabled` |
+| `ContainerAppEnvironmentStorageAccessMode` | `readonly` | `readOnly` |
+| `ContainerAppEnvironmentStorageAccessMode` | `readwrite` | `readWrite` |
+| `ContainerAppJobStorageType` | `azurefile` | `azureFile` |
+| `ContainerAppJobStorageType` | `emptydir` | `emptyDir` |
+| `ContainerAppJobStorageType` | `nfsazurefile` | `nfsAzureFile` |
+| `ContainerAppStorageType` | `azurefile` | `azureFile` |
+| `ContainerAppStorageType` | `emptydir` | `emptyDir` |
+| `ContainerAppStorageType` | `nfsazurefile` | `nfsAzureFile` |
+| `ContainerConnectedRegistryMode` | `readonly` | `readOnly` |
+| `ContainerConnectedRegistryMode` | `readwrite` | `readWrite` |
+| `ContainerGroupDnsNameLabelReusePolicy` | `resourcegroupreuse` | `resourceGroupReuse` |
+| `ContainerGroupDnsNameLabelReusePolicy` | `subscriptionreuse` | `subscriptionReuse` |
+| `ContainerGroupDnsNameLabelReusePolicy` | `tenantreuse` | `tenantReuse` |
+| `ContainerGroupLogType` | `containerinsights` | `containerInsights` |
+| `ContainerGroupLogType` | `containerinstancelogs` | `containerInstanceLogs` |
+| `ContainerGroupRestartPolicy` | `onfailure` | `onFailure` |
+| `ContainerGroupSku` | `notspecified` | `notSpecified` |
+| `ContainerRegistryNetworkRuleBypassOption` | `azureservices` | `azureServices` |
+| `ContainerRegistryRoleAssignmentMode` | `abacrepositorypermissions` | `abacRepositoryPermissions` |
+| `ContainerRegistryRoleAssignmentMode` | `legacyregistrypermissions` | `legacyRegistryPermissions` |
+| `ContainerRegistryTaskSourceType` | `visualstudioteamservice` | `visualStudioTeamService` |
+| `CosmosdbAccountCapabilitiesName` | `allowselfserveupgradetomongo36` | `allowSelfServeUpgradeToMongo36` |
+| `CosmosdbAccountCapabilitiesName` | `deleteallitemsbypartitionkey` | `deleteAllItemsByPartitionKey` |
+| `CosmosdbAccountCapabilitiesName` | `disableratelimitingresponses` | `disableRateLimitingResponses` |
+| `CosmosdbAccountCapabilitiesName` | `enableaggregationpipeline` | `enableAggregationPipeline` |
+| `CosmosdbAccountCapabilitiesName` | `enablecassandra` | `enableCassandra` |
+| `CosmosdbAccountCapabilitiesName` | `enablefabricnetworkaclbypass` | `enableFabricNetworkAclBypass` |
+| `CosmosdbAccountCapabilitiesName` | `enablegremlin` | `enableGremlin` |
+| `CosmosdbAccountCapabilitiesName` | `enablemongo` | `enableMongo` |
+| `CosmosdbAccountCapabilitiesName` | `enablemongo16mbdocumentsupport` | `enableMongo16mbdocumentSupport` |
+| `CosmosdbAccountCapabilitiesName` | `enablemongoretryablewrites` | `enableMongoRetryableWrites` |
+| `CosmosdbAccountCapabilitiesName` | `enablemongorolebasedaccesscontrol` | `enableMongoRoleBasedAccessControl` |
+| `CosmosdbAccountCapabilitiesName` | `enablenosqlfulltextsearch` | `enableNoSqlfullTextSearch` |
+| `CosmosdbAccountCapabilitiesName` | `enablenosqlvectorsearch` | `enableNoSqlvectorSearch` |
+| `CosmosdbAccountCapabilitiesName` | `enablepartialuniqueindex` | `enablePartialUniqueIndex` |
+| `CosmosdbAccountCapabilitiesName` | `enableserverless` | `enableServerless` |
+| `CosmosdbAccountCapabilitiesName` | `enabletable` | `enableTable` |
+| `CosmosdbAccountCapabilitiesName` | `enablettloncustompath` | `enableTtlOnCustomPath` |
+| `CosmosdbAccountCapabilitiesName` | `enableuniquecompoundnesteddocs` | `enableUniqueCompoundNestedDocs` |
+| `CosmosdbAccountCapabilitiesName` | `mongodbv3p4` | `mongoDbv3p4` |
+| `CosmosdbAccountCapabilitiesName` | `mongoenabledoclevelttl` | `mongoEnableDocLevelTtl` |
+| `CosmosdbAccountConsistencyLevel` | `boundedstaleness` | `boundedStaleness` |
+| `CosmosdbAccountConsistencyLevel` | `consistentprefix` | `consistentPrefix` |
+| `CosmosdbAccountKind` | `globaldocumentdb` | `globalDocumentDb` |
+| `CosmosdbAccountKind` | `mongodb` | `mongoDb` |
+| `CosmosdbAccountSchemaType` | `fullfidelity` | `fullFidelity` |
+| `CosmosdbAccountSchemaType` | `welldefined` | `wellDefined` |
+| `CosmosdbGremlinGraphMode` | `lastwriterwins` | `lastWriterWins` |
+| `CosmosdbPostgresqlClusterCoordinatorServerEdition` | `burstablegeneralpurpose` | `burstableGeneralPurpose` |
+| `CosmosdbPostgresqlClusterCoordinatorServerEdition` | `burstablememoryoptimized` | `burstableMemoryOptimized` |
+| `CosmosdbPostgresqlClusterCoordinatorServerEdition` | `generalpurpose` | `generalPurpose` |
+| `CosmosdbPostgresqlClusterCoordinatorServerEdition` | `memoryoptimized` | `memoryOptimized` |
+| `CosmosdbPostgresqlClusterNodeServerEdition` | `burstablegeneralpurpose` | `burstableGeneralPurpose` |
+| `CosmosdbPostgresqlClusterNodeServerEdition` | `burstablememoryoptimized` | `burstableMemoryOptimized` |
+| `CosmosdbPostgresqlClusterNodeServerEdition` | `generalpurpose` | `generalPurpose` |
+| `CosmosdbPostgresqlClusterNodeServerEdition` | `memoryoptimized` | `memoryOptimized` |
+| `CosmosdbSqlContainerMode` | `lastwriterwins` | `lastWriterWins` |
+| `CosmosdbSqlContainerPartitionKeyKind` | `multihash` | `multiHash` |
+| `CosmosdbSqlRoleDefinitionType` | `builtinrole` | `builtInRole` |
+| `CosmosdbSqlRoleDefinitionType` | `customrole` | `customRole` |
+| `DashboardGrafanaAutoGeneratedDomainNameLabelScope` | `tenantreuse` | `tenantReuse` |
+| `DashboardGrafanaStartTlsPolicy` | `mandatorystarttls` | `mandatoryStartTls` |
+| `DashboardGrafanaStartTlsPolicy` | `nostarttls` | `noStartTls` |
+| `DashboardGrafanaStartTlsPolicy` | `opportunisticstarttls` | `opportunisticStartTls` |
+| `DataAdvisorRecommendationsFilterByCategory` | `highavailability` | `highAvailability` |
+| `DataAdvisorRecommendationsFilterByCategory` | `operationalexcellence` | `operationalExcellence` |
+| `DataExpressRouteCircuitPeeringType` | `azureprivatepeering` | `azurePrivatePeering` |
+| `DataExpressRouteCircuitPeeringType` | `azurepublicpeering` | `azurePublicPeering` |
+| `DataExpressRouteCircuitPeeringType` | `microsoftpeering` | `microsoftPeering` |
+| `DataFactoryDatasetAzureBlobType` | `datetime` | `dateTime` |
+| `DataFactoryDatasetAzureBlobType` | `datetimeoffset` | `dateTimeOffset` |
+| `DataFactoryDatasetAzureBlobType` | `timespan` | `timeSpan` |
+| `DataFactoryDatasetAzureSqlTableType` | `datetime` | `dateTime` |
+| `DataFactoryDatasetAzureSqlTableType` | `datetimeoffset` | `dateTimeOffset` |
+| `DataFactoryDatasetAzureSqlTableType` | `timespan` | `timeSpan` |
+| `DataFactoryDatasetBinaryType` | `targzip` | `tarGzip` |
+| `DataFactoryDatasetBinaryType` | `zipdeflate` | `zipDeflate` |
+| `DataFactoryDatasetCosmosdbSqlapiType` | `datetime` | `dateTime` |
+| `DataFactoryDatasetCosmosdbSqlapiType` | `datetimeoffset` | `dateTimeOffset` |
+| `DataFactoryDatasetCosmosdbSqlapiType` | `timespan` | `timeSpan` |
+| `DataFactoryDatasetDelimitedTextCompressionCodec` | `targzip` | `tarGzip` |
+| `DataFactoryDatasetDelimitedTextCompressionCodec` | `zipdeflate` | `zipDeflate` |
+| `DataFactoryDatasetDelimitedTextType` | `datetime` | `dateTime` |
+| `DataFactoryDatasetDelimitedTextType` | `datetimeoffset` | `dateTimeOffset` |
+| `DataFactoryDatasetDelimitedTextType` | `timespan` | `timeSpan` |
+| `DataFactoryDatasetHttpType` | `datetime` | `dateTime` |
+| `DataFactoryDatasetHttpType` | `datetimeoffset` | `dateTimeOffset` |
+| `DataFactoryDatasetHttpType` | `timespan` | `timeSpan` |
+| `DataFactoryDatasetJsonType` | `datetime` | `dateTime` |
+| `DataFactoryDatasetJsonType` | `datetimeoffset` | `dateTimeOffset` |
+| `DataFactoryDatasetJsonType` | `timespan` | `timeSpan` |
+| `DataFactoryDatasetMysqlType` | `datetime` | `dateTime` |
+| `DataFactoryDatasetMysqlType` | `datetimeoffset` | `dateTimeOffset` |
+| `DataFactoryDatasetMysqlType` | `timespan` | `timeSpan` |
+| `DataFactoryDatasetParquetCompressionCodec` | `targzip` | `tarGzip` |
+| `DataFactoryDatasetParquetCompressionCodec` | `zipdeflate` | `zipDeflate` |
+| `DataFactoryDatasetParquetType` | `datetime` | `dateTime` |
+| `DataFactoryDatasetParquetType` | `datetimeoffset` | `dateTimeOffset` |
+| `DataFactoryDatasetParquetType` | `timespan` | `timeSpan` |
+| `DataFactoryDatasetPostgresqlType` | `datetime` | `dateTime` |
+| `DataFactoryDatasetPostgresqlType` | `datetimeoffset` | `dateTimeOffset` |
+| `DataFactoryDatasetPostgresqlType` | `timespan` | `timeSpan` |
+| `DataFactoryDatasetSqlServerTableType` | `datetime` | `dateTime` |
+| `DataFactoryDatasetSqlServerTableType` | `datetimeoffset` | `dateTimeOffset` |
+| `DataFactoryDatasetSqlServerTableType` | `timespan` | `timeSpan` |
+| `DataFactoryIntegrationRuntimeAzureComputeType` | `computeoptimized` | `computeOptimized` |
+| `DataFactoryIntegrationRuntimeAzureComputeType` | `memoryoptimized` | `memoryOptimized` |
+| `DataFactoryIntegrationRuntimeAzureSsisLicenseType` | `baseprice` | `basePrice` |
+| `DataFactoryIntegrationRuntimeAzureSsisLicenseType` | `licenseincluded` | `licenseIncluded` |
+| `DataFactoryLinkedServiceAzureBlobStorageKind` | `blobstorage` | `blobStorage` |
+| `DataFactoryLinkedServiceAzureBlobStorageKind` | `blockblobstorage` | `blockBlobStorage` |
+| `DataFactoryLinkedServiceAzureBlobStorageKind` | `storagev2` | `storageV2` |
+| `DataFactoryLinkedServiceSftpAuthenticationType` | `multifactor` | `multiFactor` |
+| `DataFactoryLinkedServiceSftpAuthenticationType` | `sshpublickey` | `sshPublicKey` |
+| `DataFactoryTriggerBlobEventEvents` | `microsoftStorageBlobcreated` | `microsoftStorageBlobCreated` |
+| `DataFactoryTriggerBlobEventEvents` | `microsoftStorageBlobdeleted` | `microsoftStorageBlobDeleted` |
+| `DataOracleGiVersionsShape` | `exadbxs` | `exaDbXs` |
+| `DataProtectionBackupPolicyBlobStorageAbsoluteCriteria` | `allbackup` | `allBackup` |
+| `DataProtectionBackupPolicyBlobStorageAbsoluteCriteria` | `firstofday` | `firstOfDay` |
+| `DataProtectionBackupPolicyBlobStorageAbsoluteCriteria` | `firstofmonth` | `firstOfMonth` |
+| `DataProtectionBackupPolicyBlobStorageAbsoluteCriteria` | `firstofweek` | `firstOfWeek` |
+| `DataProtectionBackupPolicyBlobStorageAbsoluteCriteria` | `firstofyear` | `firstOfYear` |
+| `DataProtectionBackupPolicyBlobStorageDataStoreType` | `vaultstore` | `vaultStore` |
+| `DataProtectionBackupPolicyDataLakeStorageAbsoluteCriteria` | `allbackup` | `allBackup` |
+| `DataProtectionBackupPolicyDataLakeStorageAbsoluteCriteria` | `firstofday` | `firstOfDay` |
+| `DataProtectionBackupPolicyDataLakeStorageAbsoluteCriteria` | `firstofmonth` | `firstOfMonth` |
+| `DataProtectionBackupPolicyDataLakeStorageAbsoluteCriteria` | `firstofweek` | `firstOfWeek` |
+| `DataProtectionBackupPolicyDataLakeStorageAbsoluteCriteria` | `firstofyear` | `firstOfYear` |
+| `DataProtectionBackupPolicyDiskAbsoluteCriteria` | `allbackup` | `allBackup` |
+| `DataProtectionBackupPolicyDiskAbsoluteCriteria` | `firstofday` | `firstOfDay` |
+| `DataProtectionBackupPolicyDiskAbsoluteCriteria` | `firstofmonth` | `firstOfMonth` |
+| `DataProtectionBackupPolicyDiskAbsoluteCriteria` | `firstofweek` | `firstOfWeek` |
+| `DataProtectionBackupPolicyDiskAbsoluteCriteria` | `firstofyear` | `firstOfYear` |
+| `DataProtectionBackupPolicyKubernetesClusterAbsoluteCriteria` | `allbackup` | `allBackup` |
+| `DataProtectionBackupPolicyKubernetesClusterAbsoluteCriteria` | `firstofday` | `firstOfDay` |
+| `DataProtectionBackupPolicyKubernetesClusterAbsoluteCriteria` | `firstofmonth` | `firstOfMonth` |
+| `DataProtectionBackupPolicyKubernetesClusterAbsoluteCriteria` | `firstofweek` | `firstOfWeek` |
+| `DataProtectionBackupPolicyKubernetesClusterAbsoluteCriteria` | `firstofyear` | `firstOfYear` |
+| `DataProtectionBackupPolicyKubernetesClusterDataStoreType` | `operationalstore` | `operationalStore` |
+| `DataProtectionBackupPolicyKubernetesClusterDataStoreType` | `vaultstore` | `vaultStore` |
+| `DataProtectionBackupPolicyMysqlFlexibleServerAbsoluteCriteria` | `allbackup` | `allBackup` |
+| `DataProtectionBackupPolicyMysqlFlexibleServerAbsoluteCriteria` | `firstofday` | `firstOfDay` |
+| `DataProtectionBackupPolicyMysqlFlexibleServerAbsoluteCriteria` | `firstofmonth` | `firstOfMonth` |
+| `DataProtectionBackupPolicyMysqlFlexibleServerAbsoluteCriteria` | `firstofweek` | `firstOfWeek` |
+| `DataProtectionBackupPolicyMysqlFlexibleServerAbsoluteCriteria` | `firstofyear` | `firstOfYear` |
+| `DataProtectionBackupPolicyMysqlFlexibleServerDataStoreType` | `vaultstore` | `vaultStore` |
+| `DataProtectionBackupPolicyPostgresqlFlexibleServerAbsoluteCriteria` | `allbackup` | `allBackup` |
+| `DataProtectionBackupPolicyPostgresqlFlexibleServerAbsoluteCriteria` | `firstofday` | `firstOfDay` |
+| `DataProtectionBackupPolicyPostgresqlFlexibleServerAbsoluteCriteria` | `firstofmonth` | `firstOfMonth` |
+| `DataProtectionBackupPolicyPostgresqlFlexibleServerAbsoluteCriteria` | `firstofweek` | `firstOfWeek` |
+| `DataProtectionBackupPolicyPostgresqlFlexibleServerAbsoluteCriteria` | `firstofyear` | `firstOfYear` |
+| `DataProtectionBackupPolicyPostgresqlFlexibleServerDataStoreType` | `vaultstore` | `vaultStore` |
+| `DataProtectionBackupVaultDatastoreType` | `archivestore` | `archiveStore` |
+| `DataProtectionBackupVaultDatastoreType` | `operationalstore` | `operationalStore` |
+| `DataProtectionBackupVaultDatastoreType` | `vaultstore` | `vaultStore` |
+| `DataProtectionBackupVaultRedundancy` | `georedundant` | `geoRedundant` |
+| `DataProtectionBackupVaultRedundancy` | `locallyredundant` | `locallyRedundant` |
+| `DataProtectionBackupVaultRedundancy` | `zoneredundant` | `zoneRedundant` |
+| `DataProtectionBackupVaultSoftDelete` | `alwayson` | `alwaysOn` |
+| `DataPublicMaintenanceConfigurationsScope` | `inguestpatch` | `inGuestPatch` |
+| `DataPublicMaintenanceConfigurationsScope` | `sqlmanagedinstance` | `sqlmanagedInstance` |
+| `DataShareKind` | `copybased` | `copyBased` |
+| `DataShareKind` | `inplace` | `inPlace` |
+| `DataSourceControlTokenType` | `github` | `gitHub` |
+| `DataSourceControlTokenType` | `onedrive` | `oneDrive` |
+| `DataSystemCenterVirtualMachineManagerInventoryItemsInventoryType` | `virtualmachine` | `virtualMachine` |
+| `DataSystemCenterVirtualMachineManagerInventoryItemsInventoryType` | `virtualmachinetemplate` | `virtualMachineTemplate` |
+| `DataSystemCenterVirtualMachineManagerInventoryItemsInventoryType` | `virtualnetwork` | `virtualNetwork` |
+| `DatabaseMigrationProjectSourcePlatform` | `mongodb` | `mongoDb` |
+| `DatabaseMigrationProjectSourcePlatform` | `mysql` | `mySql` |
+| `DatabaseMigrationProjectSourcePlatform` | `postgresql` | `postgreSql` |
+| `DatabaseMigrationProjectTargetPlatform` | `azuredbformysql` | `azureDbForMySql` |
+| `DatabaseMigrationProjectTargetPlatform` | `azuredbforpostgresql` | `azureDbForPostgreSql` |
+| `DatabaseMigrationProjectTargetPlatform` | `mongodb` | `mongoDb` |
+| `DatabaseMigrationServiceSkuName` | `premium4vcores` | `premium4vCores` |
+| `DatabaseMigrationServiceSkuName` | `standard1vcores` | `standard1vCores` |
+| `DatabaseMigrationServiceSkuName` | `standard2vcores` | `standard2vCores` |
+| `DatabaseMigrationServiceSkuName` | `standard4vcores` | `standard4vCores` |
+| `DatabricksWorkspaceNetworkSecurityGroupRulesRequired` | `allrules` | `allRules` |
+| `DatabricksWorkspaceNetworkSecurityGroupRulesRequired` | `noazuredatabricksrules` | `noAzureDatabricksRules` |
+| `DatabricksWorkspaceNetworkSecurityGroupRulesRequired` | `noazureservicerules` | `noAzureServiceRules` |
+| `DedicatedHardwareSecurityModuleSkuName` | `payshield10kLmk1Cps250` | `payShield10kLmk1Cps250` |
+| `DedicatedHardwareSecurityModuleSkuName` | `payshield10kLmk1Cps2500` | `payShield10kLmk1Cps2500` |
+| `DedicatedHardwareSecurityModuleSkuName` | `payshield10kLmk1Cps60` | `payShield10kLmk1Cps60` |
+| `DedicatedHardwareSecurityModuleSkuName` | `payshield10kLmk2Cps250` | `payShield10kLmk2Cps250` |
+| `DedicatedHardwareSecurityModuleSkuName` | `payshield10kLmk2Cps2500` | `payShield10kLmk2Cps2500` |
+| `DedicatedHardwareSecurityModuleSkuName` | `payshield10kLmk2Cps60` | `payShield10kLmk2Cps60` |
+| `DedicatedHardwareSecurityModuleSkuName` | `safenetLunaNetworkHsmA790` | `safeNetLunaNetworkHsmA790` |
+| `DedicatedHostSkuName` | `mdmsv2medmemType1` | `mdmsv2medMemType1` |
+| `DedicatedHostSkuName` | `mdsv2medmemType1` | `mdsv2medMemType1` |
+| `DedicatedHostSkuName` | `mmsv2medmemType1` | `mmsv2medMemType1` |
+| `DedicatedHostSkuName` | `msv2medmemType1` | `msv2medMemType1` |
+| `DevCenterNetworkConnectionDomainJoinType` | `azureadjoin` | `azureAdjoin` |
+| `DevCenterNetworkConnectionDomainJoinType` | `hybridazureadjoin` | `hybridAzureAdjoin` |
+| `DevTestPolicyEvaluatorType` | `allowedvaluespolicy` | `allowedValuesPolicy` |
+| `DevTestPolicyEvaluatorType` | `maxvaluepolicy` | `maxValuePolicy` |
+| `DevTestPolicyName` | `galleryimage` | `galleryImage` |
+| `DevTestPolicyName` | `labpremiumvmcount` | `labPremiumVmCount` |
+| `DevTestPolicyName` | `labtargetcost` | `labTargetCost` |
+| `DevTestPolicyName` | `labvmcount` | `labVmCount` |
+| `DevTestPolicyName` | `labvmsize` | `labVmSize` |
+| `DevTestPolicyName` | `userownedlabpremiumvmcount` | `userOwnedLabPremiumVmCount` |
+| `DevTestPolicyName` | `userownedlabvmcount` | `userOwnedLabVmCount` |
+| `DevTestPolicyName` | `userownedlabvmcountinsubnet` | `userOwnedLabVmCountInSubnet` |
+| `DiskEncryptionSetEncryptionType` | `confidentialvmencryptedwithcustomerkey` | `confidentialVmEncryptedWithCustomerKey` |
+| `DiskEncryptionSetEncryptionType` | `encryptionatrestwithcustomerkey` | `encryptionAtRestWithCustomerKey` |
+| `DiskEncryptionSetEncryptionType` | `encryptionatrestwithplatformandcustomerkeys` | `encryptionAtRestWithPlatformAndCustomerKeys` |
+| `ElasticSanVolumeGroupEncryptionType` | `encryptionatrestwithcustomermanagedkey` | `encryptionAtRestWithCustomerManagedKey` |
+| `ElasticSanVolumeGroupEncryptionType` | `encryptionatrestwithplatformkey` | `encryptionAtRestWithPlatformKey` |
+| `ElasticSanVolumeSourceType` | `diskrestorepoint` | `diskRestorePoint` |
+| `ElasticSanVolumeSourceType` | `disksnapshot` | `diskSnapshot` |
+| `ElasticSanVolumeSourceType` | `volumesnapshot` | `volumeSnapshot` |
+| `EmailCommunicationServiceDomainManagement` | `azuremanaged` | `azureManaged` |
+| `EmailCommunicationServiceDomainManagement` | `customermanaged` | `customerManaged` |
+| `EmailCommunicationServiceDomainManagement` | `customermanagedinexchangeonline` | `customerManagedInExchangeOnline` |
+| `EventgridDomainDataResidencyBoundary` | `withingeopair` | `withinGeopair` |
+| `EventgridDomainDataResidencyBoundary` | `withinregion` | `withinRegion` |
+| `EventgridDomainInputSchema` | `cloudeventschemav10` | `cloudEventSchemaV10` |
+| `EventgridDomainInputSchema` | `customeventschema` | `customEventSchema` |
+| `EventgridDomainInputSchema` | `eventgridschema` | `eventGridSchema` |
+| `EventgridEventSubscriptionDeadLetterIdentityType` | `systemassigned` | `systemAssigned` |
+| `EventgridEventSubscriptionDeadLetterIdentityType` | `userassigned` | `userAssigned` |
+| `EventgridEventSubscriptionEventDeliverySchema` | `cloudeventschemav10` | `cloudEventSchemaV10` |
+| `EventgridEventSubscriptionEventDeliverySchema` | `custominputschema` | `customInputSchema` |
+| `EventgridEventSubscriptionEventDeliverySchema` | `eventgridschema` | `eventGridSchema` |
+| `EventgridNamespaceAlternativeAuthenticationNameSource` | `clientcertificatedns` | `clientCertificateDns` |
+| `EventgridNamespaceAlternativeAuthenticationNameSource` | `clientcertificateemail` | `clientCertificateEmail` |
+| `EventgridNamespaceAlternativeAuthenticationNameSource` | `clientcertificateip` | `clientCertificateIp` |
+| `EventgridNamespaceAlternativeAuthenticationNameSource` | `clientcertificatesubject` | `clientCertificateSubject` |
+| `EventgridNamespaceAlternativeAuthenticationNameSource` | `clientcertificateuri` | `clientCertificateUri` |
+| `EventgridPartnerNamespacePartnerTopicRoutingMode` | `channelnameheader` | `channelNameHeader` |
+| `EventgridPartnerNamespacePartnerTopicRoutingMode` | `sourceeventattribute` | `sourceEventAttribute` |
+| `EventgridSystemTopicEventSubscriptionDeadLetterIdentityType` | `systemassigned` | `systemAssigned` |
+| `EventgridSystemTopicEventSubscriptionDeadLetterIdentityType` | `userassigned` | `userAssigned` |
+| `EventgridSystemTopicEventSubscriptionEventDeliverySchema` | `cloudeventschemav10` | `cloudEventSchemaV10` |
+| `EventgridSystemTopicEventSubscriptionEventDeliverySchema` | `custominputschema` | `customInputSchema` |
+| `EventgridSystemTopicEventSubscriptionEventDeliverySchema` | `eventgridschema` | `eventGridSchema` |
+| `EventgridTopicDataResidencyBoundary` | `withingeopair` | `withinGeopair` |
+| `EventgridTopicDataResidencyBoundary` | `withinregion` | `withinRegion` |
+| `EventgridTopicInputSchema` | `cloudeventschemav10` | `cloudEventSchemaV10` |
+| `EventgridTopicInputSchema` | `customeventschema` | `customEventSchema` |
+| `EventgridTopicInputSchema` | `eventgridschema` | `eventGridSchema` |
+| `EventhubDestinationName` | `eventhubarchiveAzureblockblob` | `eventHubArchiveAzureBlockBlob` |
+| `EventhubEncoding` | `avrodeflate` | `avroDeflate` |
+| `EventhubStatus` | `senddisabled` | `sendDisabled` |
+| `EventhubStorageAuthenticationType` | `storagesas` | `storageSas` |
+| `EventhubStorageAuthenticationType` | `systemassigned` | `systemAssigned` |
+| `EventhubStorageAuthenticationType` | `userassigned` | `userAssigned` |
+| `ExpressRouteCircuitFamily` | `metereddata` | `meteredData` |
+| `ExpressRouteCircuitFamily` | `unlimiteddata` | `unlimitedData` |
+| `ExpressRouteCircuitPeeringType` | `azureprivatepeering` | `azurePrivatePeering` |
+| `ExpressRouteCircuitPeeringType` | `azurepublicpeering` | `azurePublicPeering` |
+| `ExpressRouteCircuitPeeringType` | `microsoftpeering` | `microsoftPeering` |
+| `ExpressRoutePortBillingType` | `metereddata` | `meteredData` |
+| `ExpressRoutePortBillingType` | `unlimiteddata` | `unlimitedData` |
+| `ExpressRoutePortEncapsulation` | `qinq` | `qinQ` |
+| `FrontdoorCacheQueryParameterStripDirective` | `stripall` | `stripAll` |
+| `FrontdoorCacheQueryParameterStripDirective` | `stripallexcept` | `stripAllExcept` |
+| `FrontdoorCacheQueryParameterStripDirective` | `stripnone` | `stripNone` |
+| `FrontdoorCacheQueryParameterStripDirective` | `striponly` | `stripOnly` |
+| `FrontdoorCustomHttpsConfigurationCertificateSource` | `azurekeyvault` | `azureKeyVault` |
+| `FrontdoorCustomHttpsConfigurationCertificateSource` | `frontdoor` | `frontDoor` |
+| `FrontdoorFirewallPolicyExclusionMatchVariable` | `querystringargnames` | `queryStringArgNames` |
+| `FrontdoorFirewallPolicyExclusionMatchVariable` | `requestbodypostargnames` | `requestBodyPostArgNames` |
+| `FrontdoorFirewallPolicyExclusionMatchVariable` | `requestcookienames` | `requestCookieNames` |
+| `FrontdoorFirewallPolicyExclusionMatchVariable` | `requestheadernames` | `requestHeaderNames` |
+| `FrontdoorFirewallPolicyExclusionOperator` | `endswith` | `endsWith` |
+| `FrontdoorFirewallPolicyExclusionOperator` | `equalsany` | `equalsAny` |
+| `FrontdoorFirewallPolicyExclusionOperator` | `startswith` | `startsWith` |
+| `FrontdoorFirewallPolicyMatchConditionMatchVariable` | `postargs` | `postArgs` |
+| `FrontdoorFirewallPolicyMatchConditionMatchVariable` | `querystring` | `queryString` |
+| `FrontdoorFirewallPolicyMatchConditionMatchVariable` | `remoteaddr` | `remoteAddr` |
+| `FrontdoorFirewallPolicyMatchConditionMatchVariable` | `requestbody` | `requestBody` |
+| `FrontdoorFirewallPolicyMatchConditionMatchVariable` | `requestheader` | `requestHeader` |
+| `FrontdoorFirewallPolicyMatchConditionMatchVariable` | `requestmethod` | `requestMethod` |
+| `FrontdoorFirewallPolicyMatchConditionMatchVariable` | `requesturi` | `requestUri` |
+| `FrontdoorFirewallPolicyMatchConditionMatchVariable` | `socketaddr` | `socketAddr` |
+| `FrontdoorFirewallPolicyMatchConditionOperator` | `beginswith` | `beginsWith` |
+| `FrontdoorFirewallPolicyMatchConditionOperator` | `endswith` | `endsWith` |
+| `FrontdoorFirewallPolicyMatchConditionOperator` | `geomatch` | `geoMatch` |
+| `FrontdoorFirewallPolicyMatchConditionOperator` | `greaterthan` | `greaterThan` |
+| `FrontdoorFirewallPolicyMatchConditionOperator` | `greaterthanorequal` | `greaterThanOrEqual` |
+| `FrontdoorFirewallPolicyMatchConditionOperator` | `lessthan` | `lessThan` |
+| `FrontdoorFirewallPolicyMatchConditionOperator` | `lessthanorequal` | `lessThanOrEqual` |
+| `FrontdoorFirewallPolicyMatchConditionOperator` | `regex` | `regEx` |
+| `FrontdoorFirewallPolicyTransforms` | `removenulls` | `removeNulls` |
+| `FrontdoorFirewallPolicyTransforms` | `urldecode` | `urlDecode` |
+| `FrontdoorFirewallPolicyTransforms` | `urlencode` | `urlEncode` |
+| `FrontdoorFirewallPolicyType` | `matchrule` | `matchRule` |
+| `FrontdoorFirewallPolicyType` | `ratelimitrule` | `rateLimitRule` |
+| `FrontdoorForwardingProtocol` | `httponly` | `httpOnly` |
+| `FrontdoorForwardingProtocol` | `httpsonly` | `httpsOnly` |
+| `FrontdoorForwardingProtocol` | `matchrequest` | `matchRequest` |
+| `FrontdoorRedirectProtocol` | `httponly` | `httpOnly` |
+| `FrontdoorRedirectProtocol` | `httpsonly` | `httpsOnly` |
+| `FrontdoorRedirectProtocol` | `matchrequest` | `matchRequest` |
+| `FrontdoorRedirectType` | `permanentredirect` | `permanentRedirect` |
+| `FrontdoorRedirectType` | `temporaryredirect` | `temporaryRedirect` |
+| `FrontdoorRulesEngineOperator` | `beginswith` | `beginsWith` |
+| `FrontdoorRulesEngineOperator` | `endswith` | `endsWith` |
+| `FrontdoorRulesEngineOperator` | `geomatch` | `geoMatch` |
+| `FrontdoorRulesEngineOperator` | `greaterthan` | `greaterThan` |
+| `FrontdoorRulesEngineOperator` | `greaterthanorequal` | `greaterThanOrEqual` |
+| `FrontdoorRulesEngineOperator` | `lessthan` | `lessThan` |
+| `FrontdoorRulesEngineOperator` | `lessthanorequal` | `lessThanOrEqual` |
+| `FrontdoorRulesEngineTransform` | `removenulls` | `removeNulls` |
+| `FrontdoorRulesEngineTransform` | `urldecode` | `urlDecode` |
+| `FrontdoorRulesEngineTransform` | `urlencode` | `urlEncode` |
+| `FrontdoorRulesEngineVariable` | `ismobile` | `isMobile` |
+| `FrontdoorRulesEngineVariable` | `postargs` | `postArgs` |
+| `FrontdoorRulesEngineVariable` | `querystring` | `queryString` |
+| `FrontdoorRulesEngineVariable` | `remoteaddr` | `remoteAddr` |
+| `FrontdoorRulesEngineVariable` | `requestbody` | `requestBody` |
+| `FrontdoorRulesEngineVariable` | `requestfilename` | `requestFilename` |
+| `FrontdoorRulesEngineVariable` | `requestfilenameextension` | `requestFilenameExtension` |
+| `FrontdoorRulesEngineVariable` | `requestheader` | `requestHeader` |
+| `FrontdoorRulesEngineVariable` | `requestmethod` | `requestMethod` |
+| `FrontdoorRulesEngineVariable` | `requestpath` | `requestPath` |
+| `FrontdoorRulesEngineVariable` | `requestscheme` | `requestScheme` |
+| `FrontdoorRulesEngineVariable` | `requesturi` | `requestUri` |
+| `FunctionAppConnectionClientType` | `springboot` | `springBoot` |
+| `FunctionAppConnectionType` | `serviceprincipalcertificate` | `servicePrincipalCertificate` |
+| `FunctionAppConnectionType` | `serviceprincipalsecret` | `servicePrincipalSecret` |
+| `FunctionAppConnectionType` | `systemassignedidentity` | `systemAssignedIdentity` |
+| `FunctionAppConnectionType` | `userassignedidentity` | `userAssignedIdentity` |
+| `FunctionAppConnectionVnetSolution` | `privatelink` | `privateLink` |
+| `FunctionAppConnectionVnetSolution` | `serviceendpoint` | `serviceEndpoint` |
+| `FunctionAppFlexConsumptionClientCertificateMode` | `optionalinteractiveuser` | `optionalInteractiveUser` |
+| `FunctionAppFlexConsumptionCookieExpirationConvention` | `fixedtime` | `fixedTime` |
+| `FunctionAppFlexConsumptionCookieExpirationConvention` | `identityproviderderived` | `identityProviderDerived` |
+| `FunctionAppFlexConsumptionDefaultProvider` | `azureactivedirectory` | `azureActiveDirectory` |
+| `FunctionAppFlexConsumptionDefaultProvider` | `microsoftaccount` | `microsoftAccount` |
+| `FunctionAppFlexConsumptionForwardProxyConvention` | `noproxy` | `noProxy` |
+| `FunctionAppFlexConsumptionLoadBalancingMode` | `leastrequests` | `leastRequests` |
+| `FunctionAppFlexConsumptionLoadBalancingMode` | `leastresponsetime` | `leastResponseTime` |
+| `FunctionAppFlexConsumptionLoadBalancingMode` | `persiteroundrobin` | `perSiteRoundRobin` |
+| `FunctionAppFlexConsumptionLoadBalancingMode` | `requesthash` | `requestHash` |
+| `FunctionAppFlexConsumptionLoadBalancingMode` | `weightedroundrobin` | `weightedRoundRobin` |
+| `FunctionAppFlexConsumptionLoadBalancingMode` | `weightedtotaltraffic` | `weightedTotalTraffic` |
+| `FunctionAppFlexConsumptionStorageAuthenticationType` | `storageaccountconnectionstring` | `storageAccountConnectionString` |
+| `FunctionAppFlexConsumptionStorageAuthenticationType` | `systemassignedidentity` | `systemAssignedIdentity` |
+| `FunctionAppFlexConsumptionStorageAuthenticationType` | `userassignedidentity` | `userAssignedIdentity` |
+| `FunctionAppFlexConsumptionStorageContainerType` | `blobcontainer` | `blobContainer` |
+| `FunctionAppFlexConsumptionType` | `apihub` | `apiHub` |
+| `FunctionAppFlexConsumptionType` | `docdb` | `docDb` |
+| `FunctionAppFlexConsumptionType` | `eventhub` | `eventHub` |
+| `FunctionAppFlexConsumptionType` | `mysql` | `mySql` |
+| `FunctionAppFlexConsumptionType` | `notificationhub` | `notificationHub` |
+| `FunctionAppFlexConsumptionType` | `postgresql` | `postgreSql` |
+| `FunctionAppFlexConsumptionType` | `rediscache` | `redisCache` |
+| `FunctionAppFlexConsumptionType` | `servicebus` | `serviceBus` |
+| `FunctionAppFlexConsumptionUnauthenticatedAction` | `allowanonymous` | `allowAnonymous` |
+| `FunctionAppFlexConsumptionUnauthenticatedAction` | `redirecttologinpage` | `redirectToLoginPage` |
+| `FunctionAppFlexConsumptionUnauthenticatedClientAction` | `allowanonymous` | `allowAnonymous` |
+| `FunctionAppFlexConsumptionUnauthenticatedClientAction` | `redirecttologinpage` | `redirectToLoginPage` |
+| `FunctionAppFunctionLanguage` | `powershell` | `powerShell` |
+| `FunctionAppFunctionLanguage` | `typescript` | `typeScript` |
+| `HdinsightHadoopClusterVmSize` | `extralarge` | `extraLarge` |
+| `HdinsightHadoopClusterVmSize` | `extrasmall` | `extraSmall` |
+| `HdinsightHbaseClusterVmSize` | `extralarge` | `extraLarge` |
+| `HdinsightHbaseClusterVmSize` | `extrasmall` | `extraSmall` |
+| `HdinsightInteractiveQueryClusterVmSize` | `extralarge` | `extraLarge` |
+| `HdinsightInteractiveQueryClusterVmSize` | `extrasmall` | `extraSmall` |
+| `HdinsightKafkaClusterVmSize` | `extralarge` | `extraLarge` |
+| `HdinsightKafkaClusterVmSize` | `extrasmall` | `extraSmall` |
+| `HdinsightSparkClusterVmSize` | `extralarge` | `extraLarge` |
+| `HdinsightSparkClusterVmSize` | `extrasmall` | `extraSmall` |
+| `HorizondbClusterHighAvailabilityMode` | `anyzone` | `anyZone` |
+| `HorizondbClusterHighAvailabilityMode` | `zoneredundant` | `zoneRedundant` |
+| `ImageCaching` | `readonly` | `readOnly` |
+| `ImageCaching` | `readwrite` | `readWrite` |
+| `ImageStorageType` | `premiumv2Lrs` | `premiumV2Lrs` |
+| `ImageStorageType` | `standardssdLrs` | `standardSsdLrs` |
+| `ImageStorageType` | `standardssdZrs` | `standardSsdZrs` |
+| `ImageStorageType` | `ultrassdLrs` | `ultraSsdLrs` |
+| `IotSecurityDeviceGroupType` | `activeconnectionsnotinallowedrange` | `activeConnectionsNotInAllowedRange` |
+| `IotSecurityDeviceGroupType` | `amqpc2dmessagesnotinallowedrange` | `amqpC2dmessagesNotInAllowedRange` |
+| `IotSecurityDeviceGroupType` | `amqpc2drejectedmessagesnotinallowedrange` | `amqpC2drejectedMessagesNotInAllowedRange` |
+| `IotSecurityDeviceGroupType` | `amqpd2cmessagesnotinallowedrange` | `amqpD2cmessagesNotInAllowedRange` |
+| `IotSecurityDeviceGroupType` | `directmethodinvokesnotinallowedrange` | `directMethodInvokesNotInAllowedRange` |
+| `IotSecurityDeviceGroupType` | `failedlocalloginsnotinallowedrange` | `failedLocalLoginsNotInAllowedRange` |
+| `IotSecurityDeviceGroupType` | `fileuploadsnotinallowedrange` | `fileUploadsNotInAllowedRange` |
+| `IotSecurityDeviceGroupType` | `httpc2dmessagesnotinallowedrange` | `httpC2dmessagesNotInAllowedRange` |
+| `IotSecurityDeviceGroupType` | `httpc2drejectedmessagesnotinallowedrange` | `httpC2drejectedMessagesNotInAllowedRange` |
+| `IotSecurityDeviceGroupType` | `httpd2cmessagesnotinallowedrange` | `httpD2cmessagesNotInAllowedRange` |
+| `IotSecurityDeviceGroupType` | `mqttc2dmessagesnotinallowedrange` | `mqttC2dmessagesNotInAllowedRange` |
+| `IotSecurityDeviceGroupType` | `mqttc2drejectedmessagesnotinallowedrange` | `mqttC2drejectedMessagesNotInAllowedRange` |
+| `IotSecurityDeviceGroupType` | `mqttd2cmessagesnotinallowedrange` | `mqttD2cmessagesNotInAllowedRange` |
+| `IotSecurityDeviceGroupType` | `queuepurgesnotinallowedrange` | `queuePurgesNotInAllowedRange` |
+| `IotSecurityDeviceGroupType` | `twinupdatesnotinallowedrange` | `twinUpdatesNotInAllowedRange` |
+| `IotSecurityDeviceGroupType` | `unauthorizedoperationsnotinallowedrange` | `unauthorizedOperationsNotInAllowedRange` |
+| `IotSecuritySolutionEventsToExport` | `rawevents` | `rawEvents` |
+| `IothubDpsAllocationPolicy` | `geolatency` | `geoLatency` |
+| `IothubDpsTarget` | `deviceapi` | `deviceApi` |
+| `IothubDpsTarget` | `serviceapi` | `serviceApi` |
+| `IothubFallbackRouteSource` | `deviceconnectionstateevents` | `deviceConnectionStateEvents` |
+| `IothubFallbackRouteSource` | `devicejoblifecycleevents` | `deviceJobLifecycleEvents` |
+| `IothubFallbackRouteSource` | `devicelifecycleevents` | `deviceLifecycleEvents` |
+| `IothubFallbackRouteSource` | `devicemessages` | `deviceMessages` |
+| `IothubFallbackRouteSource` | `digitaltwinchangeevents` | `digitalTwinChangeEvents` |
+| `IothubFallbackRouteSource` | `twinchangeevents` | `twinChangeEvents` |
+| `IothubRouteSource` | `deviceconnectionstateevents` | `deviceConnectionStateEvents` |
+| `IothubRouteSource` | `devicejoblifecycleevents` | `deviceJobLifecycleEvents` |
+| `IothubRouteSource` | `devicelifecycleevents` | `deviceLifecycleEvents` |
+| `IothubRouteSource` | `devicemessages` | `deviceMessages` |
+| `IothubRouteSource` | `digitaltwinchangeevents` | `digitalTwinChangeEvents` |
+| `IothubRouteSource` | `twinchangeevents` | `twinChangeEvents` |
+| `IothubSource` | `deviceconnectionstateevents` | `deviceConnectionStateEvents` |
+| `IothubSource` | `devicejoblifecycleevents` | `deviceJobLifecycleEvents` |
+| `IothubSource` | `devicelifecycleevents` | `deviceLifecycleEvents` |
+| `IothubSource` | `devicemessages` | `deviceMessages` |
+| `IothubSource` | `digitaltwinchangeevents` | `digitalTwinChangeEvents` |
+| `IothubSource` | `twinchangeevents` | `twinChangeEvents` |
+| `KeyVaultAccessPolicyCertificatePermissions` | `deleteissuers` | `deleteIssuers` |
+| `KeyVaultAccessPolicyCertificatePermissions` | `getissuers` | `getIssuers` |
+| `KeyVaultAccessPolicyCertificatePermissions` | `listissuers` | `listIssuers` |
+| `KeyVaultAccessPolicyCertificatePermissions` | `managecontacts` | `manageContacts` |
+| `KeyVaultAccessPolicyCertificatePermissions` | `manageissuers` | `manageIssuers` |
+| `KeyVaultAccessPolicyCertificatePermissions` | `setissuers` | `setIssuers` |
+| `KeyVaultAccessPolicyKeyPermissions` | `getrotationpolicy` | `getRotationPolicy` |
+| `KeyVaultAccessPolicyKeyPermissions` | `setrotationpolicy` | `setRotationPolicy` |
+| `KeyVaultAccessPolicyKeyPermissions` | `unwrapkey` | `unwrapKey` |
+| `KeyVaultAccessPolicyKeyPermissions` | `wrapkey` | `wrapKey` |
+| `KeyVaultAccessPolicyStoragePermissions` | `deletesas` | `deleteSas` |
+| `KeyVaultAccessPolicyStoragePermissions` | `getsas` | `getSas` |
+| `KeyVaultAccessPolicyStoragePermissions` | `listsas` | `listSas` |
+| `KeyVaultAccessPolicyStoragePermissions` | `regeneratekey` | `regenerateKey` |
+| `KeyVaultAccessPolicyStoragePermissions` | `setsas` | `setSas` |
+| `KeyVaultBypass` | `azureservices` | `azureServices` |
+| `KeyVaultCertificateIssuerProviderName` | `digicert` | `digiCert` |
+| `KeyVaultCertificateIssuerProviderName` | `globalsign` | `globalSign` |
+| `KeyVaultCertificateIssuerProviderName` | `onecertv2Privateca` | `oneCertV2PrivateCa` |
+| `KeyVaultCertificateIssuerProviderName` | `onecertv2Publicca` | `oneCertV2PublicCa` |
+| `KeyVaultCertificateIssuerProviderName` | `ssladminv2` | `sslAdminV2` |
+| `KeyVaultKeyOpts` | `unwrapkey` | `unwrapKey` |
+| `KeyVaultKeyOpts` | `wrapkey` | `wrapKey` |
+| `KeyVaultManagedHardwareSecurityModuleBypass` | `azureservices` | `azureServices` |
+| `KeyVaultManagedHardwareSecurityModuleKeyOpts` | `unwrapkey` | `unwrapKey` |
+| `KeyVaultManagedHardwareSecurityModuleKeyOpts` | `wrapkey` | `wrapKey` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions` | `microsoftKeyvaultManagedhsmBackupStartAction` | `microsoftKeyVaultManagedHsmBackupStartAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions` | `microsoftKeyvaultManagedhsmBackupStatusAction` | `microsoftKeyVaultManagedHsmBackupStatusAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions` | `microsoftKeyvaultManagedhsmKeysBackupAction` | `microsoftKeyVaultManagedHsmKeysBackupAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions` | `microsoftKeyvaultManagedhsmKeysCreate` | `microsoftKeyVaultManagedHsmKeysCreate` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions` | `microsoftKeyvaultManagedhsmKeysDecryptAction` | `microsoftKeyVaultManagedHsmKeysDecryptAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions` | `microsoftKeyvaultManagedhsmKeysDelete` | `microsoftKeyVaultManagedHsmKeysDelete` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions` | `microsoftKeyvaultManagedhsmKeysDeletedkeysDelete` | `microsoftKeyVaultManagedHsmKeysDeletedKeysDelete` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions` | `microsoftKeyvaultManagedhsmKeysDeletedkeysReadAction` | `microsoftKeyVaultManagedHsmKeysDeletedKeysReadAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions` | `microsoftKeyvaultManagedhsmKeysDeletedkeysRecoverAction` | `microsoftKeyVaultManagedHsmKeysDeletedKeysRecoverAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions` | `microsoftKeyvaultManagedhsmKeysEncryptAction` | `microsoftKeyVaultManagedHsmKeysEncryptAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions` | `microsoftKeyvaultManagedhsmKeysExportAction` | `microsoftKeyVaultManagedHsmKeysExportAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions` | `microsoftKeyvaultManagedhsmKeysImportAction` | `microsoftKeyVaultManagedHsmKeysImportAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions` | `microsoftKeyvaultManagedhsmKeysReadAction` | `microsoftKeyVaultManagedHsmKeysReadAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions` | `microsoftKeyvaultManagedhsmKeysReleaseAction` | `microsoftKeyVaultManagedHsmKeysReleaseAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions` | `microsoftKeyvaultManagedhsmKeysRestoreAction` | `microsoftKeyVaultManagedHsmKeysRestoreAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions` | `microsoftKeyvaultManagedhsmKeysSignAction` | `microsoftKeyVaultManagedHsmKeysSignAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions` | `microsoftKeyvaultManagedhsmKeysUnwrapAction` | `microsoftKeyVaultManagedHsmKeysUnwrapAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions` | `microsoftKeyvaultManagedhsmKeysVerifyAction` | `microsoftKeyVaultManagedHsmKeysVerifyAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions` | `microsoftKeyvaultManagedhsmKeysWrapAction` | `microsoftKeyVaultManagedHsmKeysWrapAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions` | `microsoftKeyvaultManagedhsmKeysWriteAction` | `microsoftKeyVaultManagedHsmKeysWriteAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions` | `microsoftKeyvaultManagedhsmRestoreStartAction` | `microsoftKeyVaultManagedHsmRestoreStartAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions` | `microsoftKeyvaultManagedhsmRestoreStatusAction` | `microsoftKeyVaultManagedHsmRestoreStatusAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions` | `microsoftKeyvaultManagedhsmRngAction` | `microsoftKeyVaultManagedHsmRngAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions` | `microsoftKeyvaultManagedhsmRoleassignmentsDeleteAction` | `microsoftKeyVaultManagedHsmRoleAssignmentsDeleteAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions` | `microsoftKeyvaultManagedhsmRoleassignmentsReadAction` | `microsoftKeyVaultManagedHsmRoleAssignmentsReadAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions` | `microsoftKeyvaultManagedhsmRoleassignmentsWriteAction` | `microsoftKeyVaultManagedHsmRoleAssignmentsWriteAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions` | `microsoftKeyvaultManagedhsmRoledefinitionsDeleteAction` | `microsoftKeyVaultManagedHsmRoleDefinitionsDeleteAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions` | `microsoftKeyvaultManagedhsmRoledefinitionsReadAction` | `microsoftKeyVaultManagedHsmRoleDefinitionsReadAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions` | `microsoftKeyvaultManagedhsmRoledefinitionsWriteAction` | `microsoftKeyVaultManagedHsmRoleDefinitionsWriteAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions` | `microsoftKeyvaultManagedhsmSecuritydomainDownloadAction` | `microsoftKeyVaultManagedHsmSecuritydomainDownloadAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions` | `microsoftKeyvaultManagedhsmSecuritydomainDownloadRead` | `microsoftKeyVaultManagedHsmSecuritydomainDownloadRead` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions` | `microsoftKeyvaultManagedhsmSecuritydomainTransferkeyRead` | `microsoftKeyVaultManagedHsmSecuritydomainTransferkeyRead` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions` | `microsoftKeyvaultManagedhsmSecuritydomainUploadAction` | `microsoftKeyVaultManagedHsmSecuritydomainUploadAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions` | `microsoftKeyvaultManagedhsmSecuritydomainUploadRead` | `microsoftKeyVaultManagedHsmSecuritydomainUploadRead` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions` | `microsoftKeyvaultManagedhsmBackupStartAction` | `microsoftKeyVaultManagedHsmBackupStartAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions` | `microsoftKeyvaultManagedhsmBackupStatusAction` | `microsoftKeyVaultManagedHsmBackupStatusAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions` | `microsoftKeyvaultManagedhsmKeysBackupAction` | `microsoftKeyVaultManagedHsmKeysBackupAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions` | `microsoftKeyvaultManagedhsmKeysCreate` | `microsoftKeyVaultManagedHsmKeysCreate` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions` | `microsoftKeyvaultManagedhsmKeysDecryptAction` | `microsoftKeyVaultManagedHsmKeysDecryptAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions` | `microsoftKeyvaultManagedhsmKeysDelete` | `microsoftKeyVaultManagedHsmKeysDelete` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions` | `microsoftKeyvaultManagedhsmKeysDeletedkeysDelete` | `microsoftKeyVaultManagedHsmKeysDeletedKeysDelete` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions` | `microsoftKeyvaultManagedhsmKeysDeletedkeysReadAction` | `microsoftKeyVaultManagedHsmKeysDeletedKeysReadAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions` | `microsoftKeyvaultManagedhsmKeysDeletedkeysRecoverAction` | `microsoftKeyVaultManagedHsmKeysDeletedKeysRecoverAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions` | `microsoftKeyvaultManagedhsmKeysEncryptAction` | `microsoftKeyVaultManagedHsmKeysEncryptAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions` | `microsoftKeyvaultManagedhsmKeysExportAction` | `microsoftKeyVaultManagedHsmKeysExportAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions` | `microsoftKeyvaultManagedhsmKeysImportAction` | `microsoftKeyVaultManagedHsmKeysImportAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions` | `microsoftKeyvaultManagedhsmKeysReadAction` | `microsoftKeyVaultManagedHsmKeysReadAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions` | `microsoftKeyvaultManagedhsmKeysReleaseAction` | `microsoftKeyVaultManagedHsmKeysReleaseAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions` | `microsoftKeyvaultManagedhsmKeysRestoreAction` | `microsoftKeyVaultManagedHsmKeysRestoreAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions` | `microsoftKeyvaultManagedhsmKeysSignAction` | `microsoftKeyVaultManagedHsmKeysSignAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions` | `microsoftKeyvaultManagedhsmKeysUnwrapAction` | `microsoftKeyVaultManagedHsmKeysUnwrapAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions` | `microsoftKeyvaultManagedhsmKeysVerifyAction` | `microsoftKeyVaultManagedHsmKeysVerifyAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions` | `microsoftKeyvaultManagedhsmKeysWrapAction` | `microsoftKeyVaultManagedHsmKeysWrapAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions` | `microsoftKeyvaultManagedhsmKeysWriteAction` | `microsoftKeyVaultManagedHsmKeysWriteAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions` | `microsoftKeyvaultManagedhsmRestoreStartAction` | `microsoftKeyVaultManagedHsmRestoreStartAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions` | `microsoftKeyvaultManagedhsmRestoreStatusAction` | `microsoftKeyVaultManagedHsmRestoreStatusAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions` | `microsoftKeyvaultManagedhsmRngAction` | `microsoftKeyVaultManagedHsmRngAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions` | `microsoftKeyvaultManagedhsmRoleassignmentsDeleteAction` | `microsoftKeyVaultManagedHsmRoleAssignmentsDeleteAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions` | `microsoftKeyvaultManagedhsmRoleassignmentsReadAction` | `microsoftKeyVaultManagedHsmRoleAssignmentsReadAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions` | `microsoftKeyvaultManagedhsmRoleassignmentsWriteAction` | `microsoftKeyVaultManagedHsmRoleAssignmentsWriteAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions` | `microsoftKeyvaultManagedhsmRoledefinitionsDeleteAction` | `microsoftKeyVaultManagedHsmRoleDefinitionsDeleteAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions` | `microsoftKeyvaultManagedhsmRoledefinitionsReadAction` | `microsoftKeyVaultManagedHsmRoleDefinitionsReadAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions` | `microsoftKeyvaultManagedhsmRoledefinitionsWriteAction` | `microsoftKeyVaultManagedHsmRoleDefinitionsWriteAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions` | `microsoftKeyvaultManagedhsmSecuritydomainDownloadAction` | `microsoftKeyVaultManagedHsmSecuritydomainDownloadAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions` | `microsoftKeyvaultManagedhsmSecuritydomainDownloadRead` | `microsoftKeyVaultManagedHsmSecuritydomainDownloadRead` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions` | `microsoftKeyvaultManagedhsmSecuritydomainTransferkeyRead` | `microsoftKeyVaultManagedHsmSecuritydomainTransferkeyRead` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions` | `microsoftKeyvaultManagedhsmSecuritydomainUploadAction` | `microsoftKeyVaultManagedHsmSecuritydomainUploadAction` |
+| `KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions` | `microsoftKeyvaultManagedhsmSecuritydomainUploadRead` | `microsoftKeyVaultManagedHsmSecuritydomainUploadRead` |
+| `KubernetesAutomaticClusterDefaultNginxController` | `annotationcontrolled` | `annotationControlled` |
+| `KubernetesAutomaticClusterProxyRedirectMechanism` | `initcontainers` | `initContainers` |
+| `KubernetesClusterBackendPoolType` | `nodeip` | `nodeIp` |
+| `KubernetesClusterBackendPoolType` | `nodeipconfiguration` | `nodeIpconfiguration` |
+| `KubernetesClusterDefaultNginxController` | `annotationcontrolled` | `annotationControlled` |
+| `KubernetesClusterMaintenanceWindowAutoUpgradeFrequency` | `absolutemonthly` | `absoluteMonthly` |
+| `KubernetesClusterMaintenanceWindowAutoUpgradeFrequency` | `relativemonthly` | `relativeMonthly` |
+| `KubernetesClusterMaintenanceWindowNodeOsFrequency` | `absolutemonthly` | `absoluteMonthly` |
+| `KubernetesClusterMaintenanceWindowNodeOsFrequency` | `relativemonthly` | `relativeMonthly` |
+| `KubernetesClusterNodeOsUpgradeChannel` | `nodeimage` | `nodeImage` |
+| `KubernetesClusterNodeOsUpgradeChannel` | `securitypatch` | `securityPatch` |
+| `KubernetesClusterNodePoolOsSku` | `azurelinux` | `azureLinux` |
+| `KubernetesClusterNodePoolOsSku` | `azurelinux3` | `azureLinux3` |
+| `KubernetesClusterNodePoolWorkloadRuntime` | `katavmisolation` | `kataVmIsolation` |
+| `KubernetesClusterNodePoolWorkloadRuntime` | `wasmwasi` | `wasmWasi` |
+| `KubernetesClusterOutboundType` | `loadbalancer` | `loadBalancer` |
+| `KubernetesClusterOutboundType` | `managednatgateway` | `managedNatgateway` |
+| `KubernetesClusterOutboundType` | `userassignednatgateway` | `userAssignedNatgateway` |
+| `KubernetesClusterOutboundType` | `userdefinedrouting` | `userDefinedRouting` |
+| `KubernetesClusterSupportPlan` | `akslongtermsupport` | `akslongTermSupport` |
+| `KubernetesClusterSupportPlan` | `kubernetesofficial` | `kubernetesOfficial` |
+| `KubernetesFleetUpdateRunUpgradeType` | `nodeimageonly` | `nodeImageOnly` |
+| `KubernetesFluxConfigurationKind` | `configmap` | `configMap` |
+| `KubernetesFluxConfigurationProvider` | `github` | `gitHub` |
+| `KustoClusterImage` | `pythoncustomimage` | `pythonCustomImage` |
+| `KustoClusterPrincipalAssignmentRole` | `alldatabasesadmin` | `allDatabasesAdmin` |
+| `KustoClusterPrincipalAssignmentRole` | `alldatabasesmonitor` | `allDatabasesMonitor` |
+| `KustoClusterPrincipalAssignmentRole` | `alldatabasesviewer` | `allDatabasesViewer` |
+| `KustoClusterPublicIpType` | `dualstack` | `dualStack` |
+| `KustoDatabasePrincipalAssignmentRole` | `unrestrictedviewer` | `unrestrictedViewer` |
+| `KustoEventgridDataConnectionBlobStorageEventType` | `microsoftStorageBlobcreated` | `microsoftStorageBlobCreated` |
+| `KustoEventgridDataConnectionBlobStorageEventType` | `microsoftStorageBlobrenamed` | `microsoftStorageBlobRenamed` |
+| `KustoScriptPrincipalPermissionsAction` | `removepermissiononscriptcompletion` | `removePermissionOnScriptCompletion` |
+| `KustoScriptPrincipalPermissionsAction` | `retainpermissiononscriptcompletion` | `retainPermissionOnScriptCompletion` |
+| `LbProbeNoHealthyBackendsBehavior` | `allprobeddown` | `allProbedDown` |
+| `LbProbeNoHealthyBackendsBehavior` | `allprobedup` | `allProbedUp` |
+| `LinuxFunctionAppClientCertificateMode` | `optionalinteractiveuser` | `optionalInteractiveUser` |
+| `LinuxFunctionAppConnectionStringType` | `apihub` | `apiHub` |
+| `LinuxFunctionAppConnectionStringType` | `docdb` | `docDb` |
+| `LinuxFunctionAppConnectionStringType` | `eventhub` | `eventHub` |
+| `LinuxFunctionAppConnectionStringType` | `mysql` | `mySql` |
+| `LinuxFunctionAppConnectionStringType` | `notificationhub` | `notificationHub` |
+| `LinuxFunctionAppConnectionStringType` | `postgresql` | `postgreSql` |
+| `LinuxFunctionAppConnectionStringType` | `rediscache` | `redisCache` |
+| `LinuxFunctionAppConnectionStringType` | `servicebus` | `serviceBus` |
+| `LinuxFunctionAppCookieExpirationConvention` | `fixedtime` | `fixedTime` |
+| `LinuxFunctionAppCookieExpirationConvention` | `identityproviderderived` | `identityProviderDerived` |
+| `LinuxFunctionAppDefaultProvider` | `azureactivedirectory` | `azureActiveDirectory` |
+| `LinuxFunctionAppDefaultProvider` | `microsoftaccount` | `microsoftAccount` |
+| `LinuxFunctionAppForwardProxyConvention` | `noproxy` | `noProxy` |
+| `LinuxFunctionAppFtpsState` | `allallowed` | `allAllowed` |
+| `LinuxFunctionAppFtpsState` | `ftpsonly` | `ftpsOnly` |
+| `LinuxFunctionAppLoadBalancingMode` | `leastrequests` | `leastRequests` |
+| `LinuxFunctionAppLoadBalancingMode` | `leastresponsetime` | `leastResponseTime` |
+| `LinuxFunctionAppLoadBalancingMode` | `persiteroundrobin` | `perSiteRoundRobin` |
+| `LinuxFunctionAppLoadBalancingMode` | `requesthash` | `requestHash` |
+| `LinuxFunctionAppLoadBalancingMode` | `weightedroundrobin` | `weightedRoundRobin` |
+| `LinuxFunctionAppLoadBalancingMode` | `weightedtotaltraffic` | `weightedTotalTraffic` |
+| `LinuxFunctionAppSlotClientCertificateMode` | `optionalinteractiveuser` | `optionalInteractiveUser` |
+| `LinuxFunctionAppSlotConnectionStringType` | `apihub` | `apiHub` |
+| `LinuxFunctionAppSlotConnectionStringType` | `docdb` | `docDb` |
+| `LinuxFunctionAppSlotConnectionStringType` | `eventhub` | `eventHub` |
+| `LinuxFunctionAppSlotConnectionStringType` | `mysql` | `mySql` |
+| `LinuxFunctionAppSlotConnectionStringType` | `notificationhub` | `notificationHub` |
+| `LinuxFunctionAppSlotConnectionStringType` | `postgresql` | `postgreSql` |
+| `LinuxFunctionAppSlotConnectionStringType` | `rediscache` | `redisCache` |
+| `LinuxFunctionAppSlotConnectionStringType` | `servicebus` | `serviceBus` |
+| `LinuxFunctionAppSlotCookieExpirationConvention` | `fixedtime` | `fixedTime` |
+| `LinuxFunctionAppSlotCookieExpirationConvention` | `identityproviderderived` | `identityProviderDerived` |
+| `LinuxFunctionAppSlotDefaultProvider` | `azureactivedirectory` | `azureActiveDirectory` |
+| `LinuxFunctionAppSlotDefaultProvider` | `microsoftaccount` | `microsoftAccount` |
+| `LinuxFunctionAppSlotForwardProxyConvention` | `noproxy` | `noProxy` |
+| `LinuxFunctionAppSlotFtpsState` | `allallowed` | `allAllowed` |
+| `LinuxFunctionAppSlotFtpsState` | `ftpsonly` | `ftpsOnly` |
+| `LinuxFunctionAppSlotLoadBalancingMode` | `leastrequests` | `leastRequests` |
+| `LinuxFunctionAppSlotLoadBalancingMode` | `leastresponsetime` | `leastResponseTime` |
+| `LinuxFunctionAppSlotLoadBalancingMode` | `persiteroundrobin` | `perSiteRoundRobin` |
+| `LinuxFunctionAppSlotLoadBalancingMode` | `requesthash` | `requestHash` |
+| `LinuxFunctionAppSlotLoadBalancingMode` | `weightedroundrobin` | `weightedRoundRobin` |
+| `LinuxFunctionAppSlotLoadBalancingMode` | `weightedtotaltraffic` | `weightedTotalTraffic` |
+| `LinuxFunctionAppSlotStorageAccountType` | `azureblob` | `azureBlob` |
+| `LinuxFunctionAppSlotStorageAccountType` | `azurefiles` | `azureFiles` |
+| `LinuxFunctionAppSlotUnauthenticatedAction` | `allowanonymous` | `allowAnonymous` |
+| `LinuxFunctionAppSlotUnauthenticatedAction` | `redirecttologinpage` | `redirectToLoginPage` |
+| `LinuxFunctionAppSlotUnauthenticatedClientAction` | `allowanonymous` | `allowAnonymous` |
+| `LinuxFunctionAppSlotUnauthenticatedClientAction` | `redirecttologinpage` | `redirectToLoginPage` |
+| `LinuxFunctionAppStorageAccountType` | `azureblob` | `azureBlob` |
+| `LinuxFunctionAppStorageAccountType` | `azurefiles` | `azureFiles` |
+| `LinuxFunctionAppUnauthenticatedAction` | `allowanonymous` | `allowAnonymous` |
+| `LinuxFunctionAppUnauthenticatedAction` | `redirecttologinpage` | `redirectToLoginPage` |
+| `LinuxFunctionAppUnauthenticatedClientAction` | `allowanonymous` | `allowAnonymous` |
+| `LinuxFunctionAppUnauthenticatedClientAction` | `redirecttologinpage` | `redirectToLoginPage` |
+| `LinuxVirtualMachineCaching` | `readonly` | `readOnly` |
+| `LinuxVirtualMachineCaching` | `readwrite` | `readWrite` |
+| `LinuxVirtualMachinePatchAssessmentMode` | `automaticbyplatform` | `automaticByPlatform` |
+| `LinuxVirtualMachinePatchAssessmentMode` | `imagedefault` | `imageDefault` |
+| `LinuxVirtualMachinePatchMode` | `automaticbyplatform` | `automaticByPlatform` |
+| `LinuxVirtualMachinePatchMode` | `imagedefault` | `imageDefault` |
+| `LinuxVirtualMachinePlacement` | `cachedisk` | `cacheDisk` |
+| `LinuxVirtualMachinePlacement` | `nvmedisk` | `nvmeDisk` |
+| `LinuxVirtualMachinePlacement` | `resourcedisk` | `resourceDisk` |
+| `LinuxVirtualMachineRebootSetting` | `ifrequired` | `ifRequired` |
+| `LinuxVirtualMachineScaleSetAuxiliaryMode` | `acceleratedconnections` | `acceleratedConnections` |
+| `LinuxVirtualMachineScaleSetCaching` | `readonly` | `readOnly` |
+| `LinuxVirtualMachineScaleSetCaching` | `readwrite` | `readWrite` |
+| `LinuxVirtualMachineScaleSetCreateOption` | `fromimage` | `fromImage` |
+| `LinuxVirtualMachineScaleSetDataDiskStorageAccountType` | `premiumv2Lrs` | `premiumV2Lrs` |
+| `LinuxVirtualMachineScaleSetDataDiskStorageAccountType` | `standardssdLrs` | `standardSsdLrs` |
+| `LinuxVirtualMachineScaleSetDataDiskStorageAccountType` | `standardssdZrs` | `standardSsdZrs` |
+| `LinuxVirtualMachineScaleSetDataDiskStorageAccountType` | `ultrassdLrs` | `ultraSsdLrs` |
+| `LinuxVirtualMachineScaleSetOsDiskStorageAccountType` | `standardssdLrs` | `standardSsdLrs` |
+| `LinuxVirtualMachineScaleSetOsDiskStorageAccountType` | `standardssdZrs` | `standardSsdZrs` |
+| `LinuxVirtualMachineScaleSetPlacement` | `cachedisk` | `cacheDisk` |
+| `LinuxVirtualMachineScaleSetPlacement` | `nvmedisk` | `nvmeDisk` |
+| `LinuxVirtualMachineScaleSetPlacement` | `resourcedisk` | `resourceDisk` |
+| `LinuxVirtualMachineScaleSetRule` | `newestvm` | `newestVm` |
+| `LinuxVirtualMachineScaleSetRule` | `oldestvm` | `oldestVm` |
+| `LinuxVirtualMachineScaleSetSecurityEncryptionType` | `diskwithvmgueststate` | `diskWithVmguestState` |
+| `LinuxVirtualMachineScaleSetSecurityEncryptionType` | `vmgueststateonly` | `vmguestStateOnly` |
+| `LinuxVirtualMachineSecurityEncryptionType` | `diskwithvmgueststate` | `diskWithVmguestState` |
+| `LinuxVirtualMachineSecurityEncryptionType` | `vmgueststateonly` | `vmguestStateOnly` |
+| `LinuxVirtualMachineStorageAccountType` | `standardssdLrs` | `standardSsdLrs` |
+| `LinuxVirtualMachineStorageAccountType` | `standardssdZrs` | `standardSsdZrs` |
+| `LinuxWebAppClientCertificateMode` | `optionalinteractiveuser` | `optionalInteractiveUser` |
+| `LinuxWebAppConnectionStringType` | `apihub` | `apiHub` |
+| `LinuxWebAppConnectionStringType` | `docdb` | `docDb` |
+| `LinuxWebAppConnectionStringType` | `eventhub` | `eventHub` |
+| `LinuxWebAppConnectionStringType` | `mysql` | `mySql` |
+| `LinuxWebAppConnectionStringType` | `notificationhub` | `notificationHub` |
+| `LinuxWebAppConnectionStringType` | `postgresql` | `postgreSql` |
+| `LinuxWebAppConnectionStringType` | `rediscache` | `redisCache` |
+| `LinuxWebAppConnectionStringType` | `servicebus` | `serviceBus` |
+| `LinuxWebAppCookieExpirationConvention` | `fixedtime` | `fixedTime` |
+| `LinuxWebAppCookieExpirationConvention` | `identityproviderderived` | `identityProviderDerived` |
+| `LinuxWebAppDefaultProvider` | `azureactivedirectory` | `azureActiveDirectory` |
+| `LinuxWebAppDefaultProvider` | `microsoftaccount` | `microsoftAccount` |
+| `LinuxWebAppForwardProxyConvention` | `noproxy` | `noProxy` |
+| `LinuxWebAppFtpsState` | `allallowed` | `allAllowed` |
+| `LinuxWebAppFtpsState` | `ftpsonly` | `ftpsOnly` |
+| `LinuxWebAppLoadBalancingMode` | `leastrequests` | `leastRequests` |
+| `LinuxWebAppLoadBalancingMode` | `leastresponsetime` | `leastResponseTime` |
+| `LinuxWebAppLoadBalancingMode` | `persiteroundrobin` | `perSiteRoundRobin` |
+| `LinuxWebAppLoadBalancingMode` | `requesthash` | `requestHash` |
+| `LinuxWebAppLoadBalancingMode` | `weightedroundrobin` | `weightedRoundRobin` |
+| `LinuxWebAppLoadBalancingMode` | `weightedtotaltraffic` | `weightedTotalTraffic` |
+| `LinuxWebAppSlotClientCertificateMode` | `optionalinteractiveuser` | `optionalInteractiveUser` |
+| `LinuxWebAppSlotConnectionStringType` | `apihub` | `apiHub` |
+| `LinuxWebAppSlotConnectionStringType` | `docdb` | `docDb` |
+| `LinuxWebAppSlotConnectionStringType` | `eventhub` | `eventHub` |
+| `LinuxWebAppSlotConnectionStringType` | `mysql` | `mySql` |
+| `LinuxWebAppSlotConnectionStringType` | `notificationhub` | `notificationHub` |
+| `LinuxWebAppSlotConnectionStringType` | `postgresql` | `postgreSql` |
+| `LinuxWebAppSlotConnectionStringType` | `rediscache` | `redisCache` |
+| `LinuxWebAppSlotConnectionStringType` | `servicebus` | `serviceBus` |
+| `LinuxWebAppSlotCookieExpirationConvention` | `fixedtime` | `fixedTime` |
+| `LinuxWebAppSlotCookieExpirationConvention` | `identityproviderderived` | `identityProviderDerived` |
+| `LinuxWebAppSlotDefaultProvider` | `azureactivedirectory` | `azureActiveDirectory` |
+| `LinuxWebAppSlotDefaultProvider` | `microsoftaccount` | `microsoftAccount` |
+| `LinuxWebAppSlotForwardProxyConvention` | `noproxy` | `noProxy` |
+| `LinuxWebAppSlotFtpsState` | `allallowed` | `allAllowed` |
+| `LinuxWebAppSlotFtpsState` | `ftpsonly` | `ftpsOnly` |
+| `LinuxWebAppSlotLoadBalancingMode` | `leastrequests` | `leastRequests` |
+| `LinuxWebAppSlotLoadBalancingMode` | `leastresponsetime` | `leastResponseTime` |
+| `LinuxWebAppSlotLoadBalancingMode` | `persiteroundrobin` | `perSiteRoundRobin` |
+| `LinuxWebAppSlotLoadBalancingMode` | `requesthash` | `requestHash` |
+| `LinuxWebAppSlotLoadBalancingMode` | `weightedroundrobin` | `weightedRoundRobin` |
+| `LinuxWebAppSlotLoadBalancingMode` | `weightedtotaltraffic` | `weightedTotalTraffic` |
+| `LinuxWebAppSlotStorageAccountType` | `azureblob` | `azureBlob` |
+| `LinuxWebAppSlotStorageAccountType` | `azurefiles` | `azureFiles` |
+| `LinuxWebAppSlotUnauthenticatedAction` | `allowanonymous` | `allowAnonymous` |
+| `LinuxWebAppSlotUnauthenticatedAction` | `redirecttologinpage` | `redirectToLoginPage` |
+| `LinuxWebAppSlotUnauthenticatedClientAction` | `allowanonymous` | `allowAnonymous` |
+| `LinuxWebAppSlotUnauthenticatedClientAction` | `redirecttologinpage` | `redirectToLoginPage` |
+| `LinuxWebAppStorageAccountType` | `azureblob` | `azureBlob` |
+| `LinuxWebAppStorageAccountType` | `azurefiles` | `azureFiles` |
+| `LinuxWebAppUnauthenticatedAction` | `allowanonymous` | `allowAnonymous` |
+| `LinuxWebAppUnauthenticatedAction` | `redirecttologinpage` | `redirectToLoginPage` |
+| `LinuxWebAppUnauthenticatedClientAction` | `allowanonymous` | `allowAnonymous` |
+| `LinuxWebAppUnauthenticatedClientAction` | `redirecttologinpage` | `redirectToLoginPage` |
+| `LoadTestType` | `systemassigned` | `systemAssigned` |
+| `LoadTestType` | `userassigned` | `userAssigned` |
+| `LogAnalyticsLinkedStorageAccountDataSourceType` | `azurewatson` | `azureWatson` |
+| `LogAnalyticsLinkedStorageAccountDataSourceType` | `customlogs` | `customLogs` |
+| `LogAnalyticsQueryPackQuerySolutions` | `aaddomainservices` | `aaddomainServices` |
+| `LogAnalyticsQueryPackQuerySolutions` | `adassessmentplus` | `adassessmentPlus` |
+| `LogAnalyticsQueryPackQuerySolutions` | `adsecurityassessment` | `adsecurityAssessment` |
+| `LogAnalyticsQueryPackQuerySolutions` | `alertmanagement` | `alertManagement` |
+| `LogAnalyticsQueryPackQuerySolutions` | `antimalware` | `antiMalware` |
+| `LogAnalyticsQueryPackQuerySolutions` | `applicationinsights` | `applicationInsights` |
+| `LogAnalyticsQueryPackQuerySolutions` | `azureassessment` | `azureAssessment` |
+| `LogAnalyticsQueryPackQuerySolutions` | `azuresecurityofthings` | `azureSecurityOfThings` |
+| `LogAnalyticsQueryPackQuerySolutions` | `azuresentineldsre` | `azureSentinelDsre` |
+| `LogAnalyticsQueryPackQuerySolutions` | `azuresentinelprivatepreview` | `azureSentinelPrivatePreview` |
+| `LogAnalyticsQueryPackQuerySolutions` | `behavioranalyticsinsights` | `behaviorAnalyticsInsights` |
+| `LogAnalyticsQueryPackQuerySolutions` | `changetracking` | `changeTracking` |
+| `LogAnalyticsQueryPackQuerySolutions` | `compatibilityassessment` | `compatibilityAssessment` |
+| `LogAnalyticsQueryPackQuerySolutions` | `containerinsights` | `containerInsights` |
+| `LogAnalyticsQueryPackQuerySolutions` | `customizedwindowseventsfiltering` | `customizedWindowsEventsFiltering` |
+| `LogAnalyticsQueryPackQuerySolutions` | `devicehealthprod` | `deviceHealthProd` |
+| `LogAnalyticsQueryPackQuerySolutions` | `dnsanalytics` | `dnsAnalytics` |
+| `LogAnalyticsQueryPackQuerySolutions` | `exchangeassessment` | `exchangeAssessment` |
+| `LogAnalyticsQueryPackQuerySolutions` | `exchangeonlineassessment` | `exchangeOnlineAssessment` |
+| `LogAnalyticsQueryPackQuerySolutions` | `iisassessmentplus` | `iisassessmentPlus` |
+| `LogAnalyticsQueryPackQuerySolutions` | `infrastructureinsights` | `infrastructureInsights` |
+| `LogAnalyticsQueryPackQuerySolutions` | `internalwindowsevent` | `internalWindowsEvent` |
+| `LogAnalyticsQueryPackQuerySolutions` | `logmanagement` | `logManagement` |
+| `LogAnalyticsQueryPackQuerySolutions` | `networkmonitoring` | `networkMonitoring` |
+| `LogAnalyticsQueryPackQuerySolutions` | `sccmassessmentplus` | `sccmassessmentPlus` |
+| `LogAnalyticsQueryPackQuerySolutions` | `scomassessmentplus` | `scomassessmentPlus` |
+| `LogAnalyticsQueryPackQuerySolutions` | `securitycenter` | `securityCenter` |
+| `LogAnalyticsQueryPackQuerySolutions` | `securitycenterfree` | `securityCenterFree` |
+| `LogAnalyticsQueryPackQuerySolutions` | `securityinsights` | `securityInsights` |
+| `LogAnalyticsQueryPackQuerySolutions` | `servicemap` | `serviceMap` |
+| `LogAnalyticsQueryPackQuerySolutions` | `sfbassessment` | `sfBassessment` |
+| `LogAnalyticsQueryPackQuerySolutions` | `sfbonlineassessment` | `sfBonlineAssessment` |
+| `LogAnalyticsQueryPackQuerySolutions` | `sharepointonlineassessment` | `sharePointOnlineAssessment` |
+| `LogAnalyticsQueryPackQuerySolutions` | `sqladvancedthreatprotection` | `sqladvancedThreatProtection` |
+| `LogAnalyticsQueryPackQuerySolutions` | `sqlassessmentplus` | `sqlassessmentPlus` |
+| `LogAnalyticsQueryPackQuerySolutions` | `sqldataclassification` | `sqldataClassification` |
+| `LogAnalyticsQueryPackQuerySolutions` | `sqlthreatdetection` | `sqlthreatDetection` |
+| `LogAnalyticsQueryPackQuerySolutions` | `sqlvulnerabilityassessment` | `sqlvulnerabilityAssessment` |
+| `LogAnalyticsQueryPackQuerySolutions` | `surfacehub` | `surfaceHub` |
+| `LogAnalyticsQueryPackQuerySolutions` | `waasupdateinsights` | `waaSupdateInsights` |
+| `LogAnalyticsQueryPackQuerySolutions` | `wef10xdsre` | `wef10xDsre` |
+| `LogAnalyticsQueryPackQuerySolutions` | `wefinternaluat` | `wefinternalUat` |
+| `LogAnalyticsQueryPackQuerySolutions` | `windowsclientassessmentplus` | `windowsClientAssessmentPlus` |
+| `LogAnalyticsQueryPackQuerySolutions` | `windowseventforwarding` | `windowsEventForwarding` |
+| `LogAnalyticsQueryPackQuerySolutions` | `windowsfirewall` | `windowsFirewall` |
+| `LogAnalyticsQueryPackQuerySolutions` | `windowsserverassessment` | `windowsServerAssessment` |
+| `LogAnalyticsQueryPackQuerySolutions` | `winlog` | `winLog` |
+| `LogAnalyticsQueryPackQuerySolutions` | `wiredata` | `wireData` |
+| `LogAnalyticsQueryPackQuerySolutions` | `wiredata2` | `wireData2` |
+| `LogAnalyticsWorkspaceInternetIngestionAccessType` | `securedbyperimeter` | `securedByPerimeter` |
+| `LogAnalyticsWorkspaceInternetQueryAccessType` | `securedbyperimeter` | `securedByPerimeter` |
+| `LogAnalyticsWorkspaceSku` | `capacityreservation` | `capacityReservation` |
+| `LogAnalyticsWorkspaceSku` | `pergb2018` | `perGb2018` |
+| `LogAnalyticsWorkspaceSku` | `pernode` | `perNode` |
+| `LogAnalyticsWorkspaceTableCustomLogType` | `datetime` | `dateTime` |
+| `LogAnalyticsWorkspaceTableMicrosoftName` | `appcentererror` | `appCenterError` |
+| `LogAnalyticsWorkspaceTableMicrosoftName` | `computergroup` | `computerGroup` |
+| `LogAnalyticsWorkspaceTableMicrosoftName` | `insightsmetrics` | `insightsMetrics` |
+| `LogAnalyticsWorkspaceTableMicrosoftType` | `datetime` | `dateTime` |
+| `LogicAppActionHttpActionResult` | `timedout` | `timedOut` |
+| `LogicAppIntegrationAccountBatchConfigurationFrequency` | `notspecified` | `notSpecified` |
+| `LogicAppIntegrationAccountMapType` | `notspecified` | `notSpecified` |
+| `LogicAppStandardClientCertificateMode` | `optionalinteractiveuser` | `optionalInteractiveUser` |
+| `LogicAppStandardFtpsState` | `allallowed` | `allAllowed` |
+| `LogicAppStandardFtpsState` | `ftpsonly` | `ftpsOnly` |
+| `LogicAppStandardScmType` | `bitbucketgit` | `bitbucketGit` |
+| `LogicAppStandardScmType` | `bitbuckethg` | `bitbucketHg` |
+| `LogicAppStandardScmType` | `codeplexgit` | `codePlexGit` |
+| `LogicAppStandardScmType` | `codeplexhg` | `codePlexHg` |
+| `LogicAppStandardScmType` | `externalgit` | `externalGit` |
+| `LogicAppStandardScmType` | `externalhg` | `externalHg` |
+| `LogicAppStandardScmType` | `github` | `gitHub` |
+| `LogicAppStandardScmType` | `localgit` | `localGit` |
+| `LogicAppStandardScmType` | `onedrive` | `oneDrive` |
+| `LogicAppStandardType` | `apihub` | `apiHub` |
+| `LogicAppStandardType` | `docdb` | `docDb` |
+| `LogicAppStandardType` | `eventhub` | `eventHub` |
+| `LogicAppStandardType` | `mysql` | `mySql` |
+| `LogicAppStandardType` | `notificationhub` | `notificationHub` |
+| `LogicAppStandardType` | `postgresql` | `postgreSql` |
+| `LogicAppStandardType` | `rediscache` | `redisCache` |
+| `LogicAppStandardType` | `servicebus` | `serviceBus` |
+| `MachineLearningComputeClusterVmPriority` | `lowpriority` | `lowPriority` |
+| `MachineLearningDatastoreBlobstorageServiceDataAuthIdentity` | `workspacesystemassignedidentity` | `workspaceSystemAssignedIdentity` |
+| `MachineLearningDatastoreBlobstorageServiceDataAuthIdentity` | `workspaceuserassignedidentity` | `workspaceUserAssignedIdentity` |
+| `MachineLearningDatastoreDatalakeGen2ServiceDataIdentity` | `workspacesystemassignedidentity` | `workspaceSystemAssignedIdentity` |
+| `MachineLearningDatastoreDatalakeGen2ServiceDataIdentity` | `workspaceuserassignedidentity` | `workspaceUserAssignedIdentity` |
+| `MachineLearningDatastoreFileshareServiceDataIdentity` | `workspacesystemassignedidentity` | `workspaceSystemAssignedIdentity` |
+| `MachineLearningDatastoreFileshareServiceDataIdentity` | `workspaceuserassignedidentity` | `workspaceUserAssignedIdentity` |
+| `MachineLearningInferenceClusterPurpose` | `denseprod` | `denseProd` |
+| `MachineLearningInferenceClusterPurpose` | `devtest` | `devTest` |
+| `MachineLearningInferenceClusterPurpose` | `fastprod` | `fastProd` |
+| `MachineLearningWorkspaceIsolationMode` | `allowinternetoutbound` | `allowInternetOutbound` |
+| `MachineLearningWorkspaceIsolationMode` | `allowonlyapprovedoutbound` | `allowOnlyApprovedOutbound` |
+| `MachineLearningWorkspaceKind` | `featurestore` | `featureStore` |
+| `MachineLearningWorkspaceNetworkOutboundRulePrivateEndpointSubResourceTarget` | `rediscache` | `redisCache` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `appconfiguration` | `appConfiguration` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `appservice` | `appService` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `appservicemanagement` | `appServiceManagement` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `autonomousdevelopmentplatform` | `autonomousDevelopmentPlatform` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `azureactivedirectory` | `azureActiveDirectory` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `azureactivedirectorydomainservices` | `azureActiveDirectoryDomainServices` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `azureadvancedthreatprotection` | `azureAdvancedThreatProtection` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `azurearcinfrastructure` | `azureArcInfrastructure` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `azureattestation` | `azureAttestation` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `azurebackup` | `azureBackup` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `azurebotservice` | `azureBotService` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `azurecloud` | `azureCloud` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `azureconnectors` | `azureConnectors` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `azurecontainerappsservice` | `azureContainerAppsService` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `azurecontainerregistry` | `azureContainerRegistry` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `azurecosmosdb` | `azureCosmosDb` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `azuredatabricks` | `azureDatabricks` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `azuredatalake` | `azureDataLake` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `azuredeviceupdate` | `azureDeviceUpdate` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `azuredevspaces` | `azureDevSpaces` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `azureeventgrid` | `azureEventGrid` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `azurefrontdoorBackend` | `azureFrontDoorBackend` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `azurefrontdoorFirstparty` | `azureFrontDoorFirstParty` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `azurefrontdoorFrontend` | `azureFrontDoorFrontend` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `azurehealthcareapis` | `azureHealthcareApis` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `azureinformationprotection` | `azureInformationProtection` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `azureiothub` | `azureIoThub` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `azurekeyvault` | `azureKeyVault` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `azureloadbalancer` | `azureLoadBalancer` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `azuremachinelearning` | `azureMachineLearning` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `azuremanagedgrafana` | `azureManagedGrafana` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `azuremonitor` | `azureMonitor` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `azureopendatasets` | `azureOpenDatasets` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `azureplatformdns` | `azurePlatformDns` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `azureplatformimds` | `azurePlatformImds` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `azureplatformlkm` | `azurePlatformLkm` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `azureresourcemanager` | `azureResourceManager` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `azuresignalr` | `azureSignalR` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `azuresiterecovery` | `azureSiteRecovery` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `azuresphere` | `azureSphere` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `azurespringcloud` | `azureSpringCloud` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `azurestack` | `azureStack` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `azureupdatedelivery` | `azureUpdateDelivery` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `azurewebpubsub` | `azureWebPubSub` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `batchnodemanagement` | `batchNodeManagement` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `chaosstudio` | `chaosStudio` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `cognitiveservicesfrontend` | `cognitiveServicesFrontend` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `cognitiveservicesmanagement` | `cognitiveServicesManagement` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `datafactory` | `dataFactory` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `datafactorymanagement` | `dataFactoryManagement` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `dynamics365businesscentral` | `dynamics365businessCentral` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `dynamics365formarketingemail` | `dynamics365forMarketingEmail` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `eopexternalpublishedips` | `eopexternalPublishedIps` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `eventhub` | `eventHub` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `guestandhybridmanagement` | `guestAndHybridManagement` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `logicapps` | `logicApps` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `m365managementactivityapi` | `m365managementActivityApi` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `m365managementactivityapi2` | `m365managementActivityApi2` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `microsoftazurefluidrelay` | `microsoftAzureFluidRelay` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `microsoftcloudappsecurity` | `microsoftCloudAppSecurity` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `microsoftcontainerregistry` | `microsoftContainerRegistry` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `microsoftdefenderforendpoint` | `microsoftDefenderForEndpoint` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `powerbi` | `powerBi` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `powerplatforminfra` | `powerPlatformInfra` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `powerqueryonline` | `powerQueryOnline` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `servicebus` | `serviceBus` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `servicefabric` | `serviceFabric` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `sqlmanagement` | `sqlManagement` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `storagesyncservice` | `storageSyncService` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `virtualnetwork` | `virtualNetwork` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `windowsadmincenter` | `windowsAdminCenter` |
+| `MachineLearningWorkspaceNetworkOutboundRuleServiceTag` | `windowsvirtualdesktop` | `windowsVirtualDesktop` |
+| `MachineLearningWorkspaceStorageAccountAccessType` | `accesskey` | `accessKey` |
+| `MaintenanceAssignmentDynamicScopeResourceTypes` | `microsoftComputeVirtualmachines` | `microsoftComputeVirtualMachines` |
+| `MaintenanceAssignmentDynamicScopeResourceTypes` | `microsoftHybridcomputeMachines` | `microsoftHybridComputeMachines` |
+| `MaintenanceConfigurationReboot` | `ifrequired` | `ifRequired` |
+| `MaintenanceConfigurationScope` | `inguestpatch` | `inGuestPatch` |
+| `MaintenanceConfigurationScope` | `sqlmanagedinstance` | `sqlmanagedInstance` |
+| `MaintenanceConfigurationWindowsClassificationsToInclude` | `featurepack` | `featurePack` |
+| `MaintenanceConfigurationWindowsClassificationsToInclude` | `servicepack` | `servicePack` |
+| `MaintenanceConfigurationWindowsClassificationsToInclude` | `updaterollup` | `updateRollup` |
+| `ManagedApplicationDefinitionLockLevel` | `cannotdelete` | `canNotDelete` |
+| `ManagedApplicationDefinitionLockLevel` | `readonly` | `readOnly` |
+| `ManagedApplicationKind` | `marketplace` | `marketPlace` |
+| `ManagedApplicationKind` | `servicecatalog` | `serviceCatalog` |
+| `ManagedDevopsPoolCaching` | `readonly` | `readOnly` |
+| `ManagedDevopsPoolCaching` | `readwrite` | `readWrite` |
+| `ManagedDevopsPoolKind` | `creatoronly` | `creatorOnly` |
+| `ManagedDevopsPoolKind` | `specificaccounts` | `specificAccounts` |
+| `ManagedDevopsPoolOsDiskStorageAccountType` | `standardssd` | `standardSsd` |
+| `ManagedDevopsPoolPredictionPreference` | `bestperformance` | `bestPerformance` |
+| `ManagedDevopsPoolPredictionPreference` | `morecosteffective` | `moreCostEffective` |
+| `ManagedDevopsPoolPredictionPreference` | `moreperformance` | `morePerformance` |
+| `ManagedDevopsPoolPredictionPreference` | `mostcosteffective` | `mostCostEffective` |
+| `ManagedDevopsPoolStorageAccountType` | `standardssdLrs` | `standardSsdLrs` |
+| `ManagedDevopsPoolStorageAccountType` | `standardssdZrs` | `standardSsdZrs` |
+| `ManagedDiskCreateOption` | `fromimage` | `fromImage` |
+| `ManagedDiskCreateOption` | `importsecure` | `importSecure` |
+| `ManagedDiskNetworkAccessPolicy` | `allowall` | `allowAll` |
+| `ManagedDiskNetworkAccessPolicy` | `allowprivate` | `allowPrivate` |
+| `ManagedDiskNetworkAccessPolicy` | `denyall` | `denyAll` |
+| `ManagedDiskSecurityType` | `confidentialvmDiskencryptedwithcustomerkey` | `confidentialVmDiskEncryptedWithCustomerKey` |
+| `ManagedDiskSecurityType` | `confidentialvmDiskencryptedwithplatformkey` | `confidentialVmDiskEncryptedWithPlatformKey` |
+| `ManagedDiskSecurityType` | `confidentialvmVmgueststateonlyencryptedwithplatformkey` | `confidentialVmVmguestStateOnlyEncryptedWithPlatformKey` |
+| `ManagedDiskStorageAccountType` | `premiumv2Lrs` | `premiumV2Lrs` |
+| `ManagedDiskStorageAccountType` | `standardssdLrs` | `standardSsdLrs` |
+| `ManagedDiskStorageAccountType` | `standardssdZrs` | `standardSsdZrs` |
+| `ManagedDiskStorageAccountType` | `ultrassdLrs` | `ultraSsdLrs` |
+| `ManagedLustreFileSystemMode` | `rootonly` | `rootOnly` |
+| `ManagedRedisClusteringPolicy` | `enterprisecluster` | `enterpriseCluster` |
+| `ManagedRedisClusteringPolicy` | `nocluster` | `noCluster` |
+| `ManagedRedisEvictionPolicy` | `allkeyslfu` | `allKeysLfu` |
+| `ManagedRedisEvictionPolicy` | `allkeyslru` | `allKeysLru` |
+| `ManagedRedisEvictionPolicy` | `allkeysrandom` | `allKeysRandom` |
+| `ManagedRedisEvictionPolicy` | `noeviction` | `noEviction` |
+| `ManagedRedisEvictionPolicy` | `volatilelfu` | `volatileLfu` |
+| `ManagedRedisEvictionPolicy` | `volatilelru` | `volatileLru` |
+| `ManagedRedisEvictionPolicy` | `volatilerandom` | `volatileRandom` |
+| `ManagedRedisEvictionPolicy` | `volatilettl` | `volatileTtl` |
+| `ManagedRedisModuleName` | `redisbloom` | `redisBloom` |
+| `ManagedRedisModuleName` | `redisearch` | `rediSearch` |
+| `ManagedRedisModuleName` | `redisjson` | `redisJson` |
+| `ManagedRedisModuleName` | `redistimeseries` | `redisTimeSeries` |
+| `ManagedRedisSkuName` | `computeoptimizedX10` | `computeOptimizedX10` |
+| `ManagedRedisSkuName` | `computeoptimizedX100` | `computeOptimizedX100` |
+| `ManagedRedisSkuName` | `computeoptimizedX150` | `computeOptimizedX150` |
+| `ManagedRedisSkuName` | `computeoptimizedX20` | `computeOptimizedX20` |
+| `ManagedRedisSkuName` | `computeoptimizedX250` | `computeOptimizedX250` |
+| `ManagedRedisSkuName` | `computeoptimizedX3` | `computeOptimizedX3` |
+| `ManagedRedisSkuName` | `computeoptimizedX350` | `computeOptimizedX350` |
+| `ManagedRedisSkuName` | `computeoptimizedX5` | `computeOptimizedX5` |
+| `ManagedRedisSkuName` | `computeoptimizedX50` | `computeOptimizedX50` |
+| `ManagedRedisSkuName` | `computeoptimizedX500` | `computeOptimizedX500` |
+| `ManagedRedisSkuName` | `computeoptimizedX700` | `computeOptimizedX700` |
+| `ManagedRedisSkuName` | `flashoptimizedA1000` | `flashOptimizedA1000` |
+| `ManagedRedisSkuName` | `flashoptimizedA1500` | `flashOptimizedA1500` |
+| `ManagedRedisSkuName` | `flashoptimizedA2000` | `flashOptimizedA2000` |
+| `ManagedRedisSkuName` | `flashoptimizedA250` | `flashOptimizedA250` |
+| `ManagedRedisSkuName` | `flashoptimizedA4500` | `flashOptimizedA4500` |
+| `ManagedRedisSkuName` | `flashoptimizedA500` | `flashOptimizedA500` |
+| `ManagedRedisSkuName` | `flashoptimizedA700` | `flashOptimizedA700` |
+| `ManagedRedisSkuName` | `memoryoptimizedM10` | `memoryOptimizedM10` |
+| `ManagedRedisSkuName` | `memoryoptimizedM100` | `memoryOptimizedM100` |
+| `ManagedRedisSkuName` | `memoryoptimizedM1000` | `memoryOptimizedM1000` |
+| `ManagedRedisSkuName` | `memoryoptimizedM150` | `memoryOptimizedM150` |
+| `ManagedRedisSkuName` | `memoryoptimizedM1500` | `memoryOptimizedM1500` |
+| `ManagedRedisSkuName` | `memoryoptimizedM20` | `memoryOptimizedM20` |
+| `ManagedRedisSkuName` | `memoryoptimizedM2000` | `memoryOptimizedM2000` |
+| `ManagedRedisSkuName` | `memoryoptimizedM250` | `memoryOptimizedM250` |
+| `ManagedRedisSkuName` | `memoryoptimizedM350` | `memoryOptimizedM350` |
+| `ManagedRedisSkuName` | `memoryoptimizedM50` | `memoryOptimizedM50` |
+| `ManagedRedisSkuName` | `memoryoptimizedM500` | `memoryOptimizedM500` |
+| `ManagedRedisSkuName` | `memoryoptimizedM700` | `memoryOptimizedM700` |
+| `ManagementGroupPolicySetDefinitionPolicyType` | `builtin` | `builtIn` |
+| `ManagementGroupPolicySetDefinitionPolicyType` | `notspecified` | `notSpecified` |
+| `ManagementGroupTemplateDeploymentDebugLevel` | `requestcontent` | `requestContent` |
+| `ManagementGroupTemplateDeploymentDebugLevel` | `requestcontentResponsecontent` | `requestContentResponseContent` |
+| `ManagementGroupTemplateDeploymentDebugLevel` | `responsecontent` | `responseContent` |
+| `ManagementLockLevel` | `cannotdelete` | `canNotDelete` |
+| `ManagementLockLevel` | `readonly` | `readOnly` |
+| `MongoClusterAuthenticationMethods` | `microsoftentraid` | `microsoftEntraId` |
+| `MongoClusterAuthenticationMethods` | `nativeauth` | `nativeAuth` |
+| `MongoClusterCreateMode` | `georeplica` | `geoReplica` |
+| `MongoClusterCreateMode` | `pointintimerestore` | `pointInTimeRestore` |
+| `MongoClusterHighAvailabilityMode` | `zoneredundantpreferred` | `zoneRedundantPreferred` |
+| `MongoClusterStorageType` | `premiumssd` | `premiumSsd` |
+| `MongoClusterStorageType` | `premiumssdv2` | `premiumSsdv2` |
+| `MongoClusterUserIdentityProviderType` | `microsoftentraid` | `microsoftEntraId` |
+| `MongoClusterUserPrincipalType` | `serviceprincipal` | `servicePrincipal` |
+| `MonitorActivityLogAlertCategory` | `resourcehealth` | `resourceHealth` |
+| `MonitorActivityLogAlertCategory` | `servicehealth` | `serviceHealth` |
+| `MonitorActivityLogAlertEvents` | `actionrequired` | `actionRequired` |
+| `MonitorActivityLogAlertReason` | `platforminitiated` | `platformInitiated` |
+| `MonitorActivityLogAlertReason` | `userinitiated` | `userInitiated` |
+| `MonitorActivityLogAlertRecommendationCategory` | `highavailability` | `highAvailability` |
+| `MonitorActivityLogAlertRecommendationCategory` | `operationalexcellence` | `operationalExcellence` |
+| `MonitorAutoscaleSettingDimensionsOperator` | `notequals` | `notEquals` |
+| `MonitorAutoscaleSettingOperator` | `greaterthan` | `greaterThan` |
+| `MonitorAutoscaleSettingOperator` | `greaterthanorequal` | `greaterThanOrEqual` |
+| `MonitorAutoscaleSettingOperator` | `lessthan` | `lessThan` |
+| `MonitorAutoscaleSettingOperator` | `lessthanorequal` | `lessThanOrEqual` |
+| `MonitorAutoscaleSettingOperator` | `notequals` | `notEquals` |
+| `MonitorAutoscaleSettingScaleMode` | `forecastonly` | `forecastOnly` |
+| `MonitorAutoscaleSettingType` | `changecount` | `changeCount` |
+| `MonitorAutoscaleSettingType` | `exactcount` | `exactCount` |
+| `MonitorAutoscaleSettingType` | `percentchangecount` | `percentChangeCount` |
+| `MonitorAutoscaleSettingType` | `serviceallowednextvalue` | `serviceAllowedNextValue` |
+| `MonitorDataCollectionRuleKind` | `agentdirecttostore` | `agentDirectToStore` |
+| `MonitorDataCollectionRuleKind` | `workspacetransforms` | `workspaceTransforms` |
+| `MonitorDataCollectionRuleRecordStartTimestampFormat` | `ddmmyyHhMmSs` | `ddMmyyHhMmSs` |
+| `MonitorDataCollectionRuleRecordStartTimestampFormat` | `yymmddHhMmSs` | `yyMmddHhMmSs` |
+| `MonitorDataCollectionRuleRecordStartTimestampFormat` | `yyyyMmDdthhMmSsk` | `yyyyMmDdThhMmSsK` |
+| `MonitorDataCollectionRuleStreams` | `microsoftPrometheusmetrics` | `microsoftPrometheusMetrics` |
+| `MonitorDiagnosticSettingLogAnalyticsDestinationType` | `azurediagnostics` | `azureDiagnostics` |
+| `MonitorMetricAlertCriteriaOperator` | `greaterthan` | `greaterThan` |
+| `MonitorMetricAlertCriteriaOperator` | `greaterthanorequal` | `greaterThanOrEqual` |
+| `MonitorMetricAlertCriteriaOperator` | `lessthan` | `lessThan` |
+| `MonitorMetricAlertCriteriaOperator` | `lessthanorequal` | `lessThanOrEqual` |
+| `MonitorMetricAlertDimensionOperator` | `startswith` | `startsWith` |
+| `MonitorMetricAlertDynamicCriteriaOperator` | `greaterorlessthan` | `greaterOrLessThan` |
+| `MonitorMetricAlertDynamicCriteriaOperator` | `greaterthan` | `greaterThan` |
+| `MonitorMetricAlertDynamicCriteriaOperator` | `lessthan` | `lessThan` |
+| `MonitorPrivateLinkScopeIngestionAccessMode` | `privateonly` | `privateOnly` |
+| `MonitorPrivateLinkScopeQueryAccessMode` | `privateonly` | `privateOnly` |
+| `MonitorScheduledQueryRulesAlertOperator` | `greaterthan` | `greaterThan` |
+| `MonitorScheduledQueryRulesAlertOperator` | `greaterthanorequal` | `greaterThanOrEqual` |
+| `MonitorScheduledQueryRulesAlertOperator` | `lessthan` | `lessThan` |
+| `MonitorScheduledQueryRulesAlertOperator` | `lessthanorequal` | `lessThanOrEqual` |
+| `MonitorScheduledQueryRulesAlertQueryType` | `resultcount` | `resultCount` |
+| `MonitorScheduledQueryRulesAlertV2Operator` | `greaterthan` | `greaterThan` |
+| `MonitorScheduledQueryRulesAlertV2Operator` | `greaterthanorequal` | `greaterThanOrEqual` |
+| `MonitorScheduledQueryRulesAlertV2Operator` | `lessthan` | `lessThan` |
+| `MonitorScheduledQueryRulesAlertV2Operator` | `lessthanorequal` | `lessThanOrEqual` |
+| `MonitorSmartDetectorAlertRuleDetectorType` | `dependencyperformancedegradationdetector` | `dependencyPerformanceDegradationDetector` |
+| `MonitorSmartDetectorAlertRuleDetectorType` | `exceptionvolumechangeddetector` | `exceptionVolumeChangedDetector` |
+| `MonitorSmartDetectorAlertRuleDetectorType` | `failureanomaliesdetector` | `failureAnomaliesDetector` |
+| `MonitorSmartDetectorAlertRuleDetectorType` | `memoryleakdetector` | `memoryLeakDetector` |
+| `MonitorSmartDetectorAlertRuleDetectorType` | `requestperformancedegradationdetector` | `requestPerformanceDegradationDetector` |
+| `MonitorSmartDetectorAlertRuleDetectorType` | `traceseveritydetector` | `traceSeverityDetector` |
+| `MssqlDatabaseCreateMode` | `onlinesecondary` | `onlineSecondary` |
+| `MssqlDatabaseCreateMode` | `pointintimerestore` | `pointInTimeRestore` |
+| `MssqlDatabaseCreateMode` | `restoreexternalbackup` | `restoreExternalBackup` |
+| `MssqlDatabaseCreateMode` | `restoreexternalbackupsecondary` | `restoreExternalBackupSecondary` |
+| `MssqlDatabaseCreateMode` | `restorelongtermretentionbackup` | `restoreLongTermRetentionBackup` |
+| `MssqlDatabaseLicenseType` | `baseprice` | `basePrice` |
+| `MssqlDatabaseLicenseType` | `licenseincluded` | `licenseIncluded` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlAustraliaeastDb1` | `sqlAustraliaEastDb1` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlAustraliaeastDb2` | `sqlAustraliaEastDb2` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlAustraliasoutheastDb1` | `sqlAustraliaSoutheastDb1` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlAustraliasoutheastDb2` | `sqlAustraliaSoutheastDb2` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlBrazilsouthDb1` | `sqlBrazilSouthDb1` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlBrazilsouthDb2` | `sqlBrazilSouthDb2` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlBrazilsoutheastDb1` | `sqlBrazilSoutheastDb1` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlBrazilsoutheastDb2` | `sqlBrazilSoutheastDb2` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlCanadacentralDb1` | `sqlCanadaCentralDb1` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlCanadacentralDb2` | `sqlCanadaCentralDb2` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlCanadaeastDb1` | `sqlCanadaEastDb1` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlCanadaeastDb2` | `sqlCanadaEastDb2` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlCentralindiaDb1` | `sqlCentralIndiaDb1` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlCentralindiaDb2` | `sqlCentralIndiaDb2` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlCentralusDb1` | `sqlCentralUsDb1` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlCentralusDb2` | `sqlCentralUsDb2` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlEastasiaDb1` | `sqlEastAsiaDb1` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlEastasiaDb2` | `sqlEastAsiaDb2` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlEastus2Db1` | `sqlEastUs2Db1` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlEastus2Db2` | `sqlEastUs2Db2` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlEastusDb1` | `sqlEastUsDb1` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlEastusDb2` | `sqlEastUsDb2` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlFrancecentralDb1` | `sqlFranceCentralDb1` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlFrancecentralDb2` | `sqlFranceCentralDb2` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlFrancesouthDb1` | `sqlFranceSouthDb1` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlFrancesouthDb2` | `sqlFranceSouthDb2` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlGermanywestcentralDb1` | `sqlGermanyWestCentralDb1` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlGermanywestcentralDb2` | `sqlGermanyWestCentralDb2` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlJapaneastDb1` | `sqlJapanEastDb1` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlJapaneastDb2` | `sqlJapanEastDb2` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlJapanwestDb1` | `sqlJapanWestDb1` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlJapanwestDb2` | `sqlJapanWestDb2` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlNorthcentralusDb1` | `sqlNorthCentralUsDb1` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlNorthcentralusDb2` | `sqlNorthCentralUsDb2` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlNortheuropeDb1` | `sqlNorthEuropeDb1` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlNortheuropeDb2` | `sqlNorthEuropeDb2` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlSouthafricanorthDb1` | `sqlSouthAfricaNorthDb1` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlSouthafricanorthDb2` | `sqlSouthAfricaNorthDb2` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlSouthcentralusDb1` | `sqlSouthCentralUsDb1` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlSouthcentralusDb2` | `sqlSouthCentralUsDb2` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlSoutheastasiaDb1` | `sqlSoutheastAsiaDb1` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlSoutheastasiaDb2` | `sqlSoutheastAsiaDb2` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlSouthindiaDb1` | `sqlSouthIndiaDb1` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlSouthindiaDb2` | `sqlSouthIndiaDb2` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlSwedencentralDb1` | `sqlSwedenCentralDb1` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlSwedencentralDb2` | `sqlSwedenCentralDb2` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlSwitzerlandnorthDb1` | `sqlSwitzerlandNorthDb1` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlSwitzerlandnorthDb2` | `sqlSwitzerlandNorthDb2` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlWestcentralusDb1` | `sqlWestCentralUsDb1` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlWestcentralusDb2` | `sqlWestCentralUsDb2` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlWesteuropeDb1` | `sqlWestEuropeDb1` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlWesteuropeDb2` | `sqlWestEuropeDb2` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlWestus2Db1` | `sqlWestUs2Db1` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlWestus2Db2` | `sqlWestUs2Db2` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlWestus3Db1` | `sqlWestUs3Db1` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlWestus3Db2` | `sqlWestUs3Db2` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlWestusDb1` | `sqlWestUsDb1` |
+| `MssqlDatabaseMaintenanceConfigurationName` | `sqlWestusDb2` | `sqlWestUsDb2` |
+| `MssqlDatabaseSampleName` | `adventureworkslt` | `adventureWorksLt` |
+| `MssqlDatabaseStorageAccountType` | `geozone` | `geoZone` |
+| `MssqlDatabaseStorageKeyType` | `sharedaccesskey` | `sharedAccessKey` |
+| `MssqlDatabaseStorageKeyType` | `storageaccesskey` | `storageAccessKey` |
+| `MssqlElasticpoolLicenseType` | `baseprice` | `basePrice` |
+| `MssqlElasticpoolLicenseType` | `licenseincluded` | `licenseIncluded` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlAustraliaeastDb1` | `sqlAustraliaEastDb1` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlAustraliaeastDb2` | `sqlAustraliaEastDb2` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlAustraliasoutheastDb1` | `sqlAustraliaSoutheastDb1` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlAustraliasoutheastDb2` | `sqlAustraliaSoutheastDb2` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlBrazilsouthDb1` | `sqlBrazilSouthDb1` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlBrazilsouthDb2` | `sqlBrazilSouthDb2` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlBrazilsoutheastDb1` | `sqlBrazilSoutheastDb1` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlBrazilsoutheastDb2` | `sqlBrazilSoutheastDb2` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlCanadacentralDb1` | `sqlCanadaCentralDb1` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlCanadacentralDb2` | `sqlCanadaCentralDb2` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlCanadaeastDb1` | `sqlCanadaEastDb1` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlCanadaeastDb2` | `sqlCanadaEastDb2` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlCentralindiaDb1` | `sqlCentralIndiaDb1` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlCentralindiaDb2` | `sqlCentralIndiaDb2` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlCentralusDb1` | `sqlCentralUsDb1` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlCentralusDb2` | `sqlCentralUsDb2` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlEastasiaDb1` | `sqlEastAsiaDb1` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlEastasiaDb2` | `sqlEastAsiaDb2` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlEastus2Db1` | `sqlEastUs2Db1` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlEastus2Db2` | `sqlEastUs2Db2` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlEastusDb1` | `sqlEastUsDb1` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlEastusDb2` | `sqlEastUsDb2` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlFrancecentralDb1` | `sqlFranceCentralDb1` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlFrancecentralDb2` | `sqlFranceCentralDb2` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlFrancesouthDb1` | `sqlFranceSouthDb1` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlFrancesouthDb2` | `sqlFranceSouthDb2` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlGermanywestcentralDb1` | `sqlGermanyWestCentralDb1` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlGermanywestcentralDb2` | `sqlGermanyWestCentralDb2` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlJapaneastDb1` | `sqlJapanEastDb1` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlJapaneastDb2` | `sqlJapanEastDb2` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlJapanwestDb1` | `sqlJapanWestDb1` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlJapanwestDb2` | `sqlJapanWestDb2` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlNorthcentralusDb1` | `sqlNorthCentralUsDb1` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlNorthcentralusDb2` | `sqlNorthCentralUsDb2` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlNortheuropeDb1` | `sqlNorthEuropeDb1` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlNortheuropeDb2` | `sqlNorthEuropeDb2` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlSouthafricanorthDb1` | `sqlSouthAfricaNorthDb1` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlSouthafricanorthDb2` | `sqlSouthAfricaNorthDb2` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlSouthcentralusDb1` | `sqlSouthCentralUsDb1` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlSouthcentralusDb2` | `sqlSouthCentralUsDb2` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlSoutheastasiaDb1` | `sqlSoutheastAsiaDb1` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlSoutheastasiaDb2` | `sqlSoutheastAsiaDb2` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlSouthindiaDb1` | `sqlSouthIndiaDb1` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlSouthindiaDb2` | `sqlSouthIndiaDb2` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlSwedencentralDb1` | `sqlSwedenCentralDb1` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlSwedencentralDb2` | `sqlSwedenCentralDb2` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlSwitzerlandnorthDb1` | `sqlSwitzerlandNorthDb1` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlSwitzerlandnorthDb2` | `sqlSwitzerlandNorthDb2` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlWestcentralusDb1` | `sqlWestCentralUsDb1` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlWestcentralusDb2` | `sqlWestCentralUsDb2` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlWesteuropeDb1` | `sqlWestEuropeDb1` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlWesteuropeDb2` | `sqlWestEuropeDb2` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlWestus2Db1` | `sqlWestUs2Db1` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlWestus2Db2` | `sqlWestUs2Db2` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlWestus3Db1` | `sqlWestUs3Db1` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlWestus3Db2` | `sqlWestUs3Db2` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlWestusDb1` | `sqlWestUsDb1` |
+| `MssqlElasticpoolMaintenanceConfigurationName` | `sqlWestusDb2` | `sqlWestUsDb2` |
+| `MssqlElasticpoolSkuName` | `basicpool` | `basicPool` |
+| `MssqlElasticpoolSkuName` | `premiumpool` | `premiumPool` |
+| `MssqlElasticpoolSkuName` | `standardpool` | `standardPool` |
+| `MssqlElasticpoolTier` | `businesscritical` | `businessCritical` |
+| `MssqlElasticpoolTier` | `generalpurpose` | `generalPurpose` |
+| `MssqlManagedInstanceDatabaseFormat` | `alwaysuptodate` | `alwaysUpToDate` |
+| `MssqlManagedInstanceLicenseType` | `baseprice` | `basePrice` |
+| `MssqlManagedInstanceLicenseType` | `licenseincluded` | `licenseIncluded` |
+| `MssqlManagedInstanceServicePrincipalType` | `systemassigned` | `systemAssigned` |
+| `MssqlVirtualMachineGroupClusterSubnetType` | `multisubnet` | `multiSubnet` |
+| `MssqlVirtualMachineGroupClusterSubnetType` | `singlesubnet` | `singleSubnet` |
+| `MysqlFlexibleServerCreateMode` | `georestore` | `geoRestore` |
+| `MysqlFlexibleServerCreateMode` | `pointintimerestore` | `pointInTimeRestore` |
+| `MysqlFlexibleServerMode` | `samezone` | `sameZone` |
+| `MysqlFlexibleServerMode` | `zoneredundant` | `zoneRedundant` |
+| `NatGatewaySkuName` | `standardv2` | `standardV2` |
+| `NetappVolumeEncryptionKeySource` | `microsoftKeyvault` | `microsoftKeyVault` |
+| `NetappVolumeEncryptionKeySource` | `microsoftNetapp` | `microsoftNetApp` |
+| `NetappVolumeGroupOracleEncryptionKeySource` | `microsoftKeyvault` | `microsoftKeyVault` |
+| `NetappVolumeGroupOracleEncryptionKeySource` | `microsoftNetapp` | `microsoftNetApp` |
+| `NetappVolumeGroupSapHanaEncryptionKeySource` | `microsoftKeyvault` | `microsoftKeyVault` |
+| `NetappVolumeGroupSapHanaEncryptionKeySource` | `microsoftNetapp` | `microsoftNetApp` |
+| `NetappVolumeQuotaRuleQuotaType` | `defaultgroupquota` | `defaultGroupQuota` |
+| `NetappVolumeQuotaRuleQuotaType` | `defaultuserquota` | `defaultUserQuota` |
+| `NetappVolumeQuotaRuleQuotaType` | `individualgroupquota` | `individualGroupQuota` |
+| `NetappVolumeQuotaRuleQuotaType` | `individualuserquota` | `individualUserQuota` |
+| `NetappVolumeRetrievalPolicy` | `onread` | `onRead` |
+| `NetworkConnectionMonitorCoverageLevel` | `aboveaverage` | `aboveAverage` |
+| `NetworkConnectionMonitorCoverageLevel` | `belowaverage` | `belowAverage` |
+| `NetworkConnectionMonitorDestinationPortBehavior` | `listenifavailable` | `listenIfAvailable` |
+| `NetworkConnectionMonitorItemType` | `agentaddress` | `agentAddress` |
+| `NetworkConnectionMonitorTargetResourceType` | `azurearcvm` | `azureArcVm` |
+| `NetworkConnectionMonitorTargetResourceType` | `azuresubnet` | `azureSubnet` |
+| `NetworkConnectionMonitorTargetResourceType` | `azurevm` | `azureVm` |
+| `NetworkConnectionMonitorTargetResourceType` | `azurevnet` | `azureVnet` |
+| `NetworkConnectionMonitorTargetResourceType` | `externaladdress` | `externalAddress` |
+| `NetworkConnectionMonitorTargetResourceType` | `mmaworkspacemachine` | `mmaworkspaceMachine` |
+| `NetworkConnectionMonitorTargetResourceType` | `mmaworkspacenetwork` | `mmaworkspaceNetwork` |
+| `NetworkFunctionCollectorPolicyDestinationTypes` | `azuremonitor` | `azureMonitor` |
+| `NetworkInterfaceAuxiliaryMode` | `acceleratedconnections` | `acceleratedConnections` |
+| `NetworkInterfaceAuxiliaryMode` | `maxconnections` | `maxConnections` |
+| `NetworkManagerAdminRuleAction` | `alwaysallow` | `alwaysAllow` |
+| `NetworkManagerAdminRuleAddressPrefixType` | `servicetag` | `serviceTag` |
+| `NetworkManagerConnectivityConfigurationConnectedGroupPrivateEndpointsScale` | `highscale` | `highScale` |
+| `NetworkManagerConnectivityConfigurationConnectivityTopology` | `hubandspoke` | `hubAndSpoke` |
+| `NetworkManagerConnectivityConfigurationGroupConnectivity` | `directlyconnected` | `directlyConnected` |
+| `NetworkManagerDeploymentScopeAccess` | `securityadmin` | `securityAdmin` |
+| `NetworkManagerNetworkGroupMemberType` | `virtualnetwork` | `virtualNetwork` |
+| `NetworkManagerRoutingConfigurationRouteTableUsageMode` | `managedonly` | `managedOnly` |
+| `NetworkManagerRoutingConfigurationRouteTableUsageMode` | `useexisting` | `useExisting` |
+| `NetworkManagerRoutingRuleDestinationType` | `addressprefix` | `addressPrefix` |
+| `NetworkManagerRoutingRuleDestinationType` | `servicetag` | `serviceTag` |
+| `NetworkManagerRoutingRuleNextHopType` | `nonexthop` | `noNextHop` |
+| `NetworkManagerRoutingRuleNextHopType` | `virtualappliance` | `virtualAppliance` |
+| `NetworkManagerRoutingRuleNextHopType` | `virtualnetworkgateway` | `virtualNetworkGateway` |
+| `NetworkManagerRoutingRuleNextHopType` | `vnetlocal` | `vnetLocal` |
+| `NetworkManagerScopeAccesses` | `securityadmin` | `securityAdmin` |
+| `NetworkManagerSecurityAdminConfigurationApplyOnNetworkIntentPolicyBasedServices` | `allowrulesonly` | `allowRulesOnly` |
+| `NotificationHubNamespaceReplicationRegion` | `australiaeast` | `australiaEast` |
+| `NotificationHubNamespaceReplicationRegion` | `brazilsouth` | `brazilSouth` |
+| `NotificationHubNamespaceReplicationRegion` | `northeurope` | `northEurope` |
+| `NotificationHubNamespaceReplicationRegion` | `southafricanorth` | `southAfricaNorth` |
+| `NotificationHubNamespaceReplicationRegion` | `southeastasia` | `southEastAsia` |
+| `NotificationHubNamespaceReplicationRegion` | `westus2` | `westUs2` |
+| `NotificationHubNamespaceType` | `notificationhub` | `notificationHub` |
+| `OracleAutonomousDatabaseBackupType` | `longterm` | `longTerm` |
+| `OracleAutonomousDatabaseCloneFromBackupLicenseModel` | `bringyourownlicense` | `bringYourOwnLicense` |
+| `OracleAutonomousDatabaseCloneFromBackupLicenseModel` | `licenseincluded` | `licenseIncluded` |
+| `OracleAutonomousDatabaseCloneFromDatabaseLicenseModel` | `bringyourownlicense` | `bringYourOwnLicense` |
+| `OracleAutonomousDatabaseCloneFromDatabaseLicenseModel` | `licenseincluded` | `licenseIncluded` |
+| `OracleAutonomousDatabaseLicenseModel` | `bringyourownlicense` | `bringYourOwnLicense` |
+| `OracleAutonomousDatabaseLicenseModel` | `licenseincluded` | `licenseIncluded` |
+| `OracleAutonomousDatabaseRepeatCadence` | `onetime` | `oneTime` |
+| `OracleCloudVmClusterLicenseModel` | `bringyourownlicense` | `bringYourOwnLicense` |
+| `OracleCloudVmClusterLicenseModel` | `licenseincluded` | `licenseIncluded` |
+| `OrchestratedVirtualMachineScaleSetAllocationStrategy` | `capacityoptimized` | `capacityOptimized` |
+| `OrchestratedVirtualMachineScaleSetAllocationStrategy` | `lowestprice` | `lowestPrice` |
+| `OrchestratedVirtualMachineScaleSetAuxiliaryMode` | `acceleratedconnections` | `acceleratedConnections` |
+| `OrchestratedVirtualMachineScaleSetCaching` | `readonly` | `readOnly` |
+| `OrchestratedVirtualMachineScaleSetCaching` | `readwrite` | `readWrite` |
+| `OrchestratedVirtualMachineScaleSetCreateOption` | `fromimage` | `fromImage` |
+| `OrchestratedVirtualMachineScaleSetDataDiskStorageAccountType` | `premiumv2Lrs` | `premiumV2Lrs` |
+| `OrchestratedVirtualMachineScaleSetDataDiskStorageAccountType` | `standardssdLrs` | `standardSsdLrs` |
+| `OrchestratedVirtualMachineScaleSetDataDiskStorageAccountType` | `standardssdZrs` | `standardSsdZrs` |
+| `OrchestratedVirtualMachineScaleSetDataDiskStorageAccountType` | `ultrassdLrs` | `ultraSsdLrs` |
+| `OrchestratedVirtualMachineScaleSetLinuxConfigurationPatchMode` | `automaticbyplatform` | `automaticByPlatform` |
+| `OrchestratedVirtualMachineScaleSetLinuxConfigurationPatchMode` | `imagedefault` | `imageDefault` |
+| `OrchestratedVirtualMachineScaleSetOsDiskStorageAccountType` | `standardssdLrs` | `standardSsdLrs` |
+| `OrchestratedVirtualMachineScaleSetOsDiskStorageAccountType` | `standardssdZrs` | `standardSsdZrs` |
+| `OrchestratedVirtualMachineScaleSetPatchAssessmentMode` | `automaticbyplatform` | `automaticByPlatform` |
+| `OrchestratedVirtualMachineScaleSetPatchAssessmentMode` | `imagedefault` | `imageDefault` |
+| `OrchestratedVirtualMachineScaleSetPlacement` | `cachedisk` | `cacheDisk` |
+| `OrchestratedVirtualMachineScaleSetPlacement` | `nvmedisk` | `nvmeDisk` |
+| `OrchestratedVirtualMachineScaleSetPlacement` | `resourcedisk` | `resourceDisk` |
+| `OrchestratedVirtualMachineScaleSetSetting` | `autologon` | `autoLogon` |
+| `OrchestratedVirtualMachineScaleSetSetting` | `firstlogoncommands` | `firstLogonCommands` |
+| `OrchestratedVirtualMachineScaleSetWindowsConfigurationPatchMode` | `automaticbyos` | `automaticByOs` |
+| `OrchestratedVirtualMachineScaleSetWindowsConfigurationPatchMode` | `automaticbyplatform` | `automaticByPlatform` |
+| `PaloAltoLocalRulestackAntiSpywareProfile` | `bestpractice` | `bestPractice` |
+| `PaloAltoLocalRulestackAntiVirusProfile` | `bestpractice` | `bestPractice` |
+| `PaloAltoLocalRulestackDnsSubscription` | `bestpractice` | `bestPractice` |
+| `PaloAltoLocalRulestackFileBlockingProfile` | `bestpractice` | `bestPractice` |
+| `PaloAltoLocalRulestackRuleAction` | `denyresetboth` | `denyResetBoth` |
+| `PaloAltoLocalRulestackRuleAction` | `denyresetserver` | `denyResetServer` |
+| `PaloAltoLocalRulestackRuleAction` | `denysilent` | `denySilent` |
+| `PaloAltoLocalRulestackRuleDecryptionRuleType` | `sslinboundinspection` | `sslinboundInspection` |
+| `PaloAltoLocalRulestackRuleDecryptionRuleType` | `ssloutboundinspection` | `ssloutboundInspection` |
+| `PaloAltoLocalRulestackUrlFilteringProfile` | `bestpractice` | `bestPractice` |
+| `PaloAltoLocalRulestackVulnerabilityProfile` | `bestpractice` | `bestPractice` |
+| `PolicyDefinitionMode` | `microsoftContainerserviceData` | `microsoftContainerServiceData` |
+| `PolicyDefinitionMode` | `microsoftCustomerlockboxData` | `microsoftCustomerLockboxData` |
+| `PolicyDefinitionMode` | `microsoftDatacatalogData` | `microsoftDataCatalogData` |
+| `PolicyDefinitionMode` | `microsoftKeyvaultData` | `microsoftKeyVaultData` |
+| `PolicyDefinitionMode` | `microsoftMachinelearningservicesData` | `microsoftMachineLearningServicesData` |
+| `PolicySetDefinitionPolicyType` | `builtin` | `builtIn` |
+| `PolicySetDefinitionPolicyType` | `notspecified` | `notSpecified` |
+| `PolicyVirtualMachineConfigurationAssignmentType` | `applyandautocorrect` | `applyAndAutoCorrect` |
+| `PolicyVirtualMachineConfigurationAssignmentType` | `applyandmonitor` | `applyAndMonitor` |
+| `PolicyVirtualMachineConfigurationAssignmentType` | `deployandautocorrect` | `deployAndAutoCorrect` |
+| `PostgresqlFlexibleServerActiveDirectoryAdministratorPrincipalType` | `serviceprincipal` | `servicePrincipal` |
+| `PostgresqlFlexibleServerCreateMode` | `georestore` | `geoRestore` |
+| `PostgresqlFlexibleServerCreateMode` | `pointintimerestore` | `pointInTimeRestore` |
+| `PostgresqlFlexibleServerCreateMode` | `revivedropped` | `reviveDropped` |
+| `PostgresqlFlexibleServerMode` | `samezone` | `sameZone` |
+| `PostgresqlFlexibleServerMode` | `zoneredundant` | `zoneRedundant` |
+| `PostgresqlFlexibleServerStorageType` | `premiumv2Lrs` | `premiumV2Lrs` |
+| `PostgresqlFlexibleServerVirtualEndpointType` | `readwrite` | `readWrite` |
+| `PrivateDnsZoneVirtualNetworkLinkResolutionPolicy` | `nxdomainredirect` | `nxDomainRedirect` |
+| `PrivateEndpointIpVersionType` | `dualstack` | `dualStack` |
+| `PublicIpDdosProtectionMode` | `virtualnetworkinherited` | `virtualNetworkInherited` |
+| `PublicIpDomainNameLabelScope` | `noreuse` | `noReuse` |
+| `PublicIpDomainNameLabelScope` | `resourcegroupreuse` | `resourceGroupReuse` |
+| `PublicIpDomainNameLabelScope` | `subscriptionreuse` | `subscriptionReuse` |
+| `PublicIpDomainNameLabelScope` | `tenantreuse` | `tenantReuse` |
+| `PublicIpPrefixSku` | `standardv2` | `standardV2` |
+| `PublicIpSku` | `standardv2` | `standardV2` |
+| `RecoveryServicesVaultStorageModeType` | `georedundant` | `geoRedundant` |
+| `RecoveryServicesVaultStorageModeType` | `locallyredundant` | `locallyRedundant` |
+| `RecoveryServicesVaultStorageModeType` | `zoneredundant` | `zoneRedundant` |
+| `RedhatOpenshiftClusterOutboundType` | `userdefinedrouting` | `userDefinedRouting` |
+| `RedhatOpenshiftClusterType` | `userassigned` | `userAssigned` |
+| `RedisCacheDataPersistenceAuthenticationMethod` | `managedidentity` | `managedIdentity` |
+| `ResourceGroupPolicyRemediationResourceDiscoveryMode` | `existingnoncompliant` | `existingNonCompliant` |
+| `ResourceGroupPolicyRemediationResourceDiscoveryMode` | `reevaluatecompliance` | `reEvaluateCompliance` |
+| `ResourceGroupTemplateDeploymentDebugLevel` | `requestcontent` | `requestContent` |
+| `ResourceGroupTemplateDeploymentDebugLevel` | `requestcontentResponsecontent` | `requestContentResponseContent` |
+| `ResourceGroupTemplateDeploymentDebugLevel` | `responsecontent` | `responseContent` |
+| `ResourcePolicyRemediationResourceDiscoveryMode` | `existingnoncompliant` | `existingNonCompliant` |
+| `ResourcePolicyRemediationResourceDiscoveryMode` | `reevaluatecompliance` | `reEvaluateCompliance` |
+| `RoleAssignmentPrincipalType` | `serviceprincipal` | `servicePrincipal` |
+| `RouteMapMatchCondition` | `notcontains` | `notContains` |
+| `RouteMapMatchCondition` | `notequals` | `notEquals` |
+| `RouteNextHopType` | `virtualappliance` | `virtualAppliance` |
+| `RouteNextHopType` | `virtualapplianceecmp` | `virtualApplianceEcmp` |
+| `RouteNextHopType` | `virtualnetworkgateway` | `virtualNetworkGateway` |
+| `RouteNextHopType` | `vnetlocal` | `vnetLocal` |
+| `RouteServerHubRoutingPreference` | `expressroute` | `expressRoute` |
+| `RouteServerHubRoutingPreference` | `vpngateway` | `vpnGateway` |
+| `SearchServiceAuthenticationFailureMode` | `http401withbearerchallenge` | `http401withBearerChallenge` |
+| `SearchServiceHostingMode` | `highdensity` | `highDensity` |
+| `SearchServiceNetworkRuleBypassOption` | `azureservices` | `azureServices` |
+| `SecurityCenterAssessmentPolicyCategories` | `identityandaccess` | `identityAndAccess` |
+| `SecurityCenterAssessmentPolicyCategories` | `iot` | `ioT` |
+| `SecurityCenterAssessmentPolicyThreats` | `accountbreach` | `accountBreach` |
+| `SecurityCenterAssessmentPolicyThreats` | `dataexfiltration` | `dataExfiltration` |
+| `SecurityCenterAssessmentPolicyThreats` | `dataspillage` | `dataSpillage` |
+| `SecurityCenterAssessmentPolicyThreats` | `denialofservice` | `denialOfService` |
+| `SecurityCenterAssessmentPolicyThreats` | `elevationofprivilege` | `elevationOfPrivilege` |
+| `SecurityCenterAssessmentPolicyThreats` | `maliciousinsider` | `maliciousInsider` |
+| `SecurityCenterAssessmentPolicyThreats` | `missingcoverage` | `missingCoverage` |
+| `SecurityCenterAssessmentPolicyThreats` | `threatresistance` | `threatResistance` |
+| `SecurityCenterAutomationEventSource` | `assessmentssnapshot` | `assessmentsSnapshot` |
+| `SecurityCenterAutomationEventSource` | `regulatorycomplianceassessment` | `regulatoryComplianceAssessment` |
+| `SecurityCenterAutomationEventSource` | `regulatorycomplianceassessmentsnapshot` | `regulatoryComplianceAssessmentSnapshot` |
+| `SecurityCenterAutomationEventSource` | `securescorecontrols` | `secureScoreControls` |
+| `SecurityCenterAutomationEventSource` | `securescorecontrolssnapshot` | `secureScoreControlsSnapshot` |
+| `SecurityCenterAutomationEventSource` | `securescores` | `secureScores` |
+| `SecurityCenterAutomationEventSource` | `securescoressnapshot` | `secureScoresSnapshot` |
+| `SecurityCenterAutomationEventSource` | `subassessments` | `subAssessments` |
+| `SecurityCenterAutomationEventSource` | `subassessmentssnapshot` | `subAssessmentsSnapshot` |
+| `SecurityCenterAutomationOperator` | `endswith` | `endsWith` |
+| `SecurityCenterAutomationOperator` | `greaterthan` | `greaterThan` |
+| `SecurityCenterAutomationOperator` | `greaterthanorequalto` | `greaterThanOrEqualTo` |
+| `SecurityCenterAutomationOperator` | `lesserthan` | `lesserThan` |
+| `SecurityCenterAutomationOperator` | `lesserthanorequalto` | `lesserThanOrEqualTo` |
+| `SecurityCenterAutomationOperator` | `notequals` | `notEquals` |
+| `SecurityCenterAutomationOperator` | `startswith` | `startsWith` |
+| `SecurityCenterAutomationType` | `eventhub` | `eventHub` |
+| `SecurityCenterAutomationType` | `logicapp` | `logicApp` |
+| `SecurityCenterServerVulnerabilityAssessmentsSettingVulnerabilityAssessmentProvider` | `mdetvm` | `mdeTvm` |
+| `SecurityCenterSubscriptionPricingResourceType` | `appservices` | `appServices` |
+| `SecurityCenterSubscriptionPricingResourceType` | `cloudposture` | `cloudPosture` |
+| `SecurityCenterSubscriptionPricingResourceType` | `containerregistry` | `containerRegistry` |
+| `SecurityCenterSubscriptionPricingResourceType` | `cosmosdbs` | `cosmosDbs` |
+| `SecurityCenterSubscriptionPricingResourceType` | `keyvaults` | `keyVaults` |
+| `SecurityCenterSubscriptionPricingResourceType` | `kubernetesservice` | `kubernetesService` |
+| `SecurityCenterSubscriptionPricingResourceType` | `opensourcerelationaldatabases` | `openSourceRelationalDatabases` |
+| `SecurityCenterSubscriptionPricingResourceType` | `sqlservers` | `sqlServers` |
+| `SecurityCenterSubscriptionPricingResourceType` | `sqlservervirtualmachines` | `sqlServerVirtualMachines` |
+| `SecurityCenterSubscriptionPricingResourceType` | `storageaccounts` | `storageAccounts` |
+| `SecurityCenterSubscriptionPricingResourceType` | `virtualmachines` | `virtualMachines` |
+| `SentinelAlertRuleMsSecurityIncidentProductFilter` | `azureSecurityCenterForIot` | `azureSecurityCenterForIoT` |
+| `SentinelAlertRuleNrtAggregationMethod` | `alertperresult` | `alertPerResult` |
+| `SentinelAlertRuleNrtAggregationMethod` | `singlealert` | `singleAlert` |
+| `SentinelAlertRuleNrtByAlertDetails` | `displayname` | `displayName` |
+| `SentinelAlertRuleNrtByEntities` | `azureresource` | `azureResource` |
+| `SentinelAlertRuleNrtByEntities` | `cloudapplication` | `cloudApplication` |
+| `SentinelAlertRuleNrtByEntities` | `filehash` | `fileHash` |
+| `SentinelAlertRuleNrtByEntities` | `mailcluster` | `mailCluster` |
+| `SentinelAlertRuleNrtByEntities` | `mailmessage` | `mailMessage` |
+| `SentinelAlertRuleNrtByEntities` | `registrykey` | `registryKey` |
+| `SentinelAlertRuleNrtByEntities` | `registryvalue` | `registryValue` |
+| `SentinelAlertRuleNrtByEntities` | `securitygroup` | `securityGroup` |
+| `SentinelAlertRuleNrtByEntities` | `submissionmail` | `submissionMail` |
+| `SentinelAlertRuleNrtDynamicPropertyName` | `alertlink` | `alertLink` |
+| `SentinelAlertRuleNrtDynamicPropertyName` | `confidencelevel` | `confidenceLevel` |
+| `SentinelAlertRuleNrtDynamicPropertyName` | `confidencescore` | `confidenceScore` |
+| `SentinelAlertRuleNrtDynamicPropertyName` | `extendedlinks` | `extendedLinks` |
+| `SentinelAlertRuleNrtDynamicPropertyName` | `productcomponentname` | `productComponentName` |
+| `SentinelAlertRuleNrtDynamicPropertyName` | `productname` | `productName` |
+| `SentinelAlertRuleNrtDynamicPropertyName` | `providername` | `providerName` |
+| `SentinelAlertRuleNrtDynamicPropertyName` | `remediationsteps` | `remediationSteps` |
+| `SentinelAlertRuleNrtDynamicPropertyName` | `subtechniques` | `subTechniques` |
+| `SentinelAlertRuleNrtEntityMatchingMethod` | `allentities` | `allEntities` |
+| `SentinelAlertRuleNrtEntityMatchingMethod` | `anyalert` | `anyAlert` |
+| `SentinelAlertRuleNrtEntityType` | `azureresource` | `azureResource` |
+| `SentinelAlertRuleNrtEntityType` | `cloudapplication` | `cloudApplication` |
+| `SentinelAlertRuleNrtEntityType` | `filehash` | `fileHash` |
+| `SentinelAlertRuleNrtEntityType` | `mailcluster` | `mailCluster` |
+| `SentinelAlertRuleNrtEntityType` | `mailmessage` | `mailMessage` |
+| `SentinelAlertRuleNrtEntityType` | `registrykey` | `registryKey` |
+| `SentinelAlertRuleNrtEntityType` | `registryvalue` | `registryValue` |
+| `SentinelAlertRuleNrtEntityType` | `securitygroup` | `securityGroup` |
+| `SentinelAlertRuleNrtEntityType` | `submissionmail` | `submissionMail` |
+| `SentinelAlertRuleNrtTactics` | `commandandcontrol` | `commandAndControl` |
+| `SentinelAlertRuleNrtTactics` | `credentialaccess` | `credentialAccess` |
+| `SentinelAlertRuleNrtTactics` | `defenseevasion` | `defenseEvasion` |
+| `SentinelAlertRuleNrtTactics` | `impairprocesscontrol` | `impairProcessControl` |
+| `SentinelAlertRuleNrtTactics` | `inhibitresponsefunction` | `inhibitResponseFunction` |
+| `SentinelAlertRuleNrtTactics` | `initialaccess` | `initialAccess` |
+| `SentinelAlertRuleNrtTactics` | `lateralmovement` | `lateralMovement` |
+| `SentinelAlertRuleNrtTactics` | `preattack` | `preAttack` |
+| `SentinelAlertRuleNrtTactics` | `privilegeescalation` | `privilegeEscalation` |
+| `SentinelAlertRuleNrtTactics` | `resourcedevelopment` | `resourceDevelopment` |
+| `SentinelAlertRuleScheduledAggregationMethod` | `alertperresult` | `alertPerResult` |
+| `SentinelAlertRuleScheduledAggregationMethod` | `singlealert` | `singleAlert` |
+| `SentinelAlertRuleScheduledByAlertDetails` | `displayname` | `displayName` |
+| `SentinelAlertRuleScheduledByEntities` | `azureresource` | `azureResource` |
+| `SentinelAlertRuleScheduledByEntities` | `cloudapplication` | `cloudApplication` |
+| `SentinelAlertRuleScheduledByEntities` | `filehash` | `fileHash` |
+| `SentinelAlertRuleScheduledByEntities` | `mailcluster` | `mailCluster` |
+| `SentinelAlertRuleScheduledByEntities` | `mailmessage` | `mailMessage` |
+| `SentinelAlertRuleScheduledByEntities` | `registrykey` | `registryKey` |
+| `SentinelAlertRuleScheduledByEntities` | `registryvalue` | `registryValue` |
+| `SentinelAlertRuleScheduledByEntities` | `securitygroup` | `securityGroup` |
+| `SentinelAlertRuleScheduledByEntities` | `submissionmail` | `submissionMail` |
+| `SentinelAlertRuleScheduledDynamicPropertyName` | `alertlink` | `alertLink` |
+| `SentinelAlertRuleScheduledDynamicPropertyName` | `confidencelevel` | `confidenceLevel` |
+| `SentinelAlertRuleScheduledDynamicPropertyName` | `confidencescore` | `confidenceScore` |
+| `SentinelAlertRuleScheduledDynamicPropertyName` | `extendedlinks` | `extendedLinks` |
+| `SentinelAlertRuleScheduledDynamicPropertyName` | `productcomponentname` | `productComponentName` |
+| `SentinelAlertRuleScheduledDynamicPropertyName` | `productname` | `productName` |
+| `SentinelAlertRuleScheduledDynamicPropertyName` | `providername` | `providerName` |
+| `SentinelAlertRuleScheduledDynamicPropertyName` | `remediationsteps` | `remediationSteps` |
+| `SentinelAlertRuleScheduledDynamicPropertyName` | `subtechniques` | `subTechniques` |
+| `SentinelAlertRuleScheduledEntityMatchingMethod` | `allentities` | `allEntities` |
+| `SentinelAlertRuleScheduledEntityMatchingMethod` | `anyalert` | `anyAlert` |
+| `SentinelAlertRuleScheduledEntityType` | `azureresource` | `azureResource` |
+| `SentinelAlertRuleScheduledEntityType` | `cloudapplication` | `cloudApplication` |
+| `SentinelAlertRuleScheduledEntityType` | `filehash` | `fileHash` |
+| `SentinelAlertRuleScheduledEntityType` | `mailcluster` | `mailCluster` |
+| `SentinelAlertRuleScheduledEntityType` | `mailmessage` | `mailMessage` |
+| `SentinelAlertRuleScheduledEntityType` | `registrykey` | `registryKey` |
+| `SentinelAlertRuleScheduledEntityType` | `registryvalue` | `registryValue` |
+| `SentinelAlertRuleScheduledEntityType` | `securitygroup` | `securityGroup` |
+| `SentinelAlertRuleScheduledEntityType` | `submissionmail` | `submissionMail` |
+| `SentinelAlertRuleScheduledTactics` | `commandandcontrol` | `commandAndControl` |
+| `SentinelAlertRuleScheduledTactics` | `credentialaccess` | `credentialAccess` |
+| `SentinelAlertRuleScheduledTactics` | `defenseevasion` | `defenseEvasion` |
+| `SentinelAlertRuleScheduledTactics` | `impairprocesscontrol` | `impairProcessControl` |
+| `SentinelAlertRuleScheduledTactics` | `inhibitresponsefunction` | `inhibitResponseFunction` |
+| `SentinelAlertRuleScheduledTactics` | `initialaccess` | `initialAccess` |
+| `SentinelAlertRuleScheduledTactics` | `lateralmovement` | `lateralMovement` |
+| `SentinelAlertRuleScheduledTactics` | `preattack` | `preAttack` |
+| `SentinelAlertRuleScheduledTactics` | `privilegeescalation` | `privilegeEscalation` |
+| `SentinelAlertRuleScheduledTactics` | `resourcedevelopment` | `resourceDevelopment` |
+| `SentinelAlertRuleScheduledTriggerOperator` | `greaterthan` | `greaterThan` |
+| `SentinelAlertRuleScheduledTriggerOperator` | `lessthan` | `lessThan` |
+| `SentinelAlertRuleScheduledTriggerOperator` | `notequal` | `notEqual` |
+| `SentinelAutomationRuleClassification` | `benignpositiveSuspiciousbutexpected` | `benignPositiveSuspiciousButExpected` |
+| `SentinelAutomationRuleClassification` | `falsepositiveInaccuratedata` | `falsePositiveInaccurateData` |
+| `SentinelAutomationRuleClassification` | `falsepositiveIncorrectalertlogic` | `falsePositiveIncorrectAlertLogic` |
+| `SentinelAutomationRuleClassification` | `truepositiveSuspiciousactivity` | `truePositiveSuspiciousActivity` |
+| `SentinelDataConnectorThreatIntelligenceTaxiiPollingFrequency` | `onceaday` | `onceAday` |
+| `SentinelDataConnectorThreatIntelligenceTaxiiPollingFrequency` | `onceaminute` | `onceAminute` |
+| `SentinelDataConnectorThreatIntelligenceTaxiiPollingFrequency` | `onceanhour` | `onceAnHour` |
+| `SentinelMetadataKind` | `analyticsrule` | `analyticsRule` |
+| `SentinelMetadataKind` | `analyticsruletemplate` | `analyticsRuleTemplate` |
+| `SentinelMetadataKind` | `automationrule` | `automationRule` |
+| `SentinelMetadataKind` | `azurefunction` | `azureFunction` |
+| `SentinelMetadataKind` | `dataconnector` | `dataConnector` |
+| `SentinelMetadataKind` | `datatype` | `dataType` |
+| `SentinelMetadataKind` | `huntingquery` | `huntingQuery` |
+| `SentinelMetadataKind` | `investigationquery` | `investigationQuery` |
+| `SentinelMetadataKind` | `logicappscustomconnector` | `logicAppsCustomConnector` |
+| `SentinelMetadataKind` | `playbooktemplate` | `playbookTemplate` |
+| `SentinelMetadataKind` | `watchlisttemplate` | `watchlistTemplate` |
+| `SentinelMetadataKind` | `workbooktemplate` | `workbookTemplate` |
+| `SentinelMetadataSourceKind` | `localworkspace` | `localWorkspace` |
+| `SentinelMetadataSourceKind` | `sourcerepository` | `sourceRepository` |
+| `SentinelMetadataThreatAnalysisTactics` | `commandandcontrol` | `commandAndControl` |
+| `SentinelMetadataThreatAnalysisTactics` | `credentialaccess` | `credentialAccess` |
+| `SentinelMetadataThreatAnalysisTactics` | `defenseevasion` | `defenseEvasion` |
+| `SentinelMetadataThreatAnalysisTactics` | `impairprocesscontrol` | `impairProcessControl` |
+| `SentinelMetadataThreatAnalysisTactics` | `inhibitresponsefunction` | `inhibitResponseFunction` |
+| `SentinelMetadataThreatAnalysisTactics` | `initialaccess` | `initialAccess` |
+| `SentinelMetadataThreatAnalysisTactics` | `lateralmovement` | `lateralMovement` |
+| `SentinelMetadataThreatAnalysisTactics` | `privilegeescalation` | `privilegeEscalation` |
+| `SentinelMetadataThreatAnalysisTactics` | `resourcedevelopment` | `resourceDevelopment` |
+| `ServiceFabricManagedClusterDataDiskType` | `standardssdLrs` | `standardSsdLrs` |
+| `ServiceFabricManagedClusterType` | `adminclient` | `adminClient` |
+| `ServiceFabricManagedClusterType` | `readonlyclient` | `readOnlyClient` |
+| `ServicePlanOsType` | `windowscontainer` | `windowsContainer` |
+| `ServicebusQueueStatus` | `receivedisabled` | `receiveDisabled` |
+| `ServicebusQueueStatus` | `senddisabled` | `sendDisabled` |
+| `ServicebusSubscriptionRuleFilterType` | `correlationfilter` | `correlationFilter` |
+| `ServicebusSubscriptionRuleFilterType` | `sqlfilter` | `sqlFilter` |
+| `ServicebusSubscriptionStatus` | `receivedisabled` | `receiveDisabled` |
+| `SharedImageVersionSignatureTemplateNames` | `microsoftueficertificateauthoritytemplate` | `microsoftUefiCertificateAuthorityTemplate` |
+| `SharedImageVersionSignatureTemplateNames` | `microsoftwindowstemplate` | `microsoftWindowsTemplate` |
+| `SharedImageVersionSignatureTemplateNames` | `nosignaturetemplate` | `noSignatureTemplate` |
+| `SignalrServiceNetworkAclAllowedRequestTypes` | `clientconnection` | `clientConnection` |
+| `SignalrServiceNetworkAclAllowedRequestTypes` | `serverconnection` | `serverConnection` |
+| `SignalrServiceNetworkAclDeniedRequestTypes` | `clientconnection` | `clientConnection` |
+| `SignalrServiceNetworkAclDeniedRequestTypes` | `serverconnection` | `serverConnection` |
+| `SiteRecoveryProtectionContainerMappingAuthenticationType` | `runasaccount` | `runAsAccount` |
+| `SiteRecoveryProtectionContainerMappingAuthenticationType` | `systemassignedidentity` | `systemAssignedIdentity` |
+| `SiteRecoveryVmwareReplicatedVmDefaultRecoveryDiskType` | `premiumv2Lrs` | `premiumV2Lrs` |
+| `SiteRecoveryVmwareReplicatedVmDefaultRecoveryDiskType` | `standardssdLrs` | `standardSsdLrs` |
+| `SiteRecoveryVmwareReplicatedVmDefaultRecoveryDiskType` | `standardssdZrs` | `standardSsdZrs` |
+| `SiteRecoveryVmwareReplicatedVmDefaultRecoveryDiskType` | `ultrassdLrs` | `ultraSsdLrs` |
+| `SiteRecoveryVmwareReplicatedVmLicenseType` | `nolicensetype` | `noLicenseType` |
+| `SiteRecoveryVmwareReplicatedVmLicenseType` | `notspecified` | `notSpecified` |
+| `SiteRecoveryVmwareReplicatedVmLicenseType` | `windowsserver` | `windowsServer` |
+| `SnapshotCreateOption` | `copystart` | `copyStart` |
+| `SnapshotNetworkAccessPolicy` | `allowall` | `allowAll` |
+| `SnapshotNetworkAccessPolicy` | `allowprivate` | `allowPrivate` |
+| `SnapshotNetworkAccessPolicy` | `denyall` | `denyAll` |
+| `SourceControlTokenType` | `github` | `gitHub` |
+| `SourceControlTokenType` | `onedrive` | `oneDrive` |
+| `SpringCloudBuildPackBindingType` | `apacheskywalking` | `apacheSkyWalking` |
+| `SpringCloudBuildPackBindingType` | `appdynamics` | `appDynamics` |
+| `SpringCloudBuildPackBindingType` | `applicationinsights` | `applicationInsights` |
+| `SpringCloudBuildPackBindingType` | `elasticapm` | `elasticApm` |
+| `SpringCloudBuildPackBindingType` | `newrelic` | `newRelic` |
+| `SpringCloudConnectionClientType` | `springboot` | `springBoot` |
+| `SpringCloudConnectionType` | `serviceprincipalcertificate` | `servicePrincipalCertificate` |
+| `SpringCloudConnectionType` | `serviceprincipalsecret` | `servicePrincipalSecret` |
+| `SpringCloudConnectionType` | `systemassignedidentity` | `systemAssignedIdentity` |
+| `SpringCloudConnectionType` | `userassignedidentity` | `userAssignedIdentity` |
+| `SpringCloudConnectionVnetSolution` | `privatelink` | `privateLink` |
+| `SpringCloudConnectionVnetSolution` | `serviceendpoint` | `serviceEndpoint` |
+| `SpringCloudGatewayApplicationPerformanceMonitoringTypes` | `appdynamics` | `appDynamics` |
+| `SpringCloudGatewayApplicationPerformanceMonitoringTypes` | `applicationinsights` | `applicationInsights` |
+| `SpringCloudGatewayApplicationPerformanceMonitoringTypes` | `elasticapm` | `elasticApm` |
+| `SpringCloudGatewayApplicationPerformanceMonitoringTypes` | `newrelic` | `newRelic` |
+| `SpringCloudServiceOutboundType` | `loadbalancer` | `loadBalancer` |
+| `SpringCloudServiceOutboundType` | `userdefinedrouting` | `userDefinedRouting` |
+| `SpringCloudServiceSkuTier` | `standardgen2` | `standardGen2` |
+| `StackHciDeploymentSettingConfigurationMode` | `infraonly` | `infraOnly` |
+| `StackHciDeploymentSettingConfigurationMode` | `keepstorage` | `keepStorage` |
+| `StackHciDeploymentSettingWitnessType` | `fileshare` | `fileShare` |
+| `StaticWebAppEnvironments` | `allenvironments` | `allEnvironments` |
+| `StaticWebAppEnvironments` | `stagingenvironments` | `stagingEnvironments` |
+| `StorageAccountAllowedCopyScope` | `privatelink` | `privateLink` |
+| `StorageAccountBypass` | `azureservices` | `azureServices` |
+| `StorageAccountChoice` | `internetrouting` | `internetRouting` |
+| `StorageAccountChoice` | `microsoftrouting` | `microsoftRouting` |
+| `StorageAccountDefaultShareLevelPermission` | `storagefiledatasmbsharecontributor` | `storageFileDataSmbShareContributor` |
+| `StorageAccountDefaultShareLevelPermission` | `storagefiledatasmbshareelevatedcontributor` | `storageFileDataSmbShareElevatedContributor` |
+| `StorageAccountDefaultShareLevelPermission` | `storagefiledatasmbsharereader` | `storageFileDataSmbShareReader` |
+| `StorageAccountDnsEndpointType` | `azurednszone` | `azureDnsZone` |
+| `StorageAccountKind` | `blockblobstorage` | `blockBlobStorage` |
+| `StorageAccountKind` | `filestorage` | `fileStorage` |
+| `StorageAccountKind` | `storagev2` | `storageV2` |
+| `StorageAccountNetworkRulesBypass` | `azureservices` | `azureServices` |
+| `StorageAccountPublicNetworkAccess` | `securedbyperimeter` | `securedByPerimeter` |
+| `StorageBlobInventoryPolicyBlobTypes` | `appendblob` | `appendBlob` |
+| `StorageBlobInventoryPolicyBlobTypes` | `blockblob` | `blockBlob` |
+| `StorageBlobInventoryPolicyBlobTypes` | `pageblob` | `pageBlob` |
+| `StorageDiscoveryWorkspaceResourceTypes` | `microsoftStorageStorageaccounts` | `microsoftStorageStorageAccounts` |
+| `StorageEncryptionScopeSource` | `microsoftKeyvault` | `microsoftKeyVault` |
+| `StorageManagementPolicyBlobTypes` | `appendblob` | `appendBlob` |
+| `StorageManagementPolicyBlobTypes` | `blockblob` | `blockBlob` |
+| `StorageShareAccessTier` | `transactionoptimized` | `transactionOptimized` |
+| `StorageSyncIncomingTrafficPolicy` | `allowalltraffic` | `allowAllTraffic` |
+| `StorageSyncIncomingTrafficPolicy` | `allowvirtualnetworksonly` | `allowVirtualNetworksOnly` |
+| `StorageSyncServerEndpointInitialDownloadPolicy` | `avoidtieredfiles` | `avoidTieredFiles` |
+| `StorageSyncServerEndpointInitialDownloadPolicy` | `namespaceonly` | `namespaceOnly` |
+| `StorageSyncServerEndpointInitialDownloadPolicy` | `namespacethenmodifiedfiles` | `namespaceThenModifiedFiles` |
+| `StorageSyncServerEndpointLocalCacheMode` | `downloadnewandmodifiedfiles` | `downloadNewAndModifiedFiles` |
+| `StorageSyncServerEndpointLocalCacheMode` | `updatelocallycachedfiles` | `updateLocallyCachedFiles` |
+| `StreamAnalyticsJobAuthenticationMode` | `connectionstring` | `connectionString` |
+| `StreamAnalyticsJobContentStoragePolicy` | `jobstorageaccount` | `jobStorageAccount` |
+| `StreamAnalyticsJobContentStoragePolicy` | `systemaccount` | `systemAccount` |
+| `StreamAnalyticsJobScheduleStartMode` | `customtime` | `customTime` |
+| `StreamAnalyticsJobScheduleStartMode` | `jobstarttime` | `jobStartTime` |
+| `StreamAnalyticsJobScheduleStartMode` | `lastoutputeventtime` | `lastOutputEventTime` |
+| `StreamAnalyticsJobSkuName` | `standardv2` | `standardV2` |
+| `StreamAnalyticsJobStorageAccountAuthenticationMode` | `connectionstring` | `connectionString` |
+| `StreamAnalyticsOutputBlobAuthenticationMode` | `connectionstring` | `connectionString` |
+| `StreamAnalyticsOutputBlobFormat` | `lineseparated` | `lineSeparated` |
+| `StreamAnalyticsOutputCosmosdbAuthenticationMode` | `connectionstring` | `connectionString` |
+| `StreamAnalyticsOutputEventhubAuthenticationMode` | `connectionstring` | `connectionString` |
+| `StreamAnalyticsOutputEventhubFormat` | `lineseparated` | `lineSeparated` |
+| `StreamAnalyticsOutputMssqlAuthenticationMode` | `connectionstring` | `connectionString` |
+| `StreamAnalyticsOutputServicebusQueueAuthenticationMode` | `connectionstring` | `connectionString` |
+| `StreamAnalyticsOutputServicebusQueueFormat` | `lineseparated` | `lineSeparated` |
+| `StreamAnalyticsOutputServicebusTopicAuthenticationMode` | `connectionstring` | `connectionString` |
+| `StreamAnalyticsOutputServicebusTopicFormat` | `lineseparated` | `lineSeparated` |
+| `StreamAnalyticsReferenceInputBlobAuthenticationMode` | `connectionstring` | `connectionString` |
+| `StreamAnalyticsReferenceInputMssqlRefreshType` | `refreshperiodicallywithdelta` | `refreshPeriodicallyWithDelta` |
+| `StreamAnalyticsReferenceInputMssqlRefreshType` | `refreshperiodicallywithfull` | `refreshPeriodicallyWithFull` |
+| `StreamAnalyticsStreamInputBlobAuthenticationMode` | `connectionstring` | `connectionString` |
+| `StreamAnalyticsStreamInputEventhubAuthenticationMode` | `connectionstring` | `connectionString` |
+| `StreamAnalyticsStreamInputEventhubV2AuthenticationMode` | `connectionstring` | `connectionString` |
+| `SubnetActions` | `microsoftNetworkPublicipaddressesJoinAction` | `microsoftNetworkPublicIpaddressesJoinAction` |
+| `SubnetActions` | `microsoftNetworkPublicipaddressesRead` | `microsoftNetworkPublicIpaddressesRead` |
+| `SubnetActions` | `microsoftNetworkVirtualnetworksRead` | `microsoftNetworkVirtualNetworksRead` |
+| `SubnetActions` | `microsoftNetworkVirtualnetworksSubnetsAction` | `microsoftNetworkVirtualNetworksSubnetsAction` |
+| `SubnetActions` | `microsoftNetworkVirtualnetworksSubnetsJoinAction` | `microsoftNetworkVirtualNetworksSubnetsJoinAction` |
+| `SubnetActions` | `microsoftNetworkVirtualnetworksSubnetsPreparenetworkpoliciesAction` | `microsoftNetworkVirtualNetworksSubnetsPrepareNetworkPoliciesAction` |
+| `SubnetActions` | `microsoftNetworkVirtualnetworksSubnetsUnpreparenetworkpoliciesAction` | `microsoftNetworkVirtualNetworksSubnetsUnprepareNetworkPoliciesAction` |
+| `SubnetPrivateEndpointNetworkPolicies` | `networksecuritygroupenabled` | `networkSecurityGroupEnabled` |
+| `SubnetPrivateEndpointNetworkPolicies` | `routetableenabled` | `routeTableEnabled` |
+| `SubnetServiceDelegationName` | `githubNetworkNetworksettings` | `gitHubNetworkNetworkSettings` |
+| `SubnetServiceDelegationName` | `informaticaDatamanagementOrganizations` | `informaticaDataManagementOrganizations` |
+| `SubnetServiceDelegationName` | `microsoftApimanagementService` | `microsoftApiManagementService` |
+| `SubnetServiceDelegationName` | `microsoftAppTestclients` | `microsoftAppTestClients` |
+| `SubnetServiceDelegationName` | `microsoftAvsPrivateclouds` | `microsoftAvsPrivateClouds` |
+| `SubnetServiceDelegationName` | `microsoftAzurecosmosdbClusters` | `microsoftAzureCosmosDbClusters` |
+| `SubnetServiceDelegationName` | `microsoftBaremetalAzurehostedservice` | `microsoftBareMetalAzureHostedService` |
+| `SubnetServiceDelegationName` | `microsoftBaremetalAzurehpc` | `microsoftBareMetalAzureHpc` |
+| `SubnetServiceDelegationName` | `microsoftBaremetalAzurepaymenthsm` | `microsoftBareMetalAzurePaymentHsm` |
+| `SubnetServiceDelegationName` | `microsoftBaremetalAzurevmware` | `microsoftBareMetalAzureVmware` |
+| `SubnetServiceDelegationName` | `microsoftBaremetalCrayservers` | `microsoftBareMetalCrayServers` |
+| `SubnetServiceDelegationName` | `microsoftBaremetalMonitoringservers` | `microsoftBareMetalMonitoringServers` |
+| `SubnetServiceDelegationName` | `microsoftBatchBatchaccounts` | `microsoftBatchBatchAccounts` |
+| `SubnetServiceDelegationName` | `microsoftCloudtestHostedpools` | `microsoftCloudTestHostedpools` |
+| `SubnetServiceDelegationName` | `microsoftCloudtestImages` | `microsoftCloudTestImages` |
+| `SubnetServiceDelegationName` | `microsoftCloudtestPools` | `microsoftCloudTestPools` |
+| `SubnetServiceDelegationName` | `microsoftContainerinstanceContainergroups` | `microsoftContainerInstanceContainerGroups` |
+| `SubnetServiceDelegationName` | `microsoftContainerserviceManagedclusters` | `microsoftContainerServiceManagedClusters` |
+| `SubnetServiceDelegationName` | `microsoftContainerserviceTestclients` | `microsoftContainerServiceTestClients` |
+| `SubnetServiceDelegationName` | `microsoftDbformysqlFlexibleservers` | `microsoftDbforMySqlFlexibleServers` |
+| `SubnetServiceDelegationName` | `microsoftDbformysqlServers` | `microsoftDbforMySqlServers` |
+| `SubnetServiceDelegationName` | `microsoftDbformysqlServersv2` | `microsoftDbforMySqlServersv2` |
+| `SubnetServiceDelegationName` | `microsoftDbforpostgresqlFlexibleservers` | `microsoftDbforPostgreSqlFlexibleServers` |
+| `SubnetServiceDelegationName` | `microsoftDbforpostgresqlServersv2` | `microsoftDbforPostgreSqlServersv2` |
+| `SubnetServiceDelegationName` | `microsoftDbforpostgresqlSingleservers` | `microsoftDbforPostgreSqlSingleServers` |
+| `SubnetServiceDelegationName` | `microsoftDelegatednetworkController` | `microsoftDelegatedNetworkController` |
+| `SubnetServiceDelegationName` | `microsoftDevcenterNetworkconnection` | `microsoftDevCenterNetworkConnection` |
+| `SubnetServiceDelegationName` | `microsoftDevopsinfrastructurePools` | `microsoftDevOpsInfrastructurePools` |
+| `SubnetServiceDelegationName` | `microsoftDocumentdbCassandraclusters` | `microsoftDocumentDbCassandraClusters` |
+| `SubnetServiceDelegationName` | `microsoftFidalgoNetworksettings` | `microsoftFidalgoNetworkSettings` |
+| `SubnetServiceDelegationName` | `microsoftHardwaresecuritymodulesDedicatedhsms` | `microsoftHardwareSecurityModulesDedicatedHsms` |
+| `SubnetServiceDelegationName` | `microsoftLabservicesLabplans` | `microsoftLabServicesLabplans` |
+| `SubnetServiceDelegationName` | `microsoftLogicIntegrationserviceenvironments` | `microsoftLogicIntegrationServiceEnvironments` |
+| `SubnetServiceDelegationName` | `microsoftMachinelearningservicesWorkspaces` | `microsoftMachineLearningServicesWorkspaces` |
+| `SubnetServiceDelegationName` | `microsoftMessagingconnectorsConnectors` | `microsoftMessagingConnectorsConnectors` |
+| `SubnetServiceDelegationName` | `microsoftNetworkApplicationgateways` | `microsoftNetworkApplicationGateways` |
+| `SubnetServiceDelegationName` | `microsoftNetworkDnsresolvers` | `microsoftNetworkDnsResolvers` |
+| `SubnetServiceDelegationName` | `microsoftNetworkFpganetworkinterfaces` | `microsoftNetworkFpgaNetworkInterfaces` |
+| `SubnetServiceDelegationName` | `microsoftNetworkManagedresolvers` | `microsoftNetworkManagedResolvers` |
+| `SubnetServiceDelegationName` | `microsoftNetworkNetworkwatchers` | `microsoftNetworkNetworkWatchers` |
+| `SubnetServiceDelegationName` | `microsoftNetworkVirtualnetworkgateways` | `microsoftNetworkVirtualNetworkGateways` |
+| `SubnetServiceDelegationName` | `microsoftOrbitalOrbitalgateways` | `microsoftOrbitalOrbitalGateways` |
+| `SubnetServiceDelegationName` | `microsoftPowerautomateHostedrpa` | `microsoftPowerAutomateHostedRpa` |
+| `SubnetServiceDelegationName` | `microsoftPowerplatformEnterprisepolicies` | `microsoftPowerPlatformEnterprisePolicies` |
+| `SubnetServiceDelegationName` | `microsoftPowerplatformVnetaccesslinks` | `microsoftPowerPlatformVnetaccesslinks` |
+| `SubnetServiceDelegationName` | `microsoftServicefabricmeshNetworks` | `microsoftServiceFabricMeshNetworks` |
+| `SubnetServiceDelegationName` | `microsoftServicenetworkingTrafficcontrollers` | `microsoftServiceNetworkingTrafficControllers` |
+| `SubnetServiceDelegationName` | `microsoftSqlManagedinstances` | `microsoftSqlManagedInstances` |
+| `SubnetServiceDelegationName` | `microsoftSqlManagedinstancesonebox` | `microsoftSqlManagedInstancesOnebox` |
+| `SubnetServiceDelegationName` | `microsoftSqlManagedinstancesstage` | `microsoftSqlManagedInstancesStage` |
+| `SubnetServiceDelegationName` | `microsoftSqlManagedinstancestest` | `microsoftSqlManagedInstancesTest` |
+| `SubnetServiceDelegationName` | `microsoftStoragepoolDiskpools` | `microsoftStoragePoolDiskPools` |
+| `SubnetServiceDelegationName` | `microsoftStreamanalyticsStreamingjobs` | `microsoftStreamAnalyticsStreamingJobs` |
+| `SubnetServiceDelegationName` | `microsoftWebHostingenvironments` | `microsoftWebHostingEnvironments` |
+| `SubnetServiceDelegationName` | `microsoftWebServerfarms` | `microsoftWebServerFarms` |
+| `SubnetServiceDelegationName` | `nginxNginxplusNginxdeployments` | `nginxNginxplusNginxDeployments` |
+| `SubnetServiceDelegationName` | `oracleDatabaseNetworkattachments` | `oracleDatabaseNetworkAttachments` |
+| `SubnetServiceDelegationName` | `paloaltonetworksCloudngfwFirewalls` | `paloAltoNetworksCloudngfwFirewalls` |
+| `SubnetServiceDelegationName` | `purestorageBlockStoragepools` | `pureStorageBlockStoragePools` |
+| `SubnetServiceDelegationName` | `qumuloStorageFilesystems` | `qumuloStorageFileSystems` |
+| `SubscriptionPolicyRemediationResourceDiscoveryMode` | `existingnoncompliant` | `existingNonCompliant` |
+| `SubscriptionPolicyRemediationResourceDiscoveryMode` | `reevaluatecompliance` | `reEvaluateCompliance` |
+| `SubscriptionTemplateDeploymentDebugLevel` | `requestcontent` | `requestContent` |
+| `SubscriptionTemplateDeploymentDebugLevel` | `requestcontentResponsecontent` | `requestContentResponseContent` |
+| `SubscriptionTemplateDeploymentDebugLevel` | `responsecontent` | `responseContent` |
+| `SubscriptionWorkload` | `devtest` | `devTest` |
+| `SynapseRoleAssignmentPrincipalType` | `serviceprincipal` | `servicePrincipal` |
+| `SynapseSparkPoolNodeSizeFamily` | `hardwareacceleratedfpga` | `hardwareAcceleratedFpga` |
+| `SynapseSparkPoolNodeSizeFamily` | `hardwareacceleratedgpu` | `hardwareAcceleratedGpu` |
+| `SynapseSparkPoolNodeSizeFamily` | `memoryoptimized` | `memoryOptimized` |
+| `SynapseSqlPoolCreateMode` | `pointintimerestore` | `pointInTimeRestore` |
+| `SystemCenterVirtualMachineManagerVirtualMachineInstanceCheckpointType` | `productiononly` | `productionOnly` |
+| `TenantTemplateDeploymentDebugLevel` | `requestcontent` | `requestContent` |
+| `TenantTemplateDeploymentDebugLevel` | `requestcontentResponsecontent` | `requestContentResponseContent` |
+| `TenantTemplateDeploymentDebugLevel` | `responsecontent` | `responseContent` |
+| `TrafficManagerProfileTrafficRoutingMethod` | `multivalue` | `multiValue` |
+| `VirtualDesktopApplicationCommandLineArgumentPolicy` | `donotallow` | `doNotAllow` |
+| `VirtualDesktopApplicationGroupType` | `remoteapp` | `remoteApp` |
+| `VirtualDesktopHostPoolLoadBalancerType` | `breadthfirst` | `breadthFirst` |
+| `VirtualDesktopHostPoolLoadBalancerType` | `depthfirst` | `depthFirst` |
+| `VirtualDesktopHostPoolLoadBalancerType` | `multiplepersistent` | `multiplePersistent` |
+| `VirtualDesktopHostPoolPreferredAppGroupType` | `railapplications` | `railApplications` |
+| `VirtualDesktopHostPoolPublicNetworkAccess` | `enabledforclientsonly` | `enabledForClientsOnly` |
+| `VirtualDesktopHostPoolPublicNetworkAccess` | `enabledforsessionhostsonly` | `enabledForSessionHostsOnly` |
+| `VirtualDesktopScalingPlanOffPeakLoadBalancingAlgorithm` | `breadthfirst` | `breadthFirst` |
+| `VirtualDesktopScalingPlanOffPeakLoadBalancingAlgorithm` | `depthfirst` | `depthFirst` |
+| `VirtualDesktopScalingPlanPeakLoadBalancingAlgorithm` | `breadthfirst` | `breadthFirst` |
+| `VirtualDesktopScalingPlanPeakLoadBalancingAlgorithm` | `depthfirst` | `depthFirst` |
+| `VirtualDesktopScalingPlanRampDownLoadBalancingAlgorithm` | `breadthfirst` | `breadthFirst` |
+| `VirtualDesktopScalingPlanRampDownLoadBalancingAlgorithm` | `depthfirst` | `depthFirst` |
+| `VirtualDesktopScalingPlanRampDownStopHostsWhen` | `zeroactivesessions` | `zeroActiveSessions` |
+| `VirtualDesktopScalingPlanRampDownStopHostsWhen` | `zerosessions` | `zeroSessions` |
+| `VirtualDesktopScalingPlanRampUpLoadBalancingAlgorithm` | `breadthfirst` | `breadthFirst` |
+| `VirtualDesktopScalingPlanRampUpLoadBalancingAlgorithm` | `depthfirst` | `depthFirst` |
+| `VirtualHubRouteTableDestinationsType` | `resourceid` | `resourceId` |
+| `VirtualHubRouteTableNextHopType` | `resourceid` | `resourceId` |
+| `VirtualHubRouteTableRouteDestinationsType` | `resourceid` | `resourceId` |
+| `VirtualHubRouteTableRouteNextHopType` | `resourceid` | `resourceId` |
+| `VirtualHubRoutingIntentDestinations` | `privatetraffic` | `privateTraffic` |
+| `VirtualHubRoutingPreference` | `expressroute` | `expressRoute` |
+| `VirtualHubRoutingPreference` | `vpngateway` | `vpnGateway` |
+| `VirtualMachineDataDiskAttachmentCaching` | `readonly` | `readOnly` |
+| `VirtualMachineDataDiskAttachmentCaching` | `readwrite` | `readWrite` |
+| `VirtualMachineImplicitDataDiskFromSourceCaching` | `readonly` | `readOnly` |
+| `VirtualMachineImplicitDataDiskFromSourceCaching` | `readwrite` | `readWrite` |
+| `VirtualMachinePass` | `oobesystem` | `oobeSystem` |
+| `VirtualMachineScaleSetManagedDiskType` | `standardssdLrs` | `standardSsdLrs` |
+| `VirtualMachineSettingName` | `autologon` | `autoLogon` |
+| `VirtualMachineSettingName` | `firstlogoncommands` | `firstLogonCommands` |
+| `VirtualMachineStorageDataDiskManagedDiskType` | `standardssdLrs` | `standardSsdLrs` |
+| `VirtualMachineStorageDataDiskManagedDiskType` | `ultrassdLrs` | `ultraSsdLrs` |
+| `VirtualMachineStorageOsDiskManagedDiskType` | `standardssdLrs` | `standardSsdLrs` |
+| `VirtualNetworkEnforcement` | `allowunencrypted` | `allowUnencrypted` |
+| `VirtualNetworkEnforcement` | `dropunencrypted` | `dropUnencrypted` |
+| `VirtualNetworkGatewayConnectionMode` | `initiatoronly` | `initiatorOnly` |
+| `VirtualNetworkGatewayConnectionMode` | `responderonly` | `responderOnly` |
+| `VirtualNetworkGatewayConnectionType` | `expressroute` | `expressRoute` |
+| `VirtualNetworkGatewayNatRuleMode` | `egresssnat` | `egressSnat` |
+| `VirtualNetworkGatewayNatRuleMode` | `ingresssnat` | `ingressSnat` |
+| `VirtualNetworkGatewayPolicyMemberType` | `aadgroupid` | `aadgroupId` |
+| `VirtualNetworkGatewayPolicyMemberType` | `certificategroupid` | `certificateGroupId` |
+| `VirtualNetworkGatewayPolicyMemberType` | `radiusazuregroupid` | `radiusAzureGroupId` |
+| `VirtualNetworkGatewayType` | `expressroute` | `expressRoute` |
+| `VirtualNetworkGatewayVpnClientProtocols` | `ikev2` | `ikeV2` |
+| `VirtualNetworkGatewayVpnClientProtocols` | `openvpn` | `openVpn` |
+| `VirtualNetworkGatewayVpnType` | `policybased` | `policyBased` |
+| `VirtualNetworkGatewayVpnType` | `routebased` | `routeBased` |
+| `VirtualWanOffice365LocalBreakoutCategory` | `optimizeandallow` | `optimizeAndAllow` |
+| `VpnGatewayConnectionMode` | `initiatoronly` | `initiatorOnly` |
+| `VpnGatewayConnectionMode` | `responderonly` | `responderOnly` |
+| `VpnGatewayNatRuleMode` | `egresssnat` | `egressSnat` |
+| `VpnGatewayNatRuleMode` | `ingresssnat` | `ingressSnat` |
+| `VpnServerConfigurationPolicyGroupType` | `aadgroupid` | `aadgroupId` |
+| `VpnServerConfigurationPolicyGroupType` | `certificategroupid` | `certificateGroupId` |
+| `VpnServerConfigurationPolicyGroupType` | `radiusazuregroupid` | `radiusAzureGroupId` |
+| `VpnServerConfigurationVpnProtocols` | `ikev2` | `ikeV2` |
+| `VpnServerConfigurationVpnProtocols` | `openvpn` | `openVpn` |
+| `WebApplicationFirewallPolicyExceptionMatchVariable` | `remoteaddr` | `remoteAddr` |
+| `WebApplicationFirewallPolicyExceptionMatchVariable` | `requestheader` | `requestHeader` |
+| `WebApplicationFirewallPolicyExceptionMatchVariable` | `requesturi` | `requestUri` |
+| `WebApplicationFirewallPolicyExceptionSelectorMatchOperator` | `endswith` | `endsWith` |
+| `WebApplicationFirewallPolicyExceptionSelectorMatchOperator` | `startswith` | `startsWith` |
+| `WebApplicationFirewallPolicyExclusionMatchVariable` | `requestargkeys` | `requestArgKeys` |
+| `WebApplicationFirewallPolicyExclusionMatchVariable` | `requestargnames` | `requestArgNames` |
+| `WebApplicationFirewallPolicyExclusionMatchVariable` | `requestargvalues` | `requestArgValues` |
+| `WebApplicationFirewallPolicyExclusionMatchVariable` | `requestcookiekeys` | `requestCookieKeys` |
+| `WebApplicationFirewallPolicyExclusionMatchVariable` | `requestcookienames` | `requestCookieNames` |
+| `WebApplicationFirewallPolicyExclusionMatchVariable` | `requestcookievalues` | `requestCookieValues` |
+| `WebApplicationFirewallPolicyExclusionMatchVariable` | `requestheaderkeys` | `requestHeaderKeys` |
+| `WebApplicationFirewallPolicyExclusionMatchVariable` | `requestheadernames` | `requestHeaderNames` |
+| `WebApplicationFirewallPolicyExclusionMatchVariable` | `requestheadervalues` | `requestHeaderValues` |
+| `WebApplicationFirewallPolicyExclusionSelectorMatchOperator` | `endswith` | `endsWith` |
+| `WebApplicationFirewallPolicyExclusionSelectorMatchOperator` | `equalsany` | `equalsAny` |
+| `WebApplicationFirewallPolicyExclusionSelectorMatchOperator` | `startswith` | `startsWith` |
+| `WebApplicationFirewallPolicyGroupRateLimitBy` | `clientaddr` | `clientAddr` |
+| `WebApplicationFirewallPolicyGroupRateLimitBy` | `clientaddrxffheader` | `clientAddrXffheader` |
+| `WebApplicationFirewallPolicyGroupRateLimitBy` | `geolocation` | `geoLocation` |
+| `WebApplicationFirewallPolicyGroupRateLimitBy` | `geolocationxffheader` | `geoLocationXffheader` |
+| `WebApplicationFirewallPolicyOperator` | `beginswith` | `beginsWith` |
+| `WebApplicationFirewallPolicyOperator` | `endswith` | `endsWith` |
+| `WebApplicationFirewallPolicyOperator` | `geomatch` | `geoMatch` |
+| `WebApplicationFirewallPolicyOperator` | `greaterthan` | `greaterThan` |
+| `WebApplicationFirewallPolicyOperator` | `greaterthanorequal` | `greaterThanOrEqual` |
+| `WebApplicationFirewallPolicyOperator` | `lessthan` | `lessThan` |
+| `WebApplicationFirewallPolicyOperator` | `lessthanorequal` | `lessThanOrEqual` |
+| `WebApplicationFirewallPolicyRateLimitDuration` | `fivemins` | `fiveMins` |
+| `WebApplicationFirewallPolicyRateLimitDuration` | `onemin` | `oneMin` |
+| `WebApplicationFirewallPolicyRuleAction` | `anomalyscoring` | `anomalyScoring` |
+| `WebApplicationFirewallPolicyRuleMatchVariable` | `requestargnames` | `requestArgNames` |
+| `WebApplicationFirewallPolicyRuleMatchVariable` | `requestcookienames` | `requestCookieNames` |
+| `WebApplicationFirewallPolicyRuleMatchVariable` | `requestheadernames` | `requestHeaderNames` |
+| `WebApplicationFirewallPolicyRuleMatchVariable` | `requestipaddress` | `requestIpaddress` |
+| `WebApplicationFirewallPolicyRuleMatchVariable` | `requestjsonargnames` | `requestJsonargNames` |
+| `WebApplicationFirewallPolicyRuleMatchVariable` | `requestpostargnames` | `requestPostArgNames` |
+| `WebApplicationFirewallPolicyRuleSelectorMatchOperator` | `equalsany` | `equalsAny` |
+| `WebApplicationFirewallPolicyRuleType` | `matchrule` | `matchRule` |
+| `WebApplicationFirewallPolicyRuleType` | `ratelimitrule` | `rateLimitRule` |
+| `WebApplicationFirewallPolicyTransforms` | `htmlentitydecode` | `htmlEntityDecode` |
+| `WebApplicationFirewallPolicyTransforms` | `removenulls` | `removeNulls` |
+| `WebApplicationFirewallPolicyTransforms` | `urldecode` | `urlDecode` |
+| `WebApplicationFirewallPolicyTransforms` | `urlencode` | `urlEncode` |
+| `WebApplicationFirewallPolicyValueMatchOperator` | `endswith` | `endsWith` |
+| `WebApplicationFirewallPolicyValueMatchOperator` | `startswith` | `startsWith` |
+| `WebApplicationFirewallPolicyVariableName` | `postargs` | `postArgs` |
+| `WebApplicationFirewallPolicyVariableName` | `querystring` | `queryString` |
+| `WebApplicationFirewallPolicyVariableName` | `remoteaddr` | `remoteAddr` |
+| `WebApplicationFirewallPolicyVariableName` | `requestbody` | `requestBody` |
+| `WebApplicationFirewallPolicyVariableName` | `requestcookies` | `requestCookies` |
+| `WebApplicationFirewallPolicyVariableName` | `requestheaders` | `requestHeaders` |
+| `WebApplicationFirewallPolicyVariableName` | `requestmethod` | `requestMethod` |
+| `WebApplicationFirewallPolicyVariableName` | `requesturi` | `requestUri` |
+| `WebPubsubNetworkAclAllowedRequestTypes` | `clientconnection` | `clientConnection` |
+| `WebPubsubNetworkAclAllowedRequestTypes` | `serverconnection` | `serverConnection` |
+| `WebPubsubNetworkAclDeniedRequestTypes` | `clientconnection` | `clientConnection` |
+| `WebPubsubNetworkAclDeniedRequestTypes` | `serverconnection` | `serverConnection` |
+| `WindowsFunctionAppClientCertificateMode` | `optionalinteractiveuser` | `optionalInteractiveUser` |
+| `WindowsFunctionAppConnectionStringType` | `apihub` | `apiHub` |
+| `WindowsFunctionAppConnectionStringType` | `docdb` | `docDb` |
+| `WindowsFunctionAppConnectionStringType` | `eventhub` | `eventHub` |
+| `WindowsFunctionAppConnectionStringType` | `mysql` | `mySql` |
+| `WindowsFunctionAppConnectionStringType` | `notificationhub` | `notificationHub` |
+| `WindowsFunctionAppConnectionStringType` | `postgresql` | `postgreSql` |
+| `WindowsFunctionAppConnectionStringType` | `rediscache` | `redisCache` |
+| `WindowsFunctionAppConnectionStringType` | `servicebus` | `serviceBus` |
+| `WindowsFunctionAppCookieExpirationConvention` | `fixedtime` | `fixedTime` |
+| `WindowsFunctionAppCookieExpirationConvention` | `identityproviderderived` | `identityProviderDerived` |
+| `WindowsFunctionAppDefaultProvider` | `azureactivedirectory` | `azureActiveDirectory` |
+| `WindowsFunctionAppDefaultProvider` | `microsoftaccount` | `microsoftAccount` |
+| `WindowsFunctionAppForwardProxyConvention` | `noproxy` | `noProxy` |
+| `WindowsFunctionAppFtpsState` | `allallowed` | `allAllowed` |
+| `WindowsFunctionAppFtpsState` | `ftpsonly` | `ftpsOnly` |
+| `WindowsFunctionAppLoadBalancingMode` | `leastrequests` | `leastRequests` |
+| `WindowsFunctionAppLoadBalancingMode` | `leastresponsetime` | `leastResponseTime` |
+| `WindowsFunctionAppLoadBalancingMode` | `persiteroundrobin` | `perSiteRoundRobin` |
+| `WindowsFunctionAppLoadBalancingMode` | `requesthash` | `requestHash` |
+| `WindowsFunctionAppLoadBalancingMode` | `weightedroundrobin` | `weightedRoundRobin` |
+| `WindowsFunctionAppLoadBalancingMode` | `weightedtotaltraffic` | `weightedTotalTraffic` |
+| `WindowsFunctionAppSlotClientCertificateMode` | `optionalinteractiveuser` | `optionalInteractiveUser` |
+| `WindowsFunctionAppSlotConnectionStringType` | `apihub` | `apiHub` |
+| `WindowsFunctionAppSlotConnectionStringType` | `docdb` | `docDb` |
+| `WindowsFunctionAppSlotConnectionStringType` | `eventhub` | `eventHub` |
+| `WindowsFunctionAppSlotConnectionStringType` | `mysql` | `mySql` |
+| `WindowsFunctionAppSlotConnectionStringType` | `notificationhub` | `notificationHub` |
+| `WindowsFunctionAppSlotConnectionStringType` | `postgresql` | `postgreSql` |
+| `WindowsFunctionAppSlotConnectionStringType` | `rediscache` | `redisCache` |
+| `WindowsFunctionAppSlotConnectionStringType` | `servicebus` | `serviceBus` |
+| `WindowsFunctionAppSlotCookieExpirationConvention` | `fixedtime` | `fixedTime` |
+| `WindowsFunctionAppSlotCookieExpirationConvention` | `identityproviderderived` | `identityProviderDerived` |
+| `WindowsFunctionAppSlotDefaultProvider` | `azureactivedirectory` | `azureActiveDirectory` |
+| `WindowsFunctionAppSlotDefaultProvider` | `microsoftaccount` | `microsoftAccount` |
+| `WindowsFunctionAppSlotForwardProxyConvention` | `noproxy` | `noProxy` |
+| `WindowsFunctionAppSlotFtpsState` | `allallowed` | `allAllowed` |
+| `WindowsFunctionAppSlotFtpsState` | `ftpsonly` | `ftpsOnly` |
+| `WindowsFunctionAppSlotLoadBalancingMode` | `leastrequests` | `leastRequests` |
+| `WindowsFunctionAppSlotLoadBalancingMode` | `leastresponsetime` | `leastResponseTime` |
+| `WindowsFunctionAppSlotLoadBalancingMode` | `persiteroundrobin` | `perSiteRoundRobin` |
+| `WindowsFunctionAppSlotLoadBalancingMode` | `requesthash` | `requestHash` |
+| `WindowsFunctionAppSlotLoadBalancingMode` | `weightedroundrobin` | `weightedRoundRobin` |
+| `WindowsFunctionAppSlotLoadBalancingMode` | `weightedtotaltraffic` | `weightedTotalTraffic` |
+| `WindowsFunctionAppSlotStorageAccountType` | `azurefiles` | `azureFiles` |
+| `WindowsFunctionAppSlotUnauthenticatedAction` | `allowanonymous` | `allowAnonymous` |
+| `WindowsFunctionAppSlotUnauthenticatedAction` | `redirecttologinpage` | `redirectToLoginPage` |
+| `WindowsFunctionAppSlotUnauthenticatedClientAction` | `allowanonymous` | `allowAnonymous` |
+| `WindowsFunctionAppSlotUnauthenticatedClientAction` | `redirecttologinpage` | `redirectToLoginPage` |
+| `WindowsFunctionAppStorageAccountType` | `azurefiles` | `azureFiles` |
+| `WindowsFunctionAppUnauthenticatedAction` | `allowanonymous` | `allowAnonymous` |
+| `WindowsFunctionAppUnauthenticatedAction` | `redirecttologinpage` | `redirectToLoginPage` |
+| `WindowsFunctionAppUnauthenticatedClientAction` | `allowanonymous` | `allowAnonymous` |
+| `WindowsFunctionAppUnauthenticatedClientAction` | `redirecttologinpage` | `redirectToLoginPage` |
+| `WindowsVirtualMachineCaching` | `readonly` | `readOnly` |
+| `WindowsVirtualMachineCaching` | `readwrite` | `readWrite` |
+| `WindowsVirtualMachinePatchAssessmentMode` | `automaticbyplatform` | `automaticByPlatform` |
+| `WindowsVirtualMachinePatchAssessmentMode` | `imagedefault` | `imageDefault` |
+| `WindowsVirtualMachinePatchMode` | `automaticbyos` | `automaticByOs` |
+| `WindowsVirtualMachinePatchMode` | `automaticbyplatform` | `automaticByPlatform` |
+| `WindowsVirtualMachinePlacement` | `cachedisk` | `cacheDisk` |
+| `WindowsVirtualMachinePlacement` | `nvmedisk` | `nvmeDisk` |
+| `WindowsVirtualMachinePlacement` | `resourcedisk` | `resourceDisk` |
+| `WindowsVirtualMachineRebootSetting` | `ifrequired` | `ifRequired` |
+| `WindowsVirtualMachineScaleSetAuxiliaryMode` | `acceleratedconnections` | `acceleratedConnections` |
+| `WindowsVirtualMachineScaleSetCaching` | `readonly` | `readOnly` |
+| `WindowsVirtualMachineScaleSetCaching` | `readwrite` | `readWrite` |
+| `WindowsVirtualMachineScaleSetCreateOption` | `fromimage` | `fromImage` |
+| `WindowsVirtualMachineScaleSetDataDiskStorageAccountType` | `premiumv2Lrs` | `premiumV2Lrs` |
+| `WindowsVirtualMachineScaleSetDataDiskStorageAccountType` | `standardssdLrs` | `standardSsdLrs` |
+| `WindowsVirtualMachineScaleSetDataDiskStorageAccountType` | `standardssdZrs` | `standardSsdZrs` |
+| `WindowsVirtualMachineScaleSetDataDiskStorageAccountType` | `ultrassdLrs` | `ultraSsdLrs` |
+| `WindowsVirtualMachineScaleSetOsDiskStorageAccountType` | `standardssdLrs` | `standardSsdLrs` |
+| `WindowsVirtualMachineScaleSetOsDiskStorageAccountType` | `standardssdZrs` | `standardSsdZrs` |
+| `WindowsVirtualMachineScaleSetPlacement` | `cachedisk` | `cacheDisk` |
+| `WindowsVirtualMachineScaleSetPlacement` | `nvmedisk` | `nvmeDisk` |
+| `WindowsVirtualMachineScaleSetPlacement` | `resourcedisk` | `resourceDisk` |
+| `WindowsVirtualMachineScaleSetRule` | `newestvm` | `newestVm` |
+| `WindowsVirtualMachineScaleSetRule` | `oldestvm` | `oldestVm` |
+| `WindowsVirtualMachineScaleSetSecurityEncryptionType` | `diskwithvmgueststate` | `diskWithVmguestState` |
+| `WindowsVirtualMachineScaleSetSecurityEncryptionType` | `vmgueststateonly` | `vmguestStateOnly` |
+| `WindowsVirtualMachineScaleSetSetting` | `autologon` | `autoLogon` |
+| `WindowsVirtualMachineScaleSetSetting` | `firstlogoncommands` | `firstLogonCommands` |
+| `WindowsVirtualMachineSecurityEncryptionType` | `diskwithvmgueststate` | `diskWithVmguestState` |
+| `WindowsVirtualMachineSecurityEncryptionType` | `vmgueststateonly` | `vmguestStateOnly` |
+| `WindowsVirtualMachineSetting` | `autologon` | `autoLogon` |
+| `WindowsVirtualMachineSetting` | `firstlogoncommands` | `firstLogonCommands` |
+| `WindowsVirtualMachineStorageAccountType` | `standardssdLrs` | `standardSsdLrs` |
+| `WindowsVirtualMachineStorageAccountType` | `standardssdZrs` | `standardSsdZrs` |
+| `WindowsWebAppActionType` | `customaction` | `customAction` |
+| `WindowsWebAppActionType` | `logevent` | `logEvent` |
+| `WindowsWebAppClientCertificateMode` | `optionalinteractiveuser` | `optionalInteractiveUser` |
+| `WindowsWebAppConnectionStringType` | `apihub` | `apiHub` |
+| `WindowsWebAppConnectionStringType` | `docdb` | `docDb` |
+| `WindowsWebAppConnectionStringType` | `eventhub` | `eventHub` |
+| `WindowsWebAppConnectionStringType` | `mysql` | `mySql` |
+| `WindowsWebAppConnectionStringType` | `notificationhub` | `notificationHub` |
+| `WindowsWebAppConnectionStringType` | `postgresql` | `postgreSql` |
+| `WindowsWebAppConnectionStringType` | `rediscache` | `redisCache` |
+| `WindowsWebAppConnectionStringType` | `servicebus` | `serviceBus` |
+| `WindowsWebAppCookieExpirationConvention` | `fixedtime` | `fixedTime` |
+| `WindowsWebAppCookieExpirationConvention` | `identityproviderderived` | `identityProviderDerived` |
+| `WindowsWebAppDefaultProvider` | `azureactivedirectory` | `azureActiveDirectory` |
+| `WindowsWebAppDefaultProvider` | `microsoftaccount` | `microsoftAccount` |
+| `WindowsWebAppForwardProxyConvention` | `noproxy` | `noProxy` |
+| `WindowsWebAppFtpsState` | `allallowed` | `allAllowed` |
+| `WindowsWebAppFtpsState` | `ftpsonly` | `ftpsOnly` |
+| `WindowsWebAppLoadBalancingMode` | `leastrequests` | `leastRequests` |
+| `WindowsWebAppLoadBalancingMode` | `leastresponsetime` | `leastResponseTime` |
+| `WindowsWebAppLoadBalancingMode` | `persiteroundrobin` | `perSiteRoundRobin` |
+| `WindowsWebAppLoadBalancingMode` | `requesthash` | `requestHash` |
+| `WindowsWebAppLoadBalancingMode` | `weightedroundrobin` | `weightedRoundRobin` |
+| `WindowsWebAppLoadBalancingMode` | `weightedtotaltraffic` | `weightedTotalTraffic` |
+| `WindowsWebAppSlotActionType` | `customaction` | `customAction` |
+| `WindowsWebAppSlotActionType` | `logevent` | `logEvent` |
+| `WindowsWebAppSlotClientCertificateMode` | `optionalinteractiveuser` | `optionalInteractiveUser` |
+| `WindowsWebAppSlotConnectionStringType` | `apihub` | `apiHub` |
+| `WindowsWebAppSlotConnectionStringType` | `docdb` | `docDb` |
+| `WindowsWebAppSlotConnectionStringType` | `eventhub` | `eventHub` |
+| `WindowsWebAppSlotConnectionStringType` | `mysql` | `mySql` |
+| `WindowsWebAppSlotConnectionStringType` | `notificationhub` | `notificationHub` |
+| `WindowsWebAppSlotConnectionStringType` | `postgresql` | `postgreSql` |
+| `WindowsWebAppSlotConnectionStringType` | `rediscache` | `redisCache` |
+| `WindowsWebAppSlotConnectionStringType` | `servicebus` | `serviceBus` |
+| `WindowsWebAppSlotCookieExpirationConvention` | `fixedtime` | `fixedTime` |
+| `WindowsWebAppSlotCookieExpirationConvention` | `identityproviderderived` | `identityProviderDerived` |
+| `WindowsWebAppSlotDefaultProvider` | `azureactivedirectory` | `azureActiveDirectory` |
+| `WindowsWebAppSlotDefaultProvider` | `microsoftaccount` | `microsoftAccount` |
+| `WindowsWebAppSlotForwardProxyConvention` | `noproxy` | `noProxy` |
+| `WindowsWebAppSlotFtpsState` | `allallowed` | `allAllowed` |
+| `WindowsWebAppSlotFtpsState` | `ftpsonly` | `ftpsOnly` |
+| `WindowsWebAppSlotLoadBalancingMode` | `leastrequests` | `leastRequests` |
+| `WindowsWebAppSlotLoadBalancingMode` | `leastresponsetime` | `leastResponseTime` |
+| `WindowsWebAppSlotLoadBalancingMode` | `persiteroundrobin` | `perSiteRoundRobin` |
+| `WindowsWebAppSlotLoadBalancingMode` | `requesthash` | `requestHash` |
+| `WindowsWebAppSlotLoadBalancingMode` | `weightedroundrobin` | `weightedRoundRobin` |
+| `WindowsWebAppSlotLoadBalancingMode` | `weightedtotaltraffic` | `weightedTotalTraffic` |
+| `WindowsWebAppSlotStorageAccountType` | `azurefiles` | `azureFiles` |
+| `WindowsWebAppSlotUnauthenticatedAction` | `allowanonymous` | `allowAnonymous` |
+| `WindowsWebAppSlotUnauthenticatedAction` | `redirecttologinpage` | `redirectToLoginPage` |
+| `WindowsWebAppSlotUnauthenticatedClientAction` | `allowanonymous` | `allowAnonymous` |
+| `WindowsWebAppSlotUnauthenticatedClientAction` | `redirecttologinpage` | `redirectToLoginPage` |
+| `WindowsWebAppStorageAccountType` | `azurefiles` | `azureFiles` |
+| `WindowsWebAppUnauthenticatedAction` | `allowanonymous` | `allowAnonymous` |
+| `WindowsWebAppUnauthenticatedAction` | `redirecttologinpage` | `redirectToLoginPage` |
+| `WindowsWebAppUnauthenticatedClientAction` | `allowanonymous` | `allowAnonymous` |
+| `WindowsWebAppUnauthenticatedClientAction` | `redirecttologinpage` | `redirectToLoginPage` |
+| `WorkloadsSapDiscoveryVirtualInstanceEnvironment` | `nonprod` | `nonProd` |
+| `WorkloadsSapSingleNodeVirtualInstanceEnvironment` | `nonprod` | `nonProd` |
+| `WorkloadsSapSingleNodeVirtualInstancePublisher` | `redhat` | `redHat` |
+| `WorkloadsSapSingleNodeVirtualInstanceSkuName` | `premiumv2Lrs` | `premiumV2Lrs` |
+| `WorkloadsSapSingleNodeVirtualInstanceSkuName` | `standardssdLrs` | `standardSsdLrs` |
+| `WorkloadsSapSingleNodeVirtualInstanceSkuName` | `standardssdZrs` | `standardSsdZrs` |
+| `WorkloadsSapSingleNodeVirtualInstanceSkuName` | `ultrassdLrs` | `ultraSsdLrs` |
+| `WorkloadsSapThreeTierVirtualInstanceDatabaseServerVolumeName` | `hanadata` | `hanaData` |
+| `WorkloadsSapThreeTierVirtualInstanceDatabaseServerVolumeName` | `hanalog` | `hanaLog` |
+| `WorkloadsSapThreeTierVirtualInstanceDatabaseServerVolumeName` | `hanashared` | `hanaShared` |
+| `WorkloadsSapThreeTierVirtualInstanceDatabaseServerVolumeName` | `usrsap` | `usrSap` |
+| `WorkloadsSapThreeTierVirtualInstanceEnvironment` | `nonprod` | `nonProd` |
+| `WorkloadsSapThreeTierVirtualInstanceHighAvailabilityType` | `availabilityset` | `availabilitySet` |
+| `WorkloadsSapThreeTierVirtualInstanceHighAvailabilityType` | `availabilityzone` | `availabilityZone` |
+| `WorkloadsSapThreeTierVirtualInstancePublisher` | `redhat` | `redHat` |
+| `WorkloadsSapThreeTierVirtualInstanceSkuName` | `premiumv2Lrs` | `premiumV2Lrs` |
+| `WorkloadsSapThreeTierVirtualInstanceSkuName` | `standardssdLrs` | `standardSsdLrs` |
+| `WorkloadsSapThreeTierVirtualInstanceSkuName` | `standardssdZrs` | `standardSsdZrs` |
+| `WorkloadsSapThreeTierVirtualInstanceSkuName` | `ultrassdLrs` | `ultraSsdLrs` |
 
 #### `terradart_cloudflare`
 
-- `terradart_cloudflare/account.dart`: `CloudflareOauthClient.grantTypes`,
-  `CloudflareOauthClient.responseTypes`.
-- `terradart_cloudflare/ai.dart`: `AiGatewayPolicies.check`.
-- `terradart_cloudflare/d1.dart`: `CloudflareD1Database.fields`.
-- `terradart_cloudflare/healthcheck.dart`:
-  `CloudflareHealthcheck.checkRegions`.
-- `terradart_cloudflare/load_balancer.dart`:
-  `CloudflareLoadBalancerPool.checkRegions`,
-  `CloudflareLoadBalancerPool.healthSources`.
-- `terradart_cloudflare/magic.dart`:
-  `CloudflareMagicTransitSiteAcl.protocols`.
-- `terradart_cloudflare/notifications.dart`:
-  `NotificationPolicyFilters.alertTriggerPreferencesOperator`,
-  `NotificationPolicyFilters.incidentImpact`,
-  `NotificationPolicyFilters.source`,
-  `NotificationPolicyFilters.trafficExclusions`.
-- `terradart_cloudflare/r2.dart`: `R2BucketCorsAllowed.methods`,
-  `R2BucketEventNotificationRules.actions`.
-- `terradart_cloudflare/rules.dart`: `RulesetActionParameters.phases`,
-  `RulesetActionParameters.products`.
-- `terradart_cloudflare/secrets.dart`: `CloudflareSecretsStoreSecret.scopes`.
-- `terradart_cloudflare/security.dart`: `RateLimitRequest.methods`.
-- `terradart_cloudflare/waiting_room.dart`:
-  `CloudflareWaitingRoom.enabledOriginCommands`.
-- `terradart_cloudflare/workers.dart`: `WorkersScriptBindings.usages`.
-- `terradart_cloudflare/zero_trust.dart`:
-  `CloudflareZeroTrustCasbIntegration.useCases`,
-  `CloudflareZeroTrustGatewayPolicy.filters`,
-  `ZeroTrustAccessApplicationAllowedMethodsChoice.allowedMethods`,
-  `ZeroTrustAccessApplicationMfaConfig.allowedAuthenticators`,
-  `ZeroTrustAccessApplicationRdp.allowedClipboardLocalToRemoteFormats`,
-  `ZeroTrustAccessApplicationRdp.allowedClipboardRemoteToLocalFormats`,
-  `ZeroTrustAccessApplicationSaasApp.grantTypes`,
-  `ZeroTrustAccessApplicationSaasApp.scopes`,
-  `ZeroTrustAccessGroupUserRiskScore.userRiskScore`,
-  `ZeroTrustAccessPolicyMfaConfig.allowedAuthenticators`,
-  `ZeroTrustAccessPolicyRdp.allowedClipboardLocalToRemoteFormats`,
-  `ZeroTrustAccessPolicyRdp.allowedClipboardRemoteToLocalFormats`,
-  `ZeroTrustAccessPolicyUserRiskScore.userRiskScore`,
-  `ZeroTrustDevicePostureRuleInput.authState`,
-  `ZeroTrustDevicePostureRuleInput.extendedKeyUsage`,
-  `ZeroTrustDevicePostureRuleLocations.trustStores`,
-  `ZeroTrustGatewayPolicyQuarantine.fileTypes`,
-  `ZeroTrustOrganizationMfaConfig.allowedAuthenticators`,
-  `ZeroTrustOrganizationMfaPivKeyRequirements.sshKeyType`.
+| Enum | Old | New |
+|---|---|---|
+| `DataApiShieldDiscoveryOperationsOrigin` | `labeldiscovery` | `labelDiscovery` |
+| `DataApiShieldDiscoveryOperationsOrigin` | `sessionidentifier` | `sessionIdentifier` |
+| `EmailSecurityDomainFolder` | `allitems` | `allItems` |
+| `R2BucketEventNotificationActions` | `completemultipartupload` | `completeMultipartUpload` |
+| `R2BucketEventNotificationActions` | `copyobject` | `copyObject` |
+| `R2BucketEventNotificationActions` | `deleteobject` | `deleteObject` |
+| `R2BucketEventNotificationActions` | `lifecycledeletion` | `lifecycleDeletion` |
+| `R2BucketEventNotificationActions` | `putobject` | `putObject` |
+| `R2BucketLifecycleStorageClass` | `infrequentaccess` | `infrequentAccess` |
+| `R2BucketStorageClass` | `infrequentaccess` | `infrequentAccess` |
+| `RulesetProducts` | `ratelimit` | `rateLimit` |
+| `RulesetProducts` | `securitylevel` | `securityLevel` |
+| `RulesetProducts` | `uablock` | `uaBlock` |
+| `RulesetProducts` | `zonelockdown` | `zoneLockdown` |
+| `WorkersScriptUsages` | `derivebits` | `deriveBits` |
+| `WorkersScriptUsages` | `derivekey` | `deriveKey` |
+| `WorkersScriptUsages` | `unwrapkey` | `unwrapKey` |
+| `WorkersScriptUsages` | `wrapkey` | `wrapKey` |
+| `ZeroTrustAccessIdentityProviderType` | `azuread` | `azureAd` |
+| `ZeroTrustDevicePostureRuleExtendedKeyUsage` | `clientauth` | `clientAuth` |
+| `ZeroTrustDevicePostureRuleExtendedKeyUsage` | `emailprotection` | `emailProtection` |
 
 #### `terradart_google`
 
-- `terradart_google/access_context_manager.dart`:
-  `AccessContextManagerAccessLevelConditionDevicePolicy.allowedDeviceManagementLevels`,
-  `AccessContextManagerAccessLevelConditionDevicePolicy.allowedEncryptionStatuses`,
-  `AccessContextManagerAccessLevelDevicePolicy.allowedDeviceManagementLevels`,
-  `AccessContextManagerAccessLevelDevicePolicy.allowedEncryptionStatuses`,
-  `AccessContextManagerAccessLevelsDevicePolicy.allowedDeviceManagementLevels`,
-  `AccessContextManagerAccessLevelsDevicePolicy.allowedEncryptionStatuses`,
-  `AccessContextManagerServicePerimeterVpcAccessibleServices.servicePatternsEnforcementScopes`,
-  `AccessContextManagerServicePerimetersVpcAccessibleServices.servicePatternsEnforcementScopes`,
-  `GoogleAccessContextManagerAccessPolicyIamBinding.members`.
-- `terradart_google/agent.dart`:
-  `GoogleAgentIdentityAuthProviderIamBinding.members`.
-- `terradart_google/alloydb.dart`: `AlloydbClusterWeeklySchedule.daysOfWeek`.
-- `terradart_google/apigee.dart`:
-  `ApigeeApiProductGraphqlOperationGroupOperations.operationTypes`,
-  `ApigeeSecurityActionConditionConfig.httpMethods`,
-  `GoogleApigeeEnvironmentIamBinding.members`.
-- `terradart_google/apihub.dart`:
-  `ApihubPluginAuthConfigTemplate.supportedAuthTypes`.
-- `terradart_google/app.dart`:
-  `AppEngineStandardAppVersionLegacyServicesAppEngineBundledServices.appEngineBundledServices`,
-  `GoogleAppEngineFlexibleAppVersion.inboundServices`,
-  `GoogleAppEngineStandardAppVersion.inboundServices`.
-- `terradart_google/artifact_registry.dart`:
-  `GoogleArtifactRegistryRepositoryIamBinding.members`.
-- `terradart_google/backup_dr.dart`:
-  `BackupDrBackupPlanStandardSchedule.daysOfWeek`,
-  `BackupDrBackupPlanStandardSchedule.months`.
-- `terradart_google/beyondcorp.dart`:
-  `GoogleBeyondcorpSecurityGatewayApplicationIamBinding.members`,
-  `GoogleBeyondcorpSecurityGatewayIamBinding.members`.
-- `terradart_google/biglake.dart`:
-  `GoogleBiglakeHiveCatalogIamBinding.members`,
-  `GoogleBiglakeHiveDatabaseIamBinding.members`,
-  `GoogleBiglakeHiveTableIamBinding.members`,
-  `GoogleBiglakeIcebergCatalogIamBinding.members`,
-  `GoogleBiglakeIcebergNamespaceIamBinding.members`,
-  `GoogleBiglakeIcebergTableIamBinding.members`.
-- `terradart_google/bigquery.dart`:
-  `BigqueryDatasetAccessAuthorizedDataset.targetTypes`,
-  `BigqueryDatasetAccessChild.targetTypes`,
-  `BigqueryJobLoad.schemaUpdateOptions`,
-  `BigqueryJobQuery.schemaUpdateOptions`,
-  `BigqueryTableExternalDataConfiguration.decimalTargetTypes`,
-  `GoogleBigqueryAnalyticsHubDataExchangeIamBinding.members`,
-  `GoogleBigqueryAnalyticsHubListing.categories`,
-  `GoogleBigqueryAnalyticsHubListingIamBinding.members`,
-  `GoogleBigqueryConnectionIamBinding.members`,
-  `GoogleBigqueryDatapolicyDataPolicyIamBinding.members`,
-  `GoogleBigqueryDatapolicyv2DataPolicyIamBinding.members`,
-  `GoogleBigqueryDatasetIamBinding.members`,
-  `GoogleBigqueryRoutineIamBinding.members`,
-  `GoogleBigqueryTableIamBinding.members`.
-- `terradart_google/bigtable.dart`:
-  `GoogleBigtableInstanceIamBinding.members`,
-  `GoogleBigtableTableIamBinding.members`.
-- `terradart_google/billing.dart`: `GoogleBillingAccountIamBinding.members`.
-- `terradart_google/binary_authorization.dart`:
-  `GoogleBinaryAuthorizationAttestorIamBinding.members`.
-- `terradart_google/cloud_build.dart`:
-  `CloudbuildTriggerOptions.sourceProvenanceHash`,
-  `GoogleCloudbuildv2ConnectionIamBinding.members`.
-- `terradart_google/cloud_functions.dart`:
-  `GoogleCloudfunctions2FunctionIamBinding.members`.
-- `terradart_google/cloud_run.dart`:
-  `GoogleCloudRunServiceIamBinding.members`,
-  `GoogleCloudRunV2InstanceIamBinding.members`,
-  `GoogleCloudRunV2JobIamBinding.members`,
-  `GoogleCloudRunV2ServiceIamBinding.members`,
-  `GoogleCloudRunV2WorkerPoolIamBinding.members`.
-- `terradart_google/cloud_tasks.dart`:
-  `GoogleCloudTasksQueueIamBinding.members`.
-- `terradart_google/clouddeploy.dart`:
-  `ClouddeployDeployPolicyRolloutRestriction.actions`,
-  `ClouddeployDeployPolicyRolloutRestriction.invokers`,
-  `ClouddeployDeployPolicyWeeklyWindows.daysOfWeek`,
-  `ClouddeployTargetExecutionConfigs.usages`,
-  `GoogleClouddeployCustomTargetTypeIamBinding.members`,
-  `GoogleClouddeployDeliveryPipelineIamBinding.members`,
-  `GoogleClouddeployTargetIamBinding.members`.
-- `terradart_google/cloudfunctions.dart`:
-  `GoogleCloudfunctionsFunctionIamBinding.members`.
-- `terradart_google/colab.dart`:
-  `GoogleColabRuntimeTemplateIamBinding.members`.
-- `terradart_google/compute.dart`:
-  `ComputeRegionTargetHttpsProxySslCertificates.sslCertificates`,
-  `ComputeRegionUrlMapPathRuleRetryPolicy.retryConditions`,
-  `ComputeRegionUrlMapRetryPolicy.retryConditions`,
-  `ComputeRegionUrlMapRouteRulesRetryPolicy.retryConditions`,
-  `ComputeRouterBgp.advertisedGroups`,
-  `ComputeRouterNatAction.sourceNatActiveIps`,
-  `ComputeRouterNatAction.sourceNatActiveRanges`,
-  `ComputeRouterNatAction.sourceNatDrainIps`,
-  `ComputeRouterNatAction.sourceNatDrainRanges`,
-  `ComputeRouterNatSubnetwork.sourceIpRangesToNat`,
-  `ComputeUrlMapPathRuleRetryPolicy.retryConditions`,
-  `ComputeUrlMapRetryPolicy.retryConditions`,
-  `ComputeUrlMapRouteRulesRetryPolicy.retryConditions`,
-  `GoogleComputeDiskIamBinding.members`,
-  `GoogleComputeFirewallPolicyIamBinding.members`,
-  `GoogleComputeImageIamBinding.members`,
-  `GoogleComputeInstanceGroupManager.targetPools`,
-  `GoogleComputeInstanceIamBinding.members`,
-  `GoogleComputeInstanceTemplateIamBinding.members`,
-  `GoogleComputeInstantSnapshotIamBinding.members`,
-  `GoogleComputeInterconnect.requestedFeatures`,
-  `GoogleComputeNetworkAttachment.subnetworks`,
-  `GoogleComputeNetworkFirewallPolicyIamBinding.members`,
-  `GoogleComputeRegionDiskIamBinding.members`,
-  `GoogleComputeRegionHealthSource.sources`,
-  `GoogleComputeRegionInstanceGroupManager.targetPools`,
-  `GoogleComputeRegionInstantSnapshotIamBinding.members`,
-  `GoogleComputeRegionNetworkFirewallPolicyIamBinding.members`,
-  `GoogleComputeRouterNat.drainNatIps`,
-  `GoogleComputeRouterNat.endpointTypes`,
-  `GoogleComputeRouterNat.initialNatIps`, `GoogleComputeRouterNat.natIps`,
-  `GoogleComputeRouterNatAddress.drainNatIps`,
-  `GoogleComputeRouterNatAddress.natIps`,
-  `GoogleComputeRouterPeer.advertisedGroups`,
-  `GoogleComputeServiceAttachment.natSubnets`,
-  `GoogleComputeSnapshotIamBinding.members`,
-  `GoogleComputeStoragePoolIamBinding.members`,
-  `GoogleComputeSubnetworkIamBinding.members`.
-- `terradart_google/contact.dart`:
-  `ContactCenterInsightsQaQuestionTuningMetadata.datasetValidationWarnings`.
-- `terradart_google/container.dart`: `ContainerClusterFilter.eventType`,
-  `ContainerClusterHosts.capabilities`,
-  `ContainerClusterLoggingConfig.enableComponents`,
-  `ContainerClusterMonitoringConfig.enableComponents`,
-  `ContainerNodePoolHosts.capabilities`,
-  `GkeHubFeatureMembershipMonitoring.backends`,
-  `GkeHubFeatureMonitoring.backends`,
-  `GkeHubRolloutSequenceRolloutCreationScope.upgradeTypes`,
-  `GoogleGkeHubFeatureIamBinding.members`,
-  `GoogleGkeHubMembershipIamBinding.members`,
-  `GoogleGkeHubScopeIamBinding.members`.
-- `terradart_google/container_analysis.dart`:
-  `GoogleContainerAnalysisNoteIamBinding.members`.
-- `terradart_google/container_attached.dart`:
-  `ContainerAttachedClusterComponentConfig.enableComponents`.
-- `terradart_google/data.dart`:
-  `DataIamPolicyAuditLogConfigs.exemptedMembers`,
-  `DataIamPolicyBinding.members`.
-- `terradart_google/data_catalog.dart`:
-  `GoogleDataCatalogEntryGroupIamBinding.members`,
-  `GoogleDataCatalogPolicyTagIamBinding.members`,
-  `GoogleDataCatalogTagTemplateIamBinding.members`,
-  `GoogleDataCatalogTaxonomy.activatedPolicyTypes`,
-  `GoogleDataCatalogTaxonomyIamBinding.members`.
-- `terradart_google/data_fusion.dart`:
-  `GoogleDataFusionInstanceIamBinding.members`.
-- `terradart_google/dataform.dart`:
-  `GoogleDataformRepositoryIamBinding.members`.
-- `terradart_google/dataplex.dart`:
-  `DataplexDatascanDataDocumentationSpec.generationScopes`,
-  `DataplexMetadataFeedFilters.changeTypes`,
-  `GoogleDataplexAspectTypeIamBinding.members`,
-  `GoogleDataplexAssetIamBinding.members`,
-  `GoogleDataplexDataProductIamBinding.members`,
-  `GoogleDataplexDatascanIamBinding.members`,
-  `GoogleDataplexEntryGroupIamBinding.members`,
-  `GoogleDataplexEntryTypeIamBinding.members`,
-  `GoogleDataplexGlossaryIamBinding.members`,
-  `GoogleDataplexLakeIamBinding.members`,
-  `GoogleDataplexTaskIamBinding.members`,
-  `GoogleDataplexZoneIamBinding.members`.
-- `terradart_google/dataproc.dart`: `DataprocBatchAutotuningConfig.scenarios`,
-  `DataprocClusterNodeGroup.roles`, `DataprocClusterNodePoolTarget.roles`,
-  `DataprocClusterSoftwareConfig.optionalComponents`,
-  `DataprocWorkflowTemplateSoftwareConfig.optionalComponents`,
-  `GoogleDataprocAutoscalingPolicyIamBinding.members`,
-  `GoogleDataprocClusterIamBinding.members`,
-  `GoogleDataprocJobIamBinding.members`,
-  `GoogleDataprocMetastoreDatabaseIamBinding.members`,
-  `GoogleDataprocMetastoreFederationIamBinding.members`,
-  `GoogleDataprocMetastoreServiceIamBinding.members`,
-  `GoogleDataprocMetastoreTableIamBinding.members`.
-- `terradart_google/design.dart`: `GoogleDesignCenterSpaceIamBinding.members`.
-- `terradart_google/dialogflow.dart`:
-  `DialogflowConversationProfileSections.sectionTypes`,
-  `GoogleDialogflowCxSecuritySettings.purgeDataTypes`,
-  `GoogleDialogflowIntent.defaultResponsePlatforms`.
-- `terradart_google/discovery_engine.dart`:
-  `DiscoveryEngineDataConnectorBapConfig.enabledActions`,
-  `DiscoveryEngineDataConnectorBapConfig.supportedConnectorModes`,
-  `DiscoveryEngineDataStoreLayoutParsingConfig.structuredContentTypes`,
-  `DiscoveryEngineSearchEngineConfig.searchAddOns`,
-  `DiscoveryEngineWidgetConfigFieldsUiComponentsMap.deviceVisibility`,
-  `GoogleDiscoveryEngineControl.useCases`,
-  `GoogleDiscoveryEngineDataConnector.connectorModes`,
-  `GoogleDiscoveryEngineDataStore.solutionTypes`,
-  `GoogleDiscoveryEngineSearchEngineIamBinding.members`.
-- `terradart_google/dlp.dart`:
-  `DataLossPreventionContentPolicyInspectConfig.contentOptions`,
-  `DataLossPreventionDiscoveryConfigAmazonS3BucketConditions.bucketTypes`,
-  `DataLossPreventionDiscoveryConfigAmazonS3BucketConditions.objectStorageClasses`,
-  `DataLossPreventionDiscoveryConfigBigQueryTargetTypes.types`,
-  `DataLossPreventionDiscoveryConfigCadenceSchemaModifiedCadence.types`,
-  `DataLossPreventionDiscoveryConfigCloudSqlTargetConditions.databaseEngines`,
-  `DataLossPreventionDiscoveryConfigCloudSqlTargetConditions.types`,
-  `DataLossPreventionDiscoveryConfigCloudStorageConditions.includedBucketAttributes`,
-  `DataLossPreventionDiscoveryConfigCloudStorageConditions.includedObjectAttributes`,
-  `DataLossPreventionDiscoveryConfigGenerationCadenceSchemaModifiedCadence.types`,
-  `DataLossPreventionDiscoveryConfigTableModifiedCadence.types`,
-  `DataLossPreventionDiscoveryConfigTagResources.profileGenerationsToTag`,
-  `DataLossPreventionInspectTemplateInspectConfig.contentOptions`,
-  `DataLossPreventionJobTriggerCloudStorageOptions.fileTypes`,
-  `DataLossPreventionJobTriggerDeidentify.fileTypesToTransform`.
-- `terradart_google/dns.dart`: `GoogleDnsManagedZoneIamBinding.members`.
-- `terradart_google/endpoints.dart`:
-  `GoogleEndpointsServiceConsumersIamBinding.members`,
-  `GoogleEndpointsServiceIamBinding.members`.
-- `terradart_google/essential_contacts.dart`:
-  `GoogleEssentialContactsContact.notificationCategorySubscriptions`.
-- `terradart_google/eventarc.dart`:
-  `GoogleEventarcPipelineIamBinding.members`.
-- `terradart_google/filestore.dart`: `FilestoreInstanceNetworks.modes`.
-- `terradart_google/folder.dart`:
-  `FolderIamAuditConfigAuditLogConfig.exemptedMembers`,
-  `GoogleFolderIamBinding.members`.
-- `terradart_google/gemini.dart`:
-  `GeminiDataAnalyticsDataAgentSchemaRelationships.sources`,
-  `GoogleGeminiDataAnalyticsDataAgentIamBinding.members`,
-  `GoogleGeminiRepositoryGroupIamBinding.members`.
-- `terradart_google/gke_backup.dart`:
-  `GkeBackupBackupPlanExclusionWindowDaysOfWeek.daysOfWeek`,
-  `GoogleGkeBackupBackupPlanIamBinding.members`,
-  `GoogleGkeBackupRestorePlanIamBinding.members`.
-- `terradart_google/gkeonprem.dart`:
-  `GoogleGkeonpremVmwareCluster.skipValidations`.
-- `terradart_google/healthcare.dart`:
-  `GoogleHealthcareConsentStoreIamBinding.members`,
-  `GoogleHealthcareDatasetIamBinding.members`,
-  `GoogleHealthcareDicomStoreIamBinding.members`,
-  `GoogleHealthcareFhirStoreIamBinding.members`,
-  `GoogleHealthcareHl7V2StoreIamBinding.members`.
-- `terradart_google/iam.dart`: `GoogleIamOauthClient.allowedGrantTypes`,
-  `GoogleIamWorkforcePoolIamBinding.members`,
-  `GoogleIamWorkloadIdentityPoolIamBinding.members`,
-  `GoogleProjectIamBinding.members`, `GoogleServiceAccountIamBinding.members`,
-  `ProjectIamAuditConfigAuditLogConfig.exemptedMembers`.
-- `terradart_google/iap.dart`:
-  `GoogleIapAgentRegistryAgentIamBinding.members`,
-  `GoogleIapAgentRegistryEndpointIamBinding.members`,
-  `GoogleIapAgentRegistryIamBinding.members`,
-  `GoogleIapAgentRegistryMcpServerIamBinding.members`,
-  `GoogleIapAppEngineServiceIamBinding.members`,
-  `GoogleIapAppEngineVersionIamBinding.members`,
-  `GoogleIapLocationWebIamBinding.members`,
-  `GoogleIapTunnelDestGroupIamBinding.members`,
-  `GoogleIapTunnelIamBinding.members`,
-  `GoogleIapTunnelInstanceIamBinding.members`,
-  `GoogleIapWebBackendServiceIamBinding.members`,
-  `GoogleIapWebCloudRunServiceIamBinding.members`,
-  `GoogleIapWebForwardingRuleServiceIamBinding.members`,
-  `GoogleIapWebIamBinding.members`,
-  `GoogleIapWebRegionBackendServiceIamBinding.members`,
-  `GoogleIapWebRegionForwardingRuleServiceIamBinding.members`,
-  `GoogleIapWebTypeAppEngineIamBinding.members`,
-  `GoogleIapWebTypeComputeIamBinding.members`,
-  `IapSettingsAccessSettings.identitySources`,
-  `IapSettingsAttributePropagationSettings.outputCredentials`.
-- `terradart_google/identity.dart`:
-  `IdentityPlatformConfigMfa.enabledProviders`.
-- `terradart_google/kms.dart`: `GoogleKmsCryptoKeyIamBinding.members`,
-  `GoogleKmsEkmConnectionIamBinding.members`,
-  `GoogleKmsKeyRingIamBinding.members`.
-- `terradart_google/logging.dart`: `GoogleLoggingLogViewIamBinding.members`.
-- `terradart_google/model_armor.dart`:
-  `GoogleModelArmorFloorsetting.integratedServices`,
-  `ModelArmorTemplateMetadata.modalities`,
-  `ModelArmorTemplateRuleSets.filterTypes`.
-- `terradart_google/monitoring.dart`:
-  `GoogleMonitoringUptimeCheckConfig.selectedRegions`,
-  `MonitoringAlertPolicyAlertStrategy.notificationPrompts`.
-- `terradart_google/netapp.dart`: `GoogleNetappVolume.protocols`,
-  `GoogleNetappVolume.restrictedActions`, `GoogleNetappVolume.smbSettings`.
-- `terradart_google/network.dart`:
-  `GoogleNetworkConnectivityHubIamBinding.members`,
-  `GoogleNetworkConnectivityInternalRange.overlaps`,
-  `GoogleNetworkSecurityAddressGroupIamBinding.members`,
-  `GoogleNetworkServicesAgentConnectivityTemplate.accessTypes`,
-  `GoogleNetworkServicesAgentGateway.protocols`,
-  `GoogleNetworkServicesEdgeCacheOrigin.retryConditions`,
-  `NetworkSecuritySecurityProfileWildfireInlineCloudAnalysisRulesCustomFileTypes.fileTypes`,
-  `NetworkSecuritySecurityProfileWildfireSubmissionRulesCustomFileTypes.fileTypes`,
-  `NetworkSecurityServerTlsPolicyMtlsPolicy.clientValidationRelaxations`,
-  `NetworkServicesEdgeCacheOriginRedirect.redirectConditions`,
-  `NetworkServicesEdgeCacheServiceAddSignatures.actions`,
-  `NetworkServicesEdgeCacheServiceSignedTokenOptions.allowedSignatureAlgorithms`,
-  `NetworkServicesGrpcRouteRetryPolicy.retryConditions`,
-  `NetworkServicesLbEdgeExtensionExtensions.supportedEvents`,
-  `NetworkServicesLbRouteExtensionExtensions.supportedEvents`,
-  `NetworkServicesLbTrafficExtensionExtensions.supportedEvents`.
-- `terradart_google/oracle.dart`:
-  `OracleDatabaseCloudExadataInfrastructureMaintenanceWindow.daysOfWeek`,
-  `OracleDatabaseCloudExadataInfrastructureMaintenanceWindow.months`.
-- `terradart_google/organization.dart`:
-  `GoogleOrgPolicyCustomConstraint.methodTypes`,
-  `GoogleOrganizationIamBinding.members`,
-  `OrganizationIamAuditConfigAuditLogConfig.exemptedMembers`.
-- `terradart_google/os_config.dart`:
-  `OsConfigPatchDeploymentWindowsUpdate.classifications`.
-- `terradart_google/privateca.dart`:
-  `GooglePrivatecaCaPoolIamBinding.members`,
-  `GooglePrivatecaCertificateTemplateIamBinding.members`,
-  `PrivatecaCaPoolPassthroughExtensions.knownExtensions`,
-  `PrivatecaCertificateTemplatePassthroughExtensions.knownExtensions`.
-- `terradart_google/privileged_access_manager.dart`:
-  `PrivilegedAccessManagerEntitlementApprovers.principals`,
-  `PrivilegedAccessManagerEntitlementEligibleUsers.principals`.
-- `terradart_google/project.dart`:
-  `GoogleResourceManagerCapabilityConfig.types`.
-- `terradart_google/pubsub.dart`: `GooglePubsubSchemaIamBinding.members`,
-  `GooglePubsubSubscriptionIamBinding.members`,
-  `GooglePubsubTopicIamBinding.members`.
-- `terradart_google/scc.dart`: `GoogleSccSourceIamBinding.members`,
-  `GoogleSccV2OrganizationSourceIamBinding.members`.
-- `terradart_google/secret_manager.dart`:
-  `GoogleSecretManagerRegionalSecretIamBinding.members`,
-  `GoogleSecretManagerSecretIamBinding.members`.
-- `terradart_google/secure.dart`: `GoogleSecureSourceManagerHook.events`,
-  `GoogleSecureSourceManagerInstanceIamBinding.members`,
-  `GoogleSecureSourceManagerRepositoryIamBinding.members`.
-- `terradart_google/securityposture.dart`:
-  `SecurityposturePostureCustomConstraint.methodTypes`.
-- `terradart_google/service_directory.dart`:
-  `GoogleServiceDirectoryNamespaceIamBinding.members`,
-  `GoogleServiceDirectoryServiceIamBinding.members`.
-- `terradart_google/sourcerepo.dart`:
-  `GoogleSourcerepoRepositoryIamBinding.members`.
-- `terradart_google/spanner.dart`: `GoogleSpannerDatabaseIamBinding.members`,
-  `GoogleSpannerInstanceIamBinding.members`.
-- `terradart_google/storage.dart`: `GoogleStorageBucketIamBinding.members`,
-  `GoogleStorageManagedFolderIamBinding.members`,
-  `GoogleStorageNotification.eventTypes`,
-  `StorageBatchOperationsJobLoggingConfig.logActionStates`,
-  `StorageBatchOperationsJobLoggingConfig.logActions`,
-  `StorageBucketCondition.matchesStorageClass`,
-  `StorageTransferJobLoggingConfig.logActionStates`,
-  `StorageTransferJobLoggingConfig.logActions`,
-  `StorageTransferJobNotificationConfig.eventTypes`.
-- `terradart_google/tags.dart`: `GoogleTagsTagKeyIamBinding.members`,
-  `GoogleTagsTagValueIamBinding.members`.
-- `terradart_google/vertex_ai.dart`:
-  `GoogleVertexAiReasoningEngineIamBinding.members`.
-- `terradart_google/workbench.dart`:
-  `GoogleWorkbenchInstanceIamBinding.members`.
-- `terradart_google/workstations.dart`:
-  `GoogleWorkstationsWorkstationConfigIamBinding.members`,
-  `GoogleWorkstationsWorkstationIamBinding.members`.
-
-#### `terradart_google_beta`
-
-- `terradart_google_beta/api_gateway.dart`:
-  `GoogleApiGatewayApiConfigIamBinding.members`,
-  `GoogleApiGatewayApiIamBinding.members`,
-  `GoogleApiGatewayGatewayIamBinding.members`.
-- `terradart_google_beta/compute.dart`:
-  `GoogleComputeBackendBucketIamBinding.members`,
-  `GoogleComputeBackendServiceIamBinding.members`,
-  `GoogleComputeMachineImageIamBinding.members`,
-  `GoogleComputeRegionBackendBucketIamBinding.members`,
-  `GoogleComputeRegionBackendServiceIamBinding.members`.
-- `terradart_google_beta/kms.dart`:
-  `KmsFolderKajPolicyConfigDefaultKeyAccessJustificationPolicy.allowedAccessReasons`,
-  `KmsOrganizationKajPolicyConfigDefaultKeyAccessJustificationPolicy.allowedAccessReasons`,
-  `KmsProjectKajPolicyConfigDefaultKeyAccessJustificationPolicy.allowedAccessReasons`.
-- `terradart_google_beta/runtimeconfig.dart`:
-  `GoogleRuntimeconfigConfigIamBinding.members`.
-- `terradart_google_beta/security_scanner.dart`:
-  `GoogleSecurityScannerScanConfig.targetPlatforms`.
-- `terradart_google_beta/vertex_ai.dart`:
-  `GoogleVertexAiEndpointIamBinding.members`,
-  `GoogleVertexAiFeatureGroupIamBinding.members`,
-  `GoogleVertexAiFeatureOnlineStoreFeatureviewIamBinding.members`,
-  `GoogleVertexAiFeatureOnlineStoreIamBinding.members`,
-  `GoogleVertexAiFeaturestoreEntitytypeIamBinding.members`,
-  `GoogleVertexAiFeaturestoreIamBinding.members`.
+| Enum | Old | New |
+|---|---|---|
+| `ApigeeEnvReferencesResourceType` | `keystore` | `keyStore` |
+| `ApigeeEnvReferencesResourceType` | `truststore` | `trustStore` |
+| `ApigeeFlowhookFlowHookPoint` | `postproxyflowhook` | `postProxyFlowHook` |
+| `ApigeeFlowhookFlowHookPoint` | `posttargetflowhook` | `postTargetFlowHook` |
+| `ApigeeFlowhookFlowHookPoint` | `preproxyflowhook` | `preProxyFlowHook` |
+| `ApigeeFlowhookFlowHookPoint` | `pretargetflowhook` | `preTargetFlowHook` |
+| `ApigeeKeystoresAliasesSelfSignedCertSigAlg` | `sha256withrsa` | `sha256withRsa` |
+| `ApigeeKeystoresAliasesSelfSignedCertSigAlg` | `sha384withrsa` | `sha384withRsa` |
+| `ApigeeKeystoresAliasesSelfSignedCertSigAlg` | `sha512withrsa` | `sha512withRsa` |
+| `BigtableInstanceNodeScalingFactor` | `nodescalingfactor1x` | `nodeScalingFactor1x` |
+| `BigtableInstanceNodeScalingFactor` | `nodescalingfactor2x` | `nodeScalingFactor2x` |
+| `FolderAccessApprovalSettingsCloudProduct` | `alloydbForPostgresql` | `alloyDbForPostgreSql` |
+| `FolderAccessApprovalSettingsCloudProduct` | `bigquery` | `bigQuery` |
+| `FolderAccessApprovalSettingsCloudProduct` | `cloudNetappVolumes` | `cloudNetAppVolumes` |
+| `FolderAccessApprovalSettingsCloudProduct` | `cloudnetControl` | `cloudNetControl` |
+| `OrganizationAccessApprovalSettingsCloudProduct` | `alloydbForPostgresql` | `alloyDbForPostgreSql` |
+| `OrganizationAccessApprovalSettingsCloudProduct` | `bigquery` | `bigQuery` |
+| `OrganizationAccessApprovalSettingsCloudProduct` | `cloudNetappVolumes` | `cloudNetAppVolumes` |
+| `OrganizationAccessApprovalSettingsCloudProduct` | `cloudnetControl` | `cloudNetControl` |
+| `ProjectAccessApprovalSettingsCloudProduct` | `alloydbForPostgresql` | `alloyDbForPostgreSql` |
+| `ProjectAccessApprovalSettingsCloudProduct` | `bigquery` | `bigQuery` |
+| `ProjectAccessApprovalSettingsCloudProduct` | `cloudNetappVolumes` | `cloudNetAppVolumes` |
+| `ProjectAccessApprovalSettingsCloudProduct` | `cloudnetControl` | `cloudNetControl` |
+| `StorageBucketRestrictionMode` | `fullyrestricted` | `fullyRestricted` |
+| `StorageBucketRestrictionMode` | `notrestricted` | `notRestricted` |
 
 ### Azure inputs that name another resource take `RefTo<R>`
 
@@ -1210,9 +3263,8 @@ resource, or of the data source that reads it:
 - A `const` helper that holds a `.literal(...)` at one of these fields stops
   compiling, because `RefTo.literal` is not `const`. Drop the `const`.
 - Wrap any other `TfArg<String>`, such as a module output, in `.arg(...)`.
-- A list input (`virtualNetworkSubnetIds`, `subnetIds`) takes a plain Dart list
-  with one `RefTo` per entry. Give each string in it its own `.literal(...)`,
-  and wrap a whole list, such as a variable, in `[.allOf(...)]`.
+- A list input (`virtualNetworkSubnetIds`, `subnetIds`) holds one `RefTo` per
+  entry, so each string in it needs its own `.literal(...)`.
 
 The Terraform JSON does not change for a Stack that passed the attribute
 listed below.
@@ -1226,8 +3278,8 @@ listed below.
 | `ServiceFabricClusterDiagnosticsConfig(storageAccountName: AzurermStorageAccount('logs', ...).name, ...)` | `ServiceFabricClusterDiagnosticsConfig(storageAccountName: AzurermStorageAccount('logs', ...).ref, ...)` |
 | `AzurermContainerAppEnvironment('app', infrastructureSubnetId: AzurermSubnet('app', ...).id, ...)` | `AzurermContainerAppEnvironment('app', infrastructureSubnetId: AzurermSubnet('app', ...).ref, ...)` |
 | `LinuxWebAppIpRestriction(virtualNetworkSubnetId: AzurermSubnet('app', ...).id)` | `LinuxWebAppIpRestriction(virtualNetworkSubnetId: AzurermSubnet('app', ...).ref)` |
-| `KeyVaultNetworkAcls(virtualNetworkSubnetIds: .literal(['/subscriptions/s/subnets/app']), ...)` | `KeyVaultNetworkAcls(virtualNetworkSubnetIds: [.literal('/subscriptions/s/subnets/app')], ...)` |
-| `ContainerGroupAddress.subnetIds(.literal(['/subscriptions/s/subnets/app']))` | `ContainerGroupAddress.subnetIds([.literal('/subscriptions/s/subnets/app')])` |
+| `KeyVaultNetworkAcls(virtualNetworkSubnetIds: .literal(['/subscriptions/s/subnets/app']), ...)` | `KeyVaultNetworkAcls(virtualNetworkSubnetIds: .literal([.literal('/subscriptions/s/subnets/app')]), ...)` |
+| `ContainerGroupAddress.subnetIds(.literal(['/subscriptions/s/subnets/app']))` | `ContainerGroupAddress.subnetIds(.literal([.literal('/subscriptions/s/subnets/app')]))` |
 
 The fields, by the resource they name:
 
@@ -1490,16 +3542,15 @@ subnetwork takes the subnetwork's `ref`, like `subnetwork` on
 The `id` is `projects/{project}/regions/{region}/subnetworks/{subnet_id}`. The
 Terraform JSON does not change for a Stack that passed the attribute listed
 above. The rules above for `.literal(...)`, `const` and `.arg(...)` hold here
-too. `subnetworks` takes a plain Dart list, in which each string needs its own
-`.literal(...)`.
+too, and each string in the `subnetworks` list needs its own `.literal(...)`.
 
 | Before | After |
 |---|---|
 | `ManagedKafkaConnectClusterNetworkConfigs(primarySubnet: GoogleComputeSubnetwork('kafka', ...).id)` | `ManagedKafkaConnectClusterNetworkConfigs(primarySubnet: GoogleComputeSubnetwork('kafka', ...).ref)` |
 | `ContainerClusterPrivateClusterConfig(privateEndpointSubnetwork: GoogleComputeSubnetwork('gke', ...).id)` | `ContainerClusterPrivateClusterConfig(privateEndpointSubnetwork: GoogleComputeSubnetwork('gke', ...).ref)` |
 | `ComposerEnvironmentPrivateEnvironmentConfig(cloudComposerConnectionSubnetwork: GoogleComputeSubnetwork('composer', ...).id)` | `ComposerEnvironmentPrivateEnvironmentConfig(cloudComposerConnectionSubnetwork: GoogleComputeSubnetwork('composer', ...).ref)` |
-| `NetworkConnectivityServiceConnectionPolicyPscConfig(subnetworks: .literal([GoogleComputeSubnetwork('psc', ...).id.interpolation]))` | `NetworkConnectivityServiceConnectionPolicyPscConfig(subnetworks: [GoogleComputeSubnetwork('psc', ...).ref])` |
-| `NetworkConnectivityServiceConnectionPolicyPscConfig(subnetworks: .literal(['projects/p/regions/us-central1/subnetworks/psc']))` | `NetworkConnectivityServiceConnectionPolicyPscConfig(subnetworks: [.literal('projects/p/regions/us-central1/subnetworks/psc')])` |
+| `NetworkConnectivityServiceConnectionPolicyPscConfig(subnetworks: .literal([GoogleComputeSubnetwork('psc', ...).id.interpolation]))` | `NetworkConnectivityServiceConnectionPolicyPscConfig(subnetworks: .literal([GoogleComputeSubnetwork('psc', ...).ref]))` |
+| `NetworkConnectivityServiceConnectionPolicyPscConfig(subnetworks: .literal(['projects/p/regions/us-central1/subnetworks/psc']))` | `NetworkConnectivityServiceConnectionPolicyPscConfig(subnetworks: .literal([.literal('projects/p/regions/us-central1/subnetworks/psc')]))` |
 | `DataplexTaskVpcNetwork(subNetwork: GoogleComputeSubnetwork('jobs', ...).id)` | `DataplexTaskVpcNetwork(subNetwork: GoogleComputeSubnetwork('jobs', ...).ref)` |
 | `VpcAccessConnectorSubnet(name: GoogleComputeSubnetwork('connector', ...).name)` | `VpcAccessConnectorSubnet(name: GoogleComputeSubnetwork('connector', ...).ref)` |
 
@@ -1517,18 +3568,16 @@ they name, or of the data source that reads it. To rewrite a call:
    Drop an explicit `TfArg` from them, and drop a `const` around them, because
    `RefTo.literal` is not `const`.
 3. Wrap any other `TfArg<String>`, such as a module output, in `.arg(...)`.
-4. A list input takes a plain Dart list. Give each string in it its own
-   `.literal(...)`, and wrap a whole list, such as a variable, in
-   `[.allOf(...)]`.
+4. In a list, give each string its own `.literal(...)`.
 
 | Before | After |
 |---|---|
-| `GoogleComputeInstance('vm', resourcePolicies: .literal([GoogleComputeResourcePolicy('daily', ...).selfLink.interpolation]), ...)` | `GoogleComputeInstance('vm', resourcePolicies: [GoogleComputeResourcePolicy('daily', ...).ref], ...)` |
-| `GoogleComputeInstance('vm', resourcePolicies: .literal(['projects/p/regions/us-central1/resourcePolicies/daily']), ...)` | `GoogleComputeInstance('vm', resourcePolicies: [.literal('projects/p/regions/us-central1/resourcePolicies/daily')], ...)` |
+| `GoogleComputeInstance('vm', resourcePolicies: .literal([GoogleComputeResourcePolicy('daily', ...).selfLink.interpolation]), ...)` | `GoogleComputeInstance('vm', resourcePolicies: .literal([GoogleComputeResourcePolicy('daily', ...).ref]), ...)` |
+| `GoogleComputeInstance('vm', resourcePolicies: .literal(['projects/p/regions/us-central1/resourcePolicies/daily']), ...)` | `GoogleComputeInstance('vm', resourcePolicies: .literal([.literal('projects/p/regions/us-central1/resourcePolicies/daily')]), ...)` |
 | `GoogleFirebaseHostingRelease('live', siteId: GoogleFirebaseHostingSite('app', ...).siteId, ...)` | `GoogleFirebaseHostingRelease('live', siteId: GoogleFirebaseHostingSite('app', ...).ref, ...)` |
 | `GoogleFirebaseHostingRelease('live', siteId: TfArg.variable('site_id'), ...)` | `GoogleFirebaseHostingRelease('live', siteId: .variable('site_id'), ...)` |
 | `GoogleFirebaseHostingRelease('live', siteId: GoogleFirebaseHostingSite('app', ...).name, ...)` | `GoogleFirebaseHostingRelease('live', siteId: .arg(GoogleFirebaseHostingSite('app', ...).name), ...)` |
-| `const CloudRunV2ServiceCloudSqlInstance(instances: .literal(['p:us-central1:orders']))` | `CloudRunV2ServiceCloudSqlInstance(instances: [.literal('p:us-central1:orders')])` |
+| `const CloudRunV2ServiceCloudSqlInstance(instances: .literal(['p:us-central1:orders']))` | `CloudRunV2ServiceCloudSqlInstance(instances: .literal([.literal('p:us-central1:orders')]))` |
 
 The inputs follow by library. Each line gives the resource to pass, the
 attribute its `ref` emits, and the inputs that take it.
@@ -3301,17 +5350,15 @@ they name, or of the data source that reads it. To rewrite a call:
    Drop an explicit `TfArg` from them, and drop a `const` around them, because
    `RefTo.literal` is not `const`.
 3. Wrap any other `TfArg<String>`, such as a module output, in `.arg(...)`.
-4. A list input takes a plain Dart list. Give each string in it its own
-   `.literal(...)`, and wrap a whole list, such as a variable, in
-   `[.allOf(...)]`.
+4. In a list, give each string its own `.literal(...)`.
 
 | Before | After |
 |---|---|
 | `AwsApigatewayv2Route('get', apiId: AwsApigatewayv2Api('items', ...).id, ...)` | `AwsApigatewayv2Route('get', apiId: AwsApigatewayv2Api('items', ...).ref, ...)` |
 | `AwsApigatewayv2Route('get', apiId: TfArg.variable('api_id'), ...)` | `AwsApigatewayv2Route('get', apiId: .variable('api_id'), ...)` |
 | `AwsApigatewayv2Route('get', apiId: AwsApigatewayv2Api('items', ...).arn, ...)` | `AwsApigatewayv2Route('get', apiId: .arg(AwsApigatewayv2Api('items', ...).arn), ...)` |
-| `AwsAcmCertificateValidation('site', validationRecordFqdns: .literal([AwsRoute53Record('cert', ...).fqdn.interpolation]), ...)` | `AwsAcmCertificateValidation('site', validationRecordFqdns: [AwsRoute53Record('cert', ...).ref], ...)` |
-| `AwsAcmCertificateValidation('site', validationRecordFqdns: .literal(['_abc.example.com']), ...)` | `AwsAcmCertificateValidation('site', validationRecordFqdns: [.literal('_abc.example.com')], ...)` |
+| `AwsAcmCertificateValidation('site', validationRecordFqdns: .literal([AwsRoute53Record('cert', ...).fqdn.interpolation]), ...)` | `AwsAcmCertificateValidation('site', validationRecordFqdns: .literal([AwsRoute53Record('cert', ...).ref]), ...)` |
+| `AwsAcmCertificateValidation('site', validationRecordFqdns: .literal(['_abc.example.com']), ...)` | `AwsAcmCertificateValidation('site', validationRecordFqdns: .literal([.literal('_abc.example.com')]), ...)` |
 | `const Apigatewayv2DomainNameConfiguration(certificateArn: .literal('arn:aws:acm:...'), endpointType: .regional, securityPolicy: .tls12)` | `Apigatewayv2DomainNameConfiguration(certificateArn: .literal('arn:aws:acm:...'), endpointType: .regional, securityPolicy: .tls12)` |
 
 The inputs follow by library. Each line gives the resource to pass, the
@@ -6457,17 +8504,15 @@ resource they name, or of the data source that reads it. To rewrite a call:
    Drop an explicit `TfArg` from them, and drop a `const` around them, because
    `RefTo.literal` is not `const`.
 3. Wrap any other `TfArg<String>`, such as a module output, in `.arg(...)`.
-4. A list input takes a plain Dart list. Give each string in it its own
-   `.literal(...)`, and wrap a whole list, such as a variable, in
-   `[.allOf(...)]`.
+4. In a list, give each string its own `.literal(...)`.
 
 | Before | After |
 |---|---|
 | `AzurermSubnet('app', addressing: const .addressPrefixes(.literal(['10.0.1.0/24'])), name: const .literal('app'), resourceGroupName: .literal('rg'), virtualNetworkName: AzurermVirtualNetwork('app', ...).name)` | `AzurermSubnet('app', addressing: const .addressPrefixes(.literal(['10.0.1.0/24'])), name: const .literal('app'), resourceGroupName: .literal('rg'), virtualNetworkName: AzurermVirtualNetwork('app', ...).ref)` |
 | `AzurermSubnet('app', addressing: const .addressPrefixes(.literal(['10.0.1.0/24'])), name: const .literal('app'), resourceGroupName: .literal('rg'), virtualNetworkName: TfArg.variable('vnet_name'))` | `AzurermSubnet('app', addressing: const .addressPrefixes(.literal(['10.0.1.0/24'])), name: const .literal('app'), resourceGroupName: .literal('rg'), virtualNetworkName: .variable('vnet_name'))` |
 | `AzurermSubnet('app', addressing: const .addressPrefixes(.literal(['10.0.1.0/24'])), name: const .literal('app'), resourceGroupName: .literal('rg'), virtualNetworkName: AzurermVirtualNetwork('app', ...).id)` | `AzurermSubnet('app', addressing: const .addressPrefixes(.literal(['10.0.1.0/24'])), name: const .literal('app'), resourceGroupName: .literal('rg'), virtualNetworkName: .arg(AzurermVirtualNetwork('app', ...).id))` |
-| `AzurermLinuxVirtualMachine('vm', location: const .literal('eastus'), name: const .literal('vm'), networkInterfaceIds: .literal([AzurermNetworkInterface('nic', ...).id.interpolation]), osDisk: const .new(caching: .readwrite), osSource: const .image(adminUsername: .literal('azureuser'), sourceImage: .sourceImageId(.literal('img'))), resourceGroupName: .literal('rg'), size: const .literal('Standard_B1s'))` | `AzurermLinuxVirtualMachine('vm', location: const .literal('eastus'), name: const .literal('vm'), networkInterfaceIds: [AzurermNetworkInterface('nic', ...).ref], osDisk: const .new(caching: .readwrite), osSource: const .image(adminUsername: .literal('azureuser'), sourceImage: .sourceImageId(.literal('img'))), resourceGroupName: .literal('rg'), size: const .literal('Standard_B1s'))` |
-| `AzurermLinuxVirtualMachine('vm', location: const .literal('eastus'), name: const .literal('vm'), networkInterfaceIds: const .literal(['/subscriptions/s/networkInterfaces/nic']), osDisk: const .new(caching: .readwrite), osSource: const .image(adminUsername: .literal('azureuser'), sourceImage: .sourceImageId(.literal('img'))), resourceGroupName: .literal('rg'), size: const .literal('Standard_B1s'))` | `AzurermLinuxVirtualMachine('vm', location: const .literal('eastus'), name: const .literal('vm'), networkInterfaceIds: [.literal('/subscriptions/s/networkInterfaces/nic')], osDisk: const .new(caching: .readwrite), osSource: const .image(adminUsername: .literal('azureuser'), sourceImage: .sourceImageId(.literal('img'))), resourceGroupName: .literal('rg'), size: const .literal('Standard_B1s'))` |
+| `AzurermLinuxVirtualMachine('vm', location: const .literal('eastus'), name: const .literal('vm'), networkInterfaceIds: .literal([AzurermNetworkInterface('nic', ...).id.interpolation]), osDisk: const .new(caching: .readwrite), osSource: const .image(adminUsername: .literal('azureuser'), sourceImage: .sourceImageId(.literal('img'))), resourceGroupName: .literal('rg'), size: const .literal('Standard_B1s'))` | `AzurermLinuxVirtualMachine('vm', location: const .literal('eastus'), name: const .literal('vm'), networkInterfaceIds: .literal([AzurermNetworkInterface('nic', ...).ref]), osDisk: const .new(caching: .readWrite), osSource: const .image(adminUsername: .literal('azureuser'), sourceImage: .sourceImageId(.literal('img'))), resourceGroupName: .literal('rg'), size: const .literal('Standard_B1s'))` |
+| `AzurermLinuxVirtualMachine('vm', location: const .literal('eastus'), name: const .literal('vm'), networkInterfaceIds: const .literal(['/subscriptions/s/networkInterfaces/nic']), osDisk: const .new(caching: .readwrite), osSource: const .image(adminUsername: .literal('azureuser'), sourceImage: .sourceImageId(.literal('img'))), resourceGroupName: .literal('rg'), size: const .literal('Standard_B1s'))` | `AzurermLinuxVirtualMachine('vm', location: const .literal('eastus'), name: const .literal('vm'), networkInterfaceIds: .literal([.literal('/subscriptions/s/networkInterfaces/nic')]), osDisk: const .new(caching: .readWrite), osSource: const .image(adminUsername: .literal('azureuser'), sourceImage: .sourceImageId(.literal('img'))), resourceGroupName: .literal('rg'), size: const .literal('Standard_B1s'))` |
 | `const SiteRecoveryVmwareReplicatedVmDiskReplication.defaults(defaultLogStorageAccountId: .literal('logs'), defaultRecoveryDiskType: .premiumLrs)` | `SiteRecoveryVmwareReplicatedVmDiskReplication.defaults(defaultLogStorageAccountId: .literal('logs'), defaultRecoveryDiskType: .premiumLrs)` |
 
 The inputs follow by library. Each line gives the resource to pass, the
@@ -9426,16 +11471,14 @@ rewrite a call:
    Drop an explicit `TfArg` from them, and drop a `const` around them, because
    `RefTo.literal` is not `const`.
 3. Wrap any other `TfArg<String>`, such as a module output, in `.arg(...)`.
-4. A list input takes a plain Dart list. Give each string in it its own
-   `.literal(...)`, and wrap a whole list, such as a variable, in
-   `[.allOf(...)]`.
+4. In a list, give each string its own `.literal(...)`.
 
 | Before | After |
 |---|---|
 | `AwsCloudwatchEventTarget('t', arn: ..., rule: AwsCloudwatchEventRule('r', ...).name)` | `AwsCloudwatchEventTarget('t', arn: ..., rule: AwsCloudwatchEventRule('r', ...).ref)` |
 | `AwsDbInstance('db', dbSubnetGroupName: TfArg.variable('subnet_group'), ...)` | `AwsDbInstance('db', dbSubnetGroupName: .variable('subnet_group'), ...)` |
 | `AwsInstance('web', ami: AwsAmi('img', ...).id, ...)` | `AwsInstance('web', ami: AwsAmi('img', ...).ref, ...)` |
-| `AwsCloudwatchQueryDefinition('q', logGroupNames: .literal(['/aws/app']), ...)` | `AwsCloudwatchQueryDefinition('q', logGroupNames: [.literal('/aws/app')], ...)` |
+| `AwsCloudwatchQueryDefinition('q', logGroupNames: .literal(['/aws/app']), ...)` | `AwsCloudwatchQueryDefinition('q', logGroupNames: .literal([.literal('/aws/app')]), ...)` |
 
 The inputs follow by library. Each line gives the resource to pass, the
 attribute its `ref` emits, and the inputs that take it.
@@ -9861,18 +11904,16 @@ they name, or of the data source that reads it. To rewrite a call:
    Drop an explicit `TfArg` from them, and drop a `const` around them, because
    `RefTo.literal` is not `const`.
 3. Wrap any other `TfArg<String>`, such as a module output, in `.arg(...)`.
-4. A list input takes a plain Dart list. Give each string in it its own
-   `.literal(...)`, and wrap a whole list, such as a variable, in
-   `[.allOf(...)]`.
+4. In a list, give each string its own `.literal(...)`.
 
 | Before | After |
 |---|---|
 | `CloudflareR2BucketCors('cors', accountId: .literal('acc'), bucketName: CloudflareR2Bucket('assets', ...).name)` | `CloudflareR2BucketCors('cors', accountId: .literal('acc'), bucketName: CloudflareR2Bucket('assets', ...).ref)` |
 | `CloudflareR2BucketCors('cors', accountId: .literal('acc'), bucketName: TfArg.variable('bucket_name'))` | `CloudflareR2BucketCors('cors', accountId: .literal('acc'), bucketName: .variable('bucket_name'))` |
 | `CloudflareR2BucketCors('cors', accountId: .literal('acc'), bucketName: CloudflareR2Bucket('assets', ...).id)` | `CloudflareR2BucketCors('cors', accountId: .literal('acc'), bucketName: .arg(CloudflareR2Bucket('assets', ...).id))` |
-| `CloudflareDnsZoneTransfersIncoming('in', name: .literal('primary'), peers: .literal(['peer-1']), zoneId: .literal('z'))` | `CloudflareDnsZoneTransfersIncoming('in', name: .literal('primary'), peers: [.literal('peer-1')], zoneId: .literal('z'))` |
+| `CloudflareDnsZoneTransfersIncoming('in', name: .literal('primary'), peers: .literal(['peer-1']), zoneId: .literal('z'))` | `CloudflareDnsZoneTransfersIncoming('in', name: .literal('primary'), peers: .literal([.literal('peer-1')]), zoneId: .literal('z'))` |
 | `AppwriteDomainRecord('www', domainId: AppwriteDomain('main', ...).id, name: .literal('www'), type: .literal('A'), value: .literal('203.0.113.10'))` | `AppwriteDomainRecord('www', domainId: AppwriteDomain('main', ...).ref, name: .literal('www'), type: .a, value: .literal('203.0.113.10'))` |
-| `AppwriteTablesdbIndex('idx', columns: .literal(['email']), databaseId: .literal('db'), tableId: .literal('users'), type: .literal('unique'))` | `AppwriteTablesdbIndex('idx', columns: [.literal('email')], databaseId: .literal('db'), tableId: .literal('users'), type: .literal('unique'))` |
+| `AppwriteTablesdbIndex('idx', columns: .literal(['email']), databaseId: .literal('db'), tableId: .literal('users'), type: .literal('unique'))` | `AppwriteTablesdbIndex('idx', columns: .literal([.literal('email')]), databaseId: .literal('db'), tableId: .literal('users'), type: .literal('unique'))` |
 
 The inputs follow by library. Each line gives the resource to pass, the
 attribute its `ref` emits, and the inputs that take it.
@@ -10102,22 +12143,22 @@ attribute its `ref` emits, and the inputs that take it.
 ### More Appwrite inputs with a fixed value set are enums
 
 **Breaking (`terradart_appwrite`).** 22 inputs across 13 resources now take a
-generated enum instead of a raw `String` (or a `List` of enum members instead of
-a `TfArg<List<String>>` on `AppwriteProjectEnvironment.resources`), after the
+generated enum instead of a raw `String` (or `EnumList` instead of
+`TfArg<List<String>>` on `AppwriteProjectEnvironment.resources`), after the
 provider-hint extractor was taught to read non-literal `stringvalidator.OneOf`
 value sets and stop computed type names from overwriting literal ones.
 
 Pass a member with a dot shorthand (`.site`, `.a`, `.deny`). A value the enum
 does not list goes through `.arg(.literal(...))`. Single values still take
 `.variable(...)` and `.expression(...)`. For `AppwriteProjectEnvironment.resources`,
-pass a plain Dart list of enum members, and wrap a whole list, such as a
-variable, in `[.allOf(...)]`. The Terraform JSON is unchanged.
+wrap enum members in `.literal([...])`; whole-list `.variable(...)` and
+`.expression(...)` compile unchanged. The Terraform JSON is unchanged.
 
 | Before | After |
 |---|---|
 | `AppwriteProxyRule('r', domain: .literal('app.example.com'), type: .literal('site'))` | `AppwriteProxyRule('r', domain: .literal('app.example.com'), type: .site)` |
-| `AppwriteProjectEnvironment('staging', name: .literal('staging'), resources: .literal(['user', 'database']))` | `AppwriteProjectEnvironment('staging', name: .literal('staging'), resources: [.user, .database])` |
-| `AppwriteProjectEnvironment('staging', name: .literal('staging'), resources: .variable('env_resources'))` | `AppwriteProjectEnvironment('staging', name: .literal('staging'), resources: [.allOf(.variable('env_resources'))])` |
+| `AppwriteProjectEnvironment('staging', name: .literal('staging'), resources: .literal(['user', 'database']))` | `AppwriteProjectEnvironment('staging', name: .literal('staging'), resources: .literal([.user, .database]))` |
+| `AppwriteProjectEnvironment('staging', name: .literal('staging'), resources: .variable('env_resources'))` | `AppwriteProjectEnvironment('staging', name: .literal('staging'), resources: .variable('env_resources'))` |
 | `AppwriteWafRule('block', name: .literal('block'), type: .literal('deny'))` | `AppwriteWafRule('block', name: .literal('block'), type: .deny)` |
 | `AppwriteProjectOauthProvider('gh', providerId: .literal('github'))` | `AppwriteProjectOauthProvider('gh', providerId: .github)` |
 
@@ -10134,7 +12175,7 @@ The inputs and their enum types:
 - `AppwriteMonitor.type` → `MonitorType`
 - `AppwriteProjectEmailTemplate.locale` → `ProjectEmailTemplateLocale`
 - `AppwriteProjectEmailTemplate.type` → `ProjectEmailTemplateType`
-- `AppwriteProjectEnvironment.resources` → `List<ProjectEnvironmentResources>`
+- `AppwriteProjectEnvironment.resources` → `EnumList<ProjectEnvironmentResources>`
 - `AppwriteProjectLdap.encryption` → `ProjectLdapEncryption`
 - `AppwriteProjectOauthProvider.providerId` → `ProjectOauthProviderName`
 - `AppwriteProjectPlatform.type` → `ProjectPlatformType`
@@ -10186,15 +12227,13 @@ data source that reads it. To rewrite a call:
    Drop an explicit `TfArg` from them, and drop a `const` around them, because
    `RefTo.literal` is not `const`.
 3. Wrap any other `TfArg<String>`, such as a module output, in `.arg(...)`.
-4. A list input takes a plain Dart list. Give each string in it its own
-   `.literal(...)`, and wrap a whole list, such as a variable, in
-   `[.allOf(...)]`.
+4. In a list, give each string its own `.literal(...)`.
 
 | Before | After |
 |---|---|
 | `ZeroTrustAccessPolicyOidc(claimName: .literal('groups'), claimValue: .literal('eng'), identityProviderId: CloudflareZeroTrustAccessIdentityProvider('oidc', ...).id)` | `ZeroTrustAccessPolicyOidc(claimName: .literal('groups'), claimValue: .literal('eng'), identityProviderId: CloudflareZeroTrustAccessIdentityProvider('oidc', ...).ref)` |
 | `CloudflareMagicTransitSiteAcl('acl', accountId: .literal('acc'), name: .literal('allow'), siteId: TfArg.variable('site_id'), ...)` | `CloudflareMagicTransitSiteAcl('acl', accountId: .literal('acc'), name: .literal('allow'), siteId: .variable('site_id'), ...)` |
-| `CloudflareAccountDnsSettingsInternalView('v', accountId: .literal('acc'), name: .literal('corp'), zones: .literal(['z1']))` | `CloudflareAccountDnsSettingsInternalView('v', accountId: .literal('acc'), name: .literal('corp'), zones: [.literal('z1')])` |
+| `CloudflareAccountDnsSettingsInternalView('v', accountId: .literal('acc'), name: .literal('corp'), zones: .literal(['z1']))` | `CloudflareAccountDnsSettingsInternalView('v', accountId: .literal('acc'), name: .literal('corp'), zones: .literal([.literal('z1')]))` |
 
 The inputs follow by library. Each line gives the resource to pass, the
 attribute its `ref` emits, and the inputs that take it.
@@ -10432,16 +12471,14 @@ To rewrite a call:
    Drop an explicit `TfArg` from them, and drop a `const` around them, because
    `RefTo.literal` is not `const`.
 3. Wrap any other `TfArg<String>`, such as a module output, in `.arg(...)`.
-4. A list input takes a plain Dart list. Give each string in it its own
-   `.literal(...)`, and wrap a whole list, such as a variable, in
-   `[.allOf(...)]`.
+4. In a list, give each string its own `.literal(...)`.
 
 | Before | After |
 |---|---|
 | `AzurermLinuxFunctionAppSlot('staging', functionAppId: AzurermLinuxFunctionApp('app', ...).id, ...)` | `AzurermLinuxFunctionAppSlot('staging', functionAppId: AzurermLinuxFunctionApp('app', ...).ref, ...)` |
 | `AzurermLinuxFunctionAppSlot('staging', functionAppId: TfArg.variable('function_app_id'), ...)` | `AzurermLinuxFunctionAppSlot('staging', functionAppId: .variable('function_app_id'), ...)` |
 | `AzurermRoleAssignment('assign', principalId: ..., roleDefinition: .roleDefinitionId(AzurermRoleDefinition('custom', ...).roleDefinitionResourceId), scope: ...)` | `AzurermRoleAssignment('assign', principalId: ..., roleDefinition: .roleDefinitionId(AzurermRoleDefinition('custom', ...).ref), scope: ...)` |
-| `NetworkManagerScope(managementGroupIds: .literal(['/providers/Microsoft.Management/managementGroups/prod']))` | `NetworkManagerScope(managementGroupIds: [.literal('/providers/Microsoft.Management/managementGroups/prod')])` |
+| `NetworkManagerScope(managementGroupIds: .literal(['/providers/Microsoft.Management/managementGroups/prod']))` | `NetworkManagerScope(managementGroupIds: .literal([.literal('/providers/Microsoft.Management/managementGroups/prod')]))` |
 
 The inputs follow by library. Each line gives the resource to pass, the
 attribute its `ref` emits, and the inputs that take it.
@@ -10576,16 +12613,14 @@ they name, or of the data source that reads it. To rewrite a call:
    Drop an explicit `TfArg` from them, and drop a `const` around them, because
    `RefTo.literal` is not `const`.
 3. Wrap any other `TfArg<String>`, such as a module output, in `.arg(...)`.
-4. A list input takes a plain Dart list. Give each string in it its own
-   `.literal(...)`, and wrap a whole list, such as a variable, in
-   `[.allOf(...)]`.
+4. In a list, give each string its own `.literal(...)`.
 
 | Before | After |
 |---|---|
 | `GoogleActiveDirectoryDomainTrust('trust', domain: GoogleActiveDirectoryDomain('ad', ...).domainName, ...)` | `GoogleActiveDirectoryDomainTrust('trust', domain: GoogleActiveDirectoryDomain('ad', ...).ref, ...)` |
 | `GoogleComputeRouterInterface('iface', interconnectAttachment: GoogleComputeInterconnectAttachment('vlan', ...).selfLink, ...)` | `GoogleComputeRouterInterface('iface', interconnectAttachment: GoogleComputeInterconnectAttachment('vlan', ...).ref, ...)` |
-| `GoogleNetworkServicesGrpcRoute('grpc', meshes: .literal([GoogleNetworkServicesMesh('app', ...).id.interpolation]), ...)` | `GoogleNetworkServicesGrpcRoute('grpc', meshes: [GoogleNetworkServicesMesh('app', ...).ref], ...)` |
-| `GoogleNetworkServicesGrpcRoute('grpc', meshes: .literal(['projects/p/locations/global/meshes/app']), ...)` | `GoogleNetworkServicesGrpcRoute('grpc', meshes: [.literal('projects/p/locations/global/meshes/app')], ...)` |
+| `GoogleNetworkServicesGrpcRoute('grpc', meshes: .literal([GoogleNetworkServicesMesh('app', ...).id.interpolation]), ...)` | `GoogleNetworkServicesGrpcRoute('grpc', meshes: .literal([GoogleNetworkServicesMesh('app', ...).ref]), ...)` |
+| `GoogleNetworkServicesGrpcRoute('grpc', meshes: .literal(['projects/p/locations/global/meshes/app']), ...)` | `GoogleNetworkServicesGrpcRoute('grpc', meshes: .literal([.literal('projects/p/locations/global/meshes/app')]), ...)` |
 | `ComputeInstanceFromMachineImageNetworkInterface(securityPolicy: GoogleComputeRegionSecurityPolicy('edge', ...).selfLink)` | `ComputeInstanceFromMachineImageNetworkInterface(securityPolicy: GoogleComputeRegionSecurityPolicy('edge', ...).ref)` |
 
 The inputs follow by library. Each line gives the resource to pass, the

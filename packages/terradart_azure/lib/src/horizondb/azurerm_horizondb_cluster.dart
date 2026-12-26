@@ -291,20 +291,20 @@ extension type const HorizondbClusterHighAvailabilityMode._(TfArg<String> _)
   const HorizondbClusterHighAvailabilityMode.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const anyzone = HorizondbClusterHighAvailabilityMode._(
+  static const anyZone = HorizondbClusterHighAvailabilityMode._(
     TfArgLiteral('AnyZone'),
   );
   static const disabled = HorizondbClusterHighAvailabilityMode._(
     TfArgLiteral('Disabled'),
   );
-  static const zoneredundant = HorizondbClusterHighAvailabilityMode._(
+  static const zoneRedundant = HorizondbClusterHighAvailabilityMode._(
     TfArgLiteral('ZoneRedundant'),
   );
 
   static const List<HorizondbClusterHighAvailabilityMode> values = [
-    anyzone,
+    anyZone,
     disabled,
-    zoneredundant,
+    zoneRedundant,
   ];
 }
 

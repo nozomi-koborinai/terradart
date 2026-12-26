@@ -213,10 +213,10 @@ extension type const DataFactoryDatasetBinaryType._(TfArg<String> _)
   );
   static const gzip = DataFactoryDatasetBinaryType._(TfArgLiteral('GZip'));
   static const tar = DataFactoryDatasetBinaryType._(TfArgLiteral('Tar'));
-  static const targzip = DataFactoryDatasetBinaryType._(
+  static const tarGzip = DataFactoryDatasetBinaryType._(
     TfArgLiteral('TarGZip'),
   );
-  static const zipdeflate = DataFactoryDatasetBinaryType._(
+  static const zipDeflate = DataFactoryDatasetBinaryType._(
     TfArgLiteral('ZipDeflate'),
   );
 
@@ -225,8 +225,8 @@ extension type const DataFactoryDatasetBinaryType._(TfArg<String> _)
     deflate,
     gzip,
     tar,
-    targzip,
-    zipdeflate,
+    tarGzip,
+    zipDeflate,
   ];
 }
 

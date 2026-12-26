@@ -97,7 +97,7 @@ extension type const LogicAppIntegrationAccountBatchConfigurationFrequency._(
   static const month = LogicAppIntegrationAccountBatchConfigurationFrequency._(
     TfArgLiteral('Month'),
   );
-  static const notspecified =
+  static const notSpecified =
       LogicAppIntegrationAccountBatchConfigurationFrequency._(
         TfArgLiteral('NotSpecified'),
       );
@@ -112,7 +112,7 @@ extension type const LogicAppIntegrationAccountBatchConfigurationFrequency._(
   );
 
   static const List<LogicAppIntegrationAccountBatchConfigurationFrequency>
-  values = [day, hour, minute, month, notspecified, second, week, year];
+  values = [day, hour, minute, month, notSpecified, second, week, year];
 }
 
 /// Typed helper for the `release_criteria.recurrence.schedule` block of

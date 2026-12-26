@@ -19,16 +19,16 @@ extension type const CdnFrontdoorProfileSkuName._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const CdnFrontdoorProfileSkuName.arg(TfArg<String> arg) : this._(arg);
 
-  static const premiumAzurefrontdoor = CdnFrontdoorProfileSkuName._(
+  static const premiumAzureFrontDoor = CdnFrontdoorProfileSkuName._(
     TfArgLiteral('Premium_AzureFrontDoor'),
   );
-  static const standardAzurefrontdoor = CdnFrontdoorProfileSkuName._(
+  static const standardAzureFrontDoor = CdnFrontdoorProfileSkuName._(
     TfArgLiteral('Standard_AzureFrontDoor'),
   );
 
   static const List<CdnFrontdoorProfileSkuName> values = [
-    premiumAzurefrontdoor,
-    standardAzurefrontdoor,
+    premiumAzureFrontDoor,
+    standardAzureFrontDoor,
   ];
 }
 
@@ -70,20 +70,20 @@ extension type const CdnFrontdoorProfileMatchVariable._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const CdnFrontdoorProfileMatchVariable.arg(TfArg<String> arg) : this._(arg);
 
-  static const querystringargnames = CdnFrontdoorProfileMatchVariable._(
+  static const queryStringArgNames = CdnFrontdoorProfileMatchVariable._(
     TfArgLiteral('QueryStringArgNames'),
   );
-  static const requestipaddress = CdnFrontdoorProfileMatchVariable._(
+  static const requestIpaddress = CdnFrontdoorProfileMatchVariable._(
     TfArgLiteral('RequestIPAddress'),
   );
-  static const requesturi = CdnFrontdoorProfileMatchVariable._(
+  static const requestUri = CdnFrontdoorProfileMatchVariable._(
     TfArgLiteral('RequestUri'),
   );
 
   static const List<CdnFrontdoorProfileMatchVariable> values = [
-    querystringargnames,
-    requestipaddress,
-    requesturi,
+    queryStringArgNames,
+    requestIpaddress,
+    requestUri,
   ];
 }
 

@@ -971,21 +971,21 @@ extension type const ContainerAppJobStorageType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ContainerAppJobStorageType.arg(TfArg<String> arg) : this._(arg);
 
-  static const azurefile = ContainerAppJobStorageType._(
+  static const azureFile = ContainerAppJobStorageType._(
     TfArgLiteral('AzureFile'),
   );
-  static const emptydir = ContainerAppJobStorageType._(
+  static const emptyDir = ContainerAppJobStorageType._(
     TfArgLiteral('EmptyDir'),
   );
-  static const nfsazurefile = ContainerAppJobStorageType._(
+  static const nfsAzureFile = ContainerAppJobStorageType._(
     TfArgLiteral('NfsAzureFile'),
   );
   static const secret = ContainerAppJobStorageType._(TfArgLiteral('Secret'));
 
   static const List<ContainerAppJobStorageType> values = [
-    azurefile,
-    emptydir,
-    nfsazurefile,
+    azureFile,
+    emptyDir,
+    nfsAzureFile,
     secret,
   ];
 }

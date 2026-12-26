@@ -25,16 +25,16 @@ extension type const VpnConnectionOutsideIpAddressType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const VpnConnectionOutsideIpAddressType.arg(TfArg<String> arg) : this._(arg);
 
-  static const privateipv4 = VpnConnectionOutsideIpAddressType._(
+  static const privateIpv4 = VpnConnectionOutsideIpAddressType._(
     TfArgLiteral('PrivateIpv4'),
   );
-  static const publicipv4 = VpnConnectionOutsideIpAddressType._(
+  static const publicIpv4 = VpnConnectionOutsideIpAddressType._(
     TfArgLiteral('PublicIpv4'),
   );
 
   static const List<VpnConnectionOutsideIpAddressType> values = [
-    privateipv4,
-    publicipv4,
+    privateIpv4,
+    publicIpv4,
   ];
 }
 
@@ -47,7 +47,7 @@ extension type const VpnConnectionPresharedKeyStorage._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const VpnConnectionPresharedKeyStorage.arg(TfArg<String> arg) : this._(arg);
 
-  static const secretsmanager = VpnConnectionPresharedKeyStorage._(
+  static const secretsManager = VpnConnectionPresharedKeyStorage._(
     TfArgLiteral('SecretsManager'),
   );
   static const standard = VpnConnectionPresharedKeyStorage._(
@@ -55,7 +55,7 @@ extension type const VpnConnectionPresharedKeyStorage._(TfArg<String> _)
   );
 
   static const List<VpnConnectionPresharedKeyStorage> values = [
-    secretsmanager,
+    secretsManager,
     standard,
   ];
 }

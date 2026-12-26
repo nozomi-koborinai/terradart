@@ -32,21 +32,21 @@ extension type const S3BucketOwnershipControlsObjectOwnership._(TfArg<String> _)
   const S3BucketOwnershipControlsObjectOwnership.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const bucketownerpreferred =
+  static const bucketOwnerPreferred =
       S3BucketOwnershipControlsObjectOwnership._(
         TfArgLiteral('BucketOwnerPreferred'),
       );
-  static const objectwriter = S3BucketOwnershipControlsObjectOwnership._(
+  static const objectWriter = S3BucketOwnershipControlsObjectOwnership._(
     TfArgLiteral('ObjectWriter'),
   );
-  static const bucketownerenforced = S3BucketOwnershipControlsObjectOwnership._(
+  static const bucketOwnerEnforced = S3BucketOwnershipControlsObjectOwnership._(
     TfArgLiteral('BucketOwnerEnforced'),
   );
 
   static const List<S3BucketOwnershipControlsObjectOwnership> values = [
-    bucketownerpreferred,
-    objectwriter,
-    bucketownerenforced,
+    bucketOwnerPreferred,
+    objectWriter,
+    bucketOwnerEnforced,
   ];
 }
 

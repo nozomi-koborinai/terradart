@@ -3,7 +3,7 @@ name: terradart
 description: Write Terradart infrastructure code (Dart that synthesizes Terraform JSON). Use when a task mentions Terradart, a Dart `Stack`, `terradart_google` / `terradart_aws` / `terradart_azure` / `terradart_cloudflare` / `terradart_appwrite` / `terradart_supabase` / `terradart_google_beta`, or translating Terraform (`.tf`) into Dart.
 metadata:
   terradart-version: "0.39.0"
-  terradart-sha256: "f926f4055be5dff307b8067566f45526389fc3b05c3f298be29a87238d7ca5d5"
+  terradart-sha256: "92fae769a84cd039a30a469c66a7dd6eeb51d1a50edbab504818ac81ceb15108"
 ---
 
 # Terradart
@@ -151,7 +151,7 @@ add(
     'db_password',
     // a string with a reference inside
     name: .expression('/${role.name.interpolation}/db_password'),
-    type: .securestring, // one of a fixed set
+    type: .secureString, // one of a fixed set
     keyId: .literal('alias/aws/ssm'), // a resource outside this Stack
     value: .value(dbPassword), // a secret
   ),

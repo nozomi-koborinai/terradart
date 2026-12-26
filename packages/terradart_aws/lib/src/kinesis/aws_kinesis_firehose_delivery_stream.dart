@@ -345,28 +345,28 @@ extension type const KinesisFirehoseDeliveryStreamIndexRotationPeriod._(
   const KinesisFirehoseDeliveryStreamIndexRotationPeriod.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const norotation = KinesisFirehoseDeliveryStreamIndexRotationPeriod._(
+  static const noRotation = KinesisFirehoseDeliveryStreamIndexRotationPeriod._(
     TfArgLiteral('NoRotation'),
   );
-  static const onehour = KinesisFirehoseDeliveryStreamIndexRotationPeriod._(
+  static const oneHour = KinesisFirehoseDeliveryStreamIndexRotationPeriod._(
     TfArgLiteral('OneHour'),
   );
-  static const oneday = KinesisFirehoseDeliveryStreamIndexRotationPeriod._(
+  static const oneDay = KinesisFirehoseDeliveryStreamIndexRotationPeriod._(
     TfArgLiteral('OneDay'),
   );
-  static const oneweek = KinesisFirehoseDeliveryStreamIndexRotationPeriod._(
+  static const oneWeek = KinesisFirehoseDeliveryStreamIndexRotationPeriod._(
     TfArgLiteral('OneWeek'),
   );
-  static const onemonth = KinesisFirehoseDeliveryStreamIndexRotationPeriod._(
+  static const oneMonth = KinesisFirehoseDeliveryStreamIndexRotationPeriod._(
     TfArgLiteral('OneMonth'),
   );
 
   static const List<KinesisFirehoseDeliveryStreamIndexRotationPeriod> values = [
-    norotation,
-    onehour,
-    oneday,
-    oneweek,
-    onemonth,
+    noRotation,
+    oneHour,
+    oneDay,
+    oneWeek,
+    oneMonth,
   ];
 }
 
@@ -385,11 +385,11 @@ extension type const KinesisFirehoseDeliveryStreamElasticsearchConfigurationS3Ba
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const faileddocumentsonly =
+  static const failedDocumentsOnly =
       KinesisFirehoseDeliveryStreamElasticsearchConfigurationS3BackupMode._(
         TfArgLiteral('FailedDocumentsOnly'),
       );
-  static const alldocuments =
+  static const allDocuments =
       KinesisFirehoseDeliveryStreamElasticsearchConfigurationS3BackupMode._(
         TfArgLiteral('AllDocuments'),
       );
@@ -397,7 +397,7 @@ extension type const KinesisFirehoseDeliveryStreamElasticsearchConfigurationS3Ba
   static const List<
     KinesisFirehoseDeliveryStreamElasticsearchConfigurationS3BackupMode
   >
-  values = [faileddocumentsonly, alldocuments];
+  values = [failedDocumentsOnly, allDocuments];
 }
 
 /// Typed helper for the `elasticsearch_configuration.cloudwatch_logging_options` block of
@@ -1345,11 +1345,11 @@ extension type const KinesisFirehoseDeliveryStreamHttpEndpointConfigurationS3Bac
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const faileddataonly =
+  static const failedDataOnly =
       KinesisFirehoseDeliveryStreamHttpEndpointConfigurationS3BackupMode._(
         TfArgLiteral('FailedDataOnly'),
       );
-  static const alldata =
+  static const allData =
       KinesisFirehoseDeliveryStreamHttpEndpointConfigurationS3BackupMode._(
         TfArgLiteral('AllData'),
       );
@@ -1357,7 +1357,7 @@ extension type const KinesisFirehoseDeliveryStreamHttpEndpointConfigurationS3Bac
   static const List<
     KinesisFirehoseDeliveryStreamHttpEndpointConfigurationS3BackupMode
   >
-  values = [faileddataonly, alldata];
+  values = [failedDataOnly, allData];
 }
 
 /// Typed helper for the `http_endpoint_configuration.request_configuration` block of
@@ -2244,11 +2244,11 @@ extension type const KinesisFirehoseDeliveryStreamSplunkConfigurationS3BackupMod
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const failedeventsonly =
+  static const failedEventsOnly =
       KinesisFirehoseDeliveryStreamSplunkConfigurationS3BackupMode._(
         TfArgLiteral('FailedEventsOnly'),
       );
-  static const allevents =
+  static const allEvents =
       KinesisFirehoseDeliveryStreamSplunkConfigurationS3BackupMode._(
         TfArgLiteral('AllEvents'),
       );
@@ -2256,7 +2256,7 @@ extension type const KinesisFirehoseDeliveryStreamSplunkConfigurationS3BackupMod
   static const List<
     KinesisFirehoseDeliveryStreamSplunkConfigurationS3BackupMode
   >
-  values = [failedeventsonly, allevents];
+  values = [failedEventsOnly, allEvents];
 }
 
 /// Factory wrapper for `aws_kinesis_firehose_delivery_stream`.

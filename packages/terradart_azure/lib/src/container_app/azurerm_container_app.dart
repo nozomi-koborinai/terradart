@@ -1171,17 +1171,17 @@ extension type const ContainerAppStorageType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ContainerAppStorageType.arg(TfArg<String> arg) : this._(arg);
 
-  static const azurefile = ContainerAppStorageType._(TfArgLiteral('AzureFile'));
-  static const emptydir = ContainerAppStorageType._(TfArgLiteral('EmptyDir'));
-  static const nfsazurefile = ContainerAppStorageType._(
+  static const azureFile = ContainerAppStorageType._(TfArgLiteral('AzureFile'));
+  static const emptyDir = ContainerAppStorageType._(TfArgLiteral('EmptyDir'));
+  static const nfsAzureFile = ContainerAppStorageType._(
     TfArgLiteral('NfsAzureFile'),
   );
   static const secret = ContainerAppStorageType._(TfArgLiteral('Secret'));
 
   static const List<ContainerAppStorageType> values = [
-    azurefile,
-    emptydir,
-    nfsazurefile,
+    azureFile,
+    emptyDir,
+    nfsAzureFile,
     secret,
   ];
 }

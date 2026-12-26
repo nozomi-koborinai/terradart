@@ -16,20 +16,20 @@ extension type const LocationTrackerPositionFiltering._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const LocationTrackerPositionFiltering.arg(TfArg<String> arg) : this._(arg);
 
-  static const timebased = LocationTrackerPositionFiltering._(
+  static const timeBased = LocationTrackerPositionFiltering._(
     TfArgLiteral('TimeBased'),
   );
-  static const distancebased = LocationTrackerPositionFiltering._(
+  static const distanceBased = LocationTrackerPositionFiltering._(
     TfArgLiteral('DistanceBased'),
   );
-  static const accuracybased = LocationTrackerPositionFiltering._(
+  static const accuracyBased = LocationTrackerPositionFiltering._(
     TfArgLiteral('AccuracyBased'),
   );
 
   static const List<LocationTrackerPositionFiltering> values = [
-    timebased,
-    distancebased,
-    accuracybased,
+    timeBased,
+    distanceBased,
+    accuracyBased,
   ];
 }
 

@@ -37,16 +37,16 @@ extension type const GlacierVaultEvents._(TfArg<String> _)
   const GlacierVaultEvents.arg(TfArg<String> arg) : this._(arg);
   GlacierVaultEvents.allOf(TfArg<List<String>> whole) : this._(TfArgAll(whole));
 
-  static const archiveretrievalcompleted = GlacierVaultEvents._(
+  static const archiveRetrievalCompleted = GlacierVaultEvents._(
     TfArgLiteral('ArchiveRetrievalCompleted'),
   );
-  static const inventoryretrievalcompleted = GlacierVaultEvents._(
+  static const inventoryRetrievalCompleted = GlacierVaultEvents._(
     TfArgLiteral('InventoryRetrievalCompleted'),
   );
 
   static const List<GlacierVaultEvents> values = [
-    archiveretrievalcompleted,
-    inventoryretrievalcompleted,
+    archiveRetrievalCompleted,
+    inventoryRetrievalCompleted,
   ];
 }
 

@@ -20,7 +20,7 @@ extension type const StorageAccountNetworkRulesBypass._(TfArg<String> _)
   StorageAccountNetworkRulesBypass.allOf(TfArg<List<String>> whole)
     : this._(TfArgAll(whole));
 
-  static const azureservices = StorageAccountNetworkRulesBypass._(
+  static const azureServices = StorageAccountNetworkRulesBypass._(
     TfArgLiteral('AzureServices'),
   );
   static const logging = StorageAccountNetworkRulesBypass._(
@@ -32,7 +32,7 @@ extension type const StorageAccountNetworkRulesBypass._(TfArg<String> _)
   static const none = StorageAccountNetworkRulesBypass._(TfArgLiteral('None'));
 
   static const List<StorageAccountNetworkRulesBypass> values = [
-    azureservices,
+    azureServices,
     logging,
     metrics,
     none,

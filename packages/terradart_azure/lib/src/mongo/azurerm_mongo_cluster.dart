@@ -25,16 +25,16 @@ extension type const MongoClusterAuthenticationMethods._(TfArg<String> _)
   MongoClusterAuthenticationMethods.allOf(TfArg<List<String>> whole)
     : this._(TfArgAll(whole));
 
-  static const microsoftentraid = MongoClusterAuthenticationMethods._(
+  static const microsoftEntraId = MongoClusterAuthenticationMethods._(
     TfArgLiteral('MicrosoftEntraID'),
   );
-  static const nativeauth = MongoClusterAuthenticationMethods._(
+  static const nativeAuth = MongoClusterAuthenticationMethods._(
     TfArgLiteral('NativeAuth'),
   );
 
   static const List<MongoClusterAuthenticationMethods> values = [
-    microsoftentraid,
-    nativeauth,
+    microsoftEntraId,
+    nativeAuth,
   ];
 }
 
@@ -80,17 +80,17 @@ extension type const MongoClusterCreateMode._(TfArg<String> _)
   const MongoClusterCreateMode.arg(TfArg<String> arg) : this._(arg);
 
   static const defaultCase = MongoClusterCreateMode._(TfArgLiteral('Default'));
-  static const georeplica = MongoClusterCreateMode._(
+  static const geoReplica = MongoClusterCreateMode._(
     TfArgLiteral('GeoReplica'),
   );
-  static const pointintimerestore = MongoClusterCreateMode._(
+  static const pointInTimeRestore = MongoClusterCreateMode._(
     TfArgLiteral('PointInTimeRestore'),
   );
 
   static const List<MongoClusterCreateMode> values = [
     defaultCase,
-    georeplica,
-    pointintimerestore,
+    geoReplica,
+    pointInTimeRestore,
   ];
 }
 
@@ -106,13 +106,13 @@ extension type const MongoClusterHighAvailabilityMode._(TfArg<String> _)
   static const disabled = MongoClusterHighAvailabilityMode._(
     TfArgLiteral('Disabled'),
   );
-  static const zoneredundantpreferred = MongoClusterHighAvailabilityMode._(
+  static const zoneRedundantPreferred = MongoClusterHighAvailabilityMode._(
     TfArgLiteral('ZoneRedundantPreferred'),
   );
 
   static const List<MongoClusterHighAvailabilityMode> values = [
     disabled,
-    zoneredundantpreferred,
+    zoneRedundantPreferred,
   ];
 }
 
@@ -146,16 +146,16 @@ extension type const MongoClusterStorageType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const MongoClusterStorageType.arg(TfArg<String> arg) : this._(arg);
 
-  static const premiumssd = MongoClusterStorageType._(
+  static const premiumSsd = MongoClusterStorageType._(
     TfArgLiteral('PremiumSSD'),
   );
-  static const premiumssdv2 = MongoClusterStorageType._(
+  static const premiumSsdv2 = MongoClusterStorageType._(
     TfArgLiteral('PremiumSSDv2'),
   );
 
   static const List<MongoClusterStorageType> values = [
-    premiumssd,
-    premiumssdv2,
+    premiumSsd,
+    premiumSsdv2,
   ];
 }
 

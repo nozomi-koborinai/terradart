@@ -57,10 +57,10 @@ extension type const ContainerConnectedRegistryMode._(TfArg<String> _)
   static const mirror = ContainerConnectedRegistryMode._(
     TfArgLiteral('Mirror'),
   );
-  static const readonly = ContainerConnectedRegistryMode._(
+  static const readOnly = ContainerConnectedRegistryMode._(
     TfArgLiteral('ReadOnly'),
   );
-  static const readwrite = ContainerConnectedRegistryMode._(
+  static const readWrite = ContainerConnectedRegistryMode._(
     TfArgLiteral('ReadWrite'),
   );
   static const registry = ContainerConnectedRegistryMode._(
@@ -69,8 +69,8 @@ extension type const ContainerConnectedRegistryMode._(TfArg<String> _)
 
   static const List<ContainerConnectedRegistryMode> values = [
     mirror,
-    readonly,
-    readwrite,
+    readOnly,
+    readWrite,
     registry,
   ];
 }

@@ -42,7 +42,7 @@ extension type const WindowsWebAppClientCertificateMode._(TfArg<String> _)
   static const optional = WindowsWebAppClientCertificateMode._(
     TfArgLiteral('Optional'),
   );
-  static const optionalinteractiveuser = WindowsWebAppClientCertificateMode._(
+  static const optionalInteractiveUser = WindowsWebAppClientCertificateMode._(
     TfArgLiteral('OptionalInteractiveUser'),
   );
   static const required = WindowsWebAppClientCertificateMode._(
@@ -51,7 +51,7 @@ extension type const WindowsWebAppClientCertificateMode._(TfArg<String> _)
 
   static const List<WindowsWebAppClientCertificateMode> values = [
     optional,
-    optionalinteractiveuser,
+    optionalInteractiveUser,
     required,
   ];
 }
@@ -137,7 +137,7 @@ extension type const WindowsWebAppDefaultProvider._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const WindowsWebAppDefaultProvider.arg(TfArg<String> arg) : this._(arg);
 
-  static const azureactivedirectory = WindowsWebAppDefaultProvider._(
+  static const azureActiveDirectory = WindowsWebAppDefaultProvider._(
     TfArgLiteral('AzureActiveDirectory'),
   );
   static const facebook = WindowsWebAppDefaultProvider._(
@@ -145,7 +145,7 @@ extension type const WindowsWebAppDefaultProvider._(TfArg<String> _)
   );
   static const github = WindowsWebAppDefaultProvider._(TfArgLiteral('Github'));
   static const google = WindowsWebAppDefaultProvider._(TfArgLiteral('Google'));
-  static const microsoftaccount = WindowsWebAppDefaultProvider._(
+  static const microsoftAccount = WindowsWebAppDefaultProvider._(
     TfArgLiteral('MicrosoftAccount'),
   );
   static const twitter = WindowsWebAppDefaultProvider._(
@@ -153,11 +153,11 @@ extension type const WindowsWebAppDefaultProvider._(TfArg<String> _)
   );
 
   static const List<WindowsWebAppDefaultProvider> values = [
-    azureactivedirectory,
+    azureActiveDirectory,
     facebook,
     github,
     google,
-    microsoftaccount,
+    microsoftAccount,
     twitter,
   ];
 }
@@ -172,16 +172,16 @@ extension type const WindowsWebAppUnauthenticatedClientAction._(TfArg<String> _)
   const WindowsWebAppUnauthenticatedClientAction.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const allowanonymous = WindowsWebAppUnauthenticatedClientAction._(
+  static const allowAnonymous = WindowsWebAppUnauthenticatedClientAction._(
     TfArgLiteral('AllowAnonymous'),
   );
-  static const redirecttologinpage = WindowsWebAppUnauthenticatedClientAction._(
+  static const redirectToLoginPage = WindowsWebAppUnauthenticatedClientAction._(
     TfArgLiteral('RedirectToLoginPage'),
   );
 
   static const List<WindowsWebAppUnauthenticatedClientAction> values = [
-    allowanonymous,
-    redirecttologinpage,
+    allowAnonymous,
+    redirectToLoginPage,
   ];
 }
 
@@ -803,7 +803,7 @@ extension type const WindowsWebAppForwardProxyConvention._(TfArg<String> _)
   static const custom = WindowsWebAppForwardProxyConvention._(
     TfArgLiteral('Custom'),
   );
-  static const noproxy = WindowsWebAppForwardProxyConvention._(
+  static const noProxy = WindowsWebAppForwardProxyConvention._(
     TfArgLiteral('NoProxy'),
   );
   static const standard = WindowsWebAppForwardProxyConvention._(
@@ -812,7 +812,7 @@ extension type const WindowsWebAppForwardProxyConvention._(TfArg<String> _)
 
   static const List<WindowsWebAppForwardProxyConvention> values = [
     custom,
-    noproxy,
+    noProxy,
     standard,
   ];
 }
@@ -826,10 +826,10 @@ extension type const WindowsWebAppUnauthenticatedAction._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const WindowsWebAppUnauthenticatedAction.arg(TfArg<String> arg) : this._(arg);
 
-  static const allowanonymous = WindowsWebAppUnauthenticatedAction._(
+  static const allowAnonymous = WindowsWebAppUnauthenticatedAction._(
     TfArgLiteral('AllowAnonymous'),
   );
-  static const redirecttologinpage = WindowsWebAppUnauthenticatedAction._(
+  static const redirectToLoginPage = WindowsWebAppUnauthenticatedAction._(
     TfArgLiteral('RedirectToLoginPage'),
   );
   static const return401 = WindowsWebAppUnauthenticatedAction._(
@@ -840,8 +840,8 @@ extension type const WindowsWebAppUnauthenticatedAction._(TfArg<String> _)
   );
 
   static const List<WindowsWebAppUnauthenticatedAction> values = [
-    allowanonymous,
-    redirecttologinpage,
+    allowAnonymous,
+    redirectToLoginPage,
     return401,
     return403,
   ];
@@ -1239,17 +1239,17 @@ extension type const WindowsWebAppCookieExpirationConvention._(TfArg<String> _)
   const WindowsWebAppCookieExpirationConvention.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const fixedtime = WindowsWebAppCookieExpirationConvention._(
+  static const fixedTime = WindowsWebAppCookieExpirationConvention._(
     TfArgLiteral('FixedTime'),
   );
-  static const identityproviderderived =
+  static const identityProviderDerived =
       WindowsWebAppCookieExpirationConvention._(
         TfArgLiteral('IdentityProviderDerived'),
       );
 
   static const List<WindowsWebAppCookieExpirationConvention> values = [
-    fixedtime,
-    identityproviderderived,
+    fixedTime,
+    identityProviderDerived,
   ];
 }
 
@@ -1409,28 +1409,28 @@ extension type const WindowsWebAppConnectionStringType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const WindowsWebAppConnectionStringType.arg(TfArg<String> arg) : this._(arg);
 
-  static const apihub = WindowsWebAppConnectionStringType._(
+  static const apiHub = WindowsWebAppConnectionStringType._(
     TfArgLiteral('ApiHub'),
   );
   static const custom = WindowsWebAppConnectionStringType._(
     TfArgLiteral('Custom'),
   );
-  static const docdb = WindowsWebAppConnectionStringType._(
+  static const docDb = WindowsWebAppConnectionStringType._(
     TfArgLiteral('DocDb'),
   );
-  static const eventhub = WindowsWebAppConnectionStringType._(
+  static const eventHub = WindowsWebAppConnectionStringType._(
     TfArgLiteral('EventHub'),
   );
-  static const mysql = WindowsWebAppConnectionStringType._(
+  static const mySql = WindowsWebAppConnectionStringType._(
     TfArgLiteral('MySql'),
   );
-  static const notificationhub = WindowsWebAppConnectionStringType._(
+  static const notificationHub = WindowsWebAppConnectionStringType._(
     TfArgLiteral('NotificationHub'),
   );
-  static const postgresql = WindowsWebAppConnectionStringType._(
+  static const postgreSql = WindowsWebAppConnectionStringType._(
     TfArgLiteral('PostgreSQL'),
   );
-  static const rediscache = WindowsWebAppConnectionStringType._(
+  static const redisCache = WindowsWebAppConnectionStringType._(
     TfArgLiteral('RedisCache'),
   );
   static const sqlazure = WindowsWebAppConnectionStringType._(
@@ -1439,22 +1439,22 @@ extension type const WindowsWebAppConnectionStringType._(TfArg<String> _)
   static const sqlserver = WindowsWebAppConnectionStringType._(
     TfArgLiteral('SQLServer'),
   );
-  static const servicebus = WindowsWebAppConnectionStringType._(
+  static const serviceBus = WindowsWebAppConnectionStringType._(
     TfArgLiteral('ServiceBus'),
   );
 
   static const List<WindowsWebAppConnectionStringType> values = [
-    apihub,
+    apiHub,
     custom,
-    docdb,
-    eventhub,
-    mysql,
-    notificationhub,
-    postgresql,
-    rediscache,
+    docDb,
+    eventHub,
+    mySql,
+    notificationHub,
+    postgreSql,
+    redisCache,
     sqlazure,
     sqlserver,
-    servicebus,
+    serviceBus,
   ];
 }
 
@@ -1861,16 +1861,16 @@ extension type const WindowsWebAppFtpsState._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const WindowsWebAppFtpsState.arg(TfArg<String> arg) : this._(arg);
 
-  static const allallowed = WindowsWebAppFtpsState._(
+  static const allAllowed = WindowsWebAppFtpsState._(
     TfArgLiteral('AllAllowed'),
   );
   static const disabled = WindowsWebAppFtpsState._(TfArgLiteral('Disabled'));
-  static const ftpsonly = WindowsWebAppFtpsState._(TfArgLiteral('FtpsOnly'));
+  static const ftpsOnly = WindowsWebAppFtpsState._(TfArgLiteral('FtpsOnly'));
 
   static const List<WindowsWebAppFtpsState> values = [
-    allallowed,
+    allAllowed,
     disabled,
-    ftpsonly,
+    ftpsOnly,
   ];
 }
 
@@ -1906,32 +1906,32 @@ extension type const WindowsWebAppLoadBalancingMode._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const WindowsWebAppLoadBalancingMode.arg(TfArg<String> arg) : this._(arg);
 
-  static const leastrequests = WindowsWebAppLoadBalancingMode._(
+  static const leastRequests = WindowsWebAppLoadBalancingMode._(
     TfArgLiteral('LeastRequests'),
   );
-  static const leastresponsetime = WindowsWebAppLoadBalancingMode._(
+  static const leastResponseTime = WindowsWebAppLoadBalancingMode._(
     TfArgLiteral('LeastResponseTime'),
   );
-  static const persiteroundrobin = WindowsWebAppLoadBalancingMode._(
+  static const perSiteRoundRobin = WindowsWebAppLoadBalancingMode._(
     TfArgLiteral('PerSiteRoundRobin'),
   );
-  static const requesthash = WindowsWebAppLoadBalancingMode._(
+  static const requestHash = WindowsWebAppLoadBalancingMode._(
     TfArgLiteral('RequestHash'),
   );
-  static const weightedroundrobin = WindowsWebAppLoadBalancingMode._(
+  static const weightedRoundRobin = WindowsWebAppLoadBalancingMode._(
     TfArgLiteral('WeightedRoundRobin'),
   );
-  static const weightedtotaltraffic = WindowsWebAppLoadBalancingMode._(
+  static const weightedTotalTraffic = WindowsWebAppLoadBalancingMode._(
     TfArgLiteral('WeightedTotalTraffic'),
   );
 
   static const List<WindowsWebAppLoadBalancingMode> values = [
-    leastrequests,
-    leastresponsetime,
-    persiteroundrobin,
-    requesthash,
-    weightedroundrobin,
-    weightedtotaltraffic,
+    leastRequests,
+    leastResponseTime,
+    perSiteRoundRobin,
+    requestHash,
+    weightedRoundRobin,
+    weightedTotalTraffic,
   ];
 }
 
@@ -2390,15 +2390,15 @@ extension type const WindowsWebAppActionType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const WindowsWebAppActionType.arg(TfArg<String> arg) : this._(arg);
 
-  static const customaction = WindowsWebAppActionType._(
+  static const customAction = WindowsWebAppActionType._(
     TfArgLiteral('CustomAction'),
   );
-  static const logevent = WindowsWebAppActionType._(TfArgLiteral('LogEvent'));
+  static const logEvent = WindowsWebAppActionType._(TfArgLiteral('LogEvent'));
   static const recycle = WindowsWebAppActionType._(TfArgLiteral('Recycle'));
 
   static const List<WindowsWebAppActionType> values = [
-    customaction,
-    logevent,
+    customAction,
+    logEvent,
     recycle,
   ];
 }
@@ -2822,11 +2822,11 @@ extension type const WindowsWebAppStorageAccountType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const WindowsWebAppStorageAccountType.arg(TfArg<String> arg) : this._(arg);
 
-  static const azurefiles = WindowsWebAppStorageAccountType._(
+  static const azureFiles = WindowsWebAppStorageAccountType._(
     TfArgLiteral('AzureFiles'),
   );
 
-  static const List<WindowsWebAppStorageAccountType> values = [azurefiles];
+  static const List<WindowsWebAppStorageAccountType> values = [azureFiles];
 }
 
 /// Factory wrapper for `azurerm_windows_web_app`.

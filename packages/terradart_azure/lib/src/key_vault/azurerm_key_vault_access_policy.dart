@@ -48,22 +48,22 @@ extension type const KeyVaultAccessPolicyCertificatePermissions._(
   static const restore = KeyVaultAccessPolicyCertificatePermissions._(
     TfArgLiteral('Restore'),
   );
-  static const managecontacts = KeyVaultAccessPolicyCertificatePermissions._(
+  static const manageContacts = KeyVaultAccessPolicyCertificatePermissions._(
     TfArgLiteral('ManageContacts'),
   );
-  static const manageissuers = KeyVaultAccessPolicyCertificatePermissions._(
+  static const manageIssuers = KeyVaultAccessPolicyCertificatePermissions._(
     TfArgLiteral('ManageIssuers'),
   );
-  static const getissuers = KeyVaultAccessPolicyCertificatePermissions._(
+  static const getIssuers = KeyVaultAccessPolicyCertificatePermissions._(
     TfArgLiteral('GetIssuers'),
   );
-  static const listissuers = KeyVaultAccessPolicyCertificatePermissions._(
+  static const listIssuers = KeyVaultAccessPolicyCertificatePermissions._(
     TfArgLiteral('ListIssuers'),
   );
-  static const setissuers = KeyVaultAccessPolicyCertificatePermissions._(
+  static const setIssuers = KeyVaultAccessPolicyCertificatePermissions._(
     TfArgLiteral('SetIssuers'),
   );
-  static const deleteissuers = KeyVaultAccessPolicyCertificatePermissions._(
+  static const deleteIssuers = KeyVaultAccessPolicyCertificatePermissions._(
     TfArgLiteral('DeleteIssuers'),
   );
   static const purge = KeyVaultAccessPolicyCertificatePermissions._(
@@ -80,12 +80,12 @@ extension type const KeyVaultAccessPolicyCertificatePermissions._(
     recover,
     backup,
     restore,
-    managecontacts,
-    manageissuers,
-    getissuers,
-    listissuers,
-    setissuers,
-    deleteissuers,
+    manageContacts,
+    manageIssuers,
+    getIssuers,
+    listIssuers,
+    setIssuers,
+    deleteIssuers,
     purge,
   ];
 }
@@ -132,10 +132,10 @@ extension type const KeyVaultAccessPolicyKeyPermissions._(TfArg<String> _)
   static const encrypt = KeyVaultAccessPolicyKeyPermissions._(
     TfArgLiteral('Encrypt'),
   );
-  static const unwrapkey = KeyVaultAccessPolicyKeyPermissions._(
+  static const unwrapKey = KeyVaultAccessPolicyKeyPermissions._(
     TfArgLiteral('UnwrapKey'),
   );
-  static const wrapkey = KeyVaultAccessPolicyKeyPermissions._(
+  static const wrapKey = KeyVaultAccessPolicyKeyPermissions._(
     TfArgLiteral('WrapKey'),
   );
   static const verify = KeyVaultAccessPolicyKeyPermissions._(
@@ -153,10 +153,10 @@ extension type const KeyVaultAccessPolicyKeyPermissions._(TfArg<String> _)
   static const rotate = KeyVaultAccessPolicyKeyPermissions._(
     TfArgLiteral('Rotate'),
   );
-  static const getrotationpolicy = KeyVaultAccessPolicyKeyPermissions._(
+  static const getRotationPolicy = KeyVaultAccessPolicyKeyPermissions._(
     TfArgLiteral('GetRotationPolicy'),
   );
-  static const setrotationpolicy = KeyVaultAccessPolicyKeyPermissions._(
+  static const setRotationPolicy = KeyVaultAccessPolicyKeyPermissions._(
     TfArgLiteral('SetRotationPolicy'),
   );
 
@@ -172,15 +172,15 @@ extension type const KeyVaultAccessPolicyKeyPermissions._(TfArg<String> _)
     restore,
     decrypt,
     encrypt,
-    unwrapkey,
-    wrapkey,
+    unwrapKey,
+    wrapKey,
     verify,
     sign,
     purge,
     release,
     rotate,
-    getrotationpolicy,
-    setrotationpolicy,
+    getRotationPolicy,
+    setRotationPolicy,
   ];
 }
 
@@ -251,19 +251,19 @@ extension type const KeyVaultAccessPolicyStoragePermissions._(TfArg<String> _)
   static const delete = KeyVaultAccessPolicyStoragePermissions._(
     TfArgLiteral('Delete'),
   );
-  static const deletesas = KeyVaultAccessPolicyStoragePermissions._(
+  static const deleteSas = KeyVaultAccessPolicyStoragePermissions._(
     TfArgLiteral('DeleteSAS'),
   );
   static const get = KeyVaultAccessPolicyStoragePermissions._(
     TfArgLiteral('Get'),
   );
-  static const getsas = KeyVaultAccessPolicyStoragePermissions._(
+  static const getSas = KeyVaultAccessPolicyStoragePermissions._(
     TfArgLiteral('GetSAS'),
   );
   static const list = KeyVaultAccessPolicyStoragePermissions._(
     TfArgLiteral('List'),
   );
-  static const listsas = KeyVaultAccessPolicyStoragePermissions._(
+  static const listSas = KeyVaultAccessPolicyStoragePermissions._(
     TfArgLiteral('ListSAS'),
   );
   static const purge = KeyVaultAccessPolicyStoragePermissions._(
@@ -272,7 +272,7 @@ extension type const KeyVaultAccessPolicyStoragePermissions._(TfArg<String> _)
   static const recover = KeyVaultAccessPolicyStoragePermissions._(
     TfArgLiteral('Recover'),
   );
-  static const regeneratekey = KeyVaultAccessPolicyStoragePermissions._(
+  static const regenerateKey = KeyVaultAccessPolicyStoragePermissions._(
     TfArgLiteral('RegenerateKey'),
   );
   static const restore = KeyVaultAccessPolicyStoragePermissions._(
@@ -281,7 +281,7 @@ extension type const KeyVaultAccessPolicyStoragePermissions._(TfArg<String> _)
   static const set = KeyVaultAccessPolicyStoragePermissions._(
     TfArgLiteral('Set'),
   );
-  static const setsas = KeyVaultAccessPolicyStoragePermissions._(
+  static const setSas = KeyVaultAccessPolicyStoragePermissions._(
     TfArgLiteral('SetSAS'),
   );
   static const update = KeyVaultAccessPolicyStoragePermissions._(
@@ -291,17 +291,17 @@ extension type const KeyVaultAccessPolicyStoragePermissions._(TfArg<String> _)
   static const List<KeyVaultAccessPolicyStoragePermissions> values = [
     backup,
     delete,
-    deletesas,
+    deleteSas,
     get,
-    getsas,
+    getSas,
     list,
-    listsas,
+    listSas,
     purge,
     recover,
-    regeneratekey,
+    regenerateKey,
     restore,
     set,
-    setsas,
+    setSas,
     update,
   ];
 }

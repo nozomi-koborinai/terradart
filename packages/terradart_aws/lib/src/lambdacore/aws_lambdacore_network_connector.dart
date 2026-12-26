@@ -75,17 +75,17 @@ extension type const LambdacoreNetworkConnectorAssociatedComputeResourceTypes._(
     TfArg<List<String>> whole,
   ) : this._(TfArgAll(whole));
 
-  static const microvm =
+  static const microVm =
       LambdacoreNetworkConnectorAssociatedComputeResourceTypes._(
         TfArgLiteral('MicroVm'),
       );
-  static const webfunction =
+  static const webFunction =
       LambdacoreNetworkConnectorAssociatedComputeResourceTypes._(
         TfArgLiteral('WebFunction'),
       );
 
   static const List<LambdacoreNetworkConnectorAssociatedComputeResourceTypes>
-  values = [microvm, webfunction];
+  values = [microVm, webFunction];
 }
 
 /// `network_protocol` — derived from the provider schema description.
@@ -103,13 +103,13 @@ extension type const LambdacoreNetworkConnectorNetworkProtocol._(
   static const ipv4 = LambdacoreNetworkConnectorNetworkProtocol._(
     TfArgLiteral('IPv4'),
   );
-  static const dualstack = LambdacoreNetworkConnectorNetworkProtocol._(
+  static const dualStack = LambdacoreNetworkConnectorNetworkProtocol._(
     TfArgLiteral('DualStack'),
   );
 
   static const List<LambdacoreNetworkConnectorNetworkProtocol> values = [
     ipv4,
-    dualstack,
+    dualStack,
   ];
 }
 

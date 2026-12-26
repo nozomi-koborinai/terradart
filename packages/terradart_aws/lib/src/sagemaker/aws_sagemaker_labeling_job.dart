@@ -206,17 +206,17 @@ extension type const SagemakerLabelingJobContentClassifiers._(TfArg<String> _)
   SagemakerLabelingJobContentClassifiers.allOf(TfArg<List<String>> whole)
     : this._(TfArgAll(whole));
 
-  static const freeofpersonallyidentifiableinformation =
+  static const freeOfPersonallyIdentifiableInformation =
       SagemakerLabelingJobContentClassifiers._(
         TfArgLiteral('FreeOfPersonallyIdentifiableInformation'),
       );
-  static const freeofadultcontent = SagemakerLabelingJobContentClassifiers._(
+  static const freeOfAdultContent = SagemakerLabelingJobContentClassifiers._(
     TfArgLiteral('FreeOfAdultContent'),
   );
 
   static const List<SagemakerLabelingJobContentClassifiers> values = [
-    freeofpersonallyidentifiableinformation,
-    freeofadultcontent,
+    freeOfPersonallyIdentifiableInformation,
+    freeOfAdultContent,
   ];
 }
 

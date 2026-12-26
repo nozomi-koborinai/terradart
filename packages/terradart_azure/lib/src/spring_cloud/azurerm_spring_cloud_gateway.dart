@@ -30,11 +30,11 @@ extension type const SpringCloudGatewayApplicationPerformanceMonitoringTypes._(
     TfArg<List<String>> whole,
   ) : this._(TfArgAll(whole));
 
-  static const appdynamics =
+  static const appDynamics =
       SpringCloudGatewayApplicationPerformanceMonitoringTypes._(
         TfArgLiteral('AppDynamics'),
       );
-  static const applicationinsights =
+  static const applicationInsights =
       SpringCloudGatewayApplicationPerformanceMonitoringTypes._(
         TfArgLiteral('ApplicationInsights'),
       );
@@ -42,17 +42,17 @@ extension type const SpringCloudGatewayApplicationPerformanceMonitoringTypes._(
       SpringCloudGatewayApplicationPerformanceMonitoringTypes._(
         TfArgLiteral('Dynatrace'),
       );
-  static const elasticapm =
+  static const elasticApm =
       SpringCloudGatewayApplicationPerformanceMonitoringTypes._(
         TfArgLiteral('ElasticAPM'),
       );
-  static const newrelic =
+  static const newRelic =
       SpringCloudGatewayApplicationPerformanceMonitoringTypes._(
         TfArgLiteral('NewRelic'),
       );
 
   static const List<SpringCloudGatewayApplicationPerformanceMonitoringTypes>
-  values = [appdynamics, applicationinsights, dynatrace, elasticapm, newrelic];
+  values = [appDynamics, applicationInsights, dynatrace, elasticApm, newRelic];
 }
 
 /// Spring Cloud Gateway enum for `name`.

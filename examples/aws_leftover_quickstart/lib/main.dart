@@ -131,7 +131,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       AwsAcmpcaPermission(
         'acmpca_permission',
-        actions: [.issuecertificate],
+        actions: .literal([.issueCertificate]),
         certificateAuthorityArn: .literal(arn),
         principal: .acmAmazonawsCom,
       ),
@@ -570,8 +570,8 @@ final class AwsLeftoverStack extends Stack {
       AwsApigatewayv2VpcLink(
         'apigatewayv2_vpc_link',
         name: .literal(leftover),
-        securityGroupIds: [.literal(leftover)],
-        subnetIds: [.literal(leftover)],
+        securityGroupIds: .literal([.literal(leftover)]),
+        subnetIds: .literal([.literal(leftover)]),
       ),
     );
 
@@ -736,7 +736,7 @@ final class AwsLeftoverStack extends Stack {
         'appfabric_ingestion',
         app: .literal(leftover),
         appBundleArn: .literal(arn),
-        ingestionType: .auditlog,
+        ingestionType: .auditLog,
         tenantId: .literal(leftover),
       ),
     );
@@ -984,8 +984,8 @@ final class AwsLeftoverStack extends Stack {
     add(
       AwsApprunnerVpcConnector(
         'apprunner_vpc_connector',
-        securityGroups: [.literal(leftover)],
-        subnets: [.literal(leftover)],
+        securityGroups: .literal([.literal(leftover)]),
+        subnets: .literal([.literal(leftover)]),
         vpcConnectorName: .literal(leftover),
       ),
     );
@@ -1170,7 +1170,7 @@ final class AwsLeftoverStack extends Stack {
         'arcregionswitch_plan',
         executionRole: .literal(arn),
         name: .literal(leftover),
-        recoveryApproach: .activeactive,
+        recoveryApproach: .activeActive,
         regions: .literal([leftover, 'leftover1']),
       ),
     );
@@ -1334,7 +1334,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       AwsAutoscalingNotification(
         'autoscaling_notification',
-        groupNames: [.literal(leftover)],
+        groupNames: .literal([.literal(leftover)]),
         notifications: .literal([leftover]),
         topicArn: .literal(arn),
       ),
@@ -1375,7 +1375,7 @@ final class AwsLeftoverStack extends Stack {
             maxCapacity: .literal(200),
             minCapacity: .literal(200),
             resourceId: .literal(leftover),
-            scalableDimension: .autoscalingAutoscalinggroupDesiredcapacity,
+            scalableDimension: .autoscalingAutoScalingGroupDesiredCapacity,
             serviceNamespace: .autoscaling,
             targetTrackingConfiguration: [.new(targetValue: .literal(200))],
           ),
@@ -1449,7 +1449,7 @@ final class AwsLeftoverStack extends Stack {
           BackupRestoreTestingPlanRecoveryPointSelection(
             algorithm: .latestWithinWindow,
             includeVaults: .literal(['*']),
-            recoveryPointTypes: [.continuous],
+            recoveryPointTypes: .literal([.continuous]),
           ),
         ],
       ),
@@ -1487,7 +1487,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       AwsBackupVaultNotifications(
         'backup_vault_notifications',
-        backupVaultEvents: [.backupJobStarted],
+        backupVaultEvents: .literal([.backupJobStarted]),
         backupVaultName: .literal(leftover),
         snsTopicArn: .literal(arn),
       ),
@@ -1915,7 +1915,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       AwsBedrockagentcoreOauth2CredentialProvider(
         'bedrockagentcore_oauth2_credential_provider',
-        credentialProviderVendor: .googleoauth2,
+        credentialProviderVendor: .googleOauth2,
         name: .literal(leftover),
         oauth2ProviderConfig: [
           BedrockagentcoreOauth2CredentialProviderOauth2ProviderConfig(
@@ -1937,7 +1937,7 @@ final class AwsLeftoverStack extends Stack {
           BedrockagentcoreOnlineEvaluationConfigDataSourceConfig(
             cloudwatchLogs: [
               .new(
-                logGroupNames: [.literal(leftover)],
+                logGroupNames: .literal([.literal(leftover)]),
                 serviceNames: .literal([leftover]),
               ),
             ],
@@ -1996,7 +1996,7 @@ final class AwsLeftoverStack extends Stack {
         'bedrockagentcore_token_vault_cmk',
         kmsConfiguration: [
           BedrockagentcoreTokenVaultCmkKmsConfiguration(
-            keyType: .customermanagedkey,
+            keyType: .customerManagedKey,
           ),
         ],
       ),
@@ -2065,7 +2065,7 @@ final class AwsLeftoverStack extends Stack {
       AwsCeAnomalySubscription(
         'ce_anomaly_subscription',
         frequency: .daily,
-        monitorArnList: [.literal(arn)],
+        monitorArnList: .literal([.literal(arn)]),
         name: .literal(leftover),
         subscriber: [
           CeAnomalySubscriptionSubscriber(
@@ -2188,7 +2188,7 @@ final class AwsLeftoverStack extends Stack {
         resourceAccessRoleArn: .literal(arn),
         elements: [
           ChimesdkmediapipelinesMediaInsightsPipelineConfigurationElements(
-            type: .amazontranscribecallanalyticsprocessor,
+            type: .amazonTranscribeCallAnalyticsProcessor,
           ),
         ],
       ),
@@ -2218,7 +2218,7 @@ final class AwsLeftoverStack extends Stack {
       AwsChimesdkvoiceSipRule(
         'chimesdkvoice_sip_rule',
         name: .literal(leftover),
-        triggerType: .tophonenumber,
+        triggerType: .toPhoneNumber,
         triggerValue: .literal(leftover),
         targetApplications: [
           ChimesdkvoiceSipRuleTargetApplications(
@@ -2445,7 +2445,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       AwsCloudfrontKeyGroup(
         'cloudfront_key_group',
-        items: [.literal(leftover)],
+        items: .literal([.literal(leftover)]),
         name: .literal(leftover),
       ),
     );
@@ -2484,7 +2484,7 @@ final class AwsLeftoverStack extends Stack {
             targetOriginId: .literal(leftover),
             viewerProtocolPolicy: .allowAll,
             allowedMethods: [
-              .new(cachedMethods: [.get], items: .literal(['GET'])),
+              .new(cachedMethods: .literal([.get]), items: .literal(['GET'])),
             ],
           ),
         ],
@@ -2631,7 +2631,7 @@ final class AwsLeftoverStack extends Stack {
       AwsCloudhsmV2Cluster(
         'cloudhsm_v2_cluster',
         hsmType: .hsm1Medium,
-        subnetIds: [.literal(leftover)],
+        subnetIds: .literal([.literal(leftover)]),
       ),
     );
 
@@ -2808,7 +2808,7 @@ final class AwsLeftoverStack extends Stack {
       AwsCloudwatchLogAnomalyDetector(
         'cloudwatch_log_anomaly_detector',
         enabled: .literal(true),
-        logGroupArnList: [.literal(leftover)],
+        logGroupArnList: .literal([.literal(leftover)]),
       ),
     );
 
@@ -3057,7 +3057,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       AwsCloudwatchomniDomain(
         'cloudwatchomni_domain',
-        identityProviders: [.iam],
+        identityProviders: .literal([.iam]),
         name: .literal(leftover),
       ),
     );
@@ -3081,7 +3081,7 @@ final class AwsLeftoverStack extends Stack {
       AwsCloudwatchomniOrganizationDomain(
         'cloudwatchomni_organization_domain',
         domainAccessRoleArn: .literal(arn),
-        identityProviders: [.iam],
+        identityProviders: .literal([.iam]),
         name: .literal(leftover),
       ),
     );
@@ -3246,7 +3246,7 @@ final class AwsLeftoverStack extends Stack {
         trigger: [
           CodecommitTrigger(
             destinationArn: .literal(arn),
-            events: [.all],
+            events: .literal([.all]),
             name: .literal(leftover),
           ),
         ],
@@ -3450,7 +3450,7 @@ final class AwsLeftoverStack extends Stack {
         userPoolId: .literal(leftover),
         logConfigurations: [
           CognitoLogDeliveryConfigurationLogConfigurations(
-            eventSource: .usernotification,
+            eventSource: .userNotification,
             logLevel: .error,
           ),
         ],
@@ -3598,7 +3598,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       AwsComputeoptimizerRecommendationPreferences(
         'computeoptimizer_recommendation_preferences',
-        resourceType: .autoscalinggroup,
+        resourceType: .autoScalingGroup,
         enhancedInfrastructureMetrics: .active,
         scope: [
           ComputeoptimizerRecommendationPreferencesScope(
@@ -3696,7 +3696,7 @@ final class AwsLeftoverStack extends Stack {
         name: .literal(leftover),
         policyRuntime: .literal(leftover),
         policyText: .literal(leftover),
-        triggerTypes: [.configurationitemchangenotification],
+        triggerTypes: .literal([.configurationItemChangeNotification]),
       ),
     );
 
@@ -3705,7 +3705,7 @@ final class AwsLeftoverStack extends Stack {
         'config_organization_custom_rule',
         lambdaFunctionArn: .literal(arn),
         name: .literal(leftover),
-        triggerTypes: [.configurationitemchangenotification],
+        triggerTypes: .literal([.configurationItemChangeNotification]),
       ),
     );
 
@@ -3866,7 +3866,7 @@ final class AwsLeftoverStack extends Stack {
         instanceId: .literal('i-0123456789abcdef0'),
         name: .literal(leftover),
         routingProfileId: .literal(leftover),
-        securityProfileIds: [.literal(leftover)],
+        securityProfileIds: .literal([.literal(leftover)]),
         phoneConfig: ConnectUserPhoneConfig(phoneType: .softPhone),
       ),
     );
@@ -3958,9 +3958,9 @@ final class AwsLeftoverStack extends Stack {
     add(
       AwsCurReportDefinition(
         'cur_report_definition',
-        additionalSchemaElements: [.resources],
+        additionalSchemaElements: .literal([.resources]),
         compression: .zip,
-        format: .textorcsv,
+        format: .textOrcsv,
         reportName: .literal(leftover),
         s3Bucket: .literal(leftover),
         s3Prefix: .literal(leftover),
@@ -4052,7 +4052,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       AwsDatasyncLocationAzureBlob(
         'datasync_location_azure_blob',
-        agentArns: [.literal(arn)],
+        agentArns: .literal([.literal(arn)]),
         authenticationType: .sas,
         containerUrl: .literal('https://example.com'),
       ),
@@ -4063,7 +4063,7 @@ final class AwsLeftoverStack extends Stack {
         'datasync_location_efs',
         efsFileSystemArn: .literal(arn),
         ec2Config: DatasyncLocationEfsEc2Config(
-          securityGroupArns: [.literal(arn)],
+          securityGroupArns: .literal([.literal(arn)]),
           subnetArn: .literal(arn),
         ),
       ),
@@ -4073,14 +4073,14 @@ final class AwsLeftoverStack extends Stack {
       AwsDatasyncLocationFsxLustreFileSystem(
         'datasync_location_fsx_lustre_file_system',
         fsxFilesystemArn: .literal(arn),
-        securityGroupArns: [.literal(arn)],
+        securityGroupArns: .literal([.literal(arn)]),
       ),
     );
 
     add(
       AwsDatasyncLocationFsxOntapFileSystem(
         'datasync_location_fsx_ontap_file_system',
-        securityGroupArns: [.literal(arn)],
+        securityGroupArns: .literal([.literal(arn)]),
         storageVirtualMachineArn: .literal(arn),
         protocol: .nfs(.new(mountOptions: .new(version: .nfs3))),
       ),
@@ -4090,7 +4090,7 @@ final class AwsLeftoverStack extends Stack {
       AwsDatasyncLocationFsxOpenzfsFileSystem(
         'datasync_location_fsx_openzfs_file_system',
         fsxFilesystemArn: .literal(arn),
-        securityGroupArns: [.literal(arn)],
+        securityGroupArns: .literal([.literal(arn)]),
         protocol: DatasyncLocationFsxOpenzfsFileSystemProtocol(
           nfs: .new(mountOptions: .new(version: .automatic)),
         ),
@@ -4102,7 +4102,7 @@ final class AwsLeftoverStack extends Stack {
         'datasync_location_fsx_windows_file_system',
         fsxFilesystemArn: .literal(arn),
         password: leftoverSecret,
-        securityGroupArns: [.literal(arn)],
+        securityGroupArns: .literal([.literal(arn)]),
         user: .literal(leftover),
       ),
     );
@@ -4110,7 +4110,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       AwsDatasyncLocationHdfs(
         'datasync_location_hdfs',
-        agentArns: [.literal(arn)],
+        agentArns: .literal([.literal(arn)]),
         nameNode: [
           DatasyncLocationHdfsNameNode(
             hostname: .literal(leftover),
@@ -4126,7 +4126,7 @@ final class AwsLeftoverStack extends Stack {
         serverHostname: .literal(leftover),
         subdirectory: .literal(leftover),
         onPremConfig: DatasyncLocationNfsOnPremConfig(
-          agentArns: [.literal(arn)],
+          agentArns: .literal([.literal(arn)]),
         ),
       ),
     );
@@ -4151,7 +4151,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       AwsDatasyncLocationSmb(
         'datasync_location_smb',
-        agentArns: [.literal(arn)],
+        agentArns: .literal([.literal(arn)]),
         password: leftoverSecret,
         serverHostname: .literal(leftover),
         subdirectory: .literal(leftover),
@@ -4295,7 +4295,7 @@ final class AwsLeftoverStack extends Stack {
       AwsDaxSubnetGroup(
         'dax_subnet_group',
         name: .literal(leftover),
-        subnetIds: [.literal(leftover)],
+        subnetIds: .literal([.literal(leftover)]),
       ),
     );
 
@@ -4345,7 +4345,7 @@ final class AwsLeftoverStack extends Stack {
         engineFamily: .mysql,
         name: .literal(leftover),
         roleArn: .literal(arn),
-        vpcSubnetIds: [.literal(leftover)],
+        vpcSubnetIds: .literal([.literal(leftover)]),
       ),
     );
 
@@ -4361,7 +4361,7 @@ final class AwsLeftoverStack extends Stack {
         'db_proxy_endpoint',
         dbProxyEndpointName: .literal(leftover),
         dbProxyName: .literal(leftover),
-        vpcSubnetIds: [.literal(leftover)],
+        vpcSubnetIds: .literal([.literal(leftover)]),
       ),
     );
 
@@ -4390,7 +4390,12 @@ final class AwsLeftoverStack extends Stack {
       ),
     );
 
-    add(AwsDbSubnetGroup('db_subnet_group', subnetIds: [.literal(leftover)]));
+    add(
+      AwsDbSubnetGroup(
+        'db_subnet_group',
+        subnetIds: .literal([.literal(leftover)]),
+      ),
+    );
 
     add(
       AwsDefaultNetworkAcl(
@@ -4640,7 +4645,7 @@ final class AwsLeftoverStack extends Stack {
         directoryId: .literal('d-1234567890'),
         regionName: .literal('us-east-1'),
         vpcSettings: DirectoryServiceRegionVpcSettings(
-          subnetIds: [.literal(leftover)],
+          subnetIds: .literal([.literal(leftover)]),
           vpcId: .literal('vpc-0123456789abcdef0'),
         ),
       ),
@@ -4782,7 +4787,7 @@ final class AwsLeftoverStack extends Stack {
         'dms_replication_subnet_group',
         replicationSubnetGroupDescription: .literal(leftover),
         replicationSubnetGroupId: .literal(leftover),
-        subnetIds: [.literal(leftover), .literal('leftover1')],
+        subnetIds: .literal([.literal(leftover), .literal('leftover1')]),
       ),
     );
 
@@ -4851,7 +4856,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       AwsDocdbSubnetGroup(
         'docdb_subnet_group',
-        subnetIds: [.literal(leftover)],
+        subnetIds: .literal([.literal(leftover)]),
       ),
     );
 
@@ -4877,7 +4882,7 @@ final class AwsLeftoverStack extends Stack {
         defaultLargeStagingDiskType: .gp2,
         ebsEncryption: .defaultCase,
         replicationServerInstanceType: .literal(leftover),
-        replicationServersSecurityGroupsIds: [.literal(leftover)],
+        replicationServersSecurityGroupsIds: .literal([.literal(leftover)]),
         stagingAreaSubnetId: .literal(leftover),
         stagingAreaTags: .literal({'k': leftover}),
         useDedicatedReplicationServer: .literal(true),
@@ -4889,7 +4894,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       AwsDsqlClusterPeering(
         'dsql_cluster_peering',
-        clusters: [.literal(leftover)],
+        clusters: .literal([.literal(leftover)]),
         identifier: .literal(leftover),
         witnessRegion: .literal('us-east-1'),
       ),
@@ -5681,7 +5686,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       AwsEc2TransitGatewayVpcAttachment(
         'ec2_transit_gateway_vpc_attachment',
-        subnetIds: [.literal(leftover)],
+        subnetIds: .literal([.literal(leftover)]),
         transitGatewayId: .literal(leftover),
         vpcId: .literal('vpc-0123456789abcdef0'),
       ),
@@ -5731,7 +5736,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       AwsEcrRepositoryCreationTemplate(
         'ecr_repository_creation_template',
-        appliedFor: [.replication],
+        appliedFor: .literal([.replication]),
         prefix: .literal(leftover),
       ),
     );
@@ -5781,7 +5786,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       AwsEcsDaemon(
         'ecs_daemon',
-        capacityProviderArns: [.literal(arn)],
+        capacityProviderArns: .literal([.literal(arn)]),
         daemonTaskDefinitionArn: .literal(arn),
         name: .literal(leftover),
       ),
@@ -5935,7 +5940,9 @@ final class AwsLeftoverStack extends Stack {
         'eks_cluster',
         name: .literal(leftover),
         roleArn: .literal(arn),
-        vpcConfig: EksClusterVpcConfig(subnetIds: [.literal(leftover)]),
+        vpcConfig: EksClusterVpcConfig(
+          subnetIds: .literal([.literal(leftover)]),
+        ),
       ),
     );
 
@@ -5966,7 +5973,7 @@ final class AwsLeftoverStack extends Stack {
         'eks_node_group',
         clusterName: .literal(leftover),
         nodeRoleArn: .literal(arn),
-        subnetIds: [.literal(leftover)],
+        subnetIds: .literal([.literal(leftover)]),
         scalingConfig: EksNodeGroupScalingConfig(
           desiredSize: .literal(200),
           maxSize: .literal(200),
@@ -6069,7 +6076,7 @@ final class AwsLeftoverStack extends Stack {
       AwsElasticacheSubnetGroup(
         'elasticache_subnet_group',
         name: .literal(leftover),
-        subnetIds: [.literal(leftover)],
+        subnetIds: .literal([.literal(leftover)]),
       ),
     );
 
@@ -6126,7 +6133,7 @@ final class AwsLeftoverStack extends Stack {
         'elasticsearch_vpc_endpoint',
         domainArn: .literal(arn),
         vpcOptions: ElasticsearchVpcEndpointVpcOptions(
-          subnetIds: [.literal(leftover)],
+          subnetIds: .literal([.literal(leftover)]),
         ),
       ),
     );
@@ -6201,7 +6208,7 @@ final class AwsLeftoverStack extends Stack {
           EmrManagedScalingPolicyComputeLimits(
             maximumCapacityUnits: .literal(200),
             minimumCapacityUnits: .literal(200),
-            unitType: .instancefleetunits,
+            unitType: .instanceFleetUnits,
           ),
         ],
       ),
@@ -6222,7 +6229,7 @@ final class AwsLeftoverStack extends Stack {
         engineSecurityGroupId: .literal(leftover),
         name: .literal(leftover),
         serviceRole: .literal(arn),
-        subnetIds: [.literal(leftover)],
+        subnetIds: .literal([.literal(leftover)]),
         vpcId: .literal('vpc-0123456789abcdef0'),
         workspaceSecurityGroupId: .literal(leftover),
       ),
@@ -6327,8 +6334,8 @@ final class AwsLeftoverStack extends Stack {
         type: .hdb,
         vpcConfiguration: FinspaceKxClusterVpcConfiguration(
           ipAddressType: .ipV4,
-          securityGroupIds: [.literal(leftover)],
-          subnetIds: [.literal(leftover)],
+          securityGroupIds: .literal([.literal(leftover)]),
+          subnetIds: .literal([.literal(leftover)]),
           vpcId: .literal('vpc-0123456789abcdef0'),
         ),
       ),
@@ -6454,14 +6461,14 @@ final class AwsLeftoverStack extends Stack {
         fileCacheType: .lustre,
         fileCacheTypeVersion: .literal('2.12'),
         storageCapacity: .literal(200),
-        subnetIds: [.literal(leftover)],
+        subnetIds: .literal([.literal(leftover)]),
       ),
     );
 
     add(
       AwsFsxLustreFileSystem(
         'fsx_lustre_file_system',
-        subnetIds: [.literal(leftover)],
+        subnetIds: .literal([.literal(leftover)]),
       ),
     );
 
@@ -6471,7 +6478,7 @@ final class AwsLeftoverStack extends Stack {
         deploymentType: .multiAz1,
         preferredSubnetId: .literal(leftover),
         storageCapacity: .literal(1024),
-        subnetIds: [.literal(leftover)],
+        subnetIds: .literal([.literal(leftover)]),
         throughputCapacity: .throughputCapacity(.literal(128)),
       ),
     );
@@ -6497,7 +6504,7 @@ final class AwsLeftoverStack extends Stack {
       AwsFsxOpenzfsFileSystem(
         'fsx_openzfs_file_system',
         deploymentType: .singleAz1,
-        subnetIds: [.literal(leftover)],
+        subnetIds: .literal([.literal(leftover)]),
         throughputCapacity: .literal(200),
       ),
     );
@@ -6535,7 +6542,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       AwsFsxWindowsFileSystem(
         'fsx_windows_file_system',
-        subnetIds: [.literal(leftover)],
+        subnetIds: .literal([.literal(leftover)]),
         throughputCapacity: .literal(8),
       ),
     );
@@ -6647,7 +6654,7 @@ final class AwsLeftoverStack extends Stack {
         destinationConfiguration: [
           GlobalacceleratorCustomRoutingEndpointGroupDestinationConfiguration(
             fromPort: .literal(200),
-            protocols: [.tcp],
+            protocols: .literal([.tcp]),
             toPort: .literal(200),
           ),
         ],
@@ -6737,7 +6744,7 @@ final class AwsLeftoverStack extends Stack {
         catalogTarget: [
           GlueCrawlerCatalogTarget(
             databaseName: .literal(leftover),
-            tables: [.literal(leftover)],
+            tables: .literal([.literal(leftover)]),
           ),
         ],
         deltaTarget: [
@@ -6923,7 +6930,7 @@ final class AwsLeftoverStack extends Stack {
       AwsGrafanaWorkspace(
         'grafana_workspace',
         accountAccessType: .currentAccount,
-        authenticationProviders: [.awsSso],
+        authenticationProviders: .literal([.awsSso]),
         permissionType: .customerManaged,
       ),
     );
@@ -7106,7 +7113,7 @@ final class AwsLeftoverStack extends Stack {
       AwsIamGroupPoliciesExclusive(
         'iam_group_policies_exclusive',
         groupName: .literal(leftover),
-        policyNames: [.literal(leftover)],
+        policyNames: .literal([.literal(leftover)]),
       ),
     );
 
@@ -7130,7 +7137,7 @@ final class AwsLeftoverStack extends Stack {
       AwsIamGroupPolicyAttachmentsExclusive(
         'iam_group_policy_attachments_exclusive',
         groupName: .literal(leftover),
-        policyArns: [.literal(arn)],
+        policyArns: .literal([.literal(arn)]),
       ),
     );
 
@@ -7147,7 +7154,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       AwsIamOrganizationsFeatures(
         'iam_organizations_features',
-        enabledFeatures: [.rootcredentialsmanagement],
+        enabledFeatures: .literal([.rootCredentialsManagement]),
       ),
     );
 
@@ -7165,7 +7172,7 @@ final class AwsLeftoverStack extends Stack {
         name: .literal(leftover),
         policyArn: .literal(arn),
         groups: .literal([leftover]),
-        roles: [.literal(leftover)],
+        roles: .literal([.literal(leftover)]),
         users: .literal([leftover]),
       ),
     );
@@ -7173,7 +7180,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       AwsIamRolePoliciesExclusive(
         'iam_role_policies_exclusive',
-        policyNames: [.literal(leftover)],
+        policyNames: .literal([.literal(leftover)]),
         roleName: .literal(leftover),
       ),
     );
@@ -7181,7 +7188,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       AwsIamRolePolicyAttachmentsExclusive(
         'iam_role_policy_attachments_exclusive',
-        policyArns: [.literal(arn)],
+        policyArns: .literal([.literal(arn)]),
         roleName: .literal(leftover),
       ),
     );
@@ -7252,7 +7259,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       AwsIamUserPoliciesExclusive(
         'iam_user_policies_exclusive',
-        policyNames: [.literal(leftover)],
+        policyNames: .literal([.literal(leftover)]),
         userName: .literal(leftover),
       ),
     );
@@ -7276,7 +7283,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       AwsIamUserPolicyAttachmentsExclusive(
         'iam_user_policy_attachments_exclusive',
-        policyArns: [.literal(arn)],
+        policyArns: .literal([.literal(arn)]),
         userName: .literal(leftover),
       ),
     );
@@ -7451,7 +7458,7 @@ final class AwsLeftoverStack extends Stack {
       AwsInspector2Enabler(
         'inspector2_enabler',
         accountIds: .literal(['123456789012']),
-        resourceTypes: [.ec2],
+        resourceTypes: .literal([.ec2]),
       ),
     );
 
@@ -7676,7 +7683,7 @@ final class AwsLeftoverStack extends Stack {
         'iot_topic_rule_destination',
         vpcConfiguration: IotTopicRuleDestinationVpcConfiguration(
           roleArn: .literal(arn),
-          subnetIds: [.literal(leftover)],
+          subnetIds: .literal([.literal(leftover)]),
           vpcId: .literal('vpc-0123456789abcdef0'),
         ),
       ),
@@ -7866,7 +7873,7 @@ final class AwsLeftoverStack extends Stack {
         'kms_grant',
         granteePrincipal: .literal(arn),
         keyId: .literal(leftover),
-        operations: [.decrypt],
+        operations: .literal([.decrypt]),
       ),
     );
 
@@ -7953,7 +7960,7 @@ final class AwsLeftoverStack extends Stack {
       AwsLakeformationPermissions(
         'lakeformation_permissions',
         resource: .catalogResource(.literal(true)),
-        permissions: [.all],
+        permissions: .literal([.all]),
         principal: .literal(arn),
       ),
     );
@@ -8001,8 +8008,8 @@ final class AwsLeftoverStack extends Stack {
         name: .literal(leftover),
         vpcConfig: [
           LambdaCapacityProviderVpcConfig(
-            securityGroupIds: [.literal(leftover)],
-            subnetIds: [.literal(leftover)],
+            securityGroupIds: .literal([.literal(leftover)]),
+            subnetIds: .literal([.literal(leftover)]),
           ),
         ],
         permissionsConfig: [
@@ -8017,7 +8024,7 @@ final class AwsLeftoverStack extends Stack {
       AwsLambdaCodeSigningConfig(
         'lambda_code_signing_config',
         allowedPublishers: LambdaCodeSigningConfigAllowedPublishers(
-          signingProfileVersionArns: [.literal(arn)],
+          signingProfileVersionArns: .literal([.literal(arn)]),
         ),
       ),
     );
@@ -8115,9 +8122,9 @@ final class AwsLeftoverStack extends Stack {
           LambdacoreNetworkConnectorConfiguration(
             vpcEgressConfiguration: [
               .new(
-                associatedComputeResourceTypes: [.microvm],
-                securityGroupIds: [.literal(leftover)],
-                subnetIds: [.literal(leftover)],
+                associatedComputeResourceTypes: .literal([.microVm]),
+                securityGroupIds: .literal([.literal(leftover)]),
+                subnetIds: .literal([.literal(leftover)]),
               ),
             ],
           ),
@@ -8154,9 +8161,9 @@ final class AwsLeftoverStack extends Stack {
     add(
       AwsLambdawebFunctionEndpoint(
         'lambdaweb_function_endpoint',
-        authType: .applicationmanaged,
+        authType: .applicationManaged,
         endpointName: .literal(leftover),
-        endpointType: .homeregion,
+        endpointType: .homeRegion,
         functionName: .literal(leftover),
       ),
     );
@@ -8297,7 +8304,7 @@ final class AwsLeftoverStack extends Stack {
       AwsLexIntent(
         'lex_intent',
         name: .literal(leftover),
-        fulfillmentActivity: LexIntentFulfillmentActivity(type: .returnintent),
+        fulfillmentActivity: LexIntentFulfillmentActivity(type: .returnIntent),
       ),
     );
 
@@ -8388,7 +8395,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       AwsLicensemanagerGrant(
         'licensemanager_grant',
-        allowedOperations: [.creategrant],
+        allowedOperations: .literal([.createGrant]),
         licenseArn: .literal(arn),
         name: .literal(leftover),
         principal: .literal(arn),
@@ -8405,7 +8412,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       AwsLicensemanagerLicenseConfiguration(
         'licensemanager_license_configuration',
-        licenseCountingType: .vcpu,
+        licenseCountingType: .vCpu,
         name: .literal(leftover),
       ),
     );
@@ -8944,7 +8951,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       AwsMemorydbSubnetGroup(
         'memorydb_subnet_group',
-        subnetIds: [.literal(leftover)],
+        subnetIds: .literal([.literal(leftover)]),
       ),
     );
 
@@ -9010,9 +9017,9 @@ final class AwsLeftoverStack extends Stack {
         kafkaVersion: .literal(leftover),
         numberOfBrokerNodes: .literal(200),
         brokerNodeGroupInfo: MskClusterBrokerNodeGroupInfo(
-          clientSubnets: [.literal(leftover)],
+          clientSubnets: .literal([.literal(leftover)]),
           instanceType: .literal(leftover),
-          securityGroups: [.literal(leftover)],
+          securityGroups: .literal([.literal(leftover)]),
         ),
       ),
     );
@@ -9064,7 +9071,7 @@ final class AwsLeftoverStack extends Stack {
       AwsMskScramSecretAssociation(
         'msk_scram_secret_association',
         clusterArn: .literal(arn),
-        secretArnList: [.literal(arn)],
+        secretArnList: .literal([.literal(arn)]),
       ),
     );
 
@@ -9076,7 +9083,9 @@ final class AwsLeftoverStack extends Stack {
           sasl: .new(iam: .new(enabled: .literal(true))),
         ),
         vpcConfig: [
-          MskServerlessClusterVpcConfig(subnetIds: [.literal(leftover)]),
+          MskServerlessClusterVpcConfig(
+            subnetIds: .literal([.literal(leftover)]),
+          ),
         ],
       ),
     );
@@ -9103,8 +9112,8 @@ final class AwsLeftoverStack extends Stack {
       AwsMskVpcConnection(
         'msk_vpc_connection',
         authentication: .literal(leftover),
-        clientSubnets: [.literal(leftover)],
-        securityGroups: [.literal(leftover)],
+        clientSubnets: .literal([.literal(leftover)]),
+        securityGroups: .literal([.literal(leftover)]),
         targetClusterArn: .literal(arn),
         vpcId: .literal('vpc-0123456789abcdef0'),
       ),
@@ -9124,8 +9133,8 @@ final class AwsLeftoverStack extends Stack {
           apacheKafkaCluster: .new(
             bootstrapServers: .literal(leftover),
             vpc: .new(
-              securityGroups: [.literal(leftover)],
-              subnets: [.literal(leftover)],
+              securityGroups: .literal([.literal(leftover)]),
+              subnets: .literal([.literal(leftover)]),
             ),
           ),
         ),
@@ -9172,8 +9181,8 @@ final class AwsLeftoverStack extends Stack {
         name: .literal(leftover),
         sourceBucketArn: .literal(arn),
         networkConfiguration: MwaaEnvironmentNetworkConfiguration(
-          securityGroupIds: [.literal(leftover)],
-          subnetIds: [.literal(leftover), .literal('leftover1')],
+          securityGroupIds: .literal([.literal(leftover)]),
+          subnetIds: .literal([.literal(leftover), .literal('leftover1')]),
         ),
       ),
     );
@@ -9247,7 +9256,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       AwsNeptuneSubnetGroup(
         'neptune_subnet_group',
-        subnetIds: [.literal(leftover)],
+        subnetIds: .literal([.literal(leftover)]),
       ),
     );
 
@@ -9628,7 +9637,7 @@ final class AwsLeftoverStack extends Stack {
       AwsNetworkmanagerVpcAttachment(
         'networkmanager_vpc_attachment',
         coreNetworkId: .literal(leftover),
-        subnetArns: [.literal(arn)],
+        subnetArns: .literal([.literal(arn)]),
         vpcArn: .literal(arn),
       ),
     );
@@ -9662,7 +9671,7 @@ final class AwsLeftoverStack extends Stack {
       AwsNetworksecuritymanagerDeployment(
         'networksecuritymanager_deployment',
         name: .literal(leftover),
-        policyArns: [.literal(arn)],
+        policyArns: .literal([.literal(arn)]),
         scopeArn: .literal(arn),
         configuration: [
           NetworksecuritymanagerDeploymentConfiguration(
@@ -9692,7 +9701,7 @@ final class AwsLeftoverStack extends Stack {
         'networksecuritymanager_template',
         firewallType: .waf,
         name: .literal(leftover),
-        ruleArns: [.literal(arn)],
+        ruleArns: .literal([.literal(arn)]),
       ),
     );
 
@@ -9772,7 +9781,7 @@ final class AwsLeftoverStack extends Stack {
       AwsOamLink(
         'oam_link',
         labelTemplate: .literal(leftover),
-        resourceTypes: [.awsCloudwatchMetric],
+        resourceTypes: .literal([.awsCloudWatchMetric]),
         sinkIdentifier: .literal(leftover),
       ),
     );
@@ -10055,7 +10064,7 @@ final class AwsLeftoverStack extends Stack {
         'opensearch_vpc_endpoint',
         domainArn: .literal(arn),
         vpcOptions: OpensearchVpcEndpointVpcOptions(
-          subnetIds: [.literal(leftover)],
+          subnetIds: .literal([.literal(leftover)]),
         ),
       ),
     );
@@ -10117,7 +10126,7 @@ final class AwsLeftoverStack extends Stack {
       AwsOpensearchserverlessVpcEndpoint(
         'opensearchserverless_vpc_endpoint',
         name: .literal(leftover),
-        subnetIds: [.literal(leftover)],
+        subnetIds: .literal([.literal(leftover)]),
         vpcId: .literal('vpc-0123456789abcdef0'),
       ),
     );
@@ -10340,7 +10349,7 @@ final class AwsLeftoverStack extends Stack {
         'pinpointsmsvoicev2_event_destination',
         configurationSetName: .literal(leftover),
         eventDestinationName: .literal(leftover),
-        matchingEventTypes: [.all],
+        matchingEventTypes: .literal([.all]),
         target: .cloudwatchLogsDestination([
           .new(iamRoleArn: .literal(arn), logGroupArn: .literal(arn)),
         ]),
@@ -10368,7 +10377,7 @@ final class AwsLeftoverStack extends Stack {
         'pinpointsmsvoicev2_phone_number',
         isoCountryCode: .literal('US'),
         messageType: .transactional,
-        numberCapabilities: [.sms],
+        numberCapabilities: .literal([.sms]),
         numberType: .longCode,
       ),
     );
@@ -10377,7 +10386,7 @@ final class AwsLeftoverStack extends Stack {
       AwsPinpointsmsvoicev2Pool(
         'pinpointsmsvoicev2_pool',
         messageType: .transactional,
-        originationIdentities: [.literal(leftover)],
+        originationIdentities: .literal([.literal(leftover)]),
       ),
     );
 
@@ -10809,11 +10818,11 @@ final class AwsLeftoverStack extends Stack {
         'quicksight_vpc_connection',
         name: .literal(leftover),
         roleArn: .literal(arn),
-        securityGroupIds: [.literal('sg-tq')],
-        subnetIds: [
+        securityGroupIds: .literal([.literal('sg-tq')]),
+        subnetIds: .literal([
           .literal('subnet-0123456789abcdef0'),
           .literal('subnet-0123456789abcdef1'),
-        ],
+        ]),
         vpcConnectionId: .literal(leftover),
       ),
     );
@@ -11187,7 +11196,7 @@ final class AwsLeftoverStack extends Stack {
       AwsRedshiftSubnetGroup(
         'redshift_subnet_group',
         name: .literal(leftover),
-        subnetIds: [.literal(leftover)],
+        subnetIds: .literal([.literal(leftover)]),
       ),
     );
 
@@ -11222,7 +11231,7 @@ final class AwsLeftoverStack extends Stack {
       AwsRedshiftserverlessEndpointAccess(
         'redshiftserverless_endpoint_access',
         endpointName: .literal(leftover),
-        subnetIds: [.literal(leftover)],
+        subnetIds: .literal([.literal(leftover)]),
         workgroupName: .literal(leftover),
       ),
     );
@@ -11291,7 +11300,7 @@ final class AwsLeftoverStack extends Stack {
         ],
         settings: [
           .connectedHome([
-            .new(labels: [.person]),
+            .new(labels: .literal([.person])),
           ]),
         ],
       ),
@@ -11301,7 +11310,7 @@ final class AwsLeftoverStack extends Stack {
       AwsResiliencehubResiliencyPolicy(
         'resiliencehub_resiliency_policy',
         name: .literal(leftover),
-        tier: .missioncritical,
+        tier: .missionCritical,
       ),
     );
 
@@ -11490,7 +11499,7 @@ final class AwsLeftoverStack extends Stack {
       AwsRoute53ResolverEndpoint(
         'route53_resolver_endpoint',
         direction: .inbound,
-        securityGroupIds: [.literal(leftover)],
+        securityGroupIds: .literal([.literal(leftover)]),
         ipAddress: [
           Route53ResolverEndpointIpAddress(
             subnetId: .literal('subnet-0123456789abcdef0'),
@@ -11702,7 +11711,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       AwsRoute53recoverycontrolconfigSafetyRule(
         'route53recoverycontrolconfig_safety_rule',
-        controls: .assertedControls([.literal(leftover)]),
+        controls: .assertedControls(.literal([.literal(leftover)])),
         controlPanelArn: .literal(arn),
         name: .literal(leftover),
         waitPeriodMs: .literal(200),
@@ -11771,7 +11780,7 @@ final class AwsLeftoverStack extends Stack {
       AwsRumMetricsDestination(
         'rum_metrics_destination',
         appMonitorName: .literal(leftover),
-        destination: .cloudwatch,
+        destination: .cloudWatch,
       ),
     );
 
@@ -11923,7 +11932,7 @@ final class AwsLeftoverStack extends Stack {
         's3_bucket_ownership_controls',
         bucket: .literal(leftover),
         rule: S3BucketOwnershipControlsRule(
-          objectOwnership: .bucketownerpreferred,
+          objectOwnership: .bucketOwnerPreferred,
         ),
       ),
     );
@@ -11956,7 +11965,7 @@ final class AwsLeftoverStack extends Stack {
         bucket: .literal(leftover),
         rule: [
           S3BucketServerSideEncryptionConfigurationRule(
-            blockedEncryptionTypes: [.none],
+            blockedEncryptionTypes: .literal([.none]),
           ),
         ],
       ),
@@ -12075,7 +12084,9 @@ final class AwsLeftoverStack extends Stack {
         accountId: .literal('123456789012'),
         name: .literal('leftover--use1-az4--xa-s3'),
         scope: [
-          S3controlDirectoryBucketAccessPointScope(permissions: [.getobject]),
+          S3controlDirectoryBucketAccessPointScope(
+            permissions: .literal([.getObject]),
+          ),
         ],
       ),
     );
@@ -12122,7 +12133,7 @@ final class AwsLeftoverStack extends Stack {
           supportingAccessPoint: .literal(arn),
           transformationConfiguration: [
             .new(
-              actions: [.getobject],
+              actions: .literal([.getObject]),
               contentTransformation: .new(
                 awsLambda: .new(functionArn: .literal(arn)),
               ),
@@ -12288,13 +12299,13 @@ final class AwsLeftoverStack extends Stack {
         algorithmName: .literal(leftover),
         trainingSpecification: [
           SagemakerAlgorithmTrainingSpecification(
-            supportedTrainingInstanceTypes: [.mlM4Xlarge],
+            supportedTrainingInstanceTypes: .literal([.mlM4Xlarge]),
             trainingImage: .literal(leftover),
             trainingChannels: [
               .new(
                 name: .literal(leftover),
                 supportedContentTypes: .literal([leftover]),
-                supportedInputModes: [.pipe],
+                supportedInputModes: .literal([.pipe]),
               ),
             ],
           ),
@@ -12306,7 +12317,7 @@ final class AwsLeftoverStack extends Stack {
       AwsSagemakerApp(
         'sagemaker_app',
         appName: .literal(leftover),
-        appType: .jupyterserver,
+        appType: .jupyterServer,
         domainId: .literal(leftover),
         owner: .spaceName(.literal(leftover)),
       ),
@@ -12384,7 +12395,7 @@ final class AwsLeftoverStack extends Stack {
         'sagemaker_domain',
         authMode: .sso,
         domainName: .literal(leftover),
-        subnetIds: [.literal(leftover)],
+        subnetIds: .literal([.literal(leftover)]),
         vpcId: .literal('vpc-0123456789abcdef0'),
         defaultUserSettings: SagemakerDomainDefaultUserSettings(
           executionRole: .literal(arn),
@@ -12608,7 +12619,7 @@ final class AwsLeftoverStack extends Stack {
       AwsSagemakerMonitoringSchedule(
         'sagemaker_monitoring_schedule',
         monitoringScheduleConfig: SagemakerMonitoringScheduleConfig(
-          monitoringType: .dataquality,
+          monitoringType: .dataQuality,
         ),
       ),
     );
@@ -12666,7 +12677,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       AwsSagemakerStudioLifecycleConfig(
         'sagemaker_studio_lifecycle_config',
-        studioLifecycleConfigAppType: .jupyterserver,
+        studioLifecycleConfigAppType: .jupyterServer,
         studioLifecycleConfigContent: .literal(leftover),
         studioLifecycleConfigName: .literal(leftover),
       ),
@@ -12755,7 +12766,7 @@ final class AwsLeftoverStack extends Stack {
         content: .literal(leftover),
         name: .literal(leftover),
         registryName: .literal(leftover),
-        type: .openapi3,
+        type: .openApi3,
       ),
     );
 
@@ -13240,7 +13251,7 @@ final class AwsLeftoverStack extends Stack {
       AwsServicequotasAutoManagement(
         'servicequotas_auto_management',
         optInLevel: .account,
-        optInType: .notifyonly,
+        optInType: .notifyOnly,
       ),
     );
 
@@ -13310,7 +13321,7 @@ final class AwsLeftoverStack extends Stack {
       AwsSesEventDestination(
         'ses_event_destination',
         configurationSetName: .literal(leftover),
-        matchingTypes: [.send],
+        matchingTypes: .literal([.send]),
         name: .literal(leftover),
       ),
     );
@@ -13361,7 +13372,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       AwsSesv2AccountSuppressionAttributes(
         'sesv2_account_suppression_attributes',
-        suppressedReasons: [.bounce],
+        suppressedReasons: .literal([.bounce]),
       ),
     );
 
@@ -13385,7 +13396,7 @@ final class AwsLeftoverStack extends Stack {
         configurationSetName: .literal(leftover),
         eventDestinationName: .literal(leftover),
         eventDestination: Sesv2ConfigurationSetEventDestination(
-          matchingEventTypes: [.send],
+          matchingEventTypes: .literal([.send]),
           target: .cloudWatchDestination(
             .new(
               dimensionConfiguration: [
@@ -13582,7 +13593,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       AwsSignerSigningProfilePermission(
         'signer_signing_profile_permission',
-        action: .signerStartsigningjob,
+        action: .signerStartSigningJob,
         principal: .literal(leftover),
         profileName: .literal(leftover),
       ),
@@ -13822,7 +13833,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       AwsSsmcontactsRotation(
         'ssmcontacts_rotation',
-        contactIds: [.literal(leftover)],
+        contactIds: .literal([.literal(leftover)]),
         name: .literal(leftover),
         timeZoneId: .literal(leftover),
         recurrence: [
@@ -14217,7 +14228,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       AwsTranscribeLanguageModel(
         'transcribe_language_model',
-        baseModelName: .narrowband,
+        baseModelName: .narrowBand,
         languageCode: .afZa,
         modelName: .literal(leftover),
         inputDataConfig: TranscribeLanguageModelInputDataConfig(
@@ -14754,8 +14765,8 @@ final class AwsLeftoverStack extends Stack {
     add(
       AwsVpcSecurityGroupRulesExclusive(
         'vpc_security_group_rules_exclusive',
-        egressRuleIds: [.literal(leftover)],
-        ingressRuleIds: [.literal(leftover)],
+        egressRuleIds: .literal([.literal(leftover)]),
+        ingressRuleIds: .literal([.literal(leftover)]),
         securityGroupId: .literal('sg-0123456789abcdef0'),
       ),
     );
@@ -14831,7 +14842,7 @@ final class AwsLeftoverStack extends Stack {
       AwsVpclatticeResourceGateway(
         'vpclattice_resource_gateway',
         name: .literal(leftover),
-        subnetIds: [.literal(leftover)],
+        subnetIds: .literal([.literal(leftover)]),
         vpcId: .literal('vpc-0123456789abcdef0'),
       ),
     );
@@ -15344,8 +15355,8 @@ final class AwsLeftoverStack extends Stack {
     add(
       AwsWorkspaceswebNetworkSettings(
         'workspacesweb_network_settings',
-        securityGroupIds: [.literal(leftover)],
-        subnetIds: [.literal(leftover), .literal('leftover1')],
+        securityGroupIds: .literal([.literal(leftover)]),
+        subnetIds: .literal([.literal(leftover), .literal('leftover1')]),
         vpcId: .literal('vpc-0123456789abcdef0'),
       ),
     );
@@ -15375,7 +15386,7 @@ final class AwsLeftoverStack extends Stack {
           ),
         ],
         eventFilter: [
-          .include([.websiteinteract]),
+          .include(.literal([.websiteInteract])),
         ],
       ),
     );

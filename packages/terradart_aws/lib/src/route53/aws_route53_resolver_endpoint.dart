@@ -46,16 +46,16 @@ extension type const Route53ResolverEndpointProtocols._(TfArg<String> _)
   Route53ResolverEndpointProtocols.allOf(TfArg<List<String>> whole)
     : this._(TfArgAll(whole));
 
-  static const doh = Route53ResolverEndpointProtocols._(TfArgLiteral('DoH'));
+  static const doH = Route53ResolverEndpointProtocols._(TfArgLiteral('DoH'));
   static const do53 = Route53ResolverEndpointProtocols._(TfArgLiteral('Do53'));
-  static const dohFips = Route53ResolverEndpointProtocols._(
+  static const doHFips = Route53ResolverEndpointProtocols._(
     TfArgLiteral('DoH-FIPS'),
   );
 
   static const List<Route53ResolverEndpointProtocols> values = [
-    doh,
+    doH,
     do53,
-    dohFips,
+    doHFips,
   ];
 }
 

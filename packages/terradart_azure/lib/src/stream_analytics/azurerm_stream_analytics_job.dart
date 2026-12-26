@@ -52,16 +52,16 @@ extension type const StreamAnalyticsJobContentStoragePolicy._(TfArg<String> _)
   const StreamAnalyticsJobContentStoragePolicy.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const jobstorageaccount = StreamAnalyticsJobContentStoragePolicy._(
+  static const jobStorageAccount = StreamAnalyticsJobContentStoragePolicy._(
     TfArgLiteral('JobStorageAccount'),
   );
-  static const systemaccount = StreamAnalyticsJobContentStoragePolicy._(
+  static const systemAccount = StreamAnalyticsJobContentStoragePolicy._(
     TfArgLiteral('SystemAccount'),
   );
 
   static const List<StreamAnalyticsJobContentStoragePolicy> values = [
-    jobstorageaccount,
-    systemaccount,
+    jobStorageAccount,
+    systemAccount,
   ];
 }
 
@@ -118,11 +118,11 @@ extension type const StreamAnalyticsJobSkuName._(TfArg<String> _)
   const StreamAnalyticsJobSkuName.arg(TfArg<String> arg) : this._(arg);
 
   static const standard = StreamAnalyticsJobSkuName._(TfArgLiteral('Standard'));
-  static const standardv2 = StreamAnalyticsJobSkuName._(
+  static const standardV2 = StreamAnalyticsJobSkuName._(
     TfArgLiteral('StandardV2'),
   );
 
-  static const List<StreamAnalyticsJobSkuName> values = [standard, standardv2];
+  static const List<StreamAnalyticsJobSkuName> values = [standard, standardV2];
 }
 
 /// Stream Analytics Job enum for `type`.
@@ -190,7 +190,7 @@ extension type const StreamAnalyticsJobAuthenticationMode._(TfArg<String> _)
   const StreamAnalyticsJobAuthenticationMode.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const connectionstring = StreamAnalyticsJobAuthenticationMode._(
+  static const connectionString = StreamAnalyticsJobAuthenticationMode._(
     TfArgLiteral('ConnectionString'),
   );
   static const msi = StreamAnalyticsJobAuthenticationMode._(
@@ -198,7 +198,7 @@ extension type const StreamAnalyticsJobAuthenticationMode._(TfArg<String> _)
   );
 
   static const List<StreamAnalyticsJobAuthenticationMode> values = [
-    connectionstring,
+    connectionString,
     msi,
   ];
 }

@@ -46,7 +46,7 @@ extension type const DataPublicMaintenanceConfigurationsScope._(TfArg<String> _)
   static const host = DataPublicMaintenanceConfigurationsScope._(
     TfArgLiteral('Host'),
   );
-  static const inguestpatch = DataPublicMaintenanceConfigurationsScope._(
+  static const inGuestPatch = DataPublicMaintenanceConfigurationsScope._(
     TfArgLiteral('InGuestPatch'),
   );
   static const osimage = DataPublicMaintenanceConfigurationsScope._(
@@ -55,17 +55,17 @@ extension type const DataPublicMaintenanceConfigurationsScope._(TfArg<String> _)
   static const sqldb = DataPublicMaintenanceConfigurationsScope._(
     TfArgLiteral('SQLDB'),
   );
-  static const sqlmanagedinstance = DataPublicMaintenanceConfigurationsScope._(
+  static const sqlmanagedInstance = DataPublicMaintenanceConfigurationsScope._(
     TfArgLiteral('SQLManagedInstance'),
   );
 
   static const List<DataPublicMaintenanceConfigurationsScope> values = [
     extension,
     host,
-    inguestpatch,
+    inGuestPatch,
     osimage,
     sqldb,
-    sqlmanagedinstance,
+    sqlmanagedInstance,
   ];
 }
 

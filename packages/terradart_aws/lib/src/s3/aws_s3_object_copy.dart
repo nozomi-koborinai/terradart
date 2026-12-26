@@ -512,17 +512,17 @@ extension type const S3ObjectCopyType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const S3ObjectCopyType.arg(TfArg<String> arg) : this._(arg);
 
-  static const canonicaluser = S3ObjectCopyType._(
+  static const canonicalUser = S3ObjectCopyType._(
     TfArgLiteral('CanonicalUser'),
   );
-  static const amazoncustomerbyemail = S3ObjectCopyType._(
+  static const amazonCustomerByEmail = S3ObjectCopyType._(
     TfArgLiteral('AmazonCustomerByEmail'),
   );
   static const group = S3ObjectCopyType._(TfArgLiteral('Group'));
 
   static const List<S3ObjectCopyType> values = [
-    canonicaluser,
-    amazoncustomerbyemail,
+    canonicalUser,
+    amazonCustomerByEmail,
     group,
   ];
 }

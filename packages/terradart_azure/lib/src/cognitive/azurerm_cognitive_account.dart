@@ -28,7 +28,7 @@ extension type const CognitiveAccountKind._(TfArg<String> _)
 
   static const aiservices = CognitiveAccountKind._(TfArgLiteral('AIServices'));
   static const academic = CognitiveAccountKind._(TfArgLiteral('Academic'));
-  static const anomalydetector = CognitiveAccountKind._(
+  static const anomalyDetector = CognitiveAccountKind._(
     TfArgLiteral('AnomalyDetector'),
   );
   static const bingAutosuggest = CognitiveAccountKind._(
@@ -37,7 +37,7 @@ extension type const CognitiveAccountKind._(TfArg<String> _)
   static const bingAutosuggestV7 = CognitiveAccountKind._(
     TfArgLiteral('Bing.Autosuggest.v7'),
   );
-  static const bingCustomsearch = CognitiveAccountKind._(
+  static const bingCustomSearch = CognitiveAccountKind._(
     TfArgLiteral('Bing.CustomSearch'),
   );
   static const bingSearch = CognitiveAccountKind._(TfArgLiteral('Bing.Search'));
@@ -45,115 +45,115 @@ extension type const CognitiveAccountKind._(TfArg<String> _)
     TfArgLiteral('Bing.Search.v7'),
   );
   static const bingSpeech = CognitiveAccountKind._(TfArgLiteral('Bing.Speech'));
-  static const bingSpellcheck = CognitiveAccountKind._(
+  static const bingSpellCheck = CognitiveAccountKind._(
     TfArgLiteral('Bing.SpellCheck'),
   );
-  static const bingSpellcheckV7 = CognitiveAccountKind._(
+  static const bingSpellCheckV7 = CognitiveAccountKind._(
     TfArgLiteral('Bing.SpellCheck.v7'),
   );
-  static const cognitiveservices = CognitiveAccountKind._(
+  static const cognitiveServices = CognitiveAccountKind._(
     TfArgLiteral('CognitiveServices'),
   );
-  static const computervision = CognitiveAccountKind._(
+  static const computerVision = CognitiveAccountKind._(
     TfArgLiteral('ComputerVision'),
   );
-  static const contentmoderator = CognitiveAccountKind._(
+  static const contentModerator = CognitiveAccountKind._(
     TfArgLiteral('ContentModerator'),
   );
-  static const conversationallanguageunderstanding = CognitiveAccountKind._(
+  static const conversationalLanguageUnderstanding = CognitiveAccountKind._(
     TfArgLiteral('ConversationalLanguageUnderstanding'),
   );
-  static const contentsafety = CognitiveAccountKind._(
+  static const contentSafety = CognitiveAccountKind._(
     TfArgLiteral('ContentSafety'),
   );
-  static const customspeech = CognitiveAccountKind._(
+  static const customSpeech = CognitiveAccountKind._(
     TfArgLiteral('CustomSpeech'),
   );
-  static const customvisionPrediction = CognitiveAccountKind._(
+  static const customVisionPrediction = CognitiveAccountKind._(
     TfArgLiteral('CustomVision.Prediction'),
   );
-  static const customvisionTraining = CognitiveAccountKind._(
+  static const customVisionTraining = CognitiveAccountKind._(
     TfArgLiteral('CustomVision.Training'),
   );
   static const emotion = CognitiveAccountKind._(TfArgLiteral('Emotion'));
   static const face = CognitiveAccountKind._(TfArgLiteral('Face'));
-  static const formrecognizer = CognitiveAccountKind._(
+  static const formRecognizer = CognitiveAccountKind._(
     TfArgLiteral('FormRecognizer'),
   );
-  static const immersivereader = CognitiveAccountKind._(
+  static const immersiveReader = CognitiveAccountKind._(
     TfArgLiteral('ImmersiveReader'),
   );
   static const luis = CognitiveAccountKind._(TfArgLiteral('LUIS'));
   static const luisAuthoring = CognitiveAccountKind._(
     TfArgLiteral('LUIS.Authoring'),
   );
-  static const metricsadvisor = CognitiveAccountKind._(
+  static const metricsAdvisor = CognitiveAccountKind._(
     TfArgLiteral('MetricsAdvisor'),
   );
-  static const openai = CognitiveAccountKind._(TfArgLiteral('OpenAI'));
+  static const openAi = CognitiveAccountKind._(TfArgLiteral('OpenAI'));
   static const personalizer = CognitiveAccountKind._(
     TfArgLiteral('Personalizer'),
   );
-  static const qnamaker = CognitiveAccountKind._(TfArgLiteral('QnAMaker'));
+  static const qnAmaker = CognitiveAccountKind._(TfArgLiteral('QnAMaker'));
   static const recommendations = CognitiveAccountKind._(
     TfArgLiteral('Recommendations'),
   );
-  static const speakerrecognition = CognitiveAccountKind._(
+  static const speakerRecognition = CognitiveAccountKind._(
     TfArgLiteral('SpeakerRecognition'),
   );
   static const speech = CognitiveAccountKind._(TfArgLiteral('Speech'));
-  static const speechservices = CognitiveAccountKind._(
+  static const speechServices = CognitiveAccountKind._(
     TfArgLiteral('SpeechServices'),
   );
-  static const speechtranslation = CognitiveAccountKind._(
+  static const speechTranslation = CognitiveAccountKind._(
     TfArgLiteral('SpeechTranslation'),
   );
-  static const textanalytics = CognitiveAccountKind._(
+  static const textAnalytics = CognitiveAccountKind._(
     TfArgLiteral('TextAnalytics'),
   );
-  static const texttranslation = CognitiveAccountKind._(
+  static const textTranslation = CognitiveAccountKind._(
     TfArgLiteral('TextTranslation'),
   );
-  static const weblm = CognitiveAccountKind._(TfArgLiteral('WebLM'));
+  static const webLm = CognitiveAccountKind._(TfArgLiteral('WebLM'));
 
   static const List<CognitiveAccountKind> values = [
     aiservices,
     academic,
-    anomalydetector,
+    anomalyDetector,
     bingAutosuggest,
     bingAutosuggestV7,
-    bingCustomsearch,
+    bingCustomSearch,
     bingSearch,
     bingSearchV7,
     bingSpeech,
-    bingSpellcheck,
-    bingSpellcheckV7,
-    cognitiveservices,
-    computervision,
-    contentmoderator,
-    conversationallanguageunderstanding,
-    contentsafety,
-    customspeech,
-    customvisionPrediction,
-    customvisionTraining,
+    bingSpellCheck,
+    bingSpellCheckV7,
+    cognitiveServices,
+    computerVision,
+    contentModerator,
+    conversationalLanguageUnderstanding,
+    contentSafety,
+    customSpeech,
+    customVisionPrediction,
+    customVisionTraining,
     emotion,
     face,
-    formrecognizer,
-    immersivereader,
+    formRecognizer,
+    immersiveReader,
     luis,
     luisAuthoring,
-    metricsadvisor,
-    openai,
+    metricsAdvisor,
+    openAi,
     personalizer,
-    qnamaker,
+    qnAmaker,
     recommendations,
-    speakerrecognition,
+    speakerRecognition,
     speech,
-    speechservices,
-    speechtranslation,
-    textanalytics,
-    texttranslation,
-    weblm,
+    speechServices,
+    speechTranslation,
+    textAnalytics,
+    textTranslation,
+    webLm,
   ];
 }
 
@@ -284,12 +284,12 @@ extension type const CognitiveAccountBypass._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const CognitiveAccountBypass.arg(TfArg<String> arg) : this._(arg);
 
-  static const azureservices = CognitiveAccountBypass._(
+  static const azureServices = CognitiveAccountBypass._(
     TfArgLiteral('AzureServices'),
   );
   static const none = CognitiveAccountBypass._(TfArgLiteral('None'));
 
-  static const List<CognitiveAccountBypass> values = [azureservices, none];
+  static const List<CognitiveAccountBypass> values = [azureServices, none];
 }
 
 /// `default_action` — derived from the provider schema description.

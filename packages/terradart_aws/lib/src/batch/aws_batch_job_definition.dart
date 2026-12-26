@@ -252,17 +252,17 @@ extension type const BatchJobDefinitionDnsPolicy._(TfArg<String> _)
   static const defaultCase = BatchJobDefinitionDnsPolicy._(
     TfArgLiteral('Default'),
   );
-  static const clusterfirst = BatchJobDefinitionDnsPolicy._(
+  static const clusterFirst = BatchJobDefinitionDnsPolicy._(
     TfArgLiteral('ClusterFirst'),
   );
-  static const clusterfirstwithhostnet = BatchJobDefinitionDnsPolicy._(
+  static const clusterFirstWithHostNet = BatchJobDefinitionDnsPolicy._(
     TfArgLiteral('ClusterFirstWithHostNet'),
   );
 
   static const List<BatchJobDefinitionDnsPolicy> values = [
     defaultCase,
-    clusterfirst,
-    clusterfirstwithhostnet,
+    clusterFirst,
+    clusterFirstWithHostNet,
   ];
 }
 
@@ -327,7 +327,7 @@ extension type const BatchJobDefinitionImagePullPolicy._(TfArg<String> _)
   static const always = BatchJobDefinitionImagePullPolicy._(
     TfArgLiteral('Always'),
   );
-  static const ifnotpresent = BatchJobDefinitionImagePullPolicy._(
+  static const ifNotPresent = BatchJobDefinitionImagePullPolicy._(
     TfArgLiteral('IfNotPresent'),
   );
   static const never = BatchJobDefinitionImagePullPolicy._(
@@ -336,7 +336,7 @@ extension type const BatchJobDefinitionImagePullPolicy._(TfArg<String> _)
 
   static const List<BatchJobDefinitionImagePullPolicy> values = [
     always,
-    ifnotpresent,
+    ifNotPresent,
     never,
   ];
 }

@@ -227,7 +227,7 @@ extension type const Route53HealthCheckInsufficientDataHealthStatus._(
   static const unhealthy = Route53HealthCheckInsufficientDataHealthStatus._(
     TfArgLiteral('Unhealthy'),
   );
-  static const lastknownstatus =
+  static const lastKnownStatus =
       Route53HealthCheckInsufficientDataHealthStatus._(
         TfArgLiteral('LastKnownStatus'),
       );
@@ -235,7 +235,7 @@ extension type const Route53HealthCheckInsufficientDataHealthStatus._(
   static const List<Route53HealthCheckInsufficientDataHealthStatus> values = [
     healthy,
     unhealthy,
-    lastknownstatus,
+    lastKnownStatus,
   ];
 }
 

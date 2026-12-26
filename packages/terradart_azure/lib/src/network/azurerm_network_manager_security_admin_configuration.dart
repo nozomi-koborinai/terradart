@@ -30,7 +30,7 @@ extension type const NetworkManagerSecurityAdminConfigurationApplyOnNetworkInten
       NetworkManagerSecurityAdminConfigurationApplyOnNetworkIntentPolicyBasedServices._(
         TfArgLiteral('All'),
       );
-  static const allowrulesonly =
+  static const allowRulesOnly =
       NetworkManagerSecurityAdminConfigurationApplyOnNetworkIntentPolicyBasedServices._(
         TfArgLiteral('AllowRulesOnly'),
       );
@@ -42,7 +42,7 @@ extension type const NetworkManagerSecurityAdminConfigurationApplyOnNetworkInten
   static const List<
     NetworkManagerSecurityAdminConfigurationApplyOnNetworkIntentPolicyBasedServices
   >
-  values = [all, allowrulesonly, none];
+  values = [all, allowRulesOnly, none];
 }
 
 /// Factory wrapper for `azurerm_network_manager_security_admin_configuration`.

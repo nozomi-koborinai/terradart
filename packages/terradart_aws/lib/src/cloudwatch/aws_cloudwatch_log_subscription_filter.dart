@@ -23,13 +23,13 @@ extension type const CloudwatchLogSubscriptionFilterDistribution._(
   static const random = CloudwatchLogSubscriptionFilterDistribution._(
     TfArgLiteral('Random'),
   );
-  static const bylogstream = CloudwatchLogSubscriptionFilterDistribution._(
+  static const byLogStream = CloudwatchLogSubscriptionFilterDistribution._(
     TfArgLiteral('ByLogStream'),
   );
 
   static const List<CloudwatchLogSubscriptionFilterDistribution> values = [
     random,
-    bylogstream,
+    byLogStream,
   ];
 }
 

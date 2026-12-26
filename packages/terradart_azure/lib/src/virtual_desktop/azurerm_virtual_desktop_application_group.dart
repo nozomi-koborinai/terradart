@@ -21,13 +21,13 @@ extension type const VirtualDesktopApplicationGroupType._(TfArg<String> _)
   static const desktop = VirtualDesktopApplicationGroupType._(
     TfArgLiteral('Desktop'),
   );
-  static const remoteapp = VirtualDesktopApplicationGroupType._(
+  static const remoteApp = VirtualDesktopApplicationGroupType._(
     TfArgLiteral('RemoteApp'),
   );
 
   static const List<VirtualDesktopApplicationGroupType> values = [
     desktop,
-    remoteapp,
+    remoteApp,
   ];
 }
 

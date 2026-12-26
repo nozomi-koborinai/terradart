@@ -47,13 +47,13 @@ extension type const SentinelAlertRuleNrtTactics._(TfArg<String> _)
   static const collection = SentinelAlertRuleNrtTactics._(
     TfArgLiteral('Collection'),
   );
-  static const commandandcontrol = SentinelAlertRuleNrtTactics._(
+  static const commandAndControl = SentinelAlertRuleNrtTactics._(
     TfArgLiteral('CommandAndControl'),
   );
-  static const credentialaccess = SentinelAlertRuleNrtTactics._(
+  static const credentialAccess = SentinelAlertRuleNrtTactics._(
     TfArgLiteral('CredentialAccess'),
   );
-  static const defenseevasion = SentinelAlertRuleNrtTactics._(
+  static const defenseEvasion = SentinelAlertRuleNrtTactics._(
     TfArgLiteral('DefenseEvasion'),
   );
   static const discovery = SentinelAlertRuleNrtTactics._(
@@ -66,52 +66,52 @@ extension type const SentinelAlertRuleNrtTactics._(TfArg<String> _)
     TfArgLiteral('Exfiltration'),
   );
   static const impact = SentinelAlertRuleNrtTactics._(TfArgLiteral('Impact'));
-  static const impairprocesscontrol = SentinelAlertRuleNrtTactics._(
+  static const impairProcessControl = SentinelAlertRuleNrtTactics._(
     TfArgLiteral('ImpairProcessControl'),
   );
-  static const inhibitresponsefunction = SentinelAlertRuleNrtTactics._(
+  static const inhibitResponseFunction = SentinelAlertRuleNrtTactics._(
     TfArgLiteral('InhibitResponseFunction'),
   );
-  static const initialaccess = SentinelAlertRuleNrtTactics._(
+  static const initialAccess = SentinelAlertRuleNrtTactics._(
     TfArgLiteral('InitialAccess'),
   );
-  static const lateralmovement = SentinelAlertRuleNrtTactics._(
+  static const lateralMovement = SentinelAlertRuleNrtTactics._(
     TfArgLiteral('LateralMovement'),
   );
   static const persistence = SentinelAlertRuleNrtTactics._(
     TfArgLiteral('Persistence'),
   );
-  static const preattack = SentinelAlertRuleNrtTactics._(
+  static const preAttack = SentinelAlertRuleNrtTactics._(
     TfArgLiteral('PreAttack'),
   );
-  static const privilegeescalation = SentinelAlertRuleNrtTactics._(
+  static const privilegeEscalation = SentinelAlertRuleNrtTactics._(
     TfArgLiteral('PrivilegeEscalation'),
   );
   static const reconnaissance = SentinelAlertRuleNrtTactics._(
     TfArgLiteral('Reconnaissance'),
   );
-  static const resourcedevelopment = SentinelAlertRuleNrtTactics._(
+  static const resourceDevelopment = SentinelAlertRuleNrtTactics._(
     TfArgLiteral('ResourceDevelopment'),
   );
 
   static const List<SentinelAlertRuleNrtTactics> values = [
     collection,
-    commandandcontrol,
-    credentialaccess,
-    defenseevasion,
+    commandAndControl,
+    credentialAccess,
+    defenseEvasion,
     discovery,
     execution,
     exfiltration,
     impact,
-    impairprocesscontrol,
-    inhibitresponsefunction,
-    initialaccess,
-    lateralmovement,
+    impairProcessControl,
+    inhibitResponseFunction,
+    initialAccess,
+    lateralMovement,
     persistence,
-    preattack,
-    privilegeescalation,
+    preAttack,
+    privilegeEscalation,
     reconnaissance,
-    resourcedevelopment,
+    resourceDevelopment,
   ];
 }
 
@@ -178,31 +178,31 @@ extension type const SentinelAlertRuleNrtDynamicPropertyName._(TfArg<String> _)
   const SentinelAlertRuleNrtDynamicPropertyName.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const alertlink = SentinelAlertRuleNrtDynamicPropertyName._(
+  static const alertLink = SentinelAlertRuleNrtDynamicPropertyName._(
     TfArgLiteral('AlertLink'),
   );
-  static const confidencelevel = SentinelAlertRuleNrtDynamicPropertyName._(
+  static const confidenceLevel = SentinelAlertRuleNrtDynamicPropertyName._(
     TfArgLiteral('ConfidenceLevel'),
   );
-  static const confidencescore = SentinelAlertRuleNrtDynamicPropertyName._(
+  static const confidenceScore = SentinelAlertRuleNrtDynamicPropertyName._(
     TfArgLiteral('ConfidenceScore'),
   );
-  static const extendedlinks = SentinelAlertRuleNrtDynamicPropertyName._(
+  static const extendedLinks = SentinelAlertRuleNrtDynamicPropertyName._(
     TfArgLiteral('ExtendedLinks'),
   );
-  static const productcomponentname = SentinelAlertRuleNrtDynamicPropertyName._(
+  static const productComponentName = SentinelAlertRuleNrtDynamicPropertyName._(
     TfArgLiteral('ProductComponentName'),
   );
-  static const productname = SentinelAlertRuleNrtDynamicPropertyName._(
+  static const productName = SentinelAlertRuleNrtDynamicPropertyName._(
     TfArgLiteral('ProductName'),
   );
-  static const providername = SentinelAlertRuleNrtDynamicPropertyName._(
+  static const providerName = SentinelAlertRuleNrtDynamicPropertyName._(
     TfArgLiteral('ProviderName'),
   );
-  static const remediationsteps = SentinelAlertRuleNrtDynamicPropertyName._(
+  static const remediationSteps = SentinelAlertRuleNrtDynamicPropertyName._(
     TfArgLiteral('RemediationSteps'),
   );
-  static const subtechniques = SentinelAlertRuleNrtDynamicPropertyName._(
+  static const subTechniques = SentinelAlertRuleNrtDynamicPropertyName._(
     TfArgLiteral('SubTechniques'),
   );
   static const techniques = SentinelAlertRuleNrtDynamicPropertyName._(
@@ -210,15 +210,15 @@ extension type const SentinelAlertRuleNrtDynamicPropertyName._(TfArg<String> _)
   );
 
   static const List<SentinelAlertRuleNrtDynamicPropertyName> values = [
-    alertlink,
-    confidencelevel,
-    confidencescore,
-    extendedlinks,
-    productcomponentname,
-    productname,
-    providername,
-    remediationsteps,
-    subtechniques,
+    alertLink,
+    confidenceLevel,
+    confidenceScore,
+    extendedLinks,
+    productComponentName,
+    productName,
+    providerName,
+    remediationSteps,
+    subTechniques,
     techniques,
   ];
 }
@@ -255,23 +255,23 @@ extension type const SentinelAlertRuleNrtEntityType._(TfArg<String> _)
   static const account = SentinelAlertRuleNrtEntityType._(
     TfArgLiteral('Account'),
   );
-  static const azureresource = SentinelAlertRuleNrtEntityType._(
+  static const azureResource = SentinelAlertRuleNrtEntityType._(
     TfArgLiteral('AzureResource'),
   );
-  static const cloudapplication = SentinelAlertRuleNrtEntityType._(
+  static const cloudApplication = SentinelAlertRuleNrtEntityType._(
     TfArgLiteral('CloudApplication'),
   );
   static const dns = SentinelAlertRuleNrtEntityType._(TfArgLiteral('DNS'));
   static const file = SentinelAlertRuleNrtEntityType._(TfArgLiteral('File'));
-  static const filehash = SentinelAlertRuleNrtEntityType._(
+  static const fileHash = SentinelAlertRuleNrtEntityType._(
     TfArgLiteral('FileHash'),
   );
   static const host = SentinelAlertRuleNrtEntityType._(TfArgLiteral('Host'));
   static const ip = SentinelAlertRuleNrtEntityType._(TfArgLiteral('IP'));
-  static const mailcluster = SentinelAlertRuleNrtEntityType._(
+  static const mailCluster = SentinelAlertRuleNrtEntityType._(
     TfArgLiteral('MailCluster'),
   );
-  static const mailmessage = SentinelAlertRuleNrtEntityType._(
+  static const mailMessage = SentinelAlertRuleNrtEntityType._(
     TfArgLiteral('MailMessage'),
   );
   static const mailbox = SentinelAlertRuleNrtEntityType._(
@@ -283,38 +283,38 @@ extension type const SentinelAlertRuleNrtEntityType._(TfArg<String> _)
   static const process = SentinelAlertRuleNrtEntityType._(
     TfArgLiteral('Process'),
   );
-  static const registrykey = SentinelAlertRuleNrtEntityType._(
+  static const registryKey = SentinelAlertRuleNrtEntityType._(
     TfArgLiteral('RegistryKey'),
   );
-  static const registryvalue = SentinelAlertRuleNrtEntityType._(
+  static const registryValue = SentinelAlertRuleNrtEntityType._(
     TfArgLiteral('RegistryValue'),
   );
-  static const securitygroup = SentinelAlertRuleNrtEntityType._(
+  static const securityGroup = SentinelAlertRuleNrtEntityType._(
     TfArgLiteral('SecurityGroup'),
   );
-  static const submissionmail = SentinelAlertRuleNrtEntityType._(
+  static const submissionMail = SentinelAlertRuleNrtEntityType._(
     TfArgLiteral('SubmissionMail'),
   );
   static const url = SentinelAlertRuleNrtEntityType._(TfArgLiteral('URL'));
 
   static const List<SentinelAlertRuleNrtEntityType> values = [
     account,
-    azureresource,
-    cloudapplication,
+    azureResource,
+    cloudApplication,
     dns,
     file,
-    filehash,
+    fileHash,
     host,
     ip,
-    mailcluster,
-    mailmessage,
+    mailCluster,
+    mailMessage,
     mailbox,
     malware,
     process,
-    registrykey,
-    registryvalue,
-    securitygroup,
-    submissionmail,
+    registryKey,
+    registryValue,
+    securityGroup,
+    submissionMail,
     url,
   ];
 }
@@ -363,16 +363,16 @@ extension type const SentinelAlertRuleNrtAggregationMethod._(TfArg<String> _)
   const SentinelAlertRuleNrtAggregationMethod.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const alertperresult = SentinelAlertRuleNrtAggregationMethod._(
+  static const alertPerResult = SentinelAlertRuleNrtAggregationMethod._(
     TfArgLiteral('AlertPerResult'),
   );
-  static const singlealert = SentinelAlertRuleNrtAggregationMethod._(
+  static const singleAlert = SentinelAlertRuleNrtAggregationMethod._(
     TfArgLiteral('SingleAlert'),
   );
 
   static const List<SentinelAlertRuleNrtAggregationMethod> values = [
-    alertperresult,
-    singlealert,
+    alertPerResult,
+    singleAlert,
   ];
 }
 
@@ -447,7 +447,7 @@ extension type const SentinelAlertRuleNrtByAlertDetails._(TfArg<String> _)
   SentinelAlertRuleNrtByAlertDetails.allOf(TfArg<List<String>> whole)
     : this._(TfArgAll(whole));
 
-  static const displayname = SentinelAlertRuleNrtByAlertDetails._(
+  static const displayName = SentinelAlertRuleNrtByAlertDetails._(
     TfArgLiteral('DisplayName'),
   );
   static const severity = SentinelAlertRuleNrtByAlertDetails._(
@@ -455,7 +455,7 @@ extension type const SentinelAlertRuleNrtByAlertDetails._(TfArg<String> _)
   );
 
   static const List<SentinelAlertRuleNrtByAlertDetails> values = [
-    displayname,
+    displayName,
     severity,
   ];
 }
@@ -474,23 +474,23 @@ extension type const SentinelAlertRuleNrtByEntities._(TfArg<String> _)
   static const account = SentinelAlertRuleNrtByEntities._(
     TfArgLiteral('Account'),
   );
-  static const azureresource = SentinelAlertRuleNrtByEntities._(
+  static const azureResource = SentinelAlertRuleNrtByEntities._(
     TfArgLiteral('AzureResource'),
   );
-  static const cloudapplication = SentinelAlertRuleNrtByEntities._(
+  static const cloudApplication = SentinelAlertRuleNrtByEntities._(
     TfArgLiteral('CloudApplication'),
   );
   static const dns = SentinelAlertRuleNrtByEntities._(TfArgLiteral('DNS'));
   static const file = SentinelAlertRuleNrtByEntities._(TfArgLiteral('File'));
-  static const filehash = SentinelAlertRuleNrtByEntities._(
+  static const fileHash = SentinelAlertRuleNrtByEntities._(
     TfArgLiteral('FileHash'),
   );
   static const host = SentinelAlertRuleNrtByEntities._(TfArgLiteral('Host'));
   static const ip = SentinelAlertRuleNrtByEntities._(TfArgLiteral('IP'));
-  static const mailcluster = SentinelAlertRuleNrtByEntities._(
+  static const mailCluster = SentinelAlertRuleNrtByEntities._(
     TfArgLiteral('MailCluster'),
   );
-  static const mailmessage = SentinelAlertRuleNrtByEntities._(
+  static const mailMessage = SentinelAlertRuleNrtByEntities._(
     TfArgLiteral('MailMessage'),
   );
   static const mailbox = SentinelAlertRuleNrtByEntities._(
@@ -502,38 +502,38 @@ extension type const SentinelAlertRuleNrtByEntities._(TfArg<String> _)
   static const process = SentinelAlertRuleNrtByEntities._(
     TfArgLiteral('Process'),
   );
-  static const registrykey = SentinelAlertRuleNrtByEntities._(
+  static const registryKey = SentinelAlertRuleNrtByEntities._(
     TfArgLiteral('RegistryKey'),
   );
-  static const registryvalue = SentinelAlertRuleNrtByEntities._(
+  static const registryValue = SentinelAlertRuleNrtByEntities._(
     TfArgLiteral('RegistryValue'),
   );
-  static const securitygroup = SentinelAlertRuleNrtByEntities._(
+  static const securityGroup = SentinelAlertRuleNrtByEntities._(
     TfArgLiteral('SecurityGroup'),
   );
-  static const submissionmail = SentinelAlertRuleNrtByEntities._(
+  static const submissionMail = SentinelAlertRuleNrtByEntities._(
     TfArgLiteral('SubmissionMail'),
   );
   static const url = SentinelAlertRuleNrtByEntities._(TfArgLiteral('URL'));
 
   static const List<SentinelAlertRuleNrtByEntities> values = [
     account,
-    azureresource,
-    cloudapplication,
+    azureResource,
+    cloudApplication,
     dns,
     file,
-    filehash,
+    fileHash,
     host,
     ip,
-    mailcluster,
-    mailmessage,
+    mailCluster,
+    mailMessage,
     mailbox,
     malware,
     process,
-    registrykey,
-    registryvalue,
-    securitygroup,
-    submissionmail,
+    registryKey,
+    registryValue,
+    securityGroup,
+    submissionMail,
     url,
   ];
 }
@@ -548,10 +548,10 @@ extension type const SentinelAlertRuleNrtEntityMatchingMethod._(TfArg<String> _)
   const SentinelAlertRuleNrtEntityMatchingMethod.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const allentities = SentinelAlertRuleNrtEntityMatchingMethod._(
+  static const allEntities = SentinelAlertRuleNrtEntityMatchingMethod._(
     TfArgLiteral('AllEntities'),
   );
-  static const anyalert = SentinelAlertRuleNrtEntityMatchingMethod._(
+  static const anyAlert = SentinelAlertRuleNrtEntityMatchingMethod._(
     TfArgLiteral('AnyAlert'),
   );
   static const selected = SentinelAlertRuleNrtEntityMatchingMethod._(
@@ -559,8 +559,8 @@ extension type const SentinelAlertRuleNrtEntityMatchingMethod._(TfArg<String> _)
   );
 
   static const List<SentinelAlertRuleNrtEntityMatchingMethod> values = [
-    allentities,
-    anyalert,
+    allEntities,
+    anyAlert,
     selected,
   ];
 }

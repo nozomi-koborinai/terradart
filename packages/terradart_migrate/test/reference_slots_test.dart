@@ -145,6 +145,52 @@ MigrationResult _migrate(
   manifests: const [_manifest],
 );
 
+/// A `google_x_vm` with [argument] beside networks that `count` and
+/// `for_each` create.
+MigrationResult _unrolled(String argument) => migrateModule(
+  TfModule.fromHcl('''
+terraform {
+  required_providers {
+    google = {
+      source  = "hashicorp/google"
+      version = "~> 8.0"
+    }
+  }
+}
+variable "extra" { type = list(string) }
+variable "on" { type = bool }
+variable "size" { type = number }
+variable "named" { type = map(string) }
+resource "google_x_network" "main" { name = "main" }
+resource "google_x_network" "n" {
+  count = 2
+  name  = "n"
+}
+resource "google_x_network" "o" {
+  count = 1
+  name  = "o"
+}
+resource "google_x_network" "k" {
+  for_each = { b = "2", a = "1" }
+  name     = each.value
+}
+resource "google_x_network" "maybe" {
+  count = var.size
+  name  = "maybe"
+}
+resource "google_x_network" "keyed" {
+  for_each = var.named
+  name     = each.value
+}
+resource "google_x_vm" "vm" {
+  $argument
+}
+'''),
+  name: 'demo',
+  format: false,
+  manifests: const [_manifest],
+);
+
 String _stack(MigrationResult r) {
   expect(
     r.report.migratedAddresses,
@@ -259,6 +305,73 @@ void main() {
     });
   });
 
+  group('a value that is known without Terraform', () {
+    String argument(String name, String value) => RegExp(
+      "'vm', $name: (.*)\\)\\);",
+    ).firstMatch(_stack(_unrolled('$name = $value')))!.group(1)!;
+
+    const lists = {
+      'google_x_network.n[*].self_link': '.literal([n0.ref, n1.ref])',
+      'google_x_network.n.*.self_link': '.literal([n0.ref, n1.ref])',
+      '(google_x_network.n[*].id)':
+          ".literal([n0.ref.pinned('id'), n1.ref.pinned('id')])",
+      '[for n in google_x_network.n : n.self_link]':
+          '.literal([n0.ref, n1.ref])',
+      'values(google_x_network.k)[*].self_link': '.literal([kA.ref, kB.ref])',
+      '[for k, n in google_x_network.k : n.self_link]':
+          '.literal([kA.ref, kB.ref])',
+      'concat(google_x_network.n[*].self_link, [google_x_network.main.self_link])':
+          '.literal([n0.ref, n1.ref, main.ref])',
+      '[one(google_x_network.o[*].self_link)]': '.literal([o0.ref])',
+      'google_x_network.n[*]["self_link"]': '.literal([n0.ref, n1.ref])',
+      'google_x_network.n[*]["id"]':
+          ".literal([n0.ref.pinned('id'), n1.ref.pinned('id')])",
+      'google_x_network.n[*].labels["a"]':
+          ".literal([n0.ref.pinned('labels[\"a\"]'), "
+          "n1.ref.pinned('labels[\"a\"]')])",
+    };
+    lists.forEach((source, dart) {
+      test('list $source', () => expect(argument('networks', source), dart));
+    });
+
+    const single = {
+      '(google_x_network.main.self_link)': 'main.ref',
+      'google_x_network.main["self_link"]': 'main.ref',
+      'google_x_network.main["id"]': "main.ref.pinned('id')",
+      'element(google_x_network.n[*].self_link, 3)': 'n1.ref',
+      'element(google_x_network.n, 0).self_link': 'n0.ref',
+      'google_x_network.n[*].self_link[1]': null,
+      'google_x_network.n.*.self_link[1]': 'n1.ref',
+      'one(google_x_network.o[*].self_link)': 'o0.ref',
+    };
+    single.forEach((source, dart) {
+      test('single $source', () {
+        expect(argument('network', source), dart ?? startsWith('.expression('));
+      });
+    });
+
+    test('a for_each key of a block kept in Terraform is not an attribute', () {
+      expect(
+        argument('network', 'google_x_network.keyed["eu"].self_link'),
+        r""".expression(r'${google_x_network.keyed["eu"].self_link}')""",
+      );
+    });
+
+    for (final source in [
+      'google_x_network.maybe[*].self_link',
+      'toset(google_x_network.n[*].self_link)',
+      '[for n in google_x_network.n : n.self_link if n.name != "x"]',
+      r'[for n in google_x_network.n : "x/${n.name}"]',
+      'concat(google_x_network.n[*].self_link, var.extra)',
+      'concat(google_x_network.n[*].self_link, /* ] */ [])',
+      'var.on ? google_x_network.n[*].self_link : []',
+    ]) {
+      test('$source stays an expression', () {
+        expect(argument('networks', source), startsWith('.expression('));
+      });
+    }
+  });
+
   group('a repeated reference slot', () {
     test('takes a literal list element by element', () {
       final r = _migrate({
@@ -289,7 +402,7 @@ void main() {
         contains('networks: [.allOf(networks)]'),
       );
       expect(
-        _stack(_migrate({'networks': r'${concat([], [])}'})),
+        _stack(_migrate({'networks': r'${toset([])}'})),
         contains('networks: [.allOf(.expression('),
       );
       expect(

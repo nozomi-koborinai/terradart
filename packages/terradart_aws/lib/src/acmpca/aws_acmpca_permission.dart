@@ -18,20 +18,20 @@ extension type const AcmpcaPermissionActions._(TfArg<String> _)
   AcmpcaPermissionActions.allOf(TfArg<List<String>> whole)
     : this._(TfArgAll(whole));
 
-  static const issuecertificate = AcmpcaPermissionActions._(
+  static const issueCertificate = AcmpcaPermissionActions._(
     TfArgLiteral('IssueCertificate'),
   );
-  static const getcertificate = AcmpcaPermissionActions._(
+  static const getCertificate = AcmpcaPermissionActions._(
     TfArgLiteral('GetCertificate'),
   );
-  static const listpermissions = AcmpcaPermissionActions._(
+  static const listPermissions = AcmpcaPermissionActions._(
     TfArgLiteral('ListPermissions'),
   );
 
   static const List<AcmpcaPermissionActions> values = [
-    issuecertificate,
-    getcertificate,
-    listpermissions,
+    issueCertificate,
+    getCertificate,
+    listPermissions,
   ];
 }
 

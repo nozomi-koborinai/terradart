@@ -194,7 +194,7 @@ final class _NestedReferenceStack extends Stack {
         location: const .literal('eastus'),
         name: const .literal('app'),
         networkAcls: .new(
-          bypass: .azureservices,
+          bypass: .azureServices,
           defaultAction: .deny,
           virtualNetworkSubnetIds: [subnet.ref, shared.ref],
         ),
@@ -250,7 +250,7 @@ AzurermLinuxVirtualMachine _linuxVm(LinuxVirtualMachineOsSource osSource) =>
       networkInterfaceIds: [.literal('nic')],
       resourceGroupName: .literal('app'),
       size: const .literal('Standard_B1s'),
-      osDisk: const LinuxVirtualMachineOsDisk(caching: .readwrite),
+      osDisk: const LinuxVirtualMachineOsDisk(caching: .readWrite),
     );
 
 AzurermWindowsVirtualMachine _windowsVm(
@@ -263,7 +263,7 @@ AzurermWindowsVirtualMachine _windowsVm(
   networkInterfaceIds: [.literal('nic')],
   resourceGroupName: .literal('app'),
   size: const .literal('Standard_B1s'),
-  osDisk: const WindowsVirtualMachineOsDisk(caching: .readwrite),
+  osDisk: const WindowsVirtualMachineOsDisk(caching: .readWrite),
 );
 
 AzurermSiteRecoveryVmwareReplicatedVm _vmwareVm(

@@ -26,10 +26,10 @@ extension type const LogAnalyticsLinkedStorageAccountDataSourceType._(
   static const alerts = LogAnalyticsLinkedStorageAccountDataSourceType._(
     TfArgLiteral('Alerts'),
   );
-  static const azurewatson = LogAnalyticsLinkedStorageAccountDataSourceType._(
+  static const azureWatson = LogAnalyticsLinkedStorageAccountDataSourceType._(
     TfArgLiteral('AzureWatson'),
   );
-  static const customlogs = LogAnalyticsLinkedStorageAccountDataSourceType._(
+  static const customLogs = LogAnalyticsLinkedStorageAccountDataSourceType._(
     TfArgLiteral('CustomLogs'),
   );
   static const ingestion = LogAnalyticsLinkedStorageAccountDataSourceType._(
@@ -41,8 +41,8 @@ extension type const LogAnalyticsLinkedStorageAccountDataSourceType._(
 
   static const List<LogAnalyticsLinkedStorageAccountDataSourceType> values = [
     alerts,
-    azurewatson,
-    customlogs,
+    azureWatson,
+    customLogs,
     ingestion,
     query,
   ];

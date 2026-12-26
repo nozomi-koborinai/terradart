@@ -255,17 +255,17 @@ extension type const GlueClassifierSerde._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const GlueClassifierSerde.arg(TfArg<String> arg) : this._(arg);
 
-  static const opencsvserde = GlueClassifierSerde._(
+  static const openCsvserDe = GlueClassifierSerde._(
     TfArgLiteral('OpenCSVSerDe'),
   );
-  static const lazysimpleserde = GlueClassifierSerde._(
+  static const lazySimpleSerDe = GlueClassifierSerde._(
     TfArgLiteral('LazySimpleSerDe'),
   );
   static const none = GlueClassifierSerde._(TfArgLiteral('None'));
 
   static const List<GlueClassifierSerde> values = [
-    opencsvserde,
-    lazysimpleserde,
+    openCsvserDe,
+    lazySimpleSerDe,
     none,
   ];
 }

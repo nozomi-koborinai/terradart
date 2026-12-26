@@ -30,10 +30,10 @@ extension type const MonitorDataCollectionRuleKind._(TfArg<String> _)
   static const windows = MonitorDataCollectionRuleKind._(
     TfArgLiteral('Windows'),
   );
-  static const agentdirecttostore = MonitorDataCollectionRuleKind._(
+  static const agentDirectToStore = MonitorDataCollectionRuleKind._(
     TfArgLiteral('AgentDirectToStore'),
   );
-  static const workspacetransforms = MonitorDataCollectionRuleKind._(
+  static const workspaceTransforms = MonitorDataCollectionRuleKind._(
     TfArgLiteral('WorkspaceTransforms'),
   );
   static const direct = MonitorDataCollectionRuleKind._(TfArgLiteral('Direct'));
@@ -41,8 +41,8 @@ extension type const MonitorDataCollectionRuleKind._(TfArg<String> _)
   static const List<MonitorDataCollectionRuleKind> values = [
     linux,
     windows,
-    agentdirecttostore,
-    workspacetransforms,
+    agentDirectToStore,
+    workspaceTransforms,
     direct,
   ];
 }
@@ -327,7 +327,7 @@ extension type const MonitorDataCollectionRuleRecordStartTimestampFormat._(
       MonitorDataCollectionRuleRecordStartTimestampFormat._(
         TfArgLiteral('dd/MMM/yyyy:HH:mm:ss zzz'),
       );
-  static const ddmmyyHhMmSs =
+  static const ddMmyyHhMmSs =
       MonitorDataCollectionRuleRecordStartTimestampFormat._(
         TfArgLiteral('ddMMyy HH:mm:ss'),
       );
@@ -350,11 +350,11 @@ extension type const MonitorDataCollectionRuleRecordStartTimestampFormat._(
       MonitorDataCollectionRuleRecordStartTimestampFormat._(
         TfArgLiteral('YYYY-MM-DD HH:MM:SS'),
       );
-  static const yymmddHhMmSs =
+  static const yyMmddHhMmSs =
       MonitorDataCollectionRuleRecordStartTimestampFormat._(
         TfArgLiteral('yyMMdd HH:mm:ss'),
       );
-  static const yyyyMmDdthhMmSsk =
+  static const yyyyMmDdThhMmSsK =
       MonitorDataCollectionRuleRecordStartTimestampFormat._(
         TfArgLiteral('yyyy-MM-ddTHH:mm:ssK'),
       );
@@ -362,14 +362,14 @@ extension type const MonitorDataCollectionRuleRecordStartTimestampFormat._(
   static const List<MonitorDataCollectionRuleRecordStartTimestampFormat>
   values = [
     ddMmmYyyyHhMmSsZzz,
-    ddmmyyHhMmSs,
+    ddMmyyHhMmSs,
     iso8601,
     mDYyyyHhMmSsAmPm,
     mmmDHhMmSs,
     monDdYyyyHhMmSs,
     yyyyMmDdHhMmSs,
-    yymmddHhMmSs,
-    yyyyMmDdthhMmSsk,
+    yyMmddHhMmSs,
+    yyyyMmDdThhMmSsK,
   ];
 }
 
@@ -457,12 +457,12 @@ extension type const MonitorDataCollectionRuleStreams._(TfArg<String> _)
   MonitorDataCollectionRuleStreams.allOf(TfArg<List<String>> whole)
     : this._(TfArgAll(whole));
 
-  static const microsoftPrometheusmetrics = MonitorDataCollectionRuleStreams._(
+  static const microsoftPrometheusMetrics = MonitorDataCollectionRuleStreams._(
     TfArgLiteral('Microsoft-PrometheusMetrics'),
   );
 
   static const List<MonitorDataCollectionRuleStreams> values = [
-    microsoftPrometheusmetrics,
+    microsoftPrometheusMetrics,
   ];
 }
 

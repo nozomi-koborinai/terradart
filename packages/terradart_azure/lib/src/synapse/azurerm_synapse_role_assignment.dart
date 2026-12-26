@@ -25,14 +25,14 @@ extension type const SynapseRoleAssignmentPrincipalType._(TfArg<String> _)
   static const group = SynapseRoleAssignmentPrincipalType._(
     TfArgLiteral('Group'),
   );
-  static const serviceprincipal = SynapseRoleAssignmentPrincipalType._(
+  static const servicePrincipal = SynapseRoleAssignmentPrincipalType._(
     TfArgLiteral('ServicePrincipal'),
   );
 
   static const List<SynapseRoleAssignmentPrincipalType> values = [
     user,
     group,
-    serviceprincipal,
+    servicePrincipal,
   ];
 }
 

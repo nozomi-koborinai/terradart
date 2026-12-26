@@ -970,20 +970,20 @@ extension type const RulesetProducts._(TfArg<String> _)
 
   static const bic = RulesetProducts._(TfArgLiteral('bic'));
   static const hot = RulesetProducts._(TfArgLiteral('hot'));
-  static const ratelimit = RulesetProducts._(TfArgLiteral('rateLimit'));
-  static const securitylevel = RulesetProducts._(TfArgLiteral('securityLevel'));
-  static const uablock = RulesetProducts._(TfArgLiteral('uaBlock'));
+  static const rateLimit = RulesetProducts._(TfArgLiteral('rateLimit'));
+  static const securityLevel = RulesetProducts._(TfArgLiteral('securityLevel'));
+  static const uaBlock = RulesetProducts._(TfArgLiteral('uaBlock'));
   static const waf = RulesetProducts._(TfArgLiteral('waf'));
-  static const zonelockdown = RulesetProducts._(TfArgLiteral('zoneLockdown'));
+  static const zoneLockdown = RulesetProducts._(TfArgLiteral('zoneLockdown'));
 
   static const List<RulesetProducts> values = [
     bic,
     hot,
-    ratelimit,
-    securitylevel,
-    uablock,
+    rateLimit,
+    securityLevel,
+    uaBlock,
     waf,
-    zonelockdown,
+    zoneLockdown,
   ];
 }
 

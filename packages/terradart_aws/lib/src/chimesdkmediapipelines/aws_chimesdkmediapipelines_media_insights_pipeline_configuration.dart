@@ -87,39 +87,39 @@ extension type const ChimesdkmediapipelinesMediaInsightsPipelineConfigurationTyp
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const amazontranscribecallanalyticsprocessor =
+  static const amazonTranscribeCallAnalyticsProcessor =
       ChimesdkmediapipelinesMediaInsightsPipelineConfigurationType._(
         TfArgLiteral('AmazonTranscribeCallAnalyticsProcessor'),
       );
-  static const voiceanalyticsprocessor =
+  static const voiceAnalyticsProcessor =
       ChimesdkmediapipelinesMediaInsightsPipelineConfigurationType._(
         TfArgLiteral('VoiceAnalyticsProcessor'),
       );
-  static const amazontranscribeprocessor =
+  static const amazonTranscribeProcessor =
       ChimesdkmediapipelinesMediaInsightsPipelineConfigurationType._(
         TfArgLiteral('AmazonTranscribeProcessor'),
       );
-  static const kinesisdatastreamsink =
+  static const kinesisDataStreamSink =
       ChimesdkmediapipelinesMediaInsightsPipelineConfigurationType._(
         TfArgLiteral('KinesisDataStreamSink'),
       );
-  static const lambdafunctionsink =
+  static const lambdaFunctionSink =
       ChimesdkmediapipelinesMediaInsightsPipelineConfigurationType._(
         TfArgLiteral('LambdaFunctionSink'),
       );
-  static const sqsqueuesink =
+  static const sqsQueueSink =
       ChimesdkmediapipelinesMediaInsightsPipelineConfigurationType._(
         TfArgLiteral('SqsQueueSink'),
       );
-  static const snstopicsink =
+  static const snsTopicSink =
       ChimesdkmediapipelinesMediaInsightsPipelineConfigurationType._(
         TfArgLiteral('SnsTopicSink'),
       );
-  static const s3recordingsink =
+  static const s3recordingSink =
       ChimesdkmediapipelinesMediaInsightsPipelineConfigurationType._(
         TfArgLiteral('S3RecordingSink'),
       );
-  static const voiceenhancementsink =
+  static const voiceEnhancementSink =
       ChimesdkmediapipelinesMediaInsightsPipelineConfigurationType._(
         TfArgLiteral('VoiceEnhancementSink'),
       );
@@ -128,15 +128,15 @@ extension type const ChimesdkmediapipelinesMediaInsightsPipelineConfigurationTyp
     ChimesdkmediapipelinesMediaInsightsPipelineConfigurationType
   >
   values = [
-    amazontranscribecallanalyticsprocessor,
-    voiceanalyticsprocessor,
-    amazontranscribeprocessor,
-    kinesisdatastreamsink,
-    lambdafunctionsink,
-    sqsqueuesink,
-    snstopicsink,
-    s3recordingsink,
-    voiceenhancementsink,
+    amazonTranscribeCallAnalyticsProcessor,
+    voiceAnalyticsProcessor,
+    amazonTranscribeProcessor,
+    kinesisDataStreamSink,
+    lambdaFunctionSink,
+    sqsQueueSink,
+    snsTopicSink,
+    s3recordingSink,
+    voiceEnhancementSink,
   ];
 }
 
@@ -742,7 +742,7 @@ extension type const ChimesdkmediapipelinesMediaInsightsPipelineConfigurationRul
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const keywordmatch =
+  static const keywordMatch =
       ChimesdkmediapipelinesMediaInsightsPipelineConfigurationRulesType._(
         TfArgLiteral('KeywordMatch'),
       );
@@ -750,7 +750,7 @@ extension type const ChimesdkmediapipelinesMediaInsightsPipelineConfigurationRul
       ChimesdkmediapipelinesMediaInsightsPipelineConfigurationRulesType._(
         TfArgLiteral('Sentiment'),
       );
-  static const issuedetection =
+  static const issueDetection =
       ChimesdkmediapipelinesMediaInsightsPipelineConfigurationRulesType._(
         TfArgLiteral('IssueDetection'),
       );
@@ -758,7 +758,7 @@ extension type const ChimesdkmediapipelinesMediaInsightsPipelineConfigurationRul
   static const List<
     ChimesdkmediapipelinesMediaInsightsPipelineConfigurationRulesType
   >
-  values = [keywordmatch, sentiment, issuedetection];
+  values = [keywordMatch, sentiment, issueDetection];
 }
 
 /// Typed helper for the `real_time_alert_configuration.rules.issue_detection_configuration` block of
