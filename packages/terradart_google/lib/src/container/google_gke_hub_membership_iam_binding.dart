@@ -46,7 +46,7 @@ final class GoogleGkeHubMembershipIamBinding extends Resource {
     required RefTo<GoogleGkeHubMembership> membership,
     TfArg<String>? location,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     TfArg<String>? project,
     GkeHubMembershipIamBindingCondition? condition,
     super.lifecycle,
@@ -59,7 +59,7 @@ final class GoogleGkeHubMembershipIamBinding extends Resource {
            'membership_id': membership.encodeAs('membership_id'),
            'location': ?(location ?? membership.alsoAs('location')),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            'project': ?(project ?? membership.alsoAs('project')),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),

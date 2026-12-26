@@ -21,8 +21,7 @@ final class CloudflareZeroTrustDlpSensitivityLevelOrder extends Resource {
   CloudflareZeroTrustDlpSensitivityLevelOrder(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    required TfArg<List<RefTo<CloudflareZeroTrustDlpSensitivityLevel>>>
-    levelIds,
+    required List<RefTo<CloudflareZeroTrustDlpSensitivityLevel>> levelIds,
     required RefTo<CloudflareZeroTrustDlpSensitivityGroup> sensitivityGroupId,
     super.lifecycle,
     super.dependsOn,

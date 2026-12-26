@@ -66,7 +66,7 @@ final class MapsAccountDataStore {
 final class MapsAccountIdentity {
   const MapsAccountIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final MapsAccountType type;
 

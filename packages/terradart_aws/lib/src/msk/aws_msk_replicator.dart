@@ -169,9 +169,9 @@ final class MskReplicatorVpcConfig {
     required this.subnetIds,
   });
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupsIds;
+  final List<RefTo<AwsSecurityGroup>>? securityGroupsIds;
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnetIds;
+  final List<RefTo<AwsSubnet>> subnetIds;
 
   @internal
   Map<String, Object?> encode() => {

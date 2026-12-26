@@ -385,7 +385,7 @@ final class _LeftoverRenderer {
   }
 
   _ParsedFile _parseFile(File file) {
-    final src = readWrapperSource(file);
+    final src = file.readAsStringSync();
     final classes = <String, _ClassInfo>{};
     for (final m in RegExp(r'sealed class (\w+)').allMatches(src)) {
       _sealedVariants[m.group(1)!] = [];
@@ -723,6 +723,16 @@ final class _LeftoverRenderer {
     }
     if (t.startsWith('List<') && t.endsWith('>')) {
       final inner = t.substring(5, t.length - 1);
+      if (inner.startsWith('RefTo<') || _enums.containsKey(inner)) {
+        return _literalInner(
+          t,
+          helpers,
+          depth: depth,
+          name: name,
+          sensitive: sensitive,
+          owner: owner,
+        );
+      }
       final item = _dummyForType(
         inner,
         helpers,
@@ -875,11 +885,8 @@ final class _LeftoverRenderer {
       if (t.startsWith('RefTo')) return 'RefTo.literal($dart)';
       return t.startsWith('TfArg') ? 'TfArg.literal($dart)' : dart;
     }
-    final enumType = _enumSlotType(type);
-    if (enumType != null) {
-      if (!value.isString) return null;
-      final member = _enumFor(enumType, dart);
-      return t.startsWith('List<') ? '[$member,]' : member;
+    if (_enums.containsKey(t)) {
+      return value.isString ? _enumFor(t, dart) : null;
     }
     if (t.startsWith('RefTo<')) {
       return value.isString ? 'RefTo.literal($dart)' : null;
@@ -969,14 +976,6 @@ final class _LeftoverRenderer {
       _ => t.startsWith('List<') && json is List,
     };
     return fits ? value.dart : null;
-  }
-
-  String? _enumSlotType(String type) {
-    final m = RegExp(
-      r'^(?:List<)?(\w+)>?\??$',
-    ).firstMatch(type.replaceAll(RegExp(r'\s+'), ''));
-    final name = m?.group(1);
-    return name != null && _enums.containsKey(name) ? name : null;
   }
 
   String? _listEnum(String t) {

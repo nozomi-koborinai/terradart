@@ -15,6 +15,8 @@ extension type const GkeonpremVmwareClusterSkipValidations._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const GkeonpremVmwareClusterSkipValidations.arg(TfArg<String> arg)
     : this._(arg);
+  GkeonpremVmwareClusterSkipValidations.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const validationSkipUnspecified =
       GkeonpremVmwareClusterSkipValidations._(
@@ -824,7 +826,7 @@ final class GoogleGkeonpremVmwareCluster extends Resource {
     TfArg<bool>? enableAdvancedCluster,
     TfArg<bool>? disableBundledIngress,
     TfArg<bool>? vmTrackingEnabled,
-    EnumList<GkeonpremVmwareClusterSkipValidations>? skipValidations,
+    List<GkeonpremVmwareClusterSkipValidations>? skipValidations,
     TfArg<Map<String, String>>? annotations,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,
@@ -861,7 +863,7 @@ final class GoogleGkeonpremVmwareCluster extends Resource {
            'enable_advanced_cluster': ?enableAdvancedCluster,
            'disable_bundled_ingress': ?disableBundledIngress,
            'vm_tracking_enabled': ?vmTrackingEnabled,
-           'skip_validations': ?skipValidations,
+           'skip_validations': ?skipValidations?.encode(),
            'annotations': ?annotations,
            'deletion_policy': ?deletionPolicy,
            'project': ?project,

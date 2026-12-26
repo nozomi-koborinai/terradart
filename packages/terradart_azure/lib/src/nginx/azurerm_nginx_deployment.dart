@@ -272,7 +272,7 @@ final class NginxDeploymentFrontendPublic {
 final class NginxDeploymentIdentity {
   const NginxDeploymentIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final NginxDeploymentType type;
 

@@ -23,12 +23,12 @@ enum MigrateSlotKind {
   /// [MigrateManifest.enums] maps each raw Terraform value to its member.
   enumValue,
 
-  /// A `RefTo<C>` reference to another resource (a `TfArg<List<RefTo<C>>>`
+  /// A `RefTo<C>` reference to another resource (a `List<RefTo<C>>`
   /// when [MigrateSlot.repeated]). [MigrateSlot.dartType] is the target
   /// class `C` and [MigrateSlot.attribute] the attribute the slot emits.
   reference,
 
-  /// An `IamPrincipal` (a `TfArg<List<IamPrincipal>>` when
+  /// An `IamPrincipal` (a `List<IamPrincipal>` when
   /// [MigrateSlot.repeated]): who an IAM grant is for.
   principal,
 
@@ -100,15 +100,13 @@ final class MigrateSlot {
   final bool keyed;
 
   /// Whether a [MigrateSlotKind.scalar] element is `TfArg`-wrapped (the
-  /// norm) or a bare Dart value (a curator-flagged exception). An enum is a
-  /// `TfArg<String>` itself, so a single [MigrateSlotKind.enumValue] slot is
-  /// always wrapped; a [repeated] one is wrapped when the parameter is an
-  /// `EnumList<E>` (one `TfArg` holding the list, so a whole-list variable
-  /// or expression fits) and not when it is a bare `List<E>`. For a
-  /// [MigrateSlotKind.passthrough] payload: whether the parameter is
-  /// `TfArg<Map<...>>` (an IAM `condition`) or a bare `Map` / `List`
-  /// (`advancedExtra` on a hand-written helper, spread into the block) —
-  /// the emitter writes `TfArg.literal(...)` only for the former.
+  /// norm) or a bare Dart value (a curator-flagged exception). An enum, a
+  /// reference and a principal are arguments themselves, so a single slot of
+  /// those kinds is wrapped; a [repeated] one is not, as its parameter is a
+  /// plain `List`. For a [MigrateSlotKind.passthrough] payload: whether the
+  /// parameter is `TfArg<Map<...>>` (an IAM `condition`) or a bare `Map` /
+  /// `List` (`advancedExtra` on a hand-written helper, spread into the block)
+  /// — the emitter writes `TfArg.literal(...)` only for the former.
   final bool wrapped;
 
   /// Whether the parameter is positional rather than named (rare; only a

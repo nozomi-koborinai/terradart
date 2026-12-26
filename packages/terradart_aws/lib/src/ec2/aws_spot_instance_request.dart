@@ -1096,7 +1096,7 @@ final class AwsSpotInstanceRequest extends Resource {
     TfArg<String>? privateIp,
     TfArg<String>? region,
     TfArg<List<String>>? secondaryPrivateIps,
-    TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroups,
+    List<RefTo<AwsSecurityGroup>>? securityGroups,
     TfArg<bool>? sourceDestCheck,
     TfArg<String>? spotPrice,
     SpotInstanceRequestSpotType? spotType,
@@ -1108,7 +1108,7 @@ final class AwsSpotInstanceRequest extends Resource {
     TfArg<String>? validFrom,
     TfArg<String>? validUntil,
     TfArg<Map<String, String>>? volumeTags,
-    TfArg<List<RefTo<AwsSecurityGroup>>>? vpcSecurityGroupIds,
+    List<RefTo<AwsSecurityGroup>>? vpcSecurityGroupIds,
     TfArg<bool>? waitForFulfillment,
     SpotInstanceRequestCapacityReservationSpecification?
     capacityReservationSpecification,

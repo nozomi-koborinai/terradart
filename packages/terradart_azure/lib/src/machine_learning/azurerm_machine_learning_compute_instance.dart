@@ -62,7 +62,7 @@ final class MachineLearningComputeInstanceIdentity {
     required this.type,
   });
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final MachineLearningComputeInstanceType type;
 

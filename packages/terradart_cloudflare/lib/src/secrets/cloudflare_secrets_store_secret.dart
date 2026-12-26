@@ -15,6 +15,8 @@ extension type const SecretsStoreSecretScopes._(TfArg<String> _)
   SecretsStoreSecretScopes.expression(String template)
     : this._(TfArg.expression(template));
   const SecretsStoreSecretScopes.arg(TfArg<String> arg) : this._(arg);
+  SecretsStoreSecretScopes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const workers = SecretsStoreSecretScopes._(TfArgLiteral('workers'));
   static const aiGateway = SecretsStoreSecretScopes._(
@@ -52,7 +54,7 @@ final class CloudflareSecretsStoreSecret extends Resource {
     required RefTo<CloudflareAccount> accountId,
     TfArg<String>? comment,
     required TfArg<String> name,
-    EnumList<SecretsStoreSecretScopes>? scopes,
+    List<SecretsStoreSecretScopes>? scopes,
     required RefTo<CloudflareSecretsStore> storeId,
     required Sensitive<String> value,
     super.lifecycle,
@@ -65,7 +67,7 @@ final class CloudflareSecretsStoreSecret extends Resource {
            'account_id': accountId.encodeAs('id'),
            'comment': ?comment,
            'name': name,
-           'scopes': ?scopes,
+           'scopes': ?scopes?.encode(),
            'store_id': storeId.encodeAs('id'),
            'value': value,
          },

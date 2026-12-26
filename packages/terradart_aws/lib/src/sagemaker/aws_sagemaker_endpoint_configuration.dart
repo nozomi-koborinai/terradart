@@ -158,7 +158,7 @@ final class SagemakerEndpointConfigurationNotificationConfig {
 
   final RefTo<AwsSnsTopic>? errorTopic;
 
-  final EnumList<SagemakerEndpointConfigurationIncludeInferenceResponseIn>?
+  final List<SagemakerEndpointConfigurationIncludeInferenceResponseIn>?
   includeInferenceResponseIn;
 
   final RefTo<AwsSnsTopic>? successTopic;
@@ -184,6 +184,9 @@ extension type const SagemakerEndpointConfigurationIncludeInferenceResponseIn._(
   const SagemakerEndpointConfigurationIncludeInferenceResponseIn.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  SagemakerEndpointConfigurationIncludeInferenceResponseIn.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const successNotificationTopic =
       SagemakerEndpointConfigurationIncludeInferenceResponseIn._(

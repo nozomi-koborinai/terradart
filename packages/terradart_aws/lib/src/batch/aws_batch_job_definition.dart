@@ -15,6 +15,8 @@ extension type const BatchJobDefinitionPlatformCapabilities._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const BatchJobDefinitionPlatformCapabilities.arg(TfArg<String> arg)
     : this._(arg);
+  BatchJobDefinitionPlatformCapabilities.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const ec2 = BatchJobDefinitionPlatformCapabilities._(
     TfArgLiteral('EC2'),
@@ -680,7 +682,7 @@ final class AwsBatchJobDefinition extends Resource {
     TfArg<bool>? deregisterOnNewRevision,
     required TfArg<String> name,
     TfArg<Map<String, String>>? parameters,
-    EnumList<BatchJobDefinitionPlatformCapabilities>? platformCapabilities,
+    List<BatchJobDefinitionPlatformCapabilities>? platformCapabilities,
     TfArg<bool>? propagateTags,
     TfArg<String>? region,
     TfArg<num>? schedulingPriority,
@@ -699,7 +701,7 @@ final class AwsBatchJobDefinition extends Resource {
            'deregister_on_new_revision': ?deregisterOnNewRevision,
            'name': name,
            'parameters': ?parameters,
-           'platform_capabilities': ?platformCapabilities,
+           'platform_capabilities': ?platformCapabilities?.encode(),
            'propagate_tags': ?propagateTags,
            'region': ?region,
            'scheduling_priority': ?schedulingPriority,

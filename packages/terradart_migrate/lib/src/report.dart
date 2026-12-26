@@ -103,13 +103,13 @@ enum MigratedShape {
   /// `GoogleApi` constant names.
   googleApiCustom,
 
-  /// An `EnumList` literal of members.
+  /// A list of enum members.
   enumListLiteral,
 
-  /// An `EnumList` that is one whole-list `.variable(...)`.
+  /// An enum list that is one whole-list variable, `[.allOf(...)]`.
   enumListVariable,
 
-  /// An `EnumList` that is one whole-list `.expression(...)`.
+  /// An enum list that is one whole-list expression, `[.allOf(...)]`.
   enumListExpression,
 
   /// A variant of a required sealed argument (an exactly-one group).

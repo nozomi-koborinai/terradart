@@ -193,7 +193,7 @@ final class GoogleNetworkServicesGateway extends Resource {
     RefTo<GoogleComputeNetwork>? network,
     RefTo<GoogleComputeSubnetwork>? subnetwork,
     NetworkServicesGatewayPorts? ports,
-    TfArg<List<RefTo<GoogleCertificateManagerCertificate>>>? certificateUrls,
+    List<RefTo<GoogleCertificateManagerCertificate>>? certificateUrls,
     RefTo<GoogleNetworkSecurityGatewaySecurityPolicy>? gatewaySecurityPolicy,
     RefTo<GoogleNetworkSecurityServerTlsPolicy>? serverTlsPolicy,
     TfArg<String>? scope,

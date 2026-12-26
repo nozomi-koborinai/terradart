@@ -20,6 +20,8 @@ extension type const MagicTransitSiteAclProtocols._(TfArg<String> _)
   MagicTransitSiteAclProtocols.expression(String template)
     : this._(TfArg.expression(template));
   const MagicTransitSiteAclProtocols.arg(TfArg<String> arg) : this._(arg);
+  MagicTransitSiteAclProtocols.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const tcp = MagicTransitSiteAclProtocols._(TfArgLiteral('tcp'));
   static const udp = MagicTransitSiteAclProtocols._(TfArgLiteral('udp'));
@@ -105,7 +107,7 @@ final class CloudflareMagicTransitSiteAcl extends Resource {
     TfArg<String>? description,
     TfArg<bool>? forwardLocally,
     required TfArg<String> name,
-    EnumList<MagicTransitSiteAclProtocols>? protocols,
+    List<MagicTransitSiteAclProtocols>? protocols,
     required RefTo<CloudflareMagicTransitSite> siteId,
     TfArg<bool>? unidirectional,
     required MagicTransitSiteAclLan1 lan1,
@@ -121,7 +123,7 @@ final class CloudflareMagicTransitSiteAcl extends Resource {
            'description': ?description,
            'forward_locally': ?forwardLocally,
            'name': name,
-           'protocols': ?protocols,
+           'protocols': ?protocols?.encode(),
            'site_id': siteId.encodeAs('id'),
            'unidirectional': ?unidirectional,
            'lan_1': TfArg.literal(lan1.encode()),

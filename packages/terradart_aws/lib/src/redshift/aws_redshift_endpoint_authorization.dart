@@ -16,7 +16,7 @@ final class AwsRedshiftEndpointAuthorization extends Resource {
     required RefTo<AwsRedshiftCluster> clusterIdentifier,
     TfArg<bool>? forceDelete,
     TfArg<String>? region,
-    TfArg<List<RefTo<AwsVpc>>>? vpcIds,
+    List<RefTo<AwsVpc>>? vpcIds,
     super.lifecycle,
     super.dependsOn,
     super.provider,

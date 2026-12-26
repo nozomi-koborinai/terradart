@@ -282,8 +282,7 @@ final class ZeroTrustDeviceCustomProfileVirtualNetworks {
     required this.defaultCase,
   });
 
-  final TfArg<List<RefTo<CloudflareZeroTrustTunnelCloudflaredVirtualNetwork>>>
-  allowed;
+  final List<RefTo<CloudflareZeroTrustTunnelCloudflaredVirtualNetwork>> allowed;
 
   final RefTo<CloudflareZeroTrustTunnelCloudflaredVirtualNetwork> defaultCase;
 

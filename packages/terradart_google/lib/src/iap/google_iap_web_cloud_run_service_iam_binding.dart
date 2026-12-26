@@ -44,7 +44,7 @@ final class GoogleIapWebCloudRunServiceIamBinding extends Resource {
     super.localName, {
     required TfArg<String> cloudRunServiceName,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     IapWebCloudRunServiceIamBindingCondition? condition,
     TfArg<String>? location,
     TfArg<String>? project,
@@ -57,7 +57,7 @@ final class GoogleIapWebCloudRunServiceIamBinding extends Resource {
          argMap: {
            'cloud_run_service_name': cloudRunServiceName,
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'location': ?location,

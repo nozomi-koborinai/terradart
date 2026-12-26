@@ -14,7 +14,7 @@ final class AwsAcmCertificateValidation extends Resource {
     super.localName, {
     required RefTo<AwsAcmCertificate> certificateArn,
     TfArg<String>? region,
-    TfArg<List<RefTo<AwsRoute53Record>>>? validationRecordFqdns,
+    List<RefTo<AwsRoute53Record>>? validationRecordFqdns,
     super.lifecycle,
     super.dependsOn,
     super.provider,

@@ -44,7 +44,7 @@ final class GoogleVertexAiFeaturestoreEntitytypeIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleVertexAiFeaturestoreEntitytype> entitytype,
     TfArg<String>? featurestore,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     required TfArg<String> role,
     VertexAiFeaturestoreEntitytypeIamBindingCondition? condition,
     super.lifecycle,
@@ -56,7 +56,7 @@ final class GoogleVertexAiFeaturestoreEntitytypeIamBinding extends Resource {
          argMap: {
            'entitytype': entitytype.encodeAs('name'),
            'featurestore': ?(featurestore ?? entitytype.alsoAs('featurestore')),
-           'members': members,
+           'members': members.encode(),
            'role': role,
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),

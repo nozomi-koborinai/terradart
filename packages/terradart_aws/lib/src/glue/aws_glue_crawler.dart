@@ -36,7 +36,7 @@ final class GlueCrawlerCatalogTarget {
 
   final RefTo<AwsSqsQueue>? eventQueueArn;
 
-  final TfArg<List<RefTo<AwsGlueCatalogTable>>> tables;
+  final List<RefTo<AwsGlueCatalogTable>> tables;
 
   @internal
   Map<String, Object?> encode() => {
@@ -169,7 +169,7 @@ final class GlueCrawlerJdbcTarget {
 
   final RefTo<AwsGlueConnection> connectionName;
 
-  final EnumList<GlueCrawlerEnableAdditionalMetadata>? enableAdditionalMetadata;
+  final List<GlueCrawlerEnableAdditionalMetadata>? enableAdditionalMetadata;
 
   final TfArg<List<String>>? exclusions;
 
@@ -193,6 +193,8 @@ extension type const GlueCrawlerEnableAdditionalMetadata._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const GlueCrawlerEnableAdditionalMetadata.arg(TfArg<String> arg)
     : this._(arg);
+  GlueCrawlerEnableAdditionalMetadata.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const comments = GlueCrawlerEnableAdditionalMetadata._(
     TfArgLiteral('COMMENTS'),
@@ -421,7 +423,7 @@ extension type const GlueCrawlerUpdateBehavior._(TfArg<String> _)
 final class AwsGlueCrawler extends Resource {
   AwsGlueCrawler(
     super.localName, {
-    TfArg<List<RefTo<AwsGlueClassifier>>>? classifiers,
+    List<RefTo<AwsGlueClassifier>>? classifiers,
     TfArg<String>? configuration,
     required RefTo<AwsGlueCatalogDatabase> databaseName,
     TfArg<String>? description,

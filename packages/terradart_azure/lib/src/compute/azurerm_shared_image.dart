@@ -32,6 +32,8 @@ extension type const SharedImageDiskTypesNotAllowed._(TfArg<String> _)
   SharedImageDiskTypesNotAllowed.expression(String template)
     : this._(TfArg.expression(template));
   const SharedImageDiskTypesNotAllowed.arg(TfArg<String> arg) : this._(arg);
+  SharedImageDiskTypesNotAllowed.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const standardLrs = SharedImageDiskTypesNotAllowed._(
     TfArgLiteral('Standard_LRS'),
@@ -277,7 +279,7 @@ final class AzurermSharedImage extends Resource {
     SharedImageSecurityType? securityType,
     TfArg<String>? description,
     TfArg<bool>? diskControllerTypeNvmeEnabled,
-    EnumList<SharedImageDiskTypesNotAllowed>? diskTypesNotAllowed,
+    List<SharedImageDiskTypesNotAllowed>? diskTypesNotAllowed,
     TfArg<String>? endOfLifeDate,
     TfArg<String>? eula,
     required RefTo<AzurermSharedImageGallery> galleryName,
@@ -310,7 +312,7 @@ final class AzurermSharedImage extends Resource {
            ...?securityType?.argMap,
            'description': ?description,
            'disk_controller_type_nvme_enabled': ?diskControllerTypeNvmeEnabled,
-           'disk_types_not_allowed': ?diskTypesNotAllowed,
+           'disk_types_not_allowed': ?diskTypesNotAllowed?.encode(),
            'end_of_life_date': ?endOfLifeDate,
            'eula': ?eula,
            'gallery_name': galleryName.encodeAs('name'),

@@ -45,7 +45,7 @@ final class GoogleStorageBucketIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleStorageBucket> bucket,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     StorageBucketIamBindingCondition? condition,
     super.lifecycle,
     super.dependsOn,
@@ -56,7 +56,7 @@ final class GoogleStorageBucketIamBinding extends Resource {
          argMap: {
            'bucket': bucket.encodeAs('name'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
          },

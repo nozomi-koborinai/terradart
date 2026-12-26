@@ -198,7 +198,7 @@ final class CloudfrontDistributionDefaultCacheBehavior {
 
   final TfArg<String> targetOriginId;
 
-  final TfArg<List<RefTo<AwsCloudfrontKeyGroup>>>? trustedKeyGroups;
+  final List<RefTo<AwsCloudfrontKeyGroup>>? trustedKeyGroups;
 
   final TfArg<List<String>>? trustedSigners;
 
@@ -683,7 +683,7 @@ final class CloudfrontDistributionCustomOriginConfig {
 
   final TfArg<num>? originReadTimeout;
 
-  final EnumList<CloudfrontDistributionOriginSslProtocols> originSslProtocols;
+  final List<CloudfrontDistributionOriginSslProtocols> originSslProtocols;
 
   final CloudfrontDistributionOriginMtlsConfig? originMtlsConfig;
 
@@ -765,6 +765,8 @@ extension type const CloudfrontDistributionOriginSslProtocols._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const CloudfrontDistributionOriginSslProtocols.arg(TfArg<String> arg)
     : this._(arg);
+  CloudfrontDistributionOriginSslProtocols.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const sslv3 = CloudfrontDistributionOriginSslProtocols._(
     TfArgLiteral('SSLv3'),

@@ -45,7 +45,7 @@ final class GoogleDataplexDataProductIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleDataplexDataProduct> dataProduct,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     DataplexDataProductIamBindingCondition? condition,
     TfArg<String>? location,
     TfArg<String>? project,
@@ -58,7 +58,7 @@ final class GoogleDataplexDataProductIamBinding extends Resource {
          argMap: {
            'data_product_id': dataProduct.encodeAs('data_product_id'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'location': ?(location ?? dataProduct.alsoAs('location')),

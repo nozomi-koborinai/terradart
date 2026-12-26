@@ -45,6 +45,8 @@ extension type const SecurityScannerScanConfigTargetPlatforms._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const SecurityScannerScanConfigTargetPlatforms.arg(TfArg<String> arg)
     : this._(arg);
+  SecurityScannerScanConfigTargetPlatforms.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const appEngine = SecurityScannerScanConfigTargetPlatforms._(
     TfArgLiteral('APP_ENGINE'),
@@ -189,7 +191,7 @@ final class GoogleSecurityScannerScanConfig extends Resource {
     TfArg<String>? project,
     required TfArg<List<String>> startingUrls,
     TfArg<bool>? staticIpScan,
-    EnumList<SecurityScannerScanConfigTargetPlatforms>? targetPlatforms,
+    List<SecurityScannerScanConfigTargetPlatforms>? targetPlatforms,
     SecurityScannerScanConfigUserAgent? userAgent,
     SecurityScannerScanConfigAuthentication? authentication,
     SecurityScannerScanConfigSchedule? schedule,
@@ -209,7 +211,7 @@ final class GoogleSecurityScannerScanConfig extends Resource {
            'project': ?project,
            'starting_urls': startingUrls,
            'static_ip_scan': ?staticIpScan,
-           'target_platforms': ?targetPlatforms,
+           'target_platforms': ?targetPlatforms?.encode(),
            'user_agent': ?userAgent,
            if (authentication != null)
              'authentication': TfArg.literal(authentication.encode()),

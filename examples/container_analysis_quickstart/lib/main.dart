@@ -83,7 +83,7 @@ final class ContainerAnalysisStack extends Stack {
         'note_viewer_binding',
         note: note.ref,
         role: .literal('roles/containeranalysis.notes.occurrences.viewer'),
-        members: .literal([viewer.principal]),
+        members: [viewer.principal],
         dependsOn: [note, viewer],
       ),
     );

@@ -220,7 +220,7 @@ final class DataprocClusterAuxiliaryNodeGroups {
 final class DataprocClusterNodeGroup {
   const DataprocClusterNodeGroup({required this.roles, this.nodeGroupConfig});
 
-  final EnumList<DataprocClusterRoles> roles;
+  final List<DataprocClusterRoles> roles;
 
   final DataprocClusterNodeGroupConfig? nodeGroupConfig;
 
@@ -238,6 +238,8 @@ extension type const DataprocClusterRoles._(TfArg<String> _)
   DataprocClusterRoles.expression(String template)
     : this._(TfArg.expression(template));
   const DataprocClusterRoles.arg(TfArg<String> arg) : this._(arg);
+  DataprocClusterRoles.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const driver = DataprocClusterRoles._(TfArgLiteral('DRIVER'));
 
@@ -1234,7 +1236,7 @@ final class DataprocClusterSoftwareConfig {
 
   final TfArg<String>? imageVersion;
 
-  final EnumList<DataprocClusterOptionalComponents>? optionalComponents;
+  final List<DataprocClusterOptionalComponents>? optionalComponents;
 
   final TfArg<Map<String, String>>? overrideProperties;
 
@@ -1254,6 +1256,8 @@ extension type const DataprocClusterOptionalComponents._(TfArg<String> _)
   DataprocClusterOptionalComponents.expression(String template)
     : this._(TfArg.expression(template));
   const DataprocClusterOptionalComponents.arg(TfArg<String> arg) : this._(arg);
+  DataprocClusterOptionalComponents.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const alloydbConnector = DataprocClusterOptionalComponents._(
     TfArgLiteral('ALLOYDB_CONNECTOR'),
@@ -1537,7 +1541,7 @@ final class DataprocClusterNodePoolTarget {
 
   final TfArg<String> nodePool;
 
-  final EnumList<DataprocClusterNodePoolTargetRoles> roles;
+  final List<DataprocClusterNodePoolTargetRoles> roles;
 
   final DataprocClusterNodePoolConfig? nodePoolConfig;
 
@@ -1557,6 +1561,8 @@ extension type const DataprocClusterNodePoolTargetRoles._(TfArg<String> _)
   DataprocClusterNodePoolTargetRoles.expression(String template)
     : this._(TfArg.expression(template));
   const DataprocClusterNodePoolTargetRoles.arg(TfArg<String> arg) : this._(arg);
+  DataprocClusterNodePoolTargetRoles.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const defaultCase = DataprocClusterNodePoolTargetRoles._(
     TfArgLiteral('DEFAULT'),

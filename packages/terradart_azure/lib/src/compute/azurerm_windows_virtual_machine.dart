@@ -561,7 +561,7 @@ final class WindowsVirtualMachineGalleryApplication {
 final class WindowsVirtualMachineIdentity {
   const WindowsVirtualMachineIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final WindowsVirtualMachineType type;
 
@@ -1054,7 +1054,7 @@ final class AzurermWindowsVirtualMachine extends Resource {
     required TfArg<String> location,
     TfArg<num>? maxBidPrice,
     required TfArg<String> name,
-    required TfArg<List<RefTo<AzurermNetworkInterface>>> networkInterfaceIds,
+    required List<RefTo<AzurermNetworkInterface>> networkInterfaceIds,
     WindowsVirtualMachinePatchAssessmentMode? patchAssessmentMode,
     WindowsVirtualMachinePatchMode? patchMode,
     TfArg<num>? platformFaultDomain,

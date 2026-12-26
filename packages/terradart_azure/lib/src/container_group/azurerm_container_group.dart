@@ -165,7 +165,7 @@ sealed class ContainerGroupAddress {
 
   /// Sets `subnet_ids`.
   const factory ContainerGroupAddress.subnetIds(
-    TfArg<List<RefTo<AzurermSubnet>>> subnetIds,
+    List<RefTo<AzurermSubnet>> subnetIds,
   ) = ContainerGroupAddressSubnetIds;
 
   /// The Terraform argument this choice sets.
@@ -204,7 +204,7 @@ final class ContainerGroupAddressDnsNameLabel extends ContainerGroupAddress {
 final class ContainerGroupAddressSubnetIds extends ContainerGroupAddress {
   const ContainerGroupAddressSubnetIds(this.subnetIds);
 
-  final TfArg<List<RefTo<AzurermSubnet>>> subnetIds;
+  final List<RefTo<AzurermSubnet>> subnetIds;
 
   @internal
   @override
@@ -625,7 +625,7 @@ final class ContainerGroupDnsConfig {
 final class ContainerGroupIdentity {
   const ContainerGroupIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final ContainerGroupType type;
 

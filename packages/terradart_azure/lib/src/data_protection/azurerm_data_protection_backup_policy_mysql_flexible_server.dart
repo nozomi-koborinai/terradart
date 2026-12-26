@@ -115,15 +115,15 @@ final class DataProtectionBackupPolicyMysqlFlexibleServerCriteria {
   final DataProtectionBackupPolicyMysqlFlexibleServerAbsoluteCriteria?
   absoluteCriteria;
 
-  final EnumList<DataProtectionBackupPolicyMysqlFlexibleServerDaysOfWeek>?
+  final List<DataProtectionBackupPolicyMysqlFlexibleServerDaysOfWeek>?
   daysOfWeek;
 
-  final EnumList<DataProtectionBackupPolicyMysqlFlexibleServerMonthsOfYear>?
+  final List<DataProtectionBackupPolicyMysqlFlexibleServerMonthsOfYear>?
   monthsOfYear;
 
   final TfArg<List<String>>? scheduledBackupTimes;
 
-  final EnumList<DataProtectionBackupPolicyMysqlFlexibleServerWeeksOfMonth>?
+  final List<DataProtectionBackupPolicyMysqlFlexibleServerWeeksOfMonth>?
   weeksOfMonth;
 
   @internal
@@ -191,6 +191,9 @@ extension type const DataProtectionBackupPolicyMysqlFlexibleServerDaysOfWeek._(
   const DataProtectionBackupPolicyMysqlFlexibleServerDaysOfWeek.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  DataProtectionBackupPolicyMysqlFlexibleServerDaysOfWeek.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const friday =
       DataProtectionBackupPolicyMysqlFlexibleServerDaysOfWeek._(
@@ -239,6 +242,9 @@ extension type const DataProtectionBackupPolicyMysqlFlexibleServerMonthsOfYear._
   const DataProtectionBackupPolicyMysqlFlexibleServerMonthsOfYear.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  DataProtectionBackupPolicyMysqlFlexibleServerMonthsOfYear.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const april =
       DataProtectionBackupPolicyMysqlFlexibleServerMonthsOfYear._(
@@ -320,6 +326,9 @@ extension type const DataProtectionBackupPolicyMysqlFlexibleServerWeeksOfMonth._
   const DataProtectionBackupPolicyMysqlFlexibleServerWeeksOfMonth.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  DataProtectionBackupPolicyMysqlFlexibleServerWeeksOfMonth.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const first =
       DataProtectionBackupPolicyMysqlFlexibleServerWeeksOfMonth._(

@@ -240,7 +240,7 @@ resource "aws_s3_bucket" "logs" {
       expect(src, contains('.protocolBuffer'));
       expect(src, contains('.pushConfig(.new('));
       expect(src, contains('ackDeadlineSeconds: .literal(60)'));
-      expect(src, contains('members: .literal([ordersPublisher.principal])'));
+      expect(src, contains('members: [ordersPublisher.principal]'));
       expect(src, contains('dependsOn: [ordersProto, ordersPublisher]'));
       expect(
         src,
@@ -348,7 +348,7 @@ resource "aws_s3_bucket" "logs" {
       expect(
         src,
         contains(
-          "members: .literal([.user('a@example.com'), "
+          "members: [.user('a@example.com'), "
           ".group('sre@example.com'), ",
         ),
       );
@@ -363,7 +363,7 @@ resource "aws_s3_bucket" "logs" {
           r"member: .arg(.expression(r'serviceAccount:${google_service_account.runtime.email}')))",
         ),
       );
-      expect(src, contains("members: .variable('admins'))"));
+      expect(src, contains('members: [.allOf(admins)])'));
     });
   });
 
@@ -434,7 +434,7 @@ resource "aws_s3_bucket" "logs" {
       expect(
         src,
         contains(
-          'permissions: .literal([.read(.any), '
+          'permissions: [.read(.any), '
           '.create(.users(verified: true)), '
           ".update(.user(.literal('u1'))), "
           ".delete(.team(.literal('t1'), role: 'owner')), "
@@ -465,7 +465,7 @@ resource "aws_s3_bucket" "logs" {
       ]) {
         expect(src, contains("arg(.expression(r'$permission'))"));
       }
-      expect(src, contains("permissions: .variable('grants')"));
+      expect(src, contains('permissions: [.allOf(grants)]'));
     });
   });
 
@@ -876,7 +876,7 @@ resource "google_datastream_connection_profile" "warehouse" {
         );
         expect(
           r.files['lib/demo_stack.dart'],
-          contains('selectedRegions: .literal([.usa, .europe])'),
+          contains('selectedRegions: [.usa, .europe]'),
         );
       });
 
@@ -904,7 +904,7 @@ resource "google_datastream_connection_profile" "warehouse" {
         });
         expect(
           r.files['lib/demo_stack.dart'],
-          contains("selectedRegions: .variable('regions')"),
+          contains('selectedRegions: [.allOf(regions)]'),
         );
         expect(r.report.shapes, contains(MigratedShape.enumListVariable));
       });

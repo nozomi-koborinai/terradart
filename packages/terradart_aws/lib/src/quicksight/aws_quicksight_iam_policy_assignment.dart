@@ -44,7 +44,7 @@ extension type const QuicksightIamPolicyAssignmentStatus._(TfArg<String> _)
 final class QuicksightIamPolicyAssignmentIdentities {
   const QuicksightIamPolicyAssignmentIdentities({this.group, this.user});
 
-  final TfArg<List<RefTo<AwsQuicksightGroup>>>? group;
+  final List<RefTo<AwsQuicksightGroup>>? group;
 
   final TfArg<List<String>>? user;
 

@@ -1138,7 +1138,7 @@ final class GoogleCesApp extends Resource {
     CesAppTimeZoneSettings? timeZoneSettings,
     CesAppModelSettings? modelSettings,
     TfArg<String>? globalInstruction,
-    TfArg<List<RefTo<GoogleCesGuardrail>>>? guardrails,
+    List<RefTo<GoogleCesGuardrail>>? guardrails,
     TfArg<String>? rootAgent,
     TfArg<bool>? pinned,
     TfArg<Map<String, String>>? metadata,

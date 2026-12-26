@@ -192,7 +192,7 @@ final class AwsDatasyncLocationFsxOntapFileSystem extends Resource {
   AwsDatasyncLocationFsxOntapFileSystem(
     super.localName, {
     TfArg<String>? region,
-    required TfArg<List<RefTo<AwsSecurityGroup>>> securityGroupArns,
+    required List<RefTo<AwsSecurityGroup>> securityGroupArns,
     required RefTo<AwsFsxOntapStorageVirtualMachine> storageVirtualMachineArn,
     TfArg<String>? subdirectory,
     TfArg<Map<String, String>>? tags,

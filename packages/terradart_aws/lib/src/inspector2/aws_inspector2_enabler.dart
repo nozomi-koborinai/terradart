@@ -13,6 +13,8 @@ extension type const Inspector2EnablerResourceTypes._(TfArg<String> _)
   Inspector2EnablerResourceTypes.expression(String template)
     : this._(TfArg.expression(template));
   const Inspector2EnablerResourceTypes.arg(TfArg<String> arg) : this._(arg);
+  Inspector2EnablerResourceTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const ec2 = Inspector2EnablerResourceTypes._(TfArgLiteral('EC2'));
   static const ecr = Inspector2EnablerResourceTypes._(TfArgLiteral('ECR'));
@@ -41,7 +43,7 @@ final class AwsInspector2Enabler extends Resource {
     super.localName, {
     required TfArg<List<String>> accountIds,
     TfArg<String>? region,
-    required EnumList<Inspector2EnablerResourceTypes> resourceTypes,
+    required List<Inspector2EnablerResourceTypes> resourceTypes,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -51,7 +53,7 @@ final class AwsInspector2Enabler extends Resource {
          argMap: {
            'account_ids': accountIds,
            'region': ?region,
-           'resource_types': resourceTypes,
+           'resource_types': resourceTypes.encode(),
          },
        );
 

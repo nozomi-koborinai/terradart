@@ -382,7 +382,7 @@ final class AwsNetworkInterface extends Resource {
     TfArg<List<String>>? privateIps,
     TfArg<num>? privateIpsCount,
     TfArg<String>? region,
-    TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroups,
+    List<RefTo<AwsSecurityGroup>>? securityGroups,
     TfArg<bool>? sourceDestCheck,
     required RefTo<AwsSubnet> subnetId,
     TfArg<Map<String, String>>? tags,

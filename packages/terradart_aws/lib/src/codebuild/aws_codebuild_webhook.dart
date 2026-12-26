@@ -200,7 +200,7 @@ final class CodebuildWebhookPullRequestBuildPolicy {
     required this.requiresCommentApproval,
   });
 
-  final EnumList<CodebuildWebhookApproverRoles>? approverRoles;
+  final List<CodebuildWebhookApproverRoles>? approverRoles;
 
   final CodebuildWebhookRequiresCommentApproval requiresCommentApproval;
 
@@ -219,6 +219,8 @@ extension type const CodebuildWebhookApproverRoles._(TfArg<String> _)
   CodebuildWebhookApproverRoles.expression(String template)
     : this._(TfArg.expression(template));
   const CodebuildWebhookApproverRoles.arg(TfArg<String> arg) : this._(arg);
+  CodebuildWebhookApproverRoles.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const githubRead = CodebuildWebhookApproverRoles._(
     TfArgLiteral('GITHUB_READ'),

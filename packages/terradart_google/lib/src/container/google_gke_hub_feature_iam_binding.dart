@@ -45,7 +45,7 @@ final class GoogleGkeHubFeatureIamBinding extends Resource {
     required RefTo<GoogleGkeHubFeature> feature,
     TfArg<String>? location,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     TfArg<String>? project,
     GkeHubFeatureIamBindingCondition? condition,
     super.lifecycle,
@@ -58,7 +58,7 @@ final class GoogleGkeHubFeatureIamBinding extends Resource {
            'name': feature.encodeAs('name'),
            'location': ?(location ?? feature.alsoAs('location')),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            'project': ?(project ?? feature.alsoAs('project')),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),

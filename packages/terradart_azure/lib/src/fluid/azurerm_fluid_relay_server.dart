@@ -58,7 +58,7 @@ final class FluidRelayServerCustomerManagedKey {
 final class FluidRelayServerIdentity {
   const FluidRelayServerIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final FluidRelayServerType type;
 

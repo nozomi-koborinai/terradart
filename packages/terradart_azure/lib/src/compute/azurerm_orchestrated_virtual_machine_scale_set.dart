@@ -734,7 +734,7 @@ final class OrchestratedVirtualMachineScaleSetIdentity {
     required this.type,
   });
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>> identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>> identityIds;
 
   final OrchestratedVirtualMachineScaleSetType type;
 
@@ -894,10 +894,10 @@ final class OrchestratedVirtualMachineScaleSetIpConfiguration {
 
   final TfArg<List<String>>? applicationGatewayBackendAddressPoolIds;
 
-  final TfArg<List<RefTo<AzurermApplicationSecurityGroup>>>?
+  final List<RefTo<AzurermApplicationSecurityGroup>>?
   applicationSecurityGroupIds;
 
-  final TfArg<List<RefTo<AzurermLbBackendAddressPool>>>?
+  final List<RefTo<AzurermLbBackendAddressPool>>?
   loadBalancerBackendAddressPoolIds;
 
   final TfArg<String> name;

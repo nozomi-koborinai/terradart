@@ -91,8 +91,7 @@ final class NetworkServicesLbTrafficExtensionExtensions {
 
   final TfArg<String> service;
 
-  final EnumList<NetworkServicesLbTrafficExtensionSupportedEvents>?
-  supportedEvents;
+  final List<NetworkServicesLbTrafficExtensionSupportedEvents>? supportedEvents;
 
   final TfArg<String>? timeout;
 
@@ -122,6 +121,9 @@ extension type const NetworkServicesLbTrafficExtensionSupportedEvents._(
     : this._(TfArg.expression(template));
   const NetworkServicesLbTrafficExtensionSupportedEvents.arg(TfArg<String> arg)
     : this._(arg);
+  NetworkServicesLbTrafficExtensionSupportedEvents.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const requestHeaders =
       NetworkServicesLbTrafficExtensionSupportedEvents._(

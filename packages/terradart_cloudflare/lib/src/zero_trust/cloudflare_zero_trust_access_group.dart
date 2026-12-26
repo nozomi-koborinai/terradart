@@ -644,7 +644,7 @@ final class ZeroTrustAccessGroupServiceTokenTag {
 final class ZeroTrustAccessGroupUserRiskScore {
   const ZeroTrustAccessGroupUserRiskScore({required this.userRiskScore});
 
-  final EnumList<ZeroTrustAccessGroupUserRiskScoreUserRiskScore> userRiskScore;
+  final List<ZeroTrustAccessGroupUserRiskScoreUserRiskScore> userRiskScore;
 
   @internal
   Map<String, Object?> encode() => {
@@ -663,6 +663,9 @@ extension type const ZeroTrustAccessGroupUserRiskScoreUserRiskScore._(
     : this._(TfArg.expression(template));
   const ZeroTrustAccessGroupUserRiskScoreUserRiskScore.arg(TfArg<String> arg)
     : this._(arg);
+  ZeroTrustAccessGroupUserRiskScoreUserRiskScore.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const low = ZeroTrustAccessGroupUserRiskScoreUserRiskScore._(
     TfArgLiteral('low'),

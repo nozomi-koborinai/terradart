@@ -390,7 +390,7 @@ final class EcsDaemonTaskDefinitionDevice {
 
   final TfArg<String> hostPath;
 
-  final EnumList<EcsDaemonTaskDefinitionPermissions>? permissions;
+  final List<EcsDaemonTaskDefinitionPermissions>? permissions;
 
   @internal
   Map<String, Object?> encode() => {
@@ -408,6 +408,8 @@ extension type const EcsDaemonTaskDefinitionPermissions._(TfArg<String> _)
   EcsDaemonTaskDefinitionPermissions.expression(String template)
     : this._(TfArg.expression(template));
   const EcsDaemonTaskDefinitionPermissions.arg(TfArg<String> arg) : this._(arg);
+  EcsDaemonTaskDefinitionPermissions.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const read = EcsDaemonTaskDefinitionPermissions._(
     TfArgLiteral('read'),

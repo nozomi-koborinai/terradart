@@ -75,9 +75,9 @@ final class StorageTransferJobLoggingConfig {
 
   final TfArg<bool>? enableOnPremGcsTransferLogs;
 
-  final EnumList<StorageTransferJobLogActionStates>? logActionStates;
+  final List<StorageTransferJobLogActionStates>? logActionStates;
 
-  final EnumList<StorageTransferJobLogActions>? logActions;
+  final List<StorageTransferJobLogActions>? logActions;
 
   @internal
   Map<String, Object?> encode() => {
@@ -96,6 +96,8 @@ extension type const StorageTransferJobLogActionStates._(TfArg<String> _)
   StorageTransferJobLogActionStates.expression(String template)
     : this._(TfArg.expression(template));
   const StorageTransferJobLogActionStates.arg(TfArg<String> arg) : this._(arg);
+  StorageTransferJobLogActionStates.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const succeeded = StorageTransferJobLogActionStates._(
     TfArgLiteral('SUCCEEDED'),
@@ -122,6 +124,8 @@ extension type const StorageTransferJobLogActions._(TfArg<String> _)
   StorageTransferJobLogActions.expression(String template)
     : this._(TfArg.expression(template));
   const StorageTransferJobLogActions.arg(TfArg<String> arg) : this._(arg);
+  StorageTransferJobLogActions.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const find = StorageTransferJobLogActions._(TfArgLiteral('FIND'));
   static const delete = StorageTransferJobLogActions._(TfArgLiteral('DELETE'));
@@ -140,7 +144,7 @@ final class StorageTransferJobNotificationConfig {
     required this.pubsubTopic,
   });
 
-  final EnumList<StorageTransferJobEventTypes>? eventTypes;
+  final List<StorageTransferJobEventTypes>? eventTypes;
 
   final StorageTransferJobPayloadFormat payloadFormat;
 
@@ -162,6 +166,8 @@ extension type const StorageTransferJobEventTypes._(TfArg<String> _)
   StorageTransferJobEventTypes.expression(String template)
     : this._(TfArg.expression(template));
   const StorageTransferJobEventTypes.arg(TfArg<String> arg) : this._(arg);
+  StorageTransferJobEventTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const transferOperationSuccess = StorageTransferJobEventTypes._(
     TfArgLiteral('TRANSFER_OPERATION_SUCCESS'),

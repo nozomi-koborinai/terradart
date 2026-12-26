@@ -16,6 +16,8 @@ extension type const GkeBackupBackupPlanDayOfWeek._(TfArg<String> _)
   GkeBackupBackupPlanDayOfWeek.expression(String template)
     : this._(TfArg.expression(template));
   const GkeBackupBackupPlanDayOfWeek.arg(TfArg<String> arg) : this._(arg);
+  GkeBackupBackupPlanDayOfWeek.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const monday = GkeBackupBackupPlanDayOfWeek._(TfArgLiteral('MONDAY'));
   static const tuesday = GkeBackupBackupPlanDayOfWeek._(
@@ -48,7 +50,7 @@ extension type const GkeBackupBackupPlanDayOfWeek._(TfArg<String> _)
 class GkeBackupBackupPlanExclusionWindowDaysOfWeek {
   const GkeBackupBackupPlanExclusionWindowDaysOfWeek({this.daysOfWeek});
 
-  final EnumList<GkeBackupBackupPlanDayOfWeek>? daysOfWeek;
+  final List<GkeBackupBackupPlanDayOfWeek>? daysOfWeek;
 
   Map<String, Object?> toArgMap() => {'days_of_week': ?daysOfWeek?.toTfJson()};
 }

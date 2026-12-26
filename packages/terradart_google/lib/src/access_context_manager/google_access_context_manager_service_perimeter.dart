@@ -47,7 +47,7 @@ final class AccessContextManagerServicePerimeterSpec {
     this.vpcAccessibleServices,
   });
 
-  final TfArg<List<RefTo<GoogleAccessContextManagerAccessLevel>>>? accessLevels;
+  final List<RefTo<GoogleAccessContextManagerAccessLevel>>? accessLevels;
 
   final TfArg<List<String>>? resources;
 
@@ -407,7 +407,7 @@ final class AccessContextManagerServicePerimeterVpcAccessibleServices {
 
   final TfArg<bool>? enableRestriction;
 
-  final EnumList<
+  final List<
     AccessContextManagerServicePerimeterServicePatternsEnforcementScopes
   >?
   servicePatternsEnforcementScopes;
@@ -442,6 +442,9 @@ extension type const AccessContextManagerServicePerimeterServicePatternsEnforcem
   const AccessContextManagerServicePerimeterServicePatternsEnforcementScopes.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  AccessContextManagerServicePerimeterServicePatternsEnforcementScopes.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const googleApisViaPrivatePath =
       AccessContextManagerServicePerimeterServicePatternsEnforcementScopes._(
@@ -529,7 +532,7 @@ final class AccessContextManagerServicePerimeterStatus {
     this.vpcAccessibleServices,
   });
 
-  final TfArg<List<RefTo<GoogleAccessContextManagerAccessLevel>>>? accessLevels;
+  final List<RefTo<GoogleAccessContextManagerAccessLevel>>? accessLevels;
 
   final TfArg<List<String>>? resources;
 

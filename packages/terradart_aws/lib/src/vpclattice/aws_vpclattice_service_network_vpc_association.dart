@@ -78,7 +78,7 @@ final class AwsVpclatticeServiceNetworkVpcAssociation extends Resource {
     super.localName, {
     TfArg<bool>? privateDnsEnabled,
     TfArg<String>? region,
-    TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupIds,
+    List<RefTo<AwsSecurityGroup>>? securityGroupIds,
     required TfArg<String> serviceNetworkIdentifier,
     TfArg<Map<String, String>>? tags,
     required RefTo<AwsVpc> vpcIdentifier,

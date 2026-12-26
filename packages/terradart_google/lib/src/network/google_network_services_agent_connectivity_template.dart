@@ -52,6 +52,9 @@ extension type const NetworkServicesAgentConnectivityTemplateAccessTypes._(
   const NetworkServicesAgentConnectivityTemplateAccessTypes.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  NetworkServicesAgentConnectivityTemplateAccessTypes.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const public = NetworkServicesAgentConnectivityTemplateAccessTypes._(
     TfArgLiteral('PUBLIC'),
@@ -256,7 +259,7 @@ final class GoogleNetworkServicesAgentConnectivityTemplate extends Resource {
     required TfArg<String> agentConnectivityTemplateId,
     required TfArg<String> location,
     required NetworkServicesAgentConnectivityTemplateAccessPath accessPath,
-    EnumList<NetworkServicesAgentConnectivityTemplateAccessTypes>? accessTypes,
+    List<NetworkServicesAgentConnectivityTemplateAccessTypes>? accessTypes,
     NetworkServicesAgentConnectivityTemplateEgressNetworkConfig?
     egressNetworkConfig,
     TfArg<String>? description,
@@ -275,7 +278,7 @@ final class GoogleNetworkServicesAgentConnectivityTemplate extends Resource {
            'agent_connectivity_template_id': agentConnectivityTemplateId,
            'location': location,
            'access_path': accessPath,
-           'access_types': ?accessTypes,
+           'access_types': ?accessTypes?.encode(),
            if (egressNetworkConfig != null)
              'egress_network_config': TfArg.literal(
                egressNetworkConfig.encode(),

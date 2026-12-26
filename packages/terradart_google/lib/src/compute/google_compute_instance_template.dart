@@ -426,7 +426,7 @@ final class ComputeInstanceTemplateDisk {
 
   final TfArg<Map<String, String>>? resourceManagerTags;
 
-  final TfArg<List<RefTo<GoogleComputeResourcePolicy>>>? resourcePolicies;
+  final List<RefTo<GoogleComputeResourcePolicy>>? resourcePolicies;
 
   final TfArg<String>? source;
 
@@ -1215,7 +1215,7 @@ final class GoogleComputeInstanceTemplate extends Resource {
     TfArg<String>? minCpuPlatform,
     TfArg<String>? region,
     TfArg<Map<String, String>>? resourceManagerTags,
-    TfArg<List<RefTo<GoogleComputeResourcePolicy>>>? resourcePolicies,
+    List<RefTo<GoogleComputeResourcePolicy>>? resourcePolicies,
     ComputeInstanceTemplateKeyRevocationActionType? keyRevocationActionType,
     required List<ComputeInstanceTemplateDisk> disk,
     List<ComputeInstanceTemplateNetworkInterface>? networkInterface,

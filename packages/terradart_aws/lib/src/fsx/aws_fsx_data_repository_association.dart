@@ -34,7 +34,7 @@ final class FsxDataRepositoryAssociationS3 {
 final class FsxDataRepositoryAssociationAutoExportPolicy {
   const FsxDataRepositoryAssociationAutoExportPolicy({this.events});
 
-  final EnumList<FsxDataRepositoryAssociationEvents>? events;
+  final List<FsxDataRepositoryAssociationEvents>? events;
 
   @internal
   Map<String, Object?> encode() => {'events': ?events?.toTfJson()};
@@ -48,6 +48,8 @@ extension type const FsxDataRepositoryAssociationEvents._(TfArg<String> _)
   FsxDataRepositoryAssociationEvents.expression(String template)
     : this._(TfArg.expression(template));
   const FsxDataRepositoryAssociationEvents.arg(TfArg<String> arg) : this._(arg);
+  FsxDataRepositoryAssociationEvents.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const newCase = FsxDataRepositoryAssociationEvents._(
     TfArgLiteral('NEW'),
@@ -72,7 +74,7 @@ extension type const FsxDataRepositoryAssociationEvents._(TfArg<String> _)
 final class FsxDataRepositoryAssociationAutoImportPolicy {
   const FsxDataRepositoryAssociationAutoImportPolicy({this.events});
 
-  final EnumList<FsxDataRepositoryAssociationEvents>? events;
+  final List<FsxDataRepositoryAssociationEvents>? events;
 
   @internal
   Map<String, Object?> encode() => {'events': ?events?.toTfJson()};

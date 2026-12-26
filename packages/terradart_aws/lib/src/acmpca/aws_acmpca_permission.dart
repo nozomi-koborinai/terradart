@@ -15,6 +15,8 @@ extension type const AcmpcaPermissionActions._(TfArg<String> _)
   AcmpcaPermissionActions.expression(String template)
     : this._(TfArg.expression(template));
   const AcmpcaPermissionActions.arg(TfArg<String> arg) : this._(arg);
+  AcmpcaPermissionActions.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const issueCertificate = AcmpcaPermissionActions._(
     TfArgLiteral('IssueCertificate'),
@@ -53,7 +55,7 @@ extension type const AcmpcaPermissionPrincipal._(TfArg<String> _)
 final class AwsAcmpcaPermission extends Resource {
   AwsAcmpcaPermission(
     super.localName, {
-    required EnumList<AcmpcaPermissionActions> actions,
+    required List<AcmpcaPermissionActions> actions,
     required RefTo<AwsAcmpcaCertificateAuthority> certificateAuthorityArn,
     required AcmpcaPermissionPrincipal principal,
     TfArg<String>? region,
@@ -65,7 +67,7 @@ final class AwsAcmpcaPermission extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'actions': actions,
+           'actions': actions.encode(),
            'certificate_authority_arn': certificateAuthorityArn.encodeAs('arn'),
            'principal': principal,
            'region': ?region,

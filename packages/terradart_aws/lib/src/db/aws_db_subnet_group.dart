@@ -82,7 +82,7 @@ final class AwsDbSubnetGroup extends Resource {
     TfArg<String>? description,
     DbSubnetGroupName? name,
     TfArg<String>? region,
-    required TfArg<List<RefTo<AwsSubnet>>> subnetIds,
+    required List<RefTo<AwsSubnet>> subnetIds,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
     super.dependsOn,

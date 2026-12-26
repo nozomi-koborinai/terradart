@@ -148,7 +148,7 @@ final class AssetsStack extends Stack {
         'assets_admin_binding',
         bucket: assets.ref,
         role: .literal('roles/storage.objectAdmin'),
-        members: .literal([assetsAdmin.principal]),
+        members: [assetsAdmin.principal],
         dependsOn: [assetsAdmin],
       ),
     );
@@ -320,7 +320,7 @@ final class AssetsStack extends Stack {
         bucket: assets.ref,
         topic: objectEventsTopic.ref,
         payloadFormat: .jsonApiV1,
-        eventTypes: .literal([.objectFinalize, .objectDelete]),
+        eventTypes: [.objectFinalize, .objectDelete],
         objectNamePrefix: objectPrefix.output<String>('prefix'),
         dependsOn: [objectEventsTopic],
       ),

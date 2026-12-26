@@ -25,7 +25,7 @@ final class AzurermDataProtectionBackupInstanceDataLakeStorage
     required TfArg<String> location,
     required TfArg<String> name,
     required RefTo<AzurermStorageAccount> storageAccountId,
-    required TfArg<List<RefTo<AzurermStorageContainer>>> storageContainerNames,
+    required List<RefTo<AzurermStorageContainer>> storageContainerNames,
     super.lifecycle,
     super.dependsOn,
     super.provider,

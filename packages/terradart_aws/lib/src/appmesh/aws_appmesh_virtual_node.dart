@@ -250,8 +250,7 @@ final class AppmeshVirtualNodeValidationTrust {
 final class AppmeshVirtualNodeTrustAcm {
   const AppmeshVirtualNodeTrustAcm({required this.certificateAuthorityArns});
 
-  final TfArg<List<RefTo<AwsAcmpcaCertificateAuthority>>>
-  certificateAuthorityArns;
+  final List<RefTo<AwsAcmpcaCertificateAuthority>> certificateAuthorityArns;
 
   @internal
   Map<String, Object?> encode() => {

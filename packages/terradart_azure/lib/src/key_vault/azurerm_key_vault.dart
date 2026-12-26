@@ -40,7 +40,7 @@ final class KeyVaultNetworkAcls {
 
   final TfArg<List<String>>? ipRules;
 
-  final TfArg<List<RefTo<AzurermSubnet>>>? virtualNetworkSubnetIds;
+  final List<RefTo<AzurermSubnet>>? virtualNetworkSubnetIds;
 
   @internal
   Map<String, Object?> encode() => {

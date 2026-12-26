@@ -228,7 +228,7 @@ final class StackHciDeploymentSettingIntent {
 
   final TfArg<bool>? qosPolicyOverrideEnabled;
 
-  final EnumList<StackHciDeploymentSettingTrafficType> trafficType;
+  final List<StackHciDeploymentSettingTrafficType> trafficType;
 
   final TfArg<bool>? virtualSwitchConfigurationOverrideEnabled;
 
@@ -266,6 +266,8 @@ extension type const StackHciDeploymentSettingTrafficType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const StackHciDeploymentSettingTrafficType.arg(TfArg<String> arg)
     : this._(arg);
+  StackHciDeploymentSettingTrafficType.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const compute = StackHciDeploymentSettingTrafficType._(
     TfArgLiteral('Compute'),

@@ -44,7 +44,7 @@ final class AppwriteStorageBucket extends Resource {
     StorageBucketCompression? compression,
     TfArg<bool>? encryption,
     TfArg<bool>? antivirus,
-    TfArg<List<AppwritePermission>>? permissions,
+    List<AppwritePermission>? permissions,
     RefTo<AppwriteProject>? projectId,
     super.lifecycle,
     super.dependsOn,
@@ -61,7 +61,7 @@ final class AppwriteStorageBucket extends Resource {
            'compression': ?compression,
            'encryption': ?encryption,
            'antivirus': ?antivirus,
-           'permissions': ?permissions,
+           'permissions': ?permissions?.encode(),
            'project_id': ?projectId?.encodeAs('id'),
          },
        );

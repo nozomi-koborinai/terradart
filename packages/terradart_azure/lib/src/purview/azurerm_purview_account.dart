@@ -19,7 +19,7 @@ const Set<String> _azurermPurviewAccountSensitive = <String>{
 final class PurviewAccountIdentity {
   const PurviewAccountIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final PurviewAccountType type;
 

@@ -79,8 +79,7 @@ final class NetworkServicesLbEdgeExtensionExtensions {
 
   final RefTo<GoogleNetworkServicesWasmPlugin> service;
 
-  final EnumList<NetworkServicesLbEdgeExtensionSupportedEvents>?
-  supportedEvents;
+  final List<NetworkServicesLbEdgeExtensionSupportedEvents>? supportedEvents;
 
   @internal
   Map<String, Object?> encode() => {
@@ -104,6 +103,8 @@ extension type const NetworkServicesLbEdgeExtensionSupportedEvents._(
     : this._(TfArg.expression(template));
   const NetworkServicesLbEdgeExtensionSupportedEvents.arg(TfArg<String> arg)
     : this._(arg);
+  NetworkServicesLbEdgeExtensionSupportedEvents.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const requestHeaders = NetworkServicesLbEdgeExtensionSupportedEvents._(
     TfArgLiteral('REQUEST_HEADERS'),
@@ -178,8 +179,7 @@ final class GoogleNetworkServicesLbEdgeExtension extends Resource {
     required TfArg<String> location,
     required NetworkServicesLbEdgeExtensionLoadBalancingScheme
     loadBalancingScheme,
-    required TfArg<List<RefTo<GoogleComputeGlobalForwardingRule>>>
-    forwardingRules,
+    required List<RefTo<GoogleComputeGlobalForwardingRule>> forwardingRules,
     required List<NetworkServicesLbEdgeExtensionChains> extensionChains,
     TfArg<String>? description,
     TfArg<Map<String, String>>? labels,

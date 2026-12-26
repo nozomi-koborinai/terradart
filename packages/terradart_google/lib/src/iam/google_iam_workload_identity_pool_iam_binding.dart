@@ -46,7 +46,7 @@ final class GoogleIamWorkloadIdentityPoolIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleIamWorkloadIdentityPool> workloadIdentityPool,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     TfArg<String>? project,
     IamWorkloadIdentityPoolIamBindingCondition? condition,
     super.lifecycle,
@@ -60,7 +60,7 @@ final class GoogleIamWorkloadIdentityPoolIamBinding extends Resource {
              'workload_identity_pool_id',
            ),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            'project': ?(project ?? workloadIdentityPool.alsoAs('project')),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),

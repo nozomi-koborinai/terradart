@@ -36,7 +36,7 @@ final class EcsClusterCapacityProvidersDefaultCapacityProviderStrategy {
 final class AwsEcsClusterCapacityProviders extends Resource {
   AwsEcsClusterCapacityProviders(
     super.localName, {
-    TfArg<List<RefTo<AwsEcsCapacityProvider>>>? capacityProviders,
+    List<RefTo<AwsEcsCapacityProvider>>? capacityProviders,
     required TfArg<String> clusterName,
     TfArg<String>? region,
     List<EcsClusterCapacityProvidersDefaultCapacityProviderStrategy>?

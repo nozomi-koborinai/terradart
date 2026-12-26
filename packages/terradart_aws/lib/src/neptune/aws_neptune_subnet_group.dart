@@ -82,7 +82,7 @@ final class AwsNeptuneSubnetGroup extends Resource {
     TfArg<String>? description,
     NeptuneSubnetGroupName? name,
     TfArg<String>? region,
-    required TfArg<List<RefTo<AwsSubnet>>> subnetIds,
+    required List<RefTo<AwsSubnet>> subnetIds,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
     super.dependsOn,

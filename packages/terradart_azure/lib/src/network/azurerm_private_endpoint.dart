@@ -72,7 +72,7 @@ final class PrivateEndpointPrivateDnsZoneGroup {
 
   final TfArg<String> name;
 
-  final TfArg<List<RefTo<AzurermPrivateDnsZone>>> privateDnsZoneIds;
+  final List<RefTo<AzurermPrivateDnsZone>> privateDnsZoneIds;
 
   @internal
   Map<String, Object?> encode() => {

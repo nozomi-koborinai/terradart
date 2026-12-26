@@ -564,7 +564,7 @@ extension type const ManagedRedisModuleName._(TfArg<String> _)
 final class ManagedRedisIdentity {
   const ManagedRedisIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final ManagedRedisType type;
 

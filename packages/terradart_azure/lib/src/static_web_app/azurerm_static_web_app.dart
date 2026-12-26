@@ -89,7 +89,7 @@ extension type const StaticWebAppEnvironments._(TfArg<String> _)
 final class StaticWebAppIdentity {
   const StaticWebAppIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final StaticWebAppType type;
 

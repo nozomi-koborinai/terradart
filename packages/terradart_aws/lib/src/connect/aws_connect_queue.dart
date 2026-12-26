@@ -58,7 +58,7 @@ final class AwsConnectQueue extends Resource {
     required RefTo<AwsConnectInstance> instanceId,
     TfArg<num>? maxContacts,
     required TfArg<String> name,
-    TfArg<List<RefTo<AwsConnectQuickConnect>>>? quickConnectIds,
+    List<RefTo<AwsConnectQuickConnect>>? quickConnectIds,
     TfArg<String>? region,
     ConnectQueueStatus? status,
     TfArg<Map<String, String>>? tags,

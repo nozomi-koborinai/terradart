@@ -64,7 +64,7 @@ final class BedrockagentcoreOnlineEvaluationConfigCloudwatchLogs {
     required this.serviceNames,
   });
 
-  final TfArg<List<RefTo<AwsCloudwatchLogGroup>>> logGroupNames;
+  final List<RefTo<AwsCloudwatchLogGroup>> logGroupNames;
 
   final TfArg<List<String>> serviceNames;
 

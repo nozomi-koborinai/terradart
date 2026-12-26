@@ -36,13 +36,11 @@ final class _FakeSubnet extends Resource {
 }
 
 final class _FakeInstance extends Resource {
-  _FakeInstance(
-    super.localName, {
-    required TfArg<List<RefTo<_FakeNetwork>>> networks,
-  }) : super(
-         terraformType: 'fake_instance',
-         argMap: {'networks': networks.encodeAs('id')},
-       );
+  _FakeInstance(super.localName, {required List<RefTo<_FakeNetwork>> networks})
+    : super(
+        terraformType: 'fake_instance',
+        argMap: {'networks': networks.encodeAs('id')},
+      );
 
   @override
   Set<String> get sensitiveFields => const {};
@@ -137,21 +135,28 @@ void main() {
   });
 
   test('a list of references encodes each element', () {
-    final literal = TfArg<List<RefTo<_FakeNetwork>>>.literal([
+    final literal = <RefTo<_FakeNetwork>>[
       vpc.ref,
       vpc.ref.pinned('name'),
       .literal('n'),
-    ]).encodeAs('id');
+    ].encodeAs('id');
     expect(TfJsonEncoder.encodeArg(literal), [
       r'${fake_network.main.id}',
       r'${fake_network.main.name}',
       'n',
     ]);
     expect(
-      TfArg.variable<List<RefTo<_FakeNetwork>>>(
-        'networks',
-      ).encodeAs('id').toTfJson(),
+      <RefTo<_FakeNetwork>>[
+        .allOf(.variable('networks')),
+      ].encodeAs('id').toTfJson(),
       r'${var.networks}',
+    );
+    expect(
+      <RefTo<_FakeNetwork>>[
+        vpc.ref,
+        .allOf(.variable('networks')),
+      ].encodeAs('id').toTfJson(),
+      r'${flatten([fake_network.main.id, var.networks])}',
     );
   });
 
@@ -167,7 +172,7 @@ void main() {
     );
     stack
       ..add(vpc)
-      ..add(_FakeInstance('vm', networks: .literal([vpc.ref, .literal('n')])));
+      ..add(_FakeInstance('vm', networks: [vpc.ref, .literal('n')]));
     final resources = stack.synth().tfJson['resource'] as Map<String, Object?>;
     final vm = (resources['fake_instance']! as Map)['vm'] as Map;
     expect(vm['networks'], [r'${fake_network.main.id}', 'n']);

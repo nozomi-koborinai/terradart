@@ -19,7 +19,7 @@ final class LighthouseDefinitionAuthorization {
     required this.roleDefinitionId,
   });
 
-  final TfArg<List<RefTo<AzurermRoleDefinition>>>? delegatedRoleDefinitionIds;
+  final List<RefTo<AzurermRoleDefinition>>? delegatedRoleDefinitionIds;
 
   final TfArg<String>? principalDisplayName;
 

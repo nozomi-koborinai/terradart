@@ -47,7 +47,7 @@ final class GoogleIapWebRegionForwardingRuleServiceIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleComputeForwardingRule> forwardingRuleRegionServiceName,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     IapWebRegionForwardingRuleServiceIamBindingCondition? condition,
     TfArg<String>? region,
     TfArg<String>? project,
@@ -61,7 +61,7 @@ final class GoogleIapWebRegionForwardingRuleServiceIamBinding extends Resource {
            'forwarding_rule_region_service_name':
                forwardingRuleRegionServiceName.encodeAs('name'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'region': ?region,

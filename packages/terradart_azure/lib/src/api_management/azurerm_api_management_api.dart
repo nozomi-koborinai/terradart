@@ -45,6 +45,8 @@ extension type const ApiManagementApiProtocols._(TfArg<String> _)
   ApiManagementApiProtocols.expression(String template)
     : this._(TfArg.expression(template));
   const ApiManagementApiProtocols.arg(TfArg<String> arg) : this._(arg);
+  ApiManagementApiProtocols.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const http = ApiManagementApiProtocols._(TfArgLiteral('http'));
   static const https = ApiManagementApiProtocols._(TfArgLiteral('https'));
@@ -297,7 +299,7 @@ final class ApiManagementApiOpenidAuthentication {
     required this.openidProviderName,
   });
 
-  final EnumList<ApiManagementApiBearerTokenSendingMethods>?
+  final List<ApiManagementApiBearerTokenSendingMethods>?
   bearerTokenSendingMethods;
 
   final RefTo<AzurermApiManagementOpenidConnectProvider> openidProviderName;
@@ -320,6 +322,8 @@ extension type const ApiManagementApiBearerTokenSendingMethods._(
     : this._(TfArg.expression(template));
   const ApiManagementApiBearerTokenSendingMethods.arg(TfArg<String> arg)
     : this._(arg);
+  ApiManagementApiBearerTokenSendingMethods.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const authorizationHeader =
       ApiManagementApiBearerTokenSendingMethods._(
@@ -367,7 +371,7 @@ final class AzurermApiManagementApi extends Resource {
     TfArg<String>? displayName,
     required TfArg<String> name,
     TfArg<String>? path,
-    EnumList<ApiManagementApiProtocols>? protocols,
+    List<ApiManagementApiProtocols>? protocols,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     required TfArg<String> revision,
     TfArg<String>? revisionDescription,
@@ -397,7 +401,7 @@ final class AzurermApiManagementApi extends Resource {
            'display_name': ?displayName,
            'name': name,
            'path': ?path,
-           'protocols': ?protocols,
+           'protocols': ?protocols?.encode(),
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'revision': revision,
            'revision_description': ?revisionDescription,

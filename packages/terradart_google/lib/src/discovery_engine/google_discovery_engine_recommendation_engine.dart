@@ -335,7 +335,7 @@ final class GoogleDiscoveryEngineRecommendationEngine extends Resource {
     required DiscoveryEngineRecommendationEngineLocation location,
     required TfArg<String> engineId,
     required TfArg<String> displayName,
-    required TfArg<List<RefTo<GoogleDiscoveryEngineDataStore>>> dataStoreIds,
+    required List<RefTo<GoogleDiscoveryEngineDataStore>> dataStoreIds,
     DiscoveryEngineRecommendationEngineIndustryVertical? industryVertical,
     DiscoveryEngineRecommendationEngineMediaRecommendationEngineConfig?
     mediaRecommendationEngineConfig,

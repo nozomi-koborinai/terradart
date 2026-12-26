@@ -18,6 +18,8 @@ extension type const DataAdvisorRecommendationsFilterByCategory._(
     : this._(TfArg.expression(template));
   const DataAdvisorRecommendationsFilterByCategory.arg(TfArg<String> arg)
     : this._(arg);
+  DataAdvisorRecommendationsFilterByCategory.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const cost = DataAdvisorRecommendationsFilterByCategory._(
     TfArgLiteral('Cost'),
@@ -52,9 +54,9 @@ extension type const DataAdvisorRecommendationsFilterByCategory._(
 final class DataAzurermAdvisorRecommendations extends Data {
   DataAzurermAdvisorRecommendations(
     super.localName, {
-    EnumList<DataAdvisorRecommendationsFilterByCategory>? filterByCategory,
+    List<DataAdvisorRecommendationsFilterByCategory>? filterByCategory,
     TfArg<List<String>>? filterByRecommendationTypeGuids,
-    TfArg<List<RefTo<AzurermResourceGroup>>>? filterByResourceGroups,
+    List<RefTo<AzurermResourceGroup>>? filterByResourceGroups,
     TfArg<List<String>>? filterByResourceIds,
     super.dependsOn,
     super.provider,
@@ -62,7 +64,7 @@ final class DataAzurermAdvisorRecommendations extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'filter_by_category': ?filterByCategory,
+           'filter_by_category': ?filterByCategory?.encode(),
            'filter_by_recommendation_type_guids':
                ?filterByRecommendationTypeGuids,
            'filter_by_resource_groups': ?filterByResourceGroups?.encodeAs(

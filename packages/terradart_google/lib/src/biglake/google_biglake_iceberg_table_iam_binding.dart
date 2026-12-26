@@ -49,7 +49,7 @@ final class GoogleBiglakeIcebergTableIamBinding extends Resource {
     TfArg<String>? namespace,
     required RefTo<GoogleBiglakeIcebergTable> table,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     TfArg<String>? project,
     BiglakeIcebergTableIamBindingCondition? condition,
     super.lifecycle,
@@ -63,7 +63,7 @@ final class GoogleBiglakeIcebergTableIamBinding extends Resource {
            'namespace': ?(namespace ?? table.alsoAs('namespace')),
            'name': table.encodeAs('name'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            'project': ?(project ?? table.alsoAs('project')),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),

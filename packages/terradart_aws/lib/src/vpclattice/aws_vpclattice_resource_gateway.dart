@@ -71,8 +71,8 @@ final class AwsVpclatticeResourceGateway extends Resource {
     TfArg<String>? region,
     VpclatticeResourceGatewayResourceConfigDnsResolution?
     resourceConfigDnsResolution,
-    TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupIds,
-    required TfArg<List<RefTo<AwsSubnet>>> subnetIds,
+    List<RefTo<AwsSecurityGroup>>? securityGroupIds,
+    required List<RefTo<AwsSubnet>> subnetIds,
     TfArg<Map<String, String>>? tags,
     required RefTo<AwsVpc> vpcId,
     super.lifecycle,

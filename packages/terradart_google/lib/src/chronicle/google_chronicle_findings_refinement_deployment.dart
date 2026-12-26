@@ -25,7 +25,7 @@ final class ChronicleFindingsRefinementDeploymentDetectionExclusionApplication {
 
   final TfArg<List<String>>? curatedRules;
 
-  final TfArg<List<RefTo<GoogleChronicleRule>>>? rules;
+  final List<RefTo<GoogleChronicleRule>>? rules;
 
   @internal
   Map<String, Object?> encode() => {

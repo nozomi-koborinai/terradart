@@ -43,7 +43,7 @@ final class GoogleVertexAiEndpointIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleVertexAiEndpoint> endpoint,
     TfArg<String>? location,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     TfArg<String>? project,
     required TfArg<String> role,
     VertexAiEndpointIamBindingCondition? condition,
@@ -56,7 +56,7 @@ final class GoogleVertexAiEndpointIamBinding extends Resource {
          argMap: {
            'endpoint': endpoint.encodeAs('name'),
            'location': ?(location ?? endpoint.alsoAs('location')),
-           'members': members,
+           'members': members.encode(),
            'project': ?(project ?? endpoint.alsoAs('project')),
            'role': role,
            if (condition != null)

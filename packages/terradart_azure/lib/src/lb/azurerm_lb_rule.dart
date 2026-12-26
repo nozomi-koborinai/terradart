@@ -31,7 +31,7 @@ extension type const LbRuleProtocol._(TfArg<String> _)
 final class AzurermLbRule extends Resource {
   AzurermLbRule(
     super.localName, {
-    TfArg<List<RefTo<AzurermLbBackendAddressPool>>>? backendAddressPoolIds,
+    List<RefTo<AzurermLbBackendAddressPool>>? backendAddressPoolIds,
     required TfArg<num> backendPort,
     TfArg<bool>? disableOutboundSnat,
     TfArg<bool>? floatingIpEnabled,

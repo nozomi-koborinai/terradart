@@ -15,6 +15,8 @@ extension type const HealthcheckCheckRegions._(TfArg<String> _)
   HealthcheckCheckRegions.expression(String template)
     : this._(TfArg.expression(template));
   const HealthcheckCheckRegions.arg(TfArg<String> arg) : this._(arg);
+  HealthcheckCheckRegions.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const wnam = HealthcheckCheckRegions._(TfArgLiteral('WNAM'));
   static const enam = HealthcheckCheckRegions._(TfArgLiteral('ENAM'));
@@ -154,7 +156,7 @@ final class CloudflareHealthcheck extends Resource {
   CloudflareHealthcheck(
     super.localName, {
     required TfArg<String> address,
-    EnumList<HealthcheckCheckRegions>? checkRegions,
+    List<HealthcheckCheckRegions>? checkRegions,
     TfArg<num>? consecutiveFails,
     TfArg<num>? consecutiveSuccesses,
     TfArg<String>? description,
@@ -175,7 +177,7 @@ final class CloudflareHealthcheck extends Resource {
          terraformType: tfType,
          argMap: {
            'address': address,
-           'check_regions': ?checkRegions,
+           'check_regions': ?checkRegions?.encode(),
            'consecutive_fails': ?consecutiveFails,
            'consecutive_successes': ?consecutiveSuccesses,
            'description': ?description,

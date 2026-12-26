@@ -16,6 +16,8 @@ extension type const DiscoveryEngineDataConnectorModes._(TfArg<String> _)
   DiscoveryEngineDataConnectorModes.expression(String template)
     : this._(TfArg.expression(template));
   const DiscoveryEngineDataConnectorModes.arg(TfArg<String> arg) : this._(arg);
+  DiscoveryEngineDataConnectorModes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const dataIngestion = DiscoveryEngineDataConnectorModes._(
     TfArgLiteral('DATA_INGESTION'),
@@ -185,9 +187,9 @@ final class DiscoveryEngineDataConnectorBapConfig {
     this.supportedConnectorModes,
   });
 
-  final EnumList<DiscoveryEngineDataConnectorEnabledActions>? enabledActions;
+  final List<DiscoveryEngineDataConnectorEnabledActions>? enabledActions;
 
-  final EnumList<DiscoveryEngineDataConnectorSupportedConnectorModes>?
+  final List<DiscoveryEngineDataConnectorSupportedConnectorModes>?
   supportedConnectorModes;
 
   @internal
@@ -208,6 +210,8 @@ extension type const DiscoveryEngineDataConnectorEnabledActions._(
     : this._(TfArg.expression(template));
   const DiscoveryEngineDataConnectorEnabledActions.arg(TfArg<String> arg)
     : this._(arg);
+  DiscoveryEngineDataConnectorEnabledActions.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const createIssue = DiscoveryEngineDataConnectorEnabledActions._(
     TfArgLiteral('create_issue'),
@@ -251,6 +255,9 @@ extension type const DiscoveryEngineDataConnectorSupportedConnectorModes._(
   const DiscoveryEngineDataConnectorSupportedConnectorModes.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  DiscoveryEngineDataConnectorSupportedConnectorModes.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const dataIngestion =
       DiscoveryEngineDataConnectorSupportedConnectorModes._(
@@ -456,7 +463,7 @@ final class GoogleDiscoveryEngineDataConnector extends Resource {
     TfArg<bool>? autoRunDisabled,
     required TfArg<String> collectionDisplayName,
     required TfArg<String> collectionId,
-    EnumList<DiscoveryEngineDataConnectorModes>? connectorModes,
+    List<DiscoveryEngineDataConnectorModes>? connectorModes,
     required TfArg<String> dataSource,
     TfArg<num>? dataSourceVersion,
     TfArg<String>? deletionPolicy,
@@ -485,7 +492,7 @@ final class GoogleDiscoveryEngineDataConnector extends Resource {
            'auto_run_disabled': ?autoRunDisabled,
            'collection_display_name': collectionDisplayName,
            'collection_id': collectionId,
-           'connector_modes': ?connectorModes,
+           'connector_modes': ?connectorModes?.encode(),
            'data_source': dataSource,
            'data_source_version': ?dataSourceVersion,
            'deletion_policy': ?deletionPolicy,

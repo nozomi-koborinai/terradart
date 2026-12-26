@@ -154,7 +154,7 @@ final class ApiGatewayDomainNameEndpointConfiguration {
 
   final ApiGatewayDomainNameIpAddressType? ipAddressType;
 
-  final EnumList<ApiGatewayDomainNameTypes> types;
+  final List<ApiGatewayDomainNameTypes> types;
 
   @internal
   Map<String, Object?> encode() => {
@@ -191,6 +191,8 @@ extension type const ApiGatewayDomainNameTypes._(TfArg<String> _)
   ApiGatewayDomainNameTypes.expression(String template)
     : this._(TfArg.expression(template));
   const ApiGatewayDomainNameTypes.arg(TfArg<String> arg) : this._(arg);
+  ApiGatewayDomainNameTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const regional = ApiGatewayDomainNameTypes._(TfArgLiteral('REGIONAL'));
   static const edge = ApiGatewayDomainNameTypes._(TfArgLiteral('EDGE'));

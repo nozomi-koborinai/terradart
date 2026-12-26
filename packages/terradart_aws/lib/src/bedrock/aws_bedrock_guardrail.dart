@@ -49,7 +49,7 @@ final class BedrockGuardrailContentPolicyConfigFiltersConfig {
 
   final TfArg<bool>? inputEnabled;
 
-  final EnumList<BedrockGuardrailInputModalities>? inputModalities;
+  final List<BedrockGuardrailInputModalities>? inputModalities;
 
   final BedrockGuardrailInputStrength inputStrength;
 
@@ -57,7 +57,7 @@ final class BedrockGuardrailContentPolicyConfigFiltersConfig {
 
   final TfArg<bool>? outputEnabled;
 
-  final EnumList<BedrockGuardrailOutputModalities>? outputModalities;
+  final List<BedrockGuardrailOutputModalities>? outputModalities;
 
   final BedrockGuardrailOutputStrength outputStrength;
 
@@ -108,6 +108,8 @@ extension type const BedrockGuardrailInputModalities._(TfArg<String> _)
   BedrockGuardrailInputModalities.expression(String template)
     : this._(TfArg.expression(template));
   const BedrockGuardrailInputModalities.arg(TfArg<String> arg) : this._(arg);
+  BedrockGuardrailInputModalities.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const text = BedrockGuardrailInputModalities._(TfArgLiteral('TEXT'));
   static const image = BedrockGuardrailInputModalities._(TfArgLiteral('IMAGE'));
@@ -170,6 +172,8 @@ extension type const BedrockGuardrailOutputModalities._(TfArg<String> _)
   BedrockGuardrailOutputModalities.expression(String template)
     : this._(TfArg.expression(template));
   const BedrockGuardrailOutputModalities.arg(TfArg<String> arg) : this._(arg);
+  BedrockGuardrailOutputModalities.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const text = BedrockGuardrailOutputModalities._(TfArgLiteral('TEXT'));
   static const image = BedrockGuardrailOutputModalities._(

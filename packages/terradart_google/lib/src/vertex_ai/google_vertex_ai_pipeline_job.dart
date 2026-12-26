@@ -162,7 +162,7 @@ final class GoogleVertexAiPipelineJob extends Resource {
     VertexAiPipelineJobRuntimeConfig? runtimeConfig,
     RefTo<GoogleServiceAccount>? serviceAccount,
     RefTo<GoogleComputeNetwork>? network,
-    TfArg<List<RefTo<GoogleComputeGlobalAddress>>>? reservedIpRanges,
+    List<RefTo<GoogleComputeGlobalAddress>>? reservedIpRanges,
     VertexAiPipelineJobPscInterfaceConfig? pscInterfaceConfig,
     VertexAiPipelineJobEncryptionSpec? encryptionSpec,
     TfArg<bool>? preflightValidations,

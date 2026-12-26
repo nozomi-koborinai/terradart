@@ -102,7 +102,7 @@ final class FirewallPolicyRuleCollectionGroupApplicationRuleCollectionRule {
 
   final TfArg<List<String>>? sourceAddresses;
 
-  final TfArg<List<RefTo<AzurermIpGroup>>>? sourceIpGroups;
+  final List<RefTo<AzurermIpGroup>>? sourceIpGroups;
 
   final TfArg<bool>? terminateTls;
 
@@ -277,12 +277,12 @@ final class FirewallPolicyRuleCollectionGroupNatRuleCollectionRule {
 
   final TfArg<String> name;
 
-  final EnumList<FirewallPolicyRuleCollectionGroupNatRuleCollectionProtocols>
+  final List<FirewallPolicyRuleCollectionGroupNatRuleCollectionProtocols>
   protocols;
 
   final TfArg<List<String>>? sourceAddresses;
 
-  final TfArg<List<RefTo<AzurermIpGroup>>>? sourceIpGroups;
+  final List<RefTo<AzurermIpGroup>>? sourceIpGroups;
 
   final TfArg<String>? translatedAddress;
 
@@ -319,6 +319,9 @@ extension type const FirewallPolicyRuleCollectionGroupNatRuleCollectionProtocols
   const FirewallPolicyRuleCollectionGroupNatRuleCollectionProtocols.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  FirewallPolicyRuleCollectionGroupNatRuleCollectionProtocols.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const tcp =
       FirewallPolicyRuleCollectionGroupNatRuleCollectionProtocols._(
@@ -383,20 +386,18 @@ final class FirewallPolicyRuleCollectionGroupNetworkRuleCollectionRule {
 
   final TfArg<List<String>>? destinationFqdns;
 
-  final TfArg<List<RefTo<AzurermIpGroup>>>? destinationIpGroups;
+  final List<RefTo<AzurermIpGroup>>? destinationIpGroups;
 
   final TfArg<List<String>> destinationPorts;
 
   final TfArg<String> name;
 
-  final EnumList<
-    FirewallPolicyRuleCollectionGroupNetworkRuleCollectionProtocols
-  >
+  final List<FirewallPolicyRuleCollectionGroupNetworkRuleCollectionProtocols>
   protocols;
 
   final TfArg<List<String>>? sourceAddresses;
 
-  final TfArg<List<RefTo<AzurermIpGroup>>>? sourceIpGroups;
+  final List<RefTo<AzurermIpGroup>>? sourceIpGroups;
 
   @internal
   Map<String, Object?> encode() => {
@@ -426,6 +427,9 @@ extension type const FirewallPolicyRuleCollectionGroupNetworkRuleCollectionProto
   const FirewallPolicyRuleCollectionGroupNetworkRuleCollectionProtocols.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  FirewallPolicyRuleCollectionGroupNetworkRuleCollectionProtocols.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const any =
       FirewallPolicyRuleCollectionGroupNetworkRuleCollectionProtocols._(

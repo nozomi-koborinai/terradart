@@ -26,7 +26,7 @@ GoogleServiceNetworkingConnection buildPsaConnection(
   'psa',
   network: vpc.ref,
   service: .literal('servicenetworking.googleapis.com'),
-  reservedPeeringRanges: .literal([
+  reservedPeeringRanges: [
     .expression('\${google_compute_global_address.psa_range.name}'),
-  ]),
+  ],
 );

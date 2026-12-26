@@ -67,7 +67,7 @@ final class KubernetesAutomaticClusterIdentity {
     required this.type,
   });
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final KubernetesAutomaticClusterType type;
 
@@ -227,7 +227,7 @@ final class KubernetesAutomaticClusterWebAppRoutingIngress {
   final KubernetesAutomaticClusterDefaultNginxController?
   defaultNginxController;
 
-  final TfArg<List<RefTo<AzurermDnsZone>>>? dnsZoneIds;
+  final List<RefTo<AzurermDnsZone>>? dnsZoneIds;
 
   final TfArg<bool>? istioEnabled;
 

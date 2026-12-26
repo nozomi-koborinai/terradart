@@ -44,7 +44,7 @@ final class GoogleDataplexGlossaryIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleDataplexGlossary> glossary,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     DataplexGlossaryIamBindingCondition? condition,
     TfArg<String>? location,
     TfArg<String>? project,
@@ -57,7 +57,7 @@ final class GoogleDataplexGlossaryIamBinding extends Resource {
          argMap: {
            'glossary_id': glossary.encodeAs('glossary_id'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'location': ?(location ?? glossary.alsoAs('location')),

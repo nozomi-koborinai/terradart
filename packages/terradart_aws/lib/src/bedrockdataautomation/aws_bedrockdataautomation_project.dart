@@ -242,7 +242,7 @@ final class BedrockdataautomationProjectLanguageConfiguration {
 
   final TfArg<bool>? identifyMultipleLanguages;
 
-  final EnumList<BedrockdataautomationProjectInputLanguages>? inputLanguages;
+  final List<BedrockdataautomationProjectInputLanguages>? inputLanguages;
 
   @internal
   Map<String, Object?> encode() => {
@@ -289,6 +289,8 @@ extension type const BedrockdataautomationProjectInputLanguages._(
     : this._(TfArg.expression(template));
   const BedrockdataautomationProjectInputLanguages.arg(TfArg<String> arg)
     : this._(arg);
+  BedrockdataautomationProjectInputLanguages.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const en = BedrockdataautomationProjectInputLanguages._(
     TfArgLiteral('EN'),
@@ -691,8 +693,7 @@ final class BedrockdataautomationProjectAudioCategory {
 
   final TfArg<String> state;
 
-  final EnumList<BedrockdataautomationProjectAudioExtractionCategoryTypes>?
-  types;
+  final List<BedrockdataautomationProjectAudioExtractionCategoryTypes>? types;
 
   final BedrockdataautomationProjectTypeConfiguration? typeConfiguration;
 
@@ -718,6 +719,9 @@ extension type const BedrockdataautomationProjectAudioExtractionCategoryTypes._(
   const BedrockdataautomationProjectAudioExtractionCategoryTypes.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  BedrockdataautomationProjectAudioExtractionCategoryTypes.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const audioContentModeration =
       BedrockdataautomationProjectAudioExtractionCategoryTypes._(
@@ -807,7 +811,7 @@ final class BedrockdataautomationProjectAudioGenerativeField {
 
   final TfArg<String> state;
 
-  final EnumList<BedrockdataautomationProjectAudioTypes>? types;
+  final List<BedrockdataautomationProjectAudioTypes>? types;
 
   @internal
   Map<String, Object?> encode() => {
@@ -825,6 +829,8 @@ extension type const BedrockdataautomationProjectAudioTypes._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const BedrockdataautomationProjectAudioTypes.arg(TfArg<String> arg)
     : this._(arg);
+  BedrockdataautomationProjectAudioTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const audioSummary = BedrockdataautomationProjectAudioTypes._(
     TfArgLiteral('AUDIO_SUMMARY'),
@@ -907,7 +913,7 @@ final class BedrockdataautomationProjectBoundingBox {
 final class BedrockdataautomationProjectGranularity {
   const BedrockdataautomationProjectGranularity({this.types});
 
-  final EnumList<BedrockdataautomationProjectGranularityTypes>? types;
+  final List<BedrockdataautomationProjectGranularityTypes>? types;
 
   @internal
   Map<String, Object?> encode() => {'types': ?types?.toTfJson()};
@@ -924,6 +930,8 @@ extension type const BedrockdataautomationProjectGranularityTypes._(
     : this._(TfArg.expression(template));
   const BedrockdataautomationProjectGranularityTypes.arg(TfArg<String> arg)
     : this._(arg);
+  BedrockdataautomationProjectGranularityTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const document = BedrockdataautomationProjectGranularityTypes._(
     TfArgLiteral('DOCUMENT'),
@@ -1002,7 +1010,7 @@ final class BedrockdataautomationProjectAdditionalFileFormat {
 final class BedrockdataautomationProjectTextFormat {
   const BedrockdataautomationProjectTextFormat({this.types});
 
-  final EnumList<BedrockdataautomationProjectTextFormatTypes>? types;
+  final List<BedrockdataautomationProjectTextFormatTypes>? types;
 
   @internal
   Map<String, Object?> encode() => {'types': ?types?.toTfJson()};
@@ -1019,6 +1027,8 @@ extension type const BedrockdataautomationProjectTextFormatTypes._(
     : this._(TfArg.expression(template));
   const BedrockdataautomationProjectTextFormatTypes.arg(TfArg<String> arg)
     : this._(arg);
+  BedrockdataautomationProjectTextFormatTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const plainText = BedrockdataautomationProjectTextFormatTypes._(
     TfArgLiteral('PLAIN_TEXT'),
@@ -1093,8 +1103,7 @@ final class BedrockdataautomationProjectImageCategory {
 
   final TfArg<String> state;
 
-  final EnumList<BedrockdataautomationProjectImageExtractionCategoryTypes>?
-  types;
+  final List<BedrockdataautomationProjectImageExtractionCategoryTypes>? types;
 
   @internal
   Map<String, Object?> encode() => {
@@ -1116,6 +1125,9 @@ extension type const BedrockdataautomationProjectImageExtractionCategoryTypes._(
   const BedrockdataautomationProjectImageExtractionCategoryTypes.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  BedrockdataautomationProjectImageExtractionCategoryTypes.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const contentModeration =
       BedrockdataautomationProjectImageExtractionCategoryTypes._(
@@ -1145,7 +1157,7 @@ final class BedrockdataautomationProjectImageGenerativeField {
 
   final TfArg<String> state;
 
-  final EnumList<BedrockdataautomationProjectImageTypes>? types;
+  final List<BedrockdataautomationProjectImageTypes>? types;
 
   @internal
   Map<String, Object?> encode() => {
@@ -1163,6 +1175,8 @@ extension type const BedrockdataautomationProjectImageTypes._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const BedrockdataautomationProjectImageTypes.arg(TfArg<String> arg)
     : this._(arg);
+  BedrockdataautomationProjectImageTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const imageSummary = BedrockdataautomationProjectImageTypes._(
     TfArgLiteral('IMAGE_SUMMARY'),
@@ -1229,8 +1243,7 @@ final class BedrockdataautomationProjectVideoCategory {
 
   final TfArg<String> state;
 
-  final EnumList<BedrockdataautomationProjectVideoExtractionCategoryTypes>?
-  types;
+  final List<BedrockdataautomationProjectVideoExtractionCategoryTypes>? types;
 
   @internal
   Map<String, Object?> encode() => {
@@ -1252,6 +1265,9 @@ extension type const BedrockdataautomationProjectVideoExtractionCategoryTypes._(
   const BedrockdataautomationProjectVideoExtractionCategoryTypes.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  BedrockdataautomationProjectVideoExtractionCategoryTypes.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const contentModeration =
       BedrockdataautomationProjectVideoExtractionCategoryTypes._(
@@ -1285,7 +1301,7 @@ final class BedrockdataautomationProjectVideoGenerativeField {
 
   final TfArg<String> state;
 
-  final EnumList<BedrockdataautomationProjectVideoTypes>? types;
+  final List<BedrockdataautomationProjectVideoTypes>? types;
 
   @internal
   Map<String, Object?> encode() => {
@@ -1303,6 +1319,8 @@ extension type const BedrockdataautomationProjectVideoTypes._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const BedrockdataautomationProjectVideoTypes.arg(TfArg<String> arg)
     : this._(arg);
+  BedrockdataautomationProjectVideoTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const videoSummary = BedrockdataautomationProjectVideoTypes._(
     TfArgLiteral('VIDEO_SUMMARY'),

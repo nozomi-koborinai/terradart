@@ -44,7 +44,7 @@ final class GooglePubsubSchemaIamBinding extends Resource {
     super.localName, {
     required RefTo<GooglePubsubSchema> schema,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     PubsubSchemaIamBindingCondition? condition,
     TfArg<String>? project,
     super.lifecycle,
@@ -56,7 +56,7 @@ final class GooglePubsubSchemaIamBinding extends Resource {
          argMap: {
            'schema': schema.encodeAs('id'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'project': ?project,

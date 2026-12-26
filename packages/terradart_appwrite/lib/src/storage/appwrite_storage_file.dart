@@ -22,7 +22,7 @@ final class AppwriteStorageFile extends Resource {
     required RefTo<AppwriteStorageBucket> bucketId,
     required TfArg<String> filePath,
     TfArg<String>? name,
-    TfArg<List<AppwritePermission>>? permissions,
+    List<AppwritePermission>? permissions,
     RefTo<AppwriteProject>? projectId,
     super.lifecycle,
     super.dependsOn,
@@ -34,7 +34,7 @@ final class AppwriteStorageFile extends Resource {
            'bucket_id': bucketId.encodeAs('id'),
            'file_path': filePath,
            'name': ?name,
-           'permissions': ?permissions,
+           'permissions': ?permissions?.encode(),
            'project_id': ?projectId?.encodeAs('id'),
          },
        );

@@ -53,7 +53,7 @@ final class ExtendedLocationCustomLocationAuthentication {
 final class AzurermExtendedLocationCustomLocation extends Resource {
   AzurermExtendedLocationCustomLocation(
     super.localName, {
-    required TfArg<List<RefTo<AzurermArcKubernetesClusterExtension>>>
+    required List<RefTo<AzurermArcKubernetesClusterExtension>>
     clusterExtensionIds,
     TfArg<String>? displayName,
     required TfArg<String> hostResourceId,

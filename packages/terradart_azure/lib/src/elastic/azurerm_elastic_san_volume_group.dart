@@ -80,7 +80,7 @@ final class ElasticSanVolumeGroupEncryption {
 final class ElasticSanVolumeGroupIdentity {
   const ElasticSanVolumeGroupIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final ElasticSanVolumeGroupType type;
 

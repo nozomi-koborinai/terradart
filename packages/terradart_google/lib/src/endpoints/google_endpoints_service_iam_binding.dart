@@ -44,7 +44,7 @@ final class GoogleEndpointsServiceIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleEndpointsService> service,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     EndpointsServiceIamBindingCondition? condition,
     super.lifecycle,
     super.dependsOn,
@@ -55,7 +55,7 @@ final class GoogleEndpointsServiceIamBinding extends Resource {
          argMap: {
            'service_name': service.encodeAs('service_name'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
          },

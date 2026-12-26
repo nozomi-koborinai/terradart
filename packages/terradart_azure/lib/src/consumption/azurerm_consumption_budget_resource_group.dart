@@ -92,7 +92,7 @@ final class ConsumptionBudgetResourceGroupNotification {
 
   final TfArg<List<String>>? contactEmails;
 
-  final TfArg<List<RefTo<AzurermMonitorActionGroup>>>? contactGroups;
+  final List<RefTo<AzurermMonitorActionGroup>>? contactGroups;
 
   final TfArg<List<String>>? contactRoles;
 

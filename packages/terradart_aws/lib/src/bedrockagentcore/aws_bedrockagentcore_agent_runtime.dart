@@ -296,8 +296,7 @@ final class BedrockagentcoreAgentRuntimeAllowedWorkloadConfiguration {
     this.hostingEnvironment,
   });
 
-  final TfArg<List<RefTo<AwsBedrockagentcoreWorkloadIdentity>>>?
-  workloadIdentities;
+  final List<RefTo<AwsBedrockagentcoreWorkloadIdentity>>? workloadIdentities;
 
   final List<BedrockagentcoreAgentRuntimeHostingEnvironment>?
   hostingEnvironment;
@@ -529,9 +528,9 @@ final class BedrockagentcoreAgentRuntimeManagedVpcResource {
 
   final TfArg<String>? routingDomain;
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupIds;
+  final List<RefTo<AwsSecurityGroup>>? securityGroupIds;
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnetIds;
+  final List<RefTo<AwsSubnet>> subnetIds;
 
   final TfArg<Map<String, String>>? tags;
 
@@ -804,9 +803,9 @@ final class BedrockagentcoreAgentRuntimeNetworkModeConfig {
     required this.subnets,
   });
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>> securityGroups;
+  final List<RefTo<AwsSecurityGroup>> securityGroups;
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnets;
+  final List<RefTo<AwsSubnet>> subnets;
 
   @internal
   Map<String, Object?> encode() => {

@@ -438,7 +438,7 @@ final class DataprocBatchRuntimeConfig {
 final class DataprocBatchAutotuningConfig {
   const DataprocBatchAutotuningConfig({this.scenarios});
 
-  final EnumList<DataprocBatchScenarios>? scenarios;
+  final List<DataprocBatchScenarios>? scenarios;
 
   @internal
   Map<String, Object?> encode() => {'scenarios': ?scenarios?.toTfJson()};
@@ -451,6 +451,8 @@ extension type const DataprocBatchScenarios._(TfArg<String> _)
   DataprocBatchScenarios.expression(String template)
     : this._(TfArg.expression(template));
   const DataprocBatchScenarios.arg(TfArg<String> arg) : this._(arg);
+  DataprocBatchScenarios.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const auto = DataprocBatchScenarios._(TfArgLiteral('AUTO'));
   static const scaling = DataprocBatchScenarios._(TfArgLiteral('SCALING'));

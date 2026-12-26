@@ -26,7 +26,7 @@ final class GoogleComputeRegionCompositeHealthCheck extends Resource {
     required TfArg<String> name,
     required TfArg<String> region,
     required RefTo<GoogleComputeForwardingRule> healthDestination,
-    TfArg<List<RefTo<GoogleComputeRegionHealthSource>>>? healthSources,
+    List<RefTo<GoogleComputeRegionHealthSource>>? healthSources,
     TfArg<String>? description,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,

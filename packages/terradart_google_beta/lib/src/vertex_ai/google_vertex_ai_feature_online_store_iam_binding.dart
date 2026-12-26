@@ -43,7 +43,7 @@ final class GoogleVertexAiFeatureOnlineStoreIamBinding extends Resource {
   GoogleVertexAiFeatureOnlineStoreIamBinding(
     super.localName, {
     required RefTo<GoogleVertexAiFeatureOnlineStore> featureOnlineStore,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     TfArg<String>? project,
     TfArg<String>? region,
     required TfArg<String> role,
@@ -56,7 +56,7 @@ final class GoogleVertexAiFeatureOnlineStoreIamBinding extends Resource {
          terraformType: tfType,
          argMap: {
            'feature_online_store': featureOnlineStore.encodeAs('name'),
-           'members': members,
+           'members': members.encode(),
            'project': ?(project ?? featureOnlineStore.alsoAs('project')),
            'region': ?(region ?? featureOnlineStore.alsoAs('region')),
            'role': role,

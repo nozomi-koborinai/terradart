@@ -44,7 +44,7 @@ final class GooglePrivatecaCaPoolIamBinding extends Resource {
     super.localName, {
     required RefTo<GooglePrivatecaCaPool> caPool,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     PrivatecaCaPoolIamBindingCondition? condition,
     TfArg<String>? location,
     TfArg<String>? project,
@@ -57,7 +57,7 @@ final class GooglePrivatecaCaPoolIamBinding extends Resource {
          argMap: {
            'ca_pool': caPool.encodeAs('id'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'location': ?location,

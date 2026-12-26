@@ -26,7 +26,7 @@ final class GoogleLeftoverStack extends Stack {
         'agent_identity_auth_provider_iam_binding',
         authProvider: .literal(leftover),
         role: .literal(leftover),
-        members: .literal([.user('leftover@example.com')]),
+        members: [.user('leftover@example.com')],
       ),
     );
 
@@ -156,7 +156,7 @@ final class GoogleLeftoverStack extends Stack {
         'cloud_run_v2_instance_iam_binding',
         instance: .literal(leftover),
         role: .literal(leftover),
-        members: .literal([.user('leftover@example.com')]),
+        members: [.user('leftover@example.com')],
       ),
     );
 
@@ -249,7 +249,7 @@ final class GoogleLeftoverStack extends Stack {
         'design_center_space_iam_binding',
         space: .literal(leftover),
         role: .literal(leftover),
-        members: .literal([.user('leftover@example.com')]),
+        members: [.user('leftover@example.com')],
       ),
     );
 
@@ -326,7 +326,7 @@ final class GoogleLeftoverStack extends Stack {
         'gemini_data_analytics_data_agent_iam_binding',
         dataAgent: .literal(leftover),
         role: .literal(leftover),
-        members: .literal([.user('leftover@example.com')]),
+        members: [.user('leftover@example.com')],
       ),
     );
 
@@ -405,7 +405,7 @@ final class GoogleLeftoverStack extends Stack {
         'resource_manager_capability_config',
         capabilityConfigId: .literal(leftover),
         parent: .literal('projects/123456789012'),
-        types: .literal([.appManagement]),
+        types: [.appManagement],
       ),
     );
 

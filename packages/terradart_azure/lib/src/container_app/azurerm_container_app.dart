@@ -71,7 +71,7 @@ extension type const ContainerAppProtocol._(TfArg<String> _)
 final class ContainerAppIdentity {
   const ContainerAppIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final ContainerAppType type;
 

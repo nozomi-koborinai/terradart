@@ -16,7 +16,7 @@ const Set<String> _awsAgentregistryRegistrySensitive = <String>{};
 final class AgentregistryRegistryApprovalConfiguration {
   const AgentregistryRegistryApprovalConfiguration({this.autoApprovalRules});
 
-  final EnumList<AgentregistryRegistryAutoApprovalRules>? autoApprovalRules;
+  final List<AgentregistryRegistryAutoApprovalRules>? autoApprovalRules;
 
   @internal
   Map<String, Object?> encode() => {
@@ -33,6 +33,8 @@ extension type const AgentregistryRegistryAutoApprovalRules._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const AgentregistryRegistryAutoApprovalRules.arg(TfArg<String> arg)
     : this._(arg);
+  AgentregistryRegistryAutoApprovalRules.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const approveAll = AgentregistryRegistryAutoApprovalRules._(
     TfArgLiteral('APPROVE_ALL'),
@@ -387,9 +389,9 @@ final class AgentregistryRegistryManagedVpcResource {
 
   final TfArg<String>? routingDomain;
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupIds;
+  final List<RefTo<AwsSecurityGroup>>? securityGroupIds;
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnetIds;
+  final List<RefTo<AwsSubnet>> subnetIds;
 
   final TfArg<Map<String, String>>? tags;
 

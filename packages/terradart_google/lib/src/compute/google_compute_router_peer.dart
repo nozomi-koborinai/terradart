@@ -23,6 +23,8 @@ extension type const ComputeRouterPeerAdvertisedGroups._(TfArg<String> _)
   ComputeRouterPeerAdvertisedGroups.expression(String template)
     : this._(TfArg.expression(template));
   const ComputeRouterPeerAdvertisedGroups.arg(TfArg<String> arg) : this._(arg);
+  ComputeRouterPeerAdvertisedGroups.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const allSubnets = ComputeRouterPeerAdvertisedGroups._(
     TfArgLiteral('ALL_SUBNETS'),
@@ -174,7 +176,7 @@ final class GoogleComputeRouterPeer extends Resource {
     TfArg<String>? region,
     TfArg<String>? peerIpAddress,
     ComputeRouterPeerAdvertiseMode? advertiseMode,
-    EnumList<ComputeRouterPeerAdvertisedGroups>? advertisedGroups,
+    List<ComputeRouterPeerAdvertisedGroups>? advertisedGroups,
     TfArg<num>? advertisedRoutePriority,
     TfArg<bool>? enable,
     TfArg<bool>? enableIpv4,
@@ -184,8 +186,8 @@ final class GoogleComputeRouterPeer extends Resource {
     TfArg<String>? ipv6NexthopAddress,
     TfArg<String>? peerIpv4NexthopAddress,
     TfArg<String>? peerIpv6NexthopAddress,
-    TfArg<List<RefTo<GoogleComputeRouterRoutePolicy>>>? exportPolicies,
-    TfArg<List<RefTo<GoogleComputeRouterRoutePolicy>>>? importPolicies,
+    List<RefTo<GoogleComputeRouterRoutePolicy>>? exportPolicies,
+    List<RefTo<GoogleComputeRouterRoutePolicy>>? importPolicies,
     RefTo<GoogleComputeInstance>? routerApplianceInstance,
     TfArg<num>? customLearnedRoutePriority,
     TfArg<bool>? zeroAdvertisedRoutePriority,
@@ -210,7 +212,7 @@ final class GoogleComputeRouterPeer extends Resource {
            'region': ?region,
            'peer_ip_address': ?peerIpAddress,
            'advertise_mode': ?advertiseMode,
-           'advertised_groups': ?advertisedGroups,
+           'advertised_groups': ?advertisedGroups?.encode(),
            'advertised_route_priority': ?advertisedRoutePriority,
            'enable': ?enable,
            'enable_ipv4': ?enableIpv4,

@@ -234,7 +234,7 @@ final class CognitiveAccountCustomerManagedKey {
 final class CognitiveAccountIdentity {
   const CognitiveAccountIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final CognitiveAccountType type;
 

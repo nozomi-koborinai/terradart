@@ -1016,8 +1016,7 @@ final class SagemakerSpaceKernelGatewayAppSettings {
     required this.defaultResourceSpec,
   });
 
-  final TfArg<List<RefTo<AwsSagemakerStudioLifecycleConfig>>>?
-  lifecycleConfigArns;
+  final List<RefTo<AwsSagemakerStudioLifecycleConfig>>? lifecycleConfigArns;
 
   final List<SagemakerSpaceCustomImage>? customImage;
 

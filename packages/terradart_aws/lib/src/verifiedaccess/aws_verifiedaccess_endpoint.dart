@@ -72,7 +72,7 @@ final class VerifiedaccessEndpointCidrOptions {
 
   final VerifiedaccessEndpointCidrOptionsProtocol? protocol;
 
-  final TfArg<List<RefTo<AwsSubnet>>>? subnetIds;
+  final List<RefTo<AwsSubnet>>? subnetIds;
 
   final List<VerifiedaccessEndpointPortRange> portRange;
 
@@ -143,7 +143,7 @@ final class VerifiedaccessEndpointLoadBalancerOptions {
 
   final VerifiedaccessEndpointLoadBalancerOptionsProtocol? protocol;
 
-  final TfArg<List<RefTo<AwsSubnet>>>? subnetIds;
+  final List<RefTo<AwsSubnet>>? subnetIds;
 
   final List<VerifiedaccessEndpointPortRange>? portRange;
 
@@ -239,7 +239,7 @@ final class VerifiedaccessEndpointRdsOptions {
 
   final TfArg<String>? rdsEndpoint;
 
-  final TfArg<List<RefTo<AwsSubnet>>>? subnetIds;
+  final List<RefTo<AwsSubnet>>? subnetIds;
 
   @internal
   Map<String, Object?> encode() => {
@@ -285,7 +285,7 @@ final class AwsVerifiedaccessEndpoint extends Resource {
     required VerifiedaccessEndpointType endpointType,
     TfArg<String>? policyDocument,
     TfArg<String>? region,
-    TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupIds,
+    List<RefTo<AwsSecurityGroup>>? securityGroupIds,
     TfArg<Map<String, String>>? tags,
     required RefTo<AwsVerifiedaccessGroup> verifiedAccessGroupId,
     VerifiedaccessEndpointCidrOptions? cidrOptions,

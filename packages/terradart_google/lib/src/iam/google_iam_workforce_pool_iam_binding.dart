@@ -44,7 +44,7 @@ final class GoogleIamWorkforcePoolIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleIamWorkforcePool> workforcePool,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     TfArg<String>? location,
     IamWorkforcePoolIamBindingCondition? condition,
     super.lifecycle,
@@ -56,7 +56,7 @@ final class GoogleIamWorkforcePoolIamBinding extends Resource {
          argMap: {
            'workforce_pool_id': workforcePool.encodeAs('workforce_pool_id'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            'location': ?(location ?? workforcePool.alsoAs('location')),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
