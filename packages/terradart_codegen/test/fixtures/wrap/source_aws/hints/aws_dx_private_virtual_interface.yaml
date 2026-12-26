@@ -8,4 +8,5 @@ properties:
       - "ipv4"
       - "ipv6"
 exactly_one_of_groups:
+  - ["bgp_asn", "bgp_asn_long"]
   - ["dx_gateway_id", "vpn_gateway_id"]

@@ -979,7 +979,7 @@ Future<void> main(List<String> args) async {
       'validator(s), ${scan.unresolvedGroups} relation validator(s) not '
       'evaluable (dropped)',
     );
-    final sites = <String>[];
+    final sites = [...scan.unresolvedSites];
     for (final kind in WrapperOverrideKind.values) {
       final unread = unreadBlockLimits(
         schemas.of(kind),

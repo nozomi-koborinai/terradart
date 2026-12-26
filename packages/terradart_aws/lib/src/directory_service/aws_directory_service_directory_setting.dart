@@ -9,6 +9,8 @@ import '../directory_service/aws_directory_service_directory.dart'
 const Set<String> _awsDirectoryServiceDirectorySettingSensitive = <String>{};
 
 /// Factory wrapper for `aws_directory_service_directory_setting`.
+///
+/// Destroying this resource leaves the setting at its last value.
 final class AwsDirectoryServiceDirectorySetting extends Resource {
   AwsDirectoryServiceDirectorySetting(
     super.localName, {

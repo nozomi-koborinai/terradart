@@ -35,7 +35,12 @@ export 'src/pinpointsmsvoicev2/aws_pinpointsmsvoicev2_phone_number.dart'
 export 'src/pinpointsmsvoicev2/aws_pinpointsmsvoicev2_pool.dart'
     show AwsPinpointsmsvoicev2Pool, Pinpointsmsvoicev2PoolMessageType;
 export 'src/pinpointsmsvoicev2/aws_pinpointsmsvoicev2_protect_configuration.dart'
-    show AwsPinpointsmsvoicev2ProtectConfiguration;
+    show
+        AwsPinpointsmsvoicev2ProtectConfiguration,
+        Pinpointsmsvoicev2ProtectConfigurationMmsDefaultStatus,
+        Pinpointsmsvoicev2ProtectConfigurationRcsDefaultStatus,
+        Pinpointsmsvoicev2ProtectConfigurationSmsDefaultStatus,
+        Pinpointsmsvoicev2ProtectConfigurationVoiceDefaultStatus;
 export 'src/pinpointsmsvoicev2/aws_pinpointsmsvoicev2_protect_configuration_association.dart'
     show AwsPinpointsmsvoicev2ProtectConfigurationAssociation;
 export 'src/pinpointsmsvoicev2/aws_pinpointsmsvoicev2_resource_policy.dart'

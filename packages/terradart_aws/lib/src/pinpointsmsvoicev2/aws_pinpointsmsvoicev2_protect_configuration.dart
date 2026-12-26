@@ -6,21 +6,132 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _awsPinpointsmsvoicev2ProtectConfigurationSensitive =
     <String>{};
 
+/// Pinpointsmsvoicev2 Protect Configuration Mms Default enum for `mms_default_status`.
+extension type const Pinpointsmsvoicev2ProtectConfigurationMmsDefaultStatus._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  Pinpointsmsvoicev2ProtectConfigurationMmsDefaultStatus.variable(String name)
+    : this._(TfArg.variable(name));
+  Pinpointsmsvoicev2ProtectConfigurationMmsDefaultStatus.expression(
+    String template,
+  ) : this._(TfArg.expression(template));
+  const Pinpointsmsvoicev2ProtectConfigurationMmsDefaultStatus.arg(
+    TfArg<String> arg,
+  ) : this._(arg);
+
+  static const allow = Pinpointsmsvoicev2ProtectConfigurationMmsDefaultStatus._(
+    TfArgLiteral('ALLOW'),
+  );
+  static const block = Pinpointsmsvoicev2ProtectConfigurationMmsDefaultStatus._(
+    TfArgLiteral('BLOCK'),
+  );
+
+  static const List<Pinpointsmsvoicev2ProtectConfigurationMmsDefaultStatus>
+  values = [allow, block];
+}
+
+/// Pinpointsmsvoicev2 Protect Configuration Rcs Default enum for `rcs_default_status`.
+extension type const Pinpointsmsvoicev2ProtectConfigurationRcsDefaultStatus._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  Pinpointsmsvoicev2ProtectConfigurationRcsDefaultStatus.variable(String name)
+    : this._(TfArg.variable(name));
+  Pinpointsmsvoicev2ProtectConfigurationRcsDefaultStatus.expression(
+    String template,
+  ) : this._(TfArg.expression(template));
+  const Pinpointsmsvoicev2ProtectConfigurationRcsDefaultStatus.arg(
+    TfArg<String> arg,
+  ) : this._(arg);
+
+  static const allow = Pinpointsmsvoicev2ProtectConfigurationRcsDefaultStatus._(
+    TfArgLiteral('ALLOW'),
+  );
+  static const block = Pinpointsmsvoicev2ProtectConfigurationRcsDefaultStatus._(
+    TfArgLiteral('BLOCK'),
+  );
+
+  static const List<Pinpointsmsvoicev2ProtectConfigurationRcsDefaultStatus>
+  values = [allow, block];
+}
+
+/// Pinpointsmsvoicev2 Protect Configuration Sms Default enum for `sms_default_status`.
+extension type const Pinpointsmsvoicev2ProtectConfigurationSmsDefaultStatus._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  Pinpointsmsvoicev2ProtectConfigurationSmsDefaultStatus.variable(String name)
+    : this._(TfArg.variable(name));
+  Pinpointsmsvoicev2ProtectConfigurationSmsDefaultStatus.expression(
+    String template,
+  ) : this._(TfArg.expression(template));
+  const Pinpointsmsvoicev2ProtectConfigurationSmsDefaultStatus.arg(
+    TfArg<String> arg,
+  ) : this._(arg);
+
+  static const allow = Pinpointsmsvoicev2ProtectConfigurationSmsDefaultStatus._(
+    TfArgLiteral('ALLOW'),
+  );
+  static const block = Pinpointsmsvoicev2ProtectConfigurationSmsDefaultStatus._(
+    TfArgLiteral('BLOCK'),
+  );
+  static const monitor =
+      Pinpointsmsvoicev2ProtectConfigurationSmsDefaultStatus._(
+        TfArgLiteral('MONITOR'),
+      );
+  static const filter =
+      Pinpointsmsvoicev2ProtectConfigurationSmsDefaultStatus._(
+        TfArgLiteral('FILTER'),
+      );
+
+  static const List<Pinpointsmsvoicev2ProtectConfigurationSmsDefaultStatus>
+  values = [allow, block, monitor, filter];
+}
+
+/// Pinpointsmsvoicev2 Protect Configuration Voice Default enum for `voice_default_status`.
+extension type const Pinpointsmsvoicev2ProtectConfigurationVoiceDefaultStatus._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  Pinpointsmsvoicev2ProtectConfigurationVoiceDefaultStatus.variable(String name)
+    : this._(TfArg.variable(name));
+  Pinpointsmsvoicev2ProtectConfigurationVoiceDefaultStatus.expression(
+    String template,
+  ) : this._(TfArg.expression(template));
+  const Pinpointsmsvoicev2ProtectConfigurationVoiceDefaultStatus.arg(
+    TfArg<String> arg,
+  ) : this._(arg);
+
+  static const allow =
+      Pinpointsmsvoicev2ProtectConfigurationVoiceDefaultStatus._(
+        TfArgLiteral('ALLOW'),
+      );
+  static const block =
+      Pinpointsmsvoicev2ProtectConfigurationVoiceDefaultStatus._(
+        TfArgLiteral('BLOCK'),
+      );
+
+  static const List<Pinpointsmsvoicev2ProtectConfigurationVoiceDefaultStatus>
+  values = [allow, block];
+}
+
 /// Factory wrapper for `aws_pinpointsmsvoicev2_protect_configuration`.
 final class AwsPinpointsmsvoicev2ProtectConfiguration extends Resource {
   AwsPinpointsmsvoicev2ProtectConfiguration(
     super.localName, {
     TfArg<bool>? deletionProtectionEnabled,
     TfArg<Map<String, String>>? mmsCountryRules,
-    TfArg<String>? mmsDefaultStatus,
+    Pinpointsmsvoicev2ProtectConfigurationMmsDefaultStatus? mmsDefaultStatus,
     TfArg<Map<String, String>>? rcsCountryRules,
-    TfArg<String>? rcsDefaultStatus,
+    Pinpointsmsvoicev2ProtectConfigurationRcsDefaultStatus? rcsDefaultStatus,
     TfArg<String>? region,
     TfArg<Map<String, String>>? smsCountryRules,
-    TfArg<String>? smsDefaultStatus,
+    Pinpointsmsvoicev2ProtectConfigurationSmsDefaultStatus? smsDefaultStatus,
     TfArg<Map<String, String>>? tags,
     TfArg<Map<String, String>>? voiceCountryRules,
-    TfArg<String>? voiceDefaultStatus,
+    Pinpointsmsvoicev2ProtectConfigurationVoiceDefaultStatus?
+    voiceDefaultStatus,
     super.lifecycle,
     super.dependsOn,
     super.provider,

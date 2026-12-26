@@ -10,5 +10,9 @@ properties:
           - "VMDK"
           - "RAW"
           - "VHD"
+  - api_name: storage_tier
+    enum_values:
+      - "archive"
+      - "standard"
 exactly_one_of_groups:
   - ["disk_container.url", "disk_container.user_bucket"]

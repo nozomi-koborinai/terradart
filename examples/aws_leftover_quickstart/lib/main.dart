@@ -341,7 +341,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       AwsApiGatewayIntegration(
         'api_gateway_integration',
-        httpMethod: .literal('ANY'),
+        httpMethod: .any,
         resourceId: .literal(leftover),
         restApiId: .literal(leftover),
         type: .http,
@@ -351,7 +351,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       AwsApiGatewayIntegrationResponse(
         'api_gateway_integration_response',
-        httpMethod: .literal('ANY'),
+        httpMethod: .any,
         resourceId: .literal(leftover),
         restApiId: .literal(leftover),
         statusCode: .literal(leftover),
@@ -362,7 +362,7 @@ final class AwsLeftoverStack extends Stack {
       AwsApiGatewayMethod(
         'api_gateway_method',
         authorization: .literal(leftover),
-        httpMethod: .literal('ANY'),
+        httpMethod: .any,
         resourceId: .literal(leftover),
         restApiId: .literal(leftover),
       ),
@@ -371,7 +371,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       AwsApiGatewayMethodResponse(
         'api_gateway_method_response',
-        httpMethod: .literal('ANY'),
+        httpMethod: .any,
         resourceId: .literal(leftover),
         restApiId: .literal(leftover),
         statusCode: .literal(leftover),
@@ -1928,6 +1928,17 @@ final class AwsLeftoverStack extends Stack {
       AwsBedrockagentcoreWorkloadIdentity(
         'bedrockagentcore_workload_identity',
         name: .literal(leftover),
+      ),
+    );
+
+    add(
+      AwsBedrockdataautomationBlueprint(
+        'bedrockdataautomation_blueprint',
+        name: .literal(leftover),
+        schema: .literal(
+          '{"class":"leftover","type":"object","properties":{}}',
+        ),
+        type: .document,
       ),
     );
 
@@ -4778,15 +4789,15 @@ final class AwsLeftoverStack extends Stack {
       AwsDxBgpPeer(
         'dx_bgp_peer',
         addressFamily: .ipv4,
+        bgpAsn: .bgpAsn(.literal(200)),
         virtualInterfaceId: .literal(leftover),
-        bgpAsn: .literal(200),
       ),
     );
 
     add(
       AwsDxConnection(
         'dx_connection',
-        bandwidth: .literal('1Gbps'),
+        bandwidth: .v1gbps,
         location: .literal(leftover),
         name: .literal(leftover),
       ),
@@ -4835,7 +4846,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       AwsDxHostedConnection(
         'dx_hosted_connection',
-        bandwidth: .literal('1Gbps'),
+        bandwidth: .v1gbps,
         connectionId: .literal(leftover),
         name: .literal(leftover),
         ownerAccountId: .literal('123456789012'),
@@ -4847,11 +4858,11 @@ final class AwsLeftoverStack extends Stack {
       AwsDxHostedPrivateVirtualInterface(
         'dx_hosted_private_virtual_interface',
         addressFamily: .ipv4,
+        bgpAsn: .bgpAsn(.literal(200)),
         connectionId: .literal(leftover),
         name: .literal(leftover),
         ownerAccountId: .literal('123456789012'),
         vlan: .literal(200),
-        bgpAsn: .literal(200),
       ),
     );
 
@@ -4867,12 +4878,12 @@ final class AwsLeftoverStack extends Stack {
       AwsDxHostedPublicVirtualInterface(
         'dx_hosted_public_virtual_interface',
         addressFamily: .ipv4,
+        bgpAsn: .bgpAsn(.literal(200)),
         connectionId: .literal(leftover),
         name: .literal(leftover),
         ownerAccountId: .literal('123456789012'),
         routeFilterPrefixes: .literal([leftover]),
         vlan: .literal(200),
-        bgpAsn: .literal(200),
       ),
     );
 
@@ -4887,11 +4898,11 @@ final class AwsLeftoverStack extends Stack {
       AwsDxHostedTransitVirtualInterface(
         'dx_hosted_transit_virtual_interface',
         addressFamily: .ipv4,
+        bgpAsn: .bgpAsn(.literal(200)),
         connectionId: .literal(leftover),
         name: .literal(leftover),
         ownerAccountId: .literal('123456789012'),
         vlan: .literal(200),
-        bgpAsn: .literal(200),
       ),
     );
 
@@ -4906,7 +4917,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       AwsDxLag(
         'dx_lag',
-        connectionsBandwidth: .literal('1Gbps'),
+        connectionsBandwidth: .v1gbps,
         location: .literal(leftover),
         name: .literal(leftover),
       ),
@@ -4926,11 +4937,11 @@ final class AwsLeftoverStack extends Stack {
       AwsDxPrivateVirtualInterface(
         'dx_private_virtual_interface',
         addressFamily: .ipv4,
+        bgpAsn: .bgpAsn(.literal(200)),
         connectionId: .literal(leftover),
         gatewayId: .dxGatewayId(.literal(leftover)),
         name: .literal(leftover),
         vlan: .literal(200),
-        bgpAsn: .literal(200),
       ),
     );
 
@@ -4950,11 +4961,11 @@ final class AwsLeftoverStack extends Stack {
       AwsDxTransitVirtualInterface(
         'dx_transit_virtual_interface',
         addressFamily: .ipv4,
+        bgpAsn: .bgpAsn(.literal(200)),
         connectionId: .literal(leftover),
         dxGatewayId: .literal(leftover),
         name: .literal(leftover),
         vlan: .literal(200),
-        bgpAsn: .literal(200),
       ),
     );
 
@@ -5614,7 +5625,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       AwsEcsAccountSettingDefault(
         'ecs_account_setting_default',
-        name: .literal('serviceLongArnFormat'),
+        name: .serviceLongArnFormat,
         value: .literal(leftover),
       ),
     );
@@ -6001,9 +6012,9 @@ final class AwsLeftoverStack extends Stack {
         listener: [
           ElbListener(
             instancePort: .literal(200),
-            instanceProtocol: .literal('HTTP'),
+            instanceProtocol: .http,
             lbPort: .literal(200),
-            lbProtocol: .literal('HTTP'),
+            lbProtocol: .http,
           ),
         ],
       ),
@@ -6255,9 +6266,7 @@ final class AwsLeftoverStack extends Stack {
           ),
         ],
         stopCondition: [
-          FisExperimentTemplateStopCondition(
-            source: .literal('aws:cloudwatch:alarm'),
-          ),
+          FisExperimentTemplateStopCondition(source: .awsCloudwatchAlarm),
         ],
       ),
     );
@@ -8286,7 +8295,7 @@ final class AwsLeftoverStack extends Stack {
       AwsLightsailContainerService(
         'lightsail_container_service',
         name: .literal(leftover),
-        power: .literal('nano'),
+        power: .nano,
         scale: .literal(1),
       ),
     );
@@ -8340,7 +8349,7 @@ final class AwsLeftoverStack extends Stack {
         bundleId: .literal(leftover),
         name: .literal(leftover),
         defaultCacheBehavior: LightsailDistributionDefaultCacheBehavior(
-          behavior: .literal('dont-cache'),
+          behavior: .dontCache,
         ),
         origin: LightsailDistributionOrigin(
           name: .literal(leftover),
@@ -8378,7 +8387,7 @@ final class AwsLeftoverStack extends Stack {
         portInfo: [
           LightsailInstancePublicPortsPortInfo(
             fromPort: .literal(200),
-            protocol: .literal('tcp'),
+            protocol: .tcp,
             toPort: .literal(200),
           ),
         ],
@@ -9512,15 +9521,23 @@ final class AwsLeftoverStack extends Stack {
     );
 
     add(
+      AwsNetworksecuritymanagerRule(
+        'networksecuritymanager_rule',
+        configuration: .literal('{"DefaultAction":{"Allow":{}}}'),
+        firewallType: .waf,
+        name: .literal(leftover),
+        type: .configuration,
+      ),
+    );
+
+    add(
       AwsNetworksecuritymanagerScope(
         'networksecuritymanager_scope',
         name: .literal(leftover),
         scopeConfiguration: NetworksecuritymanagerScopeConfiguration(
           resourceScope: [
             .new(
-              excludeOrIncludeOrIncludeAll: .exclude(
-                .new(explicitArns: .literal([arn])),
-              ),
+              filter: .exclude(.new(explicitArns: .literal([arn]))),
               resourceType: .awsApiGatewayStage,
             ),
           ],
@@ -10804,6 +10821,16 @@ final class AwsLeftoverStack extends Stack {
     );
 
     add(
+      AwsRdsTenantDatabase(
+        'rds_tenant_database',
+        dbInstanceIdentifier: .literal(leftover),
+        masterUsername: .literal(leftover),
+        tenantDbName: .literal(leftover),
+        skipFinalSnapshot: .literal(true),
+      ),
+    );
+
+    add(
       AwsRedshiftAuthenticationProfile(
         'redshift_authentication_profile',
         authenticationProfileContent: .literal(policy),
@@ -11217,9 +11244,9 @@ final class AwsLeftoverStack extends Stack {
     add(
       AwsRoute(
         'route',
+        target: .carrierGatewayId(.literal(leftover)),
+        destination: .destinationCidrBlock(.literal('10.0.0.0/16')),
         routeTableId: .literal(leftover),
-        ipv4Egress: .destinationCidrBlock(.literal('10.0.0.0/16')),
-        carrierIpv6: .carrierGatewayId(.literal(leftover)),
       ),
     );
 
@@ -11765,7 +11792,7 @@ final class AwsLeftoverStack extends Stack {
         's3_bucket_versioning',
         bucket: .literal(leftover),
         versioningConfiguration: S3BucketVersioningConfiguration(
-          status: .literal('Enabled'),
+          status: .enabled,
         ),
       ),
     );
@@ -13988,7 +14015,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       AwsTranscribeVocabulary(
         'transcribe_vocabulary',
-        languageCode: .literal('af-ZA'),
+        languageCode: .afZa,
         terms: .phrases(.literal([leftover])),
         vocabularyName: .literal(leftover),
       ),
@@ -13997,7 +14024,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       AwsTranscribeVocabularyFilter(
         'transcribe_vocabulary_filter',
-        languageCode: .literal('af-ZA'),
+        languageCode: .afZa,
         terms: .vocabularyFilterFileUri(.literal('https://example.com')),
         vocabularyFilterName: .literal(leftover),
       ),

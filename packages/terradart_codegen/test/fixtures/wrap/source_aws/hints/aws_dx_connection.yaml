@@ -3,6 +3,21 @@
 # re-extract with the command in README.md.
 provider_version: "6.75.0"
 properties:
+  - api_name: bandwidth
+    enum_values:
+      - "1Gbps"
+      - "2Gbps"
+      - "5Gbps"
+      - "10Gbps"
+      - "25Gbps"
+      - "100Gbps"
+      - "400Gbps"
+      - "50Mbps"
+      - "100Mbps"
+      - "200Mbps"
+      - "300Mbps"
+      - "400Mbps"
+      - "500Mbps"
   - api_name: encryption_mode
     enum_values:
       - "no_encrypt"

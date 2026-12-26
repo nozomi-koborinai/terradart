@@ -1,5 +1,6 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
+import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../dx/aws_dx_private_virtual_interface.dart'
@@ -22,14 +23,79 @@ extension type const DxBgpPeerAddressFamily._(TfArg<String> _)
   static const List<DxBgpPeerAddressFamily> values = [ipv4, ipv6];
 }
 
+/// Exactly one of `bgp_asn`, `bgp_asn_long` on `aws_dx_bgp_peer`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.bgpAsn(...)`.
+sealed class DxBgpPeerBgpAsn {
+  const DxBgpPeerBgpAsn();
+
+  /// Sets `bgp_asn`.
+  const factory DxBgpPeerBgpAsn.bgpAsn(TfArg<num> bgpAsn) =
+      DxBgpPeerBgpAsnChoice;
+
+  /// Sets `bgp_asn_long`.
+  const factory DxBgpPeerBgpAsn.bgpAsnLong(TfArg<String> bgpAsnLong) =
+      DxBgpPeerBgpAsnLong;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DxBgpPeerBgpAsn.bgpAsn] choice: sets `bgp_asn`.
+final class DxBgpPeerBgpAsnChoice extends DxBgpPeerBgpAsn {
+  const DxBgpPeerBgpAsnChoice(this.bgpAsn);
+
+  final TfArg<num> bgpAsn;
+
+  @internal
+  @override
+  String get blockKey => 'bgp_asn';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'bgp_asn': bgpAsn.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'bgp_asn': bgpAsn};
+}
+
+/// The [DxBgpPeerBgpAsn.bgpAsnLong] choice: sets `bgp_asn_long`.
+final class DxBgpPeerBgpAsnLong extends DxBgpPeerBgpAsn {
+  const DxBgpPeerBgpAsnLong(this.bgpAsnLong);
+
+  final TfArg<String> bgpAsnLong;
+
+  @internal
+  @override
+  String get blockKey => 'bgp_asn_long';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'bgp_asn_long': bgpAsnLong.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'bgp_asn_long': bgpAsnLong};
+}
+
 /// Factory wrapper for `aws_dx_bgp_peer`.
 final class AwsDxBgpPeer extends Resource {
   AwsDxBgpPeer(
     super.localName, {
     required DxBgpPeerAddressFamily addressFamily,
     TfArg<String>? amazonAddress,
-    TfArg<num>? bgpAsn,
-    TfArg<String>? bgpAsnLong,
+    required DxBgpPeerBgpAsn bgpAsn,
     TfArg<String>? bgpAuthKey,
     TfArg<String>? customerAddress,
     TfArg<String>? region,
@@ -43,8 +109,7 @@ final class AwsDxBgpPeer extends Resource {
          argMap: {
            'address_family': addressFamily,
            'amazon_address': ?amazonAddress,
-           'bgp_asn': ?bgpAsn,
-           'bgp_asn_long': ?bgpAsnLong,
+           ...bgpAsn.argMap,
            'bgp_auth_key': ?bgpAuthKey,
            'customer_address': ?customerAddress,
            'region': ?region,

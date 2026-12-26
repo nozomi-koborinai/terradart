@@ -4,3 +4,11 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
+
+curatedDoc: |-
+  /// Takes over all IP routes of the directory: routes that are not declared here
+  /// are removed, including those of an [AwsDirectoryServiceIpRoute]. Destroying
+  /// it leaves the routes in place.
+
+exactlyOneOf:
+  - "ip_route.cidr_ip, ip_route.cidr_ipv6"

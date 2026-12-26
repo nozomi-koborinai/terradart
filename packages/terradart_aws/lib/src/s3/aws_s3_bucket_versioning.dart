@@ -16,7 +16,7 @@ final class S3BucketVersioningConfiguration {
 
   final S3BucketVersioningMfaDelete? mfaDelete;
 
-  final TfArg<String> status;
+  final S3BucketVersioningStatus status;
 
   @internal
   Map<String, Object?> encode() => {
@@ -40,6 +40,27 @@ extension type const S3BucketVersioningMfaDelete._(TfArg<String> _)
   );
 
   static const List<S3BucketVersioningMfaDelete> values = [enabled, disabled];
+}
+
+/// `status` — derived from the provider schema description.
+extension type const S3BucketVersioningStatus._(TfArg<String> _)
+    implements TfArg<String> {
+  S3BucketVersioningStatus.variable(String name) : this._(TfArg.variable(name));
+  S3BucketVersioningStatus.expression(String template)
+    : this._(TfArg.expression(template));
+  const S3BucketVersioningStatus.arg(TfArg<String> arg) : this._(arg);
+
+  static const enabled = S3BucketVersioningStatus._(TfArgLiteral('Enabled'));
+  static const suspended = S3BucketVersioningStatus._(
+    TfArgLiteral('Suspended'),
+  );
+  static const disabled = S3BucketVersioningStatus._(TfArgLiteral('Disabled'));
+
+  static const List<S3BucketVersioningStatus> values = [
+    enabled,
+    suspended,
+    disabled,
+  ];
 }
 
 /// Factory wrapper for `aws_s3_bucket_versioning`.

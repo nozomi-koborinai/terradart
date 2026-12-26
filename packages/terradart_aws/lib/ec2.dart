@@ -247,6 +247,7 @@ export 'src/ec2/aws_customer_gateway.dart'
 export 'src/ec2/aws_default_network_acl.dart'
     show
         AwsDefaultNetworkAcl,
+        DefaultNetworkAclAction,
         DefaultNetworkAclEgress,
         DefaultNetworkAclIngress;
 export 'src/ec2/aws_default_route_table.dart' show AwsDefaultRouteTable;
@@ -261,10 +262,12 @@ export 'src/ec2/aws_ebs_encryption_by_default.dart'
     show AwsEbsEncryptionByDefault;
 export 'src/ec2/aws_ebs_fast_snapshot_restore.dart'
     show AwsEbsFastSnapshotRestore;
-export 'src/ec2/aws_ebs_snapshot.dart' show AwsEbsSnapshot;
+export 'src/ec2/aws_ebs_snapshot.dart'
+    show AwsEbsSnapshot, EbsSnapshotStorageTier;
 export 'src/ec2/aws_ebs_snapshot_block_public_access.dart'
     show AwsEbsSnapshotBlockPublicAccess, EbsSnapshotBlockPublicAccessState;
-export 'src/ec2/aws_ebs_snapshot_copy.dart' show AwsEbsSnapshotCopy;
+export 'src/ec2/aws_ebs_snapshot_copy.dart'
+    show AwsEbsSnapshotCopy, EbsSnapshotCopyStorageTier;
 export 'src/ec2/aws_ebs_snapshot_import.dart'
     show
         AwsEbsSnapshotImport,
@@ -274,6 +277,7 @@ export 'src/ec2/aws_ebs_snapshot_import.dart'
         EbsSnapshotImportSource,
         EbsSnapshotImportSourceUrl,
         EbsSnapshotImportSourceUserBucket,
+        EbsSnapshotImportStorageTier,
         EbsSnapshotImportUserBucket;
 export 'src/ec2/aws_ebs_volume.dart' show AwsEbsVolume;
 export 'src/ec2/aws_ebs_volume_copy.dart'
@@ -361,9 +365,11 @@ export 'src/ec2/aws_ec2_fleet.dart'
         Ec2FleetNetworkBandwidthGbps,
         Ec2FleetNetworkInterfaceCount,
         Ec2FleetOnDemandOptions,
+        Ec2FleetOnDemandOptionsAllocationStrategy,
         Ec2FleetOverride,
         Ec2FleetReplacementStrategy,
         Ec2FleetSpotOptions,
+        Ec2FleetSpotOptionsAllocationStrategy,
         Ec2FleetTargetCapacitySpecification,
         Ec2FleetTargetCapacityUnitType,
         Ec2FleetTotalLocalStorageGb,
@@ -752,15 +758,22 @@ export 'src/ec2/aws_placement_group.dart'
 export 'src/ec2/aws_route.dart'
     show
         AwsRoute,
-        RouteCarrierIpv6,
-        RouteCarrierIpv6CarrierGatewayId,
-        RouteCarrierIpv6DestinationIpv6CidrBlock,
-        RouteIpv4Egress,
-        RouteIpv4EgressDestinationCidrBlock,
-        RouteIpv4EgressOnlyGatewayId,
-        RoutePrefixListEndpoint,
-        RoutePrefixListEndpointDestinationPrefixListId,
-        RoutePrefixListEndpointVpcEndpointId;
+        RouteDestination,
+        RouteDestinationCidrBlock,
+        RouteDestinationIpv6CidrBlock,
+        RouteDestinationPrefixListId,
+        RouteTarget,
+        RouteTargetCarrierGatewayId,
+        RouteTargetCoreNetworkArn,
+        RouteTargetEgressOnlyGatewayId,
+        RouteTargetGatewayId,
+        RouteTargetLocalGatewayId,
+        RouteTargetNatGatewayId,
+        RouteTargetNetworkInterfaceId,
+        RouteTargetOdbNetworkArn,
+        RouteTargetTransitGatewayId,
+        RouteTargetVpcEndpointId,
+        RouteTargetVpcPeeringConnectionId;
 export 'src/ec2/aws_route_table.dart' show AwsRouteTable;
 export 'src/ec2/aws_route_table_association.dart'
     show
@@ -1028,7 +1041,9 @@ export 'src/ec2/aws_vpn_concentrator.dart'
 export 'src/ec2/aws_vpn_connection.dart'
     show
         AwsVpnConnection,
+        VpnConnectionBgpLogOutputFormat,
         VpnConnectionCloudwatchLogOptions,
+        VpnConnectionLogOutputFormat,
         VpnConnectionOutsideIpAddressType,
         VpnConnectionPresharedKeyStorage,
         VpnConnectionTunnel1DpdTimeoutAction,

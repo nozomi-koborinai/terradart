@@ -41,7 +41,8 @@ export 'src/emr/aws_emr_cluster.dart'
         EmrClusterSubnet,
         EmrClusterSubnetId,
         EmrClusterSubnetIds,
-        EmrClusterTimeoutAction;
+        EmrClusterTimeoutAction,
+        EmrClusterType;
 export 'src/emr/aws_emr_instance_fleet.dart'
     show
         AwsEmrInstanceFleet,
@@ -53,9 +54,10 @@ export 'src/emr/aws_emr_instance_fleet.dart'
         EmrInstanceFleetOnDemandSpecificationAllocationStrategy,
         EmrInstanceFleetSpotSpecification,
         EmrInstanceFleetSpotSpecificationAllocationStrategy,
-        EmrInstanceFleetTimeoutAction;
+        EmrInstanceFleetTimeoutAction,
+        EmrInstanceFleetType;
 export 'src/emr/aws_emr_instance_group.dart'
-    show AwsEmrInstanceGroup, EmrInstanceGroupEbsConfig;
+    show AwsEmrInstanceGroup, EmrInstanceGroupEbsConfig, EmrInstanceGroupType;
 export 'src/emr/aws_emr_managed_scaling_policy.dart'
     show
         AwsEmrManagedScalingPolicy,

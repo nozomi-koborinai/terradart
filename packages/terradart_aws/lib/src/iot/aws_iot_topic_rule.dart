@@ -235,92 +235,402 @@ final class IotTopicRuleElasticsearch {
   };
 }
 
-/// Typed helper for the `error_action` block of
-/// `aws_iot_topic_rule` (derived from provider schema).
-@immutable
-final class IotTopicRuleErrorAction {
-  const IotTopicRuleErrorAction({
-    this.cloudwatchAlarm,
-    this.cloudwatchLogs,
-    this.cloudwatchMetric,
-    this.dynamodb,
-    this.dynamodbv2,
-    this.elasticsearch,
-    this.firehose,
-    this.http,
-    this.iotAnalytics,
-    this.iotEvents,
-    this.kafka,
-    this.kinesis,
-    this.lambda,
-    this.republish,
-    this.s3,
-    this.sns,
-    this.sqs,
-    this.stepFunctions,
-    this.timestream,
-  });
+/// Exactly one of `cloudwatch_alarm`, `cloudwatch_logs`, `cloudwatch_metric`, `dynamodb`, `dynamodbv2`, `elasticsearch`, `firehose`, `http`, `iot_analytics`, `iot_events`, `kafka`, `kinesis`, `lambda`, `republish`, `s3`, `sns`, `sqs`, `step_functions`, `timestream` on the `error_action` block of `aws_iot_topic_rule`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.cloudwatchAlarm(...)`.
+sealed class IotTopicRuleErrorAction {
+  const IotTopicRuleErrorAction();
 
-  final IotTopicRuleCloudwatchAlarm? cloudwatchAlarm;
+  /// Sets `cloudwatch_alarm`.
+  const factory IotTopicRuleErrorAction.cloudwatchAlarm(
+    IotTopicRuleCloudwatchAlarm cloudwatchAlarm,
+  ) = IotTopicRuleErrorActionCloudwatchAlarm;
 
-  final IotTopicRuleCloudwatchLogs? cloudwatchLogs;
+  /// Sets `cloudwatch_logs`.
+  const factory IotTopicRuleErrorAction.cloudwatchLogs(
+    IotTopicRuleCloudwatchLogs cloudwatchLogs,
+  ) = IotTopicRuleErrorActionCloudwatchLogs;
 
-  final IotTopicRuleCloudwatchMetric? cloudwatchMetric;
+  /// Sets `cloudwatch_metric`.
+  const factory IotTopicRuleErrorAction.cloudwatchMetric(
+    IotTopicRuleCloudwatchMetric cloudwatchMetric,
+  ) = IotTopicRuleErrorActionCloudwatchMetric;
 
-  final IotTopicRuleDynamodb? dynamodb;
+  /// Sets `dynamodb`.
+  const factory IotTopicRuleErrorAction.dynamodb(
+    IotTopicRuleDynamodb dynamodb,
+  ) = IotTopicRuleErrorActionDynamodb;
 
-  final IotTopicRuleDynamodbv2? dynamodbv2;
+  /// Sets `dynamodbv2`.
+  const factory IotTopicRuleErrorAction.dynamodbv2(
+    IotTopicRuleDynamodbv2 dynamodbv2,
+  ) = IotTopicRuleErrorActionDynamodbv2;
 
-  final IotTopicRuleElasticsearch? elasticsearch;
+  /// Sets `elasticsearch`.
+  const factory IotTopicRuleErrorAction.elasticsearch(
+    IotTopicRuleElasticsearch elasticsearch,
+  ) = IotTopicRuleErrorActionElasticsearch;
 
-  final IotTopicRuleFirehose? firehose;
+  /// Sets `firehose`.
+  const factory IotTopicRuleErrorAction.firehose(
+    IotTopicRuleFirehose firehose,
+  ) = IotTopicRuleErrorActionFirehose;
 
-  final IotTopicRuleHttp? http;
+  /// Sets `http`.
+  const factory IotTopicRuleErrorAction.http(IotTopicRuleHttp http) =
+      IotTopicRuleErrorActionHttp;
 
-  final IotTopicRuleIotAnalytics? iotAnalytics;
+  /// Sets `iot_analytics`.
+  const factory IotTopicRuleErrorAction.iotAnalytics(
+    IotTopicRuleIotAnalytics iotAnalytics,
+  ) = IotTopicRuleErrorActionIotAnalytics;
 
-  final IotTopicRuleIotEvents? iotEvents;
+  /// Sets `iot_events`.
+  const factory IotTopicRuleErrorAction.iotEvents(
+    IotTopicRuleIotEvents iotEvents,
+  ) = IotTopicRuleErrorActionIotEvents;
 
-  final IotTopicRuleKafka? kafka;
+  /// Sets `kafka`.
+  const factory IotTopicRuleErrorAction.kafka(IotTopicRuleKafka kafka) =
+      IotTopicRuleErrorActionKafka;
 
-  final IotTopicRuleKinesis? kinesis;
+  /// Sets `kinesis`.
+  const factory IotTopicRuleErrorAction.kinesis(IotTopicRuleKinesis kinesis) =
+      IotTopicRuleErrorActionKinesis;
 
-  final IotTopicRuleLambda? lambda;
+  /// Sets `lambda`.
+  const factory IotTopicRuleErrorAction.lambda(IotTopicRuleLambda lambda) =
+      IotTopicRuleErrorActionLambda;
 
-  final IotTopicRuleRepublish? republish;
+  /// Sets `republish`.
+  const factory IotTopicRuleErrorAction.republish(
+    IotTopicRuleRepublish republish,
+  ) = IotTopicRuleErrorActionRepublish;
 
-  final IotTopicRuleS3? s3;
+  /// Sets `s3`.
+  const factory IotTopicRuleErrorAction.s3(IotTopicRuleS3 s3) =
+      IotTopicRuleErrorActionS3;
 
-  final IotTopicRuleSns? sns;
+  /// Sets `sns`.
+  const factory IotTopicRuleErrorAction.sns(IotTopicRuleSns sns) =
+      IotTopicRuleErrorActionSns;
 
-  final IotTopicRuleSqs? sqs;
+  /// Sets `sqs`.
+  const factory IotTopicRuleErrorAction.sqs(IotTopicRuleSqs sqs) =
+      IotTopicRuleErrorActionSqs;
 
-  final IotTopicRuleStepFunctions? stepFunctions;
+  /// Sets `step_functions`.
+  const factory IotTopicRuleErrorAction.stepFunctions(
+    IotTopicRuleStepFunctions stepFunctions,
+  ) = IotTopicRuleErrorActionStepFunctions;
 
-  final IotTopicRuleTimestream? timestream;
+  /// Sets `timestream`.
+  const factory IotTopicRuleErrorAction.timestream(
+    IotTopicRuleTimestream timestream,
+  ) = IotTopicRuleErrorActionTimestream;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
 
   @internal
+  Map<String, Object?> encode();
+}
+
+/// The [IotTopicRuleErrorAction.cloudwatchAlarm] choice: sets `cloudwatch_alarm`.
+final class IotTopicRuleErrorActionCloudwatchAlarm
+    extends IotTopicRuleErrorAction {
+  const IotTopicRuleErrorActionCloudwatchAlarm(this.cloudwatchAlarm);
+
+  final IotTopicRuleCloudwatchAlarm cloudwatchAlarm;
+
+  @internal
+  @override
+  String get blockKey => 'cloudwatch_alarm';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    'cloudwatch_alarm': ?cloudwatchAlarm?.encode(),
-    'cloudwatch_logs': ?cloudwatchLogs?.encode(),
-    'cloudwatch_metric': ?cloudwatchMetric?.encode(),
-    'dynamodb': ?dynamodb?.encode(),
-    'dynamodbv2': ?dynamodbv2?.encode(),
-    'elasticsearch': ?elasticsearch?.encode(),
-    'firehose': ?firehose?.encode(),
-    'http': ?http?.encode(),
-    'iot_analytics': ?iotAnalytics?.encode(),
-    'iot_events': ?iotEvents?.encode(),
-    'kafka': ?kafka?.encode(),
-    'kinesis': ?kinesis?.encode(),
-    'lambda': ?lambda?.encode(),
-    'republish': ?republish?.encode(),
-    's3': ?s3?.encode(),
-    'sns': ?sns?.encode(),
-    'sqs': ?sqs?.encode(),
-    'step_functions': ?stepFunctions?.encode(),
-    'timestream': ?timestream?.encode(),
+    'cloudwatch_alarm': cloudwatchAlarm.encode(),
   };
+}
+
+/// The [IotTopicRuleErrorAction.cloudwatchLogs] choice: sets `cloudwatch_logs`.
+final class IotTopicRuleErrorActionCloudwatchLogs
+    extends IotTopicRuleErrorAction {
+  const IotTopicRuleErrorActionCloudwatchLogs(this.cloudwatchLogs);
+
+  final IotTopicRuleCloudwatchLogs cloudwatchLogs;
+
+  @internal
+  @override
+  String get blockKey => 'cloudwatch_logs';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'cloudwatch_logs': cloudwatchLogs.encode()};
+}
+
+/// The [IotTopicRuleErrorAction.cloudwatchMetric] choice: sets `cloudwatch_metric`.
+final class IotTopicRuleErrorActionCloudwatchMetric
+    extends IotTopicRuleErrorAction {
+  const IotTopicRuleErrorActionCloudwatchMetric(this.cloudwatchMetric);
+
+  final IotTopicRuleCloudwatchMetric cloudwatchMetric;
+
+  @internal
+  @override
+  String get blockKey => 'cloudwatch_metric';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'cloudwatch_metric': cloudwatchMetric.encode(),
+  };
+}
+
+/// The [IotTopicRuleErrorAction.dynamodb] choice: sets `dynamodb`.
+final class IotTopicRuleErrorActionDynamodb extends IotTopicRuleErrorAction {
+  const IotTopicRuleErrorActionDynamodb(this.dynamodb);
+
+  final IotTopicRuleDynamodb dynamodb;
+
+  @internal
+  @override
+  String get blockKey => 'dynamodb';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'dynamodb': dynamodb.encode()};
+}
+
+/// The [IotTopicRuleErrorAction.dynamodbv2] choice: sets `dynamodbv2`.
+final class IotTopicRuleErrorActionDynamodbv2 extends IotTopicRuleErrorAction {
+  const IotTopicRuleErrorActionDynamodbv2(this.dynamodbv2);
+
+  final IotTopicRuleDynamodbv2 dynamodbv2;
+
+  @internal
+  @override
+  String get blockKey => 'dynamodbv2';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'dynamodbv2': dynamodbv2.encode()};
+}
+
+/// The [IotTopicRuleErrorAction.elasticsearch] choice: sets `elasticsearch`.
+final class IotTopicRuleErrorActionElasticsearch
+    extends IotTopicRuleErrorAction {
+  const IotTopicRuleErrorActionElasticsearch(this.elasticsearch);
+
+  final IotTopicRuleElasticsearch elasticsearch;
+
+  @internal
+  @override
+  String get blockKey => 'elasticsearch';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'elasticsearch': elasticsearch.encode()};
+}
+
+/// The [IotTopicRuleErrorAction.firehose] choice: sets `firehose`.
+final class IotTopicRuleErrorActionFirehose extends IotTopicRuleErrorAction {
+  const IotTopicRuleErrorActionFirehose(this.firehose);
+
+  final IotTopicRuleFirehose firehose;
+
+  @internal
+  @override
+  String get blockKey => 'firehose';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'firehose': firehose.encode()};
+}
+
+/// The [IotTopicRuleErrorAction.http] choice: sets `http`.
+final class IotTopicRuleErrorActionHttp extends IotTopicRuleErrorAction {
+  const IotTopicRuleErrorActionHttp(this.http);
+
+  final IotTopicRuleHttp http;
+
+  @internal
+  @override
+  String get blockKey => 'http';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'http': http.encode()};
+}
+
+/// The [IotTopicRuleErrorAction.iotAnalytics] choice: sets `iot_analytics`.
+final class IotTopicRuleErrorActionIotAnalytics
+    extends IotTopicRuleErrorAction {
+  const IotTopicRuleErrorActionIotAnalytics(this.iotAnalytics);
+
+  final IotTopicRuleIotAnalytics iotAnalytics;
+
+  @internal
+  @override
+  String get blockKey => 'iot_analytics';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'iot_analytics': iotAnalytics.encode()};
+}
+
+/// The [IotTopicRuleErrorAction.iotEvents] choice: sets `iot_events`.
+final class IotTopicRuleErrorActionIotEvents extends IotTopicRuleErrorAction {
+  const IotTopicRuleErrorActionIotEvents(this.iotEvents);
+
+  final IotTopicRuleIotEvents iotEvents;
+
+  @internal
+  @override
+  String get blockKey => 'iot_events';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'iot_events': iotEvents.encode()};
+}
+
+/// The [IotTopicRuleErrorAction.kafka] choice: sets `kafka`.
+final class IotTopicRuleErrorActionKafka extends IotTopicRuleErrorAction {
+  const IotTopicRuleErrorActionKafka(this.kafka);
+
+  final IotTopicRuleKafka kafka;
+
+  @internal
+  @override
+  String get blockKey => 'kafka';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'kafka': kafka.encode()};
+}
+
+/// The [IotTopicRuleErrorAction.kinesis] choice: sets `kinesis`.
+final class IotTopicRuleErrorActionKinesis extends IotTopicRuleErrorAction {
+  const IotTopicRuleErrorActionKinesis(this.kinesis);
+
+  final IotTopicRuleKinesis kinesis;
+
+  @internal
+  @override
+  String get blockKey => 'kinesis';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'kinesis': kinesis.encode()};
+}
+
+/// The [IotTopicRuleErrorAction.lambda] choice: sets `lambda`.
+final class IotTopicRuleErrorActionLambda extends IotTopicRuleErrorAction {
+  const IotTopicRuleErrorActionLambda(this.lambda);
+
+  final IotTopicRuleLambda lambda;
+
+  @internal
+  @override
+  String get blockKey => 'lambda';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'lambda': lambda.encode()};
+}
+
+/// The [IotTopicRuleErrorAction.republish] choice: sets `republish`.
+final class IotTopicRuleErrorActionRepublish extends IotTopicRuleErrorAction {
+  const IotTopicRuleErrorActionRepublish(this.republish);
+
+  final IotTopicRuleRepublish republish;
+
+  @internal
+  @override
+  String get blockKey => 'republish';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'republish': republish.encode()};
+}
+
+/// The [IotTopicRuleErrorAction.s3] choice: sets `s3`.
+final class IotTopicRuleErrorActionS3 extends IotTopicRuleErrorAction {
+  const IotTopicRuleErrorActionS3(this.s3);
+
+  final IotTopicRuleS3 s3;
+
+  @internal
+  @override
+  String get blockKey => 's3';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'s3': s3.encode()};
+}
+
+/// The [IotTopicRuleErrorAction.sns] choice: sets `sns`.
+final class IotTopicRuleErrorActionSns extends IotTopicRuleErrorAction {
+  const IotTopicRuleErrorActionSns(this.sns);
+
+  final IotTopicRuleSns sns;
+
+  @internal
+  @override
+  String get blockKey => 'sns';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'sns': sns.encode()};
+}
+
+/// The [IotTopicRuleErrorAction.sqs] choice: sets `sqs`.
+final class IotTopicRuleErrorActionSqs extends IotTopicRuleErrorAction {
+  const IotTopicRuleErrorActionSqs(this.sqs);
+
+  final IotTopicRuleSqs sqs;
+
+  @internal
+  @override
+  String get blockKey => 'sqs';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'sqs': sqs.encode()};
+}
+
+/// The [IotTopicRuleErrorAction.stepFunctions] choice: sets `step_functions`.
+final class IotTopicRuleErrorActionStepFunctions
+    extends IotTopicRuleErrorAction {
+  const IotTopicRuleErrorActionStepFunctions(this.stepFunctions);
+
+  final IotTopicRuleStepFunctions stepFunctions;
+
+  @internal
+  @override
+  String get blockKey => 'step_functions';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'step_functions': stepFunctions.encode()};
+}
+
+/// The [IotTopicRuleErrorAction.timestream] choice: sets `timestream`.
+final class IotTopicRuleErrorActionTimestream extends IotTopicRuleErrorAction {
+  const IotTopicRuleErrorActionTimestream(this.timestream);
+
+  final IotTopicRuleTimestream timestream;
+
+  @internal
+  @override
+  String get blockKey => 'timestream';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'timestream': timestream.encode()};
 }
 
 /// Typed helper for the `firehose` block of

@@ -17,6 +17,7 @@ export 'src/lightsail/aws_lightsail_container_service.dart'
         AwsLightsailContainerService,
         LightsailContainerServiceCertificate,
         LightsailContainerServiceEcrImagePullerRole,
+        LightsailContainerServicePower,
         LightsailContainerServicePrivateRegistryAccess,
         LightsailContainerServicePublicDomainNames;
 export 'src/lightsail/aws_lightsail_container_service_deployment_version.dart'
@@ -32,21 +33,33 @@ export 'src/lightsail/aws_lightsail_disk_attachment.dart'
 export 'src/lightsail/aws_lightsail_distribution.dart'
     show
         AwsLightsailDistribution,
+        LightsailDistributionBehavior,
         LightsailDistributionCacheBehavior,
         LightsailDistributionCacheBehaviorSettings,
         LightsailDistributionDefaultCacheBehavior,
         LightsailDistributionForwardedCookies,
+        LightsailDistributionForwardedCookiesOption,
         LightsailDistributionForwardedHeaders,
+        LightsailDistributionForwardedHeadersOption,
         LightsailDistributionForwardedQueryStrings,
-        LightsailDistributionOption,
-        LightsailDistributionOrigin;
+        LightsailDistributionHeadersAllowList,
+        LightsailDistributionIpAddressType,
+        LightsailDistributionOrigin,
+        LightsailDistributionProtocolPolicy;
 export 'src/lightsail/aws_lightsail_domain.dart' show AwsLightsailDomain;
 export 'src/lightsail/aws_lightsail_domain_entry.dart'
     show AwsLightsailDomainEntry, LightsailDomainEntryType;
 export 'src/lightsail/aws_lightsail_instance.dart'
-    show AwsLightsailInstance, LightsailInstanceAddOn, LightsailInstanceStatus;
+    show
+        AwsLightsailInstance,
+        LightsailInstanceAddOn,
+        LightsailInstanceStatus,
+        LightsailInstanceType;
 export 'src/lightsail/aws_lightsail_instance_public_ports.dart'
-    show AwsLightsailInstancePublicPorts, LightsailInstancePublicPortsPortInfo;
+    show
+        AwsLightsailInstancePublicPorts,
+        LightsailInstancePublicPortsPortInfo,
+        LightsailInstancePublicPortsProtocol;
 export 'src/lightsail/aws_lightsail_key_pair.dart'
     show
         AwsLightsailKeyPair,

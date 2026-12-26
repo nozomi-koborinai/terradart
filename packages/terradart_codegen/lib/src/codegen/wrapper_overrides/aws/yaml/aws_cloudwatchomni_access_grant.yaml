@@ -4,3 +4,8 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
+
+curatedDoc: |-
+  /// [scopedAction] is required for the `CUSTOM` [permission], and
+  /// [principalAttribute] works only with the `IDC_USER` [principalType].
+  /// Changing anything except [tags] replaces the grant.

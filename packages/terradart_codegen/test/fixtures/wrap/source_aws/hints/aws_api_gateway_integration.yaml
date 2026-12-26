@@ -7,6 +7,30 @@ properties:
     enum_values:
       - "INTERNET"
       - "VPC_LINK"
+  - api_name: content_handling
+    enum_values:
+      - "CONVERT_TO_BINARY"
+      - "CONVERT_TO_TEXT"
+  - api_name: http_method
+    enum_values:
+      - "ANY"
+      - "DELETE"
+      - "GET"
+      - "HEAD"
+      - "OPTIONS"
+      - "PATCH"
+      - "POST"
+      - "PUT"
+  - api_name: integration_http_method
+    enum_values:
+      - "ANY"
+      - "DELETE"
+      - "GET"
+      - "HEAD"
+      - "OPTIONS"
+      - "PATCH"
+      - "POST"
+      - "PUT"
   - api_name: passthrough_behavior
     enum_values:
       - "WHEN_NO_MATCH"

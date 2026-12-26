@@ -41,6 +41,11 @@ final class ConfigConnectorAzure {
 }
 
 /// Factory wrapper for `aws_config_connector`.
+///
+/// Set up the application and its federated credentials in Azure first; this
+/// resource does not do it. Creating the connector also creates the
+/// `AWSServiceRoleForConfigThirdParty` service-linked role. Changing the Azure
+/// configuration replaces the connector.
 final class AwsConfigConnector extends Resource {
   AwsConfigConnector(
     super.localName, {

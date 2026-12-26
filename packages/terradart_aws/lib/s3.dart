@@ -39,6 +39,7 @@ export 'src/s3/aws_s3_bucket.dart'
         S3BucketAccessAcl,
         S3BucketAccessControlTranslation,
         S3BucketAccessGrant,
+        S3BucketAcl,
         S3BucketCorsRule,
         S3BucketDeleteMarkerReplicationStatus,
         S3BucketDestination,
@@ -86,6 +87,7 @@ export 'src/s3/aws_s3_bucket_acl.dart'
         AwsS3BucketAcl,
         S3BucketAclAccessControlPolicy,
         S3BucketAclAccessControlPolicyChoice,
+        S3BucketAclAcl,
         S3BucketAclGrant,
         S3BucketAclGrantee,
         S3BucketAclOwner,
@@ -248,7 +250,8 @@ export 'src/s3/aws_s3_bucket_versioning.dart'
     show
         AwsS3BucketVersioning,
         S3BucketVersioningConfiguration,
-        S3BucketVersioningMfaDelete;
+        S3BucketVersioningMfaDelete,
+        S3BucketVersioningStatus;
 export 'src/s3/aws_s3_bucket_website_configuration.dart'
     show
         AwsS3BucketWebsiteConfiguration,

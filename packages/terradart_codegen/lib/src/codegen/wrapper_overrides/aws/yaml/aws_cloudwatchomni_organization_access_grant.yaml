@@ -4,3 +4,9 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
+
+curatedDoc: |-
+  /// Create it from the organization's management account, in the home Region of
+  /// the organization domain. Trusted access for
+  /// `observabilityadmin.amazonaws.com` must already be on in AWS Organizations.
+  /// Changing anything except [tags] replaces the grant.

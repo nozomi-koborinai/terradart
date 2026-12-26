@@ -7,12 +7,52 @@ import '../dx/aws_dx_connection.dart' show AwsDxConnection;
 /// Sensitive field paths for `aws_dx_lag`.
 const Set<String> _awsDxLagSensitive = <String>{};
 
+/// Dx Lag Connections enum for `connections_bandwidth`.
+extension type const DxLagConnectionsBandwidth._(TfArg<String> _)
+    implements TfArg<String> {
+  DxLagConnectionsBandwidth.variable(String name)
+    : this._(TfArg.variable(name));
+  DxLagConnectionsBandwidth.expression(String template)
+    : this._(TfArg.expression(template));
+  const DxLagConnectionsBandwidth.arg(TfArg<String> arg) : this._(arg);
+
+  static const v1gbps = DxLagConnectionsBandwidth._(TfArgLiteral('1Gbps'));
+  static const v2gbps = DxLagConnectionsBandwidth._(TfArgLiteral('2Gbps'));
+  static const v5gbps = DxLagConnectionsBandwidth._(TfArgLiteral('5Gbps'));
+  static const v10gbps = DxLagConnectionsBandwidth._(TfArgLiteral('10Gbps'));
+  static const v25gbps = DxLagConnectionsBandwidth._(TfArgLiteral('25Gbps'));
+  static const v100gbps = DxLagConnectionsBandwidth._(TfArgLiteral('100Gbps'));
+  static const v400gbps = DxLagConnectionsBandwidth._(TfArgLiteral('400Gbps'));
+  static const v50mbps = DxLagConnectionsBandwidth._(TfArgLiteral('50Mbps'));
+  static const v100mbps = DxLagConnectionsBandwidth._(TfArgLiteral('100Mbps'));
+  static const v200mbps = DxLagConnectionsBandwidth._(TfArgLiteral('200Mbps'));
+  static const v300mbps = DxLagConnectionsBandwidth._(TfArgLiteral('300Mbps'));
+  static const v400mbps = DxLagConnectionsBandwidth._(TfArgLiteral('400Mbps'));
+  static const v500mbps = DxLagConnectionsBandwidth._(TfArgLiteral('500Mbps'));
+
+  static const List<DxLagConnectionsBandwidth> values = [
+    v1gbps,
+    v2gbps,
+    v5gbps,
+    v10gbps,
+    v25gbps,
+    v100gbps,
+    v400gbps,
+    v50mbps,
+    v100mbps,
+    v200mbps,
+    v300mbps,
+    v400mbps,
+    v500mbps,
+  ];
+}
+
 /// Factory wrapper for `aws_dx_lag`.
 final class AwsDxLag extends Resource {
   AwsDxLag(
     super.localName, {
     RefTo<AwsDxConnection>? connectionId,
-    required TfArg<String> connectionsBandwidth,
+    required DxLagConnectionsBandwidth connectionsBandwidth,
     TfArg<bool>? forceDestroy,
     required TfArg<String> location,
     required TfArg<String> name,

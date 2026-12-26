@@ -4,3 +4,6 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
+
+sealedNames:
+  "scope_configuration.resource_scope.exclude, scope_configuration.resource_scope.include, scope_configuration.resource_scope.include_all": filter

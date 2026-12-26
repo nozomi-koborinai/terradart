@@ -5,6 +5,45 @@ import 'package:terradart_core/terradart_core.dart';
 /// Sensitive field paths for `aws_dx_connection`.
 const Set<String> _awsDxConnectionSensitive = <String>{};
 
+/// Dx Connection enum for `bandwidth`.
+extension type const DxConnectionBandwidth._(TfArg<String> _)
+    implements TfArg<String> {
+  DxConnectionBandwidth.variable(String name) : this._(TfArg.variable(name));
+  DxConnectionBandwidth.expression(String template)
+    : this._(TfArg.expression(template));
+  const DxConnectionBandwidth.arg(TfArg<String> arg) : this._(arg);
+
+  static const v1gbps = DxConnectionBandwidth._(TfArgLiteral('1Gbps'));
+  static const v2gbps = DxConnectionBandwidth._(TfArgLiteral('2Gbps'));
+  static const v5gbps = DxConnectionBandwidth._(TfArgLiteral('5Gbps'));
+  static const v10gbps = DxConnectionBandwidth._(TfArgLiteral('10Gbps'));
+  static const v25gbps = DxConnectionBandwidth._(TfArgLiteral('25Gbps'));
+  static const v100gbps = DxConnectionBandwidth._(TfArgLiteral('100Gbps'));
+  static const v400gbps = DxConnectionBandwidth._(TfArgLiteral('400Gbps'));
+  static const v50mbps = DxConnectionBandwidth._(TfArgLiteral('50Mbps'));
+  static const v100mbps = DxConnectionBandwidth._(TfArgLiteral('100Mbps'));
+  static const v200mbps = DxConnectionBandwidth._(TfArgLiteral('200Mbps'));
+  static const v300mbps = DxConnectionBandwidth._(TfArgLiteral('300Mbps'));
+  static const v400mbps = DxConnectionBandwidth._(TfArgLiteral('400Mbps'));
+  static const v500mbps = DxConnectionBandwidth._(TfArgLiteral('500Mbps'));
+
+  static const List<DxConnectionBandwidth> values = [
+    v1gbps,
+    v2gbps,
+    v5gbps,
+    v10gbps,
+    v25gbps,
+    v100gbps,
+    v400gbps,
+    v50mbps,
+    v100mbps,
+    v200mbps,
+    v300mbps,
+    v400mbps,
+    v500mbps,
+  ];
+}
+
 /// Dx Connection Encryption enum for `encryption_mode`.
 extension type const DxConnectionEncryptionMode._(TfArg<String> _)
     implements TfArg<String> {
@@ -35,7 +74,7 @@ extension type const DxConnectionEncryptionMode._(TfArg<String> _)
 final class AwsDxConnection extends Resource {
   AwsDxConnection(
     super.localName, {
-    required TfArg<String> bandwidth,
+    required DxConnectionBandwidth bandwidth,
     DxConnectionEncryptionMode? encryptionMode,
     required TfArg<String> location,
     required TfArg<String> name,

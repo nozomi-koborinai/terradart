@@ -2,7 +2,6 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
-import '../lambda/aws_lambda_function.dart' show AwsLambdaFunction;
 import '../lambdaweb/aws_lambdaweb_function.dart';
 
 /// Sensitive field paths for `aws_lambdaweb_function`.
@@ -12,17 +11,14 @@ const Set<String> _awsLambdawebFunctionSensitive = <String>{};
 final class DataAwsLambdawebFunction extends Data {
   DataAwsLambdawebFunction(
     super.localName, {
-    required RefTo<AwsLambdaFunction> functionName,
+    required TfArg<String> functionName,
     TfArg<String>? region,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'function_name': functionName.encodeAs('function_name'),
-           'region': ?region,
-         },
+         argMap: {'function_name': functionName, 'region': ?region},
        );
 
   static const String tfType = 'aws_lambdaweb_function';

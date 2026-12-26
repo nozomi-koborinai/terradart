@@ -9,6 +9,32 @@ import '../lightsail/aws_lightsail_certificate.dart'
 /// Sensitive field paths for `aws_lightsail_distribution`.
 const Set<String> _awsLightsailDistributionSensitive = <String>{};
 
+/// Lightsail Distribution Ip Address enum for `ip_address_type`.
+extension type const LightsailDistributionIpAddressType._(TfArg<String> _)
+    implements TfArg<String> {
+  LightsailDistributionIpAddressType.variable(String name)
+    : this._(TfArg.variable(name));
+  LightsailDistributionIpAddressType.expression(String template)
+    : this._(TfArg.expression(template));
+  const LightsailDistributionIpAddressType.arg(TfArg<String> arg) : this._(arg);
+
+  static const dualstack = LightsailDistributionIpAddressType._(
+    TfArgLiteral('dualstack'),
+  );
+  static const ipv4 = LightsailDistributionIpAddressType._(
+    TfArgLiteral('ipv4'),
+  );
+  static const ipv6 = LightsailDistributionIpAddressType._(
+    TfArgLiteral('ipv6'),
+  );
+
+  static const List<LightsailDistributionIpAddressType> values = [
+    dualstack,
+    ipv4,
+    ipv6,
+  ];
+}
+
 /// Typed helper for the `cache_behavior` block of
 /// `aws_lightsail_distribution` (derived from provider schema).
 @immutable
@@ -18,7 +44,7 @@ final class LightsailDistributionCacheBehavior {
     required this.path,
   });
 
-  final TfArg<String> behavior;
+  final LightsailDistributionBehavior behavior;
 
   final TfArg<String> path;
 
@@ -27,6 +53,23 @@ final class LightsailDistributionCacheBehavior {
     'behavior': behavior.toTfJson(),
     'path': path.toTfJson(),
   };
+}
+
+/// `behavior` — derived from the provider schema description.
+extension type const LightsailDistributionBehavior._(TfArg<String> _)
+    implements TfArg<String> {
+  LightsailDistributionBehavior.variable(String name)
+    : this._(TfArg.variable(name));
+  LightsailDistributionBehavior.expression(String template)
+    : this._(TfArg.expression(template));
+  const LightsailDistributionBehavior.arg(TfArg<String> arg) : this._(arg);
+
+  static const dontCache = LightsailDistributionBehavior._(
+    TfArgLiteral('dont-cache'),
+  );
+  static const cache = LightsailDistributionBehavior._(TfArgLiteral('cache'));
+
+  static const List<LightsailDistributionBehavior> values = [dontCache, cache];
 }
 
 /// Typed helper for the `cache_behavior_settings` block of
@@ -84,13 +127,42 @@ final class LightsailDistributionForwardedCookies {
 
   final TfArg<List<String>>? cookiesAllowList;
 
-  final TfArg<String>? option;
+  final LightsailDistributionForwardedCookiesOption? option;
 
   @internal
   Map<String, Object?> encode() => {
     'cookies_allow_list': ?cookiesAllowList?.toTfJson(),
     'option': ?option?.toTfJson(),
   };
+}
+
+/// `option` — derived from the provider schema description.
+extension type const LightsailDistributionForwardedCookiesOption._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  LightsailDistributionForwardedCookiesOption.variable(String name)
+    : this._(TfArg.variable(name));
+  LightsailDistributionForwardedCookiesOption.expression(String template)
+    : this._(TfArg.expression(template));
+  const LightsailDistributionForwardedCookiesOption.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const none = LightsailDistributionForwardedCookiesOption._(
+    TfArgLiteral('none'),
+  );
+  static const allowList = LightsailDistributionForwardedCookiesOption._(
+    TfArgLiteral('allow-list'),
+  );
+  static const all = LightsailDistributionForwardedCookiesOption._(
+    TfArgLiteral('all'),
+  );
+
+  static const List<LightsailDistributionForwardedCookiesOption> values = [
+    none,
+    allowList,
+    all,
+  ];
 }
 
 /// Typed helper for the `cache_behavior_settings.forwarded_headers` block of
@@ -102,9 +174,9 @@ final class LightsailDistributionForwardedHeaders {
     this.option,
   });
 
-  final TfArg<List<String>>? headersAllowList;
+  final List<LightsailDistributionHeadersAllowList>? headersAllowList;
 
-  final LightsailDistributionOption? option;
+  final LightsailDistributionForwardedHeadersOption? option;
 
   @internal
   Map<String, Object?> encode() => {
@@ -113,24 +185,112 @@ final class LightsailDistributionForwardedHeaders {
   };
 }
 
-/// `option` — derived from the provider schema description.
-extension type const LightsailDistributionOption._(TfArg<String> _)
+/// `headers_allow_list` — derived from the provider schema description.
+extension type const LightsailDistributionHeadersAllowList._(TfArg<String> _)
     implements TfArg<String> {
-  LightsailDistributionOption.variable(String name)
+  LightsailDistributionHeadersAllowList.variable(String name)
     : this._(TfArg.variable(name));
-  LightsailDistributionOption.expression(String template)
+  LightsailDistributionHeadersAllowList.expression(String template)
     : this._(TfArg.expression(template));
-  const LightsailDistributionOption.arg(TfArg<String> arg) : this._(arg);
+  const LightsailDistributionHeadersAllowList.arg(TfArg<String> arg)
+    : this._(arg);
+  LightsailDistributionHeadersAllowList.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
-  static const defaultCase = LightsailDistributionOption._(
+  static const accept = LightsailDistributionHeadersAllowList._(
+    TfArgLiteral('Accept'),
+  );
+  static const acceptCharset = LightsailDistributionHeadersAllowList._(
+    TfArgLiteral('Accept-Charset'),
+  );
+  static const acceptDatetime = LightsailDistributionHeadersAllowList._(
+    TfArgLiteral('Accept-Datetime'),
+  );
+  static const acceptEncoding = LightsailDistributionHeadersAllowList._(
+    TfArgLiteral('Accept-Encoding'),
+  );
+  static const acceptLanguage = LightsailDistributionHeadersAllowList._(
+    TfArgLiteral('Accept-Language'),
+  );
+  static const authorization = LightsailDistributionHeadersAllowList._(
+    TfArgLiteral('Authorization'),
+  );
+  static const cloudFrontForwardedProto =
+      LightsailDistributionHeadersAllowList._(
+        TfArgLiteral('CloudFront-Forwarded-Proto'),
+      );
+  static const cloudFrontIsDesktopViewer =
+      LightsailDistributionHeadersAllowList._(
+        TfArgLiteral('CloudFront-Is-Desktop-Viewer'),
+      );
+  static const cloudFrontIsMobileViewer =
+      LightsailDistributionHeadersAllowList._(
+        TfArgLiteral('CloudFront-Is-Mobile-Viewer'),
+      );
+  static const cloudFrontIsSmartTvViewer =
+      LightsailDistributionHeadersAllowList._(
+        TfArgLiteral('CloudFront-Is-SmartTV-Viewer'),
+      );
+  static const cloudFrontIsTabletViewer =
+      LightsailDistributionHeadersAllowList._(
+        TfArgLiteral('CloudFront-Is-Tablet-Viewer'),
+      );
+  static const cloudFrontViewerCountry =
+      LightsailDistributionHeadersAllowList._(
+        TfArgLiteral('CloudFront-Viewer-Country'),
+      );
+  static const host = LightsailDistributionHeadersAllowList._(
+    TfArgLiteral('Host'),
+  );
+  static const origin = LightsailDistributionHeadersAllowList._(
+    TfArgLiteral('Origin'),
+  );
+  static const referer = LightsailDistributionHeadersAllowList._(
+    TfArgLiteral('Referer'),
+  );
+
+  static const List<LightsailDistributionHeadersAllowList> values = [
+    accept,
+    acceptCharset,
+    acceptDatetime,
+    acceptEncoding,
+    acceptLanguage,
+    authorization,
+    cloudFrontForwardedProto,
+    cloudFrontIsDesktopViewer,
+    cloudFrontIsMobileViewer,
+    cloudFrontIsSmartTvViewer,
+    cloudFrontIsTabletViewer,
+    cloudFrontViewerCountry,
+    host,
+    origin,
+    referer,
+  ];
+}
+
+/// `option` — derived from the provider schema description.
+extension type const LightsailDistributionForwardedHeadersOption._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  LightsailDistributionForwardedHeadersOption.variable(String name)
+    : this._(TfArg.variable(name));
+  LightsailDistributionForwardedHeadersOption.expression(String template)
+    : this._(TfArg.expression(template));
+  const LightsailDistributionForwardedHeadersOption.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const defaultCase = LightsailDistributionForwardedHeadersOption._(
     TfArgLiteral('default'),
   );
-  static const allowList = LightsailDistributionOption._(
+  static const allowList = LightsailDistributionForwardedHeadersOption._(
     TfArgLiteral('allow-list'),
   );
-  static const all = LightsailDistributionOption._(TfArgLiteral('all'));
+  static const all = LightsailDistributionForwardedHeadersOption._(
+    TfArgLiteral('all'),
+  );
 
-  static const List<LightsailDistributionOption> values = [
+  static const List<LightsailDistributionForwardedHeadersOption> values = [
     defaultCase,
     allowList,
     all,
@@ -163,7 +323,7 @@ final class LightsailDistributionForwardedQueryStrings {
 final class LightsailDistributionDefaultCacheBehavior {
   const LightsailDistributionDefaultCacheBehavior({required this.behavior});
 
-  final TfArg<String> behavior;
+  final LightsailDistributionBehavior behavior;
 
   @internal
   Map<String, Object?> encode() => {'behavior': behavior.toTfJson()};
@@ -181,7 +341,7 @@ final class LightsailDistributionOrigin {
 
   final TfArg<String> name;
 
-  final TfArg<String>? protocolPolicy;
+  final LightsailDistributionProtocolPolicy? protocolPolicy;
 
   final TfArg<String> regionName;
 
@@ -193,13 +353,36 @@ final class LightsailDistributionOrigin {
   };
 }
 
+/// `protocol_policy` — derived from the provider schema description.
+extension type const LightsailDistributionProtocolPolicy._(TfArg<String> _)
+    implements TfArg<String> {
+  LightsailDistributionProtocolPolicy.variable(String name)
+    : this._(TfArg.variable(name));
+  LightsailDistributionProtocolPolicy.expression(String template)
+    : this._(TfArg.expression(template));
+  const LightsailDistributionProtocolPolicy.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const httpOnly = LightsailDistributionProtocolPolicy._(
+    TfArgLiteral('http-only'),
+  );
+  static const httpsOnly = LightsailDistributionProtocolPolicy._(
+    TfArgLiteral('https-only'),
+  );
+
+  static const List<LightsailDistributionProtocolPolicy> values = [
+    httpOnly,
+    httpsOnly,
+  ];
+}
+
 /// Factory wrapper for `aws_lightsail_distribution`.
 final class AwsLightsailDistribution extends Resource {
   AwsLightsailDistribution(
     super.localName, {
     required TfArg<String> bundleId,
     RefTo<AwsLightsailCertificate>? certificateName,
-    TfArg<String>? ipAddressType,
+    LightsailDistributionIpAddressType? ipAddressType,
     TfArg<bool>? isEnabled,
     required TfArg<String> name,
     TfArg<String>? region,

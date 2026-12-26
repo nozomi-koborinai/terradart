@@ -21,5 +21,13 @@ properties:
               - "WRITE_ACP"
               - "READ"
               - "READ_ACP"
+  - api_name: acl
+    enum_values:
+      - "private"
+      - "public-read"
+      - "public-read-write"
+      - "authenticated-read"
+      - "aws-exec-read"
+      - "log-delivery-write"
 exactly_one_of_groups:
   - ["access_control_policy", "acl"]

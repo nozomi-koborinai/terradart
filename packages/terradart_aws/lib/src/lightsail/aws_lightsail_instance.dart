@@ -22,7 +22,7 @@ final class LightsailInstanceAddOn {
 
   final LightsailInstanceStatus status;
 
-  final TfArg<String> type;
+  final LightsailInstanceType type;
 
   @internal
   Map<String, Object?> encode() => {
@@ -44,6 +44,27 @@ extension type const LightsailInstanceStatus._(TfArg<String> _)
   static const disabled = LightsailInstanceStatus._(TfArgLiteral('Disabled'));
 
   static const List<LightsailInstanceStatus> values = [enabled, disabled];
+}
+
+/// `type` — derived from the provider schema description.
+extension type const LightsailInstanceType._(TfArg<String> _)
+    implements TfArg<String> {
+  LightsailInstanceType.variable(String name) : this._(TfArg.variable(name));
+  LightsailInstanceType.expression(String template)
+    : this._(TfArg.expression(template));
+  const LightsailInstanceType.arg(TfArg<String> arg) : this._(arg);
+
+  static const autoSnapshot = LightsailInstanceType._(
+    TfArgLiteral('AutoSnapshot'),
+  );
+  static const stopInstanceOnIdle = LightsailInstanceType._(
+    TfArgLiteral('StopInstanceOnIdle'),
+  );
+
+  static const List<LightsailInstanceType> values = [
+    autoSnapshot,
+    stopInstanceOnIdle,
+  ];
 }
 
 /// Factory wrapper for `aws_lightsail_instance`.
