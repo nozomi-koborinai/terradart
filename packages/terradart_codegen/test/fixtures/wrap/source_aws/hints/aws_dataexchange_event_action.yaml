@@ -13,3 +13,16 @@ properties:
                 enum_values:
                   - "aws:kms"
                   - "AES256"
+required_blocks:
+  - "action"
+  - "action.export_revision_to_s3"
+  - "action.export_revision_to_s3.revision_destination"
+  - "event"
+  - "event.revision_published"
+single_blocks:
+  - "action"
+  - "action.export_revision_to_s3"
+  - "action.export_revision_to_s3.encryption"
+  - "action.export_revision_to_s3.revision_destination"
+  - "event"
+  - "event.revision_published"

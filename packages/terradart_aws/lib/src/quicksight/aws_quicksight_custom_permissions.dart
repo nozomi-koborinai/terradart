@@ -182,7 +182,7 @@ final class AwsQuicksightCustomPermissions extends Resource {
     required TfArg<String> customPermissionsName,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<QuicksightCustomPermissionsCapabilities>? capabilities,
+    required QuicksightCustomPermissionsCapabilities capabilities,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -194,10 +194,7 @@ final class AwsQuicksightCustomPermissions extends Resource {
            'custom_permissions_name': customPermissionsName,
            'region': ?region,
            'tags': ?tags,
-           if (capabilities != null)
-             'capabilities': TfArg.literal([
-               for (final e in capabilities) e.encode(),
-             ]),
+           'capabilities': TfArg.literal([capabilities.encode()]),
          },
        );
 

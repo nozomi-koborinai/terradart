@@ -33,18 +33,15 @@ extension type const CloudwatchomniDomainIdentityProviders._(TfArg<String> _)
 @immutable
 final class CloudwatchomniDomainIdentityProviderConfiguration {
   const CloudwatchomniDomainIdentityProviderConfiguration({
-    this.identityCenterConfiguration,
+    required this.identityCenterConfiguration,
   });
 
-  final List<CloudwatchomniDomainIdentityCenterConfiguration>?
+  final CloudwatchomniDomainIdentityCenterConfiguration
   identityCenterConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
-    if (identityCenterConfiguration != null)
-      'identity_center_configuration': [
-        for (final e in identityCenterConfiguration!) e.encode(),
-      ],
+    'identity_center_configuration': [identityCenterConfiguration.encode()],
   };
 }
 
@@ -71,7 +68,7 @@ final class AwsCloudwatchomniDomain extends Resource {
     required List<CloudwatchomniDomainIdentityProviders> identityProviders,
     required TfArg<String> name,
     TfArg<String>? region,
-    List<CloudwatchomniDomainIdentityProviderConfiguration>?
+    CloudwatchomniDomainIdentityProviderConfiguration?
     identityProviderConfiguration,
     super.lifecycle,
     super.dependsOn,
@@ -85,7 +82,7 @@ final class AwsCloudwatchomniDomain extends Resource {
            'region': ?region,
            if (identityProviderConfiguration != null)
              'identity_provider_configuration': TfArg.literal([
-               for (final e in identityProviderConfiguration) e.encode(),
+               identityProviderConfiguration.encode(),
              ]),
          },
        );

@@ -1258,37 +1258,34 @@ final class Inspector2FilterVulnerablePackages {
     this.version,
   });
 
-  final List<Inspector2FilterArchitecture>? architecture;
+  final Inspector2FilterArchitecture? architecture;
 
   final List<Inspector2FilterEpoch>? epoch;
 
-  final List<Inspector2FilterFilePath>? filePath;
+  final Inspector2FilterFilePath? filePath;
 
-  final List<Inspector2FilterVulnerablePackagesName>? name;
+  final Inspector2FilterVulnerablePackagesName? name;
 
-  final List<Inspector2FilterRelease>? release;
+  final Inspector2FilterRelease? release;
 
-  final List<Inspector2FilterSourceLambdaLayerArn>? sourceLambdaLayerArn;
+  final Inspector2FilterSourceLambdaLayerArn? sourceLambdaLayerArn;
 
-  final List<Inspector2FilterSourceLayerHash>? sourceLayerHash;
+  final Inspector2FilterSourceLayerHash? sourceLayerHash;
 
-  final List<Inspector2FilterVersion>? version;
+  final Inspector2FilterVersion? version;
 
   @internal
   Map<String, Object?> encode() => {
-    if (architecture != null)
-      'architecture': [for (final e in architecture!) e.encode()],
+    if (architecture != null) 'architecture': [architecture!.encode()],
     if (epoch != null) 'epoch': [for (final e in epoch!) e.encode()],
-    if (filePath != null) 'file_path': [for (final e in filePath!) e.encode()],
-    if (name != null) 'name': [for (final e in name!) e.encode()],
-    if (release != null) 'release': [for (final e in release!) e.encode()],
+    if (filePath != null) 'file_path': [filePath!.encode()],
+    if (name != null) 'name': [name!.encode()],
+    if (release != null) 'release': [release!.encode()],
     if (sourceLambdaLayerArn != null)
-      'source_lambda_layer_arn': [
-        for (final e in sourceLambdaLayerArn!) e.encode(),
-      ],
+      'source_lambda_layer_arn': [sourceLambdaLayerArn!.encode()],
     if (sourceLayerHash != null)
-      'source_layer_hash': [for (final e in sourceLayerHash!) e.encode()],
-    if (version != null) 'version': [for (final e in version!) e.encode()],
+      'source_layer_hash': [sourceLayerHash!.encode()],
+    if (version != null) 'version': [version!.encode()],
   };
 }
 
@@ -1462,7 +1459,7 @@ final class AwsInspector2Filter extends Resource {
     TfArg<String>? reason,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<Inspector2FilterCriteria>? filterCriteria,
+    required List<Inspector2FilterCriteria> filterCriteria,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -1476,10 +1473,9 @@ final class AwsInspector2Filter extends Resource {
            'reason': ?reason,
            'region': ?region,
            'tags': ?tags,
-           if (filterCriteria != null)
-             'filter_criteria': TfArg.literal([
-               for (final e in filterCriteria) e.encode(),
-             ]),
+           'filter_criteria': TfArg.literal([
+             for (final e in filterCriteria) e.encode(),
+           ]),
          },
        );
 

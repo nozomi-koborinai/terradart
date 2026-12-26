@@ -75,8 +75,8 @@ final class AwsDevopsguruResourceCollection extends Resource {
     super.localName, {
     TfArg<String>? region,
     required DevopsguruResourceCollectionType type,
-    List<DevopsguruResourceCollectionCloudformation>? cloudformation,
-    List<DevopsguruResourceCollectionTags>? tags,
+    DevopsguruResourceCollectionCloudformation? cloudformation,
+    DevopsguruResourceCollectionTags? tags,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -87,11 +87,8 @@ final class AwsDevopsguruResourceCollection extends Resource {
            'region': ?region,
            'type': type,
            if (cloudformation != null)
-             'cloudformation': TfArg.literal([
-               for (final e in cloudformation) e.encode(),
-             ]),
-           if (tags != null)
-             'tags': TfArg.literal([for (final e in tags) e.encode()]),
+             'cloudformation': TfArg.literal([cloudformation.encode()]),
+           if (tags != null) 'tags': TfArg.literal([tags.encode()]),
          },
        );
 

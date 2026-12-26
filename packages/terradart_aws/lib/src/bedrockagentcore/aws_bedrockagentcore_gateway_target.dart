@@ -32,28 +32,28 @@ sealed class BedrockagentcoreGatewayTargetCredentialProviderConfiguration {
 
   /// Sets `api_key`.
   const factory BedrockagentcoreGatewayTargetCredentialProviderConfiguration.apiKey(
-    List<BedrockagentcoreGatewayTargetApiKey> apiKey,
+    BedrockagentcoreGatewayTargetApiKey apiKey,
   ) = BedrockagentcoreGatewayTargetCredentialProviderConfigurationApiKey;
 
   /// Sets `caller_iam_credentials`.
   const factory BedrockagentcoreGatewayTargetCredentialProviderConfiguration.callerIamCredentials(
-    List<BedrockagentcoreGatewayTargetCallerIamCredentials>
-    callerIamCredentials,
+    BedrockagentcoreGatewayTargetCallerIamCredentials callerIamCredentials,
   ) = BedrockagentcoreGatewayTargetCredentialProviderConfigurationCallerIamCredentials;
 
   /// Sets `gateway_iam_role`.
   const factory BedrockagentcoreGatewayTargetCredentialProviderConfiguration.gatewayIamRole(
-    List<BedrockagentcoreGatewayTargetGatewayIamRole> gatewayIamRole,
+    BedrockagentcoreGatewayTargetGatewayIamRole gatewayIamRole,
   ) = BedrockagentcoreGatewayTargetCredentialProviderConfigurationGatewayIamRole;
 
   /// Sets `jwt_passthrough`.
-  const factory BedrockagentcoreGatewayTargetCredentialProviderConfiguration.jwtPassthrough(
-    List<BedrockagentcoreGatewayTargetJwtPassthrough> jwtPassthrough,
-  ) = BedrockagentcoreGatewayTargetCredentialProviderConfigurationJwtPassthrough;
+  const factory BedrockagentcoreGatewayTargetCredentialProviderConfiguration.jwtPassthrough([
+    BedrockagentcoreGatewayTargetJwtPassthrough jwtPassthrough,
+  ]) =
+      BedrockagentcoreGatewayTargetCredentialProviderConfigurationJwtPassthrough;
 
   /// Sets `oauth`.
   const factory BedrockagentcoreGatewayTargetCredentialProviderConfiguration.oauth(
-    List<BedrockagentcoreGatewayTargetOauth> oauth,
+    BedrockagentcoreGatewayTargetOauth oauth,
   ) = BedrockagentcoreGatewayTargetCredentialProviderConfigurationOauth;
 
   /// The Terraform argument this choice sets.
@@ -71,7 +71,7 @@ final class BedrockagentcoreGatewayTargetCredentialProviderConfigurationApiKey
     this.apiKey,
   );
 
-  final List<BedrockagentcoreGatewayTargetApiKey> apiKey;
+  final BedrockagentcoreGatewayTargetApiKey apiKey;
 
   @internal
   @override
@@ -80,7 +80,7 @@ final class BedrockagentcoreGatewayTargetCredentialProviderConfigurationApiKey
   @internal
   @override
   Map<String, Object?> encode() => {
-    'api_key': [for (final e in apiKey) e.encode()],
+    'api_key': [apiKey.encode()],
   };
 }
 
@@ -91,8 +91,7 @@ final class BedrockagentcoreGatewayTargetCredentialProviderConfigurationCallerIa
     this.callerIamCredentials,
   );
 
-  final List<BedrockagentcoreGatewayTargetCallerIamCredentials>
-  callerIamCredentials;
+  final BedrockagentcoreGatewayTargetCallerIamCredentials callerIamCredentials;
 
   @internal
   @override
@@ -101,9 +100,7 @@ final class BedrockagentcoreGatewayTargetCredentialProviderConfigurationCallerIa
   @internal
   @override
   Map<String, Object?> encode() => {
-    'caller_iam_credentials': [
-      for (final e in callerIamCredentials) e.encode(),
-    ],
+    'caller_iam_credentials': [callerIamCredentials.encode()],
   };
 }
 
@@ -114,7 +111,7 @@ final class BedrockagentcoreGatewayTargetCredentialProviderConfigurationGatewayI
     this.gatewayIamRole,
   );
 
-  final List<BedrockagentcoreGatewayTargetGatewayIamRole> gatewayIamRole;
+  final BedrockagentcoreGatewayTargetGatewayIamRole gatewayIamRole;
 
   @internal
   @override
@@ -123,18 +120,18 @@ final class BedrockagentcoreGatewayTargetCredentialProviderConfigurationGatewayI
   @internal
   @override
   Map<String, Object?> encode() => {
-    'gateway_iam_role': [for (final e in gatewayIamRole) e.encode()],
+    'gateway_iam_role': [gatewayIamRole.encode()],
   };
 }
 
 /// The [BedrockagentcoreGatewayTargetCredentialProviderConfiguration.jwtPassthrough] choice: sets `jwt_passthrough`.
 final class BedrockagentcoreGatewayTargetCredentialProviderConfigurationJwtPassthrough
     extends BedrockagentcoreGatewayTargetCredentialProviderConfiguration {
-  const BedrockagentcoreGatewayTargetCredentialProviderConfigurationJwtPassthrough(
-    this.jwtPassthrough,
-  );
+  const BedrockagentcoreGatewayTargetCredentialProviderConfigurationJwtPassthrough([
+    this.jwtPassthrough = const BedrockagentcoreGatewayTargetJwtPassthrough(),
+  ]);
 
-  final List<BedrockagentcoreGatewayTargetJwtPassthrough> jwtPassthrough;
+  final BedrockagentcoreGatewayTargetJwtPassthrough jwtPassthrough;
 
   @internal
   @override
@@ -143,7 +140,7 @@ final class BedrockagentcoreGatewayTargetCredentialProviderConfigurationJwtPasst
   @internal
   @override
   Map<String, Object?> encode() => {
-    'jwt_passthrough': [for (final e in jwtPassthrough) e.encode()],
+    'jwt_passthrough': [jwtPassthrough.encode()],
   };
 }
 
@@ -154,7 +151,7 @@ final class BedrockagentcoreGatewayTargetCredentialProviderConfigurationOauth
     this.oauth,
   );
 
-  final List<BedrockagentcoreGatewayTargetOauth> oauth;
+  final BedrockagentcoreGatewayTargetOauth oauth;
 
   @internal
   @override
@@ -163,7 +160,7 @@ final class BedrockagentcoreGatewayTargetCredentialProviderConfigurationOauth
   @internal
   @override
   Map<String, Object?> encode() => {
-    'oauth': [for (final e in oauth) e.encode()],
+    'oauth': [oauth.encode()],
   };
 }
 
@@ -363,12 +360,12 @@ sealed class BedrockagentcoreGatewayTargetPrivateEndpoint {
 
   /// Sets `managed_vpc_resource`.
   const factory BedrockagentcoreGatewayTargetPrivateEndpoint.managedVpcResource(
-    List<BedrockagentcoreGatewayTargetManagedVpcResource> managedVpcResource,
+    BedrockagentcoreGatewayTargetManagedVpcResource managedVpcResource,
   ) = BedrockagentcoreGatewayTargetPrivateEndpointManagedVpcResource;
 
   /// Sets `self_managed_lattice_resource`.
   const factory BedrockagentcoreGatewayTargetPrivateEndpoint.selfManagedLatticeResource(
-    List<BedrockagentcoreGatewayTargetSelfManagedLatticeResource>
+    BedrockagentcoreGatewayTargetSelfManagedLatticeResource
     selfManagedLatticeResource,
   ) = BedrockagentcoreGatewayTargetPrivateEndpointSelfManagedLatticeResource;
 
@@ -387,8 +384,7 @@ final class BedrockagentcoreGatewayTargetPrivateEndpointManagedVpcResource
     this.managedVpcResource,
   );
 
-  final List<BedrockagentcoreGatewayTargetManagedVpcResource>
-  managedVpcResource;
+  final BedrockagentcoreGatewayTargetManagedVpcResource managedVpcResource;
 
   @internal
   @override
@@ -397,7 +393,7 @@ final class BedrockagentcoreGatewayTargetPrivateEndpointManagedVpcResource
   @internal
   @override
   Map<String, Object?> encode() => {
-    'managed_vpc_resource': [for (final e in managedVpcResource) e.encode()],
+    'managed_vpc_resource': [managedVpcResource.encode()],
   };
 }
 
@@ -408,7 +404,7 @@ final class BedrockagentcoreGatewayTargetPrivateEndpointSelfManagedLatticeResour
     this.selfManagedLatticeResource,
   );
 
-  final List<BedrockagentcoreGatewayTargetSelfManagedLatticeResource>
+  final BedrockagentcoreGatewayTargetSelfManagedLatticeResource
   selfManagedLatticeResource;
 
   @internal
@@ -418,9 +414,7 @@ final class BedrockagentcoreGatewayTargetPrivateEndpointSelfManagedLatticeResour
   @internal
   @override
   Map<String, Object?> encode() => {
-    'self_managed_lattice_resource': [
-      for (final e in selfManagedLatticeResource) e.encode(),
-    ],
+    'self_managed_lattice_resource': [selfManagedLatticeResource.encode()],
   };
 }
 
@@ -513,17 +507,17 @@ sealed class BedrockagentcoreGatewayTargetConfiguration {
 
   /// Sets `http`.
   const factory BedrockagentcoreGatewayTargetConfiguration.http(
-    List<BedrockagentcoreGatewayTargetHttp> http,
+    BedrockagentcoreGatewayTargetHttp http,
   ) = BedrockagentcoreGatewayTargetConfigurationHttp;
 
   /// Sets `inference`.
   const factory BedrockagentcoreGatewayTargetConfiguration.inference(
-    List<BedrockagentcoreGatewayTargetInference> inference,
+    BedrockagentcoreGatewayTargetInference inference,
   ) = BedrockagentcoreGatewayTargetConfigurationInference;
 
   /// Sets `mcp`.
   const factory BedrockagentcoreGatewayTargetConfiguration.mcp(
-    List<BedrockagentcoreGatewayTargetMcp> mcp,
+    BedrockagentcoreGatewayTargetMcp mcp,
   ) = BedrockagentcoreGatewayTargetConfigurationMcp;
 
   /// The Terraform argument this choice sets.
@@ -539,7 +533,7 @@ final class BedrockagentcoreGatewayTargetConfigurationHttp
     extends BedrockagentcoreGatewayTargetConfiguration {
   const BedrockagentcoreGatewayTargetConfigurationHttp(this.http);
 
-  final List<BedrockagentcoreGatewayTargetHttp> http;
+  final BedrockagentcoreGatewayTargetHttp http;
 
   @internal
   @override
@@ -548,7 +542,7 @@ final class BedrockagentcoreGatewayTargetConfigurationHttp
   @internal
   @override
   Map<String, Object?> encode() => {
-    'http': [for (final e in http) e.encode()],
+    'http': [http.encode()],
   };
 }
 
@@ -557,7 +551,7 @@ final class BedrockagentcoreGatewayTargetConfigurationInference
     extends BedrockagentcoreGatewayTargetConfiguration {
   const BedrockagentcoreGatewayTargetConfigurationInference(this.inference);
 
-  final List<BedrockagentcoreGatewayTargetInference> inference;
+  final BedrockagentcoreGatewayTargetInference inference;
 
   @internal
   @override
@@ -566,7 +560,7 @@ final class BedrockagentcoreGatewayTargetConfigurationInference
   @internal
   @override
   Map<String, Object?> encode() => {
-    'inference': [for (final e in inference) e.encode()],
+    'inference': [inference.encode()],
   };
 }
 
@@ -575,7 +569,7 @@ final class BedrockagentcoreGatewayTargetConfigurationMcp
     extends BedrockagentcoreGatewayTargetConfiguration {
   const BedrockagentcoreGatewayTargetConfigurationMcp(this.mcp);
 
-  final List<BedrockagentcoreGatewayTargetMcp> mcp;
+  final BedrockagentcoreGatewayTargetMcp mcp;
 
   @internal
   @override
@@ -584,7 +578,7 @@ final class BedrockagentcoreGatewayTargetConfigurationMcp
   @internal
   @override
   Map<String, Object?> encode() => {
-    'mcp': [for (final e in mcp) e.encode()],
+    'mcp': [mcp.encode()],
   };
 }
 
@@ -597,12 +591,12 @@ sealed class BedrockagentcoreGatewayTargetHttp {
 
   /// Sets `agentcore_runtime`.
   const factory BedrockagentcoreGatewayTargetHttp.agentcoreRuntime(
-    List<BedrockagentcoreGatewayTargetAgentcoreRuntime> agentcoreRuntime,
+    BedrockagentcoreGatewayTargetAgentcoreRuntime agentcoreRuntime,
   ) = BedrockagentcoreGatewayTargetHttpAgentcoreRuntime;
 
   /// Sets `passthrough`.
   const factory BedrockagentcoreGatewayTargetHttp.passthrough(
-    List<BedrockagentcoreGatewayTargetPassthrough> passthrough,
+    BedrockagentcoreGatewayTargetPassthrough passthrough,
   ) = BedrockagentcoreGatewayTargetHttpPassthrough;
 
   /// The Terraform argument this choice sets.
@@ -620,7 +614,7 @@ final class BedrockagentcoreGatewayTargetHttpAgentcoreRuntime
     this.agentcoreRuntime,
   );
 
-  final List<BedrockagentcoreGatewayTargetAgentcoreRuntime> agentcoreRuntime;
+  final BedrockagentcoreGatewayTargetAgentcoreRuntime agentcoreRuntime;
 
   @internal
   @override
@@ -629,7 +623,7 @@ final class BedrockagentcoreGatewayTargetHttpAgentcoreRuntime
   @internal
   @override
   Map<String, Object?> encode() => {
-    'agentcore_runtime': [for (final e in agentcoreRuntime) e.encode()],
+    'agentcore_runtime': [agentcoreRuntime.encode()],
   };
 }
 
@@ -638,7 +632,7 @@ final class BedrockagentcoreGatewayTargetHttpPassthrough
     extends BedrockagentcoreGatewayTargetHttp {
   const BedrockagentcoreGatewayTargetHttpPassthrough(this.passthrough);
 
-  final List<BedrockagentcoreGatewayTargetPassthrough> passthrough;
+  final BedrockagentcoreGatewayTargetPassthrough passthrough;
 
   @internal
   @override
@@ -647,7 +641,7 @@ final class BedrockagentcoreGatewayTargetHttpPassthrough
   @internal
   @override
   Map<String, Object?> encode() => {
-    'passthrough': [for (final e in passthrough) e.encode()],
+    'passthrough': [passthrough.encode()],
   };
 }
 
@@ -665,13 +659,13 @@ final class BedrockagentcoreGatewayTargetAgentcoreRuntime {
 
   final TfArg<String>? qualifier;
 
-  final List<BedrockagentcoreGatewayTargetSchema>? schema;
+  final BedrockagentcoreGatewayTargetSchema? schema;
 
   @internal
   Map<String, Object?> encode() => {
     'arn': arn.encodeAs('agent_runtime_arn').toTfJson(),
     'qualifier': ?qualifier?.toTfJson(),
-    if (schema != null) 'schema': [for (final e in schema!) e.encode()],
+    if (schema != null) 'schema': [schema!.encode()],
   };
 }
 
@@ -680,13 +674,13 @@ final class BedrockagentcoreGatewayTargetAgentcoreRuntime {
 /// Shared by every block of this shape in the resource.
 @immutable
 final class BedrockagentcoreGatewayTargetSchema {
-  const BedrockagentcoreGatewayTargetSchema({this.source});
+  const BedrockagentcoreGatewayTargetSchema({required this.source});
 
-  final List<BedrockagentcoreGatewayTargetSchemaSource>? source;
+  final BedrockagentcoreGatewayTargetSchemaSource source;
 
   @internal
   Map<String, Object?> encode() => {
-    if (source != null) 'source': [for (final e in source!) e.encode()],
+    'source': [source.encode()],
   };
 }
 
@@ -699,12 +693,12 @@ sealed class BedrockagentcoreGatewayTargetSchemaSource {
 
   /// Sets `inline_payload`.
   const factory BedrockagentcoreGatewayTargetSchemaSource.inlinePayload(
-    List<BedrockagentcoreGatewayTargetInlinePayload> inlinePayload,
+    BedrockagentcoreGatewayTargetInlinePayload inlinePayload,
   ) = BedrockagentcoreGatewayTargetSchemaSourceInlinePayload;
 
   /// Sets `s3`.
   const factory BedrockagentcoreGatewayTargetSchemaSource.s3(
-    List<BedrockagentcoreGatewayTargetS3> s3,
+    BedrockagentcoreGatewayTargetS3 s3,
   ) = BedrockagentcoreGatewayTargetSchemaSourceS3;
 
   /// The Terraform argument this choice sets.
@@ -722,7 +716,7 @@ final class BedrockagentcoreGatewayTargetSchemaSourceInlinePayload
     this.inlinePayload,
   );
 
-  final List<BedrockagentcoreGatewayTargetInlinePayload> inlinePayload;
+  final BedrockagentcoreGatewayTargetInlinePayload inlinePayload;
 
   @internal
   @override
@@ -731,7 +725,7 @@ final class BedrockagentcoreGatewayTargetSchemaSourceInlinePayload
   @internal
   @override
   Map<String, Object?> encode() => {
-    'inline_payload': [for (final e in inlinePayload) e.encode()],
+    'inline_payload': [inlinePayload.encode()],
   };
 }
 
@@ -740,7 +734,7 @@ final class BedrockagentcoreGatewayTargetSchemaSourceS3
     extends BedrockagentcoreGatewayTargetSchemaSource {
   const BedrockagentcoreGatewayTargetSchemaSourceS3(this.s3);
 
-  final List<BedrockagentcoreGatewayTargetS3> s3;
+  final BedrockagentcoreGatewayTargetS3 s3;
 
   @internal
   @override
@@ -749,7 +743,7 @@ final class BedrockagentcoreGatewayTargetSchemaSourceS3
   @internal
   @override
   Map<String, Object?> encode() => {
-    's3': [for (final e in s3) e.encode()],
+    's3': [s3.encode()],
   };
 }
 
@@ -806,9 +800,9 @@ final class BedrockagentcoreGatewayTargetPassthrough {
 
   final TfArg<Map<String, String>>? staticQueryParameters;
 
-  final List<BedrockagentcoreGatewayTargetSchema>? schema;
+  final BedrockagentcoreGatewayTargetSchema? schema;
 
-  final List<BedrockagentcoreGatewayTargetStickinessConfiguration>?
+  final BedrockagentcoreGatewayTargetStickinessConfiguration?
   stickinessConfiguration;
 
   @internal
@@ -818,11 +812,9 @@ final class BedrockagentcoreGatewayTargetPassthrough {
     'static_query_parameter_conflict_resolution':
         ?staticQueryParameterConflictResolution?.toTfJson(),
     'static_query_parameters': ?staticQueryParameters?.toTfJson(),
-    if (schema != null) 'schema': [for (final e in schema!) e.encode()],
+    if (schema != null) 'schema': [schema!.encode()],
     if (stickinessConfiguration != null)
-      'stickiness_configuration': [
-        for (final e in stickinessConfiguration!) e.encode(),
-      ],
+      'stickiness_configuration': [stickinessConfiguration!.encode()],
   };
 }
 
@@ -922,12 +914,12 @@ sealed class BedrockagentcoreGatewayTargetInference {
 
   /// Sets `connector`.
   const factory BedrockagentcoreGatewayTargetInference.connector(
-    List<BedrockagentcoreGatewayTargetInferenceConnector> connector,
+    BedrockagentcoreGatewayTargetInferenceConnector connector,
   ) = BedrockagentcoreGatewayTargetInferenceConnectorChoice;
 
   /// Sets `provider`.
   const factory BedrockagentcoreGatewayTargetInference.provider(
-    List<BedrockagentcoreGatewayTargetProvider> provider,
+    BedrockagentcoreGatewayTargetProvider provider,
   ) = BedrockagentcoreGatewayTargetInferenceProvider;
 
   /// The Terraform argument this choice sets.
@@ -943,7 +935,7 @@ final class BedrockagentcoreGatewayTargetInferenceConnectorChoice
     extends BedrockagentcoreGatewayTargetInference {
   const BedrockagentcoreGatewayTargetInferenceConnectorChoice(this.connector);
 
-  final List<BedrockagentcoreGatewayTargetInferenceConnector> connector;
+  final BedrockagentcoreGatewayTargetInferenceConnector connector;
 
   @internal
   @override
@@ -952,7 +944,7 @@ final class BedrockagentcoreGatewayTargetInferenceConnectorChoice
   @internal
   @override
   Map<String, Object?> encode() => {
-    'connector': [for (final e in connector) e.encode()],
+    'connector': [connector.encode()],
   };
 }
 
@@ -961,7 +953,7 @@ final class BedrockagentcoreGatewayTargetInferenceProvider
     extends BedrockagentcoreGatewayTargetInference {
   const BedrockagentcoreGatewayTargetInferenceProvider(this.provider);
 
-  final List<BedrockagentcoreGatewayTargetProvider> provider;
+  final BedrockagentcoreGatewayTargetProvider provider;
 
   @internal
   @override
@@ -970,7 +962,7 @@ final class BedrockagentcoreGatewayTargetInferenceProvider
   @internal
   @override
   Map<String, Object?> encode() => {
-    'provider': [for (final e in provider) e.encode()],
+    'provider': [provider.encode()],
   };
 }
 
@@ -978,13 +970,13 @@ final class BedrockagentcoreGatewayTargetInferenceProvider
 /// `aws_bedrockagentcore_gateway_target` (derived from provider schema).
 @immutable
 final class BedrockagentcoreGatewayTargetInferenceConnector {
-  const BedrockagentcoreGatewayTargetInferenceConnector({this.source});
+  const BedrockagentcoreGatewayTargetInferenceConnector({required this.source});
 
-  final List<BedrockagentcoreGatewayTargetInferenceSource>? source;
+  final BedrockagentcoreGatewayTargetInferenceSource source;
 
   @internal
   Map<String, Object?> encode() => {
-    if (source != null) 'source': [for (final e in source!) e.encode()],
+    'source': [source.encode()],
   };
 }
 
@@ -1014,15 +1006,14 @@ final class BedrockagentcoreGatewayTargetProvider {
 
   final TfArg<String> endpoint;
 
-  final List<BedrockagentcoreGatewayTargetModelMapping>? modelMapping;
+  final BedrockagentcoreGatewayTargetModelMapping? modelMapping;
 
   final List<BedrockagentcoreGatewayTargetOperation>? operation;
 
   @internal
   Map<String, Object?> encode() => {
     'endpoint': endpoint.toTfJson(),
-    if (modelMapping != null)
-      'model_mapping': [for (final e in modelMapping!) e.encode()],
+    if (modelMapping != null) 'model_mapping': [modelMapping!.encode()],
     if (operation != null)
       'operation': [for (final e in operation!) e.encode()],
   };
@@ -1034,12 +1025,11 @@ final class BedrockagentcoreGatewayTargetProvider {
 final class BedrockagentcoreGatewayTargetModelMapping {
   const BedrockagentcoreGatewayTargetModelMapping({this.providerPrefix});
 
-  final List<BedrockagentcoreGatewayTargetProviderPrefix>? providerPrefix;
+  final BedrockagentcoreGatewayTargetProviderPrefix? providerPrefix;
 
   @internal
   Map<String, Object?> encode() => {
-    if (providerPrefix != null)
-      'provider_prefix': [for (final e in providerPrefix!) e.encode()],
+    if (providerPrefix != null) 'provider_prefix': [providerPrefix!.encode()],
   };
 }
 
@@ -1108,32 +1098,32 @@ sealed class BedrockagentcoreGatewayTargetMcp {
 
   /// Sets `api_gateway`.
   const factory BedrockagentcoreGatewayTargetMcp.apiGateway(
-    List<BedrockagentcoreGatewayTargetApiGateway> apiGateway,
+    BedrockagentcoreGatewayTargetApiGateway apiGateway,
   ) = BedrockagentcoreGatewayTargetMcpApiGateway;
 
   /// Sets `connector`.
   const factory BedrockagentcoreGatewayTargetMcp.connector(
-    List<BedrockagentcoreGatewayTargetMcpConnector> connector,
+    BedrockagentcoreGatewayTargetMcpConnector connector,
   ) = BedrockagentcoreGatewayTargetMcpConnectorChoice;
 
   /// Sets `lambda`.
   const factory BedrockagentcoreGatewayTargetMcp.lambda(
-    List<BedrockagentcoreGatewayTargetLambda> lambda,
+    BedrockagentcoreGatewayTargetLambda lambda,
   ) = BedrockagentcoreGatewayTargetMcpLambda;
 
   /// Sets `mcp_server`.
   const factory BedrockagentcoreGatewayTargetMcp.mcpServer(
-    List<BedrockagentcoreGatewayTargetMcpServer> mcpServer,
+    BedrockagentcoreGatewayTargetMcpServer mcpServer,
   ) = BedrockagentcoreGatewayTargetMcpServerChoice;
 
   /// Sets `open_api_schema`.
   const factory BedrockagentcoreGatewayTargetMcp.openApiSchema(
-    List<BedrockagentcoreGatewayTargetOpenApiSchema> openApiSchema,
+    BedrockagentcoreGatewayTargetOpenApiSchema openApiSchema,
   ) = BedrockagentcoreGatewayTargetMcpOpenApiSchema;
 
   /// Sets `smithy_model`.
   const factory BedrockagentcoreGatewayTargetMcp.smithyModel(
-    List<BedrockagentcoreGatewayTargetSmithyModel> smithyModel,
+    BedrockagentcoreGatewayTargetSmithyModel smithyModel,
   ) = BedrockagentcoreGatewayTargetMcpSmithyModel;
 
   /// The Terraform argument this choice sets.
@@ -1149,7 +1139,7 @@ final class BedrockagentcoreGatewayTargetMcpApiGateway
     extends BedrockagentcoreGatewayTargetMcp {
   const BedrockagentcoreGatewayTargetMcpApiGateway(this.apiGateway);
 
-  final List<BedrockagentcoreGatewayTargetApiGateway> apiGateway;
+  final BedrockagentcoreGatewayTargetApiGateway apiGateway;
 
   @internal
   @override
@@ -1158,7 +1148,7 @@ final class BedrockagentcoreGatewayTargetMcpApiGateway
   @internal
   @override
   Map<String, Object?> encode() => {
-    'api_gateway': [for (final e in apiGateway) e.encode()],
+    'api_gateway': [apiGateway.encode()],
   };
 }
 
@@ -1167,7 +1157,7 @@ final class BedrockagentcoreGatewayTargetMcpConnectorChoice
     extends BedrockagentcoreGatewayTargetMcp {
   const BedrockagentcoreGatewayTargetMcpConnectorChoice(this.connector);
 
-  final List<BedrockagentcoreGatewayTargetMcpConnector> connector;
+  final BedrockagentcoreGatewayTargetMcpConnector connector;
 
   @internal
   @override
@@ -1176,7 +1166,7 @@ final class BedrockagentcoreGatewayTargetMcpConnectorChoice
   @internal
   @override
   Map<String, Object?> encode() => {
-    'connector': [for (final e in connector) e.encode()],
+    'connector': [connector.encode()],
   };
 }
 
@@ -1185,7 +1175,7 @@ final class BedrockagentcoreGatewayTargetMcpLambda
     extends BedrockagentcoreGatewayTargetMcp {
   const BedrockagentcoreGatewayTargetMcpLambda(this.lambda);
 
-  final List<BedrockagentcoreGatewayTargetLambda> lambda;
+  final BedrockagentcoreGatewayTargetLambda lambda;
 
   @internal
   @override
@@ -1194,7 +1184,7 @@ final class BedrockagentcoreGatewayTargetMcpLambda
   @internal
   @override
   Map<String, Object?> encode() => {
-    'lambda': [for (final e in lambda) e.encode()],
+    'lambda': [lambda.encode()],
   };
 }
 
@@ -1203,7 +1193,7 @@ final class BedrockagentcoreGatewayTargetMcpServerChoice
     extends BedrockagentcoreGatewayTargetMcp {
   const BedrockagentcoreGatewayTargetMcpServerChoice(this.mcpServer);
 
-  final List<BedrockagentcoreGatewayTargetMcpServer> mcpServer;
+  final BedrockagentcoreGatewayTargetMcpServer mcpServer;
 
   @internal
   @override
@@ -1212,7 +1202,7 @@ final class BedrockagentcoreGatewayTargetMcpServerChoice
   @internal
   @override
   Map<String, Object?> encode() => {
-    'mcp_server': [for (final e in mcpServer) e.encode()],
+    'mcp_server': [mcpServer.encode()],
   };
 }
 
@@ -1221,7 +1211,7 @@ final class BedrockagentcoreGatewayTargetMcpOpenApiSchema
     extends BedrockagentcoreGatewayTargetMcp {
   const BedrockagentcoreGatewayTargetMcpOpenApiSchema(this.openApiSchema);
 
-  final List<BedrockagentcoreGatewayTargetOpenApiSchema> openApiSchema;
+  final BedrockagentcoreGatewayTargetOpenApiSchema openApiSchema;
 
   @internal
   @override
@@ -1230,7 +1220,7 @@ final class BedrockagentcoreGatewayTargetMcpOpenApiSchema
   @internal
   @override
   Map<String, Object?> encode() => {
-    'open_api_schema': [for (final e in openApiSchema) e.encode()],
+    'open_api_schema': [openApiSchema.encode()],
   };
 }
 
@@ -1239,7 +1229,7 @@ final class BedrockagentcoreGatewayTargetMcpSmithyModel
     extends BedrockagentcoreGatewayTargetMcp {
   const BedrockagentcoreGatewayTargetMcpSmithyModel(this.smithyModel);
 
-  final List<BedrockagentcoreGatewayTargetSmithyModel> smithyModel;
+  final BedrockagentcoreGatewayTargetSmithyModel smithyModel;
 
   @internal
   @override
@@ -1248,7 +1238,7 @@ final class BedrockagentcoreGatewayTargetMcpSmithyModel
   @internal
   @override
   Map<String, Object?> encode() => {
-    'smithy_model': [for (final e in smithyModel) e.encode()],
+    'smithy_model': [smithyModel.encode()],
   };
 }
 
@@ -1266,7 +1256,7 @@ final class BedrockagentcoreGatewayTargetApiGateway {
 
   final RefTo<AwsApiGatewayStage> stage;
 
-  final List<BedrockagentcoreGatewayTargetApiGatewayToolConfiguration>?
+  final BedrockagentcoreGatewayTargetApiGatewayToolConfiguration?
   apiGatewayToolConfiguration;
 
   @internal
@@ -1274,9 +1264,7 @@ final class BedrockagentcoreGatewayTargetApiGateway {
     'rest_api_id': restApiId.encodeAs('id').toTfJson(),
     'stage': stage.encodeAs('stage_name').toTfJson(),
     if (apiGatewayToolConfiguration != null)
-      'api_gateway_tool_configuration': [
-        for (final e in apiGatewayToolConfiguration!) e.encode(),
-      ],
+      'api_gateway_tool_configuration': [apiGatewayToolConfiguration!.encode()],
   };
 }
 
@@ -1440,23 +1428,21 @@ extension type const BedrockagentcoreGatewayTargetMethod._(TfArg<String> _)
 final class BedrockagentcoreGatewayTargetMcpConnector {
   const BedrockagentcoreGatewayTargetMcpConnector({
     this.enabled,
-    this.configuration,
-    this.source,
+    required this.configuration,
+    required this.source,
   });
 
   final TfArg<List<String>>? enabled;
 
-  final List<BedrockagentcoreGatewayTargetConnectorConfiguration>?
-  configuration;
+  final List<BedrockagentcoreGatewayTargetConnectorConfiguration> configuration;
 
-  final List<BedrockagentcoreGatewayTargetMcpSource>? source;
+  final BedrockagentcoreGatewayTargetMcpSource source;
 
   @internal
   Map<String, Object?> encode() => {
     'enabled': ?enabled?.toTfJson(),
-    if (configuration != null)
-      'configuration': [for (final e in configuration!) e.encode()],
-    if (source != null) 'source': [for (final e in source!) e.encode()],
+    'configuration': [for (final e in configuration) e.encode()],
+    'source': [source.encode()],
   };
 }
 
@@ -1539,18 +1525,17 @@ final class BedrockagentcoreGatewayTargetMcpSource {
 final class BedrockagentcoreGatewayTargetLambda {
   const BedrockagentcoreGatewayTargetLambda({
     required this.lambdaArn,
-    this.toolSchema,
+    required this.toolSchema,
   });
 
   final RefTo<AwsLambdaFunction> lambdaArn;
 
-  final List<BedrockagentcoreGatewayTargetToolSchema>? toolSchema;
+  final BedrockagentcoreGatewayTargetToolSchema toolSchema;
 
   @internal
   Map<String, Object?> encode() => {
     'lambda_arn': lambdaArn.encodeAs('arn').toTfJson(),
-    if (toolSchema != null)
-      'tool_schema': [for (final e in toolSchema!) e.encode()],
+    'tool_schema': [toolSchema.encode()],
   };
 }
 
@@ -1568,7 +1553,7 @@ sealed class BedrockagentcoreGatewayTargetToolSchema {
 
   /// Sets `s3`.
   const factory BedrockagentcoreGatewayTargetToolSchema.s3(
-    List<BedrockagentcoreGatewayTargetS3> s3,
+    BedrockagentcoreGatewayTargetS3 s3,
   ) = BedrockagentcoreGatewayTargetToolSchemaS3;
 
   /// The Terraform argument this choice sets.
@@ -1605,7 +1590,7 @@ final class BedrockagentcoreGatewayTargetToolSchemaS3
     extends BedrockagentcoreGatewayTargetToolSchema {
   const BedrockagentcoreGatewayTargetToolSchemaS3(this.s3);
 
-  final List<BedrockagentcoreGatewayTargetS3> s3;
+  final BedrockagentcoreGatewayTargetS3 s3;
 
   @internal
   @override
@@ -1614,7 +1599,7 @@ final class BedrockagentcoreGatewayTargetToolSchemaS3
   @internal
   @override
   Map<String, Object?> encode() => {
-    's3': [for (final e in s3) e.encode()],
+    's3': [s3.encode()],
   };
 }
 
@@ -1625,7 +1610,7 @@ final class BedrockagentcoreGatewayTargetToolSchemaInlinePayload {
   const BedrockagentcoreGatewayTargetToolSchemaInlinePayload({
     required this.description,
     required this.name,
-    this.inputSchema,
+    required this.inputSchema,
     this.outputSchema,
   });
 
@@ -1633,18 +1618,16 @@ final class BedrockagentcoreGatewayTargetToolSchemaInlinePayload {
 
   final TfArg<String> name;
 
-  final List<BedrockagentcoreGatewayTargetInputSchema>? inputSchema;
+  final BedrockagentcoreGatewayTargetInputSchema inputSchema;
 
-  final List<BedrockagentcoreGatewayTargetOutputSchema>? outputSchema;
+  final BedrockagentcoreGatewayTargetOutputSchema? outputSchema;
 
   @internal
   Map<String, Object?> encode() => {
     'description': description.toTfJson(),
     'name': name.toTfJson(),
-    if (inputSchema != null)
-      'input_schema': [for (final e in inputSchema!) e.encode()],
-    if (outputSchema != null)
-      'output_schema': [for (final e in outputSchema!) e.encode()],
+    'input_schema': [inputSchema.encode()],
+    if (outputSchema != null) 'output_schema': [outputSchema!.encode()],
   };
 }
 
@@ -1682,7 +1665,7 @@ sealed class BedrockagentcoreGatewayTargetInputSchemaNestedSchema {
 
   /// Sets `items`.
   const factory BedrockagentcoreGatewayTargetInputSchemaNestedSchema.items(
-    List<BedrockagentcoreGatewayTargetItems> items,
+    BedrockagentcoreGatewayTargetItems items,
   ) = BedrockagentcoreGatewayTargetInputSchemaNestedSchemaItems;
 
   /// Sets `property`.
@@ -1703,7 +1686,7 @@ final class BedrockagentcoreGatewayTargetInputSchemaNestedSchemaItems
     extends BedrockagentcoreGatewayTargetInputSchemaNestedSchema {
   const BedrockagentcoreGatewayTargetInputSchemaNestedSchemaItems(this.items);
 
-  final List<BedrockagentcoreGatewayTargetItems> items;
+  final BedrockagentcoreGatewayTargetItems items;
 
   @internal
   @override
@@ -1712,7 +1695,7 @@ final class BedrockagentcoreGatewayTargetInputSchemaNestedSchemaItems
   @internal
   @override
   Map<String, Object?> encode() => {
-    'items': [for (final e in items) e.encode()],
+    'items': [items.encode()],
   };
 }
 
@@ -1809,7 +1792,7 @@ sealed class BedrockagentcoreGatewayTargetItemsNestedSchema {
 
   /// Sets `items`.
   const factory BedrockagentcoreGatewayTargetItemsNestedSchema.items(
-    List<BedrockagentcoreGatewayTargetItemsItems> items,
+    BedrockagentcoreGatewayTargetItemsItems items,
   ) = BedrockagentcoreGatewayTargetItemsNestedSchemaItems;
 
   /// Sets `property`.
@@ -1830,7 +1813,7 @@ final class BedrockagentcoreGatewayTargetItemsNestedSchemaItems
     extends BedrockagentcoreGatewayTargetItemsNestedSchema {
   const BedrockagentcoreGatewayTargetItemsNestedSchemaItems(this.items);
 
-  final List<BedrockagentcoreGatewayTargetItemsItems> items;
+  final BedrockagentcoreGatewayTargetItemsItems items;
 
   @internal
   @override
@@ -1839,7 +1822,7 @@ final class BedrockagentcoreGatewayTargetItemsNestedSchemaItems
   @internal
   @override
   Map<String, Object?> encode() => {
-    'items': [for (final e in items) e.encode()],
+    'items': [items.encode()],
   };
 }
 
@@ -2084,7 +2067,7 @@ sealed class BedrockagentcoreGatewayTargetPropertyNestedSchema {
 
   /// Sets `items`.
   const factory BedrockagentcoreGatewayTargetPropertyNestedSchema.items(
-    List<BedrockagentcoreGatewayTargetPropertyItems> items,
+    BedrockagentcoreGatewayTargetPropertyItems items,
   ) = BedrockagentcoreGatewayTargetPropertyNestedSchemaItems;
 
   /// Sets `property`.
@@ -2105,7 +2088,7 @@ final class BedrockagentcoreGatewayTargetPropertyNestedSchemaItems
     extends BedrockagentcoreGatewayTargetPropertyNestedSchema {
   const BedrockagentcoreGatewayTargetPropertyNestedSchemaItems(this.items);
 
-  final List<BedrockagentcoreGatewayTargetPropertyItems> items;
+  final BedrockagentcoreGatewayTargetPropertyItems items;
 
   @internal
   @override
@@ -2114,7 +2097,7 @@ final class BedrockagentcoreGatewayTargetPropertyNestedSchemaItems
   @internal
   @override
   Map<String, Object?> encode() => {
-    'items': [for (final e in items) e.encode()],
+    'items': [items.encode()],
   };
 }
 
@@ -2154,7 +2137,7 @@ final class BedrockagentcoreGatewayTargetPropertyItems {
 
   final BedrockagentcoreGatewayTargetType type;
 
-  final List<BedrockagentcoreGatewayTargetItemsItems>? items;
+  final BedrockagentcoreGatewayTargetItemsItems? items;
 
   final List<BedrockagentcoreGatewayTargetItemsProperty>? property;
 
@@ -2162,7 +2145,7 @@ final class BedrockagentcoreGatewayTargetPropertyItems {
   Map<String, Object?> encode() => {
     'description': ?description?.toTfJson(),
     'type': type.toTfJson(),
-    if (items != null) 'items': [for (final e in items!) e.encode()],
+    if (items != null) 'items': [items!.encode()],
     if (property != null) 'property': [for (final e in property!) e.encode()],
   };
 }
@@ -2201,7 +2184,7 @@ sealed class BedrockagentcoreGatewayTargetOutputSchemaNestedSchema {
 
   /// Sets `items`.
   const factory BedrockagentcoreGatewayTargetOutputSchemaNestedSchema.items(
-    List<BedrockagentcoreGatewayTargetItems> items,
+    BedrockagentcoreGatewayTargetItems items,
   ) = BedrockagentcoreGatewayTargetOutputSchemaNestedSchemaItems;
 
   /// Sets `property`.
@@ -2222,7 +2205,7 @@ final class BedrockagentcoreGatewayTargetOutputSchemaNestedSchemaItems
     extends BedrockagentcoreGatewayTargetOutputSchemaNestedSchema {
   const BedrockagentcoreGatewayTargetOutputSchemaNestedSchemaItems(this.items);
 
-  final List<BedrockagentcoreGatewayTargetItems> items;
+  final BedrockagentcoreGatewayTargetItems items;
 
   @internal
   @override
@@ -2231,7 +2214,7 @@ final class BedrockagentcoreGatewayTargetOutputSchemaNestedSchemaItems
   @internal
   @override
   Map<String, Object?> encode() => {
-    'items': [for (final e in items) e.encode()],
+    'items': [items.encode()],
   };
 }
 
@@ -2272,15 +2255,14 @@ final class BedrockagentcoreGatewayTargetMcpServer {
 
   final TfArg<num>? resourcePriority;
 
-  final List<BedrockagentcoreGatewayTargetMcpToolSchema>? mcpToolSchema;
+  final BedrockagentcoreGatewayTargetMcpToolSchema? mcpToolSchema;
 
   @internal
   Map<String, Object?> encode() => {
     'endpoint': endpoint.toTfJson(),
     'listing_mode': ?listingMode?.toTfJson(),
     'resource_priority': ?resourcePriority?.toTfJson(),
-    if (mcpToolSchema != null)
-      'mcp_tool_schema': [for (final e in mcpToolSchema!) e.encode()],
+    if (mcpToolSchema != null) 'mcp_tool_schema': [mcpToolSchema!.encode()],
   };
 }
 
@@ -2316,12 +2298,12 @@ sealed class BedrockagentcoreGatewayTargetMcpToolSchema {
 
   /// Sets `inline_payload`.
   const factory BedrockagentcoreGatewayTargetMcpToolSchema.inlinePayload(
-    List<BedrockagentcoreGatewayTargetInlinePayload> inlinePayload,
+    BedrockagentcoreGatewayTargetInlinePayload inlinePayload,
   ) = BedrockagentcoreGatewayTargetMcpToolSchemaInlinePayload;
 
   /// Sets `s3`.
   const factory BedrockagentcoreGatewayTargetMcpToolSchema.s3(
-    List<BedrockagentcoreGatewayTargetMcpToolSchemaS3> s3,
+    BedrockagentcoreGatewayTargetMcpToolSchemaS3 s3,
   ) = BedrockagentcoreGatewayTargetMcpToolSchemaS3Choice;
 
   /// The Terraform argument this choice sets.
@@ -2339,7 +2321,7 @@ final class BedrockagentcoreGatewayTargetMcpToolSchemaInlinePayload
     this.inlinePayload,
   );
 
-  final List<BedrockagentcoreGatewayTargetInlinePayload> inlinePayload;
+  final BedrockagentcoreGatewayTargetInlinePayload inlinePayload;
 
   @internal
   @override
@@ -2348,7 +2330,7 @@ final class BedrockagentcoreGatewayTargetMcpToolSchemaInlinePayload
   @internal
   @override
   Map<String, Object?> encode() => {
-    'inline_payload': [for (final e in inlinePayload) e.encode()],
+    'inline_payload': [inlinePayload.encode()],
   };
 }
 
@@ -2357,7 +2339,7 @@ final class BedrockagentcoreGatewayTargetMcpToolSchemaS3Choice
     extends BedrockagentcoreGatewayTargetMcpToolSchema {
   const BedrockagentcoreGatewayTargetMcpToolSchemaS3Choice(this.s3);
 
-  final List<BedrockagentcoreGatewayTargetMcpToolSchemaS3> s3;
+  final BedrockagentcoreGatewayTargetMcpToolSchemaS3 s3;
 
   @internal
   @override
@@ -2366,7 +2348,7 @@ final class BedrockagentcoreGatewayTargetMcpToolSchemaS3Choice
   @internal
   @override
   Map<String, Object?> encode() => {
-    's3': [for (final e in s3) e.encode()],
+    's3': [s3.encode()],
   };
 }
 
@@ -2399,12 +2381,12 @@ sealed class BedrockagentcoreGatewayTargetOpenApiSchema {
 
   /// Sets `inline_payload`.
   const factory BedrockagentcoreGatewayTargetOpenApiSchema.inlinePayload(
-    List<BedrockagentcoreGatewayTargetInlinePayload> inlinePayload,
+    BedrockagentcoreGatewayTargetInlinePayload inlinePayload,
   ) = BedrockagentcoreGatewayTargetOpenApiSchemaInlinePayload;
 
   /// Sets `s3`.
   const factory BedrockagentcoreGatewayTargetOpenApiSchema.s3(
-    List<BedrockagentcoreGatewayTargetS3> s3,
+    BedrockagentcoreGatewayTargetS3 s3,
   ) = BedrockagentcoreGatewayTargetOpenApiSchemaS3;
 
   /// The Terraform argument this choice sets.
@@ -2422,7 +2404,7 @@ final class BedrockagentcoreGatewayTargetOpenApiSchemaInlinePayload
     this.inlinePayload,
   );
 
-  final List<BedrockagentcoreGatewayTargetInlinePayload> inlinePayload;
+  final BedrockagentcoreGatewayTargetInlinePayload inlinePayload;
 
   @internal
   @override
@@ -2431,7 +2413,7 @@ final class BedrockagentcoreGatewayTargetOpenApiSchemaInlinePayload
   @internal
   @override
   Map<String, Object?> encode() => {
-    'inline_payload': [for (final e in inlinePayload) e.encode()],
+    'inline_payload': [inlinePayload.encode()],
   };
 }
 
@@ -2440,7 +2422,7 @@ final class BedrockagentcoreGatewayTargetOpenApiSchemaS3
     extends BedrockagentcoreGatewayTargetOpenApiSchema {
   const BedrockagentcoreGatewayTargetOpenApiSchemaS3(this.s3);
 
-  final List<BedrockagentcoreGatewayTargetS3> s3;
+  final BedrockagentcoreGatewayTargetS3 s3;
 
   @internal
   @override
@@ -2449,7 +2431,7 @@ final class BedrockagentcoreGatewayTargetOpenApiSchemaS3
   @internal
   @override
   Map<String, Object?> encode() => {
-    's3': [for (final e in s3) e.encode()],
+    's3': [s3.encode()],
   };
 }
 
@@ -2462,12 +2444,12 @@ sealed class BedrockagentcoreGatewayTargetSmithyModel {
 
   /// Sets `inline_payload`.
   const factory BedrockagentcoreGatewayTargetSmithyModel.inlinePayload(
-    List<BedrockagentcoreGatewayTargetInlinePayload> inlinePayload,
+    BedrockagentcoreGatewayTargetInlinePayload inlinePayload,
   ) = BedrockagentcoreGatewayTargetSmithyModelInlinePayload;
 
   /// Sets `s3`.
   const factory BedrockagentcoreGatewayTargetSmithyModel.s3(
-    List<BedrockagentcoreGatewayTargetS3> s3,
+    BedrockagentcoreGatewayTargetS3 s3,
   ) = BedrockagentcoreGatewayTargetSmithyModelS3;
 
   /// The Terraform argument this choice sets.
@@ -2485,7 +2467,7 @@ final class BedrockagentcoreGatewayTargetSmithyModelInlinePayload
     this.inlinePayload,
   );
 
-  final List<BedrockagentcoreGatewayTargetInlinePayload> inlinePayload;
+  final BedrockagentcoreGatewayTargetInlinePayload inlinePayload;
 
   @internal
   @override
@@ -2494,7 +2476,7 @@ final class BedrockagentcoreGatewayTargetSmithyModelInlinePayload
   @internal
   @override
   Map<String, Object?> encode() => {
-    'inline_payload': [for (final e in inlinePayload) e.encode()],
+    'inline_payload': [inlinePayload.encode()],
   };
 }
 
@@ -2503,7 +2485,7 @@ final class BedrockagentcoreGatewayTargetSmithyModelS3
     extends BedrockagentcoreGatewayTargetSmithyModel {
   const BedrockagentcoreGatewayTargetSmithyModelS3(this.s3);
 
-  final List<BedrockagentcoreGatewayTargetS3> s3;
+  final BedrockagentcoreGatewayTargetS3 s3;
 
   @internal
   @override
@@ -2512,7 +2494,7 @@ final class BedrockagentcoreGatewayTargetSmithyModelS3
   @internal
   @override
   Map<String, Object?> encode() => {
-    's3': [for (final e in s3) e.encode()],
+    's3': [s3.encode()],
   };
 }
 
@@ -2524,12 +2506,11 @@ final class AwsBedrockagentcoreGatewayTarget extends Resource {
     required RefTo<AwsBedrockagentcoreGateway> gatewayIdentifier,
     required TfArg<String> name,
     TfArg<String>? region,
-    List<BedrockagentcoreGatewayTargetCredentialProviderConfiguration>?
+    BedrockagentcoreGatewayTargetCredentialProviderConfiguration?
     credentialProviderConfiguration,
-    List<BedrockagentcoreGatewayTargetMetadataConfiguration>?
-    metadataConfiguration,
-    List<BedrockagentcoreGatewayTargetPrivateEndpoint>? privateEndpoint,
-    List<BedrockagentcoreGatewayTargetConfiguration>? targetConfiguration,
+    BedrockagentcoreGatewayTargetMetadataConfiguration? metadataConfiguration,
+    BedrockagentcoreGatewayTargetPrivateEndpoint? privateEndpoint,
+    required BedrockagentcoreGatewayTargetConfiguration targetConfiguration,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -2543,20 +2524,17 @@ final class AwsBedrockagentcoreGatewayTarget extends Resource {
            'region': ?region,
            if (credentialProviderConfiguration != null)
              'credential_provider_configuration': TfArg.literal([
-               for (final e in credentialProviderConfiguration) e.encode(),
+               credentialProviderConfiguration.encode(),
              ]),
            if (metadataConfiguration != null)
              'metadata_configuration': TfArg.literal([
-               for (final e in metadataConfiguration) e.encode(),
+               metadataConfiguration.encode(),
              ]),
            if (privateEndpoint != null)
-             'private_endpoint': TfArg.literal([
-               for (final e in privateEndpoint) e.encode(),
-             ]),
-           if (targetConfiguration != null)
-             'target_configuration': TfArg.literal([
-               for (final e in targetConfiguration) e.encode(),
-             ]),
+             'private_endpoint': TfArg.literal([privateEndpoint.encode()]),
+           'target_configuration': TfArg.literal([
+             targetConfiguration.encode(),
+           ]),
          },
        );
 

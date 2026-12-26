@@ -17,3 +17,20 @@ at_most_one_of_groups:
   - ["output.kinesis_data_stream", "output.s3_destination"]
   - ["regions_of_interest.bounding_box", "regions_of_interest.polygon"]
   - ["settings.connected_home", "settings.face_search"]
+required_blocks:
+  - "input"
+  - "input.kinesis_video_stream"
+  - "output"
+  - "settings"
+single_blocks:
+  - "data_sharing_preference"
+  - "input"
+  - "input.kinesis_video_stream"
+  - "notification_channel"
+  - "output"
+  - "output.kinesis_data_stream"
+  - "output.s3_destination"
+  - "regions_of_interest.bounding_box"
+  - "settings"
+  - "settings.connected_home"
+  - "settings.face_search"

@@ -1,6 +1,10 @@
 import 'attribute.dart';
 import 'constraints.dart';
 
+/// The key that `applyBlockLimits` sets on the schema body of a
+/// [NestedBlockDef.singleInList] block.
+const singleInListKey = 'single_in_list';
+
 /// Terraform nesting modes. `single` corresponds to schema-json's
 /// `nesting_mode: "single"`, etc.
 enum NestingMode { single, list, set, map, group }
@@ -14,6 +18,7 @@ final class NestedBlockDef {
     required this.constraints,
     this.minItems,
     this.maxItems,
+    this.singleInList = false,
     this.description,
     this.isNestedAttribute = false,
   });
@@ -22,6 +27,10 @@ final class NestedBlockDef {
   final NestingMode nesting;
   final int? minItems;
   final int? maxItems;
+
+  /// True when only a provider validator limits this list or set to one
+  /// block, so it synthesizes as a one-element list.
+  final bool singleInList;
   final BlockDef block;
   final Constraints constraints;
   final String? description;

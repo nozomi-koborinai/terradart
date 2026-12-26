@@ -50,15 +50,13 @@ final class OsisPipelineLogPublishingOptions {
 
   final TfArg<bool>? isLoggingEnabled;
 
-  final List<OsisPipelineCloudwatchLogDestination>? cloudwatchLogDestination;
+  final OsisPipelineCloudwatchLogDestination? cloudwatchLogDestination;
 
   @internal
   Map<String, Object?> encode() => {
     'is_logging_enabled': ?isLoggingEnabled?.toTfJson(),
     if (cloudwatchLogDestination != null)
-      'cloudwatch_log_destination': [
-        for (final e in cloudwatchLogDestination!) e.encode(),
-      ],
+      'cloudwatch_log_destination': [cloudwatchLogDestination!.encode()],
   };
 }
 
@@ -133,10 +131,10 @@ final class AwsOsisPipeline extends Resource {
     TfArg<String>? pipelineRoleArn,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<OsisPipelineBufferOptions>? bufferOptions,
-    List<OsisPipelineEncryptionAtRestOptions>? encryptionAtRestOptions,
-    List<OsisPipelineLogPublishingOptions>? logPublishingOptions,
-    List<OsisPipelineVpcOptions>? vpcOptions,
+    OsisPipelineBufferOptions? bufferOptions,
+    OsisPipelineEncryptionAtRestOptions? encryptionAtRestOptions,
+    OsisPipelineLogPublishingOptions? logPublishingOptions,
+    OsisPipelineVpcOptions? vpcOptions,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -152,21 +150,17 @@ final class AwsOsisPipeline extends Resource {
            'region': ?region,
            'tags': ?tags,
            if (bufferOptions != null)
-             'buffer_options': TfArg.literal([
-               for (final e in bufferOptions) e.encode(),
-             ]),
+             'buffer_options': TfArg.literal([bufferOptions.encode()]),
            if (encryptionAtRestOptions != null)
              'encryption_at_rest_options': TfArg.literal([
-               for (final e in encryptionAtRestOptions) e.encode(),
+               encryptionAtRestOptions.encode(),
              ]),
            if (logPublishingOptions != null)
              'log_publishing_options': TfArg.literal([
-               for (final e in logPublishingOptions) e.encode(),
+               logPublishingOptions.encode(),
              ]),
            if (vpcOptions != null)
-             'vpc_options': TfArg.literal([
-               for (final e in vpcOptions) e.encode(),
-             ]),
+             'vpc_options': TfArg.literal([vpcOptions.encode()]),
          },
        );
 

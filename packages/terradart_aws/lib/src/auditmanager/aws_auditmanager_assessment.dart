@@ -139,10 +139,9 @@ final class AwsAuditmanagerAssessment extends Resource {
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<AuditmanagerAssessmentReportsDestination>?
-    assessmentReportsDestination,
-    List<AuditmanagerAssessmentRoles>? roles,
-    List<AuditmanagerAssessmentScope>? scope,
+    AuditmanagerAssessmentReportsDestination? assessmentReportsDestination,
+    required List<AuditmanagerAssessmentRoles> roles,
+    AuditmanagerAssessmentScope? scope,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -157,12 +156,10 @@ final class AwsAuditmanagerAssessment extends Resource {
            'tags': ?tags,
            if (assessmentReportsDestination != null)
              'assessment_reports_destination': TfArg.literal([
-               for (final e in assessmentReportsDestination) e.encode(),
+               assessmentReportsDestination.encode(),
              ]),
-           if (roles != null)
-             'roles': TfArg.literal([for (final e in roles) e.encode()]),
-           if (scope != null)
-             'scope': TfArg.literal([for (final e in scope) e.encode()]),
+           'roles': TfArg.literal([for (final e in roles) e.encode()]),
+           if (scope != null) 'scope': TfArg.literal([scope.encode()]),
          },
        );
 

@@ -13,23 +13,18 @@ const Set<String> _awsSecuritylakeCustomLogSourceSensitive = <String>{};
 @immutable
 final class SecuritylakeCustomLogSourceConfiguration {
   const SecuritylakeCustomLogSourceConfiguration({
-    this.crawlerConfiguration,
-    this.providerIdentity,
+    required this.crawlerConfiguration,
+    required this.providerIdentity,
   });
 
-  final List<SecuritylakeCustomLogSourceCrawlerConfiguration>?
-  crawlerConfiguration;
+  final SecuritylakeCustomLogSourceCrawlerConfiguration crawlerConfiguration;
 
-  final List<SecuritylakeCustomLogSourceProviderIdentity>? providerIdentity;
+  final SecuritylakeCustomLogSourceProviderIdentity providerIdentity;
 
   @internal
   Map<String, Object?> encode() => {
-    if (crawlerConfiguration != null)
-      'crawler_configuration': [
-        for (final e in crawlerConfiguration!) e.encode(),
-      ],
-    if (providerIdentity != null)
-      'provider_identity': [for (final e in providerIdentity!) e.encode()],
+    'crawler_configuration': [crawlerConfiguration.encode()],
+    'provider_identity': [providerIdentity.encode()],
   };
 }
 
@@ -77,7 +72,7 @@ final class AwsSecuritylakeCustomLogSource extends Resource {
     TfArg<String>? region,
     required TfArg<String> sourceName,
     TfArg<String>? sourceVersion,
-    List<SecuritylakeCustomLogSourceConfiguration>? configuration,
+    required SecuritylakeCustomLogSourceConfiguration configuration,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -89,10 +84,7 @@ final class AwsSecuritylakeCustomLogSource extends Resource {
            'region': ?region,
            'source_name': sourceName,
            'source_version': ?sourceVersion,
-           if (configuration != null)
-             'configuration': TfArg.literal([
-               for (final e in configuration) e.encode(),
-             ]),
+           'configuration': TfArg.literal([configuration.encode()]),
          },
        );
 

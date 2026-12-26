@@ -28,3 +28,11 @@ properties:
       - "ACK"
       - "KRO"
       - "ARGOCD"
+required_blocks:
+  - "configuration.argo_cd.aws_idc"
+  - "configuration.argo_cd.rbac_role_mapping.identity"
+single_blocks:
+  - "configuration"
+  - "configuration.argo_cd"
+  - "configuration.argo_cd.aws_idc"
+  - "configuration.argo_cd.network_access"

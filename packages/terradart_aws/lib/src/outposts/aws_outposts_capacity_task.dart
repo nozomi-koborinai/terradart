@@ -79,7 +79,7 @@ final class AwsOutpostsCapacityTask extends Resource {
     OutpostsCapacityTaskActionOnBlockingInstances?
     taskActionOnBlockingInstances,
     List<OutpostsCapacityTaskInstancePool>? instancePool,
-    List<OutpostsCapacityTaskInstancesToExclude>? instancesToExclude,
+    OutpostsCapacityTaskInstancesToExclude? instancesToExclude,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -98,7 +98,7 @@ final class AwsOutpostsCapacityTask extends Resource {
              ]),
            if (instancesToExclude != null)
              'instances_to_exclude': TfArg.literal([
-               for (final e in instancesToExclude) e.encode(),
+               instancesToExclude.encode(),
              ]),
          },
        );

@@ -11,21 +11,64 @@ import '../verifiedpermissions/aws_verifiedpermissions_policy_template.dart'
 /// Sensitive field paths for `aws_verifiedpermissions_policy`.
 const Set<String> _awsVerifiedpermissionsPolicySensitive = <String>{};
 
-/// Typed helper for the `definition` block of
-/// `aws_verifiedpermissions_policy` (derived from provider schema).
-@immutable
-final class VerifiedpermissionsPolicyDefinition {
-  const VerifiedpermissionsPolicyDefinition({this.static, this.templateLinked});
+/// Exactly one of `static`, `template_linked` on the `definition` block of `aws_verifiedpermissions_policy`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.static(...)`.
+sealed class VerifiedpermissionsPolicyDefinition {
+  const VerifiedpermissionsPolicyDefinition();
 
-  final List<VerifiedpermissionsPolicyStatic>? static;
+  /// Sets `static`.
+  const factory VerifiedpermissionsPolicyDefinition.static(
+    VerifiedpermissionsPolicyStatic static,
+  ) = VerifiedpermissionsPolicyDefinitionStatic;
 
-  final List<VerifiedpermissionsPolicyTemplateLinked>? templateLinked;
+  /// Sets `template_linked`.
+  const factory VerifiedpermissionsPolicyDefinition.templateLinked(
+    VerifiedpermissionsPolicyTemplateLinked templateLinked,
+  ) = VerifiedpermissionsPolicyDefinitionTemplateLinked;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
 
   @internal
+  Map<String, Object?> encode();
+}
+
+/// The [VerifiedpermissionsPolicyDefinition.static] choice: sets `static`.
+final class VerifiedpermissionsPolicyDefinitionStatic
+    extends VerifiedpermissionsPolicyDefinition {
+  const VerifiedpermissionsPolicyDefinitionStatic(this.static);
+
+  final VerifiedpermissionsPolicyStatic static;
+
+  @internal
+  @override
+  String get blockKey => 'static';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    if (static != null) 'static': [for (final e in static!) e.encode()],
-    if (templateLinked != null)
-      'template_linked': [for (final e in templateLinked!) e.encode()],
+    'static': [static.encode()],
+  };
+}
+
+/// The [VerifiedpermissionsPolicyDefinition.templateLinked] choice: sets `template_linked`.
+final class VerifiedpermissionsPolicyDefinitionTemplateLinked
+    extends VerifiedpermissionsPolicyDefinition {
+  const VerifiedpermissionsPolicyDefinitionTemplateLinked(this.templateLinked);
+
+  final VerifiedpermissionsPolicyTemplateLinked templateLinked;
+
+  @internal
+  @override
+  String get blockKey => 'template_linked';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'template_linked': [templateLinked.encode()],
   };
 }
 
@@ -61,18 +104,17 @@ final class VerifiedpermissionsPolicyTemplateLinked {
 
   final RefTo<AwsVerifiedpermissionsPolicyTemplate> policyTemplateId;
 
-  final List<VerifiedpermissionsPolicyPrincipal>? principal;
+  final VerifiedpermissionsPolicyPrincipal? principal;
 
-  final List<VerifiedpermissionsPolicyResource>? resource;
+  final VerifiedpermissionsPolicyResource? resource;
 
   @internal
   Map<String, Object?> encode() => {
     'policy_template_id': policyTemplateId
         .encodeAs('policy_template_id')
         .toTfJson(),
-    if (principal != null)
-      'principal': [for (final e in principal!) e.encode()],
-    if (resource != null) 'resource': [for (final e in resource!) e.encode()],
+    if (principal != null) 'principal': [principal!.encode()],
+    if (resource != null) 'resource': [resource!.encode()],
   };
 }
 
@@ -122,7 +164,7 @@ final class AwsVerifiedpermissionsPolicy extends Resource {
     super.localName, {
     required RefTo<AwsVerifiedpermissionsPolicyStore> policyStoreId,
     TfArg<String>? region,
-    List<VerifiedpermissionsPolicyDefinition>? definition,
+    required VerifiedpermissionsPolicyDefinition definition,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -132,10 +174,7 @@ final class AwsVerifiedpermissionsPolicy extends Resource {
          argMap: {
            'policy_store_id': policyStoreId.encodeAs('id'),
            'region': ?region,
-           if (definition != null)
-             'definition': TfArg.literal([
-               for (final e in definition) e.encode(),
-             ]),
+           'definition': TfArg.literal([definition.encode()]),
          },
        );
 

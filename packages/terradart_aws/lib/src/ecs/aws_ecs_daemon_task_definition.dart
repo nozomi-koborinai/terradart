@@ -85,21 +85,19 @@ final class EcsDaemonTaskDefinitionContainerDefinition {
 
   final List<EcsDaemonTaskDefinitionEnvironmentFile>? environmentFile;
 
-  final List<EcsDaemonTaskDefinitionFirelensConfiguration>?
-  firelensConfiguration;
+  final EcsDaemonTaskDefinitionFirelensConfiguration? firelensConfiguration;
 
-  final List<EcsDaemonTaskDefinitionHealthCheck>? healthCheck;
+  final EcsDaemonTaskDefinitionHealthCheck? healthCheck;
 
-  final List<EcsDaemonTaskDefinitionLinuxParameters>? linuxParameters;
+  final EcsDaemonTaskDefinitionLinuxParameters? linuxParameters;
 
-  final List<EcsDaemonTaskDefinitionLogConfiguration>? logConfiguration;
+  final EcsDaemonTaskDefinitionLogConfiguration? logConfiguration;
 
   final List<EcsDaemonTaskDefinitionMountPoint>? mountPoint;
 
-  final List<EcsDaemonTaskDefinitionRepositoryCredentials>?
-  repositoryCredentials;
+  final EcsDaemonTaskDefinitionRepositoryCredentials? repositoryCredentials;
 
-  final List<EcsDaemonTaskDefinitionRestartPolicy>? restartPolicy;
+  final EcsDaemonTaskDefinitionRestartPolicy? restartPolicy;
 
   final List<EcsDaemonTaskDefinitionSecret>? secret;
 
@@ -132,23 +130,17 @@ final class EcsDaemonTaskDefinitionContainerDefinition {
     if (environmentFile != null)
       'environment_file': [for (final e in environmentFile!) e.encode()],
     if (firelensConfiguration != null)
-      'firelens_configuration': [
-        for (final e in firelensConfiguration!) e.encode(),
-      ],
-    if (healthCheck != null)
-      'health_check': [for (final e in healthCheck!) e.encode()],
+      'firelens_configuration': [firelensConfiguration!.encode()],
+    if (healthCheck != null) 'health_check': [healthCheck!.encode()],
     if (linuxParameters != null)
-      'linux_parameters': [for (final e in linuxParameters!) e.encode()],
+      'linux_parameters': [linuxParameters!.encode()],
     if (logConfiguration != null)
-      'log_configuration': [for (final e in logConfiguration!) e.encode()],
+      'log_configuration': [logConfiguration!.encode()],
     if (mountPoint != null)
       'mount_point': [for (final e in mountPoint!) e.encode()],
     if (repositoryCredentials != null)
-      'repository_credentials': [
-        for (final e in repositoryCredentials!) e.encode(),
-      ],
-    if (restartPolicy != null)
-      'restart_policy': [for (final e in restartPolicy!) e.encode()],
+      'repository_credentials': [repositoryCredentials!.encode()],
+    if (restartPolicy != null) 'restart_policy': [restartPolicy!.encode()],
     if (secret != null) 'secret': [for (final e in secret!) e.encode()],
     if (systemControl != null)
       'system_control': [for (final e in systemControl!) e.encode()],
@@ -352,7 +344,7 @@ final class EcsDaemonTaskDefinitionLinuxParameters {
 
   final TfArg<bool>? initProcessEnabled;
 
-  final List<EcsDaemonTaskDefinitionCapabilities>? capabilities;
+  final EcsDaemonTaskDefinitionCapabilities? capabilities;
 
   final List<EcsDaemonTaskDefinitionDevice>? device;
 
@@ -361,8 +353,7 @@ final class EcsDaemonTaskDefinitionLinuxParameters {
   @internal
   Map<String, Object?> encode() => {
     'init_process_enabled': ?initProcessEnabled?.toTfJson(),
-    if (capabilities != null)
-      'capabilities': [for (final e in capabilities!) e.encode()],
+    if (capabilities != null) 'capabilities': [capabilities!.encode()],
     if (device != null) 'device': [for (final e in device!) e.encode()],
     if (tmpfs != null) 'tmpfs': [for (final e in tmpfs!) e.encode()],
   };
@@ -763,7 +754,8 @@ final class AwsEcsDaemonTaskDefinition extends Resource {
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     RefTo<AwsIamRole>? taskRoleArn,
-    List<EcsDaemonTaskDefinitionContainerDefinition>? containerDefinition,
+    required List<EcsDaemonTaskDefinitionContainerDefinition>
+    containerDefinition,
     List<EcsDaemonTaskDefinitionVolume>? volume,
     super.lifecycle,
     super.dependsOn,
@@ -779,10 +771,9 @@ final class AwsEcsDaemonTaskDefinition extends Resource {
            'region': ?region,
            'tags': ?tags,
            'task_role_arn': ?taskRoleArn?.encodeAs('arn'),
-           if (containerDefinition != null)
-             'container_definition': TfArg.literal([
-               for (final e in containerDefinition) e.encode(),
-             ]),
+           'container_definition': TfArg.literal([
+             for (final e in containerDefinition) e.encode(),
+           ]),
            if (volume != null)
              'volume': TfArg.literal([for (final e in volume) e.encode()]),
          },

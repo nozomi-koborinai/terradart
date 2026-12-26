@@ -7,3 +7,7 @@ properties:
     enum_values:
       - "TO_COLLABORATOR"
       - "DISABLED"
+required_blocks:
+  - "agent_descriptor"
+single_blocks:
+  - "agent_descriptor"

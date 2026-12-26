@@ -14,3 +14,8 @@ properties:
         enum_values:
           - "PROCESS_OWNER"
           - "RESOURCE_OWNER"
+required_blocks:
+  - "roles"
+single_blocks:
+  - "assessment_reports_destination"
+  - "scope"

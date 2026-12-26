@@ -7,6 +7,7 @@ import 'package:path/path.dart' as p;
 
 import '../codegen/barrels/barrel_emitter.dart';
 import '../codegen/barrels/barrel_manifest.dart';
+import '../codegen/block_limits.dart';
 import '../codegen/catalog_entry_builder.dart';
 import '../codegen/catalog_metadata_emitter.dart';
 import '../codegen/data_source_wrapper_emitter.dart';
@@ -265,6 +266,14 @@ class WrapCommand extends Command<int> {
     }
     final schemaSrc = schemaFile.readAsStringSync();
     final decodedSchema = jsonDecode(schemaSrc) as Map<String, Object?>;
+    if (results['provider-enums'] as bool) {
+      try {
+        applyBlockLimits(decodedSchema, source);
+      } on FormatException catch (e) {
+        stderr.writeln('[E405] terradart wrap: malformed provider hints: $e');
+        return CliExitCodes.dataError;
+      }
+    }
     final baseIr = const SchemaJsonParser().parseMap(
       decodedSchema,
       providerVersion: readProviderVersion(source),

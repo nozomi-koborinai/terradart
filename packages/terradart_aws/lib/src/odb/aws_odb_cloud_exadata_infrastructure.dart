@@ -117,7 +117,7 @@ final class AwsOdbCloudExadataInfrastructure extends Resource {
     TfArg<num>? storageCount,
     TfArg<String>? storageServerType,
     TfArg<Map<String, String>>? tags,
-    List<OdbCloudExadataInfrastructureMaintenanceWindow>? maintenanceWindow,
+    required OdbCloudExadataInfrastructureMaintenanceWindow maintenanceWindow,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -136,10 +136,7 @@ final class AwsOdbCloudExadataInfrastructure extends Resource {
            'storage_count': ?storageCount,
            'storage_server_type': ?storageServerType,
            'tags': ?tags,
-           if (maintenanceWindow != null)
-             'maintenance_window': TfArg.literal([
-               for (final e in maintenanceWindow) e.encode(),
-             ]),
+           'maintenance_window': TfArg.literal([maintenanceWindow.encode()]),
          },
        );
 

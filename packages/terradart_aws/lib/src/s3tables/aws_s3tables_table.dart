@@ -26,13 +26,13 @@ extension type const S3tablesTableFormat._(TfArg<String> _)
 /// `aws_s3tables_table` (derived from provider schema).
 @immutable
 final class S3tablesTableMetadata {
-  const S3tablesTableMetadata({this.iceberg});
+  const S3tablesTableMetadata({required this.iceberg});
 
-  final List<S3tablesTableIceberg>? iceberg;
+  final S3tablesTableIceberg iceberg;
 
   @internal
   Map<String, Object?> encode() => {
-    if (iceberg != null) 'iceberg': [for (final e in iceberg!) e.encode()],
+    'iceberg': [iceberg.encode()],
   };
 }
 
@@ -40,16 +40,16 @@ final class S3tablesTableMetadata {
 /// `aws_s3tables_table` (derived from provider schema).
 @immutable
 final class S3tablesTableIceberg {
-  const S3tablesTableIceberg({this.properties, this.schema});
+  const S3tablesTableIceberg({this.properties, required this.schema});
 
   final TfArg<Map<String, String>>? properties;
 
-  final List<S3tablesTableSchema>? schema;
+  final S3tablesTableSchema schema;
 
   @internal
   Map<String, Object?> encode() => {
     'properties': ?properties?.toTfJson(),
-    if (schema != null) 'schema': [for (final e in schema!) e.encode()],
+    'schema': [schema.encode()],
   };
 }
 
@@ -57,13 +57,13 @@ final class S3tablesTableIceberg {
 /// `aws_s3tables_table` (derived from provider schema).
 @immutable
 final class S3tablesTableSchema {
-  const S3tablesTableSchema({this.field});
+  const S3tablesTableSchema({required this.field});
 
-  final List<S3tablesTableField>? field;
+  final List<S3tablesTableField> field;
 
   @internal
   Map<String, Object?> encode() => {
-    if (field != null) 'field': [for (final e in field!) e.encode()],
+    'field': [for (final e in field) e.encode()],
   };
 }
 
@@ -103,7 +103,7 @@ final class AwsS3tablesTable extends Resource {
     TfArg<String>? region,
     required RefTo<AwsS3tablesTableBucket> tableBucketArn,
     TfArg<Map<String, String>>? tags,
-    List<S3tablesTableMetadata>? metadata,
+    S3tablesTableMetadata? metadata,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -119,8 +119,7 @@ final class AwsS3tablesTable extends Resource {
            'region': ?region,
            'table_bucket_arn': tableBucketArn.encodeAs('arn'),
            'tags': ?tags,
-           if (metadata != null)
-             'metadata': TfArg.literal([for (final e in metadata) e.encode()]),
+           if (metadata != null) 'metadata': TfArg.literal([metadata.encode()]),
          },
        );
 

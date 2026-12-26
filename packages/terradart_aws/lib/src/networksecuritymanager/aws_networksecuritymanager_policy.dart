@@ -53,18 +53,17 @@ final class NetworksecuritymanagerPolicyConfiguration {
 
   final TfArg<bool> resourcesCleanUp;
 
-  final List<NetworksecuritymanagerPolicyIgwFirewallConfig>? igwFirewallConfig;
+  final NetworksecuritymanagerPolicyIgwFirewallConfig? igwFirewallConfig;
 
-  final List<NetworksecuritymanagerPolicyWafConfig>? wafConfig;
+  final NetworksecuritymanagerPolicyWafConfig? wafConfig;
 
   @internal
   Map<String, Object?> encode() => {
     'remediation_enabled': remediationEnabled.toTfJson(),
     'resources_clean_up': resourcesCleanUp.toTfJson(),
     if (igwFirewallConfig != null)
-      'igw_firewall_config': [for (final e in igwFirewallConfig!) e.encode()],
-    if (wafConfig != null)
-      'waf_config': [for (final e in wafConfig!) e.encode()],
+      'igw_firewall_config': [igwFirewallConfig!.encode()],
+    if (wafConfig != null) 'waf_config': [wafConfig!.encode()],
   };
 }
 
@@ -331,7 +330,7 @@ final class AwsNetworksecuritymanagerPolicy extends Resource {
     required TfArg<num> priority,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<NetworksecuritymanagerPolicyConfiguration>? configuration,
+    required NetworksecuritymanagerPolicyConfiguration configuration,
     List<NetworksecuritymanagerPolicyTemplateOrRule>? templateOrRule,
     super.lifecycle,
     super.dependsOn,
@@ -347,10 +346,7 @@ final class AwsNetworksecuritymanagerPolicy extends Resource {
            'priority': priority,
            'region': ?region,
            'tags': ?tags,
-           if (configuration != null)
-             'configuration': TfArg.literal([
-               for (final e in configuration) e.encode(),
-             ]),
+           'configuration': TfArg.literal([configuration.encode()]),
            if (templateOrRule != null)
              'template_or_rule': TfArg.literal([
                for (final e in templateOrRule) e.encode(),

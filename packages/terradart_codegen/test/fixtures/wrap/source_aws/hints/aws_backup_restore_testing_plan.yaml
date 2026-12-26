@@ -13,3 +13,7 @@ properties:
         enum_values:
           - "CONTINUOUS"
           - "SNAPSHOT"
+required_blocks:
+  - "recovery_point_selection"
+single_blocks:
+  - "recovery_point_selection"

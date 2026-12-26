@@ -59,8 +59,8 @@ final class AwsLambdaCapacityProvider extends Resource {
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<LambdaCapacityProviderPermissionsConfig>? permissionsConfig,
-    List<LambdaCapacityProviderVpcConfig>? vpcConfig,
+    required LambdaCapacityProviderPermissionsConfig permissionsConfig,
+    required LambdaCapacityProviderVpcConfig vpcConfig,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -74,14 +74,8 @@ final class AwsLambdaCapacityProvider extends Resource {
            'name': name,
            'region': ?region,
            'tags': ?tags,
-           if (permissionsConfig != null)
-             'permissions_config': TfArg.literal([
-               for (final e in permissionsConfig) e.encode(),
-             ]),
-           if (vpcConfig != null)
-             'vpc_config': TfArg.literal([
-               for (final e in vpcConfig) e.encode(),
-             ]),
+           'permissions_config': TfArg.literal([permissionsConfig.encode()]),
+           'vpc_config': TfArg.literal([vpcConfig.encode()]),
          },
        );
 

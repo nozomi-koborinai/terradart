@@ -16,16 +16,19 @@ const Set<String> _awsCloudwatchomniAlertSensitive = <String>{};
 /// `aws_cloudwatchomni_alert` (derived from provider schema).
 @immutable
 final class CloudwatchomniAlertNotificationRule {
-  const CloudwatchomniAlertNotificationRule({this.target, this.trigger});
+  const CloudwatchomniAlertNotificationRule({
+    required this.target,
+    required this.trigger,
+  });
 
-  final List<CloudwatchomniAlertTarget>? target;
+  final CloudwatchomniAlertTarget target;
 
-  final List<CloudwatchomniAlertTrigger>? trigger;
+  final CloudwatchomniAlertTrigger trigger;
 
   @internal
   Map<String, Object?> encode() => {
-    if (target != null) 'target': [for (final e in target!) e.encode()],
-    if (trigger != null) 'trigger': [for (final e in trigger!) e.encode()],
+    'target': [target.encode()],
+    'trigger': [trigger.encode()],
   };
 }
 
@@ -114,14 +117,13 @@ extension type const CloudwatchomniAlertStateValues._(TfArg<String> _)
 /// `aws_cloudwatchomni_alert` (derived from provider schema).
 @immutable
 final class CloudwatchomniAlertRule {
-  const CloudwatchomniAlertRule({this.telemetryRule});
+  const CloudwatchomniAlertRule({required this.telemetryRule});
 
-  final List<CloudwatchomniAlertTelemetryRule>? telemetryRule;
+  final CloudwatchomniAlertTelemetryRule telemetryRule;
 
   @internal
   Map<String, Object?> encode() => {
-    if (telemetryRule != null)
-      'telemetry_rule': [for (final e in telemetryRule!) e.encode()],
+    'telemetry_rule': [telemetryRule.encode()],
   };
 }
 
@@ -130,28 +132,26 @@ final class CloudwatchomniAlertRule {
 @immutable
 final class CloudwatchomniAlertTelemetryRule {
   const CloudwatchomniAlertTelemetryRule({
-    this.condition,
-    this.evaluation,
-    this.noData,
-    this.query,
+    required this.condition,
+    required this.evaluation,
+    required this.noData,
+    required this.query,
   });
 
-  final List<CloudwatchomniAlertCondition>? condition;
+  final CloudwatchomniAlertCondition condition;
 
-  final List<CloudwatchomniAlertEvaluation>? evaluation;
+  final CloudwatchomniAlertEvaluation evaluation;
 
-  final List<CloudwatchomniAlertNoData>? noData;
+  final CloudwatchomniAlertNoData noData;
 
-  final List<CloudwatchomniAlertQuery>? query;
+  final CloudwatchomniAlertQuery query;
 
   @internal
   Map<String, Object?> encode() => {
-    if (condition != null)
-      'condition': [for (final e in condition!) e.encode()],
-    if (evaluation != null)
-      'evaluation': [for (final e in evaluation!) e.encode()],
-    if (noData != null) 'no_data': [for (final e in noData!) e.encode()],
-    if (query != null) 'query': [for (final e in query!) e.encode()],
+    'condition': [condition.encode()],
+    'evaluation': [evaluation.encode()],
+    'no_data': [noData.encode()],
+    'query': [query.encode()],
   };
 }
 
@@ -333,7 +333,7 @@ final class AwsCloudwatchomniAlert extends Resource {
     required RefTo<AwsCloudwatchomniSpace> spaceId,
     TfArg<Map<String, String>>? tags,
     List<CloudwatchomniAlertNotificationRule>? notificationRule,
-    List<CloudwatchomniAlertRule>? rule,
+    required CloudwatchomniAlertRule rule,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -352,8 +352,7 @@ final class AwsCloudwatchomniAlert extends Resource {
              'notification_rule': TfArg.literal([
                for (final e in notificationRule) e.encode(),
              ]),
-           if (rule != null)
-             'rule': TfArg.literal([for (final e in rule) e.encode()]),
+           'rule': TfArg.literal([rule.encode()]),
          },
        );
 

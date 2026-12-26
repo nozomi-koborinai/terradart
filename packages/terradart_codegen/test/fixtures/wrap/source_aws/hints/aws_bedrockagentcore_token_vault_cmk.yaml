@@ -9,3 +9,7 @@ properties:
         enum_values:
           - "CustomerManagedKey"
           - "ServiceManagedKey"
+required_blocks:
+  - "kms_configuration"
+single_blocks:
+  - "kms_configuration"

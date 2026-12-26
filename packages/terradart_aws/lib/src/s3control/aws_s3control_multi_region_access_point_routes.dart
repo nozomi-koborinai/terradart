@@ -42,7 +42,7 @@ final class AwsS3controlMultiRegionAccessPointRoutes extends Resource {
     TfArg<String>? accountId,
     required RefTo<AwsS3controlMultiRegionAccessPoint> mrap,
     TfArg<String>? region,
-    List<S3controlMultiRegionAccessPointRoutesRoute>? route,
+    required List<S3controlMultiRegionAccessPointRoutesRoute> route,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -53,8 +53,7 @@ final class AwsS3controlMultiRegionAccessPointRoutes extends Resource {
            'account_id': ?accountId,
            'mrap': mrap.encodeAs('arn'),
            'region': ?region,
-           if (route != null)
-             'route': TfArg.literal([for (final e in route) e.encode()]),
+           'route': TfArg.literal([for (final e in route) e.encode()]),
          },
        );
 

@@ -9,3 +9,7 @@ properties:
         enum_values:
           - "bfd"
           - "bgp-keepalive"
+required_blocks:
+  - "bgp_options"
+single_blocks:
+  - "bgp_options"

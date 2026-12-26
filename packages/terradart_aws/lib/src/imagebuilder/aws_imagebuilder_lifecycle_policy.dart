@@ -60,23 +60,22 @@ extension type const ImagebuilderLifecyclePolicyStatus._(TfArg<String> _)
 @immutable
 final class ImagebuilderLifecyclePolicyDetail {
   const ImagebuilderLifecyclePolicyDetail({
-    this.action,
+    required this.action,
     this.exclusionRules,
-    this.filter,
+    required this.filter,
   });
 
-  final List<ImagebuilderLifecyclePolicyAction>? action;
+  final ImagebuilderLifecyclePolicyAction action;
 
-  final List<ImagebuilderLifecyclePolicyExclusionRules>? exclusionRules;
+  final ImagebuilderLifecyclePolicyExclusionRules? exclusionRules;
 
-  final List<ImagebuilderLifecyclePolicyFilter>? filter;
+  final ImagebuilderLifecyclePolicyFilter filter;
 
   @internal
   Map<String, Object?> encode() => {
-    if (action != null) 'action': [for (final e in action!) e.encode()],
-    if (exclusionRules != null)
-      'exclusion_rules': [for (final e in exclusionRules!) e.encode()],
-    if (filter != null) 'filter': [for (final e in filter!) e.encode()],
+    'action': [action.encode()],
+    if (exclusionRules != null) 'exclusion_rules': [exclusionRules!.encode()],
+    'filter': [filter.encode()],
   };
 }
 
@@ -91,13 +90,13 @@ final class ImagebuilderLifecyclePolicyAction {
 
   final ImagebuilderLifecyclePolicyActionType type;
 
-  final List<ImagebuilderLifecyclePolicyIncludeResources>? includeResources;
+  final ImagebuilderLifecyclePolicyIncludeResources? includeResources;
 
   @internal
   Map<String, Object?> encode() => {
     'type': type.toTfJson(),
     if (includeResources != null)
-      'include_resources': [for (final e in includeResources!) e.encode()],
+      'include_resources': [includeResources!.encode()],
   };
 }
 
@@ -160,12 +159,12 @@ final class ImagebuilderLifecyclePolicyExclusionRules {
 
   final TfArg<Map<String, String>>? tagMap;
 
-  final List<ImagebuilderLifecyclePolicyAmis>? amis;
+  final ImagebuilderLifecyclePolicyAmis? amis;
 
   @internal
   Map<String, Object?> encode() => {
     'tag_map': ?tagMap?.toTfJson(),
-    if (amis != null) 'amis': [for (final e in amis!) e.encode()],
+    if (amis != null) 'amis': [amis!.encode()],
   };
 }
 
@@ -189,7 +188,7 @@ final class ImagebuilderLifecyclePolicyAmis {
 
   final TfArg<Map<String, String>>? tagMap;
 
-  final List<ImagebuilderLifecyclePolicyLastLaunched>? lastLaunched;
+  final ImagebuilderLifecyclePolicyLastLaunched? lastLaunched;
 
   @internal
   Map<String, Object?> encode() => {
@@ -197,8 +196,7 @@ final class ImagebuilderLifecyclePolicyAmis {
     'regions': ?regions?.toTfJson(),
     'shared_accounts': ?sharedAccounts?.toTfJson(),
     'tag_map': ?tagMap?.toTfJson(),
-    if (lastLaunched != null)
-      'last_launched': [for (final e in lastLaunched!) e.encode()],
+    if (lastLaunched != null) 'last_launched': [lastLaunched!.encode()],
   };
 }
 
@@ -348,8 +346,8 @@ final class AwsImagebuilderLifecyclePolicy extends Resource {
     required ImagebuilderLifecyclePolicyResourceType resourceType,
     ImagebuilderLifecyclePolicyStatus? status,
     TfArg<Map<String, String>>? tags,
-    List<ImagebuilderLifecyclePolicyDetail>? policyDetail,
-    List<ImagebuilderLifecyclePolicyResourceSelection>? resourceSelection,
+    required List<ImagebuilderLifecyclePolicyDetail> policyDetail,
+    required ImagebuilderLifecyclePolicyResourceSelection resourceSelection,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -364,14 +362,10 @@ final class AwsImagebuilderLifecyclePolicy extends Resource {
            'resource_type': resourceType,
            'status': ?status,
            'tags': ?tags,
-           if (policyDetail != null)
-             'policy_detail': TfArg.literal([
-               for (final e in policyDetail) e.encode(),
-             ]),
-           if (resourceSelection != null)
-             'resource_selection': TfArg.literal([
-               for (final e in resourceSelection) e.encode(),
-             ]),
+           'policy_detail': TfArg.literal([
+             for (final e in policyDetail) e.encode(),
+           ]),
+           'resource_selection': TfArg.literal([resourceSelection.encode()]),
          },
        );
 

@@ -45,7 +45,7 @@ final class AwsFisSafetyLeverState extends Resource {
   AwsFisSafetyLeverState(
     super.localName, {
     TfArg<String>? region,
-    List<FisSafetyLeverState>? state,
+    FisSafetyLeverState? state,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -54,8 +54,7 @@ final class AwsFisSafetyLeverState extends Resource {
          terraformType: tfType,
          argMap: {
            'region': ?region,
-           if (state != null)
-             'state': TfArg.literal([for (final e in state) e.encode()]),
+           if (state != null) 'state': TfArg.literal([state.encode()]),
          },
        );
 

@@ -15,3 +15,12 @@ properties:
                   - "SUBSCRIPTION"
 exactly_one_of_groups:
   - ["connector_provider.azure", "connector_provider.jira_cloud", "connector_provider.service_now"]
+required_blocks:
+  - "connector_provider"
+  - "connector_provider.azure.scope_configuration"
+single_blocks:
+  - "connector_provider"
+  - "connector_provider.azure"
+  - "connector_provider.azure.scope_configuration"
+  - "connector_provider.jira_cloud"
+  - "connector_provider.service_now"

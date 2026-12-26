@@ -208,6 +208,7 @@ final class _LeftoverRenderer {
   final _sealedVariants = <String, List<String>>{};
   final _enums = <String, List<(String, String)>>{};
   final _usedKeys = <String>{};
+  final _alreadyRequired = <String>{};
   var _insideHelper = false;
 
   RenderedStack render({required Set<String> exclude}) {
@@ -451,8 +452,13 @@ final class _LeftoverRenderer {
     for (final name in extras) {
       if (_isSealedMember(required, name, helpers)) continue;
       if (required.any((p) => p.name == name)) {
-        if (strict) {
-          throw StateError('$owner.$name is not an optional parameter');
+        // A provider bump can make any of these required, so it costs a note
+        // and not the render.
+        if (strict && _alreadyRequired.add('$owner.$name')) {
+          stderr.writeln(
+            '${config.slug}: $owner.$name is a required parameter now; '
+            'drop it from _requiredAtValidate',
+          );
         }
         continue;
       }
@@ -1179,7 +1185,8 @@ Map<String, String> _parseFields(String body) {
   Map<String, String> fields,
 ) {
   final positional = RegExp(
-    'const ${RegExp.escape(className)}\\(\\s*this\\.(\\w+),?\\s*\\);',
+    'const ${RegExp.escape(className)}\\(\\s*\\[?\\s*this\\.(\\w+)'
+    r'(?:\s*=\s*const\s+\w+\(\))?,?\s*\]?\s*\);',
   ).firstMatch(body);
   if (positional != null) {
     final name = positional.group(1)!;

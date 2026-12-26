@@ -178,6 +178,7 @@ class SchemaJsonParser {
       nesting: _decodeNestingMode(body['nesting_mode'], name),
       minItems: (body['min_items'] as num?)?.toInt(),
       maxItems: (body['max_items'] as num?)?.toInt(),
+      singleInList: body[singleInListKey] == true,
       block: _parseBlock((body['block'] as Map).cast<String, Object?>()),
       constraints: Constraints(
         required: (body['min_items'] as num? ?? 0) >= 1,

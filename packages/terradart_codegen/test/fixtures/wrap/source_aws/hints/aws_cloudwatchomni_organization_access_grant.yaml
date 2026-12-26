@@ -19,3 +19,7 @@ properties:
           - "IAM_USER"
           - "IAM_ROLE"
           - "IAM_ROOT"
+required_blocks:
+  - "principal"
+single_blocks:
+  - "principal"

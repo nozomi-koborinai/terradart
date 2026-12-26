@@ -20,13 +20,12 @@ sealed class Wafv2WebAclRuleBehavior {
   const Wafv2WebAclRuleBehavior();
 
   /// Sets `action`.
-  const factory Wafv2WebAclRuleBehavior.action(
-    List<Wafv2WebAclRuleAction> action,
-  ) = Wafv2WebAclRuleBehaviorAction;
+  const factory Wafv2WebAclRuleBehavior.action(Wafv2WebAclRuleAction action) =
+      Wafv2WebAclRuleBehaviorAction;
 
   /// Sets `override_action`.
   const factory Wafv2WebAclRuleBehavior.overrideAction(
-    List<Wafv2WebAclRuleOverrideAction> overrideAction,
+    Wafv2WebAclRuleOverrideAction overrideAction,
   ) = Wafv2WebAclRuleBehaviorOverrideAction;
 
   /// The Terraform argument this choice sets.
@@ -46,7 +45,7 @@ sealed class Wafv2WebAclRuleBehavior {
 final class Wafv2WebAclRuleBehaviorAction extends Wafv2WebAclRuleBehavior {
   const Wafv2WebAclRuleBehaviorAction(this.action);
 
-  final List<Wafv2WebAclRuleAction> action;
+  final Wafv2WebAclRuleAction action;
 
   @internal
   @override
@@ -55,13 +54,13 @@ final class Wafv2WebAclRuleBehaviorAction extends Wafv2WebAclRuleBehavior {
   @internal
   @override
   Map<String, Object?> encode() => {
-    'action': [for (final e in action) e.encode()],
+    'action': [action.encode()],
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'action': TfArg.literal([for (final e in action) e.encode()]),
+    'action': TfArg.literal([action.encode()]),
   };
 }
 
@@ -70,7 +69,7 @@ final class Wafv2WebAclRuleBehaviorOverrideAction
     extends Wafv2WebAclRuleBehavior {
   const Wafv2WebAclRuleBehaviorOverrideAction(this.overrideAction);
 
-  final List<Wafv2WebAclRuleOverrideAction> overrideAction;
+  final Wafv2WebAclRuleOverrideAction overrideAction;
 
   @internal
   @override
@@ -79,15 +78,13 @@ final class Wafv2WebAclRuleBehaviorOverrideAction
   @internal
   @override
   Map<String, Object?> encode() => {
-    'override_action': [for (final e in overrideAction) e.encode()],
+    'override_action': [overrideAction.encode()],
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'override_action': TfArg.literal([
-      for (final e in overrideAction) e.encode(),
-    ]),
+    'override_action': TfArg.literal([overrideAction.encode()]),
   };
 }
 
@@ -104,24 +101,23 @@ final class Wafv2WebAclRuleAction {
     this.count,
   });
 
-  final List<Wafv2WebAclRuleAllow>? allow;
+  final Wafv2WebAclRuleAllow? allow;
 
-  final List<Wafv2WebAclRuleBlock>? block;
+  final Wafv2WebAclRuleBlock? block;
 
-  final List<Wafv2WebAclRuleAllow>? captcha;
+  final Wafv2WebAclRuleAllow? captcha;
 
-  final List<Wafv2WebAclRuleAllow>? challenge;
+  final Wafv2WebAclRuleAllow? challenge;
 
-  final List<Wafv2WebAclRuleAllow>? count;
+  final Wafv2WebAclRuleAllow? count;
 
   @internal
   Map<String, Object?> encode() => {
-    if (allow != null) 'allow': [for (final e in allow!) e.encode()],
-    if (block != null) 'block': [for (final e in block!) e.encode()],
-    if (captcha != null) 'captcha': [for (final e in captcha!) e.encode()],
-    if (challenge != null)
-      'challenge': [for (final e in challenge!) e.encode()],
-    if (count != null) 'count': [for (final e in count!) e.encode()],
+    if (allow != null) 'allow': [allow!.encode()],
+    if (block != null) 'block': [block!.encode()],
+    if (captcha != null) 'captcha': [captcha!.encode()],
+    if (challenge != null) 'challenge': [challenge!.encode()],
+    if (count != null) 'count': [count!.encode()],
   };
 }
 
@@ -132,14 +128,12 @@ final class Wafv2WebAclRuleAction {
 final class Wafv2WebAclRuleAllow {
   const Wafv2WebAclRuleAllow({this.customRequestHandling});
 
-  final List<Wafv2WebAclRuleCustomRequestHandling>? customRequestHandling;
+  final Wafv2WebAclRuleCustomRequestHandling? customRequestHandling;
 
   @internal
   Map<String, Object?> encode() => {
     if (customRequestHandling != null)
-      'custom_request_handling': [
-        for (final e in customRequestHandling!) e.encode(),
-      ],
+      'custom_request_handling': [customRequestHandling!.encode()],
   };
 }
 
@@ -184,12 +178,11 @@ final class Wafv2WebAclRuleInsertHeader {
 final class Wafv2WebAclRuleBlock {
   const Wafv2WebAclRuleBlock({this.customResponse});
 
-  final List<Wafv2WebAclRuleCustomResponse>? customResponse;
+  final Wafv2WebAclRuleCustomResponse? customResponse;
 
   @internal
   Map<String, Object?> encode() => {
-    if (customResponse != null)
-      'custom_response': [for (final e in customResponse!) e.encode()],
+    if (customResponse != null) 'custom_response': [customResponse!.encode()],
   };
 }
 
@@ -226,14 +219,12 @@ final class Wafv2WebAclRuleCustomResponse {
 final class Wafv2WebAclRuleCaptchaConfig {
   const Wafv2WebAclRuleCaptchaConfig({this.immunityTimeProperty});
 
-  final List<Wafv2WebAclRuleImmunityTimeProperty>? immunityTimeProperty;
+  final Wafv2WebAclRuleImmunityTimeProperty? immunityTimeProperty;
 
   @internal
   Map<String, Object?> encode() => {
     if (immunityTimeProperty != null)
-      'immunity_time_property': [
-        for (final e in immunityTimeProperty!) e.encode(),
-      ],
+      'immunity_time_property': [immunityTimeProperty!.encode()],
   };
 }
 
@@ -256,14 +247,14 @@ final class Wafv2WebAclRuleImmunityTimeProperty {
 final class Wafv2WebAclRuleOverrideAction {
   const Wafv2WebAclRuleOverrideAction({this.count, this.none});
 
-  final List<Wafv2WebAclRuleCount>? count;
+  final Wafv2WebAclRuleCount? count;
 
-  final List<Wafv2WebAclRuleCount>? none;
+  final Wafv2WebAclRuleCount? none;
 
   @internal
   Map<String, Object?> encode() => {
-    if (count != null) 'count': [for (final e in count!) e.encode()],
-    if (none != null) 'none': [for (final e in none!) e.encode()],
+    if (count != null) 'count': [count!.encode()],
+    if (none != null) 'none': [none!.encode()],
   };
 }
 
@@ -314,89 +305,73 @@ final class Wafv2WebAclRuleStatement {
     this.xssMatchStatement,
   });
 
-  final List<Wafv2WebAclRuleAndStatement>? andStatement;
+  final Wafv2WebAclRuleAndStatement? andStatement;
 
-  final List<Wafv2WebAclRuleAsnMatchStatement>? asnMatchStatement;
+  final Wafv2WebAclRuleAsnMatchStatement? asnMatchStatement;
 
-  final List<Wafv2WebAclRuleByteMatchStatement>? byteMatchStatement;
+  final Wafv2WebAclRuleByteMatchStatement? byteMatchStatement;
 
-  final List<Wafv2WebAclRuleGeoMatchStatement>? geoMatchStatement;
+  final Wafv2WebAclRuleGeoMatchStatement? geoMatchStatement;
 
-  final List<Wafv2WebAclRuleIpSetReferenceStatement>? ipSetReferenceStatement;
+  final Wafv2WebAclRuleIpSetReferenceStatement? ipSetReferenceStatement;
 
-  final List<Wafv2WebAclRuleLabelMatchStatement>? labelMatchStatement;
+  final Wafv2WebAclRuleLabelMatchStatement? labelMatchStatement;
 
-  final List<Wafv2WebAclRuleManagedRuleGroupStatement>?
-  managedRuleGroupStatement;
+  final Wafv2WebAclRuleManagedRuleGroupStatement? managedRuleGroupStatement;
 
-  final List<Wafv2WebAclRuleNotStatement>? notStatement;
+  final Wafv2WebAclRuleNotStatement? notStatement;
 
-  final List<Wafv2WebAclRuleOrStatement>? orStatement;
+  final Wafv2WebAclRuleOrStatement? orStatement;
 
-  final List<Wafv2WebAclRuleRateBasedStatement>? rateBasedStatement;
+  final Wafv2WebAclRuleRateBasedStatement? rateBasedStatement;
 
-  final List<Wafv2WebAclRuleRegexMatchStatement>? regexMatchStatement;
+  final Wafv2WebAclRuleRegexMatchStatement? regexMatchStatement;
 
-  final List<Wafv2WebAclRuleRegexPatternSetReferenceStatement>?
+  final Wafv2WebAclRuleRegexPatternSetReferenceStatement?
   regexPatternSetReferenceStatement;
 
-  final List<Wafv2WebAclRuleStatementRuleGroupReferenceStatement>?
+  final Wafv2WebAclRuleStatementRuleGroupReferenceStatement?
   ruleGroupReferenceStatement;
 
-  final List<Wafv2WebAclRuleSizeConstraintStatement>? sizeConstraintStatement;
+  final Wafv2WebAclRuleSizeConstraintStatement? sizeConstraintStatement;
 
-  final List<Wafv2WebAclRuleSqliMatchStatement>? sqliMatchStatement;
+  final Wafv2WebAclRuleSqliMatchStatement? sqliMatchStatement;
 
-  final List<Wafv2WebAclRuleXssMatchStatement>? xssMatchStatement;
+  final Wafv2WebAclRuleXssMatchStatement? xssMatchStatement;
 
   @internal
   Map<String, Object?> encode() => {
-    if (andStatement != null)
-      'and_statement': [for (final e in andStatement!) e.encode()],
+    if (andStatement != null) 'and_statement': [andStatement!.encode()],
     if (asnMatchStatement != null)
-      'asn_match_statement': [for (final e in asnMatchStatement!) e.encode()],
+      'asn_match_statement': [asnMatchStatement!.encode()],
     if (byteMatchStatement != null)
-      'byte_match_statement': [for (final e in byteMatchStatement!) e.encode()],
+      'byte_match_statement': [byteMatchStatement!.encode()],
     if (geoMatchStatement != null)
-      'geo_match_statement': [for (final e in geoMatchStatement!) e.encode()],
+      'geo_match_statement': [geoMatchStatement!.encode()],
     if (ipSetReferenceStatement != null)
-      'ip_set_reference_statement': [
-        for (final e in ipSetReferenceStatement!) e.encode(),
-      ],
+      'ip_set_reference_statement': [ipSetReferenceStatement!.encode()],
     if (labelMatchStatement != null)
-      'label_match_statement': [
-        for (final e in labelMatchStatement!) e.encode(),
-      ],
+      'label_match_statement': [labelMatchStatement!.encode()],
     if (managedRuleGroupStatement != null)
-      'managed_rule_group_statement': [
-        for (final e in managedRuleGroupStatement!) e.encode(),
-      ],
-    if (notStatement != null)
-      'not_statement': [for (final e in notStatement!) e.encode()],
-    if (orStatement != null)
-      'or_statement': [for (final e in orStatement!) e.encode()],
+      'managed_rule_group_statement': [managedRuleGroupStatement!.encode()],
+    if (notStatement != null) 'not_statement': [notStatement!.encode()],
+    if (orStatement != null) 'or_statement': [orStatement!.encode()],
     if (rateBasedStatement != null)
-      'rate_based_statement': [for (final e in rateBasedStatement!) e.encode()],
+      'rate_based_statement': [rateBasedStatement!.encode()],
     if (regexMatchStatement != null)
-      'regex_match_statement': [
-        for (final e in regexMatchStatement!) e.encode(),
-      ],
+      'regex_match_statement': [regexMatchStatement!.encode()],
     if (regexPatternSetReferenceStatement != null)
       'regex_pattern_set_reference_statement': [
-        for (final e in regexPatternSetReferenceStatement!) e.encode(),
+        regexPatternSetReferenceStatement!.encode(),
       ],
     if (ruleGroupReferenceStatement != null)
-      'rule_group_reference_statement': [
-        for (final e in ruleGroupReferenceStatement!) e.encode(),
-      ],
+      'rule_group_reference_statement': [ruleGroupReferenceStatement!.encode()],
     if (sizeConstraintStatement != null)
-      'size_constraint_statement': [
-        for (final e in sizeConstraintStatement!) e.encode(),
-      ],
+      'size_constraint_statement': [sizeConstraintStatement!.encode()],
     if (sqliMatchStatement != null)
-      'sqli_match_statement': [for (final e in sqliMatchStatement!) e.encode()],
+      'sqli_match_statement': [sqliMatchStatement!.encode()],
     if (xssMatchStatement != null)
-      'xss_match_statement': [for (final e in xssMatchStatement!) e.encode()],
+      'xss_match_statement': [xssMatchStatement!.encode()],
   };
 }
 
@@ -404,14 +379,13 @@ final class Wafv2WebAclRuleStatement {
 /// `aws_wafv2_web_acl_rule` (derived from provider schema).
 @immutable
 final class Wafv2WebAclRuleAndStatement {
-  const Wafv2WebAclRuleAndStatement({this.statement});
+  const Wafv2WebAclRuleAndStatement({required this.statement});
 
-  final List<Wafv2WebAclRuleAndStatementStatement>? statement;
+  final List<Wafv2WebAclRuleAndStatementStatement> statement;
 
   @internal
   Map<String, Object?> encode() => {
-    if (statement != null)
-      'statement': [for (final e in statement!) e.encode()],
+    'statement': [for (final e in statement) e.encode()],
   };
 }
 
@@ -434,67 +408,57 @@ final class Wafv2WebAclRuleAndStatementStatement {
     this.xssMatchStatement,
   });
 
-  final List<Wafv2WebAclRuleAsnMatchStatement>? asnMatchStatement;
+  final Wafv2WebAclRuleAsnMatchStatement? asnMatchStatement;
 
-  final List<Wafv2WebAclRuleByteMatchStatement>? byteMatchStatement;
+  final Wafv2WebAclRuleByteMatchStatement? byteMatchStatement;
 
-  final List<Wafv2WebAclRuleGeoMatchStatement>? geoMatchStatement;
+  final Wafv2WebAclRuleGeoMatchStatement? geoMatchStatement;
 
-  final List<Wafv2WebAclRuleIpSetReferenceStatement>? ipSetReferenceStatement;
+  final Wafv2WebAclRuleIpSetReferenceStatement? ipSetReferenceStatement;
 
-  final List<Wafv2WebAclRuleLabelMatchStatement>? labelMatchStatement;
+  final Wafv2WebAclRuleLabelMatchStatement? labelMatchStatement;
 
-  final List<Wafv2WebAclRuleStatementNotStatement>? notStatement;
+  final Wafv2WebAclRuleStatementNotStatement? notStatement;
 
-  final List<Wafv2WebAclRuleStatementOrStatement>? orStatement;
+  final Wafv2WebAclRuleStatementOrStatement? orStatement;
 
-  final List<Wafv2WebAclRuleRegexMatchStatement>? regexMatchStatement;
+  final Wafv2WebAclRuleRegexMatchStatement? regexMatchStatement;
 
-  final List<Wafv2WebAclRuleRegexPatternSetReferenceStatement>?
+  final Wafv2WebAclRuleRegexPatternSetReferenceStatement?
   regexPatternSetReferenceStatement;
 
-  final List<Wafv2WebAclRuleSizeConstraintStatement>? sizeConstraintStatement;
+  final Wafv2WebAclRuleSizeConstraintStatement? sizeConstraintStatement;
 
-  final List<Wafv2WebAclRuleSqliMatchStatement>? sqliMatchStatement;
+  final Wafv2WebAclRuleSqliMatchStatement? sqliMatchStatement;
 
-  final List<Wafv2WebAclRuleXssMatchStatement>? xssMatchStatement;
+  final Wafv2WebAclRuleXssMatchStatement? xssMatchStatement;
 
   @internal
   Map<String, Object?> encode() => {
     if (asnMatchStatement != null)
-      'asn_match_statement': [for (final e in asnMatchStatement!) e.encode()],
+      'asn_match_statement': [asnMatchStatement!.encode()],
     if (byteMatchStatement != null)
-      'byte_match_statement': [for (final e in byteMatchStatement!) e.encode()],
+      'byte_match_statement': [byteMatchStatement!.encode()],
     if (geoMatchStatement != null)
-      'geo_match_statement': [for (final e in geoMatchStatement!) e.encode()],
+      'geo_match_statement': [geoMatchStatement!.encode()],
     if (ipSetReferenceStatement != null)
-      'ip_set_reference_statement': [
-        for (final e in ipSetReferenceStatement!) e.encode(),
-      ],
+      'ip_set_reference_statement': [ipSetReferenceStatement!.encode()],
     if (labelMatchStatement != null)
-      'label_match_statement': [
-        for (final e in labelMatchStatement!) e.encode(),
-      ],
-    if (notStatement != null)
-      'not_statement': [for (final e in notStatement!) e.encode()],
-    if (orStatement != null)
-      'or_statement': [for (final e in orStatement!) e.encode()],
+      'label_match_statement': [labelMatchStatement!.encode()],
+    if (notStatement != null) 'not_statement': [notStatement!.encode()],
+    if (orStatement != null) 'or_statement': [orStatement!.encode()],
     if (regexMatchStatement != null)
-      'regex_match_statement': [
-        for (final e in regexMatchStatement!) e.encode(),
-      ],
+      'regex_match_statement': [regexMatchStatement!.encode()],
     if (regexPatternSetReferenceStatement != null)
       'regex_pattern_set_reference_statement': [
-        for (final e in regexPatternSetReferenceStatement!) e.encode(),
+        regexPatternSetReferenceStatement!.encode(),
       ],
     if (sizeConstraintStatement != null)
-      'size_constraint_statement': [
-        for (final e in sizeConstraintStatement!) e.encode(),
-      ],
+      'size_constraint_statement': [sizeConstraintStatement!.encode()],
     if (sqliMatchStatement != null)
-      'sqli_match_statement': [for (final e in sqliMatchStatement!) e.encode()],
+      'sqli_match_statement': [sqliMatchStatement!.encode()],
     if (xssMatchStatement != null)
-      'xss_match_statement': [for (final e in xssMatchStatement!) e.encode()],
+      'xss_match_statement': [xssMatchStatement!.encode()],
   };
 }
 
@@ -510,13 +474,13 @@ final class Wafv2WebAclRuleAsnMatchStatement {
 
   final TfArg<List<num>> asnList;
 
-  final List<Wafv2WebAclRuleForwardedIpConfig>? forwardedIpConfig;
+  final Wafv2WebAclRuleForwardedIpConfig? forwardedIpConfig;
 
   @internal
   Map<String, Object?> encode() => {
     'asn_list': asnList.toTfJson(),
     if (forwardedIpConfig != null)
-      'forwarded_ip_config': [for (final e in forwardedIpConfig!) e.encode()],
+      'forwarded_ip_config': [forwardedIpConfig!.encode()],
   };
 }
 
@@ -557,7 +521,7 @@ final class Wafv2WebAclRuleByteMatchStatement {
 
   final TfArg<String> searchString;
 
-  final List<Wafv2WebAclRuleFieldToMatch>? fieldToMatch;
+  final Wafv2WebAclRuleFieldToMatch? fieldToMatch;
 
   final List<Wafv2WebAclRuleTextTransformation>? textTransformation;
 
@@ -565,8 +529,7 @@ final class Wafv2WebAclRuleByteMatchStatement {
   Map<String, Object?> encode() => {
     'positional_constraint': positionalConstraint.toTfJson(),
     'search_string': searchString.toTfJson(),
-    if (fieldToMatch != null)
-      'field_to_match': [for (final e in fieldToMatch!) e.encode()],
+    if (fieldToMatch != null) 'field_to_match': [fieldToMatch!.encode()],
     if (textTransformation != null)
       'text_transformation': [for (final e in textTransformation!) e.encode()],
   };
@@ -594,60 +557,53 @@ final class Wafv2WebAclRuleFieldToMatch {
     this.uriPath,
   });
 
-  final List<Wafv2WebAclRuleCount>? allQueryArguments;
+  final Wafv2WebAclRuleCount? allQueryArguments;
 
-  final List<Wafv2WebAclRuleBody>? body;
+  final Wafv2WebAclRuleBody? body;
 
-  final List<Wafv2WebAclRuleCookies>? cookies;
+  final Wafv2WebAclRuleCookies? cookies;
 
   final List<Wafv2WebAclRuleHeaderOrder>? headerOrder;
 
   final List<Wafv2WebAclRuleHeaders>? headers;
 
-  final List<Wafv2WebAclRuleJa3Fingerprint>? ja3Fingerprint;
+  final Wafv2WebAclRuleJa3Fingerprint? ja3Fingerprint;
 
-  final List<Wafv2WebAclRuleJa3Fingerprint>? ja4Fingerprint;
+  final Wafv2WebAclRuleJa3Fingerprint? ja4Fingerprint;
 
-  final List<Wafv2WebAclRuleJsonBody>? jsonBody;
+  final Wafv2WebAclRuleJsonBody? jsonBody;
 
-  final List<Wafv2WebAclRuleCount>? method;
+  final Wafv2WebAclRuleCount? method;
 
-  final List<Wafv2WebAclRuleCount>? queryString;
+  final Wafv2WebAclRuleCount? queryString;
 
-  final List<Wafv2WebAclRuleNamed>? singleHeader;
+  final Wafv2WebAclRuleNamed? singleHeader;
 
-  final List<Wafv2WebAclRuleNamed>? singleQueryArgument;
+  final Wafv2WebAclRuleNamed? singleQueryArgument;
 
-  final List<Wafv2WebAclRuleUriFragment>? uriFragment;
+  final Wafv2WebAclRuleUriFragment? uriFragment;
 
-  final List<Wafv2WebAclRuleCount>? uriPath;
+  final Wafv2WebAclRuleCount? uriPath;
 
   @internal
   Map<String, Object?> encode() => {
     if (allQueryArguments != null)
-      'all_query_arguments': [for (final e in allQueryArguments!) e.encode()],
-    if (body != null) 'body': [for (final e in body!) e.encode()],
-    if (cookies != null) 'cookies': [for (final e in cookies!) e.encode()],
+      'all_query_arguments': [allQueryArguments!.encode()],
+    if (body != null) 'body': [body!.encode()],
+    if (cookies != null) 'cookies': [cookies!.encode()],
     if (headerOrder != null)
       'header_order': [for (final e in headerOrder!) e.encode()],
     if (headers != null) 'headers': [for (final e in headers!) e.encode()],
-    if (ja3Fingerprint != null)
-      'ja3_fingerprint': [for (final e in ja3Fingerprint!) e.encode()],
-    if (ja4Fingerprint != null)
-      'ja4_fingerprint': [for (final e in ja4Fingerprint!) e.encode()],
-    if (jsonBody != null) 'json_body': [for (final e in jsonBody!) e.encode()],
-    if (method != null) 'method': [for (final e in method!) e.encode()],
-    if (queryString != null)
-      'query_string': [for (final e in queryString!) e.encode()],
-    if (singleHeader != null)
-      'single_header': [for (final e in singleHeader!) e.encode()],
+    if (ja3Fingerprint != null) 'ja3_fingerprint': [ja3Fingerprint!.encode()],
+    if (ja4Fingerprint != null) 'ja4_fingerprint': [ja4Fingerprint!.encode()],
+    if (jsonBody != null) 'json_body': [jsonBody!.encode()],
+    if (method != null) 'method': [method!.encode()],
+    if (queryString != null) 'query_string': [queryString!.encode()],
+    if (singleHeader != null) 'single_header': [singleHeader!.encode()],
     if (singleQueryArgument != null)
-      'single_query_argument': [
-        for (final e in singleQueryArgument!) e.encode(),
-      ],
-    if (uriFragment != null)
-      'uri_fragment': [for (final e in uriFragment!) e.encode()],
-    if (uriPath != null) 'uri_path': [for (final e in uriPath!) e.encode()],
+      'single_query_argument': [singleQueryArgument!.encode()],
+    if (uriFragment != null) 'uri_fragment': [uriFragment!.encode()],
+    if (uriPath != null) 'uri_path': [uriPath!.encode()],
   };
 }
 
@@ -707,13 +663,13 @@ final class Wafv2WebAclRuleCookiesMatchPattern {
 
   final TfArg<List<String>>? includedCookies;
 
-  final List<Wafv2WebAclRuleCount>? all;
+  final Wafv2WebAclRuleCount? all;
 
   @internal
   Map<String, Object?> encode() => {
     'excluded_cookies': ?excludedCookies?.toTfJson(),
     'included_cookies': ?includedCookies?.toTfJson(),
-    if (all != null) 'all': [for (final e in all!) e.encode()],
+    if (all != null) 'all': [all!.encode()],
   };
 }
 
@@ -747,14 +703,13 @@ final class Wafv2WebAclRuleHeaders {
 
   final TfArg<String> oversizeHandling;
 
-  final List<Wafv2WebAclRuleHeadersMatchPattern>? matchPattern;
+  final Wafv2WebAclRuleHeadersMatchPattern? matchPattern;
 
   @internal
   Map<String, Object?> encode() => {
     'match_scope': matchScope.toTfJson(),
     'oversize_handling': oversizeHandling.toTfJson(),
-    if (matchPattern != null)
-      'match_pattern': [for (final e in matchPattern!) e.encode()],
+    if (matchPattern != null) 'match_pattern': [matchPattern!.encode()],
   };
 }
 
@@ -773,13 +728,13 @@ final class Wafv2WebAclRuleHeadersMatchPattern {
 
   final TfArg<List<String>>? includedHeaders;
 
-  final List<Wafv2WebAclRuleCount>? all;
+  final Wafv2WebAclRuleCount? all;
 
   @internal
   Map<String, Object?> encode() => {
     'excluded_headers': ?excludedHeaders?.toTfJson(),
     'included_headers': ?includedHeaders?.toTfJson(),
-    if (all != null) 'all': [for (final e in all!) e.encode()],
+    if (all != null) 'all': [all!.encode()],
   };
 }
 
@@ -816,15 +771,14 @@ final class Wafv2WebAclRuleJsonBody {
 
   final TfArg<String>? oversizeHandling;
 
-  final List<Wafv2WebAclRuleJsonBodyMatchPattern>? matchPattern;
+  final Wafv2WebAclRuleJsonBodyMatchPattern? matchPattern;
 
   @internal
   Map<String, Object?> encode() => {
     'invalid_fallback_behavior': ?invalidFallbackBehavior?.toTfJson(),
     'match_scope': matchScope.toTfJson(),
     'oversize_handling': ?oversizeHandling?.toTfJson(),
-    if (matchPattern != null)
-      'match_pattern': [for (final e in matchPattern!) e.encode()],
+    if (matchPattern != null) 'match_pattern': [matchPattern!.encode()],
   };
 }
 
@@ -837,12 +791,12 @@ final class Wafv2WebAclRuleJsonBodyMatchPattern {
 
   final TfArg<List<String>>? includedPaths;
 
-  final List<Wafv2WebAclRuleCount>? all;
+  final Wafv2WebAclRuleCount? all;
 
   @internal
   Map<String, Object?> encode() => {
     'included_paths': ?includedPaths?.toTfJson(),
-    if (all != null) 'all': [for (final e in all!) e.encode()],
+    if (all != null) 'all': [all!.encode()],
   };
 }
 
@@ -894,13 +848,13 @@ final class Wafv2WebAclRuleGeoMatchStatement {
 
   final TfArg<List<String>> countryCodes;
 
-  final List<Wafv2WebAclRuleForwardedIpConfig>? forwardedIpConfig;
+  final Wafv2WebAclRuleForwardedIpConfig? forwardedIpConfig;
 
   @internal
   Map<String, Object?> encode() => {
     'country_codes': countryCodes.toTfJson(),
     if (forwardedIpConfig != null)
-      'forwarded_ip_config': [for (final e in forwardedIpConfig!) e.encode()],
+      'forwarded_ip_config': [forwardedIpConfig!.encode()],
   };
 }
 
@@ -916,15 +870,13 @@ final class Wafv2WebAclRuleIpSetReferenceStatement {
 
   final RefTo<AwsWafv2IpSet> arn;
 
-  final List<Wafv2WebAclRuleIpSetForwardedIpConfig>? ipSetForwardedIpConfig;
+  final Wafv2WebAclRuleIpSetForwardedIpConfig? ipSetForwardedIpConfig;
 
   @internal
   Map<String, Object?> encode() => {
     'arn': arn.encodeAs('arn').toTfJson(),
     if (ipSetForwardedIpConfig != null)
-      'ip_set_forwarded_ip_config': [
-        for (final e in ipSetForwardedIpConfig!) e.encode(),
-      ],
+      'ip_set_forwarded_ip_config': [ipSetForwardedIpConfig!.encode()],
   };
 }
 
@@ -993,14 +945,13 @@ extension type const Wafv2WebAclRuleScope._(TfArg<String> _)
 /// Shared by every block of this shape in the resource.
 @immutable
 final class Wafv2WebAclRuleStatementNotStatement {
-  const Wafv2WebAclRuleStatementNotStatement({this.statement});
+  const Wafv2WebAclRuleStatementNotStatement({required this.statement});
 
-  final List<Wafv2WebAclRuleNotStatementStatement>? statement;
+  final Wafv2WebAclRuleNotStatementStatement statement;
 
   @internal
   Map<String, Object?> encode() => {
-    if (statement != null)
-      'statement': [for (final e in statement!) e.encode()],
+    'statement': [statement.encode()],
   };
 }
 
@@ -1025,71 +976,60 @@ final class Wafv2WebAclRuleNotStatementStatement {
     this.xssMatchStatement,
   });
 
-  final List<Wafv2WebAclRuleStatementAndStatement>? andStatement;
+  final Wafv2WebAclRuleStatementAndStatement? andStatement;
 
-  final List<Wafv2WebAclRuleAsnMatchStatement>? asnMatchStatement;
+  final Wafv2WebAclRuleAsnMatchStatement? asnMatchStatement;
 
-  final List<Wafv2WebAclRuleByteMatchStatement>? byteMatchStatement;
+  final Wafv2WebAclRuleByteMatchStatement? byteMatchStatement;
 
-  final List<Wafv2WebAclRuleGeoMatchStatement>? geoMatchStatement;
+  final Wafv2WebAclRuleGeoMatchStatement? geoMatchStatement;
 
-  final List<Wafv2WebAclRuleIpSetReferenceStatement>? ipSetReferenceStatement;
+  final Wafv2WebAclRuleIpSetReferenceStatement? ipSetReferenceStatement;
 
-  final List<Wafv2WebAclRuleLabelMatchStatement>? labelMatchStatement;
+  final Wafv2WebAclRuleLabelMatchStatement? labelMatchStatement;
 
-  final List<Wafv2WebAclRuleStatementAndStatement>? notStatement;
+  final Wafv2WebAclRuleNotStatementNotStatement? notStatement;
 
-  final List<Wafv2WebAclRuleStatementAndStatement>? orStatement;
+  final Wafv2WebAclRuleStatementAndStatement? orStatement;
 
-  final List<Wafv2WebAclRuleRegexMatchStatement>? regexMatchStatement;
+  final Wafv2WebAclRuleRegexMatchStatement? regexMatchStatement;
 
-  final List<Wafv2WebAclRuleRegexPatternSetReferenceStatement>?
+  final Wafv2WebAclRuleRegexPatternSetReferenceStatement?
   regexPatternSetReferenceStatement;
 
-  final List<Wafv2WebAclRuleSizeConstraintStatement>? sizeConstraintStatement;
+  final Wafv2WebAclRuleSizeConstraintStatement? sizeConstraintStatement;
 
-  final List<Wafv2WebAclRuleSqliMatchStatement>? sqliMatchStatement;
+  final Wafv2WebAclRuleSqliMatchStatement? sqliMatchStatement;
 
-  final List<Wafv2WebAclRuleXssMatchStatement>? xssMatchStatement;
+  final Wafv2WebAclRuleXssMatchStatement? xssMatchStatement;
 
   @internal
   Map<String, Object?> encode() => {
-    if (andStatement != null)
-      'and_statement': [for (final e in andStatement!) e.encode()],
+    if (andStatement != null) 'and_statement': [andStatement!.encode()],
     if (asnMatchStatement != null)
-      'asn_match_statement': [for (final e in asnMatchStatement!) e.encode()],
+      'asn_match_statement': [asnMatchStatement!.encode()],
     if (byteMatchStatement != null)
-      'byte_match_statement': [for (final e in byteMatchStatement!) e.encode()],
+      'byte_match_statement': [byteMatchStatement!.encode()],
     if (geoMatchStatement != null)
-      'geo_match_statement': [for (final e in geoMatchStatement!) e.encode()],
+      'geo_match_statement': [geoMatchStatement!.encode()],
     if (ipSetReferenceStatement != null)
-      'ip_set_reference_statement': [
-        for (final e in ipSetReferenceStatement!) e.encode(),
-      ],
+      'ip_set_reference_statement': [ipSetReferenceStatement!.encode()],
     if (labelMatchStatement != null)
-      'label_match_statement': [
-        for (final e in labelMatchStatement!) e.encode(),
-      ],
-    if (notStatement != null)
-      'not_statement': [for (final e in notStatement!) e.encode()],
-    if (orStatement != null)
-      'or_statement': [for (final e in orStatement!) e.encode()],
+      'label_match_statement': [labelMatchStatement!.encode()],
+    if (notStatement != null) 'not_statement': [notStatement!.encode()],
+    if (orStatement != null) 'or_statement': [orStatement!.encode()],
     if (regexMatchStatement != null)
-      'regex_match_statement': [
-        for (final e in regexMatchStatement!) e.encode(),
-      ],
+      'regex_match_statement': [regexMatchStatement!.encode()],
     if (regexPatternSetReferenceStatement != null)
       'regex_pattern_set_reference_statement': [
-        for (final e in regexPatternSetReferenceStatement!) e.encode(),
+        regexPatternSetReferenceStatement!.encode(),
       ],
     if (sizeConstraintStatement != null)
-      'size_constraint_statement': [
-        for (final e in sizeConstraintStatement!) e.encode(),
-      ],
+      'size_constraint_statement': [sizeConstraintStatement!.encode()],
     if (sqliMatchStatement != null)
-      'sqli_match_statement': [for (final e in sqliMatchStatement!) e.encode()],
+      'sqli_match_statement': [sqliMatchStatement!.encode()],
     if (xssMatchStatement != null)
-      'xss_match_statement': [for (final e in xssMatchStatement!) e.encode()],
+      'xss_match_statement': [xssMatchStatement!.encode()],
   };
 }
 
@@ -1098,14 +1038,13 @@ final class Wafv2WebAclRuleNotStatementStatement {
 /// Shared by every block of this shape in the resource.
 @immutable
 final class Wafv2WebAclRuleStatementAndStatement {
-  const Wafv2WebAclRuleStatementAndStatement({this.statement});
+  const Wafv2WebAclRuleStatementAndStatement({required this.statement});
 
-  final List<Wafv2WebAclRuleStatementAndStatementStatement>? statement;
+  final List<Wafv2WebAclRuleStatementAndStatementStatement> statement;
 
   @internal
   Map<String, Object?> encode() => {
-    if (statement != null)
-      'statement': [for (final e in statement!) e.encode()],
+    'statement': [for (final e in statement) e.encode()],
   };
 }
 
@@ -1127,59 +1066,51 @@ final class Wafv2WebAclRuleStatementAndStatementStatement {
     this.xssMatchStatement,
   });
 
-  final List<Wafv2WebAclRuleAsnMatchStatement>? asnMatchStatement;
+  final Wafv2WebAclRuleAsnMatchStatement? asnMatchStatement;
 
-  final List<Wafv2WebAclRuleByteMatchStatement>? byteMatchStatement;
+  final Wafv2WebAclRuleByteMatchStatement? byteMatchStatement;
 
-  final List<Wafv2WebAclRuleGeoMatchStatement>? geoMatchStatement;
+  final Wafv2WebAclRuleGeoMatchStatement? geoMatchStatement;
 
-  final List<Wafv2WebAclRuleIpSetReferenceStatement>? ipSetReferenceStatement;
+  final Wafv2WebAclRuleIpSetReferenceStatement? ipSetReferenceStatement;
 
-  final List<Wafv2WebAclRuleLabelMatchStatement>? labelMatchStatement;
+  final Wafv2WebAclRuleLabelMatchStatement? labelMatchStatement;
 
-  final List<Wafv2WebAclRuleRegexMatchStatement>? regexMatchStatement;
+  final Wafv2WebAclRuleRegexMatchStatement? regexMatchStatement;
 
-  final List<Wafv2WebAclRuleRegexPatternSetReferenceStatement>?
+  final Wafv2WebAclRuleRegexPatternSetReferenceStatement?
   regexPatternSetReferenceStatement;
 
-  final List<Wafv2WebAclRuleSizeConstraintStatement>? sizeConstraintStatement;
+  final Wafv2WebAclRuleSizeConstraintStatement? sizeConstraintStatement;
 
-  final List<Wafv2WebAclRuleSqliMatchStatement>? sqliMatchStatement;
+  final Wafv2WebAclRuleSqliMatchStatement? sqliMatchStatement;
 
-  final List<Wafv2WebAclRuleXssMatchStatement>? xssMatchStatement;
+  final Wafv2WebAclRuleXssMatchStatement? xssMatchStatement;
 
   @internal
   Map<String, Object?> encode() => {
     if (asnMatchStatement != null)
-      'asn_match_statement': [for (final e in asnMatchStatement!) e.encode()],
+      'asn_match_statement': [asnMatchStatement!.encode()],
     if (byteMatchStatement != null)
-      'byte_match_statement': [for (final e in byteMatchStatement!) e.encode()],
+      'byte_match_statement': [byteMatchStatement!.encode()],
     if (geoMatchStatement != null)
-      'geo_match_statement': [for (final e in geoMatchStatement!) e.encode()],
+      'geo_match_statement': [geoMatchStatement!.encode()],
     if (ipSetReferenceStatement != null)
-      'ip_set_reference_statement': [
-        for (final e in ipSetReferenceStatement!) e.encode(),
-      ],
+      'ip_set_reference_statement': [ipSetReferenceStatement!.encode()],
     if (labelMatchStatement != null)
-      'label_match_statement': [
-        for (final e in labelMatchStatement!) e.encode(),
-      ],
+      'label_match_statement': [labelMatchStatement!.encode()],
     if (regexMatchStatement != null)
-      'regex_match_statement': [
-        for (final e in regexMatchStatement!) e.encode(),
-      ],
+      'regex_match_statement': [regexMatchStatement!.encode()],
     if (regexPatternSetReferenceStatement != null)
       'regex_pattern_set_reference_statement': [
-        for (final e in regexPatternSetReferenceStatement!) e.encode(),
+        regexPatternSetReferenceStatement!.encode(),
       ],
     if (sizeConstraintStatement != null)
-      'size_constraint_statement': [
-        for (final e in sizeConstraintStatement!) e.encode(),
-      ],
+      'size_constraint_statement': [sizeConstraintStatement!.encode()],
     if (sqliMatchStatement != null)
-      'sqli_match_statement': [for (final e in sqliMatchStatement!) e.encode()],
+      'sqli_match_statement': [sqliMatchStatement!.encode()],
     if (xssMatchStatement != null)
-      'xss_match_statement': [for (final e in xssMatchStatement!) e.encode()],
+      'xss_match_statement': [xssMatchStatement!.encode()],
   };
 }
 
@@ -1196,15 +1127,14 @@ final class Wafv2WebAclRuleRegexMatchStatement {
 
   final TfArg<String> regexString;
 
-  final List<Wafv2WebAclRuleFieldToMatch>? fieldToMatch;
+  final Wafv2WebAclRuleFieldToMatch? fieldToMatch;
 
   final List<Wafv2WebAclRuleTextTransformation>? textTransformation;
 
   @internal
   Map<String, Object?> encode() => {
     'regex_string': regexString.toTfJson(),
-    if (fieldToMatch != null)
-      'field_to_match': [for (final e in fieldToMatch!) e.encode()],
+    if (fieldToMatch != null) 'field_to_match': [fieldToMatch!.encode()],
     if (textTransformation != null)
       'text_transformation': [for (final e in textTransformation!) e.encode()],
   };
@@ -1223,15 +1153,14 @@ final class Wafv2WebAclRuleRegexPatternSetReferenceStatement {
 
   final RefTo<AwsWafv2RegexPatternSet> arn;
 
-  final List<Wafv2WebAclRuleFieldToMatch>? fieldToMatch;
+  final Wafv2WebAclRuleFieldToMatch? fieldToMatch;
 
   final List<Wafv2WebAclRuleTextTransformation>? textTransformation;
 
   @internal
   Map<String, Object?> encode() => {
     'arn': arn.encodeAs('arn').toTfJson(),
-    if (fieldToMatch != null)
-      'field_to_match': [for (final e in fieldToMatch!) e.encode()],
+    if (fieldToMatch != null) 'field_to_match': [fieldToMatch!.encode()],
     if (textTransformation != null)
       'text_transformation': [for (final e in textTransformation!) e.encode()],
   };
@@ -1253,7 +1182,7 @@ final class Wafv2WebAclRuleSizeConstraintStatement {
 
   final TfArg<num> size;
 
-  final List<Wafv2WebAclRuleFieldToMatch>? fieldToMatch;
+  final Wafv2WebAclRuleFieldToMatch? fieldToMatch;
 
   final List<Wafv2WebAclRuleTextTransformation>? textTransformation;
 
@@ -1261,8 +1190,7 @@ final class Wafv2WebAclRuleSizeConstraintStatement {
   Map<String, Object?> encode() => {
     'comparison_operator': comparisonOperator.toTfJson(),
     'size': size.toTfJson(),
-    if (fieldToMatch != null)
-      'field_to_match': [for (final e in fieldToMatch!) e.encode()],
+    if (fieldToMatch != null) 'field_to_match': [fieldToMatch!.encode()],
     if (textTransformation != null)
       'text_transformation': [for (final e in textTransformation!) e.encode()],
   };
@@ -1281,15 +1209,14 @@ final class Wafv2WebAclRuleSqliMatchStatement {
 
   final Wafv2WebAclRuleSensitivityLevel? sensitivityLevel;
 
-  final List<Wafv2WebAclRuleFieldToMatch>? fieldToMatch;
+  final Wafv2WebAclRuleFieldToMatch? fieldToMatch;
 
   final List<Wafv2WebAclRuleTextTransformation>? textTransformation;
 
   @internal
   Map<String, Object?> encode() => {
     'sensitivity_level': ?sensitivityLevel?.toTfJson(),
-    if (fieldToMatch != null)
-      'field_to_match': [for (final e in fieldToMatch!) e.encode()],
+    if (fieldToMatch != null) 'field_to_match': [fieldToMatch!.encode()],
     if (textTransformation != null)
       'text_transformation': [for (final e in textTransformation!) e.encode()],
   };
@@ -1320,16 +1247,30 @@ final class Wafv2WebAclRuleXssMatchStatement {
     this.textTransformation,
   });
 
-  final List<Wafv2WebAclRuleFieldToMatch>? fieldToMatch;
+  final Wafv2WebAclRuleFieldToMatch? fieldToMatch;
 
   final List<Wafv2WebAclRuleTextTransformation>? textTransformation;
 
   @internal
   Map<String, Object?> encode() => {
-    if (fieldToMatch != null)
-      'field_to_match': [for (final e in fieldToMatch!) e.encode()],
+    if (fieldToMatch != null) 'field_to_match': [fieldToMatch!.encode()],
     if (textTransformation != null)
       'text_transformation': [for (final e in textTransformation!) e.encode()],
+  };
+}
+
+/// Typed helper for the `statement.and_statement.statement.not_statement.statement.not_statement` block of
+/// `aws_wafv2_web_acl_rule` (derived from provider schema).
+/// Shared by every block of this shape in the resource.
+@immutable
+final class Wafv2WebAclRuleNotStatementNotStatement {
+  const Wafv2WebAclRuleNotStatementNotStatement({required this.statement});
+
+  final Wafv2WebAclRuleStatementAndStatementStatement statement;
+
+  @internal
+  Map<String, Object?> encode() => {
+    'statement': [statement.encode()],
   };
 }
 
@@ -1338,14 +1279,13 @@ final class Wafv2WebAclRuleXssMatchStatement {
 /// Shared by every block of this shape in the resource.
 @immutable
 final class Wafv2WebAclRuleStatementOrStatement {
-  const Wafv2WebAclRuleStatementOrStatement({this.statement});
+  const Wafv2WebAclRuleStatementOrStatement({required this.statement});
 
-  final List<Wafv2WebAclRuleStatementStatement>? statement;
+  final List<Wafv2WebAclRuleStatementStatement> statement;
 
   @internal
   Map<String, Object?> encode() => {
-    if (statement != null)
-      'statement': [for (final e in statement!) e.encode()],
+    'statement': [for (final e in statement) e.encode()],
   };
 }
 
@@ -1369,67 +1309,57 @@ final class Wafv2WebAclRuleStatementStatement {
     this.xssMatchStatement,
   });
 
-  final List<Wafv2WebAclRuleStatementAndStatement>? andStatement;
+  final Wafv2WebAclRuleStatementAndStatement? andStatement;
 
-  final List<Wafv2WebAclRuleAsnMatchStatement>? asnMatchStatement;
+  final Wafv2WebAclRuleAsnMatchStatement? asnMatchStatement;
 
-  final List<Wafv2WebAclRuleByteMatchStatement>? byteMatchStatement;
+  final Wafv2WebAclRuleByteMatchStatement? byteMatchStatement;
 
-  final List<Wafv2WebAclRuleGeoMatchStatement>? geoMatchStatement;
+  final Wafv2WebAclRuleGeoMatchStatement? geoMatchStatement;
 
-  final List<Wafv2WebAclRuleIpSetReferenceStatement>? ipSetReferenceStatement;
+  final Wafv2WebAclRuleIpSetReferenceStatement? ipSetReferenceStatement;
 
-  final List<Wafv2WebAclRuleLabelMatchStatement>? labelMatchStatement;
+  final Wafv2WebAclRuleLabelMatchStatement? labelMatchStatement;
 
-  final List<Wafv2WebAclRuleStatementAndStatement>? notStatement;
+  final Wafv2WebAclRuleNotStatementNotStatement? notStatement;
 
-  final List<Wafv2WebAclRuleRegexMatchStatement>? regexMatchStatement;
+  final Wafv2WebAclRuleRegexMatchStatement? regexMatchStatement;
 
-  final List<Wafv2WebAclRuleRegexPatternSetReferenceStatement>?
+  final Wafv2WebAclRuleRegexPatternSetReferenceStatement?
   regexPatternSetReferenceStatement;
 
-  final List<Wafv2WebAclRuleSizeConstraintStatement>? sizeConstraintStatement;
+  final Wafv2WebAclRuleSizeConstraintStatement? sizeConstraintStatement;
 
-  final List<Wafv2WebAclRuleSqliMatchStatement>? sqliMatchStatement;
+  final Wafv2WebAclRuleSqliMatchStatement? sqliMatchStatement;
 
-  final List<Wafv2WebAclRuleXssMatchStatement>? xssMatchStatement;
+  final Wafv2WebAclRuleXssMatchStatement? xssMatchStatement;
 
   @internal
   Map<String, Object?> encode() => {
-    if (andStatement != null)
-      'and_statement': [for (final e in andStatement!) e.encode()],
+    if (andStatement != null) 'and_statement': [andStatement!.encode()],
     if (asnMatchStatement != null)
-      'asn_match_statement': [for (final e in asnMatchStatement!) e.encode()],
+      'asn_match_statement': [asnMatchStatement!.encode()],
     if (byteMatchStatement != null)
-      'byte_match_statement': [for (final e in byteMatchStatement!) e.encode()],
+      'byte_match_statement': [byteMatchStatement!.encode()],
     if (geoMatchStatement != null)
-      'geo_match_statement': [for (final e in geoMatchStatement!) e.encode()],
+      'geo_match_statement': [geoMatchStatement!.encode()],
     if (ipSetReferenceStatement != null)
-      'ip_set_reference_statement': [
-        for (final e in ipSetReferenceStatement!) e.encode(),
-      ],
+      'ip_set_reference_statement': [ipSetReferenceStatement!.encode()],
     if (labelMatchStatement != null)
-      'label_match_statement': [
-        for (final e in labelMatchStatement!) e.encode(),
-      ],
-    if (notStatement != null)
-      'not_statement': [for (final e in notStatement!) e.encode()],
+      'label_match_statement': [labelMatchStatement!.encode()],
+    if (notStatement != null) 'not_statement': [notStatement!.encode()],
     if (regexMatchStatement != null)
-      'regex_match_statement': [
-        for (final e in regexMatchStatement!) e.encode(),
-      ],
+      'regex_match_statement': [regexMatchStatement!.encode()],
     if (regexPatternSetReferenceStatement != null)
       'regex_pattern_set_reference_statement': [
-        for (final e in regexPatternSetReferenceStatement!) e.encode(),
+        regexPatternSetReferenceStatement!.encode(),
       ],
     if (sizeConstraintStatement != null)
-      'size_constraint_statement': [
-        for (final e in sizeConstraintStatement!) e.encode(),
-      ],
+      'size_constraint_statement': [sizeConstraintStatement!.encode()],
     if (sqliMatchStatement != null)
-      'sqli_match_statement': [for (final e in sqliMatchStatement!) e.encode()],
+      'sqli_match_statement': [sqliMatchStatement!.encode()],
     if (xssMatchStatement != null)
-      'xss_match_statement': [for (final e in xssMatchStatement!) e.encode()],
+      'xss_match_statement': [xssMatchStatement!.encode()],
   };
 }
 
@@ -1457,7 +1387,7 @@ final class Wafv2WebAclRuleManagedRuleGroupStatement {
   final List<Wafv2WebAclRuleManagedRuleGroupStatementRuleActionOverride>?
   ruleActionOverride;
 
-  final List<Wafv2WebAclRuleScopeDownStatement>? scopeDownStatement;
+  final Wafv2WebAclRuleScopeDownStatement? scopeDownStatement;
 
   @internal
   Map<String, Object?> encode() => {
@@ -1471,7 +1401,7 @@ final class Wafv2WebAclRuleManagedRuleGroupStatement {
     if (ruleActionOverride != null)
       'rule_action_override': [for (final e in ruleActionOverride!) e.encode()],
     if (scopeDownStatement != null)
-      'scope_down_statement': [for (final e in scopeDownStatement!) e.encode()],
+      'scope_down_statement': [scopeDownStatement!.encode()],
   };
 }
 
@@ -1494,46 +1424,38 @@ final class Wafv2WebAclRuleManagedRuleGroupConfigs {
 
   final TfArg<String>? payloadType;
 
-  final List<Wafv2WebAclRuleAwsManagedRulesAcfpRuleSet>?
-  awsManagedRulesAcfpRuleSet;
+  final Wafv2WebAclRuleAwsManagedRulesAcfpRuleSet? awsManagedRulesAcfpRuleSet;
 
-  final List<Wafv2WebAclRuleAwsManagedRulesAntiDdosRuleSet>?
+  final Wafv2WebAclRuleAwsManagedRulesAntiDdosRuleSet?
   awsManagedRulesAntiDdosRuleSet;
 
-  final List<Wafv2WebAclRuleAwsManagedRulesAtpRuleSet>?
-  awsManagedRulesAtpRuleSet;
+  final Wafv2WebAclRuleAwsManagedRulesAtpRuleSet? awsManagedRulesAtpRuleSet;
 
-  final List<Wafv2WebAclRuleAwsManagedRulesBotControlRuleSet>?
+  final Wafv2WebAclRuleAwsManagedRulesBotControlRuleSet?
   awsManagedRulesBotControlRuleSet;
 
-  final List<Wafv2WebAclRulePasswordField>? passwordField;
+  final Wafv2WebAclRulePasswordField? passwordField;
 
-  final List<Wafv2WebAclRulePasswordField>? usernameField;
+  final Wafv2WebAclRulePasswordField? usernameField;
 
   @internal
   Map<String, Object?> encode() => {
     'login_path': ?loginPath?.toTfJson(),
     'payload_type': ?payloadType?.toTfJson(),
     if (awsManagedRulesAcfpRuleSet != null)
-      'aws_managed_rules_acfp_rule_set': [
-        for (final e in awsManagedRulesAcfpRuleSet!) e.encode(),
-      ],
+      'aws_managed_rules_acfp_rule_set': [awsManagedRulesAcfpRuleSet!.encode()],
     if (awsManagedRulesAntiDdosRuleSet != null)
       'aws_managed_rules_anti_ddos_rule_set': [
-        for (final e in awsManagedRulesAntiDdosRuleSet!) e.encode(),
+        awsManagedRulesAntiDdosRuleSet!.encode(),
       ],
     if (awsManagedRulesAtpRuleSet != null)
-      'aws_managed_rules_atp_rule_set': [
-        for (final e in awsManagedRulesAtpRuleSet!) e.encode(),
-      ],
+      'aws_managed_rules_atp_rule_set': [awsManagedRulesAtpRuleSet!.encode()],
     if (awsManagedRulesBotControlRuleSet != null)
       'aws_managed_rules_bot_control_rule_set': [
-        for (final e in awsManagedRulesBotControlRuleSet!) e.encode(),
+        awsManagedRulesBotControlRuleSet!.encode(),
       ],
-    if (passwordField != null)
-      'password_field': [for (final e in passwordField!) e.encode()],
-    if (usernameField != null)
-      'username_field': [for (final e in usernameField!) e.encode()],
+    if (passwordField != null) 'password_field': [passwordField!.encode()],
+    if (usernameField != null) 'username_field': [usernameField!.encode()],
   };
 }
 
@@ -1555,10 +1477,10 @@ final class Wafv2WebAclRuleAwsManagedRulesAcfpRuleSet {
 
   final TfArg<String> registrationPagePath;
 
-  final List<Wafv2WebAclRuleAwsManagedRulesAcfpRuleSetRequestInspection>?
+  final Wafv2WebAclRuleAwsManagedRulesAcfpRuleSetRequestInspection?
   requestInspection;
 
-  final List<Wafv2WebAclRuleResponseInspection>? responseInspection;
+  final Wafv2WebAclRuleResponseInspection? responseInspection;
 
   @internal
   Map<String, Object?> encode() => {
@@ -1566,9 +1488,9 @@ final class Wafv2WebAclRuleAwsManagedRulesAcfpRuleSet {
     'enable_regex_in_path': ?enableRegexInPath?.toTfJson(),
     'registration_page_path': registrationPagePath.toTfJson(),
     if (requestInspection != null)
-      'request_inspection': [for (final e in requestInspection!) e.encode()],
+      'request_inspection': [requestInspection!.encode()],
     if (responseInspection != null)
-      'response_inspection': [for (final e in responseInspection!) e.encode()],
+      'response_inspection': [responseInspection!.encode()],
   };
 }
 
@@ -1587,29 +1509,25 @@ final class Wafv2WebAclRuleAwsManagedRulesAcfpRuleSetRequestInspection {
 
   final TfArg<String> payloadType;
 
-  final List<Wafv2WebAclRuleAddressFields>? addressFields;
+  final Wafv2WebAclRuleAddressFields? addressFields;
 
-  final List<Wafv2WebAclRulePasswordField>? emailField;
+  final Wafv2WebAclRulePasswordField? emailField;
 
-  final List<Wafv2WebAclRulePasswordField>? passwordField;
+  final Wafv2WebAclRulePasswordField? passwordField;
 
-  final List<Wafv2WebAclRuleAddressFields>? phoneNumberFields;
+  final Wafv2WebAclRuleAddressFields? phoneNumberFields;
 
-  final List<Wafv2WebAclRulePasswordField>? usernameField;
+  final Wafv2WebAclRulePasswordField? usernameField;
 
   @internal
   Map<String, Object?> encode() => {
     'payload_type': payloadType.toTfJson(),
-    if (addressFields != null)
-      'address_fields': [for (final e in addressFields!) e.encode()],
-    if (emailField != null)
-      'email_field': [for (final e in emailField!) e.encode()],
-    if (passwordField != null)
-      'password_field': [for (final e in passwordField!) e.encode()],
+    if (addressFields != null) 'address_fields': [addressFields!.encode()],
+    if (emailField != null) 'email_field': [emailField!.encode()],
+    if (passwordField != null) 'password_field': [passwordField!.encode()],
     if (phoneNumberFields != null)
-      'phone_number_fields': [for (final e in phoneNumberFields!) e.encode()],
-    if (usernameField != null)
-      'username_field': [for (final e in usernameField!) e.encode()],
+      'phone_number_fields': [phoneNumberFields!.encode()],
+    if (usernameField != null) 'username_field': [usernameField!.encode()],
   };
 }
 
@@ -1651,22 +1569,20 @@ final class Wafv2WebAclRuleResponseInspection {
     this.statusCode,
   });
 
-  final List<Wafv2WebAclRuleBodyContains>? bodyContains;
+  final Wafv2WebAclRuleBodyContains? bodyContains;
 
-  final List<Wafv2WebAclRuleHeader>? header;
+  final Wafv2WebAclRuleHeader? header;
 
-  final List<Wafv2WebAclRuleJson>? json;
+  final Wafv2WebAclRuleJson? json;
 
-  final List<Wafv2WebAclRuleStatusCode>? statusCode;
+  final Wafv2WebAclRuleStatusCode? statusCode;
 
   @internal
   Map<String, Object?> encode() => {
-    if (bodyContains != null)
-      'body_contains': [for (final e in bodyContains!) e.encode()],
-    if (header != null) 'header': [for (final e in header!) e.encode()],
-    if (json != null) 'json': [for (final e in json!) e.encode()],
-    if (statusCode != null)
-      'status_code': [for (final e in statusCode!) e.encode()],
+    if (bodyContains != null) 'body_contains': [bodyContains!.encode()],
+    if (header != null) 'header': [header!.encode()],
+    if (json != null) 'json': [json!.encode()],
+    if (statusCode != null) 'status_code': [statusCode!.encode()],
   };
 }
 
@@ -1773,15 +1689,13 @@ final class Wafv2WebAclRuleAwsManagedRulesAntiDdosRuleSet {
 
   final TfArg<String>? sensitivityToBlock;
 
-  final List<Wafv2WebAclRuleClientSideActionConfig>? clientSideActionConfig;
+  final Wafv2WebAclRuleClientSideActionConfig? clientSideActionConfig;
 
   @internal
   Map<String, Object?> encode() => {
     'sensitivity_to_block': ?sensitivityToBlock?.toTfJson(),
     if (clientSideActionConfig != null)
-      'client_side_action_config': [
-        for (final e in clientSideActionConfig!) e.encode(),
-      ],
+      'client_side_action_config': [clientSideActionConfig!.encode()],
   };
 }
 
@@ -1791,12 +1705,11 @@ final class Wafv2WebAclRuleAwsManagedRulesAntiDdosRuleSet {
 final class Wafv2WebAclRuleClientSideActionConfig {
   const Wafv2WebAclRuleClientSideActionConfig({this.challenge});
 
-  final List<Wafv2WebAclRuleChallenge>? challenge;
+  final Wafv2WebAclRuleChallenge? challenge;
 
   @internal
   Map<String, Object?> encode() => {
-    if (challenge != null)
-      'challenge': [for (final e in challenge!) e.encode()],
+    if (challenge != null) 'challenge': [challenge!.encode()],
   };
 }
 
@@ -1855,19 +1768,19 @@ final class Wafv2WebAclRuleAwsManagedRulesAtpRuleSet {
 
   final TfArg<String> loginPath;
 
-  final List<Wafv2WebAclRuleAwsManagedRulesAtpRuleSetRequestInspection>?
+  final Wafv2WebAclRuleAwsManagedRulesAtpRuleSetRequestInspection?
   requestInspection;
 
-  final List<Wafv2WebAclRuleResponseInspection>? responseInspection;
+  final Wafv2WebAclRuleResponseInspection? responseInspection;
 
   @internal
   Map<String, Object?> encode() => {
     'enable_regex_in_path': ?enableRegexInPath?.toTfJson(),
     'login_path': loginPath.toTfJson(),
     if (requestInspection != null)
-      'request_inspection': [for (final e in requestInspection!) e.encode()],
+      'request_inspection': [requestInspection!.encode()],
     if (responseInspection != null)
-      'response_inspection': [for (final e in responseInspection!) e.encode()],
+      'response_inspection': [responseInspection!.encode()],
   };
 }
 
@@ -1883,17 +1796,15 @@ final class Wafv2WebAclRuleAwsManagedRulesAtpRuleSetRequestInspection {
 
   final TfArg<String> payloadType;
 
-  final List<Wafv2WebAclRulePasswordField>? passwordField;
+  final Wafv2WebAclRulePasswordField? passwordField;
 
-  final List<Wafv2WebAclRulePasswordField>? usernameField;
+  final Wafv2WebAclRulePasswordField? usernameField;
 
   @internal
   Map<String, Object?> encode() => {
     'payload_type': payloadType.toTfJson(),
-    if (passwordField != null)
-      'password_field': [for (final e in passwordField!) e.encode()],
-    if (usernameField != null)
-      'username_field': [for (final e in usernameField!) e.encode()],
+    if (passwordField != null) 'password_field': [passwordField!.encode()],
+    if (usernameField != null) 'username_field': [usernameField!.encode()],
   };
 }
 
@@ -1929,13 +1840,12 @@ final class Wafv2WebAclRuleManagedRuleGroupStatementRuleActionOverride {
 
   final TfArg<String> name;
 
-  final List<Wafv2WebAclRuleAction>? actionToUse;
+  final Wafv2WebAclRuleAction? actionToUse;
 
   @internal
   Map<String, Object?> encode() => {
     'name': name.toTfJson(),
-    if (actionToUse != null)
-      'action_to_use': [for (final e in actionToUse!) e.encode()],
+    if (actionToUse != null) 'action_to_use': [actionToUse!.encode()],
   };
 }
 
@@ -1960,71 +1870,60 @@ final class Wafv2WebAclRuleScopeDownStatement {
     this.xssMatchStatement,
   });
 
-  final List<Wafv2WebAclRuleScopeDownStatementAndStatement>? andStatement;
+  final Wafv2WebAclRuleScopeDownStatementAndStatement? andStatement;
 
-  final List<Wafv2WebAclRuleAsnMatchStatement>? asnMatchStatement;
+  final Wafv2WebAclRuleAsnMatchStatement? asnMatchStatement;
 
-  final List<Wafv2WebAclRuleByteMatchStatement>? byteMatchStatement;
+  final Wafv2WebAclRuleByteMatchStatement? byteMatchStatement;
 
-  final List<Wafv2WebAclRuleGeoMatchStatement>? geoMatchStatement;
+  final Wafv2WebAclRuleGeoMatchStatement? geoMatchStatement;
 
-  final List<Wafv2WebAclRuleIpSetReferenceStatement>? ipSetReferenceStatement;
+  final Wafv2WebAclRuleIpSetReferenceStatement? ipSetReferenceStatement;
 
-  final List<Wafv2WebAclRuleLabelMatchStatement>? labelMatchStatement;
+  final Wafv2WebAclRuleLabelMatchStatement? labelMatchStatement;
 
-  final List<Wafv2WebAclRuleStatementNotStatement>? notStatement;
+  final Wafv2WebAclRuleStatementNotStatement? notStatement;
 
-  final List<Wafv2WebAclRuleStatementOrStatement>? orStatement;
+  final Wafv2WebAclRuleStatementOrStatement? orStatement;
 
-  final List<Wafv2WebAclRuleRegexMatchStatement>? regexMatchStatement;
+  final Wafv2WebAclRuleRegexMatchStatement? regexMatchStatement;
 
-  final List<Wafv2WebAclRuleRegexPatternSetReferenceStatement>?
+  final Wafv2WebAclRuleRegexPatternSetReferenceStatement?
   regexPatternSetReferenceStatement;
 
-  final List<Wafv2WebAclRuleSizeConstraintStatement>? sizeConstraintStatement;
+  final Wafv2WebAclRuleSizeConstraintStatement? sizeConstraintStatement;
 
-  final List<Wafv2WebAclRuleSqliMatchStatement>? sqliMatchStatement;
+  final Wafv2WebAclRuleSqliMatchStatement? sqliMatchStatement;
 
-  final List<Wafv2WebAclRuleXssMatchStatement>? xssMatchStatement;
+  final Wafv2WebAclRuleXssMatchStatement? xssMatchStatement;
 
   @internal
   Map<String, Object?> encode() => {
-    if (andStatement != null)
-      'and_statement': [for (final e in andStatement!) e.encode()],
+    if (andStatement != null) 'and_statement': [andStatement!.encode()],
     if (asnMatchStatement != null)
-      'asn_match_statement': [for (final e in asnMatchStatement!) e.encode()],
+      'asn_match_statement': [asnMatchStatement!.encode()],
     if (byteMatchStatement != null)
-      'byte_match_statement': [for (final e in byteMatchStatement!) e.encode()],
+      'byte_match_statement': [byteMatchStatement!.encode()],
     if (geoMatchStatement != null)
-      'geo_match_statement': [for (final e in geoMatchStatement!) e.encode()],
+      'geo_match_statement': [geoMatchStatement!.encode()],
     if (ipSetReferenceStatement != null)
-      'ip_set_reference_statement': [
-        for (final e in ipSetReferenceStatement!) e.encode(),
-      ],
+      'ip_set_reference_statement': [ipSetReferenceStatement!.encode()],
     if (labelMatchStatement != null)
-      'label_match_statement': [
-        for (final e in labelMatchStatement!) e.encode(),
-      ],
-    if (notStatement != null)
-      'not_statement': [for (final e in notStatement!) e.encode()],
-    if (orStatement != null)
-      'or_statement': [for (final e in orStatement!) e.encode()],
+      'label_match_statement': [labelMatchStatement!.encode()],
+    if (notStatement != null) 'not_statement': [notStatement!.encode()],
+    if (orStatement != null) 'or_statement': [orStatement!.encode()],
     if (regexMatchStatement != null)
-      'regex_match_statement': [
-        for (final e in regexMatchStatement!) e.encode(),
-      ],
+      'regex_match_statement': [regexMatchStatement!.encode()],
     if (regexPatternSetReferenceStatement != null)
       'regex_pattern_set_reference_statement': [
-        for (final e in regexPatternSetReferenceStatement!) e.encode(),
+        regexPatternSetReferenceStatement!.encode(),
       ],
     if (sizeConstraintStatement != null)
-      'size_constraint_statement': [
-        for (final e in sizeConstraintStatement!) e.encode(),
-      ],
+      'size_constraint_statement': [sizeConstraintStatement!.encode()],
     if (sqliMatchStatement != null)
-      'sqli_match_statement': [for (final e in sqliMatchStatement!) e.encode()],
+      'sqli_match_statement': [sqliMatchStatement!.encode()],
     if (xssMatchStatement != null)
-      'xss_match_statement': [for (final e in xssMatchStatement!) e.encode()],
+      'xss_match_statement': [xssMatchStatement!.encode()],
   };
 }
 
@@ -2033,14 +1932,15 @@ final class Wafv2WebAclRuleScopeDownStatement {
 /// Shared by every block of this shape in the resource.
 @immutable
 final class Wafv2WebAclRuleScopeDownStatementAndStatement {
-  const Wafv2WebAclRuleScopeDownStatementAndStatement({this.statement});
+  const Wafv2WebAclRuleScopeDownStatementAndStatement({
+    required this.statement,
+  });
 
-  final List<Wafv2WebAclRuleScopeDownStatementStatement>? statement;
+  final List<Wafv2WebAclRuleScopeDownStatementStatement> statement;
 
   @internal
   Map<String, Object?> encode() => {
-    if (statement != null)
-      'statement': [for (final e in statement!) e.encode()],
+    'statement': [for (final e in statement) e.encode()],
   };
 }
 
@@ -2064,67 +1964,57 @@ final class Wafv2WebAclRuleScopeDownStatementStatement {
     this.xssMatchStatement,
   });
 
-  final List<Wafv2WebAclRuleAsnMatchStatement>? asnMatchStatement;
+  final Wafv2WebAclRuleAsnMatchStatement? asnMatchStatement;
 
-  final List<Wafv2WebAclRuleByteMatchStatement>? byteMatchStatement;
+  final Wafv2WebAclRuleByteMatchStatement? byteMatchStatement;
 
-  final List<Wafv2WebAclRuleGeoMatchStatement>? geoMatchStatement;
+  final Wafv2WebAclRuleGeoMatchStatement? geoMatchStatement;
 
-  final List<Wafv2WebAclRuleIpSetReferenceStatement>? ipSetReferenceStatement;
+  final Wafv2WebAclRuleIpSetReferenceStatement? ipSetReferenceStatement;
 
-  final List<Wafv2WebAclRuleLabelMatchStatement>? labelMatchStatement;
+  final Wafv2WebAclRuleLabelMatchStatement? labelMatchStatement;
 
-  final List<Wafv2WebAclRuleStatementAndStatement>? notStatement;
+  final Wafv2WebAclRuleNotStatementNotStatement? notStatement;
 
-  final List<Wafv2WebAclRuleStatementAndStatement>? orStatement;
+  final Wafv2WebAclRuleStatementAndStatement? orStatement;
 
-  final List<Wafv2WebAclRuleRegexMatchStatement>? regexMatchStatement;
+  final Wafv2WebAclRuleRegexMatchStatement? regexMatchStatement;
 
-  final List<Wafv2WebAclRuleRegexPatternSetReferenceStatement>?
+  final Wafv2WebAclRuleRegexPatternSetReferenceStatement?
   regexPatternSetReferenceStatement;
 
-  final List<Wafv2WebAclRuleSizeConstraintStatement>? sizeConstraintStatement;
+  final Wafv2WebAclRuleSizeConstraintStatement? sizeConstraintStatement;
 
-  final List<Wafv2WebAclRuleSqliMatchStatement>? sqliMatchStatement;
+  final Wafv2WebAclRuleSqliMatchStatement? sqliMatchStatement;
 
-  final List<Wafv2WebAclRuleXssMatchStatement>? xssMatchStatement;
+  final Wafv2WebAclRuleXssMatchStatement? xssMatchStatement;
 
   @internal
   Map<String, Object?> encode() => {
     if (asnMatchStatement != null)
-      'asn_match_statement': [for (final e in asnMatchStatement!) e.encode()],
+      'asn_match_statement': [asnMatchStatement!.encode()],
     if (byteMatchStatement != null)
-      'byte_match_statement': [for (final e in byteMatchStatement!) e.encode()],
+      'byte_match_statement': [byteMatchStatement!.encode()],
     if (geoMatchStatement != null)
-      'geo_match_statement': [for (final e in geoMatchStatement!) e.encode()],
+      'geo_match_statement': [geoMatchStatement!.encode()],
     if (ipSetReferenceStatement != null)
-      'ip_set_reference_statement': [
-        for (final e in ipSetReferenceStatement!) e.encode(),
-      ],
+      'ip_set_reference_statement': [ipSetReferenceStatement!.encode()],
     if (labelMatchStatement != null)
-      'label_match_statement': [
-        for (final e in labelMatchStatement!) e.encode(),
-      ],
-    if (notStatement != null)
-      'not_statement': [for (final e in notStatement!) e.encode()],
-    if (orStatement != null)
-      'or_statement': [for (final e in orStatement!) e.encode()],
+      'label_match_statement': [labelMatchStatement!.encode()],
+    if (notStatement != null) 'not_statement': [notStatement!.encode()],
+    if (orStatement != null) 'or_statement': [orStatement!.encode()],
     if (regexMatchStatement != null)
-      'regex_match_statement': [
-        for (final e in regexMatchStatement!) e.encode(),
-      ],
+      'regex_match_statement': [regexMatchStatement!.encode()],
     if (regexPatternSetReferenceStatement != null)
       'regex_pattern_set_reference_statement': [
-        for (final e in regexPatternSetReferenceStatement!) e.encode(),
+        regexPatternSetReferenceStatement!.encode(),
       ],
     if (sizeConstraintStatement != null)
-      'size_constraint_statement': [
-        for (final e in sizeConstraintStatement!) e.encode(),
-      ],
+      'size_constraint_statement': [sizeConstraintStatement!.encode()],
     if (sqliMatchStatement != null)
-      'sqli_match_statement': [for (final e in sqliMatchStatement!) e.encode()],
+      'sqli_match_statement': [sqliMatchStatement!.encode()],
     if (xssMatchStatement != null)
-      'xss_match_statement': [for (final e in xssMatchStatement!) e.encode()],
+      'xss_match_statement': [xssMatchStatement!.encode()],
   };
 }
 
@@ -2132,14 +2022,13 @@ final class Wafv2WebAclRuleScopeDownStatementStatement {
 /// `aws_wafv2_web_acl_rule` (derived from provider schema).
 @immutable
 final class Wafv2WebAclRuleNotStatement {
-  const Wafv2WebAclRuleNotStatement({this.statement});
+  const Wafv2WebAclRuleNotStatement({required this.statement});
 
-  final List<Wafv2WebAclRuleScopeDownStatement>? statement;
+  final Wafv2WebAclRuleScopeDownStatement statement;
 
   @internal
   Map<String, Object?> encode() => {
-    if (statement != null)
-      'statement': [for (final e in statement!) e.encode()],
+    'statement': [statement.encode()],
   };
 }
 
@@ -2147,14 +2036,13 @@ final class Wafv2WebAclRuleNotStatement {
 /// `aws_wafv2_web_acl_rule` (derived from provider schema).
 @immutable
 final class Wafv2WebAclRuleOrStatement {
-  const Wafv2WebAclRuleOrStatement({this.statement});
+  const Wafv2WebAclRuleOrStatement({required this.statement});
 
-  final List<Wafv2WebAclRuleOrStatementStatement>? statement;
+  final List<Wafv2WebAclRuleOrStatementStatement> statement;
 
   @internal
   Map<String, Object?> encode() => {
-    if (statement != null)
-      'statement': [for (final e in statement!) e.encode()],
+    'statement': [for (final e in statement) e.encode()],
   };
 }
 
@@ -2177,67 +2065,57 @@ final class Wafv2WebAclRuleOrStatementStatement {
     this.xssMatchStatement,
   });
 
-  final List<Wafv2WebAclRuleScopeDownStatementAndStatement>? andStatement;
+  final Wafv2WebAclRuleScopeDownStatementAndStatement? andStatement;
 
-  final List<Wafv2WebAclRuleAsnMatchStatement>? asnMatchStatement;
+  final Wafv2WebAclRuleAsnMatchStatement? asnMatchStatement;
 
-  final List<Wafv2WebAclRuleByteMatchStatement>? byteMatchStatement;
+  final Wafv2WebAclRuleByteMatchStatement? byteMatchStatement;
 
-  final List<Wafv2WebAclRuleGeoMatchStatement>? geoMatchStatement;
+  final Wafv2WebAclRuleGeoMatchStatement? geoMatchStatement;
 
-  final List<Wafv2WebAclRuleIpSetReferenceStatement>? ipSetReferenceStatement;
+  final Wafv2WebAclRuleIpSetReferenceStatement? ipSetReferenceStatement;
 
-  final List<Wafv2WebAclRuleLabelMatchStatement>? labelMatchStatement;
+  final Wafv2WebAclRuleLabelMatchStatement? labelMatchStatement;
 
-  final List<Wafv2WebAclRuleStatementNotStatement>? notStatement;
+  final Wafv2WebAclRuleStatementNotStatement? notStatement;
 
-  final List<Wafv2WebAclRuleRegexMatchStatement>? regexMatchStatement;
+  final Wafv2WebAclRuleRegexMatchStatement? regexMatchStatement;
 
-  final List<Wafv2WebAclRuleRegexPatternSetReferenceStatement>?
+  final Wafv2WebAclRuleRegexPatternSetReferenceStatement?
   regexPatternSetReferenceStatement;
 
-  final List<Wafv2WebAclRuleSizeConstraintStatement>? sizeConstraintStatement;
+  final Wafv2WebAclRuleSizeConstraintStatement? sizeConstraintStatement;
 
-  final List<Wafv2WebAclRuleSqliMatchStatement>? sqliMatchStatement;
+  final Wafv2WebAclRuleSqliMatchStatement? sqliMatchStatement;
 
-  final List<Wafv2WebAclRuleXssMatchStatement>? xssMatchStatement;
+  final Wafv2WebAclRuleXssMatchStatement? xssMatchStatement;
 
   @internal
   Map<String, Object?> encode() => {
-    if (andStatement != null)
-      'and_statement': [for (final e in andStatement!) e.encode()],
+    if (andStatement != null) 'and_statement': [andStatement!.encode()],
     if (asnMatchStatement != null)
-      'asn_match_statement': [for (final e in asnMatchStatement!) e.encode()],
+      'asn_match_statement': [asnMatchStatement!.encode()],
     if (byteMatchStatement != null)
-      'byte_match_statement': [for (final e in byteMatchStatement!) e.encode()],
+      'byte_match_statement': [byteMatchStatement!.encode()],
     if (geoMatchStatement != null)
-      'geo_match_statement': [for (final e in geoMatchStatement!) e.encode()],
+      'geo_match_statement': [geoMatchStatement!.encode()],
     if (ipSetReferenceStatement != null)
-      'ip_set_reference_statement': [
-        for (final e in ipSetReferenceStatement!) e.encode(),
-      ],
+      'ip_set_reference_statement': [ipSetReferenceStatement!.encode()],
     if (labelMatchStatement != null)
-      'label_match_statement': [
-        for (final e in labelMatchStatement!) e.encode(),
-      ],
-    if (notStatement != null)
-      'not_statement': [for (final e in notStatement!) e.encode()],
+      'label_match_statement': [labelMatchStatement!.encode()],
+    if (notStatement != null) 'not_statement': [notStatement!.encode()],
     if (regexMatchStatement != null)
-      'regex_match_statement': [
-        for (final e in regexMatchStatement!) e.encode(),
-      ],
+      'regex_match_statement': [regexMatchStatement!.encode()],
     if (regexPatternSetReferenceStatement != null)
       'regex_pattern_set_reference_statement': [
-        for (final e in regexPatternSetReferenceStatement!) e.encode(),
+        regexPatternSetReferenceStatement!.encode(),
       ],
     if (sizeConstraintStatement != null)
-      'size_constraint_statement': [
-        for (final e in sizeConstraintStatement!) e.encode(),
-      ],
+      'size_constraint_statement': [sizeConstraintStatement!.encode()],
     if (sqliMatchStatement != null)
-      'sqli_match_statement': [for (final e in sqliMatchStatement!) e.encode()],
+      'sqli_match_statement': [sqliMatchStatement!.encode()],
     if (xssMatchStatement != null)
-      'xss_match_statement': [for (final e in xssMatchStatement!) e.encode()],
+      'xss_match_statement': [xssMatchStatement!.encode()],
   };
 }
 
@@ -2262,9 +2140,9 @@ final class Wafv2WebAclRuleRateBasedStatement {
 
   final List<Wafv2WebAclRuleCustomKeys>? customKeys;
 
-  final List<Wafv2WebAclRuleForwardedIpConfig>? forwardedIpConfig;
+  final Wafv2WebAclRuleForwardedIpConfig? forwardedIpConfig;
 
-  final List<Wafv2WebAclRuleScopeDownStatement>? scopeDownStatement;
+  final Wafv2WebAclRuleScopeDownStatement? scopeDownStatement;
 
   @internal
   Map<String, Object?> encode() => {
@@ -2274,9 +2152,9 @@ final class Wafv2WebAclRuleRateBasedStatement {
     if (customKeys != null)
       'custom_keys': [for (final e in customKeys!) e.encode()],
     if (forwardedIpConfig != null)
-      'forwarded_ip_config': [for (final e in forwardedIpConfig!) e.encode()],
+      'forwarded_ip_config': [forwardedIpConfig!.encode()],
     if (scopeDownStatement != null)
-      'scope_down_statement': [for (final e in scopeDownStatement!) e.encode()],
+      'scope_down_statement': [scopeDownStatement!.encode()],
   };
 }
 
@@ -2327,51 +2205,44 @@ final class Wafv2WebAclRuleCustomKeys {
     this.uriPath,
   });
 
-  final List<Wafv2WebAclRuleCount>? asn;
+  final Wafv2WebAclRuleCount? asn;
 
-  final List<Wafv2WebAclRuleCookie>? cookie;
+  final Wafv2WebAclRuleCookie? cookie;
 
-  final List<Wafv2WebAclRuleCount>? forwardedIp;
+  final Wafv2WebAclRuleCount? forwardedIp;
 
-  final List<Wafv2WebAclRuleCookie>? header;
+  final Wafv2WebAclRuleCookie? header;
 
-  final List<Wafv2WebAclRuleCount>? httpMethod;
+  final Wafv2WebAclRuleCount? httpMethod;
 
-  final List<Wafv2WebAclRuleCount>? ip;
+  final Wafv2WebAclRuleCount? ip;
 
-  final List<Wafv2WebAclRuleJa3Fingerprint>? ja3Fingerprint;
+  final Wafv2WebAclRuleJa3Fingerprint? ja3Fingerprint;
 
-  final List<Wafv2WebAclRuleJa3Fingerprint>? ja4Fingerprint;
+  final Wafv2WebAclRuleJa3Fingerprint? ja4Fingerprint;
 
-  final List<Wafv2WebAclRuleLabelNamespace>? labelNamespace;
+  final Wafv2WebAclRuleLabelNamespace? labelNamespace;
 
-  final List<Wafv2WebAclRuleCookie>? queryArgument;
+  final Wafv2WebAclRuleCookie? queryArgument;
 
-  final List<Wafv2WebAclRuleQueryString>? queryString;
+  final Wafv2WebAclRuleQueryString? queryString;
 
-  final List<Wafv2WebAclRuleQueryString>? uriPath;
+  final Wafv2WebAclRuleQueryString? uriPath;
 
   @internal
   Map<String, Object?> encode() => {
-    if (asn != null) 'asn': [for (final e in asn!) e.encode()],
-    if (cookie != null) 'cookie': [for (final e in cookie!) e.encode()],
-    if (forwardedIp != null)
-      'forwarded_ip': [for (final e in forwardedIp!) e.encode()],
-    if (header != null) 'header': [for (final e in header!) e.encode()],
-    if (httpMethod != null)
-      'http_method': [for (final e in httpMethod!) e.encode()],
-    if (ip != null) 'ip': [for (final e in ip!) e.encode()],
-    if (ja3Fingerprint != null)
-      'ja3_fingerprint': [for (final e in ja3Fingerprint!) e.encode()],
-    if (ja4Fingerprint != null)
-      'ja4_fingerprint': [for (final e in ja4Fingerprint!) e.encode()],
-    if (labelNamespace != null)
-      'label_namespace': [for (final e in labelNamespace!) e.encode()],
-    if (queryArgument != null)
-      'query_argument': [for (final e in queryArgument!) e.encode()],
-    if (queryString != null)
-      'query_string': [for (final e in queryString!) e.encode()],
-    if (uriPath != null) 'uri_path': [for (final e in uriPath!) e.encode()],
+    if (asn != null) 'asn': [asn!.encode()],
+    if (cookie != null) 'cookie': [cookie!.encode()],
+    if (forwardedIp != null) 'forwarded_ip': [forwardedIp!.encode()],
+    if (header != null) 'header': [header!.encode()],
+    if (httpMethod != null) 'http_method': [httpMethod!.encode()],
+    if (ip != null) 'ip': [ip!.encode()],
+    if (ja3Fingerprint != null) 'ja3_fingerprint': [ja3Fingerprint!.encode()],
+    if (ja4Fingerprint != null) 'ja4_fingerprint': [ja4Fingerprint!.encode()],
+    if (labelNamespace != null) 'label_namespace': [labelNamespace!.encode()],
+    if (queryArgument != null) 'query_argument': [queryArgument!.encode()],
+    if (queryString != null) 'query_string': [queryString!.encode()],
+    if (uriPath != null) 'uri_path': [uriPath!.encode()],
   };
 }
 
@@ -2482,11 +2353,11 @@ final class AwsWafv2WebAclRule extends Resource {
     TfArg<String>? region,
     required RefTo<AwsWafv2WebAcl> webAclArn,
     Wafv2WebAclRuleBehavior? behavior,
-    List<Wafv2WebAclRuleCaptchaConfig>? captchaConfig,
-    List<Wafv2WebAclRuleCaptchaConfig>? challengeConfig,
+    Wafv2WebAclRuleCaptchaConfig? captchaConfig,
+    Wafv2WebAclRuleCaptchaConfig? challengeConfig,
     List<Wafv2WebAclRuleNamed>? ruleLabel,
-    List<Wafv2WebAclRuleStatement>? statement,
-    List<Wafv2WebAclRuleVisibilityConfig>? visibilityConfig,
+    Wafv2WebAclRuleStatement? statement,
+    Wafv2WebAclRuleVisibilityConfig? visibilityConfig,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -2500,25 +2371,17 @@ final class AwsWafv2WebAclRule extends Resource {
            'web_acl_arn': webAclArn.encodeAs('arn'),
            ...?behavior?.argMap,
            if (captchaConfig != null)
-             'captcha_config': TfArg.literal([
-               for (final e in captchaConfig) e.encode(),
-             ]),
+             'captcha_config': TfArg.literal([captchaConfig.encode()]),
            if (challengeConfig != null)
-             'challenge_config': TfArg.literal([
-               for (final e in challengeConfig) e.encode(),
-             ]),
+             'challenge_config': TfArg.literal([challengeConfig.encode()]),
            if (ruleLabel != null)
              'rule_label': TfArg.literal([
                for (final e in ruleLabel) e.encode(),
              ]),
            if (statement != null)
-             'statement': TfArg.literal([
-               for (final e in statement) e.encode(),
-             ]),
+             'statement': TfArg.literal([statement.encode()]),
            if (visibilityConfig != null)
-             'visibility_config': TfArg.literal([
-               for (final e in visibilityConfig) e.encode(),
-             ]),
+             'visibility_config': TfArg.literal([visibilityConfig.encode()]),
          },
        );
 

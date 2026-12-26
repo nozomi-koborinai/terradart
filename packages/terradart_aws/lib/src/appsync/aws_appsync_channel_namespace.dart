@@ -17,16 +17,14 @@ final class AppsyncChannelNamespaceHandlerConfigs {
     this.onSubscribe,
   });
 
-  final List<AppsyncChannelNamespaceOnPublish>? onPublish;
+  final AppsyncChannelNamespaceOnPublish? onPublish;
 
-  final List<AppsyncChannelNamespaceOnSubscribe>? onSubscribe;
+  final AppsyncChannelNamespaceOnSubscribe? onSubscribe;
 
   @internal
   Map<String, Object?> encode() => {
-    if (onPublish != null)
-      'on_publish': [for (final e in onPublish!) e.encode()],
-    if (onSubscribe != null)
-      'on_subscribe': [for (final e in onSubscribe!) e.encode()],
+    if (onPublish != null) 'on_publish': [onPublish!.encode()],
+    if (onSubscribe != null) 'on_subscribe': [onSubscribe!.encode()],
   };
 }
 
@@ -36,18 +34,17 @@ final class AppsyncChannelNamespaceHandlerConfigs {
 final class AppsyncChannelNamespaceOnPublish {
   const AppsyncChannelNamespaceOnPublish({
     required this.behavior,
-    this.integration,
+    required this.integration,
   });
 
   final AppsyncChannelNamespaceBehavior behavior;
 
-  final List<AppsyncChannelNamespaceIntegration>? integration;
+  final AppsyncChannelNamespaceIntegration integration;
 
   @internal
   Map<String, Object?> encode() => {
     'behavior': behavior.toTfJson(),
-    if (integration != null)
-      'integration': [for (final e in integration!) e.encode()],
+    'integration': [integration.encode()],
   };
 }
 
@@ -80,13 +77,12 @@ final class AppsyncChannelNamespaceIntegration {
 
   final TfArg<String> dataSourceName;
 
-  final List<AppsyncChannelNamespaceLambdaConfig>? lambdaConfig;
+  final AppsyncChannelNamespaceLambdaConfig? lambdaConfig;
 
   @internal
   Map<String, Object?> encode() => {
     'data_source_name': dataSourceName.toTfJson(),
-    if (lambdaConfig != null)
-      'lambda_config': [for (final e in lambdaConfig!) e.encode()],
+    if (lambdaConfig != null) 'lambda_config': [lambdaConfig!.encode()],
   };
 }
 
@@ -131,18 +127,17 @@ extension type const AppsyncChannelNamespaceInvokeType._(TfArg<String> _)
 final class AppsyncChannelNamespaceOnSubscribe {
   const AppsyncChannelNamespaceOnSubscribe({
     required this.behavior,
-    this.integration,
+    required this.integration,
   });
 
   final AppsyncChannelNamespaceBehavior behavior;
 
-  final List<AppsyncChannelNamespaceIntegration>? integration;
+  final AppsyncChannelNamespaceIntegration integration;
 
   @internal
   Map<String, Object?> encode() => {
     'behavior': behavior.toTfJson(),
-    if (integration != null)
-      'integration': [for (final e in integration!) e.encode()],
+    'integration': [integration.encode()],
   };
 }
 
@@ -213,7 +208,7 @@ final class AwsAppsyncChannelNamespace extends Resource {
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<AppsyncChannelNamespaceHandlerConfigs>? handlerConfigs,
+    AppsyncChannelNamespaceHandlerConfigs? handlerConfigs,
     List<AppsyncChannelNamespacePublishAuthMode>? publishAuthMode,
     List<AppsyncChannelNamespaceSubscribeAuthMode>? subscribeAuthMode,
     super.lifecycle,
@@ -229,9 +224,7 @@ final class AwsAppsyncChannelNamespace extends Resource {
            'region': ?region,
            'tags': ?tags,
            if (handlerConfigs != null)
-             'handler_configs': TfArg.literal([
-               for (final e in handlerConfigs) e.encode(),
-             ]),
+             'handler_configs': TfArg.literal([handlerConfigs.encode()]),
            if (publishAuthMode != null)
              'publish_auth_mode': TfArg.literal([
                for (final e in publishAuthMode) e.encode(),

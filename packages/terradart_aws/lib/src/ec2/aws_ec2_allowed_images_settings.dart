@@ -46,10 +46,9 @@ final class Ec2AllowedImagesSettingsImageCriterion {
 
   final TfArg<List<String>>? marketplaceProductCodes;
 
-  final List<Ec2AllowedImagesSettingsCreationDateCondition>?
-  creationDateCondition;
+  final Ec2AllowedImagesSettingsCreationDateCondition? creationDateCondition;
 
-  final List<Ec2AllowedImagesSettingsDeprecationTimeCondition>?
+  final Ec2AllowedImagesSettingsDeprecationTimeCondition?
   deprecationTimeCondition;
 
   @internal
@@ -58,13 +57,9 @@ final class Ec2AllowedImagesSettingsImageCriterion {
     'image_providers': ?imageProviders?.toTfJson(),
     'marketplace_product_codes': ?marketplaceProductCodes?.toTfJson(),
     if (creationDateCondition != null)
-      'creation_date_condition': [
-        for (final e in creationDateCondition!) e.encode(),
-      ],
+      'creation_date_condition': [creationDateCondition!.encode()],
     if (deprecationTimeCondition != null)
-      'deprecation_time_condition': [
-        for (final e in deprecationTimeCondition!) e.encode(),
-      ],
+      'deprecation_time_condition': [deprecationTimeCondition!.encode()],
   };
 }
 

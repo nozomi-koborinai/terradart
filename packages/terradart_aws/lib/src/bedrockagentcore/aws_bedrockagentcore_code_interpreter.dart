@@ -16,13 +16,13 @@ const Set<String> _awsBedrockagentcoreCodeInterpreterSensitive = <String>{};
 /// `aws_bedrockagentcore_code_interpreter` (derived from provider schema).
 @immutable
 final class BedrockagentcoreCodeInterpreterCertificate {
-  const BedrockagentcoreCodeInterpreterCertificate({this.location});
+  const BedrockagentcoreCodeInterpreterCertificate({required this.location});
 
-  final List<BedrockagentcoreCodeInterpreterLocation>? location;
+  final BedrockagentcoreCodeInterpreterLocation location;
 
   @internal
   Map<String, Object?> encode() => {
-    if (location != null) 'location': [for (final e in location!) e.encode()],
+    'location': [location.encode()],
   };
 }
 
@@ -32,12 +32,11 @@ final class BedrockagentcoreCodeInterpreterCertificate {
 final class BedrockagentcoreCodeInterpreterLocation {
   const BedrockagentcoreCodeInterpreterLocation({this.secretsManager});
 
-  final List<BedrockagentcoreCodeInterpreterSecretsManager>? secretsManager;
+  final BedrockagentcoreCodeInterpreterSecretsManager? secretsManager;
 
   @internal
   Map<String, Object?> encode() => {
-    if (secretsManager != null)
-      'secrets_manager': [for (final e in secretsManager!) e.encode()],
+    if (secretsManager != null) 'secrets_manager': [secretsManager!.encode()],
   };
 }
 
@@ -68,13 +67,12 @@ final class BedrockagentcoreCodeInterpreterNetworkConfiguration {
 
   final BedrockagentcoreCodeInterpreterNetworkMode networkMode;
 
-  final List<BedrockagentcoreCodeInterpreterVpcConfig>? vpcConfig;
+  final BedrockagentcoreCodeInterpreterVpcConfig? vpcConfig;
 
   @internal
   Map<String, Object?> encode() => {
     'network_mode': networkMode.toTfJson(),
-    if (vpcConfig != null)
-      'vpc_config': [for (final e in vpcConfig!) e.encode()],
+    if (vpcConfig != null) 'vpc_config': [vpcConfig!.encode()],
   };
 }
 
@@ -137,7 +135,7 @@ final class AwsBedrockagentcoreCodeInterpreter extends Resource {
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     List<BedrockagentcoreCodeInterpreterCertificate>? certificate,
-    List<BedrockagentcoreCodeInterpreterNetworkConfiguration>?
+    required BedrockagentcoreCodeInterpreterNetworkConfiguration
     networkConfiguration,
     super.lifecycle,
     super.dependsOn,
@@ -155,10 +153,9 @@ final class AwsBedrockagentcoreCodeInterpreter extends Resource {
              'certificate': TfArg.literal([
                for (final e in certificate) e.encode(),
              ]),
-           if (networkConfiguration != null)
-             'network_configuration': TfArg.literal([
-               for (final e in networkConfiguration) e.encode(),
-             ]),
+           'network_configuration': TfArg.literal([
+             networkConfiguration.encode(),
+           ]),
          },
        );
 

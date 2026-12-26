@@ -50,14 +50,12 @@ sealed class M2EnvironmentStorageConfiguration {
   const M2EnvironmentStorageConfiguration();
 
   /// Sets `efs`.
-  const factory M2EnvironmentStorageConfiguration.efs(
-    List<M2EnvironmentEfs> efs,
-  ) = M2EnvironmentStorageConfigurationEfs;
+  const factory M2EnvironmentStorageConfiguration.efs(M2EnvironmentEfs efs) =
+      M2EnvironmentStorageConfigurationEfs;
 
   /// Sets `fsx`.
-  const factory M2EnvironmentStorageConfiguration.fsx(
-    List<M2EnvironmentFsx> fsx,
-  ) = M2EnvironmentStorageConfigurationFsx;
+  const factory M2EnvironmentStorageConfiguration.fsx(M2EnvironmentFsx fsx) =
+      M2EnvironmentStorageConfigurationFsx;
 
   /// The Terraform argument this choice sets.
   @internal
@@ -72,7 +70,7 @@ final class M2EnvironmentStorageConfigurationEfs
     extends M2EnvironmentStorageConfiguration {
   const M2EnvironmentStorageConfigurationEfs(this.efs);
 
-  final List<M2EnvironmentEfs> efs;
+  final M2EnvironmentEfs efs;
 
   @internal
   @override
@@ -81,7 +79,7 @@ final class M2EnvironmentStorageConfigurationEfs
   @internal
   @override
   Map<String, Object?> encode() => {
-    'efs': [for (final e in efs) e.encode()],
+    'efs': [efs.encode()],
   };
 }
 
@@ -90,7 +88,7 @@ final class M2EnvironmentStorageConfigurationFsx
     extends M2EnvironmentStorageConfiguration {
   const M2EnvironmentStorageConfigurationFsx(this.fsx);
 
-  final List<M2EnvironmentFsx> fsx;
+  final M2EnvironmentFsx fsx;
 
   @internal
   @override
@@ -99,7 +97,7 @@ final class M2EnvironmentStorageConfigurationFsx
   @internal
   @override
   Map<String, Object?> encode() => {
-    'fsx': [for (final e in fsx) e.encode()],
+    'fsx': [fsx.encode()],
   };
 }
 
@@ -161,8 +159,8 @@ final class AwsM2Environment extends Resource {
     List<RefTo<AwsSecurityGroup>>? securityGroupIds,
     List<RefTo<AwsSubnet>>? subnetIds,
     TfArg<Map<String, String>>? tags,
-    List<M2EnvironmentHighAvailabilityConfig>? highAvailabilityConfig,
-    List<M2EnvironmentStorageConfiguration>? storageConfiguration,
+    M2EnvironmentHighAvailabilityConfig? highAvailabilityConfig,
+    M2EnvironmentStorageConfiguration? storageConfiguration,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -187,11 +185,11 @@ final class AwsM2Environment extends Resource {
            'tags': ?tags,
            if (highAvailabilityConfig != null)
              'high_availability_config': TfArg.literal([
-               for (final e in highAvailabilityConfig) e.encode(),
+               highAvailabilityConfig.encode(),
              ]),
            if (storageConfiguration != null)
              'storage_configuration': TfArg.literal([
-               for (final e in storageConfiguration) e.encode(),
+               storageConfiguration.encode(),
              ]),
          },
        );

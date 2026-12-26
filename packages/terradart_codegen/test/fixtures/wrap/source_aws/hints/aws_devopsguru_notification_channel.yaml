@@ -17,3 +17,8 @@ properties:
           - "LOW"
           - "MEDIUM"
           - "HIGH"
+required_blocks:
+  - "sns"
+single_blocks:
+  - "filters"
+  - "sns"

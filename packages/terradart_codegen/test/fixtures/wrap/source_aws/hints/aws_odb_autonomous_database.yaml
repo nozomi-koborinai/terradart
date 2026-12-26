@@ -159,3 +159,16 @@ exactly_one_of_groups:
   - ["source_configuration.clone_to_refreshable", "source_configuration.cross_region_data_guard", "source_configuration.cross_region_disaster_recovery", "source_configuration.database_clone", "source_configuration.point_in_time_restore", "source_configuration.restore_from_backup"]
 at_most_one_of_groups:
   - ["admin_password", "admin_password_source", "admin_password_wo"]
+single_blocks:
+  - "admin_password_source"
+  - "admin_password_source.customer_managed_aws_secret"
+  - "long_term_backup_schedule"
+  - "resource_pool_summary"
+  - "source_configuration"
+  - "source_configuration.clone_to_refreshable"
+  - "source_configuration.cross_region_data_guard"
+  - "source_configuration.cross_region_disaster_recovery"
+  - "source_configuration.database_clone"
+  - "source_configuration.point_in_time_restore"
+  - "source_configuration.restore_from_backup"
+  - "transportable_tablespace"

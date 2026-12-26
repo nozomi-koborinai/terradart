@@ -114,7 +114,7 @@ final class AwsOdbCloudAutonomousVmCluster extends Resource {
     TfArg<Map<String, String>>? tags,
     TfArg<String>? timeZone,
     required TfArg<num> totalContainerDatabases,
-    List<OdbCloudAutonomousVmClusterMaintenanceWindow>? maintenanceWindow,
+    required OdbCloudAutonomousVmClusterMaintenanceWindow maintenanceWindow,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -144,10 +144,7 @@ final class AwsOdbCloudAutonomousVmCluster extends Resource {
            'tags': ?tags,
            'time_zone': ?timeZone,
            'total_container_databases': totalContainerDatabases,
-           if (maintenanceWindow != null)
-             'maintenance_window': TfArg.literal([
-               for (final e in maintenanceWindow) e.encode(),
-             ]),
+           'maintenance_window': TfArg.literal([maintenanceWindow.encode()]),
          },
        );
 

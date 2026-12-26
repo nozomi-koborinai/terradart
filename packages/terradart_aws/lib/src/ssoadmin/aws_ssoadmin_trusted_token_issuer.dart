@@ -26,17 +26,15 @@ extension type const SsoadminTrustedTokenIssuerType._(TfArg<String> _)
 /// `aws_ssoadmin_trusted_token_issuer` (derived from provider schema).
 @immutable
 final class SsoadminTrustedTokenIssuerConfiguration {
-  const SsoadminTrustedTokenIssuerConfiguration({this.oidcJwtConfiguration});
+  const SsoadminTrustedTokenIssuerConfiguration({
+    required this.oidcJwtConfiguration,
+  });
 
-  final List<SsoadminTrustedTokenIssuerOidcJwtConfiguration>?
-  oidcJwtConfiguration;
+  final SsoadminTrustedTokenIssuerOidcJwtConfiguration oidcJwtConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
-    if (oidcJwtConfiguration != null)
-      'oidc_jwt_configuration': [
-        for (final e in oidcJwtConfiguration!) e.encode(),
-      ],
+    'oidc_jwt_configuration': [oidcJwtConfiguration.encode()],
   };
 }
 
@@ -100,7 +98,7 @@ final class AwsSsoadminTrustedTokenIssuer extends Resource {
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     required SsoadminTrustedTokenIssuerType trustedTokenIssuerType,
-    List<SsoadminTrustedTokenIssuerConfiguration>?
+    required SsoadminTrustedTokenIssuerConfiguration
     trustedTokenIssuerConfiguration,
     super.lifecycle,
     super.dependsOn,
@@ -115,10 +113,9 @@ final class AwsSsoadminTrustedTokenIssuer extends Resource {
            'region': ?region,
            'tags': ?tags,
            'trusted_token_issuer_type': trustedTokenIssuerType,
-           if (trustedTokenIssuerConfiguration != null)
-             'trusted_token_issuer_configuration': TfArg.literal([
-               for (final e in trustedTokenIssuerConfiguration) e.encode(),
-             ]),
+           'trusted_token_issuer_configuration': TfArg.literal([
+             trustedTokenIssuerConfiguration.encode(),
+           ]),
          },
        );
 

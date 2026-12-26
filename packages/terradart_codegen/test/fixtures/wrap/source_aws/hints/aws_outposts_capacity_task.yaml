@@ -16,3 +16,5 @@ properties:
     enum_values:
       - "WAIT_FOR_EVACUATION"
       - "FAIL_TASK"
+single_blocks:
+  - "instances_to_exclude"

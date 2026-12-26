@@ -34,19 +34,17 @@ extension type const NetworksecuritymanagerScopeSpecializedScopeType._(
 final class NetworksecuritymanagerScopeConfiguration {
   const NetworksecuritymanagerScopeConfiguration({
     this.accountFilter,
-    this.resourceScope,
+    required this.resourceScope,
   });
 
-  final List<NetworksecuritymanagerScopeAccountFilter>? accountFilter;
+  final NetworksecuritymanagerScopeAccountFilter? accountFilter;
 
-  final List<NetworksecuritymanagerScopeResourceScope>? resourceScope;
+  final List<NetworksecuritymanagerScopeResourceScope> resourceScope;
 
   @internal
   Map<String, Object?> encode() => {
-    if (accountFilter != null)
-      'account_filter': [for (final e in accountFilter!) e.encode()],
-    if (resourceScope != null)
-      'resource_scope': [for (final e in resourceScope!) e.encode()],
+    if (accountFilter != null) 'account_filter': [accountFilter!.encode()],
+    'resource_scope': [for (final e in resourceScope) e.encode()],
   };
 }
 
@@ -59,12 +57,12 @@ sealed class NetworksecuritymanagerScopeAccountFilter {
 
   /// Sets `exclude`.
   const factory NetworksecuritymanagerScopeAccountFilter.exclude(
-    List<NetworksecuritymanagerScopeAccountFilterExclude> exclude,
+    NetworksecuritymanagerScopeAccountFilterExclude exclude,
   ) = NetworksecuritymanagerScopeAccountFilterExcludeChoice;
 
   /// Sets `include`.
   const factory NetworksecuritymanagerScopeAccountFilter.include(
-    List<NetworksecuritymanagerScopeAccountFilterInclude> include,
+    NetworksecuritymanagerScopeAccountFilterInclude include,
   ) = NetworksecuritymanagerScopeAccountFilterIncludeChoice;
 
   /// Sets `include_all`.
@@ -85,7 +83,7 @@ final class NetworksecuritymanagerScopeAccountFilterExcludeChoice
     extends NetworksecuritymanagerScopeAccountFilter {
   const NetworksecuritymanagerScopeAccountFilterExcludeChoice(this.exclude);
 
-  final List<NetworksecuritymanagerScopeAccountFilterExclude> exclude;
+  final NetworksecuritymanagerScopeAccountFilterExclude exclude;
 
   @internal
   @override
@@ -94,7 +92,7 @@ final class NetworksecuritymanagerScopeAccountFilterExcludeChoice
   @internal
   @override
   Map<String, Object?> encode() => {
-    'exclude': [for (final e in exclude) e.encode()],
+    'exclude': [exclude.encode()],
   };
 }
 
@@ -103,7 +101,7 @@ final class NetworksecuritymanagerScopeAccountFilterIncludeChoice
     extends NetworksecuritymanagerScopeAccountFilter {
   const NetworksecuritymanagerScopeAccountFilterIncludeChoice(this.include);
 
-  final List<NetworksecuritymanagerScopeAccountFilterInclude> include;
+  final NetworksecuritymanagerScopeAccountFilterInclude include;
 
   @internal
   @override
@@ -112,7 +110,7 @@ final class NetworksecuritymanagerScopeAccountFilterIncludeChoice
   @internal
   @override
   Map<String, Object?> encode() => {
-    'include': [for (final e in include) e.encode()],
+    'include': [include.encode()],
   };
 }
 
@@ -202,12 +200,12 @@ sealed class NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAl
 
   /// Sets `exclude`.
   const factory NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAll.exclude(
-    List<NetworksecuritymanagerScopeResourceScopeExclude> exclude,
+    NetworksecuritymanagerScopeResourceScopeExclude exclude,
   ) = NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllExclude;
 
   /// Sets `include`.
   const factory NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAll.include(
-    List<NetworksecuritymanagerScopeResourceScopeInclude> include,
+    NetworksecuritymanagerScopeResourceScopeInclude include,
   ) = NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllInclude;
 
   /// Sets `include_all`.
@@ -231,7 +229,7 @@ final class NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAll
     this.exclude,
   );
 
-  final List<NetworksecuritymanagerScopeResourceScopeExclude> exclude;
+  final NetworksecuritymanagerScopeResourceScopeExclude exclude;
 
   @internal
   @override
@@ -240,7 +238,7 @@ final class NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAll
   @internal
   @override
   Map<String, Object?> encode() => {
-    'exclude': [for (final e in exclude) e.encode()],
+    'exclude': [exclude.encode()],
   };
 }
 
@@ -252,7 +250,7 @@ final class NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAll
     this.include,
   );
 
-  final List<NetworksecuritymanagerScopeResourceScopeInclude> include;
+  final NetworksecuritymanagerScopeResourceScopeInclude include;
 
   @internal
   @override
@@ -261,7 +259,7 @@ final class NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAll
   @internal
   @override
   Map<String, Object?> encode() => {
-    'include': [for (final e in include) e.encode()],
+    'include': [include.encode()],
   };
 }
 
@@ -341,13 +339,12 @@ final class NetworksecuritymanagerScopeResourceScopeExclude {
 
   final TfArg<List<String>>? explicitArns;
 
-  final List<NetworksecuritymanagerScopeExpression>? expression;
+  final NetworksecuritymanagerScopeExpression? expression;
 
   @internal
   Map<String, Object?> encode() => {
     'explicit_arns': ?explicitArns?.toTfJson(),
-    if (expression != null)
-      'expression': [for (final e in expression!) e.encode()],
+    if (expression != null) 'expression': [expression!.encode()],
   };
 }
 
@@ -365,12 +362,12 @@ sealed class NetworksecuritymanagerScopeExpression {
 
   /// Sets `criteria`.
   const factory NetworksecuritymanagerScopeExpression.criteria(
-    List<NetworksecuritymanagerScopeCriteria> criteria,
+    NetworksecuritymanagerScopeCriteria criteria,
   ) = NetworksecuritymanagerScopeExpressionCriteria;
 
   /// Sets `not`.
   const factory NetworksecuritymanagerScopeExpression.not(
-    List<NetworksecuritymanagerScopeNot> not,
+    NetworksecuritymanagerScopeNot not,
   ) = NetworksecuritymanagerScopeExpressionNot;
 
   /// Sets `or`.
@@ -409,7 +406,7 @@ final class NetworksecuritymanagerScopeExpressionCriteria
     extends NetworksecuritymanagerScopeExpression {
   const NetworksecuritymanagerScopeExpressionCriteria(this.criteria);
 
-  final List<NetworksecuritymanagerScopeCriteria> criteria;
+  final NetworksecuritymanagerScopeCriteria criteria;
 
   @internal
   @override
@@ -418,7 +415,7 @@ final class NetworksecuritymanagerScopeExpressionCriteria
   @internal
   @override
   Map<String, Object?> encode() => {
-    'criteria': [for (final e in criteria) e.encode()],
+    'criteria': [criteria.encode()],
   };
 }
 
@@ -427,7 +424,7 @@ final class NetworksecuritymanagerScopeExpressionNot
     extends NetworksecuritymanagerScopeExpression {
   const NetworksecuritymanagerScopeExpressionNot(this.not);
 
-  final List<NetworksecuritymanagerScopeNot> not;
+  final NetworksecuritymanagerScopeNot not;
 
   @internal
   @override
@@ -436,7 +433,7 @@ final class NetworksecuritymanagerScopeExpressionNot
   @internal
   @override
   Map<String, Object?> encode() => {
-    'not': [for (final e in not) e.encode()],
+    'not': [not.encode()],
   };
 }
 
@@ -467,7 +464,7 @@ sealed class NetworksecuritymanagerScopeAnd {
 
   /// Sets `alb_config`.
   const factory NetworksecuritymanagerScopeAnd.albConfig(
-    List<NetworksecuritymanagerScopeAlbConfig> albConfig,
+    NetworksecuritymanagerScopeAlbConfig albConfig,
   ) = NetworksecuritymanagerScopeAndAlbConfig;
 
   /// Sets `tags`.
@@ -488,7 +485,7 @@ final class NetworksecuritymanagerScopeAndAlbConfig
     extends NetworksecuritymanagerScopeAnd {
   const NetworksecuritymanagerScopeAndAlbConfig(this.albConfig);
 
-  final List<NetworksecuritymanagerScopeAlbConfig> albConfig;
+  final NetworksecuritymanagerScopeAlbConfig albConfig;
 
   @internal
   @override
@@ -497,7 +494,7 @@ final class NetworksecuritymanagerScopeAndAlbConfig
   @internal
   @override
   Map<String, Object?> encode() => {
-    'alb_config': [for (final e in albConfig) e.encode()],
+    'alb_config': [albConfig.encode()],
   };
 }
 
@@ -594,7 +591,7 @@ sealed class NetworksecuritymanagerScopeCriteria {
 
   /// Sets `alb_config`.
   const factory NetworksecuritymanagerScopeCriteria.albConfig(
-    List<NetworksecuritymanagerScopeAlbConfig> albConfig,
+    NetworksecuritymanagerScopeAlbConfig albConfig,
   ) = NetworksecuritymanagerScopeCriteriaAlbConfig;
 
   /// Sets `tags`.
@@ -615,7 +612,7 @@ final class NetworksecuritymanagerScopeCriteriaAlbConfig
     extends NetworksecuritymanagerScopeCriteria {
   const NetworksecuritymanagerScopeCriteriaAlbConfig(this.albConfig);
 
-  final List<NetworksecuritymanagerScopeAlbConfig> albConfig;
+  final NetworksecuritymanagerScopeAlbConfig albConfig;
 
   @internal
   @override
@@ -624,7 +621,7 @@ final class NetworksecuritymanagerScopeCriteriaAlbConfig
   @internal
   @override
   Map<String, Object?> encode() => {
-    'alb_config': [for (final e in albConfig) e.encode()],
+    'alb_config': [albConfig.encode()],
   };
 }
 
@@ -653,7 +650,7 @@ sealed class NetworksecuritymanagerScopeNot {
 
   /// Sets `alb_config`.
   const factory NetworksecuritymanagerScopeNot.albConfig(
-    List<NetworksecuritymanagerScopeAlbConfig> albConfig,
+    NetworksecuritymanagerScopeAlbConfig albConfig,
   ) = NetworksecuritymanagerScopeNotAlbConfig;
 
   /// Sets `tags`.
@@ -674,7 +671,7 @@ final class NetworksecuritymanagerScopeNotAlbConfig
     extends NetworksecuritymanagerScopeNot {
   const NetworksecuritymanagerScopeNotAlbConfig(this.albConfig);
 
-  final List<NetworksecuritymanagerScopeAlbConfig> albConfig;
+  final NetworksecuritymanagerScopeAlbConfig albConfig;
 
   @internal
   @override
@@ -683,7 +680,7 @@ final class NetworksecuritymanagerScopeNotAlbConfig
   @internal
   @override
   Map<String, Object?> encode() => {
-    'alb_config': [for (final e in albConfig) e.encode()],
+    'alb_config': [albConfig.encode()],
   };
 }
 
@@ -712,7 +709,7 @@ sealed class NetworksecuritymanagerScopeOr {
 
   /// Sets `alb_config`.
   const factory NetworksecuritymanagerScopeOr.albConfig(
-    List<NetworksecuritymanagerScopeAlbConfig> albConfig,
+    NetworksecuritymanagerScopeAlbConfig albConfig,
   ) = NetworksecuritymanagerScopeOrAlbConfig;
 
   /// Sets `tags`.
@@ -733,7 +730,7 @@ final class NetworksecuritymanagerScopeOrAlbConfig
     extends NetworksecuritymanagerScopeOr {
   const NetworksecuritymanagerScopeOrAlbConfig(this.albConfig);
 
-  final List<NetworksecuritymanagerScopeAlbConfig> albConfig;
+  final NetworksecuritymanagerScopeAlbConfig albConfig;
 
   @internal
   @override
@@ -742,7 +739,7 @@ final class NetworksecuritymanagerScopeOrAlbConfig
   @internal
   @override
   Map<String, Object?> encode() => {
-    'alb_config': [for (final e in albConfig) e.encode()],
+    'alb_config': [albConfig.encode()],
   };
 }
 
@@ -773,13 +770,12 @@ final class NetworksecuritymanagerScopeResourceScopeInclude {
 
   final TfArg<List<String>>? explicitArns;
 
-  final List<NetworksecuritymanagerScopeExpression>? expression;
+  final NetworksecuritymanagerScopeExpression? expression;
 
   @internal
   Map<String, Object?> encode() => {
     'explicit_arns': ?explicitArns?.toTfJson(),
-    if (expression != null)
-      'expression': [for (final e in expression!) e.encode()],
+    if (expression != null) 'expression': [expression!.encode()],
   };
 }
 
@@ -793,7 +789,7 @@ final class AwsNetworksecuritymanagerScope extends Resource {
     TfArg<String>? region,
     NetworksecuritymanagerScopeSpecializedScopeType? specializedScopeType,
     TfArg<Map<String, String>>? tags,
-    List<NetworksecuritymanagerScopeConfiguration>? scopeConfiguration,
+    required NetworksecuritymanagerScopeConfiguration scopeConfiguration,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -807,10 +803,7 @@ final class AwsNetworksecuritymanagerScope extends Resource {
            'region': ?region,
            'specialized_scope_type': ?specializedScopeType,
            'tags': ?tags,
-           if (scopeConfiguration != null)
-             'scope_configuration': TfArg.literal([
-               for (final e in scopeConfiguration) e.encode(),
-             ]),
+           'scope_configuration': TfArg.literal([scopeConfiguration.encode()]),
          },
        );
 

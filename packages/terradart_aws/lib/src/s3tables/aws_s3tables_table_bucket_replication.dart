@@ -13,14 +13,13 @@ const Set<String> _awsS3tablesTableBucketReplicationSensitive = <String>{};
 /// `aws_s3tables_table_bucket_replication` (derived from provider schema).
 @immutable
 final class S3tablesTableBucketReplicationRule {
-  const S3tablesTableBucketReplicationRule({this.destination});
+  const S3tablesTableBucketReplicationRule({required this.destination});
 
-  final List<S3tablesTableBucketReplicationDestination>? destination;
+  final List<S3tablesTableBucketReplicationDestination> destination;
 
   @internal
   Map<String, Object?> encode() => {
-    if (destination != null)
-      'destination': [for (final e in destination!) e.encode()],
+    'destination': [for (final e in destination) e.encode()],
   };
 }
 
@@ -49,7 +48,7 @@ final class AwsS3tablesTableBucketReplication extends Resource {
     TfArg<String>? region,
     required RefTo<AwsIamRole> role,
     required RefTo<AwsS3tablesTableBucket> tableBucketArn,
-    List<S3tablesTableBucketReplicationRule>? rule,
+    S3tablesTableBucketReplicationRule? rule,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -60,8 +59,7 @@ final class AwsS3tablesTableBucketReplication extends Resource {
            'region': ?region,
            'role': role.encodeAs('arn'),
            'table_bucket_arn': tableBucketArn.encodeAs('arn'),
-           if (rule != null)
-             'rule': TfArg.literal([for (final e in rule) e.encode()]),
+           if (rule != null) 'rule': TfArg.literal([rule.encode()]),
          },
        );
 

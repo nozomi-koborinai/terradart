@@ -99,7 +99,7 @@ final class AwsS3controlDirectoryBucketAccessPointScope extends Resource {
     required TfArg<String> accountId,
     required RefTo<AwsS3AccessPoint> name,
     TfArg<String>? region,
-    List<S3controlDirectoryBucketAccessPointScope>? scope,
+    required S3controlDirectoryBucketAccessPointScope scope,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -110,8 +110,7 @@ final class AwsS3controlDirectoryBucketAccessPointScope extends Resource {
            'account_id': accountId,
            'name': name.encodeAs('name'),
            'region': ?region,
-           if (scope != null)
-             'scope': TfArg.literal([for (final e in scope) e.encode()]),
+           'scope': TfArg.literal([scope.encode()]),
          },
        );
 

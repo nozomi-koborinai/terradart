@@ -16,3 +16,5 @@ properties:
       - "w3c"
       - "raw"
       - "parquet"
+single_blocks:
+  - "delivery_destination_configuration"

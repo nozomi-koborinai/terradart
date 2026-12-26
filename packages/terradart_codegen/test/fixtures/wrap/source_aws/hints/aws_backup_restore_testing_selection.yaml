@@ -4,3 +4,5 @@
 provider_version: "6.75.0"
 exactly_one_of_groups:
   - ["protected_resource_arns", "protected_resource_conditions"]
+single_blocks:
+  - "protected_resource_conditions"

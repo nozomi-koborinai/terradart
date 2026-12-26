@@ -17,3 +17,5 @@ properties:
         enum_values:
           - "AUTOMATIC"
           - "MANUAL"
+single_blocks:
+  - "single_sign_on"

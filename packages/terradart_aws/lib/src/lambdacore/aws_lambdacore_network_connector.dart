@@ -16,15 +16,13 @@ const Set<String> _awsLambdacoreNetworkConnectorSensitive = <String>{};
 final class LambdacoreNetworkConnectorConfiguration {
   const LambdacoreNetworkConnectorConfiguration({this.vpcEgressConfiguration});
 
-  final List<LambdacoreNetworkConnectorVpcEgressConfiguration>?
+  final LambdacoreNetworkConnectorVpcEgressConfiguration?
   vpcEgressConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
     if (vpcEgressConfiguration != null)
-      'vpc_egress_configuration': [
-        for (final e in vpcEgressConfiguration!) e.encode(),
-      ],
+      'vpc_egress_configuration': [vpcEgressConfiguration!.encode()],
   };
 }
 
@@ -120,7 +118,7 @@ final class AwsLambdacoreNetworkConnector extends Resource {
     required TfArg<String> name,
     required RefTo<AwsIamRole> operatorRole,
     TfArg<String>? region,
-    List<LambdacoreNetworkConnectorConfiguration>? configuration,
+    required LambdacoreNetworkConnectorConfiguration configuration,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -131,10 +129,7 @@ final class AwsLambdacoreNetworkConnector extends Resource {
            'name': name,
            'operator_role': operatorRole.encodeAs('arn'),
            'region': ?region,
-           if (configuration != null)
-             'configuration': TfArg.literal([
-               for (final e in configuration) e.encode(),
-             ]),
+           'configuration': TfArg.literal([configuration.encode()]),
          },
        );
 

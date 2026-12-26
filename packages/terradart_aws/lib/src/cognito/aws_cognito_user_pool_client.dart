@@ -294,9 +294,9 @@ final class AwsCognitoUserPoolClient extends Resource {
     TfArg<List<String>>? supportedIdentityProviders,
     required RefTo<AwsCognitoUserPool> userPoolId,
     TfArg<List<String>>? writeAttributes,
-    List<CognitoUserPoolClientAnalyticsConfiguration>? analyticsConfiguration,
-    List<CognitoUserPoolClientRefreshTokenRotation>? refreshTokenRotation,
-    List<CognitoUserPoolClientTokenValidityUnits>? tokenValidityUnits,
+    CognitoUserPoolClientAnalyticsConfiguration? analyticsConfiguration,
+    CognitoUserPoolClientRefreshTokenRotation? refreshTokenRotation,
+    CognitoUserPoolClientTokenValidityUnits? tokenValidityUnits,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -329,15 +329,15 @@ final class AwsCognitoUserPoolClient extends Resource {
            'write_attributes': ?writeAttributes,
            if (analyticsConfiguration != null)
              'analytics_configuration': TfArg.literal([
-               for (final e in analyticsConfiguration) e.encode(),
+               analyticsConfiguration.encode(),
              ]),
            if (refreshTokenRotation != null)
              'refresh_token_rotation': TfArg.literal([
-               for (final e in refreshTokenRotation) e.encode(),
+               refreshTokenRotation.encode(),
              ]),
            if (tokenValidityUnits != null)
              'token_validity_units': TfArg.literal([
-               for (final e in tokenValidityUnits) e.encode(),
+               tokenValidityUnits.encode(),
              ]),
          },
        );

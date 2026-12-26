@@ -31,3 +31,18 @@ properties:
             enum_values:
               - "no"
               - "password"
+required_blocks:
+  - "settings"
+single_blocks:
+  - "settings"
+  - "settings.doc_db_settings"
+  - "settings.ibm_db2_luw_settings"
+  - "settings.ibm_db2_zos_settings"
+  - "settings.maria_db_settings"
+  - "settings.microsoft_sql_server_settings"
+  - "settings.mongo_db_settings"
+  - "settings.mysql_settings"
+  - "settings.oracle_settings"
+  - "settings.postgresql_settings"
+  - "settings.redshift_settings"
+  - "settings.sybase_ase_settings"

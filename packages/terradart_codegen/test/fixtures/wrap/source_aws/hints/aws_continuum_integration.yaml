@@ -22,3 +22,12 @@ properties:
               - "NONE"
 exactly_one_of_groups:
   - ["provider_configuration.github", "provider_configuration.gitlab", "provider_configuration.s3"]
+required_blocks:
+  - "provider_configuration"
+  - "provider_configuration.github.authorization"
+single_blocks:
+  - "provider_configuration"
+  - "provider_configuration.github"
+  - "provider_configuration.github.authorization"
+  - "provider_configuration.gitlab"
+  - "provider_configuration.s3"

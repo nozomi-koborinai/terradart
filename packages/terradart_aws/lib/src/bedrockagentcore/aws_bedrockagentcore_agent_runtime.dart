@@ -48,13 +48,12 @@ sealed class BedrockagentcoreAgentRuntimeArtifact {
 
   /// Sets `code_configuration`.
   const factory BedrockagentcoreAgentRuntimeArtifact.codeConfiguration(
-    List<BedrockagentcoreAgentRuntimeCodeConfiguration> codeConfiguration,
+    BedrockagentcoreAgentRuntimeCodeConfiguration codeConfiguration,
   ) = BedrockagentcoreAgentRuntimeArtifactCodeConfiguration;
 
   /// Sets `container_configuration`.
   const factory BedrockagentcoreAgentRuntimeArtifact.containerConfiguration(
-    List<BedrockagentcoreAgentRuntimeContainerConfiguration>
-    containerConfiguration,
+    BedrockagentcoreAgentRuntimeContainerConfiguration containerConfiguration,
   ) = BedrockagentcoreAgentRuntimeArtifactContainerConfiguration;
 
   /// The Terraform argument this choice sets.
@@ -72,7 +71,7 @@ final class BedrockagentcoreAgentRuntimeArtifactCodeConfiguration
     this.codeConfiguration,
   );
 
-  final List<BedrockagentcoreAgentRuntimeCodeConfiguration> codeConfiguration;
+  final BedrockagentcoreAgentRuntimeCodeConfiguration codeConfiguration;
 
   @internal
   @override
@@ -81,7 +80,7 @@ final class BedrockagentcoreAgentRuntimeArtifactCodeConfiguration
   @internal
   @override
   Map<String, Object?> encode() => {
-    'code_configuration': [for (final e in codeConfiguration) e.encode()],
+    'code_configuration': [codeConfiguration.encode()],
   };
 }
 
@@ -92,7 +91,7 @@ final class BedrockagentcoreAgentRuntimeArtifactContainerConfiguration
     this.containerConfiguration,
   );
 
-  final List<BedrockagentcoreAgentRuntimeContainerConfiguration>
+  final BedrockagentcoreAgentRuntimeContainerConfiguration
   containerConfiguration;
 
   @internal
@@ -102,9 +101,7 @@ final class BedrockagentcoreAgentRuntimeArtifactContainerConfiguration
   @internal
   @override
   Map<String, Object?> encode() => {
-    'container_configuration': [
-      for (final e in containerConfiguration) e.encode(),
-    ],
+    'container_configuration': [containerConfiguration.encode()],
   };
 }
 
@@ -122,13 +119,13 @@ final class BedrockagentcoreAgentRuntimeCodeConfiguration {
 
   final BedrockagentcoreAgentRuntime runtime;
 
-  final List<BedrockagentcoreAgentRuntimeCode>? code;
+  final BedrockagentcoreAgentRuntimeCode? code;
 
   @internal
   Map<String, Object?> encode() => {
     'entry_point': entryPoint.toTfJson(),
     'runtime': runtime.toTfJson(),
-    if (code != null) 'code': [for (final e in code!) e.encode()],
+    if (code != null) 'code': [code!.encode()],
   };
 }
 
@@ -174,11 +171,11 @@ extension type const BedrockagentcoreAgentRuntime._(TfArg<String> _)
 final class BedrockagentcoreAgentRuntimeCode {
   const BedrockagentcoreAgentRuntimeCode({this.s3});
 
-  final List<BedrockagentcoreAgentRuntimeS3>? s3;
+  final BedrockagentcoreAgentRuntimeS3? s3;
 
   @internal
   Map<String, Object?> encode() => {
-    if (s3 != null) 's3': [for (final e in s3!) e.encode()],
+    if (s3 != null) 's3': [s3!.encode()],
   };
 }
 
@@ -228,15 +225,12 @@ final class BedrockagentcoreAgentRuntimeAuthorizerConfiguration {
     this.customJwtAuthorizer,
   });
 
-  final List<BedrockagentcoreAgentRuntimeCustomJwtAuthorizer>?
-  customJwtAuthorizer;
+  final BedrockagentcoreAgentRuntimeCustomJwtAuthorizer? customJwtAuthorizer;
 
   @internal
   Map<String, Object?> encode() => {
     if (customJwtAuthorizer != null)
-      'custom_jwt_authorizer': [
-        for (final e in customJwtAuthorizer!) e.encode(),
-      ],
+      'custom_jwt_authorizer': [customJwtAuthorizer!.encode()],
   };
 }
 
@@ -263,12 +257,12 @@ final class BedrockagentcoreAgentRuntimeCustomJwtAuthorizer {
 
   final TfArg<String> discoveryUrl;
 
-  final List<BedrockagentcoreAgentRuntimeAllowedWorkloadConfiguration>?
+  final BedrockagentcoreAgentRuntimeAllowedWorkloadConfiguration?
   allowedWorkloadConfiguration;
 
   final List<BedrockagentcoreAgentRuntimeCustomClaim>? customClaim;
 
-  final List<BedrockagentcoreAgentRuntimePrivateEndpoint>? privateEndpoint;
+  final BedrockagentcoreAgentRuntimePrivateEndpoint? privateEndpoint;
 
   final List<BedrockagentcoreAgentRuntimePrivateEndpointOverrides>?
   privateEndpointOverrides;
@@ -281,12 +275,12 @@ final class BedrockagentcoreAgentRuntimeCustomJwtAuthorizer {
     'discovery_url': discoveryUrl.toTfJson(),
     if (allowedWorkloadConfiguration != null)
       'allowed_workload_configuration': [
-        for (final e in allowedWorkloadConfiguration!) e.encode(),
+        allowedWorkloadConfiguration!.encode(),
       ],
     if (customClaim != null)
       'custom_claim': [for (final e in customClaim!) e.encode()],
     if (privateEndpoint != null)
-      'private_endpoint': [for (final e in privateEndpoint!) e.encode()],
+      'private_endpoint': [privateEndpoint!.encode()],
     if (privateEndpointOverrides != null)
       'private_endpoint_overrides': [
         for (final e in privateEndpointOverrides!) e.encode(),
@@ -335,7 +329,7 @@ final class BedrockagentcoreAgentRuntimeCustomClaim {
   const BedrockagentcoreAgentRuntimeCustomClaim({
     required this.inboundTokenClaimName,
     required this.inboundTokenClaimValueType,
-    this.authorizingClaimMatchValue,
+    required this.authorizingClaimMatchValue,
   });
 
   final TfArg<String> inboundTokenClaimName;
@@ -343,17 +337,14 @@ final class BedrockagentcoreAgentRuntimeCustomClaim {
   final BedrockagentcoreAgentRuntimeInboundTokenClaimValueType
   inboundTokenClaimValueType;
 
-  final List<BedrockagentcoreAgentRuntimeAuthorizingClaimMatchValue>?
+  final BedrockagentcoreAgentRuntimeAuthorizingClaimMatchValue
   authorizingClaimMatchValue;
 
   @internal
   Map<String, Object?> encode() => {
     'inbound_token_claim_name': inboundTokenClaimName.toTfJson(),
     'inbound_token_claim_value_type': inboundTokenClaimValueType.toTfJson(),
-    if (authorizingClaimMatchValue != null)
-      'authorizing_claim_match_value': [
-        for (final e in authorizingClaimMatchValue!) e.encode(),
-      ],
+    'authorizing_claim_match_value': [authorizingClaimMatchValue.encode()],
   };
 }
 
@@ -390,18 +381,17 @@ extension type const BedrockagentcoreAgentRuntimeInboundTokenClaimValueType._(
 final class BedrockagentcoreAgentRuntimeAuthorizingClaimMatchValue {
   const BedrockagentcoreAgentRuntimeAuthorizingClaimMatchValue({
     required this.claimMatchOperator,
-    this.claimMatchValue,
+    required this.claimMatchValue,
   });
 
   final BedrockagentcoreAgentRuntimeClaimMatchOperator claimMatchOperator;
 
-  final List<BedrockagentcoreAgentRuntimeClaimMatchValue>? claimMatchValue;
+  final BedrockagentcoreAgentRuntimeClaimMatchValue claimMatchValue;
 
   @internal
   Map<String, Object?> encode() => {
     'claim_match_operator': claimMatchOperator.toTfJson(),
-    if (claimMatchValue != null)
-      'claim_match_value': [for (final e in claimMatchValue!) e.encode()],
+    'claim_match_value': [claimMatchValue.encode()],
   };
 }
 
@@ -463,12 +453,12 @@ sealed class BedrockagentcoreAgentRuntimePrivateEndpoint {
 
   /// Sets `managed_vpc_resource`.
   const factory BedrockagentcoreAgentRuntimePrivateEndpoint.managedVpcResource(
-    List<BedrockagentcoreAgentRuntimeManagedVpcResource> managedVpcResource,
+    BedrockagentcoreAgentRuntimeManagedVpcResource managedVpcResource,
   ) = BedrockagentcoreAgentRuntimePrivateEndpointManagedVpcResource;
 
   /// Sets `self_managed_lattice_resource`.
   const factory BedrockagentcoreAgentRuntimePrivateEndpoint.selfManagedLatticeResource(
-    List<BedrockagentcoreAgentRuntimeSelfManagedLatticeResource>
+    BedrockagentcoreAgentRuntimeSelfManagedLatticeResource
     selfManagedLatticeResource,
   ) = BedrockagentcoreAgentRuntimePrivateEndpointSelfManagedLatticeResource;
 
@@ -487,7 +477,7 @@ final class BedrockagentcoreAgentRuntimePrivateEndpointManagedVpcResource
     this.managedVpcResource,
   );
 
-  final List<BedrockagentcoreAgentRuntimeManagedVpcResource> managedVpcResource;
+  final BedrockagentcoreAgentRuntimeManagedVpcResource managedVpcResource;
 
   @internal
   @override
@@ -496,7 +486,7 @@ final class BedrockagentcoreAgentRuntimePrivateEndpointManagedVpcResource
   @internal
   @override
   Map<String, Object?> encode() => {
-    'managed_vpc_resource': [for (final e in managedVpcResource) e.encode()],
+    'managed_vpc_resource': [managedVpcResource.encode()],
   };
 }
 
@@ -507,7 +497,7 @@ final class BedrockagentcoreAgentRuntimePrivateEndpointSelfManagedLatticeResourc
     this.selfManagedLatticeResource,
   );
 
-  final List<BedrockagentcoreAgentRuntimeSelfManagedLatticeResource>
+  final BedrockagentcoreAgentRuntimeSelfManagedLatticeResource
   selfManagedLatticeResource;
 
   @internal
@@ -517,9 +507,7 @@ final class BedrockagentcoreAgentRuntimePrivateEndpointSelfManagedLatticeResourc
   @internal
   @override
   Map<String, Object?> encode() => {
-    'self_managed_lattice_resource': [
-      for (final e in selfManagedLatticeResource) e.encode(),
-    ],
+    'self_managed_lattice_resource': [selfManagedLatticeResource.encode()],
   };
 }
 
@@ -607,18 +595,17 @@ final class BedrockagentcoreAgentRuntimeSelfManagedLatticeResource {
 final class BedrockagentcoreAgentRuntimePrivateEndpointOverrides {
   const BedrockagentcoreAgentRuntimePrivateEndpointOverrides({
     required this.domain,
-    this.privateEndpoint,
+    required this.privateEndpoint,
   });
 
   final TfArg<String> domain;
 
-  final List<BedrockagentcoreAgentRuntimePrivateEndpoint>? privateEndpoint;
+  final BedrockagentcoreAgentRuntimePrivateEndpoint privateEndpoint;
 
   @internal
   Map<String, Object?> encode() => {
     'domain': domain.toTfJson(),
-    if (privateEndpoint != null)
-      'private_endpoint': [for (final e in privateEndpoint!) e.encode()],
+    'private_endpoint': [privateEndpoint.encode()],
   };
 }
 
@@ -631,17 +618,17 @@ sealed class BedrockagentcoreAgentRuntimeFilesystemConfiguration {
 
   /// Sets `efs_access_point`.
   const factory BedrockagentcoreAgentRuntimeFilesystemConfiguration.efsAccessPoint(
-    List<BedrockagentcoreAgentRuntimeEfsAccessPoint> efsAccessPoint,
+    BedrockagentcoreAgentRuntimeEfsAccessPoint efsAccessPoint,
   ) = BedrockagentcoreAgentRuntimeFilesystemConfigurationEfsAccessPoint;
 
   /// Sets `s3_files_access_point`.
   const factory BedrockagentcoreAgentRuntimeFilesystemConfiguration.s3FilesAccessPoint(
-    List<BedrockagentcoreAgentRuntimeS3FilesAccessPoint> s3FilesAccessPoint,
+    BedrockagentcoreAgentRuntimeS3FilesAccessPoint s3FilesAccessPoint,
   ) = BedrockagentcoreAgentRuntimeFilesystemConfigurationS3FilesAccessPoint;
 
   /// Sets `session_storage`.
   const factory BedrockagentcoreAgentRuntimeFilesystemConfiguration.sessionStorage(
-    List<BedrockagentcoreAgentRuntimeSessionStorage> sessionStorage,
+    BedrockagentcoreAgentRuntimeSessionStorage sessionStorage,
   ) = BedrockagentcoreAgentRuntimeFilesystemConfigurationSessionStorage;
 
   /// The Terraform argument this choice sets.
@@ -659,7 +646,7 @@ final class BedrockagentcoreAgentRuntimeFilesystemConfigurationEfsAccessPoint
     this.efsAccessPoint,
   );
 
-  final List<BedrockagentcoreAgentRuntimeEfsAccessPoint> efsAccessPoint;
+  final BedrockagentcoreAgentRuntimeEfsAccessPoint efsAccessPoint;
 
   @internal
   @override
@@ -668,7 +655,7 @@ final class BedrockagentcoreAgentRuntimeFilesystemConfigurationEfsAccessPoint
   @internal
   @override
   Map<String, Object?> encode() => {
-    'efs_access_point': [for (final e in efsAccessPoint) e.encode()],
+    'efs_access_point': [efsAccessPoint.encode()],
   };
 }
 
@@ -679,7 +666,7 @@ final class BedrockagentcoreAgentRuntimeFilesystemConfigurationS3FilesAccessPoin
     this.s3FilesAccessPoint,
   );
 
-  final List<BedrockagentcoreAgentRuntimeS3FilesAccessPoint> s3FilesAccessPoint;
+  final BedrockagentcoreAgentRuntimeS3FilesAccessPoint s3FilesAccessPoint;
 
   @internal
   @override
@@ -688,7 +675,7 @@ final class BedrockagentcoreAgentRuntimeFilesystemConfigurationS3FilesAccessPoin
   @internal
   @override
   Map<String, Object?> encode() => {
-    's3_files_access_point': [for (final e in s3FilesAccessPoint) e.encode()],
+    's3_files_access_point': [s3FilesAccessPoint.encode()],
   };
 }
 
@@ -699,7 +686,7 @@ final class BedrockagentcoreAgentRuntimeFilesystemConfigurationSessionStorage
     this.sessionStorage,
   );
 
-  final List<BedrockagentcoreAgentRuntimeSessionStorage> sessionStorage;
+  final BedrockagentcoreAgentRuntimeSessionStorage sessionStorage;
 
   @internal
   @override
@@ -708,7 +695,7 @@ final class BedrockagentcoreAgentRuntimeFilesystemConfigurationSessionStorage
   @internal
   @override
   Map<String, Object?> encode() => {
-    'session_storage': [for (final e in sessionStorage) e.encode()],
+    'session_storage': [sessionStorage.encode()],
   };
 }
 
@@ -775,13 +762,13 @@ final class BedrockagentcoreAgentRuntimeNetworkConfiguration {
 
   final BedrockagentcoreAgentRuntimeNetworkMode networkMode;
 
-  final List<BedrockagentcoreAgentRuntimeNetworkModeConfig>? networkModeConfig;
+  final BedrockagentcoreAgentRuntimeNetworkModeConfig? networkModeConfig;
 
   @internal
   Map<String, Object?> encode() => {
     'network_mode': networkMode.toTfJson(),
     if (networkModeConfig != null)
-      'network_mode_config': [for (final e in networkModeConfig!) e.encode()],
+      'network_mode_config': [networkModeConfig!.encode()],
   };
 }
 
@@ -905,16 +892,15 @@ final class AwsBedrockagentcoreAgentRuntime extends Resource {
     TfArg<String>? region,
     required RefTo<AwsIamRole> roleArn,
     TfArg<Map<String, String>>? tags,
-    List<BedrockagentcoreAgentRuntimeArtifact>? agentRuntimeArtifact,
-    List<BedrockagentcoreAgentRuntimeAuthorizerConfiguration>?
+    required BedrockagentcoreAgentRuntimeArtifact agentRuntimeArtifact,
+    BedrockagentcoreAgentRuntimeAuthorizerConfiguration?
     authorizerConfiguration,
     List<BedrockagentcoreAgentRuntimeFilesystemConfiguration>?
     filesystemConfiguration,
-    List<BedrockagentcoreAgentRuntimeNetworkConfiguration>?
+    required BedrockagentcoreAgentRuntimeNetworkConfiguration
     networkConfiguration,
-    List<BedrockagentcoreAgentRuntimeProtocolConfiguration>?
-    protocolConfiguration,
-    List<BedrockagentcoreAgentRuntimeRequestHeaderConfiguration>?
+    BedrockagentcoreAgentRuntimeProtocolConfiguration? protocolConfiguration,
+    BedrockagentcoreAgentRuntimeRequestHeaderConfiguration?
     requestHeaderConfiguration,
     super.lifecycle,
     super.dependsOn,
@@ -931,29 +917,27 @@ final class AwsBedrockagentcoreAgentRuntime extends Resource {
            'region': ?region,
            'role_arn': roleArn.encodeAs('arn'),
            'tags': ?tags,
-           if (agentRuntimeArtifact != null)
-             'agent_runtime_artifact': TfArg.literal([
-               for (final e in agentRuntimeArtifact) e.encode(),
-             ]),
+           'agent_runtime_artifact': TfArg.literal([
+             agentRuntimeArtifact.encode(),
+           ]),
            if (authorizerConfiguration != null)
              'authorizer_configuration': TfArg.literal([
-               for (final e in authorizerConfiguration) e.encode(),
+               authorizerConfiguration.encode(),
              ]),
            if (filesystemConfiguration != null)
              'filesystem_configuration': TfArg.literal([
                for (final e in filesystemConfiguration) e.encode(),
              ]),
-           if (networkConfiguration != null)
-             'network_configuration': TfArg.literal([
-               for (final e in networkConfiguration) e.encode(),
-             ]),
+           'network_configuration': TfArg.literal([
+             networkConfiguration.encode(),
+           ]),
            if (protocolConfiguration != null)
              'protocol_configuration': TfArg.literal([
-               for (final e in protocolConfiguration) e.encode(),
+               protocolConfiguration.encode(),
              ]),
            if (requestHeaderConfiguration != null)
              'request_header_configuration': TfArg.literal([
-               for (final e in requestHeaderConfiguration) e.encode(),
+               requestHeaderConfiguration.encode(),
              ]),
          },
        );

@@ -55,7 +55,7 @@ final class AwsWorkspacesPool extends Resource {
     required WorkspacesPoolRunningMode runningMode,
     TfArg<Map<String, String>>? tags,
     TfArg<List<Map<String, Object?>>>? timeoutSettings,
-    List<WorkspacesPoolCapacity>? capacity,
+    WorkspacesPoolCapacity? capacity,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -72,8 +72,7 @@ final class AwsWorkspacesPool extends Resource {
            'running_mode': runningMode,
            'tags': ?tags,
            'timeout_settings': ?timeoutSettings,
-           if (capacity != null)
-             'capacity': TfArg.literal([for (final e in capacity) e.encode()]),
+           if (capacity != null) 'capacity': TfArg.literal([capacity.encode()]),
          },
        );
 

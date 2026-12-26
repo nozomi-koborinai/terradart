@@ -1601,6 +1601,170 @@ paramOrder: [name, mode, kind, regions, grants, settings]
     });
   });
 
+  group('WrapCommand block limits', () {
+    late Directory tmp;
+    late String source;
+
+    Map<String, Object?> list(
+      Map<String, Object?> block, {
+      Map<String, Object?> limits = const {},
+      String nesting = 'list',
+    }) => {'nesting_mode': nesting, 'block': block, ...limits};
+    Map<String, Object?> strings(List<String> names) => {
+      for (final name in names) name: {'type': 'string', 'optional': true},
+    };
+
+    setUp(() {
+      tmp = Directory.systemTemp.createTempSync('wrap_block_limits_');
+      source = p.join(tmp.path, 'source');
+      Directory(p.join(source, 'hints')).createSync(recursive: true);
+      Directory(p.join(tmp.path, 'overrides')).createSync();
+      File(p.join(source, 'provider_version.txt')).writeAsStringSync('1.0.0\n');
+      File(p.join(source, 'schema.json')).writeAsStringSync(
+        jsonEncode({
+          'format_version': '1.0',
+          'provider_schemas': {
+            'registry.terraform.io/example/x': {
+              'resource_schemas': {
+                'x_thing': {
+                  'version': 0,
+                  'block': {
+                    'attributes': {
+                      'id': {'type': 'string', 'computed': true},
+                    },
+                    'block_types': {
+                      'rule': list({
+                        'attributes': strings(['label']),
+                        'block_types': {
+                          'filter': list({
+                            'attributes': strings(['prefix']),
+                          }, nesting: 'set'),
+                          'hidden': list({
+                            'attributes': strings(['secret']),
+                          }),
+                        },
+                      }),
+                      'expiry': list({
+                        'attributes': strings(['days']),
+                      }),
+                      'target': list({
+                        'attributes': strings(['url']),
+                        'block_types': {
+                          'queue': list({
+                            'attributes': strings(['arn']),
+                          }),
+                        },
+                      }),
+                      'grant': list({
+                        'attributes': strings(['who']),
+                      }),
+                      'legacy': list(
+                        {
+                          'attributes': strings(['mode']),
+                        },
+                        limits: {'max_items': 1},
+                      ),
+                    },
+                  },
+                },
+              },
+            },
+          },
+        }),
+      );
+      File(p.join(tmp.path, 'overrides', 'x_thing.yaml')).writeAsStringSync('''
+outputDir: thing
+deriveNestedTypes: true
+deriveExactlyOne: true
+nestedTypeExcludes: [rule.hidden]
+paramOrder: [rule, expiry, target, grant, legacy]
+''');
+    });
+    tearDown(() => tmp.deleteSync(recursive: true));
+
+    Future<(int, String)> wrap(String limits) async {
+      File(
+        p.join(source, 'hints', 'x_thing.yaml'),
+      ).writeAsStringSync('provider_version: "1.0.0"\n$limits');
+      final err = StringBuffer();
+      final code = await IOOverrides.runZoned(
+        () => buildCliRunner().run([
+          'wrap',
+          '--provider',
+          'example/x',
+          '--source',
+          source,
+          '--output',
+          _libSrcOut(tmp),
+          '--overrides-root',
+          p.join(tmp.path, 'overrides'),
+          '--only',
+          'x_thing',
+          '--provider-enums',
+        ]),
+        stderr: () => _BufferSink(err),
+      );
+      return (code!, err.toString());
+    }
+
+    String emitted() => File(
+      p.join(_libSrcOut(tmp), 'thing', 'x_thing.dart'),
+    ).readAsStringSync().replaceAll(RegExp(r'\s+'), ' ');
+
+    test('a single block is one helper in a list, a required one is a '
+        'required parameter', () async {
+      final (code, err) = await wrap('''
+exactly_one_of_groups:
+  - ["target.queue", "target.url"]
+required_blocks: ["rule", "rule.filter", "target"]
+single_blocks: ["expiry", "legacy", "rule", "rule.filter", "rule.hidden", "target", "target.queue"]
+''');
+      expect(code, CliExitCodes.success, reason: err);
+      final src = emitted();
+      expect(src, contains('required XThingRule rule,'));
+      expect(src, contains("'rule': TfArg.literal([rule.encode()])"));
+      expect(src, contains('XThingExpiry? expiry,'));
+      expect(
+        src,
+        contains(
+          "if (expiry != null) 'expiry': TfArg.literal([expiry.encode()])",
+        ),
+      );
+      expect(src, contains('final XThingFilter filter;'));
+      expect(src, contains("'filter': [filter.encode()]"));
+      expect(src, contains('required XThingTarget target,'));
+      expect(src, contains("'queue': [queue.encode()]"));
+      expect(src, contains('List<XThingGrant>? grant,'));
+      expect(
+        src,
+        contains('final TfArg<List<Map<String, dynamic>>>? hidden;'),
+        reason: 'an excluded child is the JSON itself',
+      );
+      expect(
+        src,
+        contains("'legacy': TfArg.literal(legacy.encode())"),
+        reason: 'schema.json limits this block, so its JSON is an object',
+      );
+    });
+
+    test('without hints each of them is an optional list', () async {
+      final (code, err) = await wrap('');
+      expect(code, CliExitCodes.success, reason: err);
+      final src = emitted();
+      expect(src, contains('List<XThingRule>? rule,'));
+      expect(src, contains('List<XThingExpiry>? expiry,'));
+      expect(src, contains('final List<XThingFilter>? filter;'));
+    });
+
+    test('a path that names no block fails', () async {
+      for (final path in ['gone', 'rule.label', 'rule.gone']) {
+        final (code, err) = await wrap('single_blocks: ["$path"]\n');
+        expect(code, CliExitCodes.dataError, reason: path);
+        expect(err, contains('single_blocks $path names no list or set'));
+      }
+    });
+  });
+
   group('WrapCommand data-source hints', () {
     late Directory tmp;
     late String source;

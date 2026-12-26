@@ -15,3 +15,7 @@ properties:
           - "PutObject"
           - "DeleteObject"
           - "AbortMultipartUpload"
+required_blocks:
+  - "scope"
+single_blocks:
+  - "scope"

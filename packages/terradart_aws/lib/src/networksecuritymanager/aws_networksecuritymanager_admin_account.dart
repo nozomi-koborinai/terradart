@@ -18,17 +18,15 @@ final class NetworksecuritymanagerAdminAccountAdminScope {
     this.scopeFilter,
   });
 
-  final List<NetworksecuritymanagerAdminAccountFirewallTypeScope>?
-  firewallTypeScope;
+  final NetworksecuritymanagerAdminAccountFirewallTypeScope? firewallTypeScope;
 
-  final List<NetworksecuritymanagerAdminAccountScopeFilter>? scopeFilter;
+  final NetworksecuritymanagerAdminAccountScopeFilter? scopeFilter;
 
   @internal
   Map<String, Object?> encode() => {
     if (firewallTypeScope != null)
-      'firewall_type_scope': [for (final e in firewallTypeScope!) e.encode()],
-    if (scopeFilter != null)
-      'scope_filter': [for (final e in scopeFilter!) e.encode()],
+      'firewall_type_scope': [firewallTypeScope!.encode()],
+    if (scopeFilter != null) 'scope_filter': [scopeFilter!.encode()],
   };
 }
 
@@ -94,7 +92,7 @@ sealed class NetworksecuritymanagerAdminAccountScopeFilter {
 
   /// Sets `exclude_only`.
   const factory NetworksecuritymanagerAdminAccountScopeFilter.excludeOnly(
-    List<NetworksecuritymanagerAdminAccountExcludeOnly> excludeOnly,
+    NetworksecuritymanagerAdminAccountExcludeOnly excludeOnly,
   ) = NetworksecuritymanagerAdminAccountScopeFilterExcludeOnly;
 
   /// Sets `include_all`.
@@ -104,7 +102,7 @@ sealed class NetworksecuritymanagerAdminAccountScopeFilter {
 
   /// Sets `include_only`.
   const factory NetworksecuritymanagerAdminAccountScopeFilter.includeOnly(
-    List<NetworksecuritymanagerAdminAccountIncludeOnly> includeOnly,
+    NetworksecuritymanagerAdminAccountIncludeOnly includeOnly,
   ) = NetworksecuritymanagerAdminAccountScopeFilterIncludeOnly;
 
   /// The Terraform argument this choice sets.
@@ -122,7 +120,7 @@ final class NetworksecuritymanagerAdminAccountScopeFilterExcludeOnly
     this.excludeOnly,
   );
 
-  final List<NetworksecuritymanagerAdminAccountExcludeOnly> excludeOnly;
+  final NetworksecuritymanagerAdminAccountExcludeOnly excludeOnly;
 
   @internal
   @override
@@ -131,7 +129,7 @@ final class NetworksecuritymanagerAdminAccountScopeFilterExcludeOnly
   @internal
   @override
   Map<String, Object?> encode() => {
-    'exclude_only': [for (final e in excludeOnly) e.encode()],
+    'exclude_only': [excludeOnly.encode()],
   };
 }
 
@@ -160,7 +158,7 @@ final class NetworksecuritymanagerAdminAccountScopeFilterIncludeOnly
     this.includeOnly,
   );
 
-  final List<NetworksecuritymanagerAdminAccountIncludeOnly> includeOnly;
+  final NetworksecuritymanagerAdminAccountIncludeOnly includeOnly;
 
   @internal
   @override
@@ -169,7 +167,7 @@ final class NetworksecuritymanagerAdminAccountScopeFilterIncludeOnly
   @internal
   @override
   Map<String, Object?> encode() => {
-    'include_only': [for (final e in includeOnly) e.encode()],
+    'include_only': [includeOnly.encode()],
   };
 }
 
@@ -220,7 +218,7 @@ final class AwsNetworksecuritymanagerAdminAccount extends Resource {
     required TfArg<String> accountId,
     required TfArg<num> priority,
     TfArg<String>? region,
-    List<NetworksecuritymanagerAdminAccountAdminScope>? adminScope,
+    NetworksecuritymanagerAdminAccountAdminScope? adminScope,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -232,9 +230,7 @@ final class AwsNetworksecuritymanagerAdminAccount extends Resource {
            'priority': priority,
            'region': ?region,
            if (adminScope != null)
-             'admin_scope': TfArg.literal([
-               for (final e in adminScope) e.encode(),
-             ]),
+             'admin_scope': TfArg.literal([adminScope.encode()]),
          },
        );
 

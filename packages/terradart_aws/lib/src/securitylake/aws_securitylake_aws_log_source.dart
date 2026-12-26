@@ -39,7 +39,7 @@ final class AwsSecuritylakeAwsLogSource extends Resource {
   AwsSecuritylakeAwsLogSource(
     super.localName, {
     TfArg<String>? region,
-    List<SecuritylakeAwsLogSource>? source,
+    required SecuritylakeAwsLogSource source,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -48,8 +48,7 @@ final class AwsSecuritylakeAwsLogSource extends Resource {
          terraformType: tfType,
          argMap: {
            'region': ?region,
-           if (source != null)
-             'source': TfArg.literal([for (final e in source) e.encode()]),
+           'source': TfArg.literal([source.encode()]),
          },
        );
 

@@ -4,3 +4,13 @@
 provider_version: "6.75.0"
 exactly_one_of_groups:
   - ["condition.match_base_paths", "condition.match_headers"]
+required_blocks:
+  - "action"
+  - "action.invoke_api"
+  - "condition"
+  - "condition.match_headers.any_of"
+single_blocks:
+  - "action.invoke_api"
+  - "condition.match_base_paths"
+  - "condition.match_headers"
+  - "condition.match_headers.any_of"
