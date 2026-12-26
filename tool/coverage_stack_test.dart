@@ -24,6 +24,15 @@ final class _LineStack implements CoverageStackGenerator {
   String get slug => 'test_leftover';
 
   @override
+  String get dummiesName => 'test';
+
+  @override
+  Set<FactoryKind> get coveredKinds => const {
+    FactoryKind.resource,
+    FactoryKind.dataSource,
+  };
+
+  @override
   Set<String> get bindings => const {'leftover', 'saId'};
 
   @override
@@ -341,9 +350,21 @@ AwsDirectoryServiceTrust.remoteDomainName: 'example.com'
   test('every bump.exampleGenerator has a coverage stack, and only those', () {
     final generators = {
       for (final lane in parseBumpLanes(File(providersPath).readAsStringSync()))
-        ?lane.exampleGenerator,
+        ...lane.exampleGenerators,
     };
     expect(kCoverageStacks.keys.toSet(), generators);
+  });
+
+  test('google has both resource and data-source coverage stacks', () {
+    final lanes = CoverageLane.readAll('google');
+    expect(lanes.map((l) => l.generator.slug), [
+      'google_leftover',
+      'data_source_leftover',
+    ]);
+    expect(lanes.map((l) => l.dummies.path), [
+      'tool/coverage_dummies/google_leftover.yaml',
+      'tool/coverage_dummies/google.yaml',
+    ]);
   });
 
   group('only the driver writes a coverage stack', () {
@@ -1228,6 +1249,15 @@ final class _WrappedSealedStack implements CoverageStackGenerator {
   String get slug => 'wrapped_sealed_leftover';
 
   @override
+  String get dummiesName => 'test';
+
+  @override
+  Set<FactoryKind> get coveredKinds => const {
+    FactoryKind.resource,
+    FactoryKind.dataSource,
+  };
+
+  @override
   Set<String> get bindings => const {};
 
   @override
@@ -1248,6 +1278,15 @@ final class _WrappedSealedStack implements CoverageStackGenerator {
 final class _UnplaceableOnIncludeStack implements CoverageStackGenerator {
   @override
   String get slug => 'unplaceable_leftover';
+
+  @override
+  String get dummiesName => 'test';
+
+  @override
+  Set<FactoryKind> get coveredKinds => const {
+    FactoryKind.resource,
+    FactoryKind.dataSource,
+  };
 
   @override
   Set<String> get bindings => const {};
@@ -1275,6 +1314,15 @@ final class _SharedBlockStack implements CoverageStackGenerator {
   String get slug => 'shared_block_leftover';
 
   @override
+  String get dummiesName => 'test';
+
+  @override
+  Set<FactoryKind> get coveredKinds => const {
+    FactoryKind.resource,
+    FactoryKind.dataSource,
+  };
+
+  @override
   Set<String> get bindings => const {};
 
   @override
@@ -1298,6 +1346,15 @@ final class _SharedBlockStack implements CoverageStackGenerator {
 final class _BlockStack implements CoverageStackGenerator {
   @override
   String get slug => 'block_leftover';
+
+  @override
+  String get dummiesName => 'test';
+
+  @override
+  Set<FactoryKind> get coveredKinds => const {
+    FactoryKind.resource,
+    FactoryKind.dataSource,
+  };
 
   @override
   Set<String> get bindings => const {};
