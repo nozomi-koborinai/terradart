@@ -3,6 +3,44 @@
 # re-extract with the command in README.md.
 provider_version: "5.16.0"
 properties:
+  - api_name: filter
+    properties:
+      - api_name: dimension
+        properties:
+          - api_name: name
+            enum_values:
+              - "ChargeType"
+              - "Frequency"
+              - "InvoiceId"
+              - "Meter"
+              - "MeterCategory"
+              - "MeterSubCategory"
+              - "PartNumber"
+              - "PricingModel"
+              - "Product"
+              - "ProductOrderId"
+              - "ProductOrderName"
+              - "PublisherType"
+              - "ReservationId"
+              - "ReservationName"
+              - "ResourceGroupName"
+              - "ResourceGuid"
+              - "ResourceId"
+              - "ResourceLocation"
+              - "ResourceType"
+              - "ServiceFamily"
+              - "ServiceName"
+              - "SubscriptionID"
+              - "SubscriptionName"
+              - "UnitOfMeasure"
+          - api_name: operator
+            enum_values:
+              - "In"
+      - api_name: tag
+        properties:
+          - api_name: operator
+            enum_values:
+              - "In"
   - api_name: notification
     properties:
       - api_name: operator
@@ -14,3 +52,11 @@ properties:
         enum_values:
           - "Actual"
           - "Forecasted"
+  - api_name: time_grain
+    enum_values:
+      - "Annually"
+      - "BillingAnnual"
+      - "BillingMonth"
+      - "BillingQuarter"
+      - "Monthly"
+      - "Quarterly"

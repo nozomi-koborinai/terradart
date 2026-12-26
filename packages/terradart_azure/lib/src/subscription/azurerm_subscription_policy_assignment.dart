@@ -20,13 +20,35 @@ final class SubscriptionPolicyAssignmentIdentity {
 
   final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final SubscriptionPolicyAssignmentType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const SubscriptionPolicyAssignmentType._(TfArg<String> _)
+    implements TfArg<String> {
+  SubscriptionPolicyAssignmentType.variable(String name)
+    : this._(TfArg.variable(name));
+  SubscriptionPolicyAssignmentType.expression(String template)
+    : this._(TfArg.expression(template));
+  const SubscriptionPolicyAssignmentType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = SubscriptionPolicyAssignmentType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = SubscriptionPolicyAssignmentType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+
+  static const List<SubscriptionPolicyAssignmentType> values = [
+    userAssigned,
+    systemAssigned,
+  ];
 }
 
 /// Typed helper for the `non_compliance_message` block of
@@ -82,7 +104,7 @@ final class SubscriptionPolicyAssignmentOverridesSelectors {
 
   final TfArg<List<String>>? inCase;
 
-  final TfArg<String>? kind;
+  final SubscriptionPolicyAssignmentOverridesKind? kind;
 
   final TfArg<List<String>>? notIn;
 
@@ -92,6 +114,32 @@ final class SubscriptionPolicyAssignmentOverridesSelectors {
     'kind': ?kind?.toTfJson(),
     'not_in': ?notIn?.toTfJson(),
   };
+}
+
+/// `kind` — derived from the provider schema description.
+extension type const SubscriptionPolicyAssignmentOverridesKind._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  SubscriptionPolicyAssignmentOverridesKind.variable(String name)
+    : this._(TfArg.variable(name));
+  SubscriptionPolicyAssignmentOverridesKind.expression(String template)
+    : this._(TfArg.expression(template));
+  const SubscriptionPolicyAssignmentOverridesKind.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const policyDefinitionReferenceId =
+      SubscriptionPolicyAssignmentOverridesKind._(
+        TfArgLiteral('policyDefinitionReferenceId'),
+      );
+  static const resourceLocation = SubscriptionPolicyAssignmentOverridesKind._(
+    TfArgLiteral('resourceLocation'),
+  );
+
+  static const List<SubscriptionPolicyAssignmentOverridesKind> values = [
+    policyDefinitionReferenceId,
+    resourceLocation,
+  ];
 }
 
 /// Typed helper for the `resource_selectors` block of
@@ -126,7 +174,7 @@ final class SubscriptionPolicyAssignmentResourceSelectorsSelectors {
 
   final TfArg<List<String>>? inCase;
 
-  final TfArg<String> kind;
+  final SubscriptionPolicyAssignmentResourceSelectorsKind kind;
 
   final TfArg<List<String>>? notIn;
 
@@ -136,6 +184,35 @@ final class SubscriptionPolicyAssignmentResourceSelectorsSelectors {
     'kind': kind.toTfJson(),
     'not_in': ?notIn?.toTfJson(),
   };
+}
+
+/// `kind` — derived from the provider schema description.
+extension type const SubscriptionPolicyAssignmentResourceSelectorsKind._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  SubscriptionPolicyAssignmentResourceSelectorsKind.variable(String name)
+    : this._(TfArg.variable(name));
+  SubscriptionPolicyAssignmentResourceSelectorsKind.expression(String template)
+    : this._(TfArg.expression(template));
+  const SubscriptionPolicyAssignmentResourceSelectorsKind.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const resourceLocation =
+      SubscriptionPolicyAssignmentResourceSelectorsKind._(
+        TfArgLiteral('resourceLocation'),
+      );
+  static const resourceType =
+      SubscriptionPolicyAssignmentResourceSelectorsKind._(
+        TfArgLiteral('resourceType'),
+      );
+  static const resourceWithoutLocation =
+      SubscriptionPolicyAssignmentResourceSelectorsKind._(
+        TfArgLiteral('resourceWithoutLocation'),
+      );
+
+  static const List<SubscriptionPolicyAssignmentResourceSelectorsKind> values =
+      [resourceLocation, resourceType, resourceWithoutLocation];
 }
 
 /// Factory wrapper for `azurerm_subscription_policy_assignment`.

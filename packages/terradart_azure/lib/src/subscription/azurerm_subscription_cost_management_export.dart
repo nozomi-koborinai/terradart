@@ -9,6 +9,64 @@ import '../storage/azurerm_storage_container.dart' show AzurermStorageContainer;
 const Set<String> _azurermSubscriptionCostManagementExportSensitive =
     <String>{};
 
+/// Subscription Cost Management Export File enum for `file_format`.
+extension type const SubscriptionCostManagementExportFileFormat._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  SubscriptionCostManagementExportFileFormat.variable(String name)
+    : this._(TfArg.variable(name));
+  SubscriptionCostManagementExportFileFormat.expression(String template)
+    : this._(TfArg.expression(template));
+  const SubscriptionCostManagementExportFileFormat.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const csv = SubscriptionCostManagementExportFileFormat._(
+    TfArgLiteral('Csv'),
+  );
+  static const parquet = SubscriptionCostManagementExportFileFormat._(
+    TfArgLiteral('Parquet'),
+  );
+
+  static const List<SubscriptionCostManagementExportFileFormat> values = [
+    csv,
+    parquet,
+  ];
+}
+
+/// Subscription Cost Management Export Recurrence enum for `recurrence_type`.
+extension type const SubscriptionCostManagementExportRecurrenceType._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  SubscriptionCostManagementExportRecurrenceType.variable(String name)
+    : this._(TfArg.variable(name));
+  SubscriptionCostManagementExportRecurrenceType.expression(String template)
+    : this._(TfArg.expression(template));
+  const SubscriptionCostManagementExportRecurrenceType.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const annually = SubscriptionCostManagementExportRecurrenceType._(
+    TfArgLiteral('Annually'),
+  );
+  static const daily = SubscriptionCostManagementExportRecurrenceType._(
+    TfArgLiteral('Daily'),
+  );
+  static const monthly = SubscriptionCostManagementExportRecurrenceType._(
+    TfArgLiteral('Monthly'),
+  );
+  static const weekly = SubscriptionCostManagementExportRecurrenceType._(
+    TfArgLiteral('Weekly'),
+  );
+
+  static const List<SubscriptionCostManagementExportRecurrenceType> values = [
+    annually,
+    daily,
+    monthly,
+    weekly,
+  ];
+}
+
 /// Typed helper for the `export_data_options` block of
 /// `azurerm_subscription_cost_management_export` (derived from provider schema).
 @immutable
@@ -18,15 +76,109 @@ final class SubscriptionCostManagementExportDataOptions {
     required this.type,
   });
 
-  final TfArg<String> timeFrame;
+  final SubscriptionCostManagementExportTimeFrame timeFrame;
 
-  final TfArg<String> type;
+  final SubscriptionCostManagementExportType type;
 
   @internal
   Map<String, Object?> encode() => {
     'time_frame': timeFrame.toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `time_frame` — derived from the provider schema description.
+extension type const SubscriptionCostManagementExportTimeFrame._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  SubscriptionCostManagementExportTimeFrame.variable(String name)
+    : this._(TfArg.variable(name));
+  SubscriptionCostManagementExportTimeFrame.expression(String template)
+    : this._(TfArg.expression(template));
+  const SubscriptionCostManagementExportTimeFrame.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const custom = SubscriptionCostManagementExportTimeFrame._(
+    TfArgLiteral('Custom'),
+  );
+  static const billingMonthToDate = SubscriptionCostManagementExportTimeFrame._(
+    TfArgLiteral('BillingMonthToDate'),
+  );
+  static const theLastBillingMonth =
+      SubscriptionCostManagementExportTimeFrame._(
+        TfArgLiteral('TheLastBillingMonth'),
+      );
+  static const theLastMonth = SubscriptionCostManagementExportTimeFrame._(
+    TfArgLiteral('TheLastMonth'),
+  );
+  static const weekToDate = SubscriptionCostManagementExportTimeFrame._(
+    TfArgLiteral('WeekToDate'),
+  );
+  static const monthToDate = SubscriptionCostManagementExportTimeFrame._(
+    TfArgLiteral('MonthToDate'),
+  );
+  static const theLast7days = SubscriptionCostManagementExportTimeFrame._(
+    TfArgLiteral('TheLast7Days'),
+  );
+
+  static const List<SubscriptionCostManagementExportTimeFrame> values = [
+    custom,
+    billingMonthToDate,
+    theLastBillingMonth,
+    theLastMonth,
+    weekToDate,
+    monthToDate,
+    theLast7days,
+  ];
+}
+
+/// `type` — derived from the provider schema description.
+extension type const SubscriptionCostManagementExportType._(TfArg<String> _)
+    implements TfArg<String> {
+  SubscriptionCostManagementExportType.variable(String name)
+    : this._(TfArg.variable(name));
+  SubscriptionCostManagementExportType.expression(String template)
+    : this._(TfArg.expression(template));
+  const SubscriptionCostManagementExportType.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const actualCost = SubscriptionCostManagementExportType._(
+    TfArgLiteral('ActualCost'),
+  );
+  static const amortizedCost = SubscriptionCostManagementExportType._(
+    TfArgLiteral('AmortizedCost'),
+  );
+  static const focusCost = SubscriptionCostManagementExportType._(
+    TfArgLiteral('FocusCost'),
+  );
+  static const priceSheet = SubscriptionCostManagementExportType._(
+    TfArgLiteral('PriceSheet'),
+  );
+  static const reservationDetails = SubscriptionCostManagementExportType._(
+    TfArgLiteral('ReservationDetails'),
+  );
+  static const reservationRecommendations =
+      SubscriptionCostManagementExportType._(
+        TfArgLiteral('ReservationRecommendations'),
+      );
+  static const reservationTransactions = SubscriptionCostManagementExportType._(
+    TfArgLiteral('ReservationTransactions'),
+  );
+  static const usage = SubscriptionCostManagementExportType._(
+    TfArgLiteral('Usage'),
+  );
+
+  static const List<SubscriptionCostManagementExportType> values = [
+    actualCost,
+    amortizedCost,
+    focusCost,
+    priceSheet,
+    reservationDetails,
+    reservationRecommendations,
+    reservationTransactions,
+    usage,
+  ];
 }
 
 /// Typed helper for the `export_data_storage_location` block of
@@ -54,11 +206,11 @@ final class AzurermSubscriptionCostManagementExport extends Resource {
   AzurermSubscriptionCostManagementExport(
     super.localName, {
     TfArg<bool>? active,
-    TfArg<String>? fileFormat,
+    SubscriptionCostManagementExportFileFormat? fileFormat,
     required TfArg<String> name,
     required TfArg<String> recurrencePeriodEndDate,
     required TfArg<String> recurrencePeriodStartDate,
-    required TfArg<String> recurrenceType,
+    required SubscriptionCostManagementExportRecurrenceType recurrenceType,
     required TfArg<String> subscriptionId,
     required SubscriptionCostManagementExportDataOptions exportDataOptions,
     required SubscriptionCostManagementExportDataStorageLocation

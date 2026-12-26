@@ -1012,4 +1012,314 @@ func resourceUnreadable() *Resource {
       ]),
     );
   });
+
+  test(
+    'follows delegated Arguments() bases, helpers and parameterized field helpers, and flags unreadable delegations',
+    () {
+      final root = Directory.systemTemp.createTempSync('azurerm_delegated_');
+      addTearDown(() => root.deleteSync(recursive: true));
+
+      void write(String rel, String src) {
+        final file = File(p.join(root.path, rel));
+        file.parent.createSync(recursive: true);
+        file.writeAsStringSync(src);
+      }
+
+      write(
+        'go.mod',
+        'module github.com/hashicorp/terraform-provider-azurerm\n',
+      );
+      write('internal/provider/provider.go', 'package provider\n');
+      write(
+        'vendor/github.com/hashicorp/go-azure-sdk/resource-manager/demo/constants.go',
+        '''
+package demo
+
+type Kind string
+
+const (
+	KindAlpha Kind = "Alpha"
+	KindBeta  Kind = "Beta"
+)
+
+func PossibleValuesForKind() []string {
+	return []string{string(KindAlpha), string(KindBeta)}
+}
+''',
+      );
+      write(
+        'vendor/github.com/hashicorp/go-azure-helpers/resourcemanager/identity/constants.go',
+        '''
+package identity
+
+type Type string
+
+const (
+	TypeSystemAssigned Type = "SystemAssigned"
+	TypeUserAssigned   Type = "UserAssigned"
+)
+''',
+      );
+      write(
+        'vendor/github.com/hashicorp/go-azure-helpers/resourcemanager/commonschema/identity.go',
+        '''
+package commonschema
+
+import (
+	"github.com/hashicorp/go-azure-helpers/resourcemanager/identity"
+	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
+	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/validation"
+)
+
+func SystemOrUserAssignedIdentityOptional() *schema.Schema {
+	return &schema.Schema{
+		Type:     schema.TypeList,
+		Optional: true,
+		Elem: &schema.Resource{
+			Schema: map[string]*schema.Schema{
+				"type": {
+					Type:     schema.TypeString,
+					Required: true,
+					ValidateFunc: validation.StringInSlice([]string{
+						string(identity.TypeUserAssigned),
+						string(identity.TypeSystemAssigned),
+					}, false),
+				},
+			},
+		},
+	}
+}
+''',
+      );
+      write('internal/services/demo/helpers/base.go', '''
+package helpers
+
+import (
+	"maps"
+
+	"github.com/hashicorp/go-azure-helpers/resourcemanager/commonschema"
+	"github.com/hashicorp/go-azure-sdk/resource-manager/demo"
+	"github.com/hashicorp/terraform-provider-azurerm/internal/tf/pluginsdk"
+	"github.com/hashicorp/terraform-provider-azurerm/internal/tf/validation"
+)
+
+type BaseResource struct{}
+
+func (br BaseResource) Arguments(fields map[string]*pluginsdk.Schema) map[string]*pluginsdk.Schema {
+	output := map[string]*pluginsdk.Schema{
+		"identity": commonschema.SystemOrUserAssignedIdentityOptional(),
+		"mode": {
+			Type:         pluginsdk.TypeString,
+			Optional:     true,
+			ValidateFunc: validation.StringInSlice([]string{"BaseA", "BaseB"}, false),
+		},
+		"kind": {
+			Type:         pluginsdk.TypeString,
+			Optional:     true,
+			ValidateFunc: validation.StringInSlice(demo.PossibleValuesForKind(), false),
+		},
+	}
+	maps.Copy(output, fields)
+	return output
+}
+
+func CommonHelperArgs(tag string) map[string]*pluginsdk.Schema {
+	args := map[string]*pluginsdk.Schema{
+		"primary_script_uri": {
+			Type:         pluginsdk.TypeString,
+			Optional:     true,
+			ExactlyOneOf: []string{"primary_script_uri", "script_content"},
+		},
+		"script_content": {
+			Type:         pluginsdk.TypeString,
+			Optional:     true,
+			ExactlyOneOf: []string{"primary_script_uri", "script_content"},
+		},
+		"condition": {
+			Type:     pluginsdk.TypeList,
+			Optional: true,
+			Elem: &pluginsdk.Resource{
+				Schema: map[string]*pluginsdk.Schema{
+					"alert": ConditionSchema(
+						demo.PossibleValuesForKind(),
+						nil,
+						[]string{"condition.0.alert", "condition.0.severity"},
+					),
+					"severity": ConditionSchema(
+						[]string{string(demo.KindAlpha)},
+						[]string{"Sev0", "Sev1"},
+						[]string{"condition.0.alert", "condition.0.severity"},
+					),
+				},
+			},
+		},
+	}
+	return args
+}
+
+func ConditionSchema(operatorValidateItems, valuesValidateItems []string, atLeastOneOf []string) *pluginsdk.Schema {
+	operatorValidateFunc := validation.StringIsNotEmpty
+	valuesValidateFunc := validation.StringIsNotEmpty
+	if len(operatorValidateItems) > 0 {
+		operatorValidateFunc = validation.StringInSlice(operatorValidateItems, false)
+	}
+	if len(valuesValidateItems) > 0 {
+		valuesValidateFunc = validation.StringInSlice(valuesValidateItems, false)
+	}
+	return &pluginsdk.Schema{
+		Type:         pluginsdk.TypeList,
+		Optional:     true,
+		AtLeastOneOf: atLeastOneOf,
+		Elem: &pluginsdk.Resource{
+			Schema: map[string]*pluginsdk.Schema{
+				"operator": {
+					Type:         pluginsdk.TypeString,
+					Required:     true,
+					ValidateFunc: operatorValidateFunc,
+				},
+				"values": {
+					Type: pluginsdk.TypeList,
+					Elem: &pluginsdk.Schema{
+						Type:         pluginsdk.TypeString,
+						ValidateFunc: valuesValidateFunc,
+					},
+				},
+			},
+		},
+	}
+}
+''');
+      write('internal/services/demo/resources/child_base/resource.go', '''
+package child_base
+
+import (
+	"github.com/hashicorp/terraform-provider-azurerm/internal/services/demo/helpers"
+	"github.com/hashicorp/terraform-provider-azurerm/internal/tf/pluginsdk"
+	"github.com/hashicorp/terraform-provider-azurerm/internal/tf/validation"
+)
+
+type Resource struct {
+	base helpers.BaseResource
+}
+
+func (r Resource) ResourceType() string {
+	return "azurerm_child_base"
+}
+
+func (r Resource) Arguments() map[string]*pluginsdk.Schema {
+	schema := map[string]*pluginsdk.Schema{
+		"mode": {
+			Type:         pluginsdk.TypeString,
+			Optional:     true,
+			ValidateFunc: validation.StringInSlice([]string{"ChildOnly"}, false),
+		},
+	}
+	return r.base.Arguments(schema)
+}
+''');
+      write('internal/services/demo/resources/child_helper/resource.go', '''
+package child_helper
+
+import (
+	"github.com/hashicorp/terraform-provider-azurerm/internal/services/demo/helpers"
+	"github.com/hashicorp/terraform-provider-azurerm/internal/tf/pluginsdk"
+	"github.com/hashicorp/terraform-provider-azurerm/internal/tf/validation"
+)
+
+type Resource struct{}
+
+func (r Resource) ResourceType() string {
+	return "azurerm_child_helper"
+}
+
+func (r Resource) Arguments() map[string]*pluginsdk.Schema {
+	arguments := helpers.CommonHelperArgs("cli")
+	arguments["extra"] = &pluginsdk.Schema{
+		Type:         pluginsdk.TypeString,
+		Optional:     true,
+		ValidateFunc: validation.StringInSlice([]string{"One", "Two"}, false),
+	}
+	return arguments
+}
+''');
+      write('internal/services/demo/resources/unreadable_base/resource.go', '''
+package unreadable_base
+
+import (
+	"github.com/hashicorp/terraform-provider-azurerm/internal/tf/pluginsdk"
+)
+
+type Resource struct {
+	base external.UnknownBase
+}
+
+func (r Resource) ResourceType() string {
+	return "azurerm_unreadable_base"
+}
+
+func (r Resource) Arguments() map[string]*pluginsdk.Schema {
+	schema := map[string]*pluginsdk.Schema{}
+	return r.base.Arguments(schema)
+}
+''');
+      write(
+        'internal/services/demo/resources/unreadable_helper/resource.go',
+        '''
+package unreadable_helper
+
+import (
+	"github.com/hashicorp/terraform-provider-azurerm/internal/services/demo/helpers"
+	"github.com/hashicorp/terraform-provider-azurerm/internal/tf/pluginsdk"
+)
+
+type Resource struct{}
+
+func (r Resource) ResourceType() string {
+	return "azurerm_unreadable_helper"
+}
+
+func (r Resource) Arguments() map[string]*pluginsdk.Schema {
+	args := helpers.NoSuchHelper()
+	return args
+}
+''',
+      );
+
+      final scan = scanAzurermProvider(root);
+      final baseHints = {
+        for (final h in scan.byType['azurerm_child_base']!.hints)
+          h.dotted: h.values,
+      };
+      expect(baseHints, {
+        'identity.type': ['UserAssigned', 'SystemAssigned'],
+        'mode': ['ChildOnly'],
+        'kind': ['Alpha', 'Beta'],
+      });
+
+      final helperType = scan.byType['azurerm_child_helper']!;
+      final helperHints = {
+        for (final h in helperType.hints) h.dotted: h.values,
+      };
+      expect(helperHints, {
+        'condition.alert.operator': ['Alpha', 'Beta'],
+        'condition.severity.operator': ['Alpha'],
+        'condition.severity.values': ['Sev0', 'Sev1'],
+        'extra': ['One', 'Two'],
+      });
+      expect(helperType.groups, [
+        [
+          ['primary_script_uri'],
+          ['script_content'],
+        ],
+      ]);
+
+      expect(
+        scan.unresolvedSites,
+        unorderedEquals([
+          'azurerm_unreadable_base Arguments',
+          'azurerm_unreadable_helper Arguments',
+        ]),
+      );
+    },
+  );
 }
