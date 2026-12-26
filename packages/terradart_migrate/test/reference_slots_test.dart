@@ -160,6 +160,7 @@ terraform {
 variable "extra" { type = list(string) }
 variable "on" { type = bool }
 variable "size" { type = number }
+variable "named" { type = map(string) }
 resource "google_x_network" "main" { name = "main" }
 resource "google_x_network" "n" {
   count = 2
@@ -176,6 +177,10 @@ resource "google_x_network" "k" {
 resource "google_x_network" "maybe" {
   count = var.size
   name  = "maybe"
+}
+resource "google_x_network" "keyed" {
+  for_each = var.named
+  name     = each.value
 }
 resource "google_x_vm" "vm" {
   $argument
@@ -318,6 +323,12 @@ void main() {
       'concat(google_x_network.n[*].self_link, [google_x_network.main.self_link])':
           '.literal([n0.ref, n1.ref, main.ref])',
       '[one(google_x_network.o[*].self_link)]': '.literal([o0.ref])',
+      'google_x_network.n[*]["self_link"]': '.literal([n0.ref, n1.ref])',
+      'google_x_network.n[*]["id"]':
+          ".literal([n0.ref.pinned('id'), n1.ref.pinned('id')])",
+      'google_x_network.n[*].labels["a"]':
+          ".literal([n0.ref.pinned('labels[\"a\"]'), "
+          "n1.ref.pinned('labels[\"a\"]')])",
     };
     lists.forEach((source, dart) {
       test('list $source', () => expect(argument('networks', source), dart));
@@ -325,6 +336,8 @@ void main() {
 
     const single = {
       '(google_x_network.main.self_link)': 'main.ref',
+      'google_x_network.main["self_link"]': 'main.ref',
+      'google_x_network.main["id"]': "main.ref.pinned('id')",
       'element(google_x_network.n[*].self_link, 3)': 'n1.ref',
       'element(google_x_network.n, 0).self_link': 'n0.ref',
       'google_x_network.n[*].self_link[1]': null,
@@ -335,6 +348,13 @@ void main() {
       test('single $source', () {
         expect(argument('network', source), dart ?? startsWith('.expression('));
       });
+    });
+
+    test('a for_each key of a block kept in Terraform is not an attribute', () {
+      expect(
+        argument('network', 'google_x_network.keyed["eu"].self_link'),
+        r""".expression(r'${google_x_network.keyed["eu"].self_link}')""",
+      );
     });
 
     for (final source in [
