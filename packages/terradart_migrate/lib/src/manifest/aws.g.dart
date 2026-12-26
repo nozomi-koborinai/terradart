@@ -264297,6 +264297,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'CodepipelineEvents',
         ),
         MigrateSlot(
