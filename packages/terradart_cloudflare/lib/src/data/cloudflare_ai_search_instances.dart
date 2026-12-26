@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../ai/cloudflare_ai_search_namespace.dart'
+    show CloudflareAiSearchNamespace;
 
 /// Sensitive field paths for `cloudflare_ai_search_instances`.
 const Set<String> _cloudflareAiSearchInstancesSensitive = <String>{};
@@ -55,7 +57,7 @@ final class DataCloudflareAiSearchInstances extends Data {
     RefTo<CloudflareAccount>? accountId,
     TfArg<String>? hostname,
     TfArg<num>? maxItems,
-    TfArg<String>? namespace,
+    RefTo<CloudflareAiSearchNamespace>? namespace,
     DataAiSearchInstancesOrderBy? orderBy,
     DataAiSearchInstancesOrderByDirection? orderByDirection,
     TfArg<String>? search,
@@ -68,7 +70,7 @@ final class DataCloudflareAiSearchInstances extends Data {
            'account_id': ?accountId?.encodeAs('id'),
            'hostname': ?hostname,
            'max_items': ?maxItems,
-           'namespace': ?namespace,
+           'namespace': ?namespace?.encodeAs('name'),
            'order_by': ?orderBy,
            'order_by_direction': ?orderByDirection,
            'search': ?search,

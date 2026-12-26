@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../secrets/cloudflare_secrets_store.dart' show CloudflareSecretsStore;
 
 /// Sensitive field paths for `cloudflare_secrets_store_secrets`.
 const Set<String> _cloudflareSecretsStoreSecretsSensitive = <String>{};
@@ -66,7 +67,7 @@ final class DataCloudflareSecretsStoreSecrets extends Data {
     DataSecretsStoreSecretsOrder? order,
     TfArg<List<String>>? scopes,
     TfArg<String>? search,
-    required TfArg<String> storeId,
+    required RefTo<CloudflareSecretsStore> storeId,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -79,7 +80,7 @@ final class DataCloudflareSecretsStoreSecrets extends Data {
            'order': ?order,
            'scopes': ?scopes,
            'search': ?search,
-           'store_id': storeId,
+           'store_id': storeId.encodeAs('id'),
          },
        );
 

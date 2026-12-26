@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../pipeline/cloudflare_pipeline.dart' show CloudflarePipeline;
 
 /// Sensitive field paths for `cloudflare_pipeline_streams`.
 const Set<String> _cloudflarePipelineStreamsSensitive = <String>{};
@@ -52,7 +53,7 @@ final class DataCloudflarePipelineStreams extends Data {
     TfArg<num>? maxItems,
     TfArg<String>? name,
     DataPipelineStreamsOrderBy? orderBy,
-    TfArg<String>? pipelineId,
+    RefTo<CloudflarePipeline>? pipelineId,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -64,7 +65,7 @@ final class DataCloudflarePipelineStreams extends Data {
            'max_items': ?maxItems,
            'name': ?name,
            'order_by': ?orderBy,
-           'pipeline_id': ?pipelineId,
+           'pipeline_id': ?pipelineId?.encodeAs('id'),
          },
        );
 

@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_cws_deployment.dart'
+    show CloudflareZeroTrustCwsDeployment;
 import '../zero_trust/cloudflare_zero_trust_cws_policy_set.dart';
 
 /// Sensitive field paths for `cloudflare_zero_trust_cws_policy_set`.
@@ -20,7 +22,7 @@ final class DataZeroTrustCwsPolicySetFilter {
     this.order,
   });
 
-  final TfArg<String>? deploymentId;
+  final RefTo<CloudflareZeroTrustCwsDeployment>? deploymentId;
 
   final DataZeroTrustCwsPolicySetDirection? direction;
 
@@ -30,7 +32,7 @@ final class DataZeroTrustCwsPolicySetFilter {
 
   @internal
   Map<String, Object?> encode() => {
-    'deployment_id': ?deploymentId?.toTfJson(),
+    'deployment_id': ?deploymentId?.encodeAs('id').toTfJson(),
     'direction': ?direction?.toTfJson(),
     'name': ?name?.toTfJson(),
     'order': ?order?.toTfJson(),

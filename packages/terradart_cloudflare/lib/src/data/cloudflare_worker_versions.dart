@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../workers/cloudflare_worker.dart' show CloudflareWorker;
 
 /// Sensitive field paths for `cloudflare_worker_versions`.
 const Set<String> _cloudflareWorkerVersionsSensitive = <String>{
@@ -26,7 +27,7 @@ final class DataCloudflareWorkerVersions extends Data {
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
     TfArg<num>? maxItems,
-    required TfArg<String> workerId,
+    required RefTo<CloudflareWorker> workerId,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -35,7 +36,7 @@ final class DataCloudflareWorkerVersions extends Data {
          argMap: {
            'account_id': ?accountId?.encodeAs('id'),
            'max_items': ?maxItems,
-           'worker_id': workerId,
+           'worker_id': workerId.encodeAs('id'),
          },
        );
 

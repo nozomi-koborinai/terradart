@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../ssl/cloudflare_mtls_certificate.dart' show CloudflareMtlsCertificate;
 
 /// Sensitive field paths for `cloudflare_hyperdrive_config`.
 const Set<String> _cloudflareHyperdriveConfigSensitive = <String>{
@@ -47,14 +48,14 @@ final class HyperdriveConfigMtls {
 
   final TfArg<String>? caCertificateId;
 
-  final TfArg<String>? mtlsCertificateId;
+  final RefTo<CloudflareMtlsCertificate>? mtlsCertificateId;
 
   final TfArg<String>? sslmode;
 
   @internal
   Map<String, Object?> encode() => {
     'ca_certificate_id': ?caCertificateId?.toTfJson(),
-    'mtls_certificate_id': ?mtlsCertificateId?.toTfJson(),
+    'mtls_certificate_id': ?mtlsCertificateId?.encodeAs('id').toTfJson(),
     'sslmode': ?sslmode?.toTfJson(),
   };
 }

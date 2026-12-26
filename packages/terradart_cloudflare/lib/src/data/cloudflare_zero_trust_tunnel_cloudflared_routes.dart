@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_tunnel_cloudflared_virtual_network.dart'
+    show CloudflareZeroTrustTunnelCloudflaredVirtualNetwork;
 
 /// Sensitive field paths for `cloudflare_zero_trust_tunnel_cloudflared_routes`.
 const Set<String> _cloudflareZeroTrustTunnelCloudflaredRoutesSensitive =
@@ -27,7 +29,7 @@ final class DataCloudflareZeroTrustTunnelCloudflaredRoutes extends Data {
     TfArg<String>? routeId,
     TfArg<List<String>>? tunTypes,
     TfArg<String>? tunnelId,
-    TfArg<String>? virtualNetworkId,
+    RefTo<CloudflareZeroTrustTunnelCloudflaredVirtualNetwork>? virtualNetworkId,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -44,7 +46,7 @@ final class DataCloudflareZeroTrustTunnelCloudflaredRoutes extends Data {
            'route_id': ?routeId,
            'tun_types': ?tunTypes,
            'tunnel_id': ?tunnelId,
-           'virtual_network_id': ?virtualNetworkId,
+           'virtual_network_id': ?virtualNetworkId?.encodeAs('id'),
          },
        );
 

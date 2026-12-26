@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_dlp_sensitivity_group.dart'
+    show CloudflareZeroTrustDlpSensitivityGroup;
 
 /// Sensitive field paths for `cloudflare_zero_trust_dlp_sensitivity_levels`.
 const Set<String> _cloudflareZeroTrustDlpSensitivityLevelsSensitive =
@@ -18,7 +20,7 @@ final class DataCloudflareZeroTrustDlpSensitivityLevels extends Data {
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
     TfArg<num>? maxItems,
-    required TfArg<String> sensitivityGroupId,
+    required RefTo<CloudflareZeroTrustDlpSensitivityGroup> sensitivityGroupId,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -27,7 +29,7 @@ final class DataCloudflareZeroTrustDlpSensitivityLevels extends Data {
          argMap: {
            'account_id': accountId.encodeAs('id'),
            'max_items': ?maxItems,
-           'sensitivity_group_id': sensitivityGroupId,
+           'sensitivity_group_id': sensitivityGroupId.encodeAs('id'),
          },
        );
 

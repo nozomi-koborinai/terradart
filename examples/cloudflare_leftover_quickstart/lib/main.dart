@@ -39,7 +39,7 @@ final class CloudflareLeftoverStack extends Stack {
         'account_dns_settings_internal_view',
         accountId: .literal(accountId),
         name: .literal(leftover),
-        zones: .literal([leftover]),
+        zones: .literal([.literal(leftover)]),
       ),
     );
 
@@ -2034,10 +2034,10 @@ final class CloudflareLeftoverStack extends Stack {
       CloudflareZeroTrustCwsDeployment(
         'zero_trust_cws_deployment',
         accountId: .literal(accountId),
-        basicAuthCredentialIds: .literal([leftover]),
+        basicAuthCredentialIds: .literal([.literal(leftover)]),
         defaultMode: .allow,
         name: .literal(leftover),
-        policySetIds: .literal([leftover]),
+        policySetIds: .literal([.literal(leftover)]),
       ),
     );
 

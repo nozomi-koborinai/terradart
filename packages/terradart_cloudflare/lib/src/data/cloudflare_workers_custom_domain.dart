@@ -36,7 +36,7 @@ final class DataWorkersCustomDomainFilter {
 
   final RefTo<CloudflareZone>? zoneId;
 
-  final TfArg<String>? zoneName;
+  final RefTo<CloudflareZone>? zoneName;
 
   @internal
   Map<String, Object?> encode() => {
@@ -46,7 +46,7 @@ final class DataWorkersCustomDomainFilter {
     'previews_enabled': ?previewsEnabled?.toTfJson(),
     'service': ?service?.toTfJson(),
     'zone_id': ?zoneId?.encodeAs('id').toTfJson(),
-    'zone_name': ?zoneName?.toTfJson(),
+    'zone_name': ?zoneName?.encodeAs('name').toTfJson(),
   };
 }
 
