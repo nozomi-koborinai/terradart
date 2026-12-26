@@ -57,17 +57,17 @@ final class SaasRuntimeUnitMaintenance {
 final class GoogleSaasRuntimeUnit extends Resource {
   GoogleSaasRuntimeUnit(
     super.localName, {
-    TfArg<Map<String, String>>? annotations,
-    RefTo<GoogleApphubApplication>? application,
-    TfArg<String>? deletionPolicy,
-    TfArg<Map<String, String>>? labels,
-    required TfArg<String> location,
-    SaasRuntimeUnitManagementMode? managementMode,
-    TfArg<String>? project,
-    RefTo<GoogleSaasRuntimeTenant>? tenant,
     required TfArg<String> unitId,
+    required TfArg<String> location,
     RefTo<GoogleSaasRuntimeUnitKind>? unitKind,
+    RefTo<GoogleSaasRuntimeTenant>? tenant,
+    SaasRuntimeUnitManagementMode? managementMode,
     SaasRuntimeUnitMaintenance? maintenance,
+    RefTo<GoogleApphubApplication>? application,
+    TfArg<Map<String, String>>? labels,
+    TfArg<Map<String, String>>? annotations,
+    TfArg<String>? deletionPolicy,
+    TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -75,18 +75,18 @@ final class GoogleSaasRuntimeUnit extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'annotations': ?annotations,
-           'application': ?application?.encodeAs('id'),
-           'deletion_policy': ?deletionPolicy,
-           'labels': ?labels,
-           'location': location,
-           'management_mode': ?managementMode,
-           'project': ?project,
-           'tenant': ?tenant?.encodeAs('id'),
            'unit_id': unitId,
+           'location': location,
            'unit_kind': ?unitKind?.encodeAs('id'),
+           'tenant': ?tenant?.encodeAs('id'),
+           'management_mode': ?managementMode,
            if (maintenance != null)
              'maintenance': TfArg.literal(maintenance.encode()),
+           'application': ?application?.encodeAs('id'),
+           'labels': ?labels,
+           'annotations': ?annotations,
+           'deletion_policy': ?deletionPolicy,
+           'project': ?project,
          },
        );
 

@@ -460,21 +460,24 @@ final class VertexAiTrainingPipelineExplanationSpec {
 /// Factory wrapper for `google_vertex_ai_training_pipeline`.
 ///
 /// The TrainingPipeline orchestrates tasks associated with training a Model.
+///
+/// No input can change in place. A change replaces the resource, which starts
+/// a new run. Destroying it cancels a run that is still active.
 final class GoogleVertexAiTrainingPipeline extends Resource {
   GoogleVertexAiTrainingPipeline(
     super.localName, {
-    TfArg<String>? deletionPolicy,
     required TfArg<String> displayName,
-    TfArg<Map<String, String>>? labels,
+    TfArg<String>? region,
     required TfArg<String> modelId,
     TfArg<String>? parentModel,
-    TfArg<String>? project,
-    TfArg<String>? region,
     required TfArg<String> trainingTaskDefinition,
     required TfArg<String> trainingTaskInputs,
-    VertexAiTrainingPipelineEncryptionSpec? encryptionSpec,
     VertexAiTrainingPipelineInputDataConfig? inputDataConfig,
     VertexAiTrainingPipelineModelToUpload? modelToUpload,
+    VertexAiTrainingPipelineEncryptionSpec? encryptionSpec,
+    TfArg<Map<String, String>>? labels,
+    TfArg<String>? deletionPolicy,
+    TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -482,21 +485,21 @@ final class GoogleVertexAiTrainingPipeline extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'deletion_policy': ?deletionPolicy,
            'display_name': displayName,
-           'labels': ?labels,
+           'region': ?region,
            'model_id': modelId,
            'parent_model': ?parentModel,
-           'project': ?project,
-           'region': ?region,
            'training_task_definition': trainingTaskDefinition,
            'training_task_inputs': trainingTaskInputs,
-           if (encryptionSpec != null)
-             'encryption_spec': TfArg.literal(encryptionSpec.encode()),
            if (inputDataConfig != null)
              'input_data_config': TfArg.literal(inputDataConfig.encode()),
            if (modelToUpload != null)
              'model_to_upload': TfArg.literal(modelToUpload.encode()),
+           if (encryptionSpec != null)
+             'encryption_spec': TfArg.literal(encryptionSpec.encode()),
+           'labels': ?labels,
+           'deletion_policy': ?deletionPolicy,
+           'project': ?project,
          },
        );
 

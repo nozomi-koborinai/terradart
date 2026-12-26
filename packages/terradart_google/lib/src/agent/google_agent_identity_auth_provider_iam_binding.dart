@@ -37,20 +37,21 @@ final class AgentIdentityAuthProviderIamBindingCondition {
 
 /// Factory wrapper for `google_agent_identity_auth_provider_iam_binding`.
 ///
-/// Authoritative IAM binding for a single `role`.
+/// Authoritative IAM binding for a single `role` on an Agent Identity auth
+/// provider.
 ///
-/// Replaces the entire member list for that role, overwriting grants
-/// made outside this stack. Prefer the additive
-/// `google_agent_identity_auth_provider_iam_member` for single grants.
+/// Replaces the entire member list for that role, also grants made outside
+/// this stack. Prefer [GoogleAgentIdentityAuthProviderIamMember] for additive
+/// grants.
 final class GoogleAgentIdentityAuthProviderIamBinding extends Resource {
   GoogleAgentIdentityAuthProviderIamBinding(
     super.localName, {
     required RefTo<GoogleAgentIdentityAuthProvider> authProvider,
-    TfArg<String>? location,
-    required TfArg<List<IamPrincipal>> members,
-    TfArg<String>? project,
     required TfArg<String> role,
+    required TfArg<List<IamPrincipal>> members,
     AgentIdentityAuthProviderIamBindingCondition? condition,
+    TfArg<String>? location,
+    TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -59,12 +60,12 @@ final class GoogleAgentIdentityAuthProviderIamBinding extends Resource {
          terraformType: tfType,
          argMap: {
            'auth_provider_id': authProvider.encodeAs('auth_provider_id'),
-           'location': ?(location ?? authProvider.alsoAs('location')),
-           'members': members,
-           'project': ?(project ?? authProvider.alsoAs('project')),
            'role': role,
+           'members': members,
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
+           'location': ?(location ?? authProvider.alsoAs('location')),
+           'project': ?(project ?? authProvider.alsoAs('project')),
          },
        );
 

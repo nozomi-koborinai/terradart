@@ -481,25 +481,25 @@ final class GoogleDesignCenterApplication extends Resource {
   GoogleDesignCenterApplication(
     super.localName, {
     required TfArg<String> applicationId,
-    TfArg<String>? deletionPolicy,
-    TfArg<String>? deploymentProject,
-    TfArg<String>? deploymentRegion,
-    TfArg<String>? description,
-    TfArg<String>? displayName,
-    required TfArg<String> location,
-    TfArg<String>? project,
-    RefTo<GoogleServiceAccount>? serviceAccount,
     required RefTo<GoogleDesignCenterSpace> space,
-    List<DesignCenterApplicationAppParameters>? appParameters,
+    required TfArg<String> location,
+    required DesignCenterApplicationSource source,
+    required DesignCenterApplicationScope scope,
+    TfArg<String>? displayName,
+    TfArg<String>? description,
     DesignCenterApplicationAttributes? attributes,
+    List<DesignCenterApplicationAppParameters>? appParameters,
     List<DesignCenterApplicationComponentParameters>? componentParameters,
     DesignCenterApplicationCompositeApplicationParameters?
     compositeApplicationParameters,
     List<DesignCenterApplicationConnectionConfigs>? connectionConfigs,
     DesignCenterApplicationDeploymentTarget? deploymentTarget,
+    TfArg<String>? deploymentProject,
+    TfArg<String>? deploymentRegion,
+    RefTo<GoogleServiceAccount>? serviceAccount,
     List<DesignCenterApplicationRolesApisConfig>? rolesApisConfig,
-    required DesignCenterApplicationScope scope,
-    required DesignCenterApplicationSource source,
+    TfArg<String>? deletionPolicy,
+    TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -508,21 +508,18 @@ final class GoogleDesignCenterApplication extends Resource {
          terraformType: tfType,
          argMap: {
            'application_id': applicationId,
-           'deletion_policy': ?deletionPolicy,
-           'deployment_project': ?deploymentProject,
-           'deployment_region': ?deploymentRegion,
-           'description': ?description,
-           'display_name': ?displayName,
-           'location': location,
-           'project': ?project,
-           'service_account': ?serviceAccount?.encodeAs('email'),
            'space': space.encodeAs('space_id'),
+           'location': location,
+           'source': TfArg.literal(source.encode()),
+           'scope': TfArg.literal(scope.encode()),
+           'display_name': ?displayName,
+           'description': ?description,
+           if (attributes != null)
+             'attributes': TfArg.literal(attributes.encode()),
            if (appParameters != null)
              'app_parameters': TfArg.literal([
                for (final e in appParameters) e.encode(),
              ]),
-           if (attributes != null)
-             'attributes': TfArg.literal(attributes.encode()),
            if (componentParameters != null)
              'component_parameters': TfArg.literal([
                for (final e in componentParameters) e.encode(),
@@ -537,12 +534,15 @@ final class GoogleDesignCenterApplication extends Resource {
              ]),
            if (deploymentTarget != null)
              'deployment_target': TfArg.literal(deploymentTarget.encode()),
+           'deployment_project': ?deploymentProject,
+           'deployment_region': ?deploymentRegion,
+           'service_account': ?serviceAccount?.encodeAs('email'),
            if (rolesApisConfig != null)
              'roles_apis_config': TfArg.literal([
                for (final e in rolesApisConfig) e.encode(),
              ]),
-           'scope': TfArg.literal(scope.encode()),
-           'source': TfArg.literal(source.encode()),
+           'deletion_policy': ?deletionPolicy,
+           'project': ?project,
          },
        );
 

@@ -517,6 +517,9 @@ google:
   google_container_registry.location:
     values: [ASIA, EU, US]
     source: no-document
+  google_dataflow_flex_template_job.on_delete:
+    values: [cancel, drain]
+    source: no-enum
   google_dataflow_job.on_delete:
     values: [drain, cancel]
     source: no-enum

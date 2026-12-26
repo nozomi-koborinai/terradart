@@ -15,14 +15,14 @@ const Set<String> _googleSaasRuntimeTenantSensitive = <String>{};
 final class GoogleSaasRuntimeTenant extends Resource {
   GoogleSaasRuntimeTenant(
     super.localName, {
-    TfArg<Map<String, String>>? annotations,
-    TfArg<String>? consumerResource,
-    TfArg<String>? deletionPolicy,
-    TfArg<Map<String, String>>? labels,
-    required TfArg<String> location,
-    TfArg<String>? project,
-    required RefTo<GoogleSaasRuntimeSaas> saas,
     required TfArg<String> tenantId,
+    required TfArg<String> location,
+    required RefTo<GoogleSaasRuntimeSaas> saas,
+    TfArg<String>? consumerResource,
+    TfArg<Map<String, String>>? labels,
+    TfArg<Map<String, String>>? annotations,
+    TfArg<String>? deletionPolicy,
+    TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -30,14 +30,14 @@ final class GoogleSaasRuntimeTenant extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'annotations': ?annotations,
-           'consumer_resource': ?consumerResource,
-           'deletion_policy': ?deletionPolicy,
-           'labels': ?labels,
-           'location': location,
-           'project': ?project,
-           'saas': saas.encodeAs('id'),
            'tenant_id': tenantId,
+           'location': location,
+           'saas': saas.encodeAs('id'),
+           'consumer_resource': ?consumerResource,
+           'labels': ?labels,
+           'annotations': ?annotations,
+           'deletion_policy': ?deletionPolicy,
+           'project': ?project,
          },
        );
 

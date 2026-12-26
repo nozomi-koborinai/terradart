@@ -889,14 +889,14 @@ final class GoogleGeminiDataAnalyticsDataAgent extends Resource {
   GoogleGeminiDataAnalyticsDataAgent(
     super.localName, {
     required TfArg<String> dataAgentId,
-    TfArg<String>? deletionPolicy,
-    TfArg<String>? description,
+    required TfArg<String> location,
     TfArg<String>? displayName,
+    TfArg<String>? description,
+    GeminiDataAnalyticsDataAgentDataAnalyticsAgent? dataAnalyticsAgent,
     RefTo<GoogleKmsCryptoKey>? kmsKey,
     TfArg<Map<String, String>>? labels,
-    required TfArg<String> location,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
-    GeminiDataAnalyticsDataAgentDataAnalyticsAgent? dataAnalyticsAgent,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -905,15 +905,15 @@ final class GoogleGeminiDataAnalyticsDataAgent extends Resource {
          terraformType: tfType,
          argMap: {
            'data_agent_id': dataAgentId,
-           'deletion_policy': ?deletionPolicy,
-           'description': ?description,
-           'display_name': ?displayName,
-           'kms_key': ?kmsKey?.encodeAs('id'),
-           'labels': ?labels,
            'location': location,
-           'project': ?project,
+           'display_name': ?displayName,
+           'description': ?description,
            if (dataAnalyticsAgent != null)
              'data_analytics_agent': TfArg.literal(dataAnalyticsAgent.encode()),
+           'kms_key': ?kmsKey?.encodeAs('id'),
+           'labels': ?labels,
+           'deletion_policy': ?deletionPolicy,
+           'project': ?project,
          },
        );
 

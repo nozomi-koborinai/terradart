@@ -617,16 +617,19 @@ final class VertexAiCustomJobPythonPackageSpec {
 /// Python package. A CustomJob can have multiple worker pools and each worker
 /// pool can have its own machine and input spec. A CustomJob will be cleaned up
 /// once the job enters terminal state (failed or succeeded).
+///
+/// No input can change in place. A change replaces the resource, which starts
+/// a new run. Destroying it cancels a run that is still active.
 final class GoogleVertexAiCustomJob extends Resource {
   GoogleVertexAiCustomJob(
     super.localName, {
-    TfArg<String>? deletionPolicy,
     required TfArg<String> displayName,
-    TfArg<Map<String, String>>? labels,
-    TfArg<String>? project,
     required TfArg<String> region,
-    VertexAiCustomJobEncryptionSpec? encryptionSpec,
     required VertexAiCustomJobSpec jobSpec,
+    VertexAiCustomJobEncryptionSpec? encryptionSpec,
+    TfArg<Map<String, String>>? labels,
+    TfArg<String>? deletionPolicy,
+    TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -634,14 +637,14 @@ final class GoogleVertexAiCustomJob extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'deletion_policy': ?deletionPolicy,
            'display_name': displayName,
-           'labels': ?labels,
-           'project': ?project,
            'region': region,
+           'job_spec': TfArg.literal(jobSpec.encode()),
            if (encryptionSpec != null)
              'encryption_spec': TfArg.literal(encryptionSpec.encode()),
-           'job_spec': TfArg.literal(jobSpec.encode()),
+           'labels': ?labels,
+           'deletion_policy': ?deletionPolicy,
+           'project': ?project,
          },
        );
 
