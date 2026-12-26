@@ -6955,7 +6955,9 @@ final class AzureLeftoverStack extends Stack {
         resourceGroupName: .literal(resourceGroupName),
         scope: NetworkManagerScope(
           managementGroupIds: .literal([
-            '/providers/Microsoft.Management/managementGroups/leftover',
+            .literal(
+              '/providers/Microsoft.Management/managementGroups/leftover',
+            ),
           ]),
         ),
       ),

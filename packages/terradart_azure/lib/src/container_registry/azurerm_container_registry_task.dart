@@ -5,6 +5,8 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../container_registry/azurerm_container_registry.dart'
     show AzurermContainerRegistry;
+import '../container_registry/azurerm_container_registry_agent_pool.dart'
+    show AzurermContainerRegistryAgentPool;
 import '../identity/azurerm_user_assigned_identity.dart'
     show AzurermUserAssignedIdentity;
 
@@ -32,7 +34,7 @@ sealed class ContainerRegistryTaskAgent {
 
   /// Sets `agent_pool_name`.
   const factory ContainerRegistryTaskAgent.agentPoolName(
-    TfArg<String> agentPoolName,
+    RefTo<AzurermContainerRegistryAgentPool> agentPoolName,
   ) = ContainerRegistryTaskAgentPoolName;
 
   /// Sets `agent_setting`.
@@ -58,7 +60,7 @@ final class ContainerRegistryTaskAgentPoolName
     extends ContainerRegistryTaskAgent {
   const ContainerRegistryTaskAgentPoolName(this.agentPoolName);
 
-  final TfArg<String> agentPoolName;
+  final RefTo<AzurermContainerRegistryAgentPool> agentPoolName;
 
   @internal
   @override
@@ -67,12 +69,14 @@ final class ContainerRegistryTaskAgentPoolName
   @internal
   @override
   Map<String, Object?> encode() => {
-    'agent_pool_name': agentPoolName.toTfJson(),
+    'agent_pool_name': agentPoolName.encodeAs('name').toTfJson(),
   };
 
   @internal
   @override
-  Map<String, TfArg<Object?>> get argMap => {'agent_pool_name': agentPoolName};
+  Map<String, TfArg<Object?>> get argMap => {
+    'agent_pool_name': agentPoolName.encodeAs('name'),
+  };
 }
 
 /// The [ContainerRegistryTaskAgent.agentSetting] choice: sets `agent_setting`.

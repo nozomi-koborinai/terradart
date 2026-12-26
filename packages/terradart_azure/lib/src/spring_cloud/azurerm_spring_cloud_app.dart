@@ -8,6 +8,8 @@ import '../identity/azurerm_user_assigned_identity.dart'
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../spring_cloud/azurerm_spring_cloud_service.dart'
     show AzurermSpringCloudService;
+import '../spring_cloud/azurerm_spring_cloud_storage.dart'
+    show AzurermSpringCloudStorage;
 
 /// Sensitive field paths for `azurerm_spring_cloud_app`.
 const Set<String> _azurermSpringCloudAppSensitive = <String>{};
@@ -32,7 +34,7 @@ final class SpringCloudAppCustomPersistentDisk {
 
   final TfArg<String> shareName;
 
-  final TfArg<String> storageName;
+  final RefTo<AzurermSpringCloudStorage> storageName;
 
   @internal
   Map<String, Object?> encode() => {
@@ -40,7 +42,7 @@ final class SpringCloudAppCustomPersistentDisk {
     'mount_path': mountPath.toTfJson(),
     'read_only_enabled': ?readOnlyEnabled?.toTfJson(),
     'share_name': shareName.toTfJson(),
-    'storage_name': storageName.toTfJson(),
+    'storage_name': storageName.encodeAs('name').toTfJson(),
   };
 }
 

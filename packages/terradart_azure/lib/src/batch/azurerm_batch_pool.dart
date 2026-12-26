@@ -867,7 +867,7 @@ final class BatchPoolRegistry {
 
   final TfArg<String> registryServer;
 
-  final TfArg<String>? userAssignedIdentityId;
+  final RefTo<AzurermUserAssignedIdentity>? userAssignedIdentityId;
 
   final TfArg<String>? userName;
 
@@ -875,7 +875,9 @@ final class BatchPoolRegistry {
   Map<String, Object?> encode() => {
     'password': ?password?.toTfJson(),
     'registry_server': registryServer.toTfJson(),
-    'user_assigned_identity_id': ?userAssignedIdentityId?.toTfJson(),
+    'user_assigned_identity_id': ?userAssignedIdentityId
+        ?.encodeAs('id')
+        .toTfJson(),
     'user_name': ?userName?.toTfJson(),
   };
 }

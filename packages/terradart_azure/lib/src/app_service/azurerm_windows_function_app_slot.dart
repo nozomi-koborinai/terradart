@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_management/azurerm_api_management_api.dart'
+    show AzurermApiManagementApi;
 import '../app_service/azurerm_service_plan.dart' show AzurermServicePlan;
 import '../app_service/azurerm_windows_function_app.dart'
     show AzurermWindowsFunctionApp;
@@ -1721,7 +1723,7 @@ final class WindowsFunctionAppSlotSiteConfig {
 
   final TfArg<String>? apiDefinitionUrl;
 
-  final TfArg<String>? apiManagementApiId;
+  final RefTo<AzurermApiManagementApi>? apiManagementApiId;
 
   final TfArg<String>? appCommandLine;
 
@@ -1793,7 +1795,7 @@ final class WindowsFunctionAppSlotSiteConfig {
   Map<String, Object?> encode() => {
     'always_on': ?alwaysOn?.toTfJson(),
     'api_definition_url': ?apiDefinitionUrl?.toTfJson(),
-    'api_management_api_id': ?apiManagementApiId?.toTfJson(),
+    'api_management_api_id': ?apiManagementApiId?.encodeAs('id').toTfJson(),
     'app_command_line': ?appCommandLine?.toTfJson(),
     'app_scale_limit': ?appScaleLimit?.toTfJson(),
     'application_insights_connection_string':

@@ -5,6 +5,8 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/azurerm_capacity_reservation_group.dart'
     show AzurermCapacityReservationGroup;
+import '../compute/azurerm_disk_encryption_set.dart'
+    show AzurermDiskEncryptionSet;
 import '../compute/azurerm_proximity_placement_group.dart'
     show AzurermProximityPlacementGroup;
 import '../identity/azurerm_user_assigned_identity.dart'
@@ -16,6 +18,7 @@ import '../network/azurerm_application_security_group.dart'
     show AzurermApplicationSecurityGroup;
 import '../network/azurerm_network_security_group.dart'
     show AzurermNetworkSecurityGroup;
+import '../network/azurerm_public_ip_prefix.dart' show AzurermPublicIpPrefix;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
@@ -438,7 +441,7 @@ final class OrchestratedVirtualMachineScaleSetDataDisk {
 
   final OrchestratedVirtualMachineScaleSetCreateOption? createOption;
 
-  final TfArg<String>? diskEncryptionSetId;
+  final RefTo<AzurermDiskEncryptionSet>? diskEncryptionSetId;
 
   final TfArg<num>? diskIopsReadWrite;
 
@@ -457,7 +460,7 @@ final class OrchestratedVirtualMachineScaleSetDataDisk {
   Map<String, Object?> encode() => {
     'caching': caching.toTfJson(),
     'create_option': ?createOption?.toTfJson(),
-    'disk_encryption_set_id': ?diskEncryptionSetId?.toTfJson(),
+    'disk_encryption_set_id': ?diskEncryptionSetId?.encodeAs('id').toTfJson(),
     'disk_iops_read_write': ?diskIopsReadWrite?.toTfJson(),
     'disk_mbps_read_write': ?diskMbpsReadWrite?.toTfJson(),
     'disk_size_gb': ?diskSizeGb?.toTfJson(),
@@ -953,7 +956,7 @@ final class OrchestratedVirtualMachineScaleSetPublicIpAddress {
 
   final TfArg<String> name;
 
-  final TfArg<String>? publicIpPrefixId;
+  final RefTo<AzurermPublicIpPrefix>? publicIpPrefixId;
 
   final TfArg<String>? skuName;
 
@@ -966,7 +969,7 @@ final class OrchestratedVirtualMachineScaleSetPublicIpAddress {
     'domain_name_label': ?domainNameLabel?.toTfJson(),
     'idle_timeout_in_minutes': ?idleTimeoutInMinutes?.toTfJson(),
     'name': name.toTfJson(),
-    'public_ip_prefix_id': ?publicIpPrefixId?.toTfJson(),
+    'public_ip_prefix_id': ?publicIpPrefixId?.encodeAs('id').toTfJson(),
     'sku_name': ?skuName?.toTfJson(),
     'version': ?version?.toTfJson(),
     if (ipTag != null) 'ip_tag': [for (final e in ipTag!) e.encode()],
@@ -1008,7 +1011,7 @@ final class OrchestratedVirtualMachineScaleSetOsDisk {
 
   final OrchestratedVirtualMachineScaleSetCaching caching;
 
-  final TfArg<String>? diskEncryptionSetId;
+  final RefTo<AzurermDiskEncryptionSet>? diskEncryptionSetId;
 
   final TfArg<num>? diskSizeGb;
 
@@ -1022,7 +1025,7 @@ final class OrchestratedVirtualMachineScaleSetOsDisk {
   @internal
   Map<String, Object?> encode() => {
     'caching': caching.toTfJson(),
-    'disk_encryption_set_id': ?diskEncryptionSetId?.toTfJson(),
+    'disk_encryption_set_id': ?diskEncryptionSetId?.encodeAs('id').toTfJson(),
     'disk_size_gb': ?diskSizeGb?.toTfJson(),
     'storage_account_type': storageAccountType.toTfJson(),
     'write_accelerator_enabled': ?writeAcceleratorEnabled?.toTfJson(),

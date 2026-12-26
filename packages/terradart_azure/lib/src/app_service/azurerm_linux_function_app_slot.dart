@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_management/azurerm_api_management_api.dart'
+    show AzurermApiManagementApi;
+import '../app_service/azurerm_linux_function_app.dart'
+    show AzurermLinuxFunctionApp;
 import '../app_service/azurerm_service_plan.dart' show AzurermServicePlan;
 import '../identity/azurerm_user_assigned_identity.dart'
     show AzurermUserAssignedIdentity;
@@ -1720,7 +1724,7 @@ final class LinuxFunctionAppSlotSiteConfig {
 
   final TfArg<String>? apiDefinitionUrl;
 
-  final TfArg<String>? apiManagementApiId;
+  final RefTo<AzurermApiManagementApi>? apiManagementApiId;
 
   final TfArg<String>? appCommandLine;
 
@@ -1797,7 +1801,7 @@ final class LinuxFunctionAppSlotSiteConfig {
   Map<String, Object?> encode() => {
     'always_on': ?alwaysOn?.toTfJson(),
     'api_definition_url': ?apiDefinitionUrl?.toTfJson(),
-    'api_management_api_id': ?apiManagementApiId?.toTfJson(),
+    'api_management_api_id': ?apiManagementApiId?.encodeAs('id').toTfJson(),
     'app_command_line': ?appCommandLine?.toTfJson(),
     'app_scale_limit': ?appScaleLimit?.toTfJson(),
     'application_insights_connection_string':
@@ -2763,7 +2767,7 @@ final class AzurermLinuxFunctionAppSlot extends Resource {
     TfArg<bool>? enabled,
     TfArg<bool>? endToEndTlsEncryptionEnabled,
     TfArg<bool>? ftpPublishBasicAuthenticationEnabled,
-    required TfArg<String> functionAppId,
+    required RefTo<AzurermLinuxFunctionApp> functionAppId,
     TfArg<String>? functionsExtensionVersion,
     TfArg<bool>? httpsOnly,
     RefTo<AzurermUserAssignedIdentity>? keyVaultReferenceIdentityId,
@@ -2803,7 +2807,7 @@ final class AzurermLinuxFunctionAppSlot extends Resource {
            'end_to_end_tls_encryption_enabled': ?endToEndTlsEncryptionEnabled,
            'ftp_publish_basic_authentication_enabled':
                ?ftpPublishBasicAuthenticationEnabled,
-           'function_app_id': functionAppId,
+           'function_app_id': functionAppId.encodeAs('id'),
            'functions_extension_version': ?functionsExtensionVersion,
            'https_only': ?httpsOnly,
            'key_vault_reference_identity_id': ?keyVaultReferenceIdentityId
