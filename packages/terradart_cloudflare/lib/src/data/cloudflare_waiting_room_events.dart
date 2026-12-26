@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../waiting_room/cloudflare_waiting_room.dart'
+    show CloudflareWaitingRoom;
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_waiting_room_events`.
@@ -16,7 +18,7 @@ final class DataCloudflareWaitingRoomEvents extends Data {
   DataCloudflareWaitingRoomEvents(
     super.localName, {
     TfArg<num>? maxItems,
-    required TfArg<String> waitingRoomId,
+    required RefTo<CloudflareWaitingRoom> waitingRoomId,
     RefTo<CloudflareZone>? zoneId,
     super.dependsOn,
     super.provider,
@@ -25,7 +27,7 @@ final class DataCloudflareWaitingRoomEvents extends Data {
          terraformType: tfType,
          argMap: {
            'max_items': ?maxItems,
-           'waiting_room_id': waitingRoomId,
+           'waiting_room_id': waitingRoomId.encodeAs('id'),
            'zone_id': ?zoneId?.encodeAs('id'),
          },
        );

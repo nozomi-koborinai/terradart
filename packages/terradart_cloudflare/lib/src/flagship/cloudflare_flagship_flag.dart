@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../flagship/cloudflare_flagship_app.dart' show CloudflareFlagshipApp;
 
 /// Sensitive field paths for `cloudflare_flagship_flag`.
 const Set<String> _cloudflareFlagshipFlagSensitive = <String>{};
@@ -322,7 +323,7 @@ final class CloudflareFlagshipFlag extends Resource {
   CloudflareFlagshipFlag(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    required TfArg<String> appId,
+    required RefTo<CloudflareFlagshipApp> appId,
     required TfArg<String> defaultVariation,
     TfArg<String>? description,
     required TfArg<bool> enabled,
@@ -339,7 +340,7 @@ final class CloudflareFlagshipFlag extends Resource {
          terraformType: tfType,
          argMap: {
            'account_id': accountId.encodeAs('id'),
-           'app_id': appId,
+           'app_id': appId.encodeAs('id'),
            'default_variation': defaultVariation,
            'description': ?description,
            'enabled': enabled,

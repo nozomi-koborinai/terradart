@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../ai/cloudflare_ai_gateway.dart' show CloudflareAiGateway;
 
 /// Sensitive field paths for `cloudflare_ai_gateway_dynamic_routing`.
 const Set<String> _cloudflareAiGatewayDynamicRoutingSensitive = <String>{};
@@ -238,7 +239,7 @@ final class CloudflareAiGatewayDynamicRouting extends Resource {
   CloudflareAiGatewayDynamicRouting(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    required TfArg<String> gatewayId,
+    required RefTo<CloudflareAiGateway> gatewayId,
     required TfArg<String> name,
     required List<AiGatewayDynamicRoutingElements> elements,
     super.lifecycle,
@@ -249,7 +250,7 @@ final class CloudflareAiGatewayDynamicRouting extends Resource {
          terraformType: tfType,
          argMap: {
            'account_id': accountId.encodeAs('id'),
-           'gateway_id': gatewayId,
+           'gateway_id': gatewayId.encodeAs('id'),
            'name': name,
            'elements': TfArg.literal([for (final e in elements) e.encode()]),
          },

@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../queues/cloudflare_queue.dart' show CloudflareQueue;
+import '../r2/cloudflare_r2_bucket.dart' show CloudflareR2Bucket;
 
 /// Sensitive field paths for `cloudflare_r2_bucket_event_notification`.
 const Set<String> _cloudflareR2BucketEventNotificationSensitive = <String>{};
@@ -106,9 +108,9 @@ final class CloudflareR2BucketEventNotification extends Resource {
   CloudflareR2BucketEventNotification(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    required TfArg<String> bucketName,
+    required RefTo<CloudflareR2Bucket> bucketName,
     R2BucketEventNotificationJurisdiction? jurisdiction,
-    required TfArg<String> queueId,
+    required RefTo<CloudflareQueue> queueId,
     required List<R2BucketEventNotificationRules> rules,
     super.lifecycle,
     super.dependsOn,
@@ -118,9 +120,9 @@ final class CloudflareR2BucketEventNotification extends Resource {
          terraformType: tfType,
          argMap: {
            'account_id': accountId.encodeAs('id'),
-           'bucket_name': bucketName,
+           'bucket_name': bucketName.encodeAs('name'),
            'jurisdiction': ?jurisdiction,
-           'queue_id': queueId,
+           'queue_id': queueId.encodeAs('id'),
            'rules': TfArg.literal([for (final e in rules) e.encode()]),
          },
        );

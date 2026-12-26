@@ -5,6 +5,8 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 import '../zero_trust/cloudflare_zero_trust_cws_basic_auth_credential.dart';
+import '../zero_trust/cloudflare_zero_trust_cws_deployment.dart'
+    show CloudflareZeroTrustCwsDeployment;
 
 /// Sensitive field paths for `cloudflare_zero_trust_cws_basic_auth_credential`.
 const Set<String> _cloudflareZeroTrustCwsBasicAuthCredentialSensitive =
@@ -21,7 +23,7 @@ final class DataZeroTrustCwsBasicAuthCredentialFilter {
     this.username,
   });
 
-  final TfArg<String>? deploymentId;
+  final RefTo<CloudflareZeroTrustCwsDeployment>? deploymentId;
 
   final DataZeroTrustCwsBasicAuthCredentialDirection? direction;
 
@@ -31,7 +33,7 @@ final class DataZeroTrustCwsBasicAuthCredentialFilter {
 
   @internal
   Map<String, Object?> encode() => {
-    'deployment_id': ?deploymentId?.toTfJson(),
+    'deployment_id': ?deploymentId?.encodeAs('id').toTfJson(),
     'direction': ?direction?.toTfJson(),
     'order': ?order?.toTfJson(),
     'username': ?username?.toTfJson(),

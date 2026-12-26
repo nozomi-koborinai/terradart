@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../dns/cloudflare_dns_zone_transfers_tsig.dart'
+    show CloudflareDnsZoneTransfersTsig;
 
 /// Sensitive field paths for `cloudflare_dns_zone_transfers_peer`.
 const Set<String> _cloudflareDnsZoneTransfersPeerSensitive = <String>{};
@@ -20,7 +22,7 @@ final class CloudflareDnsZoneTransfersPeer extends Resource {
     TfArg<bool>? ixfrEnable,
     required TfArg<String> name,
     TfArg<num>? port,
-    TfArg<String>? tsigId,
+    RefTo<CloudflareDnsZoneTransfersTsig>? tsigId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -33,7 +35,7 @@ final class CloudflareDnsZoneTransfersPeer extends Resource {
            'ixfr_enable': ?ixfrEnable,
            'name': name,
            'port': ?port,
-           'tsig_id': ?tsigId,
+           'tsig_id': ?tsigId?.encodeAs('id'),
          },
        );
 

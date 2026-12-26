@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ssl/cloudflare_custom_csr.dart' show CloudflareCustomCsr;
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_custom_hostname`.
@@ -37,7 +38,7 @@ final class CustomHostnameSsl {
 
   final TfArg<String>? customCertificate;
 
-  final TfArg<String>? customCsrId;
+  final RefTo<CloudflareCustomCsr>? customCsrId;
 
   final Sensitive<String>? customKey;
 
@@ -57,7 +58,7 @@ final class CustomHostnameSsl {
     'certificate_authority': ?certificateAuthority?.toTfJson(),
     'cloudflare_branding': ?cloudflareBranding?.toTfJson(),
     'custom_certificate': ?customCertificate?.toTfJson(),
-    'custom_csr_id': ?customCsrId?.toTfJson(),
+    'custom_csr_id': ?customCsrId?.encodeAs('id').toTfJson(),
     'custom_key': ?customKey?.toTfJson(),
     'method': ?method?.toTfJson(),
     'type': ?type?.toTfJson(),

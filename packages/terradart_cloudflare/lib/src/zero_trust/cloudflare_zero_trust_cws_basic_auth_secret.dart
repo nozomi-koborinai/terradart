@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_cws_basic_auth_credential.dart'
+    show CloudflareZeroTrustCwsBasicAuthCredential;
 
 /// Sensitive field paths for `cloudflare_zero_trust_cws_basic_auth_secret`.
 const Set<String> _cloudflareZeroTrustCwsBasicAuthSecretSensitive = <String>{
@@ -14,7 +16,7 @@ final class CloudflareZeroTrustCwsBasicAuthSecret extends Resource {
   CloudflareZeroTrustCwsBasicAuthSecret(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    required TfArg<String> credentialId,
+    required RefTo<CloudflareZeroTrustCwsBasicAuthCredential> credentialId,
     TfArg<String>? expiresAt,
     Sensitive<String>? password,
     super.lifecycle,
@@ -25,7 +27,7 @@ final class CloudflareZeroTrustCwsBasicAuthSecret extends Resource {
          terraformType: tfType,
          argMap: {
            'account_id': accountId.encodeAs('id'),
-           'credential_id': credentialId,
+           'credential_id': credentialId.encodeAs('id'),
            'expires_at': ?expiresAt,
            'password': ?password,
          },

@@ -5,6 +5,8 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 import '../zero_trust/cloudflare_zero_trust_cws_policy.dart';
+import '../zero_trust/cloudflare_zero_trust_cws_policy_set.dart'
+    show CloudflareZeroTrustCwsPolicySet;
 
 /// Sensitive field paths for `cloudflare_zero_trust_cws_policy`.
 const Set<String> _cloudflareZeroTrustCwsPolicySensitive = <String>{};
@@ -29,7 +31,7 @@ final class DataZeroTrustCwsPolicyFindOneBy {
 
   final TfArg<String>? packagePath;
 
-  final TfArg<String>? policySetId;
+  final RefTo<CloudflareZeroTrustCwsPolicySet>? policySetId;
 
   @internal
   Map<String, Object?> encode() => {
@@ -37,7 +39,7 @@ final class DataZeroTrustCwsPolicyFindOneBy {
     'name': ?name?.toTfJson(),
     'order': ?order?.toTfJson(),
     'package_path': ?packagePath?.toTfJson(),
-    'policy_set_id': ?policySetId?.toTfJson(),
+    'policy_set_id': ?policySetId?.encodeAs('id').toTfJson(),
   };
 }
 

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../account/cloudflare_organization.dart' show CloudflareOrganization;
+
 /// Sensitive field paths for `cloudflare_organization_profile`.
 const Set<String> _cloudflareOrganizationProfileSensitive = <String>{};
 
@@ -14,7 +16,7 @@ final class CloudflareOrganizationProfile extends Resource {
     TfArg<String>? businessName,
     TfArg<String>? businessPhone,
     TfArg<String>? externalMetadata,
-    required TfArg<String> organizationId,
+    required RefTo<CloudflareOrganization> organizationId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -27,7 +29,7 @@ final class CloudflareOrganizationProfile extends Resource {
            'business_name': ?businessName,
            'business_phone': ?businessPhone,
            'external_metadata': ?externalMetadata,
-           'organization_id': organizationId,
+           'organization_id': organizationId.encodeAs('id'),
          },
        );
 

@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../rules/cloudflare_list.dart' show CloudflareList;
 
 /// Sensitive field paths for `cloudflare_list_items`.
 const Set<String> _cloudflareListItemsSensitive = <String>{};
@@ -16,7 +17,7 @@ final class DataCloudflareListItems extends Data {
   DataCloudflareListItems(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
-    required TfArg<String> listId,
+    required RefTo<CloudflareList> listId,
     TfArg<num>? maxItems,
     TfArg<num>? perPage,
     TfArg<String>? search,
@@ -27,7 +28,7 @@ final class DataCloudflareListItems extends Data {
          terraformType: tfType,
          argMap: {
            'account_id': ?accountId?.encodeAs('id'),
-           'list_id': listId,
+           'list_id': listId.encodeAs('id'),
            'max_items': ?maxItems,
            'per_page': ?perPage,
            'search': ?search,

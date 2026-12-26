@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../share/cloudflare_share.dart' show CloudflareShare;
 
 /// Sensitive field paths for `cloudflare_share_recipients`.
 const Set<String> _cloudflareShareRecipientsSensitive = <String>{};
@@ -14,7 +15,7 @@ final class DataCloudflareShareRecipients extends Data {
     required RefTo<CloudflareAccount> accountId,
     TfArg<bool>? includeResources,
     TfArg<num>? maxItems,
-    required TfArg<String> shareId,
+    required RefTo<CloudflareShare> shareId,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -24,7 +25,7 @@ final class DataCloudflareShareRecipients extends Data {
            'account_id': accountId.encodeAs('id'),
            'include_resources': ?includeResources,
            'max_items': ?maxItems,
-           'share_id': shareId,
+           'share_id': shareId.encodeAs('id'),
          },
        );
 

@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../load_balancer/cloudflare_load_balancer_monitor.dart'
+    show CloudflareLoadBalancerMonitor;
 
 /// Sensitive field paths for `cloudflare_load_balancer_pools`.
 const Set<String> _cloudflareLoadBalancerPoolsSensitive = <String>{};
@@ -18,7 +20,7 @@ final class DataCloudflareLoadBalancerPools extends Data {
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
     TfArg<num>? maxItems,
-    TfArg<String>? monitor,
+    RefTo<CloudflareLoadBalancerMonitor>? monitor,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -27,7 +29,7 @@ final class DataCloudflareLoadBalancerPools extends Data {
          argMap: {
            'account_id': ?accountId?.encodeAs('id'),
            'max_items': ?maxItems,
-           'monitor': ?monitor,
+           'monitor': ?monitor?.encodeAs('id'),
          },
        );
 

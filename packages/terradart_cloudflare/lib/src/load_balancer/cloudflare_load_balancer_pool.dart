@@ -4,6 +4,10 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../load_balancer/cloudflare_load_balancer_monitor.dart'
+    show CloudflareLoadBalancerMonitor;
+import '../load_balancer/cloudflare_load_balancer_monitor_group.dart'
+    show CloudflareLoadBalancerMonitorGroup;
 import '../zero_trust/cloudflare_zero_trust_tunnel_cloudflared_virtual_network.dart'
     show CloudflareZeroTrustTunnelCloudflaredVirtualNetwork;
 
@@ -297,8 +301,8 @@ final class CloudflareLoadBalancerPool extends Resource {
     TfArg<num>? latitude,
     TfArg<num>? longitude,
     TfArg<num>? minimumOrigins,
-    TfArg<String>? monitor,
-    TfArg<String>? monitorGroup,
+    RefTo<CloudflareLoadBalancerMonitor>? monitor,
+    RefTo<CloudflareLoadBalancerMonitorGroup>? monitorGroup,
     required TfArg<String> name,
     TfArg<String>? notificationEmail,
     LoadBalancerPoolLoadShedding? loadShedding,
@@ -320,8 +324,8 @@ final class CloudflareLoadBalancerPool extends Resource {
            'latitude': ?latitude,
            'longitude': ?longitude,
            'minimum_origins': ?minimumOrigins,
-           'monitor': ?monitor,
-           'monitor_group': ?monitorGroup,
+           'monitor': ?monitor?.encodeAs('id'),
+           'monitor_group': ?monitorGroup?.encodeAs('id'),
            'name': name,
            'notification_email': ?notificationEmail,
            if (loadShedding != null)

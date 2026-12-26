@@ -5,10 +5,14 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 import '../workers/cloudflare_worker.dart' show CloudflareWorker;
+import '../zero_trust/cloudflare_zero_trust_access_custom_page.dart'
+    show CloudflareZeroTrustAccessCustomPage;
 import '../zero_trust/cloudflare_zero_trust_access_identity_provider.dart'
     show CloudflareZeroTrustAccessIdentityProvider;
 import '../zero_trust/cloudflare_zero_trust_access_policy.dart'
     show CloudflareZeroTrustAccessPolicy;
+import '../zero_trust/cloudflare_zero_trust_access_tag.dart'
+    show CloudflareZeroTrustAccessTag;
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_zero_trust_access_application`.
@@ -1166,13 +1170,13 @@ final class ZeroTrustAccessApplicationAuthContext {
 
   final TfArg<String> id;
 
-  final TfArg<String> identityProviderId;
+  final RefTo<CloudflareZeroTrustAccessIdentityProvider> identityProviderId;
 
   @internal
   Map<String, Object?> encode() => {
     'ac_id': acId.toTfJson(),
     'id': id.toTfJson(),
-    'identity_provider_id': identityProviderId.toTfJson(),
+    'identity_provider_id': identityProviderId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -1201,12 +1205,12 @@ final class ZeroTrustAccessApplicationAzureAd {
 
   final TfArg<String> id;
 
-  final TfArg<String> identityProviderId;
+  final RefTo<CloudflareZeroTrustAccessIdentityProvider> identityProviderId;
 
   @internal
   Map<String, Object?> encode() => {
     'id': id.toTfJson(),
-    'identity_provider_id': identityProviderId.toTfJson(),
+    'identity_provider_id': identityProviderId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -1344,7 +1348,7 @@ final class ZeroTrustAccessApplicationGithubOrganization {
     this.team,
   });
 
-  final TfArg<String> identityProviderId;
+  final RefTo<CloudflareZeroTrustAccessIdentityProvider> identityProviderId;
 
   final TfArg<String> name;
 
@@ -1352,7 +1356,7 @@ final class ZeroTrustAccessApplicationGithubOrganization {
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_provider_id': identityProviderId.toTfJson(),
+    'identity_provider_id': identityProviderId.encodeAs('id').toTfJson(),
     'name': name.toTfJson(),
     'team': ?team?.toTfJson(),
   };
@@ -1383,12 +1387,12 @@ final class ZeroTrustAccessApplicationGsuite {
 
   final TfArg<String> email;
 
-  final TfArg<String> identityProviderId;
+  final RefTo<CloudflareZeroTrustAccessIdentityProvider> identityProviderId;
 
   @internal
   Map<String, Object?> encode() => {
     'email': email.toTfJson(),
-    'identity_provider_id': identityProviderId.toTfJson(),
+    'identity_provider_id': identityProviderId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -1459,13 +1463,13 @@ final class ZeroTrustAccessApplicationOidc {
 
   final TfArg<String> claimValue;
 
-  final TfArg<String> identityProviderId;
+  final RefTo<CloudflareZeroTrustAccessIdentityProvider> identityProviderId;
 
   @internal
   Map<String, Object?> encode() => {
     'claim_name': claimName.toTfJson(),
     'claim_value': claimValue.toTfJson(),
-    'identity_provider_id': identityProviderId.toTfJson(),
+    'identity_provider_id': identityProviderId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -1479,13 +1483,13 @@ final class ZeroTrustAccessApplicationOkta {
     required this.name,
   });
 
-  final TfArg<String> identityProviderId;
+  final RefTo<CloudflareZeroTrustAccessIdentityProvider> identityProviderId;
 
   final TfArg<String> name;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_provider_id': identityProviderId.toTfJson(),
+    'identity_provider_id': identityProviderId.encodeAs('id').toTfJson(),
     'name': name.toTfJson(),
   };
 }
@@ -1505,13 +1509,13 @@ final class ZeroTrustAccessApplicationSaml {
 
   final TfArg<String> attributeValue;
 
-  final TfArg<String> identityProviderId;
+  final RefTo<CloudflareZeroTrustAccessIdentityProvider> identityProviderId;
 
   @internal
   Map<String, Object?> encode() => {
     'attribute_name': attributeName.toTfJson(),
     'attribute_value': attributeValue.toTfJson(),
-    'identity_provider_id': identityProviderId.toTfJson(),
+    'identity_provider_id': identityProviderId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -2495,7 +2499,7 @@ final class CloudflareZeroTrustAccessApplication extends Resource {
     TfArg<String>? customDenyMessage,
     TfArg<String>? customDenyUrl,
     TfArg<String>? customNonIdentityDenyUrl,
-    TfArg<List<String>>? customPages,
+    TfArg<List<RefTo<CloudflareZeroTrustAccessCustomPage>>>? customPages,
     TfArg<String>? domain,
     TfArg<bool>? enableBindingCookie,
     TfArg<String>? headerBgColor,
@@ -2511,7 +2515,7 @@ final class CloudflareZeroTrustAccessApplication extends Resource {
     TfArg<String>? sessionDuration,
     TfArg<bool>? skipAppLauncherLoginPage,
     TfArg<bool>? skipInterstitial,
-    TfArg<List<String>>? tags,
+    TfArg<List<RefTo<CloudflareZeroTrustAccessTag>>>? tags,
     ZeroTrustAccessApplicationType? type,
     RefTo<CloudflareZone>? zoneId,
     ZeroTrustAccessApplicationCorsHeaders? corsHeaders,
@@ -2541,7 +2545,7 @@ final class CloudflareZeroTrustAccessApplication extends Resource {
            'custom_deny_message': ?customDenyMessage,
            'custom_deny_url': ?customDenyUrl,
            'custom_non_identity_deny_url': ?customNonIdentityDenyUrl,
-           'custom_pages': ?customPages,
+           'custom_pages': ?customPages?.encodeAs('id'),
            'domain': ?domain,
            'enable_binding_cookie': ?enableBindingCookie,
            'header_bg_color': ?headerBgColor,
@@ -2557,7 +2561,7 @@ final class CloudflareZeroTrustAccessApplication extends Resource {
            'session_duration': ?sessionDuration,
            'skip_app_launcher_login_page': ?skipAppLauncherLoginPage,
            'skip_interstitial': ?skipInterstitial,
-           'tags': ?tags,
+           'tags': ?tags?.encodeAs('name'),
            'type': ?type,
            'zone_id': ?zoneId?.encodeAs('id'),
            if (corsHeaders != null)

@@ -6,6 +6,8 @@ import 'package:terradart_core/terradart_core.dart';
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 import '../zero_trust/cloudflare_zero_trust_access_group.dart'
     show CloudflareZeroTrustAccessGroup;
+import '../zero_trust/cloudflare_zero_trust_access_identity_provider.dart'
+    show CloudflareZeroTrustAccessIdentityProvider;
 import '../zero_trust/cloudflare_zero_trust_access_service_token.dart'
     show CloudflareZeroTrustAccessServiceToken;
 
@@ -298,13 +300,13 @@ final class ZeroTrustAccessPolicyAuthContext {
 
   final TfArg<String> id;
 
-  final TfArg<String> identityProviderId;
+  final RefTo<CloudflareZeroTrustAccessIdentityProvider> identityProviderId;
 
   @internal
   Map<String, Object?> encode() => {
     'ac_id': acId.toTfJson(),
     'id': id.toTfJson(),
-    'identity_provider_id': identityProviderId.toTfJson(),
+    'identity_provider_id': identityProviderId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -333,12 +335,12 @@ final class ZeroTrustAccessPolicyAzureAd {
 
   final TfArg<String> id;
 
-  final TfArg<String> identityProviderId;
+  final RefTo<CloudflareZeroTrustAccessIdentityProvider> identityProviderId;
 
   @internal
   Map<String, Object?> encode() => {
     'id': id.toTfJson(),
-    'identity_provider_id': identityProviderId.toTfJson(),
+    'identity_provider_id': identityProviderId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -497,7 +499,7 @@ final class ZeroTrustAccessPolicyGithubOrganization {
     this.team,
   });
 
-  final TfArg<String> identityProviderId;
+  final RefTo<CloudflareZeroTrustAccessIdentityProvider> identityProviderId;
 
   final TfArg<String> name;
 
@@ -505,7 +507,7 @@ final class ZeroTrustAccessPolicyGithubOrganization {
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_provider_id': identityProviderId.toTfJson(),
+    'identity_provider_id': identityProviderId.encodeAs('id').toTfJson(),
     'name': name.toTfJson(),
     'team': ?team?.toTfJson(),
   };
@@ -536,12 +538,12 @@ final class ZeroTrustAccessPolicyGsuite {
 
   final TfArg<String> email;
 
-  final TfArg<String> identityProviderId;
+  final RefTo<CloudflareZeroTrustAccessIdentityProvider> identityProviderId;
 
   @internal
   Map<String, Object?> encode() => {
     'email': email.toTfJson(),
-    'identity_provider_id': identityProviderId.toTfJson(),
+    'identity_provider_id': identityProviderId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -612,13 +614,13 @@ final class ZeroTrustAccessPolicyOidc {
 
   final TfArg<String> claimValue;
 
-  final TfArg<String> identityProviderId;
+  final RefTo<CloudflareZeroTrustAccessIdentityProvider> identityProviderId;
 
   @internal
   Map<String, Object?> encode() => {
     'claim_name': claimName.toTfJson(),
     'claim_value': claimValue.toTfJson(),
-    'identity_provider_id': identityProviderId.toTfJson(),
+    'identity_provider_id': identityProviderId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -632,13 +634,13 @@ final class ZeroTrustAccessPolicyOkta {
     required this.name,
   });
 
-  final TfArg<String> identityProviderId;
+  final RefTo<CloudflareZeroTrustAccessIdentityProvider> identityProviderId;
 
   final TfArg<String> name;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_provider_id': identityProviderId.toTfJson(),
+    'identity_provider_id': identityProviderId.encodeAs('id').toTfJson(),
     'name': name.toTfJson(),
   };
 }
@@ -658,13 +660,13 @@ final class ZeroTrustAccessPolicySaml {
 
   final TfArg<String> attributeValue;
 
-  final TfArg<String> identityProviderId;
+  final RefTo<CloudflareZeroTrustAccessIdentityProvider> identityProviderId;
 
   @internal
   Map<String, Object?> encode() => {
     'attribute_name': attributeName.toTfJson(),
     'attribute_value': attributeValue.toTfJson(),
-    'identity_provider_id': identityProviderId.toTfJson(),
+    'identity_provider_id': identityProviderId.encodeAs('id').toTfJson(),
   };
 }
 

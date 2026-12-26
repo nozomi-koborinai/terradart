@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../magic/cloudflare_magic_transit_connector.dart'
+    show CloudflareMagicTransitConnector;
 
 /// Sensitive field paths for `cloudflare_magic_transit_site`.
 const Set<String> _cloudflareMagicTransitSiteSensitive = <String>{};
@@ -35,7 +37,7 @@ final class CloudflareMagicTransitSite extends Resource {
   CloudflareMagicTransitSite(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    TfArg<String>? connectorId,
+    RefTo<CloudflareMagicTransitConnector>? connectorId,
     TfArg<String>? description,
     TfArg<bool>? haMode,
     required TfArg<String> name,
@@ -49,7 +51,7 @@ final class CloudflareMagicTransitSite extends Resource {
          terraformType: tfType,
          argMap: {
            'account_id': accountId.encodeAs('id'),
-           'connector_id': ?connectorId,
+           'connector_id': ?connectorId?.encodeAs('id'),
            'description': ?description,
            'ha_mode': ?haMode,
            'name': name,

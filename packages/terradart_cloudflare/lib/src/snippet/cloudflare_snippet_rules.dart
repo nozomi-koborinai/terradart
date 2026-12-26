@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../snippet/cloudflare_snippet.dart' show CloudflareSnippet;
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_snippet_rules`.
@@ -25,14 +26,14 @@ final class SnippetRules {
 
   final TfArg<String> expression;
 
-  final TfArg<String> snippetName;
+  final RefTo<CloudflareSnippet> snippetName;
 
   @internal
   Map<String, Object?> encode() => {
     'description': ?description?.toTfJson(),
     'enabled': ?enabled?.toTfJson(),
     'expression': expression.toTfJson(),
-    'snippet_name': snippetName.toTfJson(),
+    'snippet_name': snippetName.encodeAs('snippet_name').toTfJson(),
   };
 }
 

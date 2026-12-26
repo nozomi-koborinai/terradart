@@ -26,7 +26,7 @@ final class DataCloudflareWorkersCustomDomains extends Data {
     TfArg<bool>? previewsEnabled,
     TfArg<String>? service,
     RefTo<CloudflareZone>? zoneId,
-    TfArg<String>? zoneName,
+    RefTo<CloudflareZone>? zoneName,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -41,7 +41,7 @@ final class DataCloudflareWorkersCustomDomains extends Data {
            'previews_enabled': ?previewsEnabled,
            'service': ?service,
            'zone_id': ?zoneId?.encodeAs('id'),
-           'zone_name': ?zoneName,
+           'zone_name': ?zoneName?.encodeAs('name'),
          },
        );
 
