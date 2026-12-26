@@ -82,7 +82,7 @@ final class AwsMemorydbAcl extends Resource {
     MemorydbAclName? name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    TfArg<List<RefTo<AwsMemorydbUser>>>? userNames,
+    List<RefTo<AwsMemorydbUser>>? userNames,
     super.lifecycle,
     super.dependsOn,
     super.provider,

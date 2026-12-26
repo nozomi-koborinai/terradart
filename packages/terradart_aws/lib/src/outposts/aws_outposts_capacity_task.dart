@@ -60,7 +60,7 @@ final class OutpostsCapacityTaskInstancePool {
 final class OutpostsCapacityTaskInstancesToExclude {
   const OutpostsCapacityTaskInstancesToExclude({required this.instances});
 
-  final TfArg<List<RefTo<AwsInstance>>> instances;
+  final List<RefTo<AwsInstance>> instances;
 
   @internal
   Map<String, Object?> encode() => {

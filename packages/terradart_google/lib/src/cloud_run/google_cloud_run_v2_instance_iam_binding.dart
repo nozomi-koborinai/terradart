@@ -46,7 +46,7 @@ final class GoogleCloudRunV2InstanceIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleCloudRunV2Instance> instance,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     CloudRunV2InstanceIamBindingCondition? condition,
     TfArg<String>? location,
     TfArg<String>? project,
@@ -59,7 +59,7 @@ final class GoogleCloudRunV2InstanceIamBinding extends Resource {
          argMap: {
            'name': instance.encodeAs('name'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'location': ?(location ?? instance.alsoAs('location')),

@@ -46,7 +46,7 @@ final class GoogleBigqueryRoutineIamBinding extends Resource {
     TfArg<String>? datasetId,
     required RefTo<GoogleBigqueryRoutine> routine,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     BigqueryRoutineIamBindingCondition? condition,
     TfArg<String>? project,
     super.lifecycle,
@@ -59,7 +59,7 @@ final class GoogleBigqueryRoutineIamBinding extends Resource {
            'dataset_id': ?(datasetId ?? routine.alsoAs('dataset_id')),
            'routine_id': routine.encodeAs('routine_id'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'project': ?(project ?? routine.alsoAs('project')),

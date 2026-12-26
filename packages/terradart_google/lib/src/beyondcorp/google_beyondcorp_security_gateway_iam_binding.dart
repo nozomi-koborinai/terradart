@@ -46,7 +46,7 @@ final class GoogleBeyondcorpSecurityGatewayIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleBeyondcorpSecurityGateway> securityGateway,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     BeyondcorpSecurityGatewayIamBindingCondition? condition,
     TfArg<String>? location,
     TfArg<String>? project,
@@ -61,7 +61,7 @@ final class GoogleBeyondcorpSecurityGatewayIamBinding extends Resource {
              'security_gateway_id',
            ),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'location': ?(location ?? securityGateway.alsoAs('location')),

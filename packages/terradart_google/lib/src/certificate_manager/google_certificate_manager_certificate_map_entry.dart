@@ -143,7 +143,7 @@ final class CertificateManagerCertificateMapEntryMatchMatcher
 ///   match: CertificateManagerCertificateMapEntryMatch.hostname(
 ///     .literal('app.example.com'),
 ///   ),
-///   certificates: .literal([cmCert.ref]),
+///   certificates: [cmCert.ref],
 /// );
 /// ```
 final class GoogleCertificateManagerCertificateMapEntry extends Resource {
@@ -151,8 +151,7 @@ final class GoogleCertificateManagerCertificateMapEntry extends Resource {
     super.localName, {
     required TfArg<String> name,
     required RefTo<GoogleCertificateManagerCertificateMap> map,
-    required TfArg<List<RefTo<GoogleCertificateManagerCertificate>>>
-    certificates,
+    required List<RefTo<GoogleCertificateManagerCertificate>> certificates,
     required CertificateManagerCertificateMapEntryMatch match,
     TfArg<String>? description,
     TfArg<Map<String, String>>? labels,

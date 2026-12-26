@@ -54,7 +54,7 @@ extension type const ExpressRoutePortEncapsulation._(TfArg<String> _)
 final class ExpressRoutePortIdentity {
   const ExpressRoutePortIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final ExpressRoutePortType type;
 

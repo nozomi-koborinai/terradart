@@ -16,6 +16,8 @@ extension type const OrganizationsOrganizationEnabledPolicyTypes._(
     : this._(TfArg.expression(template));
   const OrganizationsOrganizationEnabledPolicyTypes.arg(TfArg<String> arg)
     : this._(arg);
+  OrganizationsOrganizationEnabledPolicyTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const serviceControlPolicy =
       OrganizationsOrganizationEnabledPolicyTypes._(
@@ -111,7 +113,7 @@ final class AwsOrganizationsOrganization extends Resource {
   AwsOrganizationsOrganization(
     super.localName, {
     TfArg<List<String>>? awsServiceAccessPrincipals,
-    EnumList<OrganizationsOrganizationEnabledPolicyTypes>? enabledPolicyTypes,
+    List<OrganizationsOrganizationEnabledPolicyTypes>? enabledPolicyTypes,
     OrganizationsOrganizationFeatureSet? featureSet,
     TfArg<bool>? returnOrganizationOnly,
     super.lifecycle,
@@ -122,7 +124,7 @@ final class AwsOrganizationsOrganization extends Resource {
          terraformType: tfType,
          argMap: {
            'aws_service_access_principals': ?awsServiceAccessPrincipals,
-           'enabled_policy_types': ?enabledPolicyTypes,
+           'enabled_policy_types': ?enabledPolicyTypes?.encode(),
            'feature_set': ?featureSet,
            'return_organization_only': ?returnOrganizationOnly,
          },

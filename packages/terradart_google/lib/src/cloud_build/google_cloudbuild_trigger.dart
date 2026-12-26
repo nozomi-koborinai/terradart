@@ -612,7 +612,7 @@ final class CloudbuildTriggerOptions {
 
   final TfArg<List<String>>? secretEnv;
 
-  final EnumList<CloudbuildTriggerSourceProvenanceHash>? sourceProvenanceHash;
+  final List<CloudbuildTriggerSourceProvenanceHash>? sourceProvenanceHash;
 
   final CloudbuildTriggerSubstitutionOption? substitutionOption;
 
@@ -768,6 +768,8 @@ extension type const CloudbuildTriggerSourceProvenanceHash._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const CloudbuildTriggerSourceProvenanceHash.arg(TfArg<String> arg)
     : this._(arg);
+  CloudbuildTriggerSourceProvenanceHash.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const none = CloudbuildTriggerSourceProvenanceHash._(
     TfArgLiteral('NONE'),

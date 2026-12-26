@@ -609,7 +609,7 @@ final class MssqlDatabaseServiceConfigurationMaintenanceConfigurationName
 final class MssqlDatabaseIdentity {
   const MssqlDatabaseIdentity({required this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>> identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>> identityIds;
 
   final MssqlDatabaseType type;
 
@@ -774,7 +774,7 @@ final class MssqlDatabaseThreatDetectionPolicy {
     this.storageEndpoint,
   });
 
-  final EnumList<MssqlDatabaseDisabledAlerts>? disabledAlerts;
+  final List<MssqlDatabaseDisabledAlerts>? disabledAlerts;
 
   final TfArg<bool>? emailAccountAdminsEnabled;
 
@@ -810,6 +810,8 @@ extension type const MssqlDatabaseDisabledAlerts._(TfArg<String> _)
   MssqlDatabaseDisabledAlerts.expression(String template)
     : this._(TfArg.expression(template));
   const MssqlDatabaseDisabledAlerts.arg(TfArg<String> arg) : this._(arg);
+  MssqlDatabaseDisabledAlerts.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const sqlInjection = MssqlDatabaseDisabledAlerts._(
     TfArgLiteral('Sql_Injection'),

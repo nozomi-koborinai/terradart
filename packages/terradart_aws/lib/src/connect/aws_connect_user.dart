@@ -95,7 +95,7 @@ final class AwsConnectUser extends Resource {
     Sensitive<String>? password,
     TfArg<String>? region,
     required RefTo<AwsConnectRoutingProfile> routingProfileId,
-    required TfArg<List<RefTo<AwsConnectSecurityProfile>>> securityProfileIds,
+    required List<RefTo<AwsConnectSecurityProfile>> securityProfileIds,
     TfArg<Map<String, String>>? tags,
     ConnectUserIdentityInfo? identityInfo,
     required ConnectUserPhoneConfig phoneConfig,

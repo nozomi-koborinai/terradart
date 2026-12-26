@@ -58,7 +58,11 @@ final class ConstructorSlots {
           ),
           appliedDeprecations[attr.name],
         ),
-        argMapEntry: _argMapEntry(attr.name, isRequired),
+        argMapEntry: _argMapEntry(
+          attr.name,
+          isRequired,
+          list: isEnumListType(typeOverride ?? writeDartType(attr.type)),
+        ),
       );
     }
     for (final nested in def.root.nestedBlocks) {
@@ -361,10 +365,10 @@ String _nestedBlockParam(NestedBlockDef nested, {required bool isRequired}) {
   return '${modifier}TfArg<$innerType>$nullSuffix $dartName';
 }
 
-String _argMapEntry(String snakeName, bool isRequired) {
+String _argMapEntry(String snakeName, bool isRequired, {bool list = false}) {
   final camel = snakeToDartIdent(snakeName);
-  if (isRequired) return "'$snakeName': $camel,";
-  return "'$snakeName': ?$camel,";
+  if (isRequired) return "'$snakeName': $camel${list ? '.encode()' : ''},";
+  return "'$snakeName': ?$camel${list ? '?.encode()' : ''},";
 }
 
 String _deprecated(String param, String? deprecation) {

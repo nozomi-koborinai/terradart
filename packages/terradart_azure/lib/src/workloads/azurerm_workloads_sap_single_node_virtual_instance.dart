@@ -107,7 +107,7 @@ final class WorkloadsSapSingleNodeVirtualInstanceIdentity {
     required this.type,
   });
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>> identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>> identityIds;
 
   final WorkloadsSapSingleNodeVirtualInstanceType type;
 

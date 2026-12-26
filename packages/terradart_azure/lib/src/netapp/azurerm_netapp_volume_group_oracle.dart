@@ -53,7 +53,7 @@ final class NetappVolumeGroupOracleVolume {
 
   final NetappVolumeGroupOracleNetworkFeatures? networkFeatures;
 
-  final EnumList<NetappVolumeGroupOracleProtocols> protocols;
+  final List<NetappVolumeGroupOracleProtocols> protocols;
 
   final RefTo<AzurermProximityPlacementGroup>? proximityPlacementGroupId;
 
@@ -178,6 +178,8 @@ extension type const NetappVolumeGroupOracleProtocols._(TfArg<String> _)
   NetappVolumeGroupOracleProtocols.expression(String template)
     : this._(TfArg.expression(template));
   const NetappVolumeGroupOracleProtocols.arg(TfArg<String> arg) : this._(arg);
+  NetappVolumeGroupOracleProtocols.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const nfsv4p1 = NetappVolumeGroupOracleProtocols._(
     TfArgLiteral('NFSv4.1'),

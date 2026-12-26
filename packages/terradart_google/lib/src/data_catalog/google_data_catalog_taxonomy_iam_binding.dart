@@ -46,7 +46,7 @@ final class GoogleDataCatalogTaxonomyIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleDataCatalogTaxonomy> taxonomy,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     DataCatalogTaxonomyIamBindingCondition? condition,
     TfArg<String>? region,
     TfArg<String>? project,
@@ -59,7 +59,7 @@ final class GoogleDataCatalogTaxonomyIamBinding extends Resource {
          argMap: {
            'taxonomy': taxonomy.encodeAs('id'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'region': ?region,

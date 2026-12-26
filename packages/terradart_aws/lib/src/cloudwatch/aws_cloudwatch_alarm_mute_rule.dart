@@ -15,7 +15,7 @@ const Set<String> _awsCloudwatchAlarmMuteRuleSensitive = <String>{};
 final class CloudwatchAlarmMuteRuleMuteTargets {
   const CloudwatchAlarmMuteRuleMuteTargets({required this.alarmNames});
 
-  final TfArg<List<RefTo<AwsCloudwatchMetricAlarm>>> alarmNames;
+  final List<RefTo<AwsCloudwatchMetricAlarm>> alarmNames;
 
   @internal
   Map<String, Object?> encode() => {

@@ -24,9 +24,9 @@ final class IotTopicRuleDestinationVpcConfiguration {
 
   final RefTo<AwsIamRole> roleArn;
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroups;
+  final List<RefTo<AwsSecurityGroup>>? securityGroups;
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnetIds;
+  final List<RefTo<AwsSubnet>> subnetIds;
 
   final RefTo<AwsVpc> vpcId;
 

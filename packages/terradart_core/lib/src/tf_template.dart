@@ -74,6 +74,61 @@ List<String> templateSequenceBodies(String template) {
   return out;
 }
 
+/// [template] as an HCL expression: the body where the whole string is one
+/// `${ ... }`, else a quoted template, whose text outside the sequences is
+/// escaped for HCL.
+String templateExpression(String template) {
+  if (template.startsWith(r'${') && !template.startsWith(r'${~')) {
+    final end = _sequenceEnd(template, 0);
+    if (end == template.length && !template.endsWith('~}')) {
+      return template.substring(2, end - 1).trim();
+    }
+  }
+  final out = StringBuffer('"');
+  var i = 0;
+  while (i < template.length) {
+    if (template.startsWith(r'$${', i) || template.startsWith('%%{', i)) {
+      out.write(template.substring(i, i + 3));
+      i += 3;
+      continue;
+    }
+    if (template.startsWith(r'${', i) || template.startsWith('%{', i)) {
+      final end = _sequenceEnd(template, i);
+      out.write(template.substring(i, end));
+      i = end;
+      continue;
+    }
+    out.write(switch (template[i]) {
+      r'\' => r'\\',
+      '"' => r'\"',
+      '\n' => r'\n',
+      '\r' => r'\r',
+      '\t' => r'\t',
+      final c => c,
+    });
+    i++;
+  }
+  out.write('"');
+  return '$out';
+}
+
+/// The offset after the `}` that closes the sequence starting at [start].
+int _sequenceEnd(String template, int start) {
+  var depth = 1;
+  var i = start + 2;
+  while (i < template.length) {
+    final c = template[i];
+    if (c == '"') {
+      i = closingQuote(template, i + 1) + 1;
+      continue;
+    }
+    if (c == '{') depth++;
+    if (c == '}' && --depth == 0) return i + 1;
+    i++;
+  }
+  return template.length;
+}
+
 int closingQuote(String s, int from) {
   var k = from;
   while (k < s.length) {

@@ -18,6 +18,8 @@ extension type const ModelArmorFloorsettingIntegratedServices._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ModelArmorFloorsettingIntegratedServices.arg(TfArg<String> arg)
     : this._(arg);
+  ModelArmorFloorsettingIntegratedServices.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const aiPlatform = ModelArmorFloorsettingIntegratedServices._(
     TfArgLiteral('AI_PLATFORM'),
@@ -358,7 +360,7 @@ final class GoogleModelArmorFloorsetting extends Resource {
   GoogleModelArmorFloorsetting(
     super.localName, {
     TfArg<bool>? enableFloorSettingEnforcement,
-    EnumList<ModelArmorFloorsettingIntegratedServices>? integratedServices,
+    List<ModelArmorFloorsettingIntegratedServices>? integratedServices,
     required TfArg<String> location,
     required TfArg<String> parent,
     ModelArmorFloorsettingAiPlatformFloorSetting? aiPlatformFloorSetting,
@@ -374,7 +376,7 @@ final class GoogleModelArmorFloorsetting extends Resource {
          terraformType: tfType,
          argMap: {
            'enable_floor_setting_enforcement': ?enableFloorSettingEnforcement,
-           'integrated_services': ?integratedServices,
+           'integrated_services': ?integratedServices?.encode(),
            'location': location,
            'parent': parent,
            if (aiPlatformFloorSetting != null)

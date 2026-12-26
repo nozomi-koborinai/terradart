@@ -13,7 +13,7 @@ final class AwsCloudfrontKeyGroup extends Resource {
   AwsCloudfrontKeyGroup(
     super.localName, {
     TfArg<String>? comment,
-    required TfArg<List<RefTo<AwsCloudfrontPublicKey>>> items,
+    required List<RefTo<AwsCloudfrontPublicKey>> items,
     required TfArg<String> name,
     super.lifecycle,
     super.dependsOn,

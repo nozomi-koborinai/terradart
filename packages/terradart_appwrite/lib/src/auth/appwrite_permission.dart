@@ -14,11 +14,11 @@ import 'appwrite_auth_user.dart';
 /// add(AppwriteStorageBucket(
 ///   'uploads',
 ///   name: .literal('Uploads'),
-///   permissions: .literal([
+///   permissions: [
 ///     .read(.any),
 ///     .create(.users()),
 ///     .write(.team(editors.ref, role: 'owner')),
-///   ]),
+///   ],
 /// ));
 /// ```
 ///
@@ -48,6 +48,9 @@ extension type const AppwritePermission._(TfArg<String> _arg)
   /// Any string argument as a permission, unchecked: a variable, a module
   /// output, an attribute of another block.
   const AppwritePermission.arg(TfArg<String> arg) : this._(arg);
+
+  /// Every permission of a list Terraform resolves, inside a list argument.
+  AppwritePermission.allOf(TfArg<List<String>> whole) : this._(TfArgAll(whole));
 }
 
 /// Who an [AppwritePermission] is for: `any`, `guests`, `users`, one user,

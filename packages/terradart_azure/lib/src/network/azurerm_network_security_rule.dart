@@ -91,7 +91,7 @@ sealed class NetworkSecurityRuleDestination {
 
   /// Sets `destination_application_security_group_ids`.
   const factory NetworkSecurityRuleDestination.destinationApplicationSecurityGroupIds(
-    TfArg<List<RefTo<AzurermApplicationSecurityGroup>>>
+    List<RefTo<AzurermApplicationSecurityGroup>>
     destinationApplicationSecurityGroupIds,
   ) = NetworkSecurityRuleDestinationApplicationSecurityGroupIds;
 
@@ -167,7 +167,7 @@ final class NetworkSecurityRuleDestinationApplicationSecurityGroupIds
     this.destinationApplicationSecurityGroupIds,
   );
 
-  final TfArg<List<RefTo<AzurermApplicationSecurityGroup>>>
+  final List<RefTo<AzurermApplicationSecurityGroup>>
   destinationApplicationSecurityGroupIds;
 
   @internal
@@ -208,7 +208,7 @@ sealed class NetworkSecurityRuleSource {
 
   /// Sets `source_application_security_group_ids`.
   const factory NetworkSecurityRuleSource.sourceApplicationSecurityGroupIds(
-    TfArg<List<RefTo<AzurermApplicationSecurityGroup>>>
+    List<RefTo<AzurermApplicationSecurityGroup>>
     sourceApplicationSecurityGroupIds,
   ) = NetworkSecurityRuleSourceApplicationSecurityGroupIds;
 
@@ -280,7 +280,7 @@ final class NetworkSecurityRuleSourceApplicationSecurityGroupIds
     this.sourceApplicationSecurityGroupIds,
   );
 
-  final TfArg<List<RefTo<AzurermApplicationSecurityGroup>>>
+  final List<RefTo<AzurermApplicationSecurityGroup>>
   sourceApplicationSecurityGroupIds;
 
   @internal

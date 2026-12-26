@@ -22,7 +22,7 @@ final class AzurermDataProtectionBackupInstanceBlobStorage extends Resource {
     required RefTo<AzurermDataProtectionBackupPolicyBlobStorage> backupPolicyId,
     required TfArg<String> location,
     required TfArg<String> name,
-    TfArg<List<RefTo<AzurermStorageContainer>>>? storageAccountContainerNames,
+    List<RefTo<AzurermStorageContainer>>? storageAccountContainerNames,
     required RefTo<AzurermStorageAccount> storageAccountId,
     required RefTo<AzurermDataProtectionBackupVault> vaultId,
     super.lifecycle,

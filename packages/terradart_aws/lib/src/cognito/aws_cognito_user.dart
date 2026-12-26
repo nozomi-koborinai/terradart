@@ -19,6 +19,8 @@ extension type const CognitoUserDesiredDeliveryMediums._(TfArg<String> _)
   CognitoUserDesiredDeliveryMediums.expression(String template)
     : this._(TfArg.expression(template));
   const CognitoUserDesiredDeliveryMediums.arg(TfArg<String> arg) : this._(arg);
+  CognitoUserDesiredDeliveryMediums.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const sms = CognitoUserDesiredDeliveryMediums._(TfArgLiteral('SMS'));
   static const email = CognitoUserDesiredDeliveryMediums._(
@@ -120,7 +122,7 @@ final class AwsCognitoUser extends Resource {
     super.localName, {
     TfArg<Map<String, String>>? attributes,
     TfArg<Map<String, String>>? clientMetadata,
-    EnumList<CognitoUserDesiredDeliveryMediums>? desiredDeliveryMediums,
+    List<CognitoUserDesiredDeliveryMediums>? desiredDeliveryMediums,
     TfArg<bool>? enabled,
     TfArg<bool>? forceAliasCreation,
     CognitoUserMessageAction? messageAction,
@@ -138,7 +140,7 @@ final class AwsCognitoUser extends Resource {
          argMap: {
            'attributes': ?attributes,
            'client_metadata': ?clientMetadata,
-           'desired_delivery_mediums': ?desiredDeliveryMediums,
+           'desired_delivery_mediums': ?desiredDeliveryMediums?.encode(),
            'enabled': ?enabled,
            'force_alias_creation': ?forceAliasCreation,
            'message_action': ?messageAction,

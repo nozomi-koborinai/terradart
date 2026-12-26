@@ -18,7 +18,7 @@ final class AwsDatasyncLocationFsxWindowsFileSystem extends Resource {
     required RefTo<AwsFsxWindowsFileSystem> fsxFilesystemArn,
     required Sensitive<String> password,
     TfArg<String>? region,
-    required TfArg<List<RefTo<AwsSecurityGroup>>> securityGroupArns,
+    required List<RefTo<AwsSecurityGroup>> securityGroupArns,
     TfArg<String>? subdirectory,
     TfArg<Map<String, String>>? tags,
     required TfArg<String> user,

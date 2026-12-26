@@ -96,7 +96,7 @@ final class InternalDnsStack extends Stack {
         'internal_zone_admin_binding',
         managedZone: internalZone.ref,
         role: .literal('roles/dns.admin'),
-        members: .literal([zoneAdmin.principal]),
+        members: [zoneAdmin.principal],
         dependsOn: [internalZone, zoneAdminMember],
       ),
     );

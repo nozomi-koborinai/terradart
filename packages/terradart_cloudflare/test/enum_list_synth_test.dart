@@ -10,7 +10,7 @@ final class _EnumListStack extends Stack {
         accountId: .literal('acc'),
         name: const .literal('pool'),
         origins: [const .new(address: .literal('192.0.2.1'))],
-        checkRegions: const .literal([.wnam, .weu]),
+        checkRegions: const [.wnam, .weu],
       ),
     );
     add(
@@ -19,7 +19,7 @@ final class _EnumListStack extends Stack {
         accountId: .literal('acc'),
         name: const .literal('pool'),
         origins: [const .new(address: .literal('192.0.2.1'))],
-        checkRegions: .variable('regions'),
+        checkRegions: [.allOf(.variable('regions'))],
       ),
     );
     add(
@@ -28,7 +28,7 @@ final class _EnumListStack extends Stack {
         accountId: .literal('acc'),
         name: const .literal('pool'),
         origins: [const .new(address: .literal('192.0.2.1'))],
-        checkRegions: .expression(r'${tolist(var.regions)}'),
+        checkRegions: [.allOf(.expression(r'${tolist(var.regions)}'))],
       ),
     );
   }

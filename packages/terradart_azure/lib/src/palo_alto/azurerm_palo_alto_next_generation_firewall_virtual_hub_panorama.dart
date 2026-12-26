@@ -182,11 +182,11 @@ final class PaloAltoNextGenerationFirewallVirtualHubPanoramaNetworkProfile {
     required this.virtualHubId,
   });
 
-  final TfArg<List<RefTo<AzurermPublicIp>>>? egressNatIpAddressIds;
+  final List<RefTo<AzurermPublicIp>>? egressNatIpAddressIds;
 
   final RefTo<AzurermPaloAltoVirtualNetworkAppliance> networkVirtualApplianceId;
 
-  final TfArg<List<RefTo<AzurermPublicIp>>> publicIpAddressIds;
+  final List<RefTo<AzurermPublicIp>> publicIpAddressIds;
 
   final TfArg<List<String>>? trustedAddressRanges;
 

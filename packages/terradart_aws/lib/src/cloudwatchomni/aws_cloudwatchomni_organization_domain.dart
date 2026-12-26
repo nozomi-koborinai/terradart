@@ -19,6 +19,9 @@ extension type const CloudwatchomniOrganizationDomainIdentityProviders._(
     : this._(TfArg.expression(template));
   const CloudwatchomniOrganizationDomainIdentityProviders.arg(TfArg<String> arg)
     : this._(arg);
+  CloudwatchomniOrganizationDomainIdentityProviders.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const iam = CloudwatchomniOrganizationDomainIdentityProviders._(
     TfArgLiteral('IAM'),
@@ -69,7 +72,7 @@ final class AwsCloudwatchomniOrganizationDomain extends Resource {
   AwsCloudwatchomniOrganizationDomain(
     super.localName, {
     required RefTo<AwsIamRole> domainAccessRoleArn,
-    required EnumList<CloudwatchomniOrganizationDomainIdentityProviders>
+    required List<CloudwatchomniOrganizationDomainIdentityProviders>
     identityProviders,
     required TfArg<String> name,
     TfArg<String>? region,
@@ -84,7 +87,7 @@ final class AwsCloudwatchomniOrganizationDomain extends Resource {
          terraformType: tfType,
          argMap: {
            'domain_access_role_arn': domainAccessRoleArn.encodeAs('arn'),
-           'identity_providers': identityProviders,
+           'identity_providers': identityProviders.encode(),
            'name': name,
            'region': ?region,
            'tags': ?tags,

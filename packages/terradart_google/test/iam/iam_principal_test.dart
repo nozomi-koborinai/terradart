@@ -98,7 +98,7 @@ void main() {
           'admins',
           bucket: bucket.ref,
           role: const .literal('roles/storage.admin'),
-          members: .literal([.group('sre@example.com'), sa.principal]),
+          members: [.group('sre@example.com'), sa.principal],
         ),
       );
       final resources =

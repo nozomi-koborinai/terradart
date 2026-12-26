@@ -135,7 +135,7 @@ extension type const SearchServiceSku._(TfArg<String> _)
 final class SearchServiceIdentity {
   const SearchServiceIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final SearchServiceType type;
 

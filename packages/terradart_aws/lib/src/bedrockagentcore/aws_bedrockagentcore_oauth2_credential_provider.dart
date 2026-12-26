@@ -723,9 +723,9 @@ final class BedrockagentcoreOauth2CredentialProviderManagedVpcResource {
 
   final TfArg<String>? routingDomain;
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupIds;
+  final List<RefTo<AwsSecurityGroup>>? securityGroupIds;
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnetIds;
+  final List<RefTo<AwsSubnet>> subnetIds;
 
   final TfArg<Map<String, String>>? tags;
 

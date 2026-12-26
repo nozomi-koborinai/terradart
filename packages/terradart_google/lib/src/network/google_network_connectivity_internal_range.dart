@@ -17,6 +17,8 @@ extension type const NetworkConnectivityInternalRangeOverlaps._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const NetworkConnectivityInternalRangeOverlaps.arg(TfArg<String> arg)
     : this._(arg);
+  NetworkConnectivityInternalRangeOverlaps.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const overlapRouteRange = NetworkConnectivityInternalRangeOverlaps._(
     TfArgLiteral('OVERLAP_ROUTE_RANGE'),
@@ -192,7 +194,7 @@ final class GoogleNetworkConnectivityInternalRange extends Resource {
     NetworkConnectivityInternalRangeAllocationOptions? allocationOptions,
     TfArg<String>? description,
     TfArg<List<String>>? targetCidrRange,
-    EnumList<NetworkConnectivityInternalRangeOverlaps>? overlaps,
+    List<NetworkConnectivityInternalRangeOverlaps>? overlaps,
     TfArg<Map<String, String>>? labels,
     NetworkConnectivityInternalRangeMigration? migration,
     TfArg<List<String>>? excludeCidrRanges,
@@ -216,7 +218,7 @@ final class GoogleNetworkConnectivityInternalRange extends Resource {
              'allocation_options': TfArg.literal([allocationOptions.encode()]),
            'description': ?description,
            'target_cidr_range': ?targetCidrRange,
-           'overlaps': ?overlaps,
+           'overlaps': ?overlaps?.encode(),
            'labels': ?labels,
            if (migration != null)
              'migration': TfArg.literal(migration.encode()),

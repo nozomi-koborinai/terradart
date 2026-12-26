@@ -22,6 +22,8 @@ extension type const CognitoManagedUserPoolClientAllowedOauthFlows._(
     : this._(TfArg.expression(template));
   const CognitoManagedUserPoolClientAllowedOauthFlows.arg(TfArg<String> arg)
     : this._(arg);
+  CognitoManagedUserPoolClientAllowedOauthFlows.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const code = CognitoManagedUserPoolClientAllowedOauthFlows._(
     TfArgLiteral('code'),
@@ -52,6 +54,8 @@ extension type const CognitoManagedUserPoolClientExplicitAuthFlows._(
     : this._(TfArg.expression(template));
   const CognitoManagedUserPoolClientExplicitAuthFlows.arg(TfArg<String> arg)
     : this._(arg);
+  CognitoManagedUserPoolClientExplicitAuthFlows.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const adminNoSrpAuth = CognitoManagedUserPoolClientExplicitAuthFlows._(
     TfArgLiteral('ADMIN_NO_SRP_AUTH'),
@@ -357,7 +361,7 @@ final class AwsCognitoManagedUserPoolClient extends Resource {
   AwsCognitoManagedUserPoolClient(
     super.localName, {
     TfArg<num>? accessTokenValidity,
-    EnumList<CognitoManagedUserPoolClientAllowedOauthFlows>? allowedOauthFlows,
+    List<CognitoManagedUserPoolClientAllowedOauthFlows>? allowedOauthFlows,
     TfArg<bool>? allowedOauthFlowsUserPoolClient,
     TfArg<List<String>>? allowedOauthScopes,
     TfArg<num>? authSessionValidity,
@@ -365,7 +369,7 @@ final class AwsCognitoManagedUserPoolClient extends Resource {
     TfArg<String>? defaultRedirectUri,
     TfArg<bool>? enablePropagateAdditionalUserContextData,
     TfArg<bool>? enableTokenRevocation,
-    EnumList<CognitoManagedUserPoolClientExplicitAuthFlows>? explicitAuthFlows,
+    List<CognitoManagedUserPoolClientExplicitAuthFlows>? explicitAuthFlows,
     TfArg<num>? idTokenValidity,
     TfArg<List<String>>? logoutUrls,
     required CognitoManagedUserPoolClientName name,
@@ -388,7 +392,7 @@ final class AwsCognitoManagedUserPoolClient extends Resource {
          terraformType: tfType,
          argMap: {
            'access_token_validity': ?accessTokenValidity,
-           'allowed_oauth_flows': ?allowedOauthFlows,
+           'allowed_oauth_flows': ?allowedOauthFlows?.encode(),
            'allowed_oauth_flows_user_pool_client':
                ?allowedOauthFlowsUserPoolClient,
            'allowed_oauth_scopes': ?allowedOauthScopes,
@@ -398,7 +402,7 @@ final class AwsCognitoManagedUserPoolClient extends Resource {
            'enable_propagate_additional_user_context_data':
                ?enablePropagateAdditionalUserContextData,
            'enable_token_revocation': ?enableTokenRevocation,
-           'explicit_auth_flows': ?explicitAuthFlows,
+           'explicit_auth_flows': ?explicitAuthFlows?.encode(),
            'id_token_validity': ?idTokenValidity,
            'logout_urls': ?logoutUrls,
            ...name.argMap,

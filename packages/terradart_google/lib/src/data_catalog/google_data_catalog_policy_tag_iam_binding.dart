@@ -45,7 +45,7 @@ final class GoogleDataCatalogPolicyTagIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleDataCatalogPolicyTag> policyTag,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     DataCatalogPolicyTagIamBindingCondition? condition,
     super.lifecycle,
     super.dependsOn,
@@ -56,7 +56,7 @@ final class GoogleDataCatalogPolicyTagIamBinding extends Resource {
          argMap: {
            'policy_tag': policyTag.encodeAs('id'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
          },

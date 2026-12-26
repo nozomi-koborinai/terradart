@@ -16,7 +16,7 @@ const Set<String> _azurermLogAnalyticsClusterSensitive = <String>{};
 final class LogAnalyticsClusterIdentity {
   const LogAnalyticsClusterIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final LogAnalyticsClusterType type;
 

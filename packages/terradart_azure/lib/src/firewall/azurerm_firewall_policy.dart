@@ -114,7 +114,7 @@ final class FirewallPolicyExplicitProxy {
 final class FirewallPolicyIdentity {
   const FirewallPolicyIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final FirewallPolicyType type;
 
@@ -299,7 +299,7 @@ final class FirewallPolicyTrafficBypass {
 
   final TfArg<List<String>>? destinationAddresses;
 
-  final TfArg<List<RefTo<AzurermIpGroup>>>? destinationIpGroups;
+  final List<RefTo<AzurermIpGroup>>? destinationIpGroups;
 
   final TfArg<List<String>>? destinationPorts;
 
@@ -309,7 +309,7 @@ final class FirewallPolicyTrafficBypass {
 
   final TfArg<List<String>>? sourceAddresses;
 
-  final TfArg<List<RefTo<AzurermIpGroup>>>? sourceIpGroups;
+  final List<RefTo<AzurermIpGroup>>? sourceIpGroups;
 
   @internal
   Map<String, Object?> encode() => {

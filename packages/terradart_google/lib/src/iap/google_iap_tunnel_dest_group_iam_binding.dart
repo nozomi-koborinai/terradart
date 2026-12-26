@@ -45,7 +45,7 @@ final class GoogleIapTunnelDestGroupIamBinding extends Resource {
     required RefTo<GoogleIapTunnelDestGroup> destGroup,
     TfArg<String>? region,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     TfArg<String>? project,
     IapTunnelDestGroupIamBindingCondition? condition,
     super.lifecycle,
@@ -58,7 +58,7 @@ final class GoogleIapTunnelDestGroupIamBinding extends Resource {
            'dest_group': destGroup.encodeAs('name'),
            'region': ?(region ?? destGroup.alsoAs('region')),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            'project': ?(project ?? destGroup.alsoAs('project')),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),

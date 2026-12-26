@@ -200,7 +200,7 @@ final class CloudfrontMultitenantDistributionAllowedMethods {
     required this.items,
   });
 
-  final EnumList<CloudfrontMultitenantDistributionCachedMethods> cachedMethods;
+  final List<CloudfrontMultitenantDistributionCachedMethods> cachedMethods;
 
   final TfArg<List<String>> items;
 
@@ -222,6 +222,9 @@ extension type const CloudfrontMultitenantDistributionCachedMethods._(
     : this._(TfArg.expression(template));
   const CloudfrontMultitenantDistributionCachedMethods.arg(TfArg<String> arg)
     : this._(arg);
+  CloudfrontMultitenantDistributionCachedMethods.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const get = CloudfrontMultitenantDistributionCachedMethods._(
     TfArgLiteral('GET'),
@@ -569,7 +572,7 @@ final class CloudfrontMultitenantDistributionCustomOriginConfig {
 
   final TfArg<num>? originReadTimeout;
 
-  final EnumList<CloudfrontMultitenantDistributionOriginSslProtocols>
+  final List<CloudfrontMultitenantDistributionOriginSslProtocols>
   originSslProtocols;
 
   final CloudfrontMultitenantDistributionOriginMtlsConfig? originMtlsConfig;
@@ -661,6 +664,9 @@ extension type const CloudfrontMultitenantDistributionOriginSslProtocols._(
   const CloudfrontMultitenantDistributionOriginSslProtocols.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  CloudfrontMultitenantDistributionOriginSslProtocols.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const sslv3 = CloudfrontMultitenantDistributionOriginSslProtocols._(
     TfArgLiteral('SSLv3'),

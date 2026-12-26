@@ -63,7 +63,7 @@ curatedDoc: |-
   ///   'psa',
   ///   network: vpc.ref,
   ///   service: .literal('servicenetworking.googleapis.com'),
-  ///   reservedPeeringRanges: .literal([.literal('psa-range')]),
+  ///   reservedPeeringRanges: [.literal('psa-range')],
   /// ));
   /// GoogleAlloydbCluster(
   ///   'app',

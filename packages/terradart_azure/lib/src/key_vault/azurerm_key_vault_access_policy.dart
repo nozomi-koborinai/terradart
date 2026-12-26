@@ -18,6 +18,8 @@ extension type const KeyVaultAccessPolicyCertificatePermissions._(
     : this._(TfArg.expression(template));
   const KeyVaultAccessPolicyCertificatePermissions.arg(TfArg<String> arg)
     : this._(arg);
+  KeyVaultAccessPolicyCertificatePermissions.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const get = KeyVaultAccessPolicyCertificatePermissions._(
     TfArgLiteral('Get'),
@@ -96,6 +98,8 @@ extension type const KeyVaultAccessPolicyKeyPermissions._(TfArg<String> _)
   KeyVaultAccessPolicyKeyPermissions.expression(String template)
     : this._(TfArg.expression(template));
   const KeyVaultAccessPolicyKeyPermissions.arg(TfArg<String> arg) : this._(arg);
+  KeyVaultAccessPolicyKeyPermissions.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const get = KeyVaultAccessPolicyKeyPermissions._(TfArgLiteral('Get'));
   static const list = KeyVaultAccessPolicyKeyPermissions._(
@@ -189,6 +193,8 @@ extension type const KeyVaultAccessPolicySecretPermissions._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const KeyVaultAccessPolicySecretPermissions.arg(TfArg<String> arg)
     : this._(arg);
+  KeyVaultAccessPolicySecretPermissions.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const get = KeyVaultAccessPolicySecretPermissions._(
     TfArgLiteral('Get'),
@@ -236,6 +242,8 @@ extension type const KeyVaultAccessPolicyStoragePermissions._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const KeyVaultAccessPolicyStoragePermissions.arg(TfArg<String> arg)
     : this._(arg);
+  KeyVaultAccessPolicyStoragePermissions.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const backup = KeyVaultAccessPolicyStoragePermissions._(
     TfArgLiteral('Backup'),
@@ -305,13 +313,12 @@ final class AzurermKeyVaultAccessPolicy extends Resource {
   AzurermKeyVaultAccessPolicy(
     super.localName, {
     TfArg<String>? applicationId,
-    EnumList<KeyVaultAccessPolicyCertificatePermissions>?
-    certificatePermissions,
-    EnumList<KeyVaultAccessPolicyKeyPermissions>? keyPermissions,
+    List<KeyVaultAccessPolicyCertificatePermissions>? certificatePermissions,
+    List<KeyVaultAccessPolicyKeyPermissions>? keyPermissions,
     required RefTo<AzurermKeyVault> keyVaultId,
     required TfArg<String> objectId,
-    EnumList<KeyVaultAccessPolicySecretPermissions>? secretPermissions,
-    EnumList<KeyVaultAccessPolicyStoragePermissions>? storagePermissions,
+    List<KeyVaultAccessPolicySecretPermissions>? secretPermissions,
+    List<KeyVaultAccessPolicyStoragePermissions>? storagePermissions,
     required TfArg<String> tenantId,
     super.lifecycle,
     super.dependsOn,
@@ -321,12 +328,12 @@ final class AzurermKeyVaultAccessPolicy extends Resource {
          terraformType: tfType,
          argMap: {
            'application_id': ?applicationId,
-           'certificate_permissions': ?certificatePermissions,
-           'key_permissions': ?keyPermissions,
+           'certificate_permissions': ?certificatePermissions?.encode(),
+           'key_permissions': ?keyPermissions?.encode(),
            'key_vault_id': keyVaultId.encodeAs('id'),
            'object_id': objectId,
-           'secret_permissions': ?secretPermissions,
-           'storage_permissions': ?storagePermissions,
+           'secret_permissions': ?secretPermissions?.encode(),
+           'storage_permissions': ?storagePermissions?.encode(),
            'tenant_id': tenantId,
          },
        );

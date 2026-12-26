@@ -17,7 +17,7 @@ const Set<String> _azurermNetappAccountSensitive = <String>{};
 final class DataNetappAccountIdentity {
   const DataNetappAccountIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final DataNetappAccountType type;
 

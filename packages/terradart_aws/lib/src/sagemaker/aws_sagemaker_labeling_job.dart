@@ -183,7 +183,7 @@ final class SagemakerLabelingJobInputConfig {
 final class SagemakerLabelingJobDataAttributes {
   const SagemakerLabelingJobDataAttributes({this.contentClassifiers});
 
-  final EnumList<SagemakerLabelingJobContentClassifiers>? contentClassifiers;
+  final List<SagemakerLabelingJobContentClassifiers>? contentClassifiers;
 
   @internal
   Map<String, Object?> encode() => {
@@ -200,6 +200,8 @@ extension type const SagemakerLabelingJobContentClassifiers._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const SagemakerLabelingJobContentClassifiers.arg(TfArg<String> arg)
     : this._(arg);
+  SagemakerLabelingJobContentClassifiers.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const freeOfPersonallyIdentifiableInformation =
       SagemakerLabelingJobContentClassifiers._(
@@ -316,9 +318,9 @@ final class SagemakerLabelingJobVpcConfig {
     required this.subnets,
   });
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>> securityGroupIds;
+  final List<RefTo<AwsSecurityGroup>> securityGroupIds;
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnets;
+  final List<RefTo<AwsSubnet>> subnets;
 
   @internal
   Map<String, Object?> encode() => {

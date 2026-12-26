@@ -89,6 +89,8 @@ extension type const DiscoveryEngineDataStoreSolutionTypes._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const DiscoveryEngineDataStoreSolutionTypes.arg(TfArg<String> arg)
     : this._(arg);
+  DiscoveryEngineDataStoreSolutionTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const solutionTypeRecommendation =
       DiscoveryEngineDataStoreSolutionTypes._(
@@ -263,7 +265,7 @@ final class DiscoveryEngineDataStoreLayoutParsingConfig {
 
   final TfArg<List<String>>? excludeHtmlIds;
 
-  final EnumList<DiscoveryEngineDataStoreStructuredContentTypes>?
+  final List<DiscoveryEngineDataStoreStructuredContentTypes>?
   structuredContentTypes;
 
   @internal
@@ -290,6 +292,9 @@ extension type const DiscoveryEngineDataStoreStructuredContentTypes._(
     : this._(TfArg.expression(template));
   const DiscoveryEngineDataStoreStructuredContentTypes.arg(TfArg<String> arg)
     : this._(arg);
+  DiscoveryEngineDataStoreStructuredContentTypes.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const shareholderStructure =
       DiscoveryEngineDataStoreStructuredContentTypes._(
@@ -357,7 +362,7 @@ final class GoogleDiscoveryEngineDataStore extends Resource {
     required TfArg<String> displayName,
     required DiscoveryEngineDataStoreIndustryVertical industryVertical,
     DiscoveryEngineDataStoreContentConfig? contentConfig,
-    EnumList<DiscoveryEngineDataStoreSolutionTypes>? solutionTypes,
+    List<DiscoveryEngineDataStoreSolutionTypes>? solutionTypes,
     TfArg<bool>? skipDefaultSchemaCreation,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,
@@ -378,7 +383,7 @@ final class GoogleDiscoveryEngineDataStore extends Resource {
            'display_name': displayName,
            'industry_vertical': industryVertical,
            'content_config': ?contentConfig,
-           'solution_types': ?solutionTypes,
+           'solution_types': ?solutionTypes?.encode(),
            'skip_default_schema_creation': ?skipDefaultSchemaCreation,
            'deletion_policy': ?deletionPolicy,
            'project': ?project,

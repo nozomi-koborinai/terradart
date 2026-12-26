@@ -44,7 +44,7 @@ final class GoogleKmsKeyRingIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleKmsKeyRing> keyRing,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     KmsKeyRingIamBindingCondition? condition,
     super.lifecycle,
     super.dependsOn,
@@ -55,7 +55,7 @@ final class GoogleKmsKeyRingIamBinding extends Resource {
          argMap: {
            'key_ring_id': keyRing.encodeAs('id'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
          },

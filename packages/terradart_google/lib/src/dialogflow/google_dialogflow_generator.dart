@@ -353,7 +353,7 @@ final class GoogleDialogflowGenerator extends Resource {
     TfArg<String>? publishedModel,
     DialogflowGeneratorInferenceParameter? inferenceParameter,
     TfArg<String>? project,
-    TfArg<List<RefTo<GoogleDialogflowTool>>>? tools,
+    List<RefTo<GoogleDialogflowTool>>? tools,
     TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,

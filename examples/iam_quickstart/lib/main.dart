@@ -462,7 +462,7 @@ final class IamShowcaseStack extends Stack {
         'demo_oauth',
         oauthClientId: .literal('terradart-oauth'),
         location: .literal('global'),
-        allowedGrantTypes: .literal([.authorizationCodeGrant]),
+        allowedGrantTypes: [.authorizationCodeGrant],
         allowedRedirectUris: .literal(['https://www.example.com']),
         allowedScopes: .literal(['openid']),
         clientType: .publicClient,

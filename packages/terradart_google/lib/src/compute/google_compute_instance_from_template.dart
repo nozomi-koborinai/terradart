@@ -333,7 +333,7 @@ final class ComputeInstanceFromTemplateInitializeParams {
 
   final TfArg<Map<String, String>>? resourceManagerTags;
 
-  final TfArg<List<RefTo<GoogleComputeResourcePolicy>>>? resourcePolicies;
+  final List<RefTo<GoogleComputeResourcePolicy>>? resourcePolicies;
 
   final TfArg<num>? size;
 
@@ -1315,7 +1315,7 @@ final class GoogleComputeInstanceFromTemplate extends Resource {
     TfArg<String>? hostname,
     ComputeInstanceFromTemplateKeyRevocationActionType? keyRevocationActionType,
     TfArg<String>? minCpuPlatform,
-    TfArg<List<RefTo<GoogleComputeResourcePolicy>>>? resourcePolicies,
+    List<RefTo<GoogleComputeResourcePolicy>>? resourcePolicies,
     TfArg<String>? project,
     ComputeInstanceFromTemplateAdvancedMachineFeatures? advancedMachineFeatures,
     List<ComputeInstanceFromTemplateAttachedDisk>? attachedDisk,

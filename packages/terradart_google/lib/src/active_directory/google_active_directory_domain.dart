@@ -27,7 +27,7 @@ final class GoogleActiveDirectoryDomain extends Resource {
     required TfArg<String> domainName,
     required TfArg<List<String>> locations,
     required TfArg<String> reservedIpRange,
-    TfArg<List<RefTo<GoogleComputeNetwork>>>? authorizedNetworks,
+    List<RefTo<GoogleComputeNetwork>>? authorizedNetworks,
     TfArg<String>? admin,
     TfArg<Map<String, String>>? labels,
     TfArg<bool>? deletionProtection,

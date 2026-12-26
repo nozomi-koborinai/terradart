@@ -363,7 +363,7 @@ final class RekognitionStreamProcessorConnectedHome {
     this.minConfidence,
   });
 
-  final EnumList<RekognitionStreamProcessorLabels>? labels;
+  final List<RekognitionStreamProcessorLabels>? labels;
 
   final TfArg<num>? minConfidence;
 
@@ -382,6 +382,8 @@ extension type const RekognitionStreamProcessorLabels._(TfArg<String> _)
   RekognitionStreamProcessorLabels.expression(String template)
     : this._(TfArg.expression(template));
   const RekognitionStreamProcessorLabels.arg(TfArg<String> arg) : this._(arg);
+  RekognitionStreamProcessorLabels.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const person = RekognitionStreamProcessorLabels._(
     TfArgLiteral('PERSON'),

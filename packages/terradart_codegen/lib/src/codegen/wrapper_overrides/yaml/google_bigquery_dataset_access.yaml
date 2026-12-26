@@ -59,6 +59,7 @@ prelude: |
     BigqueryDatasetAccessDatasetTargetType.variable(String name) : this._(TfArg.variable(name));
     BigqueryDatasetAccessDatasetTargetType.expression(String template) : this._(TfArg.expression(template));
     const BigqueryDatasetAccessDatasetTargetType.arg(TfArg<String> arg) : this._(arg);
+    BigqueryDatasetAccessDatasetTargetType.allOf(TfArg<List<String>> whole) : this._(TfArgAll(whole));
 
     /// The entry applies to views in the dataset.
     static const views = BigqueryDatasetAccessDatasetTargetType._(TfArgLiteral('VIEWS'));
@@ -101,7 +102,7 @@ prelude: |
 
     /// Which resource types the entry applies to (currently
     /// [BigqueryDatasetAccessDatasetTargetType.views]).
-    final EnumList<BigqueryDatasetAccessDatasetTargetType> targetTypes;
+    final List<BigqueryDatasetAccessDatasetTargetType> targetTypes;
 
     @internal
     Map<String, Object?> encode() => {

@@ -400,7 +400,7 @@ final class ApiManagementScm {
 final class ApiManagementIdentity {
   const ApiManagementIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final ApiManagementType type;
 

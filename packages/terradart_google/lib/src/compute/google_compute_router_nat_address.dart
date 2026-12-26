@@ -29,8 +29,8 @@ final class GoogleComputeRouterNatAddress extends Resource {
     super.localName, {
     required RefTo<GoogleComputeRouter> router,
     required RefTo<GoogleComputeRouterNat> routerNat,
-    required TfArg<List<RefTo<GoogleComputeAddress>>> natIps,
-    TfArg<List<RefTo<GoogleComputeAddress>>>? drainNatIps,
+    required List<RefTo<GoogleComputeAddress>> natIps,
+    List<RefTo<GoogleComputeAddress>>? drainNatIps,
     TfArg<String>? region,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,

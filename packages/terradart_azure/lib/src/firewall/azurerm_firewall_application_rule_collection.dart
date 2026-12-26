@@ -56,7 +56,7 @@ final class FirewallApplicationRuleCollectionRule {
 
   final TfArg<List<String>>? sourceAddresses;
 
-  final TfArg<List<RefTo<AzurermIpGroup>>>? sourceIpGroups;
+  final List<RefTo<AzurermIpGroup>>? sourceIpGroups;
 
   final TfArg<List<String>>? targetFqdns;
 

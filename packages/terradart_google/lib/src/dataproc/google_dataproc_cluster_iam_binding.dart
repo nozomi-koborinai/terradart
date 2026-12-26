@@ -45,7 +45,7 @@ final class GoogleDataprocClusterIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleDataprocCluster> cluster,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     TfArg<String>? region,
     TfArg<String>? project,
     DataprocClusterIamBindingCondition? condition,
@@ -58,7 +58,7 @@ final class GoogleDataprocClusterIamBinding extends Resource {
          argMap: {
            'cluster': cluster.encodeAs('name'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            'region': ?(region ?? cluster.alsoAs('region')),
            'project': ?(project ?? cluster.alsoAs('project')),
            if (condition != null)

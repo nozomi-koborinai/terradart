@@ -20,6 +20,8 @@ extension type const SesEventDestinationMatchingTypes._(TfArg<String> _)
   SesEventDestinationMatchingTypes.expression(String template)
     : this._(TfArg.expression(template));
   const SesEventDestinationMatchingTypes.arg(TfArg<String> arg) : this._(arg);
+  SesEventDestinationMatchingTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const send = SesEventDestinationMatchingTypes._(TfArgLiteral('send'));
   static const reject = SesEventDestinationMatchingTypes._(
@@ -256,7 +258,7 @@ final class AwsSesEventDestination extends Resource {
     super.localName, {
     required RefTo<AwsSesConfigurationSet> configurationSetName,
     TfArg<bool>? enabled,
-    required EnumList<SesEventDestinationMatchingTypes> matchingTypes,
+    required List<SesEventDestinationMatchingTypes> matchingTypes,
     required TfArg<String> name,
     TfArg<String>? region,
     SesEventDestinationTarget? target,
@@ -269,7 +271,7 @@ final class AwsSesEventDestination extends Resource {
          argMap: {
            'configuration_set_name': configurationSetName.encodeAs('name'),
            'enabled': ?enabled,
-           'matching_types': matchingTypes,
+           'matching_types': matchingTypes.encode(),
            'name': name,
            'region': ?region,
            ...?target?.argMap,

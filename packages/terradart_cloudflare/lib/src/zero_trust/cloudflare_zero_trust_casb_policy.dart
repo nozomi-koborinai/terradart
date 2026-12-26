@@ -82,7 +82,7 @@ final class CloudflareZeroTrustCasbPolicy extends Resource {
     required RefTo<CloudflareZeroTrustCasbFindingType> findingTypeId,
     required TfArg<bool> enabled,
     required TfArg<bool> appliesToAllIntegrations,
-    TfArg<List<RefTo<CloudflareZeroTrustCasbIntegration>>>? integrationIds,
+    List<RefTo<CloudflareZeroTrustCasbIntegration>>? integrationIds,
     required ZeroTrustCasbPolicyActions actions,
     TfArg<String>? description,
     super.lifecycle,

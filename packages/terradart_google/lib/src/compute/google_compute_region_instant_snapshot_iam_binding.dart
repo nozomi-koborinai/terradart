@@ -47,7 +47,7 @@ final class GoogleComputeRegionInstantSnapshotIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleComputeRegionInstantSnapshot> instantSnapshot,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     ComputeRegionInstantSnapshotIamBindingCondition? condition,
     TfArg<String>? region,
     TfArg<String>? project,
@@ -60,7 +60,7 @@ final class GoogleComputeRegionInstantSnapshotIamBinding extends Resource {
          argMap: {
            'name': instantSnapshot.encodeAs('name'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'region': ?(region ?? instantSnapshot.alsoAs('region')),

@@ -14,7 +14,7 @@ final class AwsDmsReplicationSubnetGroup extends Resource {
     TfArg<String>? region,
     required TfArg<String> replicationSubnetGroupDescription,
     required TfArg<String> replicationSubnetGroupId,
-    required TfArg<List<RefTo<AwsSubnet>>> subnetIds,
+    required List<RefTo<AwsSubnet>> subnetIds,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
     super.dependsOn,

@@ -114,8 +114,7 @@ final class BedrockagentcoreRegistryAllowedWorkloadConfiguration {
     this.hostingEnvironment,
   });
 
-  final TfArg<List<RefTo<AwsBedrockagentcoreWorkloadIdentity>>>?
-  workloadIdentities;
+  final List<RefTo<AwsBedrockagentcoreWorkloadIdentity>>? workloadIdentities;
 
   final List<BedrockagentcoreRegistryHostingEnvironment>? hostingEnvironment;
 
@@ -344,9 +343,9 @@ final class BedrockagentcoreRegistryManagedVpcResource {
 
   final TfArg<String>? routingDomain;
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupIds;
+  final List<RefTo<AwsSecurityGroup>>? securityGroupIds;
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnetIds;
+  final List<RefTo<AwsSubnet>> subnetIds;
 
   final TfArg<Map<String, String>>? tags;
 

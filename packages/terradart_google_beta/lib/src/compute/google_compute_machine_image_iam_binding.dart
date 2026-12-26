@@ -44,7 +44,7 @@ final class GoogleComputeMachineImageIamBinding extends Resource {
   GoogleComputeMachineImageIamBinding(
     super.localName, {
     required RefTo<GoogleComputeMachineImage> machineImage,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     TfArg<String>? project,
     required TfArg<String> role,
     ComputeMachineImageIamBindingCondition? condition,
@@ -56,7 +56,7 @@ final class GoogleComputeMachineImageIamBinding extends Resource {
          terraformType: tfType,
          argMap: {
            'machine_image': machineImage.encodeAs('name'),
-           'members': members,
+           'members': members.encode(),
            'project': ?(project ?? machineImage.alsoAs('project')),
            'role': role,
            if (condition != null)

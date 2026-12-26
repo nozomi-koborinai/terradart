@@ -15,7 +15,7 @@ final class AwsDatazoneProject extends Resource {
     super.localName, {
     TfArg<String>? description,
     required RefTo<AwsDatazoneDomain> domainIdentifier,
-    TfArg<List<RefTo<AwsDatazoneGlossaryTerm>>>? glossaryTerms,
+    List<RefTo<AwsDatazoneGlossaryTerm>>? glossaryTerms,
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<bool>? skipDeletionCheck,

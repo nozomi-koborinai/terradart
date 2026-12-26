@@ -45,10 +45,14 @@ final class ResolvedReference {
   bool get principal => principalTypes.containsKey(className);
 
   String get dartType => principal
-      ? (list ? 'TfArg<List<$className>>' : className)
-      : (list ? 'TfArg<List<RefTo<$className>>>' : 'RefTo<$className>');
+      ? (list ? 'List<$className>' : className)
+      : (list ? 'List<RefTo<$className>>' : 'RefTo<$className>');
 
-  String get encode => principal ? '' : ".encodeAs('$attribute')";
+  String get encode => switch (principal) {
+    true when list => '.encode()',
+    true => '',
+    false => ".encodeAs('$attribute')",
+  };
 
   String get import => "import '../$outputDir/$target.dart' show $className;";
 }

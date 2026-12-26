@@ -27,7 +27,7 @@ final class CodecommitTrigger {
 
   final TfArg<String> destinationArn;
 
-  final EnumList<CodecommitTriggerEvents> events;
+  final List<CodecommitTriggerEvents> events;
 
   final TfArg<String> name;
 
@@ -48,6 +48,8 @@ extension type const CodecommitTriggerEvents._(TfArg<String> _)
   CodecommitTriggerEvents.expression(String template)
     : this._(TfArg.expression(template));
   const CodecommitTriggerEvents.arg(TfArg<String> arg) : this._(arg);
+  CodecommitTriggerEvents.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const all = CodecommitTriggerEvents._(TfArgLiteral('all'));
   static const updateReference = CodecommitTriggerEvents._(

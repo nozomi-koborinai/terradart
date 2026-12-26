@@ -48,7 +48,7 @@ final class GoogleBigqueryAnalyticsHubDataExchangeIamBinding extends Resource {
     required RefTo<GoogleBigqueryAnalyticsHubDataExchange> dataExchange,
     TfArg<String>? location,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     BigqueryAnalyticsHubDataExchangeIamBindingCondition? condition,
     TfArg<String>? project,
     super.lifecycle,
@@ -61,7 +61,7 @@ final class GoogleBigqueryAnalyticsHubDataExchangeIamBinding extends Resource {
            'data_exchange_id': dataExchange.encodeAs('data_exchange_id'),
            'location': ?(location ?? dataExchange.alsoAs('location')),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'project': ?(project ?? dataExchange.alsoAs('project')),

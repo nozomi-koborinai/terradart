@@ -115,7 +115,7 @@ final class RecoveryServicesVaultEncryption {
 final class RecoveryServicesVaultIdentity {
   const RecoveryServicesVaultIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final RecoveryServicesVaultType type;
 

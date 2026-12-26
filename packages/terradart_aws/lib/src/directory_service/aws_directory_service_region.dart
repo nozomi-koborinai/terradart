@@ -20,7 +20,7 @@ final class DirectoryServiceRegionVpcSettings {
     required this.vpcId,
   });
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnetIds;
+  final List<RefTo<AwsSubnet>> subnetIds;
 
   final RefTo<AwsVpc> vpcId;
 

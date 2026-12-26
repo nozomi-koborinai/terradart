@@ -109,8 +109,7 @@ final class OracleDatabaseCloudExadataInfrastructureMaintenanceWindow {
 
   final TfArg<num>? customActionTimeoutMins;
 
-  final EnumList<OracleDatabaseCloudExadataInfrastructureDaysOfWeek>?
-  daysOfWeek;
+  final List<OracleDatabaseCloudExadataInfrastructureDaysOfWeek>? daysOfWeek;
 
   final TfArg<List<num>>? hoursOfDay;
 
@@ -118,7 +117,7 @@ final class OracleDatabaseCloudExadataInfrastructureMaintenanceWindow {
 
   final TfArg<num>? leadTimeWeek;
 
-  final EnumList<OracleDatabaseCloudExadataInfrastructureMonths>? months;
+  final List<OracleDatabaseCloudExadataInfrastructureMonths>? months;
 
   final OracleDatabaseCloudExadataInfrastructurePatchingMode? patchingMode;
 
@@ -153,6 +152,9 @@ extension type const OracleDatabaseCloudExadataInfrastructureDaysOfWeek._(
   const OracleDatabaseCloudExadataInfrastructureDaysOfWeek.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  OracleDatabaseCloudExadataInfrastructureDaysOfWeek.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const monday = OracleDatabaseCloudExadataInfrastructureDaysOfWeek._(
     TfArgLiteral('MONDAY'),
@@ -191,6 +193,9 @@ extension type const OracleDatabaseCloudExadataInfrastructureMonths._(
     : this._(TfArg.expression(template));
   const OracleDatabaseCloudExadataInfrastructureMonths.arg(TfArg<String> arg)
     : this._(arg);
+  OracleDatabaseCloudExadataInfrastructureMonths.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const january = OracleDatabaseCloudExadataInfrastructureMonths._(
     TfArgLiteral('JANUARY'),

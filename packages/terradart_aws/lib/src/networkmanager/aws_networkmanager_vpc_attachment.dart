@@ -44,7 +44,7 @@ final class AwsNetworkmanagerVpcAttachment extends Resource {
     super.localName, {
     required TfArg<String> coreNetworkId,
     TfArg<String>? routingPolicyLabel,
-    required TfArg<List<RefTo<AwsSubnet>>> subnetArns,
+    required List<RefTo<AwsSubnet>> subnetArns,
     TfArg<Map<String, String>>? tags,
     required RefTo<AwsVpc> vpcArn,
     NetworkmanagerVpcAttachmentOptions? options,

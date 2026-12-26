@@ -87,6 +87,8 @@ extension type const ZeroTrustGatewayPolicyFilters._(TfArg<String> _)
   ZeroTrustGatewayPolicyFilters.expression(String template)
     : this._(TfArg.expression(template));
   const ZeroTrustGatewayPolicyFilters.arg(TfArg<String> arg) : this._(arg);
+  ZeroTrustGatewayPolicyFilters.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const http = ZeroTrustGatewayPolicyFilters._(TfArgLiteral('http'));
   static const dns = ZeroTrustGatewayPolicyFilters._(TfArgLiteral('dns'));
@@ -699,7 +701,7 @@ final class ZeroTrustGatewayPolicyPayloadLog {
 final class ZeroTrustGatewayPolicyQuarantine {
   const ZeroTrustGatewayPolicyQuarantine({this.fileTypes});
 
-  final EnumList<ZeroTrustGatewayPolicyFileTypes>? fileTypes;
+  final List<ZeroTrustGatewayPolicyFileTypes>? fileTypes;
 
   @internal
   Map<String, Object?> encode() => {'file_types': ?fileTypes?.toTfJson()};
@@ -713,6 +715,8 @@ extension type const ZeroTrustGatewayPolicyFileTypes._(TfArg<String> _)
   ZeroTrustGatewayPolicyFileTypes.expression(String template)
     : this._(TfArg.expression(template));
   const ZeroTrustGatewayPolicyFileTypes.arg(TfArg<String> arg) : this._(arg);
+  ZeroTrustGatewayPolicyFileTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const exe = ZeroTrustGatewayPolicyFileTypes._(TfArgLiteral('exe'));
   static const pdf = ZeroTrustGatewayPolicyFileTypes._(TfArgLiteral('pdf'));
@@ -904,7 +908,7 @@ final class CloudflareZeroTrustGatewayPolicy extends Resource {
     TfArg<String>? description,
     TfArg<String>? devicePosture,
     TfArg<bool>? enabled,
-    EnumList<ZeroTrustGatewayPolicyFilters>? filters,
+    List<ZeroTrustGatewayPolicyFilters>? filters,
     TfArg<String>? identity,
     required TfArg<String> name,
     TfArg<num>? precedence,
@@ -924,7 +928,7 @@ final class CloudflareZeroTrustGatewayPolicy extends Resource {
            'description': ?description,
            'device_posture': ?devicePosture,
            'enabled': ?enabled,
-           'filters': ?filters,
+           'filters': ?filters?.encode(),
            'identity': ?identity,
            'name': name,
            'precedence': ?precedence,

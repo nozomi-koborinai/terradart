@@ -47,7 +47,7 @@ final class ComputeFirewallPolicyWithRulesRule {
 
   final TfArg<String>? securityProfileGroup;
 
-  final TfArg<List<RefTo<GoogleComputeNetwork>>>? targetResources;
+  final List<RefTo<GoogleComputeNetwork>>? targetResources;
 
   final TfArg<List<String>>? targetServiceAccounts;
 
@@ -150,8 +150,7 @@ final class ComputeFirewallPolicyWithRulesMatch {
     this.srcSecureTag,
   });
 
-  final TfArg<List<RefTo<GoogleNetworkSecurityAddressGroup>>>?
-  destAddressGroups;
+  final List<RefTo<GoogleNetworkSecurityAddressGroup>>? destAddressGroups;
 
   final TfArg<List<String>>? destFqdns;
 
@@ -161,7 +160,7 @@ final class ComputeFirewallPolicyWithRulesMatch {
 
   final TfArg<List<String>>? destThreatIntelligences;
 
-  final TfArg<List<RefTo<GoogleNetworkSecurityAddressGroup>>>? srcAddressGroups;
+  final List<RefTo<GoogleNetworkSecurityAddressGroup>>? srcAddressGroups;
 
   final TfArg<List<String>>? srcFqdns;
 

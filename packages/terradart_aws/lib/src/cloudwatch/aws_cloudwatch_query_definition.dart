@@ -11,7 +11,7 @@ const Set<String> _awsCloudwatchQueryDefinitionSensitive = <String>{};
 final class AwsCloudwatchQueryDefinition extends Resource {
   AwsCloudwatchQueryDefinition(
     super.localName, {
-    TfArg<List<RefTo<AwsCloudwatchLogGroup>>>? logGroupNames,
+    List<RefTo<AwsCloudwatchLogGroup>>? logGroupNames,
     required TfArg<String> name,
     required TfArg<String> queryString,
     TfArg<String>? region,

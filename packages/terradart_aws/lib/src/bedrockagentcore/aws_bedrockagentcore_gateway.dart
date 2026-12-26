@@ -159,8 +159,7 @@ final class BedrockagentcoreGatewayAllowedWorkloadConfiguration {
     this.hostingEnvironment,
   });
 
-  final TfArg<List<RefTo<AwsBedrockagentcoreWorkloadIdentity>>>?
-  workloadIdentities;
+  final List<RefTo<AwsBedrockagentcoreWorkloadIdentity>>? workloadIdentities;
 
   final List<BedrockagentcoreGatewayHostingEnvironment>? hostingEnvironment;
 
@@ -388,9 +387,9 @@ final class BedrockagentcoreGatewayManagedVpcResource {
 
   final TfArg<String>? routingDomain;
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupIds;
+  final List<RefTo<AwsSecurityGroup>>? securityGroupIds;
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnetIds;
+  final List<RefTo<AwsSubnet>> subnetIds;
 
   final TfArg<Map<String, String>>? tags;
 
@@ -480,7 +479,7 @@ final class BedrockagentcoreGatewayInterceptorConfiguration {
     this.interceptor,
   });
 
-  final EnumList<BedrockagentcoreGatewayInterceptionPoints> interceptionPoints;
+  final List<BedrockagentcoreGatewayInterceptionPoints> interceptionPoints;
 
   final BedrockagentcoreGatewayInputConfiguration? inputConfiguration;
 
@@ -506,6 +505,8 @@ extension type const BedrockagentcoreGatewayInterceptionPoints._(
     : this._(TfArg.expression(template));
   const BedrockagentcoreGatewayInterceptionPoints.arg(TfArg<String> arg)
     : this._(arg);
+  BedrockagentcoreGatewayInterceptionPoints.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const request = BedrockagentcoreGatewayInterceptionPoints._(
     TfArgLiteral('REQUEST'),

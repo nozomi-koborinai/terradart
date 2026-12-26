@@ -81,7 +81,7 @@ final class AccessControlsStack extends Stack {
         status: AccessContextManagerServicePerimeterStatus(
           resources: .literal(['projects/$projectId']),
           restrictedServices: .literal(['storage.googleapis.com']),
-          accessLevels: .literal([usOnly.ref]),
+          accessLevels: [usOnly.ref],
         ),
         dependsOn: [policy, usOnly],
       ),
@@ -356,7 +356,7 @@ final class AccessControlsStack extends Stack {
         'group_binding',
         organizationId: opsOrganizationId,
         subject: .groupKey(.literal('00abcde12345678')),
-        accessLevels: .literal([usOnly.ref]),
+        accessLevels: [usOnly.ref],
         deletionPolicy: .literal('DELETE'),
         dependsOn: [usOnly],
       ),

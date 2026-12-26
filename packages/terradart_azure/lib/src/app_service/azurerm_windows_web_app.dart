@@ -1464,7 +1464,7 @@ extension type const WindowsWebAppConnectionStringType._(TfArg<String> _)
 final class WindowsWebAppIdentity {
   const WindowsWebAppIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final WindowsWebAppIdentityType type;
 

@@ -181,7 +181,7 @@ final class ApigeeApiProductGraphqlOperationGroupOperations {
 
   final TfArg<String>? operation;
 
-  final EnumList<ApigeeApiProductOperationTypes>? operationTypes;
+  final List<ApigeeApiProductOperationTypes>? operationTypes;
 
   @internal
   Map<String, Object?> encode() => {
@@ -198,6 +198,8 @@ extension type const ApigeeApiProductOperationTypes._(TfArg<String> _)
   ApigeeApiProductOperationTypes.expression(String template)
     : this._(TfArg.expression(template));
   const ApigeeApiProductOperationTypes.arg(TfArg<String> arg) : this._(arg);
+  ApigeeApiProductOperationTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const query = ApigeeApiProductOperationTypes._(TfArgLiteral('query'));
   static const mutation = ApigeeApiProductOperationTypes._(
@@ -395,7 +397,7 @@ final class GoogleApigeeApiProduct extends Resource {
     TfArg<String>? description,
     ApigeeApiProductApprovalType? approvalType,
     TfArg<List<String>>? apiResources,
-    TfArg<List<RefTo<GoogleApigeeEnvironment>>>? environments,
+    List<RefTo<GoogleApigeeEnvironment>>? environments,
     TfArg<List<String>>? proxies,
     TfArg<List<String>>? scopes,
     RefTo<GoogleApigeeSpace>? space,

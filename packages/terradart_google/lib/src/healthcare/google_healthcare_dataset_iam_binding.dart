@@ -46,7 +46,7 @@ final class GoogleHealthcareDatasetIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleHealthcareDataset> dataset,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     HealthcareDatasetIamBindingCondition? condition,
     super.lifecycle,
     super.dependsOn,
@@ -57,7 +57,7 @@ final class GoogleHealthcareDatasetIamBinding extends Resource {
          argMap: {
            'dataset_id': dataset.encodeAs('id'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
          },

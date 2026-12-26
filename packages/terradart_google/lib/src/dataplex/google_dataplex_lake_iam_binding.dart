@@ -44,7 +44,7 @@ final class GoogleDataplexLakeIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleDataplexLake> lake,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     DataplexLakeIamBindingCondition? condition,
     TfArg<String>? location,
     TfArg<String>? project,
@@ -57,7 +57,7 @@ final class GoogleDataplexLakeIamBinding extends Resource {
          argMap: {
            'lake': lake.encodeAs('name'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'location': ?(location ?? lake.alsoAs('location')),

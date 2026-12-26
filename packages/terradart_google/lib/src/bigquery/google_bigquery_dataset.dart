@@ -358,6 +358,8 @@ extension type const BigqueryDatasetAccessTargetType._(TfArg<String> _)
   BigqueryDatasetAccessTargetType.expression(String template)
     : this._(TfArg.expression(template));
   const BigqueryDatasetAccessTargetType.arg(TfArg<String> arg) : this._(arg);
+  BigqueryDatasetAccessTargetType.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   /// Its views.
   static const views = BigqueryDatasetAccessTargetType._(TfArgLiteral('VIEWS'));
@@ -380,7 +382,7 @@ class BigqueryDatasetAccessChild {
   });
 
   final BigqueryDatasetReference dataset;
-  final EnumList<BigqueryDatasetAccessTargetType> targetTypes;
+  final List<BigqueryDatasetAccessTargetType> targetTypes;
 
   @internal
   Map<String, Object?> encode() => {

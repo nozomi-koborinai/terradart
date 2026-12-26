@@ -19,6 +19,8 @@ extension type const LogAnalyticsDatasourceWindowsEventTypes._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const LogAnalyticsDatasourceWindowsEventTypes.arg(TfArg<String> arg)
     : this._(arg);
+  LogAnalyticsDatasourceWindowsEventTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const error = LogAnalyticsDatasourceWindowsEventTypes._(
     TfArgLiteral('Error'),
@@ -44,7 +46,7 @@ final class AzurermLogAnalyticsDatasourceWindowsEvent extends Resource {
   AzurermLogAnalyticsDatasourceWindowsEvent(
     super.localName, {
     required TfArg<String> eventLogName,
-    required EnumList<LogAnalyticsDatasourceWindowsEventTypes> eventTypes,
+    required List<LogAnalyticsDatasourceWindowsEventTypes> eventTypes,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     required RefTo<AzurermLogAnalyticsWorkspace> workspaceName,
@@ -56,7 +58,7 @@ final class AzurermLogAnalyticsDatasourceWindowsEvent extends Resource {
          terraformType: tfType,
          argMap: {
            'event_log_name': eventLogName,
-           'event_types': eventTypes,
+           'event_types': eventTypes.encode(),
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'workspace_name': workspaceName.encodeAs('name'),

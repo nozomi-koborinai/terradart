@@ -274,7 +274,7 @@ extension type const MssqlManagedInstancePrincipalType._(TfArg<String> _)
 final class MssqlManagedInstanceIdentity {
   const MssqlManagedInstanceIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final MssqlManagedInstanceType type;
 

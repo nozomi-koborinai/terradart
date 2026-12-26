@@ -1123,7 +1123,7 @@ final class GoogleComputeInstanceFromMachineImage extends Resource {
     required TfArg<String> name,
     TfArg<Map<String, String>>? partnerMetadata,
     TfArg<String>? project,
-    TfArg<List<RefTo<GoogleComputeResourcePolicy>>>? resourcePolicies,
+    List<RefTo<GoogleComputeResourcePolicy>>? resourcePolicies,
     required RefTo<GoogleComputeMachineImage> sourceMachineImage,
     TfArg<List<String>>? tags,
     TfArg<String>? zone,

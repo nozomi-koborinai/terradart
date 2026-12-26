@@ -40,7 +40,7 @@ extension type const WebPubsubSku._(TfArg<String> _) implements TfArg<String> {
 final class WebPubsubIdentity {
   const WebPubsubIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final WebPubsubType type;
 

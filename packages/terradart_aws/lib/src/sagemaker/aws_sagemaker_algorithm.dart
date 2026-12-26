@@ -23,12 +23,12 @@ final class SagemakerAlgorithmInferenceSpecification {
 
   final TfArg<List<String>>? supportedContentTypes;
 
-  final EnumList<SagemakerAlgorithmSupportedRealtimeInferenceInstanceTypes>?
+  final List<SagemakerAlgorithmSupportedRealtimeInferenceInstanceTypes>?
   supportedRealtimeInferenceInstanceTypes;
 
   final TfArg<List<String>>? supportedResponseMimeTypes;
 
-  final EnumList<SagemakerAlgorithmSupportedTransformInstanceTypes>?
+  final List<SagemakerAlgorithmSupportedTransformInstanceTypes>?
   supportedTransformInstanceTypes;
 
   final List<SagemakerAlgorithmContainers> containers;
@@ -59,6 +59,9 @@ extension type const SagemakerAlgorithmSupportedRealtimeInferenceInstanceTypes._
   const SagemakerAlgorithmSupportedRealtimeInferenceInstanceTypes.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  SagemakerAlgorithmSupportedRealtimeInferenceInstanceTypes.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const mlT2Medium =
       SagemakerAlgorithmSupportedRealtimeInferenceInstanceTypes._(
@@ -1462,6 +1465,9 @@ extension type const SagemakerAlgorithmSupportedTransformInstanceTypes._(
     : this._(TfArg.expression(template));
   const SagemakerAlgorithmSupportedTransformInstanceTypes.arg(TfArg<String> arg)
     : this._(arg);
+  SagemakerAlgorithmSupportedTransformInstanceTypes.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const mlM4Xlarge = SagemakerAlgorithmSupportedTransformInstanceTypes._(
     TfArgLiteral('ml.m4.xlarge'),
@@ -2337,7 +2343,7 @@ final class SagemakerAlgorithmTrainingSpecification {
     required this.trainingChannels,
   });
 
-  final EnumList<SagemakerAlgorithmSupportedTrainingInstanceTypes>
+  final List<SagemakerAlgorithmSupportedTrainingInstanceTypes>
   supportedTrainingInstanceTypes;
 
   final TfArg<bool>? supportsDistributedTraining;
@@ -2392,6 +2398,9 @@ extension type const SagemakerAlgorithmSupportedTrainingInstanceTypes._(
     : this._(TfArg.expression(template));
   const SagemakerAlgorithmSupportedTrainingInstanceTypes.arg(TfArg<String> arg)
     : this._(arg);
+  SagemakerAlgorithmSupportedTrainingInstanceTypes.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const mlM4Xlarge = SagemakerAlgorithmSupportedTrainingInstanceTypes._(
     TfArgLiteral('ml.m4.xlarge'),
@@ -3739,12 +3748,12 @@ final class SagemakerAlgorithmTrainingChannels {
 
   final TfArg<String> name;
 
-  final EnumList<SagemakerAlgorithmSupportedCompressionTypes>?
+  final List<SagemakerAlgorithmSupportedCompressionTypes>?
   supportedCompressionTypes;
 
   final TfArg<List<String>> supportedContentTypes;
 
-  final EnumList<SagemakerAlgorithmSupportedInputModes> supportedInputModes;
+  final List<SagemakerAlgorithmSupportedInputModes> supportedInputModes;
 
   @internal
   Map<String, Object?> encode() => {
@@ -3768,6 +3777,8 @@ extension type const SagemakerAlgorithmSupportedCompressionTypes._(
     : this._(TfArg.expression(template));
   const SagemakerAlgorithmSupportedCompressionTypes.arg(TfArg<String> arg)
     : this._(arg);
+  SagemakerAlgorithmSupportedCompressionTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const none = SagemakerAlgorithmSupportedCompressionTypes._(
     TfArgLiteral('None'),
@@ -3791,6 +3802,8 @@ extension type const SagemakerAlgorithmSupportedInputModes._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const SagemakerAlgorithmSupportedInputModes.arg(TfArg<String> arg)
     : this._(arg);
+  SagemakerAlgorithmSupportedInputModes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const pipe = SagemakerAlgorithmSupportedInputModes._(
     TfArgLiteral('Pipe'),

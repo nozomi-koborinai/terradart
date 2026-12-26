@@ -239,7 +239,7 @@ extension type const LogicAppStandardConnectionStringType._(TfArg<String> _)
 final class LogicAppStandardIdentity {
   const LogicAppStandardIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final LogicAppStandardIdentityType type;
 

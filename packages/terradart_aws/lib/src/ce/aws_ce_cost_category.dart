@@ -297,7 +297,7 @@ final class CeCostCategory {
 
   final TfArg<String>? key;
 
-  final EnumList<CeCostCategoryMatchOptions>? matchOptions;
+  final List<CeCostCategoryMatchOptions>? matchOptions;
 
   final TfArg<List<String>>? values;
 
@@ -317,6 +317,8 @@ extension type const CeCostCategoryMatchOptions._(TfArg<String> _)
   CeCostCategoryMatchOptions.expression(String template)
     : this._(TfArg.expression(template));
   const CeCostCategoryMatchOptions.arg(TfArg<String> arg) : this._(arg);
+  CeCostCategoryMatchOptions.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const equals = CeCostCategoryMatchOptions._(TfArgLiteral('EQUALS'));
   static const absent = CeCostCategoryMatchOptions._(TfArgLiteral('ABSENT'));
@@ -359,7 +361,7 @@ final class CeCostCategoryDimension {
 
   final CeCostCategoryKey? key;
 
-  final EnumList<CeCostCategoryMatchOptions>? matchOptions;
+  final List<CeCostCategoryMatchOptions>? matchOptions;
 
   final TfArg<List<String>>? values;
 
@@ -584,7 +586,7 @@ final class CeCostCategoryRuleTags {
 
   final TfArg<String>? key;
 
-  final EnumList<CeCostCategoryMatchOptions>? matchOptions;
+  final List<CeCostCategoryMatchOptions>? matchOptions;
 
   final TfArg<List<String>>? values;
 

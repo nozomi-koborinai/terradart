@@ -466,7 +466,7 @@ final class ContainerAppJobAuthentication {
 final class ContainerAppJobIdentity {
   const ContainerAppJobIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final ContainerAppJobType type;
 

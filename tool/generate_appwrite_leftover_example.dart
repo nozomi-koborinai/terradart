@@ -318,9 +318,6 @@ _Arg _argument(
   final tfArg = RegExp(r'^TfArg<(.+)>$').firstMatch(type);
   if (tfArg != null) {
     final inner = tfArg.group(1)!;
-    if (inner.startsWith('List<RefTo<') && inner.endsWith('>')) {
-      return _refList(value);
-    }
     return switch (inner) {
       'String' => _scalar(value, _Scalar.string, "TfArg.literal('leftover')"),
       'num' ||
@@ -331,6 +328,7 @@ _Arg _argument(
       _ => _Unplaceable(_outside(param)),
     };
   }
+  if (type.startsWith('List<RefTo<')) return _refList(value);
   if (type.startsWith('RefTo<') && type.endsWith('>')) {
     if (value is DartDummy) return _Written('RefTo.literal(${value.dart})');
     if (value is LiteralDummy && value.json is String) {
@@ -370,21 +368,21 @@ _Arg _stringList(DummyValue? value) {
 }
 
 _Arg _refList(DummyValue? value) {
-  if (value is DartDummy) return _Written('TfArg.literal(${value.dart})');
+  if (value is DartDummy) return _Written(value.dart);
   if (value is LiteralDummy) {
     final json = value.json;
     if (json is String) {
-      return _Written('TfArg.literal([RefTo.literal(${value.dart})])');
+      return _Written('[RefTo.literal(${value.dart})]');
     }
     if (json is List && json.every((entry) => entry is String)) {
       final items = [
         for (final entry in json)
           'RefTo.literal(${LiteralDummy(entry as String).dart})',
       ].join(', ');
-      return _Written('TfArg.literal([$items])');
+      return _Written('[$items]');
     }
   }
-  return const _Written("TfArg.literal([RefTo.literal('leftover')])");
+  return const _Written("[RefTo.literal('leftover')]");
 }
 
 // Terraform's sensitive() passes terraform validate without a declared variable.

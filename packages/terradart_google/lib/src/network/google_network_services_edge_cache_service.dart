@@ -552,7 +552,7 @@ final class NetworkServicesEdgeCacheServiceAddSignatures {
     this.tokenTtl,
   });
 
-  final EnumList<NetworkServicesEdgeCacheServiceActions> actions;
+  final List<NetworkServicesEdgeCacheServiceActions> actions;
 
   final TfArg<List<String>>? copiedParameters;
 
@@ -581,6 +581,8 @@ extension type const NetworkServicesEdgeCacheServiceActions._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const NetworkServicesEdgeCacheServiceActions.arg(TfArg<String> arg)
     : this._(arg);
+  NetworkServicesEdgeCacheServiceActions.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const generateCookie = NetworkServicesEdgeCacheServiceActions._(
     TfArgLiteral('GENERATE_COOKIE'),
@@ -650,7 +652,7 @@ final class NetworkServicesEdgeCacheServiceSignedTokenOptions {
     this.tokenQueryParameter,
   });
 
-  final EnumList<NetworkServicesEdgeCacheServiceAllowedSignatureAlgorithms>?
+  final List<NetworkServicesEdgeCacheServiceAllowedSignatureAlgorithms>?
   allowedSignatureAlgorithms;
 
   final TfArg<String>? tokenQueryParameter;
@@ -676,6 +678,9 @@ extension type const NetworkServicesEdgeCacheServiceAllowedSignatureAlgorithms._
   const NetworkServicesEdgeCacheServiceAllowedSignatureAlgorithms.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  NetworkServicesEdgeCacheServiceAllowedSignatureAlgorithms.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const ed25519 =
       NetworkServicesEdgeCacheServiceAllowedSignatureAlgorithms._(

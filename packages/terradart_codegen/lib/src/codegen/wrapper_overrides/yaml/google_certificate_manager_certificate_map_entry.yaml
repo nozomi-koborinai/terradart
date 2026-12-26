@@ -69,6 +69,6 @@ curatedDoc: |-
   ///   match: CertificateManagerCertificateMapEntryMatch.hostname(
   ///     .literal('app.example.com'),
   ///   ),
-  ///   certificates: .literal([cmCert.ref]),
+  ///   certificates: [cmCert.ref],
   /// );
   /// ```

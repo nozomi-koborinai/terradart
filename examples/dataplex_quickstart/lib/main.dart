@@ -289,12 +289,12 @@ final class DataplexCatalogStack extends Stack {
           projects: .literal(['projects/$projectId']),
         ),
         filters: DataplexMetadataFeedFilters(
-          entryTypes: .literal([
+          entryTypes: [
             .expression(
               'projects/${current.number.interpolation}/locations/us-central1'
               '/entryTypes/terradart-dataset',
             ),
-          ]),
+          ],
         ),
         pubsubTopic: catalogChangesTopic.ref,
         dependsOn: [

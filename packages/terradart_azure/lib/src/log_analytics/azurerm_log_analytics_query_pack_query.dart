@@ -17,6 +17,8 @@ extension type const LogAnalyticsQueryPackQueryCategories._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const LogAnalyticsQueryPackQueryCategories.arg(TfArg<String> arg)
     : this._(arg);
+  LogAnalyticsQueryPackQueryCategories.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const applications = LogAnalyticsQueryPackQueryCategories._(
     TfArgLiteral('applications'),
@@ -84,6 +86,8 @@ extension type const LogAnalyticsQueryPackQueryResourceTypes._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const LogAnalyticsQueryPackQueryResourceTypes.arg(TfArg<String> arg)
     : this._(arg);
+  LogAnalyticsQueryPackQueryResourceTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const defaultCase = LogAnalyticsQueryPackQueryResourceTypes._(
     TfArgLiteral('default'),
@@ -757,6 +761,8 @@ extension type const LogAnalyticsQueryPackQuerySolutions._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const LogAnalyticsQueryPackQuerySolutions.arg(TfArg<String> arg)
     : this._(arg);
+  LogAnalyticsQueryPackQuerySolutions.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const aaddomainServices = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('AADDomainServices'),
@@ -1016,13 +1022,13 @@ final class AzurermLogAnalyticsQueryPackQuery extends Resource {
     super.localName, {
     TfArg<String>? additionalSettingsJson,
     required TfArg<String> body,
-    EnumList<LogAnalyticsQueryPackQueryCategories>? categories,
+    List<LogAnalyticsQueryPackQueryCategories>? categories,
     TfArg<String>? description,
     required TfArg<String> displayName,
     TfArg<String>? name,
     required RefTo<AzurermLogAnalyticsQueryPack> queryPackId,
-    EnumList<LogAnalyticsQueryPackQueryResourceTypes>? resourceTypes,
-    EnumList<LogAnalyticsQueryPackQuerySolutions>? solutions,
+    List<LogAnalyticsQueryPackQueryResourceTypes>? resourceTypes,
+    List<LogAnalyticsQueryPackQuerySolutions>? solutions,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
     super.dependsOn,
@@ -1033,13 +1039,13 @@ final class AzurermLogAnalyticsQueryPackQuery extends Resource {
          argMap: {
            'additional_settings_json': ?additionalSettingsJson,
            'body': body,
-           'categories': ?categories,
+           'categories': ?categories?.encode(),
            'description': ?description,
            'display_name': displayName,
            'name': ?name,
            'query_pack_id': queryPackId.encodeAs('id'),
-           'resource_types': ?resourceTypes,
-           'solutions': ?solutions,
+           'resource_types': ?resourceTypes?.encode(),
+           'solutions': ?solutions?.encode(),
            'tags': ?tags,
          },
        );

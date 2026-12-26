@@ -37,7 +37,7 @@ void main() {
       ModuleCall,
       DuplicateModuleError,
       TfTimeouts,
-      EnumList,
+      TfArgAll,
     ];
     expect(symbols, hasLength(32));
   });

@@ -717,7 +717,7 @@ final class CloudRunV2InstanceSourceSecret extends CloudRunV2InstanceSource {
 final class CloudRunV2InstanceCloudSqlInstance {
   const CloudRunV2InstanceCloudSqlInstance({this.instances});
 
-  final TfArg<List<RefTo<GoogleSqlDatabaseInstance>>>? instances;
+  final List<RefTo<GoogleSqlDatabaseInstance>>? instances;
 
   @internal
   Map<String, Object?> encode() => {

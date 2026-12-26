@@ -43,7 +43,7 @@ final class GoogleProjectIamBinding extends Resource {
     super.localName, {
     required TfArg<String> project,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     ProjectIamBindingCondition? condition,
     super.lifecycle,
     super.dependsOn,
@@ -54,7 +54,7 @@ final class GoogleProjectIamBinding extends Resource {
          argMap: {
            'project': project,
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
          },

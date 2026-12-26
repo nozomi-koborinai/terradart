@@ -75,7 +75,7 @@ extension type const LoadTestIdentityType._(TfArg<String> _)
 final class LoadTestIdentity {
   const LoadTestIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final LoadTestType type;
 

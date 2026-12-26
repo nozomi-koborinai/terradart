@@ -20,7 +20,7 @@ const Set<String> _azurermChaosStudioExperimentSensitive = <String>{};
 final class ChaosStudioExperimentIdentity {
   const ChaosStudioExperimentIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final ChaosStudioExperimentType type;
 
@@ -62,7 +62,7 @@ final class ChaosStudioExperimentSelectors {
     required this.name,
   });
 
-  final TfArg<List<RefTo<AzurermChaosStudioTarget>>> chaosStudioTargetIds;
+  final List<RefTo<AzurermChaosStudioTarget>> chaosStudioTargetIds;
 
   final TfArg<String> name;
 

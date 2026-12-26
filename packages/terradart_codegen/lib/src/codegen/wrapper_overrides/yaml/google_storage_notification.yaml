@@ -38,7 +38,7 @@ curatedDoc: |-
   ///   // the full path the API expects.
   ///   topic: ingestTopic.ref,
   ///   payloadFormat: StorageNotificationPayloadFormat.jsonApiV1,
-  ///   eventTypes: .literal([.objectFinalize, .objectMetadataUpdate]),
+  ///   eventTypes: [.objectFinalize, .objectMetadataUpdate],
   ///   objectNamePrefix: TfArg.literal('incoming/'),
   ///   customAttributes: TfArg.literal(const {'source': 'gcs-ingest'}),
   /// );
@@ -103,6 +103,7 @@ prelude: |
     StorageNotificationEventType.variable(String name) : this._(TfArg.variable(name));
     StorageNotificationEventType.expression(String template) : this._(TfArg.expression(template));
     const StorageNotificationEventType.arg(TfArg<String> arg) : this._(arg);
+    StorageNotificationEventType.allOf(TfArg<List<String>> whole) : this._(TfArgAll(whole));
 
     static const objectFinalize = StorageNotificationEventType._(TfArgLiteral('OBJECT_FINALIZE'));
     static const objectMetadataUpdate = StorageNotificationEventType._(TfArgLiteral('OBJECT_METADATA_UPDATE'));
@@ -114,5 +115,5 @@ prelude: |
 
 customSlots:
   event_types:
-    paramDeclaration: 'EnumList<StorageNotificationEventType>? eventTypes'
-    argMapEntry: "'event_types': ?eventTypes,"
+    paramDeclaration: 'List<StorageNotificationEventType>? eventTypes'
+    argMapEntry: "'event_types': ?eventTypes?.encode(),"

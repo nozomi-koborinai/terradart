@@ -70,7 +70,7 @@ final class EcsDaemonAlarms {
 final class AwsEcsDaemon extends Resource {
   AwsEcsDaemon(
     super.localName, {
-    required TfArg<List<RefTo<AwsEcsCapacityProvider>>> capacityProviderArns,
+    required List<RefTo<AwsEcsCapacityProvider>> capacityProviderArns,
     RefTo<AwsEcsCluster>? clusterArn,
     required RefTo<AwsEcsDaemonTaskDefinition> daemonTaskDefinitionArn,
     TfArg<bool>? enableEcsManagedTags,

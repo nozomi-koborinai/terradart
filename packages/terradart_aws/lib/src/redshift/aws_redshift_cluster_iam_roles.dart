@@ -14,7 +14,7 @@ final class AwsRedshiftClusterIamRoles extends Resource {
     super.localName, {
     required RefTo<AwsRedshiftCluster> clusterIdentifier,
     TfArg<String>? defaultIamRoleArn,
-    TfArg<List<RefTo<AwsIamRole>>>? iamRoleArns,
+    List<RefTo<AwsIamRole>>? iamRoleArns,
     TfArg<String>? region,
     super.lifecycle,
     super.dependsOn,

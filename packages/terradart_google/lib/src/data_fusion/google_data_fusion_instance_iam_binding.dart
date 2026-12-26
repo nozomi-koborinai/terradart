@@ -45,7 +45,7 @@ final class GoogleDataFusionInstanceIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleDataFusionInstance> instance,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     DataFusionInstanceIamBindingCondition? condition,
     TfArg<String>? region,
     TfArg<String>? project,
@@ -58,7 +58,7 @@ final class GoogleDataFusionInstanceIamBinding extends Resource {
          argMap: {
            'name': instance.encodeAs('name'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'region': ?(region ?? instance.alsoAs('region')),

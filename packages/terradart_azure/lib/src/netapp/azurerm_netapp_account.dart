@@ -137,7 +137,7 @@ final class NetappAccountLdapSearchScope {
 final class NetappAccountIdentity {
   const NetappAccountIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final NetappAccountType type;
 

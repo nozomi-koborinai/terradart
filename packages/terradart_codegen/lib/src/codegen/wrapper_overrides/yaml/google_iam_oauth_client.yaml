@@ -28,7 +28,7 @@ curatedDoc: |-
   ///   'demo',
   ///   oauthClientId: TfArg.literal('terradart-oauth'),
   ///   location: TfArg.literal('global'),
-  ///   allowedGrantTypes: .literal([.authorizationCodeGrant]),
+  ///   allowedGrantTypes: [.authorizationCodeGrant],
   ///   allowedRedirectUris: TfArg.literal(['https://www.example.com']),
   ///   allowedScopes: TfArg.literal(['openid']),
   ///   clientType: .publicClient,

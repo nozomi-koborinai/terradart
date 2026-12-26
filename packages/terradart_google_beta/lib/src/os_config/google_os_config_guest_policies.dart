@@ -22,7 +22,7 @@ final class OsConfigGuestPoliciesAssignment {
 
   final TfArg<List<String>>? instanceNamePrefixes;
 
-  final TfArg<List<RefTo<GoogleComputeInstance>>>? instances;
+  final List<RefTo<GoogleComputeInstance>>? instances;
 
   final TfArg<List<String>>? zones;
 

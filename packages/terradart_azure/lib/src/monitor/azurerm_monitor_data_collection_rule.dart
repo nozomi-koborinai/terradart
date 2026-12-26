@@ -433,7 +433,7 @@ final class MonitorDataCollectionRulePrometheusForwarder {
 
   final TfArg<String> name;
 
-  final EnumList<MonitorDataCollectionRuleStreams> streams;
+  final List<MonitorDataCollectionRuleStreams> streams;
 
   final List<MonitorDataCollectionRuleLabelIncludeFilter>? labelIncludeFilter;
 
@@ -454,6 +454,8 @@ extension type const MonitorDataCollectionRuleStreams._(TfArg<String> _)
   MonitorDataCollectionRuleStreams.expression(String template)
     : this._(TfArg.expression(template));
   const MonitorDataCollectionRuleStreams.arg(TfArg<String> arg) : this._(arg);
+  MonitorDataCollectionRuleStreams.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const microsoftPrometheusMetrics = MonitorDataCollectionRuleStreams._(
     TfArgLiteral('Microsoft-PrometheusMetrics'),
@@ -513,9 +515,9 @@ final class MonitorDataCollectionRuleSyslog {
     required this.streams,
   });
 
-  final EnumList<MonitorDataCollectionRuleFacilityNames> facilityNames;
+  final List<MonitorDataCollectionRuleFacilityNames> facilityNames;
 
-  final EnumList<MonitorDataCollectionRuleLogLevels> logLevels;
+  final List<MonitorDataCollectionRuleLogLevels> logLevels;
 
   final TfArg<String> name;
 
@@ -539,6 +541,8 @@ extension type const MonitorDataCollectionRuleFacilityNames._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const MonitorDataCollectionRuleFacilityNames.arg(TfArg<String> arg)
     : this._(arg);
+  MonitorDataCollectionRuleFacilityNames.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const alert = MonitorDataCollectionRuleFacilityNames._(
     TfArgLiteral('alert'),
@@ -661,6 +665,8 @@ extension type const MonitorDataCollectionRuleLogLevels._(TfArg<String> _)
   MonitorDataCollectionRuleLogLevels.expression(String template)
     : this._(TfArg.expression(template));
   const MonitorDataCollectionRuleLogLevels.arg(TfArg<String> arg) : this._(arg);
+  MonitorDataCollectionRuleLogLevels.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const alert = MonitorDataCollectionRuleLogLevels._(
     TfArgLiteral('Alert'),
@@ -967,7 +973,7 @@ final class MonitorDataCollectionRuleIdentity {
     required this.type,
   });
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final MonitorDataCollectionRuleType type;
 

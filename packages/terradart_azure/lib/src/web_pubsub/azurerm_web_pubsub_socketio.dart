@@ -66,7 +66,7 @@ extension type const WebPubsubSocketioServiceMode._(TfArg<String> _)
 final class WebPubsubSocketioIdentity {
   const WebPubsubSocketioIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final WebPubsubSocketioType type;
 

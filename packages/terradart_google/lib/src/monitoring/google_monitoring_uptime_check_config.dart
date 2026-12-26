@@ -84,6 +84,8 @@ extension type const MonitoringUptimeCheckRegion._(TfArg<String> _)
   MonitoringUptimeCheckRegion.expression(String template)
     : this._(TfArg.expression(template));
   const MonitoringUptimeCheckRegion.arg(TfArg<String> arg) : this._(arg);
+  MonitoringUptimeCheckRegion.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const usa = MonitoringUptimeCheckRegion._(TfArgLiteral('USA'));
   static const usaOregon = MonitoringUptimeCheckRegion._(
@@ -867,7 +869,7 @@ final class MonitoringUptimeCheckConfigTcpCheck {
 ///       matcher: .containsString,
 ///     ),
 ///   ],
-///   selectedRegions: .literal([.usa, .europe, .asiaPacific]),
+///   selectedRegions: [.usa, .europe, .asiaPacific],
 /// );
 /// ```
 final class GoogleMonitoringUptimeCheckConfig extends Resource {
@@ -876,7 +878,7 @@ final class GoogleMonitoringUptimeCheckConfig extends Resource {
     required TfArg<String> displayName,
     required TfArg<String> timeout,
     MonitoringUptimeCheckConfigPeriod? period,
-    EnumList<MonitoringUptimeCheckRegion>? selectedRegions,
+    List<MonitoringUptimeCheckRegion>? selectedRegions,
     MonitoringUptimeCheckCheckerType? checkerType,
     required MonitoringUptimeCheckConfigTarget target,
     MonitoringUptimeCheckConfigHttpCheck? httpCheck,
@@ -896,7 +898,7 @@ final class GoogleMonitoringUptimeCheckConfig extends Resource {
            'display_name': displayName,
            'timeout': timeout,
            'period': ?period,
-           'selected_regions': ?selectedRegions,
+           'selected_regions': ?selectedRegions?.encode(),
            'checker_type': ?checkerType,
            if (httpCheck != null)
              'http_check': TfArg.literal(httpCheck.encode()),

@@ -11,7 +11,7 @@ const Set<String> _azurermManagedRedisGeoReplicationSensitive = <String>{};
 final class AzurermManagedRedisGeoReplication extends Resource {
   AzurermManagedRedisGeoReplication(
     super.localName, {
-    required TfArg<List<RefTo<AzurermManagedRedis>>> linkedManagedRedisIds,
+    required List<RefTo<AzurermManagedRedis>> linkedManagedRedisIds,
     required RefTo<AzurermManagedRedis> managedRedisId,
     super.lifecycle,
     super.dependsOn,

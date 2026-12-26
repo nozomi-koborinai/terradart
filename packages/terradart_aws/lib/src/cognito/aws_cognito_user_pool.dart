@@ -19,6 +19,8 @@ extension type const CognitoUserPoolAliasAttributes._(TfArg<String> _)
   CognitoUserPoolAliasAttributes.expression(String template)
     : this._(TfArg.expression(template));
   const CognitoUserPoolAliasAttributes.arg(TfArg<String> arg) : this._(arg);
+  CognitoUserPoolAliasAttributes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const phoneNumber = CognitoUserPoolAliasAttributes._(
     TfArgLiteral('phone_number'),
@@ -44,6 +46,8 @@ extension type const CognitoUserPoolAutoVerifiedAttributes._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const CognitoUserPoolAutoVerifiedAttributes.arg(TfArg<String> arg)
     : this._(arg);
+  CognitoUserPoolAutoVerifiedAttributes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const phoneNumber = CognitoUserPoolAutoVerifiedAttributes._(
     TfArgLiteral('phone_number'),
@@ -125,6 +129,8 @@ extension type const CognitoUserPoolUsernameAttributes._(TfArg<String> _)
   CognitoUserPoolUsernameAttributes.expression(String template)
     : this._(TfArg.expression(template));
   const CognitoUserPoolUsernameAttributes.arg(TfArg<String> arg) : this._(arg);
+  CognitoUserPoolUsernameAttributes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const phoneNumber = CognitoUserPoolUsernameAttributes._(
     TfArgLiteral('phone_number'),
@@ -149,12 +155,12 @@ sealed class CognitoUserPoolSignInAttributes {
 
   /// Sets `alias_attributes`.
   const factory CognitoUserPoolSignInAttributes.aliasAttributes(
-    EnumList<CognitoUserPoolAliasAttributes> aliasAttributes,
+    List<CognitoUserPoolAliasAttributes> aliasAttributes,
   ) = CognitoUserPoolSignInAttributesAliasAttributes;
 
   /// Sets `username_attributes`.
   const factory CognitoUserPoolSignInAttributes.usernameAttributes(
-    EnumList<CognitoUserPoolUsernameAttributes> usernameAttributes,
+    List<CognitoUserPoolUsernameAttributes> usernameAttributes,
   ) = CognitoUserPoolSignInAttributesUsernameAttributes;
 
   /// The Terraform argument this choice sets.
@@ -175,7 +181,7 @@ final class CognitoUserPoolSignInAttributesAliasAttributes
     extends CognitoUserPoolSignInAttributes {
   const CognitoUserPoolSignInAttributesAliasAttributes(this.aliasAttributes);
 
-  final EnumList<CognitoUserPoolAliasAttributes> aliasAttributes;
+  final List<CognitoUserPoolAliasAttributes> aliasAttributes;
 
   @internal
   @override
@@ -190,7 +196,7 @@ final class CognitoUserPoolSignInAttributesAliasAttributes
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'alias_attributes': aliasAttributes,
+    'alias_attributes': aliasAttributes.encode(),
   };
 }
 
@@ -201,7 +207,7 @@ final class CognitoUserPoolSignInAttributesUsernameAttributes
     this.usernameAttributes,
   );
 
-  final EnumList<CognitoUserPoolUsernameAttributes> usernameAttributes;
+  final List<CognitoUserPoolUsernameAttributes> usernameAttributes;
 
   @internal
   @override
@@ -216,7 +222,7 @@ final class CognitoUserPoolSignInAttributesUsernameAttributes
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'username_attributes': usernameAttributes,
+    'username_attributes': usernameAttributes.encode(),
   };
 }
 
@@ -755,8 +761,7 @@ final class CognitoUserPoolStringAttributeConstraints {
 final class CognitoUserPoolSignInPolicy {
   const CognitoUserPoolSignInPolicy({this.allowedFirstAuthFactors});
 
-  final EnumList<CognitoUserPoolAllowedFirstAuthFactors>?
-  allowedFirstAuthFactors;
+  final List<CognitoUserPoolAllowedFirstAuthFactors>? allowedFirstAuthFactors;
 
   @internal
   Map<String, Object?> encode() => {
@@ -773,6 +778,8 @@ extension type const CognitoUserPoolAllowedFirstAuthFactors._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const CognitoUserPoolAllowedFirstAuthFactors.arg(TfArg<String> arg)
     : this._(arg);
+  CognitoUserPoolAllowedFirstAuthFactors.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const password = CognitoUserPoolAllowedFirstAuthFactors._(
     TfArgLiteral('PASSWORD'),
@@ -843,7 +850,7 @@ final class CognitoUserPoolUserAttributeUpdateSettings {
     required this.attributesRequireVerificationBeforeUpdate,
   });
 
-  final EnumList<CognitoUserPoolAttributesRequireVerificationBeforeUpdate>
+  final List<CognitoUserPoolAttributesRequireVerificationBeforeUpdate>
   attributesRequireVerificationBeforeUpdate;
 
   @internal
@@ -866,6 +873,9 @@ extension type const CognitoUserPoolAttributesRequireVerificationBeforeUpdate._(
   const CognitoUserPoolAttributesRequireVerificationBeforeUpdate.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  CognitoUserPoolAttributesRequireVerificationBeforeUpdate.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const phoneNumber =
       CognitoUserPoolAttributesRequireVerificationBeforeUpdate._(
@@ -1077,7 +1087,7 @@ final class AwsCognitoUserPool extends Resource {
   AwsCognitoUserPool(
     super.localName, {
     CognitoUserPoolSignInAttributes? signInAttributes,
-    EnumList<CognitoUserPoolAutoVerifiedAttributes>? autoVerifiedAttributes,
+    List<CognitoUserPoolAutoVerifiedAttributes>? autoVerifiedAttributes,
     CognitoUserPoolDeletionProtection? deletionProtection,
     TfArg<String>? emailVerificationMessage,
     TfArg<String>? emailVerificationSubject,
@@ -1112,7 +1122,7 @@ final class AwsCognitoUserPool extends Resource {
          terraformType: tfType,
          argMap: {
            ...?signInAttributes?.argMap,
-           'auto_verified_attributes': ?autoVerifiedAttributes,
+           'auto_verified_attributes': ?autoVerifiedAttributes?.encode(),
            'deletion_protection': ?deletionProtection,
            'email_verification_message': ?emailVerificationMessage,
            'email_verification_subject': ?emailVerificationSubject,

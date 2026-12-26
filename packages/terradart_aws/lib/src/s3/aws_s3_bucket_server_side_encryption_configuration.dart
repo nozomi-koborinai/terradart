@@ -20,9 +20,7 @@ final class S3BucketServerSideEncryptionConfigurationRule {
     this.applyServerSideEncryptionByDefault,
   });
 
-  final EnumList<
-    S3BucketServerSideEncryptionConfigurationBlockedEncryptionTypes
-  >?
+  final List<S3BucketServerSideEncryptionConfigurationBlockedEncryptionTypes>?
   blockedEncryptionTypes;
 
   final TfArg<bool>? bucketKeyEnabled;
@@ -53,6 +51,9 @@ extension type const S3BucketServerSideEncryptionConfigurationBlockedEncryptionT
   const S3BucketServerSideEncryptionConfigurationBlockedEncryptionTypes.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  S3BucketServerSideEncryptionConfigurationBlockedEncryptionTypes.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const none =
       S3BucketServerSideEncryptionConfigurationBlockedEncryptionTypes._(

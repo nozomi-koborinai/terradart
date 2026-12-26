@@ -407,7 +407,7 @@ final class DataLossPreventionDiscoveryConfigTagResources {
 
   final TfArg<bool>? lowerDataRiskToLow;
 
-  final EnumList<DataLossPreventionDiscoveryConfigProfileGenerationsToTag>?
+  final List<DataLossPreventionDiscoveryConfigProfileGenerationsToTag>?
   profileGenerationsToTag;
 
   final List<DataLossPreventionDiscoveryConfigTagConditions>? tagConditions;
@@ -434,6 +434,9 @@ extension type const DataLossPreventionDiscoveryConfigProfileGenerationsToTag._(
   const DataLossPreventionDiscoveryConfigProfileGenerationsToTag.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  DataLossPreventionDiscoveryConfigProfileGenerationsToTag.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const profileGenerationNew =
       DataLossPreventionDiscoveryConfigProfileGenerationsToTag._(
@@ -780,7 +783,7 @@ final class DataLossPreventionDiscoveryConfigCadenceSchemaModifiedCadence {
 
   final DataLossPreventionDiscoveryConfigFrequency? frequency;
 
-  final EnumList<DataLossPreventionDiscoveryConfigCadenceTypes>? types;
+  final List<DataLossPreventionDiscoveryConfigCadenceTypes>? types;
 
   @internal
   Map<String, Object?> encode() => {
@@ -800,6 +803,8 @@ extension type const DataLossPreventionDiscoveryConfigCadenceTypes._(
     : this._(TfArg.expression(template));
   const DataLossPreventionDiscoveryConfigCadenceTypes.arg(TfArg<String> arg)
     : this._(arg);
+  DataLossPreventionDiscoveryConfigCadenceTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const schemaNewColumns =
       DataLossPreventionDiscoveryConfigCadenceTypes._(
@@ -827,8 +832,7 @@ final class DataLossPreventionDiscoveryConfigTableModifiedCadence {
 
   final DataLossPreventionDiscoveryConfigFrequency? frequency;
 
-  final EnumList<DataLossPreventionDiscoveryConfigTableModifiedCadenceTypes>?
-  types;
+  final List<DataLossPreventionDiscoveryConfigTableModifiedCadenceTypes>? types;
 
   @internal
   Map<String, Object?> encode() => {
@@ -851,6 +855,9 @@ extension type const DataLossPreventionDiscoveryConfigTableModifiedCadenceTypes.
   const DataLossPreventionDiscoveryConfigTableModifiedCadenceTypes.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  DataLossPreventionDiscoveryConfigTableModifiedCadenceTypes.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const tableModifiedTimestamp =
       DataLossPreventionDiscoveryConfigTableModifiedCadenceTypes._(
@@ -942,7 +949,7 @@ final class DataLossPreventionDiscoveryConfigOrConditions {
 final class DataLossPreventionDiscoveryConfigBigQueryTargetTypes {
   const DataLossPreventionDiscoveryConfigBigQueryTargetTypes({this.types});
 
-  final EnumList<DataLossPreventionDiscoveryConfigTypesTypes>? types;
+  final List<DataLossPreventionDiscoveryConfigTypesTypes>? types;
 
   @internal
   Map<String, Object?> encode() => {'types': ?types?.toTfJson()};
@@ -959,6 +966,8 @@ extension type const DataLossPreventionDiscoveryConfigTypesTypes._(
     : this._(TfArg.expression(template));
   const DataLossPreventionDiscoveryConfigTypesTypes.arg(TfArg<String> arg)
     : this._(arg);
+  DataLossPreventionDiscoveryConfigTypesTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const bigQueryTableTypeTable =
       DataLossPreventionDiscoveryConfigTypesTypes._(
@@ -1134,10 +1143,9 @@ final class DataLossPreventionDiscoveryConfigCloudSqlTargetConditions {
     this.types,
   });
 
-  final EnumList<DataLossPreventionDiscoveryConfigDatabaseEngines>?
-  databaseEngines;
+  final List<DataLossPreventionDiscoveryConfigDatabaseEngines>? databaseEngines;
 
-  final EnumList<DataLossPreventionDiscoveryConfigCloudSqlTargetTypes>? types;
+  final List<DataLossPreventionDiscoveryConfigCloudSqlTargetTypes>? types;
 
   @internal
   Map<String, Object?> encode() => {
@@ -1157,6 +1165,9 @@ extension type const DataLossPreventionDiscoveryConfigDatabaseEngines._(
     : this._(TfArg.expression(template));
   const DataLossPreventionDiscoveryConfigDatabaseEngines.arg(TfArg<String> arg)
     : this._(arg);
+  DataLossPreventionDiscoveryConfigDatabaseEngines.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const allSupportedDatabaseEngines =
       DataLossPreventionDiscoveryConfigDatabaseEngines._(
@@ -1189,6 +1200,9 @@ extension type const DataLossPreventionDiscoveryConfigCloudSqlTargetTypes._(
   const DataLossPreventionDiscoveryConfigCloudSqlTargetTypes.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  DataLossPreventionDiscoveryConfigCloudSqlTargetTypes.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const databaseResourceTypeAllSupportedTypes =
       DataLossPreventionDiscoveryConfigCloudSqlTargetTypes._(
@@ -1380,8 +1394,7 @@ final class DataLossPreventionDiscoveryConfigGenerationCadenceSchemaModifiedCade
 
   final DataLossPreventionDiscoveryConfigFrequency? frequency;
 
-  final EnumList<DataLossPreventionDiscoveryConfigGenerationCadenceTypes>?
-  types;
+  final List<DataLossPreventionDiscoveryConfigGenerationCadenceTypes>? types;
 
   @internal
   Map<String, Object?> encode() => {
@@ -1403,6 +1416,9 @@ extension type const DataLossPreventionDiscoveryConfigGenerationCadenceTypes._(
   const DataLossPreventionDiscoveryConfigGenerationCadenceTypes.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  DataLossPreventionDiscoveryConfigGenerationCadenceTypes.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const newColumns =
       DataLossPreventionDiscoveryConfigGenerationCadenceTypes._(
@@ -1481,10 +1497,10 @@ final class DataLossPreventionDiscoveryConfigCloudStorageConditions {
     this.includedObjectAttributes,
   });
 
-  final EnumList<DataLossPreventionDiscoveryConfigIncludedBucketAttributes>?
+  final List<DataLossPreventionDiscoveryConfigIncludedBucketAttributes>?
   includedBucketAttributes;
 
-  final EnumList<DataLossPreventionDiscoveryConfigIncludedObjectAttributes>?
+  final List<DataLossPreventionDiscoveryConfigIncludedObjectAttributes>?
   includedObjectAttributes;
 
   @internal
@@ -1508,6 +1524,9 @@ extension type const DataLossPreventionDiscoveryConfigIncludedBucketAttributes._
   const DataLossPreventionDiscoveryConfigIncludedBucketAttributes.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  DataLossPreventionDiscoveryConfigIncludedBucketAttributes.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const allSupportedBuckets =
       DataLossPreventionDiscoveryConfigIncludedBucketAttributes._(
@@ -1540,6 +1559,9 @@ extension type const DataLossPreventionDiscoveryConfigIncludedObjectAttributes._
   const DataLossPreventionDiscoveryConfigIncludedObjectAttributes.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  DataLossPreventionDiscoveryConfigIncludedObjectAttributes.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const allSupportedObjects =
       DataLossPreventionDiscoveryConfigIncludedObjectAttributes._(
@@ -1829,9 +1851,9 @@ final class DataLossPreventionDiscoveryConfigAmazonS3BucketConditions {
     this.objectStorageClasses,
   });
 
-  final EnumList<DataLossPreventionDiscoveryConfigBucketTypes>? bucketTypes;
+  final List<DataLossPreventionDiscoveryConfigBucketTypes>? bucketTypes;
 
-  final EnumList<DataLossPreventionDiscoveryConfigObjectStorageClasses>?
+  final List<DataLossPreventionDiscoveryConfigObjectStorageClasses>?
   objectStorageClasses;
 
   @internal
@@ -1852,6 +1874,8 @@ extension type const DataLossPreventionDiscoveryConfigBucketTypes._(
     : this._(TfArg.expression(template));
   const DataLossPreventionDiscoveryConfigBucketTypes.arg(TfArg<String> arg)
     : this._(arg);
+  DataLossPreventionDiscoveryConfigBucketTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const typeAllSupported =
       DataLossPreventionDiscoveryConfigBucketTypes._(
@@ -1881,6 +1905,9 @@ extension type const DataLossPreventionDiscoveryConfigObjectStorageClasses._(
   const DataLossPreventionDiscoveryConfigObjectStorageClasses.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  DataLossPreventionDiscoveryConfigObjectStorageClasses.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const allSupportedClasses =
       DataLossPreventionDiscoveryConfigObjectStorageClasses._(

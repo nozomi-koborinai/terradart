@@ -158,9 +158,9 @@ final class ApiGatewayRestApiEndpointConfiguration {
 
   final ApiGatewayRestApiIpAddressType? ipAddressType;
 
-  final EnumList<ApiGatewayRestApiTypes> types;
+  final List<ApiGatewayRestApiTypes> types;
 
-  final TfArg<List<RefTo<AwsVpcEndpoint>>>? vpcEndpointIds;
+  final List<RefTo<AwsVpcEndpoint>>? vpcEndpointIds;
 
   @internal
   Map<String, Object?> encode() => {
@@ -194,6 +194,8 @@ extension type const ApiGatewayRestApiTypes._(TfArg<String> _)
   ApiGatewayRestApiTypes.expression(String template)
     : this._(TfArg.expression(template));
   const ApiGatewayRestApiTypes.arg(TfArg<String> arg) : this._(arg);
+  ApiGatewayRestApiTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const regional = ApiGatewayRestApiTypes._(TfArgLiteral('REGIONAL'));
   static const edge = ApiGatewayRestApiTypes._(TfArgLiteral('EDGE'));

@@ -333,7 +333,7 @@ final class DiscoveryEngineWidgetConfigFieldsUiComponentsMap {
     required this.uiComponent,
   });
 
-  final EnumList<DiscoveryEngineWidgetConfigDeviceVisibility>? deviceVisibility;
+  final List<DiscoveryEngineWidgetConfigDeviceVisibility>? deviceVisibility;
 
   final TfArg<String>? displayTemplate;
 
@@ -361,6 +361,8 @@ extension type const DiscoveryEngineWidgetConfigDeviceVisibility._(
     : this._(TfArg.expression(template));
   const DiscoveryEngineWidgetConfigDeviceVisibility.arg(TfArg<String> arg)
     : this._(arg);
+  DiscoveryEngineWidgetConfigDeviceVisibility.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const mobile = DiscoveryEngineWidgetConfigDeviceVisibility._(
     TfArgLiteral('MOBILE'),

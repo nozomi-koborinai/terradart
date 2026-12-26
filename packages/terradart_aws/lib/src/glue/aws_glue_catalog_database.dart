@@ -17,7 +17,7 @@ final class GlueCatalogDatabaseCreateTableDefaultPermission {
     this.principal,
   });
 
-  final EnumList<GlueCatalogDatabasePermissions>? permissions;
+  final List<GlueCatalogDatabasePermissions>? permissions;
 
   final GlueCatalogDatabasePrincipal? principal;
 
@@ -36,6 +36,8 @@ extension type const GlueCatalogDatabasePermissions._(TfArg<String> _)
   GlueCatalogDatabasePermissions.expression(String template)
     : this._(TfArg.expression(template));
   const GlueCatalogDatabasePermissions.arg(TfArg<String> arg) : this._(arg);
+  GlueCatalogDatabasePermissions.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const all = GlueCatalogDatabasePermissions._(TfArgLiteral('ALL'));
   static const select = GlueCatalogDatabasePermissions._(

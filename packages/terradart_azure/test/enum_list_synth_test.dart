@@ -11,7 +11,7 @@ final class _EnumListStack extends Stack {
         name: const .literal('api'),
         resourceGroupName: .literal('rg'),
         revision: const .literal('1'),
-        protocols: const .literal([.https, .ws]),
+        protocols: const [.https, .ws],
       ),
     );
     add(
@@ -21,7 +21,7 @@ final class _EnumListStack extends Stack {
         name: const .literal('api'),
         resourceGroupName: .literal('rg'),
         revision: const .literal('1'),
-        protocols: .variable('protocols'),
+        protocols: [.allOf(.variable('protocols'))],
       ),
     );
     add(
@@ -31,7 +31,7 @@ final class _EnumListStack extends Stack {
         name: const .literal('api'),
         resourceGroupName: .literal('rg'),
         revision: const .literal('1'),
-        protocols: .expression(r'${tolist(var.protocols)}'),
+        protocols: [.allOf(.expression(r'${tolist(var.protocols)}'))],
       ),
     );
   }

@@ -15,9 +15,9 @@ final class AwsMskVpcConnection extends Resource {
   AwsMskVpcConnection(
     super.localName, {
     required TfArg<String> authentication,
-    required TfArg<List<RefTo<AwsSubnet>>> clientSubnets,
+    required List<RefTo<AwsSubnet>> clientSubnets,
     TfArg<String>? region,
-    required TfArg<List<RefTo<AwsSecurityGroup>>> securityGroups,
+    required List<RefTo<AwsSecurityGroup>> securityGroups,
     TfArg<Map<String, String>>? tags,
     required RefTo<AwsMskCluster> targetClusterArn,
     required RefTo<AwsVpc> vpcId,

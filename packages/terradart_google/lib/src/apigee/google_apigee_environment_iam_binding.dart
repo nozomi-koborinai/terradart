@@ -45,7 +45,7 @@ final class GoogleApigeeEnvironmentIamBinding extends Resource {
     TfArg<String>? orgId,
     required RefTo<GoogleApigeeEnvironment> environment,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     ApigeeEnvironmentIamBindingCondition? condition,
     super.lifecycle,
     super.dependsOn,
@@ -57,7 +57,7 @@ final class GoogleApigeeEnvironmentIamBinding extends Resource {
            'org_id': ?(orgId ?? environment.alsoAs('org_id')),
            'env_id': environment.encodeAs('name'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
          },

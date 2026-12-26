@@ -37,14 +37,14 @@ final class LambdacoreNetworkConnectorVpcEgressConfiguration {
     required this.subnetIds,
   });
 
-  final EnumList<LambdacoreNetworkConnectorAssociatedComputeResourceTypes>
+  final List<LambdacoreNetworkConnectorAssociatedComputeResourceTypes>
   associatedComputeResourceTypes;
 
   final LambdacoreNetworkConnectorNetworkProtocol? networkProtocol;
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>> securityGroupIds;
+  final List<RefTo<AwsSecurityGroup>> securityGroupIds;
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnetIds;
+  final List<RefTo<AwsSubnet>> subnetIds;
 
   @internal
   Map<String, Object?> encode() => {
@@ -69,6 +69,9 @@ extension type const LambdacoreNetworkConnectorAssociatedComputeResourceTypes._(
   const LambdacoreNetworkConnectorAssociatedComputeResourceTypes.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  LambdacoreNetworkConnectorAssociatedComputeResourceTypes.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const microVm =
       LambdacoreNetworkConnectorAssociatedComputeResourceTypes._(

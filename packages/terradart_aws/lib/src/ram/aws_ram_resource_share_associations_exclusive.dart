@@ -14,7 +14,7 @@ const Set<String> _awsRamResourceShareAssociationsExclusiveSensitive =
 final class AwsRamResourceShareAssociationsExclusive extends Resource {
   AwsRamResourceShareAssociationsExclusive(
     super.localName, {
-    TfArg<List<RefTo<AwsOrganizationsOrganization>>>? principals,
+    List<RefTo<AwsOrganizationsOrganization>>? principals,
     TfArg<String>? region,
     TfArg<List<String>>? resourceArns,
     required RefTo<AwsRamResourceShare> resourceShareArn,

@@ -19,6 +19,8 @@ extension type const BackupVaultNotificationsBackupVaultEvents._(
     : this._(TfArg.expression(template));
   const BackupVaultNotificationsBackupVaultEvents.arg(TfArg<String> arg)
     : this._(arg);
+  BackupVaultNotificationsBackupVaultEvents.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const backupJobStarted = BackupVaultNotificationsBackupVaultEvents._(
     TfArgLiteral('BACKUP_JOB_STARTED'),
@@ -166,8 +168,7 @@ extension type const BackupVaultNotificationsBackupVaultEvents._(
 final class AwsBackupVaultNotifications extends Resource {
   AwsBackupVaultNotifications(
     super.localName, {
-    required EnumList<BackupVaultNotificationsBackupVaultEvents>
-    backupVaultEvents,
+    required List<BackupVaultNotificationsBackupVaultEvents> backupVaultEvents,
     required RefTo<AwsBackupVault> backupVaultName,
     TfArg<String>? region,
     required RefTo<AwsSnsTopic> snsTopicArn,
@@ -178,7 +179,7 @@ final class AwsBackupVaultNotifications extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'backup_vault_events': backupVaultEvents,
+           'backup_vault_events': backupVaultEvents.encode(),
            'backup_vault_name': backupVaultName.encodeAs('name'),
            'region': ?region,
            'sns_topic_arn': snsTopicArn.encodeAs('arn'),
