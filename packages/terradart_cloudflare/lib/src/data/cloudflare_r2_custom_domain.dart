@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../r2/cloudflare_r2_bucket.dart' show CloudflareR2Bucket;
 import '../r2/cloudflare_r2_custom_domain.dart';
 
 /// Sensitive field paths for `cloudflare_r2_custom_domain`.
@@ -19,7 +20,7 @@ final class DataCloudflareR2CustomDomain extends Data {
   DataCloudflareR2CustomDomain(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    required TfArg<String> bucketName,
+    required RefTo<CloudflareR2Bucket> bucketName,
     required TfArg<String> domain,
     super.dependsOn,
     super.provider,
@@ -28,7 +29,7 @@ final class DataCloudflareR2CustomDomain extends Data {
          terraformType: tfType,
          argMap: {
            'account_id': accountId.encodeAs('id'),
-           'bucket_name': bucketName,
+           'bucket_name': bucketName.encodeAs('name'),
            'domain': domain,
          },
        );

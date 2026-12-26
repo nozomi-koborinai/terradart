@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_access_ai_controls_mcp_server.dart'
+    show CloudflareZeroTrustAccessAiControlsMcpServer;
 
 /// Sensitive field paths for `cloudflare_zero_trust_access_ai_controls_mcp_portal`.
 const Set<String> _cloudflareZeroTrustAccessAiControlsMcpPortalSensitive =
@@ -58,7 +60,7 @@ final class ZeroTrustAccessAiControlsMcpPortalServers {
 
   final TfArg<bool>? onBehalf;
 
-  final TfArg<String> serverId;
+  final RefTo<CloudflareZeroTrustAccessAiControlsMcpServer> serverId;
 
   final List<ZeroTrustAccessAiControlsMcpPortalUpdatedPrompts>? updatedPrompts;
 
@@ -68,7 +70,7 @@ final class ZeroTrustAccessAiControlsMcpPortalServers {
   Map<String, Object?> encode() => {
     'default_disabled': ?defaultDisabled?.toTfJson(),
     'on_behalf': ?onBehalf?.toTfJson(),
-    'server_id': serverId.toTfJson(),
+    'server_id': serverId.encodeAs('id').toTfJson(),
     if (updatedPrompts != null)
       'updated_prompts': [for (final e in updatedPrompts!) e.encode()],
     if (updatedTools != null)

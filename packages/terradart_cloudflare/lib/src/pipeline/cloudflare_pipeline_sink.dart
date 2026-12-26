@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../r2/cloudflare_r2_bucket.dart' show CloudflareR2Bucket;
 
 /// Sensitive field paths for `cloudflare_pipeline_sink`.
 const Set<String> _cloudflarePipelineSinkSensitive = <String>{
@@ -52,7 +53,7 @@ final class PipelineSinkConfig {
 
   final RefTo<CloudflareAccount> accountId;
 
-  final TfArg<String> bucket;
+  final RefTo<CloudflareR2Bucket> bucket;
 
   final TfArg<String>? jurisdiction;
 
@@ -75,7 +76,7 @@ final class PipelineSinkConfig {
   @internal
   Map<String, Object?> encode() => {
     'account_id': accountId.encodeAs('id').toTfJson(),
-    'bucket': bucket.toTfJson(),
+    'bucket': bucket.encodeAs('name').toTfJson(),
     'jurisdiction': ?jurisdiction?.toTfJson(),
     'namespace': ?namespace?.toTfJson(),
     'path': ?path?.toTfJson(),

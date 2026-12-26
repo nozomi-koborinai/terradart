@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_tunnel_cloudflared_virtual_network.dart'
+    show CloudflareZeroTrustTunnelCloudflaredVirtualNetwork;
 
 /// Sensitive field paths for `cloudflare_load_balancer_pool`.
 const Set<String> _cloudflareLoadBalancerPoolSensitive = <String>{};
@@ -246,7 +248,8 @@ final class LoadBalancerPoolOrigins {
 
   final TfArg<num>? port;
 
-  final TfArg<String>? virtualNetworkId;
+  final RefTo<CloudflareZeroTrustTunnelCloudflaredVirtualNetwork>?
+  virtualNetworkId;
 
   final TfArg<num>? weight;
 
@@ -259,7 +262,7 @@ final class LoadBalancerPoolOrigins {
     'flatten_cname': ?flattenCname?.toTfJson(),
     'name': ?name?.toTfJson(),
     'port': ?port?.toTfJson(),
-    'virtual_network_id': ?virtualNetworkId?.toTfJson(),
+    'virtual_network_id': ?virtualNetworkId?.encodeAs('id').toTfJson(),
     'weight': ?weight?.toTfJson(),
     'header': ?header?.encode(),
   };

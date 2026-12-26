@@ -4,6 +4,10 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_access_identity_provider.dart'
+    show CloudflareZeroTrustAccessIdentityProvider;
+import '../zero_trust/cloudflare_zero_trust_list.dart'
+    show CloudflareZeroTrustList;
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_zero_trust_access_group`.
@@ -155,13 +159,13 @@ final class ZeroTrustAccessGroupAuthContext {
 
   final TfArg<String> id;
 
-  final TfArg<String> identityProviderId;
+  final RefTo<CloudflareZeroTrustAccessIdentityProvider> identityProviderId;
 
   @internal
   Map<String, Object?> encode() => {
     'ac_id': acId.toTfJson(),
     'id': id.toTfJson(),
-    'identity_provider_id': identityProviderId.toTfJson(),
+    'identity_provider_id': identityProviderId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -292,10 +296,10 @@ final class ZeroTrustAccessGroupEmailDomain {
 final class ZeroTrustAccessGroupEmailList {
   const ZeroTrustAccessGroupEmailList({required this.id});
 
-  final TfArg<String> id;
+  final RefTo<CloudflareZeroTrustList> id;
 
   @internal
-  Map<String, Object?> encode() => {'id': id.toTfJson()};
+  Map<String, Object?> encode() => {'id': id.encodeAs('id').toTfJson()};
 }
 
 /// Typed helper for the `exclude.everyone` block of
@@ -354,7 +358,7 @@ final class ZeroTrustAccessGroupGithubOrganization {
     this.team,
   });
 
-  final TfArg<String> identityProviderId;
+  final RefTo<CloudflareZeroTrustAccessIdentityProvider> identityProviderId;
 
   final TfArg<String> name;
 
@@ -362,7 +366,7 @@ final class ZeroTrustAccessGroupGithubOrganization {
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_provider_id': identityProviderId.toTfJson(),
+    'identity_provider_id': identityProviderId.encodeAs('id').toTfJson(),
     'name': name.toTfJson(),
     'team': ?team?.toTfJson(),
   };

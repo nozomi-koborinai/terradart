@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_tunnel_cloudflared.dart'
+    show CloudflareZeroTrustTunnelCloudflared;
 import '../zero_trust/cloudflare_zero_trust_tunnel_cloudflared_config.dart';
 
 /// Sensitive field paths for `cloudflare_zero_trust_tunnel_cloudflared_config`.
@@ -22,7 +24,7 @@ final class DataCloudflareZeroTrustTunnelCloudflaredConfig extends Data {
   DataCloudflareZeroTrustTunnelCloudflaredConfig(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    required TfArg<String> tunnelId,
+    required RefTo<CloudflareZeroTrustTunnelCloudflared> tunnelId,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -30,7 +32,7 @@ final class DataCloudflareZeroTrustTunnelCloudflaredConfig extends Data {
          terraformType: tfType,
          argMap: {
            'account_id': accountId.encodeAs('id'),
-           'tunnel_id': tunnelId,
+           'tunnel_id': tunnelId.encodeAs('id'),
          },
        );
 

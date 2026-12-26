@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../domain/appwrite_domain.dart' show AppwriteDomain;
+
 /// Sensitive field paths for `appwrite_domain_nameservers`.
 const Set<String> _appwriteDomainNameserversSensitive = <String>{};
 
@@ -13,7 +15,7 @@ const Set<String> _appwriteDomainNameserversSensitive = <String>{};
 final class AppwriteDomainNameservers extends Resource {
   AppwriteDomainNameservers(
     super.localName, {
-    required TfArg<String> domainId,
+    required RefTo<AppwriteDomain> domainId,
     TfArg<List<String>>? nameservers,
     TfArg<String>? organizationId,
     super.lifecycle,
@@ -23,7 +25,7 @@ final class AppwriteDomainNameservers extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'domain_id': domainId,
+           'domain_id': domainId.encodeAs('id'),
            'nameservers': ?nameservers,
            'organization_id': ?organizationId,
          },

@@ -4,6 +4,11 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../workers/cloudflare_worker.dart' show CloudflareWorker;
+import '../zero_trust/cloudflare_zero_trust_access_identity_provider.dart'
+    show CloudflareZeroTrustAccessIdentityProvider;
+import '../zero_trust/cloudflare_zero_trust_access_policy.dart'
+    show CloudflareZeroTrustAccessPolicy;
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_zero_trust_access_application`.
@@ -455,7 +460,7 @@ final class ZeroTrustAccessApplicationDestinations {
 
   final TfArg<String>? vnetId;
 
-  final TfArg<String>? workerId;
+  final RefTo<CloudflareWorker>? workerId;
 
   final List<ZeroTrustAccessApplicationOverrides>? overrides;
 
@@ -469,7 +474,7 @@ final class ZeroTrustAccessApplicationDestinations {
     'type': ?type?.toTfJson(),
     'uri': ?uri?.toTfJson(),
     'vnet_id': ?vnetId?.toTfJson(),
-    'worker_id': ?workerId?.toTfJson(),
+    'worker_id': ?workerId?.encodeAs('id').toTfJson(),
     if (overrides != null)
       'overrides': [for (final e in overrides!) e.encode()],
   };
@@ -821,8 +826,9 @@ sealed class ZeroTrustAccessApplicationPolicy {
   const ZeroTrustAccessApplicationPolicy();
 
   /// Sets `id`.
-  const factory ZeroTrustAccessApplicationPolicy.id(TfArg<String> id) =
-      ZeroTrustAccessApplicationPolicyId;
+  const factory ZeroTrustAccessApplicationPolicy.id(
+    RefTo<CloudflareZeroTrustAccessPolicy> id,
+  ) = ZeroTrustAccessApplicationPolicyId;
 
   /// Sets `include`.
   const factory ZeroTrustAccessApplicationPolicy.include(
@@ -842,7 +848,7 @@ final class ZeroTrustAccessApplicationPolicyId
     extends ZeroTrustAccessApplicationPolicy {
   const ZeroTrustAccessApplicationPolicyId(this.id);
 
-  final TfArg<String> id;
+  final RefTo<CloudflareZeroTrustAccessPolicy> id;
 
   @internal
   @override
@@ -850,7 +856,7 @@ final class ZeroTrustAccessApplicationPolicyId
 
   @internal
   @override
-  Map<String, Object?> encode() => {'id': id.toTfJson()};
+  Map<String, Object?> encode() => {'id': id.encodeAs('id').toTfJson()};
 }
 
 /// The [ZeroTrustAccessApplicationPolicy.include] choice: sets `include`.
@@ -2170,7 +2176,7 @@ final class ZeroTrustAccessApplicationScimConfig {
 
   final TfArg<bool>? enabled;
 
-  final TfArg<String> idpUid;
+  final RefTo<CloudflareZeroTrustAccessIdentityProvider> idpUid;
 
   final TfArg<String> remoteUri;
 
@@ -2182,7 +2188,7 @@ final class ZeroTrustAccessApplicationScimConfig {
   Map<String, Object?> encode() => {
     'deactivate_on_delete': ?deactivateOnDelete?.toTfJson(),
     'enabled': ?enabled?.toTfJson(),
-    'idp_uid': idpUid.toTfJson(),
+    'idp_uid': idpUid.encodeAs('id').toTfJson(),
     'remote_uri': remoteUri.toTfJson(),
     'authentication': ?authentication?.encode(),
     if (mappings != null) 'mappings': [for (final e in mappings!) e.encode()],
@@ -2481,7 +2487,7 @@ final class CloudflareZeroTrustAccessApplication extends Resource {
     RefTo<CloudflareAccount>? accountId,
     TfArg<bool>? allowAuthenticateViaWarp,
     TfArg<bool>? allowIframe,
-    TfArg<List<String>>? allowedIdps,
+    TfArg<List<RefTo<CloudflareZeroTrustAccessIdentityProvider>>>? allowedIdps,
     TfArg<String>? appLauncherLogoUrl,
     TfArg<bool>? appLauncherVisible,
     TfArg<bool>? autoRedirectToIdentity,
@@ -2527,7 +2533,7 @@ final class CloudflareZeroTrustAccessApplication extends Resource {
            'account_id': ?accountId?.encodeAs('id'),
            'allow_authenticate_via_warp': ?allowAuthenticateViaWarp,
            'allow_iframe': ?allowIframe,
-           'allowed_idps': ?allowedIdps,
+           'allowed_idps': ?allowedIdps?.encodeAs('id'),
            'app_launcher_logo_url': ?appLauncherLogoUrl,
            'app_launcher_visible': ?appLauncherVisible,
            'auto_redirect_to_identity': ?autoRedirectToIdentity,

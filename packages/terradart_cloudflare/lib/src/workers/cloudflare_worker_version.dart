@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../workers/cloudflare_worker.dart' show CloudflareWorker;
 
 /// Sensitive field paths for `cloudflare_worker_version`.
 const Set<String> _cloudflareWorkerVersionSensitive = <String>{
@@ -1139,7 +1140,7 @@ final class CloudflareWorkerVersion extends Resource {
     WorkerVersionInclude? include,
     TfArg<String>? mainModule,
     WorkerVersionUsageModel? usageModel,
-    required TfArg<String> workerId,
+    required RefTo<CloudflareWorker> workerId,
     WorkerVersionAnnotations? annotations,
     WorkerVersionAssets? assets,
     List<WorkerVersionBindings>? bindings,
@@ -1165,7 +1166,7 @@ final class CloudflareWorkerVersion extends Resource {
            'include': ?include,
            'main_module': ?mainModule,
            'usage_model': ?usageModel,
-           'worker_id': workerId,
+           'worker_id': workerId.encodeAs('id'),
            if (annotations != null)
              'annotations': TfArg.literal(annotations.encode()),
            if (assets != null) 'assets': TfArg.literal(assets.encode()),

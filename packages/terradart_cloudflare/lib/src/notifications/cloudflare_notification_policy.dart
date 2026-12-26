@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../notifications/cloudflare_notification_policy_webhooks.dart'
+    show CloudflareNotificationPolicyWebhooks;
 
 /// Sensitive field paths for `cloudflare_notification_policy`.
 const Set<String> _cloudflareNotificationPolicySensitive = <String>{};
@@ -790,10 +792,10 @@ final class NotificationPolicyPagerduty {
 final class NotificationPolicyWebhooks {
   const NotificationPolicyWebhooks({this.id});
 
-  final TfArg<String>? id;
+  final RefTo<CloudflareNotificationPolicyWebhooks>? id;
 
   @internal
-  Map<String, Object?> encode() => {'id': ?id?.toTfJson()};
+  Map<String, Object?> encode() => {'id': ?id?.encodeAs('id').toTfJson()};
 }
 
 /// Factory wrapper for `cloudflare_notification_policy`.

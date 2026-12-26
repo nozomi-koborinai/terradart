@@ -4,6 +4,7 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../project/appwrite_project.dart' show AppwriteProject;
 import '../storage/appwrite_storage_bucket.dart' show AppwriteStorageBucket;
+import '../storage/appwrite_storage_file.dart' show AppwriteStorageFile;
 
 /// Sensitive field paths for `appwrite_storage_file_token`.
 const Set<String> _appwriteStorageFileTokenSensitive = <String>{'secret'};
@@ -18,7 +19,7 @@ final class AppwriteStorageFileToken extends Resource {
     super.localName, {
     required RefTo<AppwriteStorageBucket> bucketId,
     TfArg<String>? expire,
-    required TfArg<String> fileId,
+    required RefTo<AppwriteStorageFile> fileId,
     RefTo<AppwriteProject>? projectId,
     super.lifecycle,
     super.dependsOn,
@@ -29,7 +30,7 @@ final class AppwriteStorageFileToken extends Resource {
          argMap: {
            'bucket_id': bucketId.encodeAs('id'),
            'expire': ?expire,
-           'file_id': fileId,
+           'file_id': fileId.encodeAs('id'),
            'project_id': ?projectId?.encodeAs('id'),
          },
        );

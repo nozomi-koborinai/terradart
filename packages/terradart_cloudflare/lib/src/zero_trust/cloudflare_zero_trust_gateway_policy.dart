@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../account/cloudflare_account_dns_settings_internal_view.dart'
+    show CloudflareAccountDnsSettingsInternalView;
 
 /// Sensitive field paths for `cloudflare_zero_trust_gateway_policy`.
 const Set<String> _cloudflareZeroTrustGatewayPolicySensitive = <String>{};
@@ -775,12 +777,12 @@ final class ZeroTrustGatewayPolicyResolveDnsInternally {
 
   final ZeroTrustGatewayPolicyFallback? fallback;
 
-  final TfArg<String>? viewId;
+  final RefTo<CloudflareAccountDnsSettingsInternalView>? viewId;
 
   @internal
   Map<String, Object?> encode() => {
     'fallback': ?fallback?.toTfJson(),
-    'view_id': ?viewId?.toTfJson(),
+    'view_id': ?viewId?.encodeAs('id').toTfJson(),
   };
 }
 

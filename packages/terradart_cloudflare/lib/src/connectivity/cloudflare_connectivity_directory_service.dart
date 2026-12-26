@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_tunnel_cloudflared.dart'
+    show CloudflareZeroTrustTunnelCloudflared;
 
 /// Sensitive field paths for `cloudflare_connectivity_directory_service`.
 const Set<String> _cloudflareConnectivityDirectoryServiceSensitive = <String>{};
@@ -101,12 +103,12 @@ final class ConnectivityDirectoryServiceResolverNetwork {
 
   final TfArg<List<String>>? resolverIps;
 
-  final TfArg<String> tunnelId;
+  final RefTo<CloudflareZeroTrustTunnelCloudflared> tunnelId;
 
   @internal
   Map<String, Object?> encode() => {
     'resolver_ips': ?resolverIps?.toTfJson(),
-    'tunnel_id': tunnelId.toTfJson(),
+    'tunnel_id': tunnelId.encodeAs('id').toTfJson(),
   };
 }
 

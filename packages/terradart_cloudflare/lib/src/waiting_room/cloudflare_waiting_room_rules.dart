@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../waiting_room/cloudflare_waiting_room.dart'
+    show CloudflareWaitingRoom;
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_waiting_room_rules`.
@@ -59,7 +61,7 @@ extension type const WaitingRoomRulesAction._(TfArg<String> _)
 final class CloudflareWaitingRoomRules extends Resource {
   CloudflareWaitingRoomRules(
     super.localName, {
-    required TfArg<String> waitingRoomId,
+    required RefTo<CloudflareWaitingRoom> waitingRoomId,
     required RefTo<CloudflareZone> zoneId,
     required List<WaitingRoomRules> rules,
     super.lifecycle,
@@ -69,7 +71,7 @@ final class CloudflareWaitingRoomRules extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'waiting_room_id': waitingRoomId,
+           'waiting_room_id': waitingRoomId.encodeAs('id'),
            'zone_id': zoneId.encodeAs('id'),
            'rules': TfArg.literal([for (final e in rules) e.encode()]),
          },

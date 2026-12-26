@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../rules/cloudflare_list.dart' show CloudflareList;
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_ruleset`.
@@ -422,7 +423,7 @@ final class RulesetActionParameters {
 
   final TfArg<bool>? hotlinkProtection;
 
-  final TfArg<String>? id;
+  final RefTo<CloudflareRuleset>? id;
 
   final TfArg<num>? increment;
 
@@ -567,7 +568,7 @@ final class RulesetActionParameters {
     'fonts': ?fonts?.toTfJson(),
     'host_header': ?hostHeader?.toTfJson(),
     'hotlink_protection': ?hotlinkProtection?.toTfJson(),
-    'id': ?id?.toTfJson(),
+    'id': ?id?.encodeAs('id').toTfJson(),
     'increment': ?increment?.toTfJson(),
     'mirage': ?mirage?.toTfJson(),
     'operation': ?operation?.toTfJson(),
@@ -1657,12 +1658,12 @@ final class RulesetFromList {
 
   final TfArg<String> key;
 
-  final TfArg<String> name;
+  final RefTo<CloudflareList> name;
 
   @internal
   Map<String, Object?> encode() => {
     'key': key.toTfJson(),
-    'name': name.toTfJson(),
+    'name': name.encodeAs('name').toTfJson(),
   };
 }
 

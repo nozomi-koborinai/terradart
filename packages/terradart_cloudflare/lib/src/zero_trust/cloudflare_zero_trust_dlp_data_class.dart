@@ -4,6 +4,12 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_dlp_data_tag.dart'
+    show CloudflareZeroTrustDlpDataTag;
+import '../zero_trust/cloudflare_zero_trust_dlp_sensitivity_group.dart'
+    show CloudflareZeroTrustDlpSensitivityGroup;
+import '../zero_trust/cloudflare_zero_trust_dlp_sensitivity_level.dart'
+    show CloudflareZeroTrustDlpSensitivityLevel;
 
 /// Sensitive field paths for `cloudflare_zero_trust_dlp_data_class`.
 const Set<String> _cloudflareZeroTrustDlpDataClassSensitive = <String>{};
@@ -17,14 +23,14 @@ final class ZeroTrustDlpDataClassSensitivityLevels {
     required this.levelId,
   });
 
-  final TfArg<String> groupId;
+  final RefTo<CloudflareZeroTrustDlpSensitivityGroup> groupId;
 
-  final TfArg<String> levelId;
+  final RefTo<CloudflareZeroTrustDlpSensitivityLevel> levelId;
 
   @internal
   Map<String, Object?> encode() => {
-    'group_id': groupId.toTfJson(),
-    'level_id': levelId.toTfJson(),
+    'group_id': groupId.encodeAs('id').toTfJson(),
+    'level_id': levelId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -37,7 +43,7 @@ final class CloudflareZeroTrustDlpDataClass extends Resource {
   CloudflareZeroTrustDlpDataClass(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    required TfArg<List<String>> dataTags,
+    required TfArg<List<RefTo<CloudflareZeroTrustDlpDataTag>>> dataTags,
     TfArg<String>? description,
     required TfArg<String> expression,
     required TfArg<String> name,
@@ -50,7 +56,7 @@ final class CloudflareZeroTrustDlpDataClass extends Resource {
          terraformType: tfType,
          argMap: {
            'account_id': accountId.encodeAs('id'),
-           'data_tags': dataTags,
+           'data_tags': dataTags.encodeAs('id'),
            'description': ?description,
            'expression': expression,
            'name': name,

@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../rules/cloudflare_list.dart' show CloudflareList;
 import '../rules/cloudflare_list_item.dart';
 
 /// Sensitive field paths for `cloudflare_list_item`.
@@ -18,7 +19,7 @@ final class DataCloudflareListItem extends Data {
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
     required TfArg<String> itemId,
-    required TfArg<String> listId,
+    required RefTo<CloudflareList> listId,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -27,7 +28,7 @@ final class DataCloudflareListItem extends Data {
          argMap: {
            'account_id': ?accountId?.encodeAs('id'),
            'item_id': itemId,
-           'list_id': listId,
+           'list_id': listId.encodeAs('id'),
          },
        );
 

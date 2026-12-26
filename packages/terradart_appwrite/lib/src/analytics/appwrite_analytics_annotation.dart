@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../analytics/appwrite_analytics_property.dart'
+    show AppwriteAnalyticsProperty;
 import '../project/appwrite_project.dart' show AppwriteProject;
 
 /// Sensitive field paths for `appwrite_analytics_annotation`.
@@ -18,7 +20,7 @@ final class AppwriteAnalyticsAnnotation extends Resource {
     required TfArg<String> content,
     required TfArg<String> date,
     RefTo<AppwriteProject>? projectId,
-    required TfArg<String> propertyId,
+    required RefTo<AppwriteAnalyticsProperty> propertyId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -29,7 +31,7 @@ final class AppwriteAnalyticsAnnotation extends Resource {
            'content': content,
            'date': date,
            'project_id': ?projectId?.encodeAs('id'),
-           'property_id': propertyId,
+           'property_id': propertyId.encodeAs('id'),
          },
        );
 

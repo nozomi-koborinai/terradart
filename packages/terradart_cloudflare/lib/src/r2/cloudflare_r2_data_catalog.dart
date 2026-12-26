@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../r2/cloudflare_r2_bucket.dart' show CloudflareR2Bucket;
 
 /// Sensitive field paths for `cloudflare_r2_data_catalog`.
 const Set<String> _cloudflareR2DataCatalogSensitive = <String>{
@@ -32,7 +33,7 @@ final class CloudflareR2DataCatalog extends Resource {
   CloudflareR2DataCatalog(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    required TfArg<String> bucketName,
+    required RefTo<CloudflareR2Bucket> bucketName,
     R2DataCatalogCredential? credential,
     super.lifecycle,
     super.dependsOn,
@@ -42,7 +43,7 @@ final class CloudflareR2DataCatalog extends Resource {
          terraformType: tfType,
          argMap: {
            'account_id': accountId.encodeAs('id'),
-           'bucket_name': bucketName,
+           'bucket_name': bucketName.encodeAs('name'),
            if (credential != null)
              'credential': TfArg.literal(credential.encode()),
          },

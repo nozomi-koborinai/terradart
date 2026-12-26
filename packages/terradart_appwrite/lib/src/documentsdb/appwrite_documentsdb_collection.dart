@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../auth/appwrite_permission.dart' show AppwritePermission;
+import '../documentsdb/appwrite_documentsdb.dart' show AppwriteDocumentsdb;
 import '../project/appwrite_project.dart' show AppwriteProject;
 
 /// Sensitive field paths for `appwrite_documentsdb_collection`.
@@ -16,7 +17,7 @@ final class AppwriteDocumentsdbCollection extends Resource {
   AppwriteDocumentsdbCollection(
     super.localName, {
     TfArg<String>? attributes,
-    required TfArg<String> databaseId,
+    required RefTo<AppwriteDocumentsdb> databaseId,
     TfArg<bool>? documentSecurity,
     TfArg<bool>? enabled,
     required TfArg<String> name,
@@ -30,7 +31,7 @@ final class AppwriteDocumentsdbCollection extends Resource {
          terraformType: tfType,
          argMap: {
            'attributes': ?attributes,
-           'database_id': databaseId,
+           'database_id': databaseId.encodeAs('id'),
            'document_security': ?documentSecurity,
            'enabled': ?enabled,
            'name': name,

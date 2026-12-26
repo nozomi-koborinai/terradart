@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_dlp_custom_profile.dart'
+    show CloudflareZeroTrustDlpCustomProfile;
 
 /// Sensitive field paths for `cloudflare_zero_trust_dlp_custom_entry`.
 const Set<String> _cloudflareZeroTrustDlpCustomEntrySensitive = <String>{};
@@ -51,7 +53,7 @@ final class CloudflareZeroTrustDlpCustomEntry extends Resource {
     TfArg<String>? description,
     required TfArg<bool> enabled,
     required TfArg<String> name,
-    TfArg<String>? profileId,
+    RefTo<CloudflareZeroTrustDlpCustomProfile>? profileId,
     TfArg<List<String>>? validatorIds,
     required ZeroTrustDlpCustomEntryPattern pattern,
     super.lifecycle,
@@ -65,7 +67,7 @@ final class CloudflareZeroTrustDlpCustomEntry extends Resource {
            'description': ?description,
            'enabled': enabled,
            'name': name,
-           'profile_id': ?profileId,
+           'profile_id': ?profileId?.encodeAs('id'),
            'validator_ids': ?validatorIds,
            'pattern': TfArg.literal(pattern.encode()),
          },

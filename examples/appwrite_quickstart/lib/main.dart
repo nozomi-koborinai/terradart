@@ -119,7 +119,7 @@ final class AppwriteDemoStack extends Stack {
         databaseId: db.ref,
         tableId: table.ref,
         type: .literal('key'),
-        columns: .literal(['name']),
+        columns: .literal([.literal('name')]),
         key: .literal('name_idx'),
       ),
     );

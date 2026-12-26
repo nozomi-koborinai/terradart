@@ -4,6 +4,7 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../project/appwrite_project.dart' show AppwriteProject;
 import '../tablesdb/appwrite_tablesdb.dart' show AppwriteTablesdb;
+import '../tablesdb/appwrite_tablesdb_column.dart' show AppwriteTablesdbColumn;
 import '../tablesdb/appwrite_tablesdb_table.dart' show AppwriteTablesdbTable;
 
 /// Sensitive field paths for `appwrite_tablesdb_index`.
@@ -15,7 +16,7 @@ const Set<String> _appwriteTablesdbIndexSensitive = <String>{};
 final class AppwriteTablesdbIndex extends Resource {
   AppwriteTablesdbIndex(
     super.localName, {
-    required TfArg<List<String>> columns,
+    required TfArg<List<RefTo<AppwriteTablesdbColumn>>> columns,
     required RefTo<AppwriteTablesdb> databaseId,
     TfArg<String>? key,
     TfArg<List<String>>? orders,
@@ -29,7 +30,7 @@ final class AppwriteTablesdbIndex extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'columns': columns,
+           'columns': columns.encodeAs('key'),
            'database_id': databaseId.encodeAs('id'),
            'key': ?key,
            'orders': ?orders,

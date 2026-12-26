@@ -3,6 +3,10 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_dlp_sensitivity_group.dart'
+    show CloudflareZeroTrustDlpSensitivityGroup;
+import '../zero_trust/cloudflare_zero_trust_dlp_sensitivity_level.dart'
+    show CloudflareZeroTrustDlpSensitivityLevel;
 
 /// Sensitive field paths for `cloudflare_zero_trust_dlp_sensitivity_level_order`.
 const Set<String> _cloudflareZeroTrustDlpSensitivityLevelOrderSensitive =
@@ -17,8 +21,9 @@ final class CloudflareZeroTrustDlpSensitivityLevelOrder extends Resource {
   CloudflareZeroTrustDlpSensitivityLevelOrder(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    required TfArg<List<String>> levelIds,
-    required TfArg<String> sensitivityGroupId,
+    required TfArg<List<RefTo<CloudflareZeroTrustDlpSensitivityLevel>>>
+    levelIds,
+    required RefTo<CloudflareZeroTrustDlpSensitivityGroup> sensitivityGroupId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -27,8 +32,8 @@ final class CloudflareZeroTrustDlpSensitivityLevelOrder extends Resource {
          terraformType: tfType,
          argMap: {
            'account_id': accountId.encodeAs('id'),
-           'level_ids': levelIds,
-           'sensitivity_group_id': sensitivityGroupId,
+           'level_ids': levelIds.encodeAs('id'),
+           'sensitivity_group_id': sensitivityGroupId.encodeAs('id'),
          },
        );
 

@@ -4,6 +4,10 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_access_group.dart'
+    show CloudflareZeroTrustAccessGroup;
+import '../zero_trust/cloudflare_zero_trust_access_service_token.dart'
+    show CloudflareZeroTrustAccessServiceToken;
 
 /// Sensitive field paths for `cloudflare_zero_trust_access_policy`.
 const Set<String> _cloudflareZeroTrustAccessPolicySensitive = <String>{};
@@ -514,10 +518,10 @@ final class ZeroTrustAccessPolicyGithubOrganization {
 final class ZeroTrustAccessPolicyGroup {
   const ZeroTrustAccessPolicyGroup({required this.id});
 
-  final TfArg<String> id;
+  final RefTo<CloudflareZeroTrustAccessGroup> id;
 
   @internal
-  Map<String, Object?> encode() => {'id': id.toTfJson()};
+  Map<String, Object?> encode() => {'id': id.encodeAs('id').toTfJson()};
 }
 
 /// Typed helper for the `exclude.gsuite` block of
@@ -671,10 +675,12 @@ final class ZeroTrustAccessPolicySaml {
 final class ZeroTrustAccessPolicyServiceToken {
   const ZeroTrustAccessPolicyServiceToken({required this.tokenId});
 
-  final TfArg<String> tokenId;
+  final RefTo<CloudflareZeroTrustAccessServiceToken> tokenId;
 
   @internal
-  Map<String, Object?> encode() => {'token_id': tokenId.toTfJson()};
+  Map<String, Object?> encode() => {
+    'token_id': tokenId.encodeAs('id').toTfJson(),
+  };
 }
 
 /// Typed helper for the `exclude.service_token_tag` block of

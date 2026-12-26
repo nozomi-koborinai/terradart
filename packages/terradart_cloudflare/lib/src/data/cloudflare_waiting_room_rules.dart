@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../waiting_room/cloudflare_waiting_room.dart'
+    show CloudflareWaitingRoom;
 import '../waiting_room/cloudflare_waiting_room_rules.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -16,7 +18,7 @@ const Set<String> _cloudflareWaitingRoomRulesSensitive = <String>{};
 final class DataCloudflareWaitingRoomRules extends Data {
   DataCloudflareWaitingRoomRules(
     super.localName, {
-    required TfArg<String> waitingRoomId,
+    required RefTo<CloudflareWaitingRoom> waitingRoomId,
     RefTo<CloudflareZone>? zoneId,
     super.dependsOn,
     super.provider,
@@ -24,7 +26,7 @@ final class DataCloudflareWaitingRoomRules extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'waiting_room_id': waitingRoomId,
+           'waiting_room_id': waitingRoomId.encodeAs('id'),
            'zone_id': ?zoneId?.encodeAs('id'),
          },
        );

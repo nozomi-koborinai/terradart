@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../workers/cloudflare_worker.dart' show CloudflareWorker;
+import '../workers/cloudflare_worker_version.dart' show CloudflareWorkerVersion;
 
 /// Sensitive field paths for `cloudflare_workers_deployment`.
 const Set<String> _cloudflareWorkersDeploymentSensitive = <String>{};
@@ -83,12 +85,12 @@ final class WorkersDeploymentVersions {
 
   final TfArg<num> percentage;
 
-  final TfArg<String> versionId;
+  final RefTo<CloudflareWorkerVersion> versionId;
 
   @internal
   Map<String, Object?> encode() => {
     'percentage': percentage.toTfJson(),
-    'version_id': versionId.toTfJson(),
+    'version_id': versionId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -106,7 +108,7 @@ final class CloudflareWorkersDeployment extends Resource {
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
     TfArg<bool>? force,
-    required TfArg<String> scriptName,
+    required RefTo<CloudflareWorker> scriptName,
     required WorkersDeploymentStrategy strategy,
     WorkersDeploymentAnnotations? annotations,
     WorkersDeploymentCodeUpdateStrategy? codeUpdateStrategy,
@@ -120,7 +122,7 @@ final class CloudflareWorkersDeployment extends Resource {
          argMap: {
            'account_id': accountId.encodeAs('id'),
            'force': ?force,
-           'script_name': scriptName,
+           'script_name': scriptName.encodeAs('name'),
            'strategy': strategy,
            if (annotations != null)
              'annotations': TfArg.literal(annotations.encode()),

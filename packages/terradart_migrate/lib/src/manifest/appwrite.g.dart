@@ -37,9 +37,10 @@ const MigrateManifest appwriteMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'property_id',
           dartName: 'propertyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AppwriteAnalyticsProperty',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -365,9 +366,10 @@ const MigrateManifest appwriteMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'team_id',
           dartName: 'teamId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AppwriteAuthTeam',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'terms_url',
@@ -505,9 +507,10 @@ const MigrateManifest appwriteMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'app_id',
           dartName: 'appId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AppwriteApp',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'project_id',
@@ -544,9 +547,10 @@ const MigrateManifest appwriteMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'app_id',
           dartName: 'appId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AppwriteApp',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'project_id',
@@ -688,9 +692,10 @@ const MigrateManifest appwriteMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'app_id',
           dartName: 'appId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AppwriteApp',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'authorization_details',
@@ -710,9 +715,10 @@ const MigrateManifest appwriteMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'team_id',
           dartName: 'teamId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AppwriteAuthTeam',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -794,9 +800,10 @@ const MigrateManifest appwriteMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'team_id',
           dartName: 'teamId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AppwriteAuthTeam',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -1103,9 +1110,10 @@ const MigrateManifest appwriteMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'provider_id',
           dartName: 'providerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AppwriteMessagingProvider',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'provider_type',
@@ -1117,9 +1125,10 @@ const MigrateManifest appwriteMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'user_id',
           dartName: 'userId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AppwriteAuthUser',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -1422,9 +1431,10 @@ const MigrateManifest appwriteMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'database_id',
           dartName: 'databaseId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AppwriteDocumentsdb',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'document_security',
@@ -1519,9 +1529,10 @@ const MigrateManifest appwriteMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'collection_id',
           dartName: 'collectionId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AppwriteDocumentsdbCollection',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'data',
@@ -1533,9 +1544,10 @@ const MigrateManifest appwriteMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'database_id',
           dartName: 'databaseId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AppwriteDocumentsdb',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'permissions',
@@ -1605,16 +1617,18 @@ const MigrateManifest appwriteMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'collection_id',
           dartName: 'collectionId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AppwriteDocumentsdbCollection',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'database_id',
           dartName: 'databaseId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AppwriteDocumentsdb',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'key',
@@ -1872,9 +1886,10 @@ const MigrateManifest appwriteMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'domain_id',
           dartName: 'domainId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AppwriteDomain',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'nameservers',
@@ -1919,9 +1934,10 @@ const MigrateManifest appwriteMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'domain_id',
           dartName: 'domainId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AppwriteDomain',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'organization_id',
@@ -1961,9 +1977,10 @@ const MigrateManifest appwriteMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'domain_id',
           dartName: 'domainId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AppwriteDomain',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -3227,9 +3244,10 @@ const MigrateManifest appwriteMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'target_id',
           dartName: 'targetId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AppwriteAuthUserTarget',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'topic_id',
@@ -4502,9 +4520,10 @@ const MigrateManifest appwriteMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'escalation_id',
           dartName: 'escalationId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AppwriteEscalation',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'headers',
@@ -10491,9 +10510,10 @@ const MigrateManifest appwriteMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'file_id',
           dartName: 'fileId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AppwriteStorageFile',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'project_id',
@@ -10869,9 +10889,11 @@ const MigrateManifest appwriteMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'columns',
           dartName: 'columns',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AppwriteTablesdbColumn',
+          attribute: 'key',
         ),
         MigrateSlot(
           tfName: 'database_id',
@@ -11282,9 +11304,10 @@ const MigrateManifest appwriteMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'database_id',
           dartName: 'databaseId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AppwriteVectorsdb',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'dimension',
@@ -11386,9 +11409,10 @@ const MigrateManifest appwriteMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'collection_id',
           dartName: 'collectionId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AppwriteVectorsdbCollection',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'data',
@@ -11400,9 +11424,10 @@ const MigrateManifest appwriteMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'database_id',
           dartName: 'databaseId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AppwriteVectorsdb',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'permissions',
@@ -11472,16 +11497,18 @@ const MigrateManifest appwriteMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'collection_id',
           dartName: 'collectionId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AppwriteVectorsdbCollection',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'database_id',
           dartName: 'databaseId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AppwriteVectorsdb',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'key',
@@ -12193,10 +12220,11 @@ const MigrateManifest appwriteMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'user_id',
           dartName: 'userId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
           positional: true,
-          dartType: 'String',
+          dartType: 'AppwriteAuthUser',
+          attribute: 'id',
         ),
       ],
       shorthand: 'userId',

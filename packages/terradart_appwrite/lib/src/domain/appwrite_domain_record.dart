@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../domain/appwrite_domain.dart' show AppwriteDomain;
+
 /// Sensitive field paths for `appwrite_domain_record`.
 const Set<String> _appwriteDomainRecordSensitive = <String>{};
 
@@ -12,7 +14,7 @@ final class AppwriteDomainRecord extends Resource {
   AppwriteDomainRecord(
     super.localName, {
     TfArg<String>? comment,
-    required TfArg<String> domainId,
+    required RefTo<AppwriteDomain> domainId,
     required TfArg<String> name,
     TfArg<String>? organizationId,
     TfArg<num>? port,
@@ -29,7 +31,7 @@ final class AppwriteDomainRecord extends Resource {
          terraformType: tfType,
          argMap: {
            'comment': ?comment,
-           'domain_id': domainId,
+           'domain_id': domainId.encodeAs('id'),
            'name': name,
            'organization_id': ?organizationId,
            'port': ?port,

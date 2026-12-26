@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_access_application.dart'
+    show CloudflareZeroTrustAccessApplication;
 import '../zero_trust/cloudflare_zero_trust_access_short_lived_certificate.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -21,7 +23,7 @@ final class DataCloudflareZeroTrustAccessShortLivedCertificate extends Data {
   DataCloudflareZeroTrustAccessShortLivedCertificate(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
-    required TfArg<String> appId,
+    required RefTo<CloudflareZeroTrustAccessApplication> appId,
     RefTo<CloudflareZone>? zoneId,
     super.dependsOn,
     super.provider,
@@ -30,7 +32,7 @@ final class DataCloudflareZeroTrustAccessShortLivedCertificate extends Data {
          terraformType: tfType,
          argMap: {
            'account_id': ?accountId?.encodeAs('id'),
-           'app_id': appId,
+           'app_id': appId.encodeAs('id'),
            'zone_id': ?zoneId?.encodeAs('id'),
          },
        );

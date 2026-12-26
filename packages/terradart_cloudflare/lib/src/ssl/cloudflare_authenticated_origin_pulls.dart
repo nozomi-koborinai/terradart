@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ssl/cloudflare_authenticated_origin_pulls_hostname_certificate.dart'
+    show CloudflareAuthenticatedOriginPullsHostnameCertificate;
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_authenticated_origin_pulls`.
@@ -20,7 +22,7 @@ final class AuthenticatedOriginPullsConfig {
     this.hostname,
   });
 
-  final TfArg<String>? certId;
+  final RefTo<CloudflareAuthenticatedOriginPullsHostnameCertificate>? certId;
 
   final TfArg<bool>? enabled;
 
@@ -28,7 +30,7 @@ final class AuthenticatedOriginPullsConfig {
 
   @internal
   Map<String, Object?> encode() => {
-    'cert_id': ?certId?.toTfJson(),
+    'cert_id': ?certId?.encodeAs('id').toTfJson(),
     'enabled': ?enabled?.toTfJson(),
     'hostname': ?hostname?.toTfJson(),
   };

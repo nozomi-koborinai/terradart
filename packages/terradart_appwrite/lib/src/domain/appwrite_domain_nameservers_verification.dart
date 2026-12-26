@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../domain/appwrite_domain.dart' show AppwriteDomain;
+
 /// Sensitive field paths for `appwrite_domain_nameservers_verification`.
 const Set<String> _appwriteDomainNameserversVerificationSensitive = <String>{};
 
@@ -14,7 +16,7 @@ const Set<String> _appwriteDomainNameserversVerificationSensitive = <String>{};
 final class AppwriteDomainNameserversVerification extends Resource {
   AppwriteDomainNameserversVerification(
     super.localName, {
-    required TfArg<String> domainId,
+    required RefTo<AppwriteDomain> domainId,
     TfArg<String>? organizationId,
     super.lifecycle,
     super.dependsOn,
@@ -22,7 +24,10 @@ final class AppwriteDomainNameserversVerification extends Resource {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'domain_id': domainId, 'organization_id': ?organizationId},
+         argMap: {
+           'domain_id': domainId.encodeAs('id'),
+           'organization_id': ?organizationId,
+         },
        );
 
   static const String tfType = 'appwrite_domain_nameservers_verification';

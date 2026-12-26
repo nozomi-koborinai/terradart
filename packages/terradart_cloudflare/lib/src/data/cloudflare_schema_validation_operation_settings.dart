@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_shield/cloudflare_api_shield_operation.dart'
+    show CloudflareApiShieldOperation;
 import '../api_shield/cloudflare_schema_validation_operation_settings.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -18,7 +20,7 @@ const Set<String> _cloudflareSchemaValidationOperationSettingsSensitive =
 final class DataCloudflareSchemaValidationOperationSettings extends Data {
   DataCloudflareSchemaValidationOperationSettings(
     super.localName, {
-    required TfArg<String> operationId,
+    required RefTo<CloudflareApiShieldOperation> operationId,
     RefTo<CloudflareZone>? zoneId,
     super.dependsOn,
     super.provider,
@@ -26,7 +28,7 @@ final class DataCloudflareSchemaValidationOperationSettings extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'operation_id': operationId,
+           'operation_id': operationId.encodeAs('operation_id'),
            'zone_id': ?zoneId?.encodeAs('id'),
          },
        );

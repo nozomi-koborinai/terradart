@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../documentsdb/appwrite_documentsdb.dart' show AppwriteDocumentsdb;
+import '../documentsdb/appwrite_documentsdb_collection.dart'
+    show AppwriteDocumentsdbCollection;
 import '../project/appwrite_project.dart' show AppwriteProject;
 
 /// Sensitive field paths for `appwrite_documentsdb_index`.
@@ -17,8 +20,8 @@ final class AppwriteDocumentsdbIndex extends Resource {
   AppwriteDocumentsdbIndex(
     super.localName, {
     required TfArg<List<String>> attributes,
-    required TfArg<String> collectionId,
-    required TfArg<String> databaseId,
+    required RefTo<AppwriteDocumentsdbCollection> collectionId,
+    required RefTo<AppwriteDocumentsdb> databaseId,
     required TfArg<String> key,
     TfArg<List<num>>? lengths,
     TfArg<List<String>>? orders,
@@ -32,8 +35,8 @@ final class AppwriteDocumentsdbIndex extends Resource {
          terraformType: tfType,
          argMap: {
            'attributes': attributes,
-           'collection_id': collectionId,
-           'database_id': databaseId,
+           'collection_id': collectionId.encodeAs('id'),
+           'database_id': databaseId.encodeAs('id'),
            'key': key,
            'lengths': ?lengths,
            'orders': ?orders,

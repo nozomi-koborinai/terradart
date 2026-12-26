@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../app/appwrite_app.dart' show AppwriteApp;
+import '../auth/appwrite_auth_team.dart' show AppwriteAuthTeam;
 import '../project/appwrite_project.dart' show AppwriteProject;
 
 /// Sensitive field paths for `appwrite_auth_team_installation`.
@@ -15,10 +17,10 @@ const Set<String> _appwriteAuthTeamInstallationSensitive = <String>{};
 final class AppwriteAuthTeamInstallation extends Resource {
   AppwriteAuthTeamInstallation(
     super.localName, {
-    required TfArg<String> appId,
+    required RefTo<AppwriteApp> appId,
     TfArg<String>? authorizationDetails,
     RefTo<AppwriteProject>? projectId,
-    required TfArg<String> teamId,
+    required RefTo<AppwriteAuthTeam> teamId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -26,10 +28,10 @@ final class AppwriteAuthTeamInstallation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'app_id': appId,
+           'app_id': appId.encodeAs('id'),
            'authorization_details': ?authorizationDetails,
            'project_id': ?projectId?.encodeAs('id'),
-           'team_id': teamId,
+           'team_id': teamId.encodeAs('id'),
          },
        );
 

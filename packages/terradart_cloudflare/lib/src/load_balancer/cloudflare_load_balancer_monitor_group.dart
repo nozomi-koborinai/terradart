@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../load_balancer/cloudflare_load_balancer_monitor.dart'
+    show CloudflareLoadBalancerMonitor;
 
 /// Sensitive field paths for `cloudflare_load_balancer_monitor_group`.
 const Set<String> _cloudflareLoadBalancerMonitorGroupSensitive = <String>{};
@@ -21,7 +23,7 @@ final class LoadBalancerMonitorGroupMembers {
 
   final TfArg<bool> enabled;
 
-  final TfArg<String> monitorId;
+  final RefTo<CloudflareLoadBalancerMonitor> monitorId;
 
   final TfArg<bool> monitoringOnly;
 
@@ -30,7 +32,7 @@ final class LoadBalancerMonitorGroupMembers {
   @internal
   Map<String, Object?> encode() => {
     'enabled': enabled.toTfJson(),
-    'monitor_id': monitorId.toTfJson(),
+    'monitor_id': monitorId.encodeAs('id').toTfJson(),
     'monitoring_only': monitoringOnly.toTfJson(),
     'must_be_healthy': mustBeHealthy.toTfJson(),
   };

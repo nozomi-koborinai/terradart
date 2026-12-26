@@ -3,6 +3,9 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../project/appwrite_project.dart' show AppwriteProject;
+import '../vectorsdb/appwrite_vectorsdb.dart' show AppwriteVectorsdb;
+import '../vectorsdb/appwrite_vectorsdb_collection.dart'
+    show AppwriteVectorsdbCollection;
 
 /// Sensitive field paths for `appwrite_vectorsdb_index`.
 const Set<String> _appwriteVectorsdbIndexSensitive = <String>{};
@@ -17,8 +20,8 @@ final class AppwriteVectorsdbIndex extends Resource {
   AppwriteVectorsdbIndex(
     super.localName, {
     required TfArg<List<String>> attributes,
-    required TfArg<String> collectionId,
-    required TfArg<String> databaseId,
+    required RefTo<AppwriteVectorsdbCollection> collectionId,
+    required RefTo<AppwriteVectorsdb> databaseId,
     required TfArg<String> key,
     TfArg<List<num>>? lengths,
     TfArg<List<String>>? orders,
@@ -32,8 +35,8 @@ final class AppwriteVectorsdbIndex extends Resource {
          terraformType: tfType,
          argMap: {
            'attributes': attributes,
-           'collection_id': collectionId,
-           'database_id': databaseId,
+           'collection_id': collectionId.encodeAs('id'),
+           'database_id': databaseId.encodeAs('id'),
            'key': key,
            'lengths': ?lengths,
            'orders': ?orders,

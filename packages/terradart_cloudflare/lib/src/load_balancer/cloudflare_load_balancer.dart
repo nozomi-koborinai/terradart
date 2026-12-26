@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../load_balancer/cloudflare_load_balancer_pool.dart'
+    show CloudflareLoadBalancerPool;
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_load_balancer`.
@@ -563,10 +565,10 @@ final class CloudflareLoadBalancer extends Resource {
   CloudflareLoadBalancer(
     super.localName, {
     TfArg<Map<String, List<String>>>? countryPools,
-    required TfArg<List<String>> defaultPools,
+    required TfArg<List<RefTo<CloudflareLoadBalancerPool>>> defaultPools,
     TfArg<String>? description,
     TfArg<bool>? enabled,
-    required TfArg<String> fallbackPool,
+    required RefTo<CloudflareLoadBalancerPool> fallbackPool,
     required TfArg<String> name,
     TfArg<List<String>>? networks,
     TfArg<Map<String, List<String>>>? popPools,
@@ -591,10 +593,10 @@ final class CloudflareLoadBalancer extends Resource {
          terraformType: tfType,
          argMap: {
            'country_pools': ?countryPools,
-           'default_pools': defaultPools,
+           'default_pools': defaultPools.encodeAs('id'),
            'description': ?description,
            'enabled': ?enabled,
-           'fallback_pool': fallbackPool,
+           'fallback_pool': fallbackPool.encodeAs('id'),
            'name': name,
            'networks': ?networks,
            'pop_pools': ?popPools,

@@ -8140,6 +8140,256 @@ attribute its `ref` emits, and the inputs that take it.
   `WorkloadsSapSingleNodeVirtualInstanceIdentity.identityIds`,
   `WorkloadsSapThreeTierVirtualInstanceIdentity.identityIds`.
 
+### More Cloudflare and Appwrite inputs that name another resource take `RefTo<R>`
+
+**Breaking (`terradart_cloudflare`, `terradart_appwrite`).** 91 more inputs of
+`terradart_cloudflare` and 27 more inputs of `terradart_appwrite` that took a
+`TfArg<String>` or a `TfArg<List<String>>` now take the `ref` of the resource
+they name, or of the data source that reads it. To rewrite a call:
+
+1. Pass the `ref` where you passed an attribute of the resource. It emits the
+   attribute listed below. For the same Terraform JSON with another attribute,
+   wrap the attribute in `.arg(...)`.
+2. Leave `.literal(...)`, `.variable(...)` and `.expression(...)` as they are.
+   Drop an explicit `TfArg` from them, and drop a `const` around them, because
+   `RefTo.literal` is not `const`.
+3. Wrap any other `TfArg<String>`, such as a module output, in `.arg(...)`.
+4. In a list, give each string its own `.literal(...)`.
+
+| Before | After |
+|---|---|
+| `CloudflareR2BucketCors('cors', accountId: .literal('acc'), bucketName: CloudflareR2Bucket('assets', ...).name)` | `CloudflareR2BucketCors('cors', accountId: .literal('acc'), bucketName: CloudflareR2Bucket('assets', ...).ref)` |
+| `CloudflareR2BucketCors('cors', accountId: .literal('acc'), bucketName: TfArg.variable('bucket_name'))` | `CloudflareR2BucketCors('cors', accountId: .literal('acc'), bucketName: .variable('bucket_name'))` |
+| `CloudflareR2BucketCors('cors', accountId: .literal('acc'), bucketName: CloudflareR2Bucket('assets', ...).id)` | `CloudflareR2BucketCors('cors', accountId: .literal('acc'), bucketName: .arg(CloudflareR2Bucket('assets', ...).id))` |
+| `CloudflareDnsZoneTransfersIncoming('in', name: .literal('primary'), peers: .literal(['peer-1']), zoneId: .literal('z'))` | `CloudflareDnsZoneTransfersIncoming('in', name: .literal('primary'), peers: .literal([.literal('peer-1')]), zoneId: .literal('z'))` |
+| `AppwriteDomainRecord('www', domainId: AppwriteDomain('main', ...).id, name: .literal('www'), type: .literal('A'), value: .literal('203.0.113.10'))` | `AppwriteDomainRecord('www', domainId: AppwriteDomain('main', ...).ref, name: .literal('www'), type: .literal('A'), value: .literal('203.0.113.10'))` |
+| `AppwriteTablesdbIndex('idx', columns: .literal(['email']), databaseId: .literal('db'), tableId: .literal('users'), type: .literal('unique'))` | `AppwriteTablesdbIndex('idx', columns: .literal([.literal('email')]), databaseId: .literal('db'), tableId: .literal('users'), type: .literal('unique'))` |
+
+The inputs follow by library. Each line gives the resource to pass, the
+attribute its `ref` emits, and the inputs that take it.
+
+#### `terradart_cloudflare/ai.dart`
+
+- `CloudflareAiSearchNamespace`, `name`:
+  `CloudflareAiSearchInstance.namespace`,
+  `DataCloudflareAiSearchInstance.namespace`.
+- `CloudflareAiSearchToken`, `id`: `CloudflareAiSearchInstance.tokenId`.
+- `CloudflareApiToken`, `id`: `CloudflareAiSearchToken.cfApiId`.
+
+#### `terradart_cloudflare/api_shield.dart`
+
+- `CloudflareApiShieldOperation`, `id`:
+  `CloudflareApiShieldOperationSchemaValidationSettings.operationId`,
+  `DataCloudflareApiShieldOperationSchemaValidationSettings.operationId`,
+  `TokenValidationRulesExclude.operationIds`.
+- `CloudflareApiShieldOperation`, `operation_id`:
+  `CloudflareSchemaValidationOperationSettings.operationId`,
+  `DataCloudflareSchemaValidationOperationSettings.operationId`.
+
+#### `terradart_cloudflare/connectivity.dart`
+
+- `CloudflareZeroTrustTunnelCloudflared`, `id`:
+  `ConnectivityDirectoryServiceResolverNetwork.tunnelId`.
+
+#### `terradart_cloudflare/data.dart`
+
+- `CloudflareQueue`, `id`: `DataCloudflareQueueConsumers.queueId`.
+
+#### `terradart_cloudflare/dns.dart`
+
+- `CloudflareDnsZoneTransfersPeer`, `id`:
+  `CloudflareDnsZoneTransfersIncoming.peers`,
+  `CloudflareDnsZoneTransfersOutgoing.peers`.
+
+#### `terradart_cloudflare/load_balancer.dart`
+
+- `CloudflareLoadBalancerMonitor`, `id`:
+  `LoadBalancerMonitorGroupMembers.monitorId`.
+- `CloudflareLoadBalancerPool`, `id`: `CloudflareLoadBalancer.defaultPools`,
+  `CloudflareLoadBalancer.fallbackPool`.
+- `CloudflareZeroTrustTunnelCloudflaredVirtualNetwork`, `id`:
+  `LoadBalancerPoolOrigins.virtualNetworkId`.
+
+#### `terradart_cloudflare/notifications.dart`
+
+- `CloudflareNotificationPolicyWebhooks`, `id`:
+  `NotificationPolicyWebhooks.id`.
+
+#### `terradart_cloudflare/pages.dart`
+
+- `CloudflarePagesProject`, `name`: `CloudflarePagesDomain.projectName`,
+  `DataCloudflarePagesDomain.projectName`.
+- `CloudflareWorkersKvNamespace`, `id`: `PagesProjectKvNamespaces.namespaceId`.
+
+#### `terradart_cloudflare/pipeline.dart`
+
+- `CloudflareR2Bucket`, `name`: `PipelineSinkConfig.bucket`.
+
+#### `terradart_cloudflare/queues.dart`
+
+- `CloudflareQueue`, `id`: `CloudflareQueueConsumer.queueId`,
+  `DataCloudflareQueueConsumer.queueId`.
+- `CloudflareQueue`, `queue_name`: `CloudflareQueueConsumer.deadLetterQueue`.
+
+#### `terradart_cloudflare/r2.dart`
+
+- `CloudflareR2Bucket`, `name`: `CloudflareR2BucketCors.bucketName`,
+  `CloudflareR2BucketLifecycle.bucketName`,
+  `CloudflareR2BucketLock.bucketName`, `CloudflareR2CustomDomain.bucketName`,
+  `CloudflareR2DataCatalog.bucketName`, `CloudflareR2ManagedDomain.bucketName`,
+  `DataCloudflareR2BucketCors.bucketName`,
+  `DataCloudflareR2BucketLifecycle.bucketName`,
+  `DataCloudflareR2BucketLock.bucketName`,
+  `DataCloudflareR2CustomDomain.bucketName`,
+  `DataCloudflareR2DataCatalog.bucketName`.
+
+#### `terradart_cloudflare/rules.dart`
+
+- `CloudflareList`, `id`: `CloudflareListItem.listId`,
+  `DataCloudflareListItem.listId`.
+- `CloudflareList`, `name`: `RulesetFromList.name`.
+- `CloudflareRuleset`, `id`: `RulesetActionParameters.id`.
+
+#### `terradart_cloudflare/security.dart`
+
+- `CloudflareVulnerabilityScannerCredentialSet`, `id`:
+  `CloudflareVulnerabilityScannerCredential.credentialSetId`,
+  `DataCloudflareVulnerabilityScannerCredential.credentialSetId`.
+
+#### `terradart_cloudflare/ssl.dart`
+
+- `CloudflareAuthenticatedOriginPullsHostnameCertificate`, `id`:
+  `AuthenticatedOriginPullsConfig.certId`.
+
+#### `terradart_cloudflare/waiting_room.dart`
+
+- `CloudflareWaitingRoom`, `id`: `CloudflareWaitingRoomEvent.waitingRoomId`,
+  `CloudflareWaitingRoomRules.waitingRoomId`,
+  `DataCloudflareWaitingRoomEvent.waitingRoomId`,
+  `DataCloudflareWaitingRoomRules.waitingRoomId`.
+
+#### `terradart_cloudflare/workers.dart`
+
+- `CloudflareQueue`, `queue_name`: `WorkersScriptBindings.queueName`.
+- `CloudflareWorker`, `id`: `CloudflareWorkerVersion.workerId`,
+  `DataCloudflareWorkerVersion.workerId`.
+- `CloudflareWorker`, `name`: `CloudflareWorkersDeployment.scriptName`,
+  `DataCloudflareWorkersDeployment.scriptName`.
+- `CloudflareWorkerVersion`, `id`: `WorkersDeploymentVersions.versionId`.
+- `CloudflareWorkersKvNamespace`, `id`: `CloudflareWorkersKv.namespaceId`,
+  `DataCloudflareWorkersKv.namespaceId`.
+
+#### `terradart_cloudflare/zero_trust.dart`
+
+- `CloudflareAccountDnsSettingsInternalView`, `id`:
+  `ZeroTrustGatewayPolicyResolveDnsInternally.viewId`.
+- `CloudflareWorker`, `id`: `ZeroTrustAccessApplicationDestinations.workerId`.
+- `CloudflareZeroTrustAccessAiControlsMcpServer`, `id`:
+  `ZeroTrustAccessAiControlsMcpPortalServers.serverId`.
+- `CloudflareZeroTrustAccessApplication`, `id`:
+  `CloudflareZeroTrustAccessShortLivedCertificate.appId`,
+  `DataCloudflareZeroTrustAccessShortLivedCertificate.appId`.
+- `CloudflareZeroTrustAccessGroup`, `id`: `ZeroTrustAccessPolicyGroup.id`.
+- `CloudflareZeroTrustAccessIdentityProvider`, `id`:
+  `CloudflareZeroTrustAccessApplication.allowedIdps`,
+  `ZeroTrustAccessApplicationScimConfig.idpUid`,
+  `ZeroTrustAccessGroupAuthContext.identityProviderId`,
+  `ZeroTrustAccessGroupGithubOrganization.identityProviderId`.
+- `CloudflareZeroTrustAccessPolicy`, `id`:
+  `ZeroTrustAccessApplicationPolicyId.id`.
+- `CloudflareZeroTrustAccessServiceToken`, `id`:
+  `ZeroTrustAccessPolicyServiceToken.tokenId`.
+- `CloudflareZeroTrustDeviceCustomProfile`, `id`:
+  `CloudflareZeroTrustDeviceCustomProfileLocalDomainFallback.policyId`,
+  `DataCloudflareZeroTrustDeviceCustomProfileLocalDomainFallback.policyId`.
+- `CloudflareZeroTrustDexRule`, `id`: `ZeroTrustDexTestTargetPolicies.id`.
+- `CloudflareZeroTrustDlpCustomProfile`, `id`:
+  `CloudflareZeroTrustDlpCustomEntry.profileId`.
+- `CloudflareZeroTrustDlpDataTag`, `id`:
+  `CloudflareZeroTrustDlpDataClass.dataTags`.
+- `CloudflareZeroTrustDlpDataTagCategory`, `id`:
+  `CloudflareZeroTrustDlpDataTag.categoryId`,
+  `DataCloudflareZeroTrustDlpDataTag.categoryId`.
+- `CloudflareZeroTrustDlpSensitivityGroup`, `id`:
+  `CloudflareZeroTrustDlpSensitivityLevel.sensitivityGroupId`,
+  `CloudflareZeroTrustDlpSensitivityLevelOrder.sensitivityGroupId`,
+  `DataCloudflareZeroTrustDlpSensitivityLevel.sensitivityGroupId`,
+  `DataCloudflareZeroTrustDlpSensitivityLevelOrder.sensitivityGroupId`,
+  `ZeroTrustDlpDataClassSensitivityLevels.groupId`.
+- `CloudflareZeroTrustDlpSensitivityLevel`, `id`:
+  `CloudflareZeroTrustDlpSensitivityLevelOrder.levelIds`,
+  `ZeroTrustDlpDataClassSensitivityLevels.levelId`.
+- `CloudflareZeroTrustList`, `id`: `ZeroTrustAccessGroupEmailList.id`.
+- `CloudflareZeroTrustTunnelCloudflared`, `id`:
+  `CloudflareZeroTrustTunnelCloudflaredConfig.tunnelId`,
+  `CloudflareZeroTrustTunnelCloudflaredRoute.tunnelId`,
+  `DataCloudflareZeroTrustTunnelCloudflaredConfig.tunnelId`,
+  `DataCloudflareZeroTrustTunnelCloudflaredToken.tunnelId`.
+- `CloudflareZeroTrustTunnelCloudflaredVirtualNetwork`, `id`:
+  `CloudflareZeroTrustTunnelCloudflaredRoute.virtualNetworkId`,
+  `ZeroTrustAccessInfrastructureTargetIpv4.virtualNetworkId`,
+  `ZeroTrustDeviceCustomProfileVirtualNetworks.allowed`,
+  `ZeroTrustDeviceCustomProfileVirtualNetworks.defaultCase`.
+- `CloudflareZeroTrustTunnelWarpConnector`, `id`:
+  `DataCloudflareZeroTrustTunnelWarpConnectorToken.tunnelId`.
+
+#### `terradart_appwrite/analytics.dart`
+
+- `AppwriteAnalyticsProperty`, `id`: `AppwriteAnalyticsAnnotation.propertyId`.
+
+#### `terradart_appwrite/app.dart`
+
+- `AppwriteApp`, `id`: `AppwriteAppKey.appId`, `AppwriteAppSecret.appId`.
+- `AppwriteAuthTeam`, `id`: `AppwriteApp.teamId`.
+
+#### `terradart_appwrite/auth.dart`
+
+- `AppwriteApp`, `id`: `AppwriteAuthTeamInstallation.appId`.
+- `AppwriteAuthTeam`, `id`: `AppwriteAuthTeamInstallation.teamId`,
+  `AppwriteAuthTeamMembership.teamId`.
+- `AppwriteAuthUser`, `id`: `AppwriteAuthUserTarget.userId`,
+  `AuthTeamMembershipMemberUserId.userId`.
+- `AppwriteMessagingProvider`, `id`: `AppwriteAuthUserTarget.providerId`.
+
+#### `terradart_appwrite/documentsdb.dart`
+
+- `AppwriteDocumentsdb`, `id`: `AppwriteDocumentsdbCollection.databaseId`,
+  `AppwriteDocumentsdbDocument.databaseId`,
+  `AppwriteDocumentsdbIndex.databaseId`.
+- `AppwriteDocumentsdbCollection`, `id`:
+  `AppwriteDocumentsdbDocument.collectionId`,
+  `AppwriteDocumentsdbIndex.collectionId`.
+
+#### `terradart_appwrite/domain.dart`
+
+- `AppwriteDomain`, `id`: `AppwriteDomainNameservers.domainId`,
+  `AppwriteDomainNameserversVerification.domainId`,
+  `AppwriteDomainRecord.domainId`.
+
+#### `terradart_appwrite/messaging.dart`
+
+- `AppwriteAuthUserTarget`, `id`: `AppwriteMessagingSubscriber.targetId`.
+
+#### `terradart_appwrite/monitor.dart`
+
+- `AppwriteEscalation`, `id`: `AppwriteMonitor.escalationId`.
+
+#### `terradart_appwrite/storage.dart`
+
+- `AppwriteStorageFile`, `id`: `AppwriteStorageFileToken.fileId`.
+
+#### `terradart_appwrite/tablesdb.dart`
+
+- `AppwriteTablesdbColumn`, `key`: `AppwriteTablesdbIndex.columns`.
+
+#### `terradart_appwrite/vectorsdb.dart`
+
+- `AppwriteVectorsdb`, `id`: `AppwriteVectorsdbCollection.databaseId`,
+  `AppwriteVectorsdbDocument.databaseId`, `AppwriteVectorsdbIndex.databaseId`.
+- `AppwriteVectorsdbCollection`, `id`:
+  `AppwriteVectorsdbDocument.collectionId`,
+  `AppwriteVectorsdbIndex.collectionId`.
+
 ## 0.38.x → 0.39.0
 
 ### Cloudflare provider 5.30.0

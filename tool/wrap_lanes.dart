@@ -39,6 +39,8 @@ const referenceDebtLanes = {
   'google-beta': ['google-beta', 'google'],
   'aws': ['aws'],
   'azure': ['azure'],
+  'cloudflare': ['cloudflare'],
+  'appwrite': ['appwrite'],
 };
 
 enum ReferenceMode { check, typed }

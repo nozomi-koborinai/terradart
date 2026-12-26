@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../account/cloudflare_api_token.dart' show CloudflareApiToken;
 
 /// Sensitive field paths for `cloudflare_ai_search_token`.
 const Set<String> _cloudflareAiSearchTokenSensitive = <String>{'cf_api_key'};
@@ -17,7 +18,7 @@ final class CloudflareAiSearchToken extends Resource {
   CloudflareAiSearchToken(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    required TfArg<String> cfApiId,
+    required RefTo<CloudflareApiToken> cfApiId,
     required Sensitive<String> cfApiKey,
     TfArg<bool>? legacy,
     required TfArg<String> name,
@@ -29,7 +30,7 @@ final class CloudflareAiSearchToken extends Resource {
          terraformType: tfType,
          argMap: {
            'account_id': accountId.encodeAs('id'),
-           'cf_api_id': cfApiId,
+           'cf_api_id': cfApiId.encodeAs('id'),
            'cf_api_key': cfApiKey,
            'legacy': ?legacy,
            'name': name,

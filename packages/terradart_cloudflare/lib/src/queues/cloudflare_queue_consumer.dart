@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../queues/cloudflare_queue.dart' show CloudflareQueue;
 
 /// Sensitive field paths for `cloudflare_queue_consumer`.
 const Set<String> _cloudflareQueueConsumerSensitive = <String>{};
@@ -123,8 +124,8 @@ final class CloudflareQueueConsumer extends Resource {
   CloudflareQueueConsumer(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    TfArg<String>? deadLetterQueue,
-    required TfArg<String> queueId,
+    RefTo<CloudflareQueue>? deadLetterQueue,
+    required RefTo<CloudflareQueue> queueId,
     TfArg<String>? scriptName,
     required QueueConsumerType type,
     QueueConsumerSettings? settings,
@@ -136,8 +137,8 @@ final class CloudflareQueueConsumer extends Resource {
          terraformType: tfType,
          argMap: {
            'account_id': accountId.encodeAs('id'),
-           'dead_letter_queue': ?deadLetterQueue,
-           'queue_id': queueId,
+           'dead_letter_queue': ?deadLetterQueue?.encodeAs('queue_name'),
+           'queue_id': queueId.encodeAs('id'),
            'script_name': ?scriptName,
            'type': type,
            if (settings != null) 'settings': TfArg.literal(settings.encode()),

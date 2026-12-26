@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dns/cloudflare_dns_zone_transfers_peer.dart'
+    show CloudflareDnsZoneTransfersPeer;
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_dns_zone_transfers_outgoing`.
@@ -17,7 +19,7 @@ final class CloudflareDnsZoneTransfersOutgoing extends Resource {
   CloudflareDnsZoneTransfersOutgoing(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<List<String>> peers,
+    required TfArg<List<RefTo<CloudflareDnsZoneTransfersPeer>>> peers,
     required RefTo<CloudflareZone> zoneId,
     super.lifecycle,
     super.dependsOn,
@@ -27,7 +29,7 @@ final class CloudflareDnsZoneTransfersOutgoing extends Resource {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'peers': peers,
+           'peers': peers.encodeAs('id'),
            'zone_id': zoneId.encodeAs('id'),
          },
        );

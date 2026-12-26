@@ -4,6 +4,7 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../auth/appwrite_permission.dart' show AppwritePermission;
 import '../project/appwrite_project.dart' show AppwriteProject;
+import '../vectorsdb/appwrite_vectorsdb.dart' show AppwriteVectorsdb;
 
 /// Sensitive field paths for `appwrite_vectorsdb_collection`.
 const Set<String> _appwriteVectorsdbCollectionSensitive = <String>{};
@@ -16,7 +17,7 @@ const Set<String> _appwriteVectorsdbCollectionSensitive = <String>{};
 final class AppwriteVectorsdbCollection extends Resource {
   AppwriteVectorsdbCollection(
     super.localName, {
-    required TfArg<String> databaseId,
+    required RefTo<AppwriteVectorsdb> databaseId,
     required TfArg<num> dimension,
     TfArg<bool>? documentSecurity,
     TfArg<bool>? enabled,
@@ -30,7 +31,7 @@ final class AppwriteVectorsdbCollection extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'database_id': databaseId,
+           'database_id': databaseId.encodeAs('id'),
            'dimension': dimension,
            'document_security': ?documentSecurity,
            'enabled': ?enabled,

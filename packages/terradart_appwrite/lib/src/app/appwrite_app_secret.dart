@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../app/appwrite_app.dart' show AppwriteApp;
 import '../project/appwrite_project.dart' show AppwriteProject;
 
 /// Sensitive field paths for `appwrite_app_secret`.
@@ -15,7 +16,7 @@ const Set<String> _appwriteAppSecretSensitive = <String>{'secret'};
 final class AppwriteAppSecret extends Resource {
   AppwriteAppSecret(
     super.localName, {
-    required TfArg<String> appId,
+    required RefTo<AppwriteApp> appId,
     RefTo<AppwriteProject>? projectId,
     super.lifecycle,
     super.dependsOn,
@@ -23,7 +24,10 @@ final class AppwriteAppSecret extends Resource {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'app_id': appId, 'project_id': ?projectId?.encodeAs('id')},
+         argMap: {
+           'app_id': appId.encodeAs('id'),
+           'project_id': ?projectId?.encodeAs('id'),
+         },
        );
 
   static const String tfType = 'appwrite_app_secret';
