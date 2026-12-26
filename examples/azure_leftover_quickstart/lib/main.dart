@@ -3024,6 +3024,23 @@ final class AzureLeftoverStack extends Stack {
     );
 
     add(
+      AzurermDataProtectionBackupInstanceCosmosdbAccount(
+        'data_protection_backup_instance_cosmosdb_account',
+        cosmosdbAccountId: .literal(
+          '/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.DocumentDB/databaseAccounts/databaseAccountName',
+        ),
+        dataProtectionBackupPolicyCosmosdbAccountId: .literal(
+          '/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.DataProtection/backupVaults/backupVaultName/backupPolicies/backupPolicyName',
+        ),
+        dataProtectionBackupVaultId: .literal(
+          '/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.DataProtection/backupVaults/backupVaultName',
+        ),
+        location: .literal(location),
+        name: .literal(leftover),
+      ),
+    );
+
+    add(
       AzurermDataProtectionBackupInstanceDataLakeStorage(
         'data_protection_backup_instance_data_lake_storag',
         backupPolicyDataLakeStorageId: .literal(
@@ -8403,6 +8420,17 @@ final class AzureLeftoverStack extends Stack {
         name: .literal(leftover),
         resourceGroupName: .literal(resourceGroupName),
         sku: .basic,
+      ),
+    );
+
+    add(
+      AzurermSearchServiceDatasourceBlob(
+        'search_service_datasource_blob',
+        connectionStringWo: leftoverSecret,
+        connectionStringWoVersion: .literal(200),
+        containerName: .literal(leftover),
+        name: .literal(leftover),
+        searchServiceEndpoint: .literal('https://example.com/leftover'),
       ),
     );
 

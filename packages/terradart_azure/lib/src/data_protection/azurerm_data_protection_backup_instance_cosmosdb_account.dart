@@ -13,6 +13,11 @@ const Set<String> _azurermDataProtectionBackupInstanceCosmosdbAccountSensitive =
     <String>{};
 
 /// Factory wrapper for `azurerm_data_protection_backup_instance_cosmosdb_account`.
+///
+/// Backs up a Cosmos DB account with a Data Protection backup vault. The
+/// account must use continuous backup mode. Before this resource is created, the
+/// vault's system-assigned identity needs the `Reader` role on the resource group
+/// of the account and the `Cosmos DB Operator` role on the account.
 final class AzurermDataProtectionBackupInstanceCosmosdbAccount
     extends Resource {
   AzurermDataProtectionBackupInstanceCosmosdbAccount(
