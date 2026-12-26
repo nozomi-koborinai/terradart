@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../kms/aws_kms_custom_key_store.dart' show AwsKmsCustomKeyStore;
+
 /// Sensitive field paths for `aws_kms_key`.
 const Set<String> _awsKmsKeySensitive = <String>{};
 
@@ -111,7 +113,7 @@ final class AwsKmsKey extends Resource {
   AwsKmsKey(
     super.localName, {
     TfArg<bool>? bypassPolicyLockoutSafetyCheck,
-    TfArg<String>? customKeyStoreId,
+    RefTo<AwsKmsCustomKeyStore>? customKeyStoreId,
     KmsKeyCustomerMasterKeySpec? customerMasterKeySpec,
     TfArg<num>? deletionWindowInDays,
     TfArg<String>? description,
@@ -133,7 +135,7 @@ final class AwsKmsKey extends Resource {
          argMap: {
            'bypass_policy_lockout_safety_check':
                ?bypassPolicyLockoutSafetyCheck,
-           'custom_key_store_id': ?customKeyStoreId,
+           'custom_key_store_id': ?customKeyStoreId?.encodeAs('id'),
            'customer_master_key_spec': ?customerMasterKeySpec,
            'deletion_window_in_days': ?deletionWindowInDays,
            'description': ?description,

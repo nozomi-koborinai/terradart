@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../bedrockagent/aws_bedrockagent_agent_alias.dart'
+    show AwsBedrockagentAgentAlias;
+import '../bedrockagent/aws_bedrockagent_knowledge_base.dart'
+    show AwsBedrockagentKnowledgeBase;
 import '../bedrockagent/aws_bedrockagent_prompt.dart'
     show AwsBedrockagentPrompt;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
@@ -591,11 +595,11 @@ final class BedrockagentFlowNodeConfigurationStorage
 final class BedrockagentFlowAgent {
   const BedrockagentFlowAgent({required this.agentAliasArn});
 
-  final TfArg<String> agentAliasArn;
+  final RefTo<AwsBedrockagentAgentAlias> agentAliasArn;
 
   @internal
   Map<String, Object?> encode() => {
-    'agent_alias_arn': agentAliasArn.toTfJson(),
+    'agent_alias_arn': agentAliasArn.encodeAs('agent_alias_arn').toTfJson(),
   };
 }
 
@@ -709,7 +713,7 @@ final class BedrockagentFlowKnowledgeBase {
     this.inferenceConfiguration,
   });
 
-  final TfArg<String> knowledgeBaseId;
+  final RefTo<AwsBedrockagentKnowledgeBase> knowledgeBaseId;
 
   final TfArg<String> modelId;
 
@@ -721,7 +725,7 @@ final class BedrockagentFlowKnowledgeBase {
 
   @internal
   Map<String, Object?> encode() => {
-    'knowledge_base_id': knowledgeBaseId.toTfJson(),
+    'knowledge_base_id': knowledgeBaseId.encodeAs('id').toTfJson(),
     'model_id': modelId.toTfJson(),
     'number_of_results': ?numberOfResults?.toTfJson(),
     if (guardrailConfiguration != null)

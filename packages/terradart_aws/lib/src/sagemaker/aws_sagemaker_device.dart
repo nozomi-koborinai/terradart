@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iot/aws_iot_thing.dart' show AwsIotThing;
 import '../sagemaker/aws_sagemaker_device_fleet.dart'
     show AwsSagemakerDeviceFleet;
 
@@ -23,13 +24,13 @@ final class SagemakerDevice {
 
   final TfArg<String> deviceName;
 
-  final TfArg<String>? iotThingName;
+  final RefTo<AwsIotThing>? iotThingName;
 
   @internal
   Map<String, Object?> encode() => {
     'description': ?description?.toTfJson(),
     'device_name': deviceName.toTfJson(),
-    'iot_thing_name': ?iotThingName?.toTfJson(),
+    'iot_thing_name': ?iotThingName?.encodeAs('name').toTfJson(),
   };
 }
 

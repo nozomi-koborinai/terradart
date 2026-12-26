@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../acm/aws_acm_certificate.dart' show AwsAcmCertificate;
+import '../appmesh/aws_appmesh_mesh.dart' show AwsAppmeshMesh;
 
 /// Sensitive field paths for `aws_appmesh_virtual_gateway`.
 const Set<String> _awsAppmeshVirtualGatewaySensitive = <String>{};
@@ -692,7 +693,7 @@ final class AppmeshVirtualGatewayJson {
 final class AwsAppmeshVirtualGateway extends Resource {
   AwsAppmeshVirtualGateway(
     super.localName, {
-    required TfArg<String> meshName,
+    required RefTo<AwsAppmeshMesh> meshName,
     TfArg<String>? meshOwner,
     required TfArg<String> name,
     TfArg<String>? region,
@@ -705,7 +706,7 @@ final class AwsAppmeshVirtualGateway extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'mesh_name': meshName,
+           'mesh_name': meshName.encodeAs('name'),
            'mesh_owner': ?meshOwner,
            'name': name,
            'region': ?region,

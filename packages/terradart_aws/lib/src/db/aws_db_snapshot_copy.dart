@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../db/aws_db_option_group.dart' show AwsDbOptionGroup;
 import '../db/aws_db_snapshot.dart' show AwsDbSnapshot;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
@@ -15,7 +16,7 @@ final class AwsDbSnapshotCopy extends Resource {
     TfArg<bool>? copyTags,
     TfArg<String>? destinationRegion,
     RefTo<AwsKmsKey>? kmsKeyId,
-    TfArg<String>? optionGroupName,
+    RefTo<AwsDbOptionGroup>? optionGroupName,
     TfArg<String>? presignedUrl,
     TfArg<String>? region,
     TfArg<List<String>>? sharedAccounts,
@@ -33,7 +34,7 @@ final class AwsDbSnapshotCopy extends Resource {
            'copy_tags': ?copyTags,
            'destination_region': ?destinationRegion,
            'kms_key_id': ?kmsKeyId?.encodeAs('arn'),
-           'option_group_name': ?optionGroupName,
+           'option_group_name': ?optionGroupName?.encodeAs('name'),
            'presigned_url': ?presignedUrl,
            'region': ?region,
            'shared_accounts': ?sharedAccounts,

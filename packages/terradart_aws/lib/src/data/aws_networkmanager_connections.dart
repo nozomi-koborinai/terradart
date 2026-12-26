@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../networkmanager/aws_networkmanager_device.dart'
+    show AwsNetworkmanagerDevice;
 import '../networkmanager/aws_networkmanager_global_network.dart'
     show AwsNetworkmanagerGlobalNetwork;
 
@@ -12,7 +14,7 @@ const Set<String> _awsNetworkmanagerConnectionsSensitive = <String>{};
 final class DataAwsNetworkmanagerConnections extends Data {
   DataAwsNetworkmanagerConnections(
     super.localName, {
-    TfArg<String>? deviceId,
+    RefTo<AwsNetworkmanagerDevice>? deviceId,
     required RefTo<AwsNetworkmanagerGlobalNetwork> globalNetworkId,
     TfArg<Map<String, String>>? tags,
     super.dependsOn,
@@ -21,7 +23,7 @@ final class DataAwsNetworkmanagerConnections extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'device_id': ?deviceId,
+           'device_id': ?deviceId?.encodeAs('id'),
            'global_network_id': globalNetworkId.encodeAs('id'),
            'tags': ?tags,
          },

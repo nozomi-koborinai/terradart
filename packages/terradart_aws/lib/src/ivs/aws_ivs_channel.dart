@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ivs/aws_ivs_recording_configuration.dart'
+    show AwsIvsRecordingConfiguration;
+
 /// Sensitive field paths for `aws_ivs_channel`.
 const Set<String> _awsIvsChannelSensitive = <String>{};
 
@@ -47,7 +50,7 @@ final class AwsIvsChannel extends Resource {
     TfArg<bool>? authorized,
     IvsChannelLatencyMode? latencyMode,
     TfArg<String>? name,
-    TfArg<String>? recordingConfigurationArn,
+    RefTo<AwsIvsRecordingConfiguration>? recordingConfigurationArn,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     IvsChannelType? type,
@@ -61,7 +64,9 @@ final class AwsIvsChannel extends Resource {
            'authorized': ?authorized,
            'latency_mode': ?latencyMode,
            'name': ?name,
-           'recording_configuration_arn': ?recordingConfigurationArn,
+           'recording_configuration_arn': ?recordingConfigurationArn?.encodeAs(
+             'arn',
+           ),
            'region': ?region,
            'tags': ?tags,
            'type': ?type,

@@ -1465,7 +1465,7 @@ final class Lexv2modelsIntentKendraConfiguration {
     this.queryFilterStringEnabled,
   });
 
-  final TfArg<String> kendraIndex;
+  final RefTo<AwsKendraIndex> kendraIndex;
 
   final TfArg<String>? queryFilterString;
 
@@ -1473,7 +1473,7 @@ final class Lexv2modelsIntentKendraConfiguration {
 
   @internal
   Map<String, Object?> encode() => {
-    'kendra_index': kendraIndex.toTfJson(),
+    'kendra_index': kendraIndex.encodeAs('arn').toTfJson(),
     'query_filter_string': ?queryFilterString?.toTfJson(),
     'query_filter_string_enabled': ?queryFilterStringEnabled?.toTfJson(),
   };

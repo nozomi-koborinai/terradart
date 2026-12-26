@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../redshift/aws_redshift_cluster.dart' show AwsRedshiftCluster;
+import '../redshift/aws_redshift_snapshot_copy_grant.dart'
+    show AwsRedshiftSnapshotCopyGrant;
 
 /// Sensitive field paths for `aws_redshift_snapshot_copy`.
 const Set<String> _awsRedshiftSnapshotCopySensitive = <String>{};
@@ -16,7 +18,7 @@ final class AwsRedshiftSnapshotCopy extends Resource {
     TfArg<num>? manualSnapshotRetentionPeriod,
     TfArg<String>? region,
     TfArg<num>? retentionPeriod,
-    TfArg<String>? snapshotCopyGrantName,
+    RefTo<AwsRedshiftSnapshotCopyGrant>? snapshotCopyGrantName,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -29,7 +31,9 @@ final class AwsRedshiftSnapshotCopy extends Resource {
            'manual_snapshot_retention_period': ?manualSnapshotRetentionPeriod,
            'region': ?region,
            'retention_period': ?retentionPeriod,
-           'snapshot_copy_grant_name': ?snapshotCopyGrantName,
+           'snapshot_copy_grant_name': ?snapshotCopyGrantName?.encodeAs(
+             'snapshot_copy_grant_name',
+           ),
          },
        );
 

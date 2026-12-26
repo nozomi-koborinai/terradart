@@ -6,8 +6,13 @@ import 'package:terradart_core/terradart_core.dart';
 import '../acm/aws_acm_certificate.dart' show AwsAcmCertificate;
 import '../acmpca/aws_acmpca_certificate_authority.dart'
     show AwsAcmpcaCertificateAuthority;
+import '../appmesh/aws_appmesh_mesh.dart' show AwsAppmeshMesh;
+import '../appmesh/aws_appmesh_virtual_service.dart'
+    show AwsAppmeshVirtualService;
 import '../service_discovery/aws_service_discovery_http_namespace.dart'
     show AwsServiceDiscoveryHttpNamespace;
+import '../service_discovery/aws_service_discovery_service.dart'
+    show AwsServiceDiscoveryService;
 
 /// Sensitive field paths for `aws_appmesh_virtual_node`.
 const Set<String> _awsAppmeshVirtualNodeSensitive = <String>{};
@@ -65,13 +70,13 @@ final class AppmeshVirtualNodeVirtualService {
     this.clientPolicy,
   });
 
-  final TfArg<String> virtualServiceName;
+  final RefTo<AwsAppmeshVirtualService> virtualServiceName;
 
   final AppmeshVirtualNodeClientPolicy? clientPolicy;
 
   @internal
   Map<String, Object?> encode() => {
-    'virtual_service_name': virtualServiceName.toTfJson(),
+    'virtual_service_name': virtualServiceName.encodeAs('name').toTfJson(),
     'client_policy': ?clientPolicy?.encode(),
   };
 }
@@ -951,13 +956,13 @@ final class AppmeshVirtualNodeAwsCloudMap {
 
   final RefTo<AwsServiceDiscoveryHttpNamespace> namespaceName;
 
-  final TfArg<String> serviceName;
+  final RefTo<AwsServiceDiscoveryService> serviceName;
 
   @internal
   Map<String, Object?> encode() => {
     'attributes': ?attributes?.toTfJson(),
     'namespace_name': namespaceName.encodeAs('name').toTfJson(),
-    'service_name': serviceName.toTfJson(),
+    'service_name': serviceName.encodeAs('name').toTfJson(),
   };
 }
 
@@ -1041,7 +1046,7 @@ extension type const AppmeshVirtualNodeResponseType._(TfArg<String> _)
 final class AwsAppmeshVirtualNode extends Resource {
   AwsAppmeshVirtualNode(
     super.localName, {
-    required TfArg<String> meshName,
+    required RefTo<AwsAppmeshMesh> meshName,
     TfArg<String>? meshOwner,
     required TfArg<String> name,
     TfArg<String>? region,
@@ -1054,7 +1059,7 @@ final class AwsAppmeshVirtualNode extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'mesh_name': meshName,
+           'mesh_name': meshName.encodeAs('name'),
            'mesh_owner': ?meshOwner,
            'name': name,
            'region': ?region,
