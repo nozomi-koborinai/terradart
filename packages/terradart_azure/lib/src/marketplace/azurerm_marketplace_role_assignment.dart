@@ -48,7 +48,7 @@ sealed class MarketplaceRoleAssignmentRoleDefinition {
 
   /// Sets `role_definition_name`.
   const factory MarketplaceRoleAssignmentRoleDefinition.roleDefinitionName(
-    TfArg<String> roleDefinitionName,
+    RefTo<AzurermRoleDefinition> roleDefinitionName,
   ) = MarketplaceRoleAssignmentRoleDefinitionName;
 
   /// The Terraform argument this choice sets.
@@ -93,7 +93,7 @@ final class MarketplaceRoleAssignmentRoleDefinitionName
     extends MarketplaceRoleAssignmentRoleDefinition {
   const MarketplaceRoleAssignmentRoleDefinitionName(this.roleDefinitionName);
 
-  final TfArg<String> roleDefinitionName;
+  final RefTo<AzurermRoleDefinition> roleDefinitionName;
 
   @internal
   @override
@@ -102,13 +102,13 @@ final class MarketplaceRoleAssignmentRoleDefinitionName
   @internal
   @override
   Map<String, Object?> encode() => {
-    'role_definition_name': roleDefinitionName.toTfJson(),
+    'role_definition_name': roleDefinitionName.encodeAs('name').toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'role_definition_name': roleDefinitionName,
+    'role_definition_name': roleDefinitionName.encodeAs('name'),
   };
 }
 

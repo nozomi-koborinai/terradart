@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../management/azurerm_management_group.dart'
+    show AzurermManagementGroup;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_network_manager`.
@@ -38,13 +40,13 @@ extension type const NetworkManagerScopeAccesses._(TfArg<String> _)
 final class NetworkManagerScope {
   const NetworkManagerScope({this.managementGroupIds, this.subscriptionIds});
 
-  final TfArg<List<String>>? managementGroupIds;
+  final TfArg<List<RefTo<AzurermManagementGroup>>>? managementGroupIds;
 
   final TfArg<List<String>>? subscriptionIds;
 
   @internal
   Map<String, Object?> encode() => {
-    'management_group_ids': ?managementGroupIds?.toTfJson(),
+    'management_group_ids': ?managementGroupIds?.encodeAs('id').toTfJson(),
     'subscription_ids': ?subscriptionIds?.toTfJson(),
   };
 }

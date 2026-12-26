@@ -150,7 +150,7 @@ final class ApiManagementApiOperationQueryParameter {
 
   final TfArg<bool> required;
 
-  final TfArg<String>? schemaId;
+  final RefTo<AzurermApiManagementApiSchema>? schemaId;
 
   final TfArg<String> type;
 
@@ -166,7 +166,7 @@ final class ApiManagementApiOperationQueryParameter {
     'description': ?description?.toTfJson(),
     'name': name.toTfJson(),
     'required': required.toTfJson(),
-    'schema_id': ?schemaId?.toTfJson(),
+    'schema_id': ?schemaId?.encodeAs('schema_id').toTfJson(),
     'type': type.toTfJson(),
     'type_name': ?typeName?.toTfJson(),
     'values': ?values?.toTfJson(),
@@ -189,7 +189,7 @@ final class ApiManagementApiOperationRepresentation {
 
   final TfArg<String> contentType;
 
-  final TfArg<String>? schemaId;
+  final RefTo<AzurermApiManagementApiSchema>? schemaId;
 
   final TfArg<String>? typeName;
 
@@ -200,7 +200,7 @@ final class ApiManagementApiOperationRepresentation {
   @internal
   Map<String, Object?> encode() => {
     'content_type': contentType.toTfJson(),
-    'schema_id': ?schemaId?.toTfJson(),
+    'schema_id': ?schemaId?.encodeAs('schema_id').toTfJson(),
     'type_name': ?typeName?.toTfJson(),
     if (example != null) 'example': [for (final e in example!) e.encode()],
     if (formParameter != null)
@@ -233,7 +233,7 @@ final class ApiManagementApiOperationFormParameter {
 
   final TfArg<bool> required;
 
-  final TfArg<String>? schemaId;
+  final RefTo<AzurermApiManagementApiSchema>? schemaId;
 
   final TfArg<String> type;
 
@@ -249,7 +249,7 @@ final class ApiManagementApiOperationFormParameter {
     'description': ?description?.toTfJson(),
     'name': name.toTfJson(),
     'required': required.toTfJson(),
-    'schema_id': ?schemaId?.toTfJson(),
+    'schema_id': ?schemaId?.encodeAs('schema_id').toTfJson(),
     'type': type.toTfJson(),
     'type_name': ?typeName?.toTfJson(),
     'values': ?values?.toTfJson(),
@@ -310,7 +310,7 @@ final class ApiManagementApiOperationTemplateParameter {
 
   final TfArg<bool> required;
 
-  final TfArg<String>? schemaId;
+  final RefTo<AzurermApiManagementApiSchema>? schemaId;
 
   final TfArg<String> type;
 
@@ -326,7 +326,7 @@ final class ApiManagementApiOperationTemplateParameter {
     'description': ?description?.toTfJson(),
     'name': name.toTfJson(),
     'required': required.toTfJson(),
-    'schema_id': ?schemaId?.toTfJson(),
+    'schema_id': ?schemaId?.encodeAs('schema_id').toTfJson(),
     'type': type.toTfJson(),
     'type_name': ?typeName?.toTfJson(),
     'values': ?values?.toTfJson(),

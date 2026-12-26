@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/azurerm_capacity_reservation_group.dart'
+    show AzurermCapacityReservationGroup;
 import '../compute/azurerm_dedicated_host_group.dart'
     show AzurermDedicatedHostGroup;
 import '../compute/azurerm_disk_encryption_set.dart'
@@ -200,7 +202,7 @@ sealed class LinuxVirtualMachineScaleSetGroupId {
 
   /// Sets `capacity_reservation_group_id`.
   const factory LinuxVirtualMachineScaleSetGroupId.capacityReservationGroupId(
-    TfArg<String> capacityReservationGroupId,
+    RefTo<AzurermCapacityReservationGroup> capacityReservationGroupId,
   ) = LinuxVirtualMachineScaleSetCapacityReservationGroupId;
 
   /// Sets `proximity_placement_group_id`.
@@ -228,7 +230,7 @@ final class LinuxVirtualMachineScaleSetCapacityReservationGroupId
     this.capacityReservationGroupId,
   );
 
-  final TfArg<String> capacityReservationGroupId;
+  final RefTo<AzurermCapacityReservationGroup> capacityReservationGroupId;
 
   @internal
   @override
@@ -237,13 +239,15 @@ final class LinuxVirtualMachineScaleSetCapacityReservationGroupId
   @internal
   @override
   Map<String, Object?> encode() => {
-    'capacity_reservation_group_id': capacityReservationGroupId.toTfJson(),
+    'capacity_reservation_group_id': capacityReservationGroupId
+        .encodeAs('id')
+        .toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'capacity_reservation_group_id': capacityReservationGroupId,
+    'capacity_reservation_group_id': capacityReservationGroupId.encodeAs('id'),
   };
 }
 

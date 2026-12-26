@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../management/azurerm_management_group.dart'
+    show AzurermManagementGroup;
 import '../policy/azurerm_policy_set_definition.dart';
 
 /// Sensitive field paths for `azurerm_policy_set_definition`.
@@ -85,7 +87,7 @@ final class DataAzurermPolicySetDefinition extends Data {
   DataAzurermPolicySetDefinition(
     super.localName, {
     required DataPolicySetDefinitionIdentifier identifier,
-    TfArg<String>? managementGroupName,
+    RefTo<AzurermManagementGroup>? managementGroupName,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -93,7 +95,7 @@ final class DataAzurermPolicySetDefinition extends Data {
          terraformType: tfType,
          argMap: {
            ...identifier.argMap,
-           'management_group_name': ?managementGroupName,
+           'management_group_name': ?managementGroupName?.encodeAs('name'),
          },
        );
 

@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/azurerm_availability_set.dart' show AzurermAvailabilitySet;
 import '../compute/azurerm_managed_disk.dart' show AzurermManagedDisk;
 import '../compute/azurerm_proximity_placement_group.dart'
     show AzurermProximityPlacementGroup;
@@ -53,7 +54,7 @@ sealed class VirtualMachinePlacement {
 
   /// Sets `availability_set_id`.
   const factory VirtualMachinePlacement.availabilitySetId(
-    TfArg<String> availabilitySetId,
+    RefTo<AzurermAvailabilitySet> availabilitySetId,
   ) = VirtualMachinePlacementAvailabilitySetId;
 
   /// Sets `zones`.
@@ -78,7 +79,7 @@ final class VirtualMachinePlacementAvailabilitySetId
     extends VirtualMachinePlacement {
   const VirtualMachinePlacementAvailabilitySetId(this.availabilitySetId);
 
-  final TfArg<String> availabilitySetId;
+  final RefTo<AzurermAvailabilitySet> availabilitySetId;
 
   @internal
   @override
@@ -87,13 +88,13 @@ final class VirtualMachinePlacementAvailabilitySetId
   @internal
   @override
   Map<String, Object?> encode() => {
-    'availability_set_id': availabilitySetId.toTfJson(),
+    'availability_set_id': availabilitySetId.encodeAs('id').toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'availability_set_id': availabilitySetId,
+    'availability_set_id': availabilitySetId.encodeAs('id'),
   };
 }
 
@@ -664,7 +665,7 @@ final class VirtualMachineStorageOsDisk {
 
   final TfArg<String>? imageUri;
 
-  final TfArg<String>? managedDiskId;
+  final RefTo<AzurermManagedDisk>? managedDiskId;
 
   final VirtualMachineStorageOsDiskManagedDiskType? managedDiskType;
 
@@ -682,7 +683,7 @@ final class VirtualMachineStorageOsDisk {
     'create_option': createOption.toTfJson(),
     'disk_size_gb': ?diskSizeGb?.toTfJson(),
     'image_uri': ?imageUri?.toTfJson(),
-    'managed_disk_id': ?managedDiskId?.toTfJson(),
+    'managed_disk_id': ?managedDiskId?.encodeAs('id').toTfJson(),
     'managed_disk_type': ?managedDiskType?.toTfJson(),
     'name': name.toTfJson(),
     'os_type': ?osType?.toTfJson(),
