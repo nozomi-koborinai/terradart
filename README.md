@@ -1,7 +1,7 @@
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="branding/png/logo-horizontal-dark-1024.png">
-    <img src="branding/png/logo-horizontal-1024.png" alt="Terradart — Type-safe IaC for full-stack Dart" width="480">
+    <img src="branding/png/logo-horizontal-1024.png" alt="Terradart — Cloud infrastructure in typed Dart" width="480">
   </picture>
 
 [![CI](https://github.com/nozomi-koborinai/terradart/actions/workflows/ci.yml/badge.svg)](https://github.com/nozomi-koborinai/terradart/actions/workflows/ci.yml)
@@ -14,9 +14,9 @@
 
 </div>
 
-**Type-safe IaC for full-stack Dart.** Define your cloud infrastructure in Dart and use its outputs in your Flutter app as typed code.
+**Cloud infrastructure in typed Dart (Infrastructure as Code).** Define your cloud resources in Dart, provision them with OpenTofu or Terraform, and read their outputs in your Flutter app as typed code.
 
-Write stacks for Google Cloud, AWS, Azure, Cloudflare, Appwrite, and Supabase in one Dart codebase with compiler-checked resource references, enums, and sealed choices. Terradart synthesizes standard Terraform JSON and runs `plan` and `apply` with the `tofu` or `terraform` on your `PATH`, or downloads a pinned OpenTofu automatically.
+Write stacks for Google Cloud, AWS, Azure, Cloudflare, Appwrite, and Supabase in one Dart codebase with compiler-checked resource references, enums, and sealed choices. Terradart synthesizes standard Terraform JSON and runs `plan` and `apply` with the `tofu` or `terraform` on your `PATH`, or downloads a pinned OpenTofu automatically (Appwrite requires Terraform on your `PATH`).
 
 ```dart
 // lib/app_stack.dart
@@ -44,7 +44,7 @@ final class AppStack extends Stack {
 }
 ```
 
-Run `terradart apply`, build Flutter with `--dart-define-from-file=.terradart/dart_defines.json`, and read the output as typed Dart:
+When provisioned, Terradart writes the outputs to `.terradart/dart_defines.json` for `--dart-define-from-file` and generates the typed Dart reader your Flutter app imports:
 
 ```dart
 // lib/api_client.dart
@@ -63,7 +63,7 @@ flowchart LR
   S -.->|generated reader| A
 ```
 
-**Get started:** `dart install terradart_cli && terradart init` — jump to [Quickstart](#quickstart), [Start from a Flutter app](https://terradart.dev/docs/start/flutter-app/), or [terradart.dev/docs](https://terradart.dev/docs/).
+**Get started:** Install the CLI and scaffold a project with `dart install terradart_cli && terradart init`, or jump to [Quickstart](#quickstart), [Start from a Flutter app](https://terradart.dev/docs/start/flutter-app/), or [terradart.dev/docs](https://terradart.dev/docs/).
 
 > **Alpha (0.39.x):** Pre-1.0 — breaking changes land only on minor bumps; pin `^0.39.0` and check [`MIGRATING.md`](MIGRATING.md) ([status](https://terradart.dev/docs/status/)).
 
@@ -71,7 +71,7 @@ flowchart LR
 
 ## Quickstart
 
-Install the CLI and scaffold a project (inside a Flutter app, `terradart init` wires `infra/` to the app automatically):
+Install the `terradart` CLI, scaffold a project (inside a Flutter app, `terradart init` wires `infra/` to the app automatically), and apply the `dev` environment:
 
 ```bash
 dart install terradart_cli
@@ -79,19 +79,10 @@ terradart init
 cd infra && terradart apply --env dev
 ```
 
-`dart install` puts `terradart` in `$DART_DATA_HOME/install/bin`, which must be on your `PATH` ([Install](https://terradart.dev/docs/cli/#install) covers macOS, Linux, Windows, and `dart uninstall terradart_cli`).
+`dart install` puts `terradart` in `$DART_DATA_HOME/install/bin`, which must be on your `PATH` ([Install](https://terradart.dev/docs/cli/#install) covers macOS, Linux, Windows, and `dart uninstall terradart_cli`). To wire a Dart package by hand instead, see [Getting started — Build a Stack by hand](https://terradart.dev/docs/getting-started/#build-a-stack-by-hand).
 
-Or add `AppStack` above to a Dart package by hand:
-
-```yaml
-# pubspec.yaml
-name: my_app
-environment:
-  sdk: ^3.12.0
-dependencies:
-  terradart_core: ^0.39.0
-  terradart_google: ^0.39.0  # or terradart_aws / terradart_azure / terradart_cloudflare / terradart_appwrite / terradart_supabase
-```
+<details>
+<summary>Entry point for <code>AppStack</code> above (<code>bin/infra.dart</code>)</summary>
 
 ```dart
 // bin/infra.dart
@@ -102,18 +93,14 @@ Future<void> main(List<String> args) =>
     runStack(args, () => AppStack(projectId: 'my-project'));
 ```
 
-```bash
-dart pub get
-terradart apply
-flutter run --dart-define-from-file=.terradart/dart_defines.json
-```
+</details>
 
-`terradart apply` runs `bin/infra.dart` (writing `tf-out/main.tf.json` and `lib/generated/app_stack.app.dart`), runs `init` and `apply` in `tf-out/` with the `tofu` or `terraform` on your `PATH` (or a checksum-verified OpenTofu it downloads automatically), and writes `.terradart/dart_defines.json`. `terradart plan`, `destroy`, and `outputs` work the same way; for multiple environments, pass a Dart enum to `runEnvironments` (`terradart apply --env prod`). See [The terradart command](https://terradart.dev/docs/cli/), [Environments](https://terradart.dev/docs/environments/), and [Outputs in client apps](https://terradart.dev/docs/client-outputs/).
+`terradart apply` synthesizes `bin/infra.dart` into `tf-out/main.tf.json` and the generated app reader, runs `init` and `apply` with the `tofu` or `terraform` on your `PATH` (or downloads a checksum-verified OpenTofu automatically; Appwrite requires Terraform on your `PATH`), and writes `.terradart/dart_defines.<env>.json` for `flutter run --dart-define-from-file=...`. `terradart plan`, `destroy`, and `outputs` work the same way. See [The terradart command](https://terradart.dev/docs/cli/), [Environments](https://terradart.dev/docs/environments/), and [Outputs in client apps](https://terradart.dev/docs/client-outputs/).
 
 What the compiler checks for you:
 
-- **Typed references.** Inputs that name another resource take its `ref` and emit the right attribute; passing the wrong resource type does not compile. Every attribute also has a getter (`api.uri`) that is itself a `TfArg`.
-- **Enums and sealed choices.** Fixed value sets are enums (`.all`) and mutually exclusive blocks are sealed types (`.pushConfig(...)`, see [Full example](#full-example)), using Dart 3.10 dot shorthands so typos and conflicting options fail at compile time.
+- **Typed references.** Inputs mapped to a target resource take its `ref` and emit the right attribute; passing the wrong resource type does not compile. Every attribute also has a getter (`api.uri`) that is itself a `TfArg`.
+- **Enums and sealed choices.** Fixed value sets are enums (`.all`) and mutually exclusive blocks are sealed types (`.pushConfig(...)`, see [Full example](#full-example)), using Dart dot shorthands so typos and conflicting options fail at compile time.
 - **One source of truth.** Rename an output or constant in the Stack and the generated reader updates on the next synth, so missing fields fail `dart analyze`. Clients read `const AppStackOutputs.fromDartDefine()` via `--dart-define-from-file`, and servers receive the same variables via `outputEnvironment()`.
 - **Plain Dart, standard Terraform JSON.** Loops, conditionals, enums, and classes work as usual, and `tf-out/` runs in any OpenTofu or Terraform pipeline.
 
@@ -254,6 +241,9 @@ Future<void> main(List<String> args) =>
 
 ### Writing arguments
 
+<details>
+<summary>Quick reference table and annotated example</summary>
+
 <!-- argument-rules:start -->
 Pick the form by where the value comes from. The argument's type tells you which forms it takes, and a dot shorthand (`.literal`, `.new`, `.providedAl2023`) names the constructor of that type.
 
@@ -333,6 +323,8 @@ add(
 );
 ```
 <!-- argument-rules:end -->
+
+</details>
 
 More on each row: [Writing arguments](https://terradart.dev/docs/arguments/).
 
