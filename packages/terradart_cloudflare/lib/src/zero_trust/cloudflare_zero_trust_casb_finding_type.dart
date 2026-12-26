@@ -129,7 +129,7 @@ final class CloudflareZeroTrustCasbFindingType extends Resource {
     required ZeroTrustCasbFindingTypeSeverity severity,
     required TfArg<String> expression,
     required TfArg<bool> appliesToAllIntegrations,
-    List<RefTo<CloudflareZeroTrustCasbIntegration>>? integrationIds,
+    TfArg<List<RefTo<CloudflareZeroTrustCasbIntegration>>>? integrationIds,
     super.lifecycle,
     super.dependsOn,
     super.provider,

@@ -27,8 +27,6 @@ extension type const ZeroTrustCasbIntegrationUseCases._(TfArg<String> _)
   ZeroTrustCasbIntegrationUseCases.expression(String template)
     : this._(TfArg.expression(template));
   const ZeroTrustCasbIntegrationUseCases.arg(TfArg<String> arg) : this._(arg);
-  ZeroTrustCasbIntegrationUseCases.allOf(TfArg<List<String>> whole)
-    : this._(TfArgAll(whole));
 
   static const casb = ZeroTrustCasbIntegrationUseCases._(TfArgLiteral('casb'));
   static const ces = ZeroTrustCasbIntegrationUseCases._(TfArgLiteral('ces'));
@@ -660,7 +658,7 @@ final class CloudflareZeroTrustCasbIntegration extends Resource {
     required TfArg<String> name,
     required ZeroTrustCasbIntegrationVendor vendor,
     required TfArg<bool> paused,
-    List<ZeroTrustCasbIntegrationUseCases>? useCases,
+    EnumList<ZeroTrustCasbIntegrationUseCases>? useCases,
     TfArg<List<String>>? permissions,
     TfArg<List<String>>? dlpProfiles,
     super.lifecycle,
@@ -674,7 +672,7 @@ final class CloudflareZeroTrustCasbIntegration extends Resource {
            'name': name,
            ...vendor.argMap,
            'paused': paused,
-           'use_cases': ?useCases?.encode(),
+           'use_cases': ?useCases,
            'permissions': ?permissions,
            'dlp_profiles': ?dlpProfiles,
          },
