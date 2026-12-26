@@ -21,28 +21,24 @@ final class DataexchangeRevisionAssetsAsset {
     this.importAssetsFromSignedUrl,
   });
 
-  final List<DataexchangeRevisionAssetsCreateS3DataAccessFromS3Bucket>?
+  final DataexchangeRevisionAssetsCreateS3DataAccessFromS3Bucket?
   createS3DataAccessFromS3Bucket;
 
-  final List<DataexchangeRevisionAssetsImportAssetsFromS3>? importAssetsFromS3;
+  final DataexchangeRevisionAssetsImportAssetsFromS3? importAssetsFromS3;
 
-  final List<DataexchangeRevisionAssetsImportAssetsFromSignedUrl>?
+  final DataexchangeRevisionAssetsImportAssetsFromSignedUrl?
   importAssetsFromSignedUrl;
 
   @internal
   Map<String, Object?> encode() => {
     if (createS3DataAccessFromS3Bucket != null)
       'create_s3_data_access_from_s3_bucket': [
-        for (final e in createS3DataAccessFromS3Bucket!) e.encode(),
+        createS3DataAccessFromS3Bucket!.encode(),
       ],
     if (importAssetsFromS3 != null)
-      'import_assets_from_s3': [
-        for (final e in importAssetsFromS3!) e.encode(),
-      ],
+      'import_assets_from_s3': [importAssetsFromS3!.encode()],
     if (importAssetsFromSignedUrl != null)
-      'import_assets_from_signed_url': [
-        for (final e in importAssetsFromSignedUrl!) e.encode(),
-      ],
+      'import_assets_from_signed_url': [importAssetsFromSignedUrl!.encode()],
   };
 }
 
@@ -54,15 +50,12 @@ final class DataexchangeRevisionAssetsCreateS3DataAccessFromS3Bucket {
     this.assetSource,
   });
 
-  final List<
-    DataexchangeRevisionAssetsCreateS3DataAccessFromS3BucketAssetSource
-  >?
+  final DataexchangeRevisionAssetsCreateS3DataAccessFromS3BucketAssetSource?
   assetSource;
 
   @internal
   Map<String, Object?> encode() => {
-    if (assetSource != null)
-      'asset_source': [for (final e in assetSource!) e.encode()],
+    if (assetSource != null) 'asset_source': [assetSource!.encode()],
   };
 }
 
@@ -115,13 +108,11 @@ final class DataexchangeRevisionAssetsKmsKeysToGrant {
 final class DataexchangeRevisionAssetsImportAssetsFromS3 {
   const DataexchangeRevisionAssetsImportAssetsFromS3({this.assetSource});
 
-  final List<DataexchangeRevisionAssetsImportAssetsFromS3AssetSource>?
-  assetSource;
+  final DataexchangeRevisionAssetsImportAssetsFromS3AssetSource? assetSource;
 
   @internal
   Map<String, Object?> encode() => {
-    if (assetSource != null)
-      'asset_source': [for (final e in assetSource!) e.encode()],
+    if (assetSource != null) 'asset_source': [assetSource!.encode()],
   };
 }
 

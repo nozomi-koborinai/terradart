@@ -24,7 +24,7 @@ final class AwsVerifiedpermissionsSchema extends Resource {
     super.localName, {
     required TfArg<String> policyStoreId,
     TfArg<String>? region,
-    List<VerifiedpermissionsSchemaDefinition>? definition,
+    required VerifiedpermissionsSchemaDefinition definition,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -34,10 +34,7 @@ final class AwsVerifiedpermissionsSchema extends Resource {
          argMap: {
            'policy_store_id': policyStoreId,
            'region': ?region,
-           if (definition != null)
-             'definition': TfArg.literal([
-               for (final e in definition) e.encode(),
-             ]),
+           'definition': TfArg.literal([definition.encode()]),
          },
        );
 

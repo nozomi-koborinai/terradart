@@ -86,20 +86,20 @@ final class ResiliencehubResiliencyPolicy {
     this.software,
   });
 
-  final List<ResiliencehubResiliencyPolicyAz>? az;
+  final ResiliencehubResiliencyPolicyAz? az;
 
-  final List<ResiliencehubResiliencyPolicyHardware>? hardware;
+  final ResiliencehubResiliencyPolicyHardware? hardware;
 
-  final List<ResiliencehubResiliencyPolicyRegional>? region;
+  final ResiliencehubResiliencyPolicyRegional? region;
 
-  final List<ResiliencehubResiliencyPolicySoftware>? software;
+  final ResiliencehubResiliencyPolicySoftware? software;
 
   @internal
   Map<String, Object?> encode() => {
-    if (az != null) 'az': [for (final e in az!) e.encode()],
-    if (hardware != null) 'hardware': [for (final e in hardware!) e.encode()],
-    if (region != null) 'region': [for (final e in region!) e.encode()],
-    if (software != null) 'software': [for (final e in software!) e.encode()],
+    if (az != null) 'az': [az!.encode()],
+    if (hardware != null) 'hardware': [hardware!.encode()],
+    if (region != null) 'region': [region!.encode()],
+    if (software != null) 'software': [software!.encode()],
   };
 }
 
@@ -187,7 +187,7 @@ final class AwsResiliencehubResiliencyPolicy extends Resource {
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     required ResiliencehubResiliencyPolicyTier tier,
-    List<ResiliencehubResiliencyPolicy>? policy,
+    ResiliencehubResiliencyPolicy? policy,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -201,8 +201,7 @@ final class AwsResiliencehubResiliencyPolicy extends Resource {
            'region': ?region,
            'tags': ?tags,
            'tier': tier,
-           if (policy != null)
-             'policy': TfArg.literal([for (final e in policy) e.encode()]),
+           if (policy != null) 'policy': TfArg.literal([policy.encode()]),
          },
        );
 

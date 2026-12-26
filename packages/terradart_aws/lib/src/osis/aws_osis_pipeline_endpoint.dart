@@ -36,7 +36,7 @@ final class AwsOsisPipelineEndpoint extends Resource {
     super.localName, {
     required RefTo<AwsOsisPipeline> pipelineArn,
     TfArg<String>? region,
-    List<OsisPipelineEndpointVpcOptions>? vpcOptions,
+    OsisPipelineEndpointVpcOptions? vpcOptions,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -47,9 +47,7 @@ final class AwsOsisPipelineEndpoint extends Resource {
            'pipeline_arn': pipelineArn.encodeAs('pipeline_arn'),
            'region': ?region,
            if (vpcOptions != null)
-             'vpc_options': TfArg.literal([
-               for (final e in vpcOptions) e.encode(),
-             ]),
+             'vpc_options': TfArg.literal([vpcOptions.encode()]),
          },
        );
 

@@ -7,3 +7,13 @@ properties:
     enum_values:
       - "ENABLED"
       - "DISABLED"
+required_blocks:
+  - "default_result_configuration.output_configuration"
+  - "default_result_configuration.output_configuration.s3"
+  - "payment_configuration.query_compute"
+single_blocks:
+  - "default_result_configuration"
+  - "default_result_configuration.output_configuration"
+  - "default_result_configuration.output_configuration.s3"
+  - "payment_configuration"
+  - "payment_configuration.query_compute"

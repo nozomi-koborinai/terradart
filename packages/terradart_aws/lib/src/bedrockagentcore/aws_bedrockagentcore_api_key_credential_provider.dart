@@ -52,7 +52,7 @@ sealed class BedrockagentcoreApiKeyCredentialProviderApiKey {
 
   /// Sets `api_key_secret_config`.
   const factory BedrockagentcoreApiKeyCredentialProviderApiKey.apiKeySecretConfig(
-    List<BedrockagentcoreApiKeyCredentialProviderApiKeySecretConfig>
+    BedrockagentcoreApiKeyCredentialProviderApiKeySecretConfig
     apiKeySecretConfig,
   ) = BedrockagentcoreApiKeyCredentialProviderApiKeySecretConfigChoice;
 
@@ -101,7 +101,7 @@ final class BedrockagentcoreApiKeyCredentialProviderApiKeySecretConfigChoice
     this.apiKeySecretConfig,
   );
 
-  final List<BedrockagentcoreApiKeyCredentialProviderApiKeySecretConfig>
+  final BedrockagentcoreApiKeyCredentialProviderApiKeySecretConfig
   apiKeySecretConfig;
 
   @internal
@@ -111,15 +111,13 @@ final class BedrockagentcoreApiKeyCredentialProviderApiKeySecretConfigChoice
   @internal
   @override
   Map<String, Object?> encode() => {
-    'api_key_secret_config': [for (final e in apiKeySecretConfig) e.encode()],
+    'api_key_secret_config': [apiKeySecretConfig.encode()],
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'api_key_secret_config': TfArg.literal([
-      for (final e in apiKeySecretConfig) e.encode(),
-    ]),
+    'api_key_secret_config': TfArg.literal([apiKeySecretConfig.encode()]),
   };
 }
 

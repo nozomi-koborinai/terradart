@@ -16,19 +16,17 @@ final class BillingViewDataFilterExpression {
     this.timeRange,
   });
 
-  final List<BillingViewDimensions>? dimensions;
+  final BillingViewDimensions? dimensions;
 
   final List<BillingViewDataFilterExpressionTags>? tags;
 
-  final List<BillingViewTimeRange>? timeRange;
+  final BillingViewTimeRange? timeRange;
 
   @internal
   Map<String, Object?> encode() => {
-    if (dimensions != null)
-      'dimensions': [for (final e in dimensions!) e.encode()],
+    if (dimensions != null) 'dimensions': [dimensions!.encode()],
     if (tags != null) 'tags': [for (final e in tags!) e.encode()],
-    if (timeRange != null)
-      'time_range': [for (final e in timeRange!) e.encode()],
+    if (timeRange != null) 'time_range': [timeRange!.encode()],
   };
 }
 
@@ -110,7 +108,7 @@ final class AwsBillingView extends Resource {
     required TfArg<String> name,
     TfArg<List<String>>? sourceViews,
     TfArg<Map<String, String>>? tags,
-    List<BillingViewDataFilterExpression>? dataFilterExpression,
+    BillingViewDataFilterExpression? dataFilterExpression,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -124,7 +122,7 @@ final class AwsBillingView extends Resource {
            'tags': ?tags,
            if (dataFilterExpression != null)
              'data_filter_expression': TfArg.literal([
-               for (final e in dataFilterExpression) e.encode(),
+               dataFilterExpression.encode(),
              ]),
          },
        );

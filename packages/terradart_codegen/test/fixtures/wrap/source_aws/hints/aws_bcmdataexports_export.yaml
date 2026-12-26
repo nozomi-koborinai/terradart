@@ -34,3 +34,5 @@ properties:
           - api_name: frequency
             enum_values:
               - "SYNCHRONOUS"
+single_blocks:
+  - "export"

@@ -46,3 +46,8 @@ properties:
         enum_values:
           - "NEW_RESOURCE"
           - "REPLACE_EXISTING"
+single_blocks:
+  - "log_delivery_configuration"
+  - "log_delivery_configuration.s3_configuration"
+  - "maintenance_schedule"
+  - "restore"

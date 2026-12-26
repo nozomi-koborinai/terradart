@@ -22,17 +22,17 @@ sealed class ContinuumIntegrationProviderConfiguration {
 
   /// Sets `github`.
   const factory ContinuumIntegrationProviderConfiguration.github(
-    List<ContinuumIntegrationGithub> github,
+    ContinuumIntegrationGithub github,
   ) = ContinuumIntegrationProviderConfigurationGithub;
 
   /// Sets `gitlab`.
   const factory ContinuumIntegrationProviderConfiguration.gitlab(
-    List<ContinuumIntegrationGitlab> gitlab,
+    ContinuumIntegrationGitlab gitlab,
   ) = ContinuumIntegrationProviderConfigurationGitlab;
 
   /// Sets `s3`.
   const factory ContinuumIntegrationProviderConfiguration.s3(
-    List<ContinuumIntegrationS3> s3,
+    ContinuumIntegrationS3 s3,
   ) = ContinuumIntegrationProviderConfigurationS3;
 
   /// The Terraform argument this choice sets.
@@ -48,7 +48,7 @@ final class ContinuumIntegrationProviderConfigurationGithub
     extends ContinuumIntegrationProviderConfiguration {
   const ContinuumIntegrationProviderConfigurationGithub(this.github);
 
-  final List<ContinuumIntegrationGithub> github;
+  final ContinuumIntegrationGithub github;
 
   @internal
   @override
@@ -57,7 +57,7 @@ final class ContinuumIntegrationProviderConfigurationGithub
   @internal
   @override
   Map<String, Object?> encode() => {
-    'github': [for (final e in github) e.encode()],
+    'github': [github.encode()],
   };
 }
 
@@ -66,7 +66,7 @@ final class ContinuumIntegrationProviderConfigurationGitlab
     extends ContinuumIntegrationProviderConfiguration {
   const ContinuumIntegrationProviderConfigurationGitlab(this.gitlab);
 
-  final List<ContinuumIntegrationGitlab> gitlab;
+  final ContinuumIntegrationGitlab gitlab;
 
   @internal
   @override
@@ -75,7 +75,7 @@ final class ContinuumIntegrationProviderConfigurationGitlab
   @internal
   @override
   Map<String, Object?> encode() => {
-    'gitlab': [for (final e in gitlab) e.encode()],
+    'gitlab': [gitlab.encode()],
   };
 }
 
@@ -84,7 +84,7 @@ final class ContinuumIntegrationProviderConfigurationS3
     extends ContinuumIntegrationProviderConfiguration {
   const ContinuumIntegrationProviderConfigurationS3(this.s3);
 
-  final List<ContinuumIntegrationS3> s3;
+  final ContinuumIntegrationS3 s3;
 
   @internal
   @override
@@ -93,7 +93,7 @@ final class ContinuumIntegrationProviderConfigurationS3
   @internal
   @override
   Map<String, Object?> encode() => {
-    's3': [for (final e in s3) e.encode()],
+    's3': [s3.encode()],
   };
 }
 
@@ -101,17 +101,19 @@ final class ContinuumIntegrationProviderConfigurationS3
 /// `aws_continuum_integration` (derived from provider schema).
 @immutable
 final class ContinuumIntegrationGithub {
-  const ContinuumIntegrationGithub({this.organizationName, this.authorization});
+  const ContinuumIntegrationGithub({
+    this.organizationName,
+    required this.authorization,
+  });
 
   final TfArg<String>? organizationName;
 
-  final List<ContinuumIntegrationAuthorization>? authorization;
+  final ContinuumIntegrationAuthorization authorization;
 
   @internal
   Map<String, Object?> encode() => {
     'organization_name': ?organizationName?.toTfJson(),
-    if (authorization != null)
-      'authorization': [for (final e in authorization!) e.encode()],
+    'authorization': [authorization.encode()],
   };
 }
 
@@ -214,7 +216,7 @@ final class AwsContinuumIntegration extends Resource {
     super.localName, {
     required TfArg<String> name,
     TfArg<String>? region,
-    List<ContinuumIntegrationProviderConfiguration>? providerConfiguration,
+    required ContinuumIntegrationProviderConfiguration providerConfiguration,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -224,10 +226,9 @@ final class AwsContinuumIntegration extends Resource {
          argMap: {
            'name': name,
            'region': ?region,
-           if (providerConfiguration != null)
-             'provider_configuration': TfArg.literal([
-               for (final e in providerConfiguration) e.encode(),
-             ]),
+           'provider_configuration': TfArg.literal([
+             providerConfiguration.encode(),
+           ]),
          },
        );
 

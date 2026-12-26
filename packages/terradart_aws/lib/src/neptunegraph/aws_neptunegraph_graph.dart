@@ -108,7 +108,7 @@ final class AwsNeptunegraphGraph extends Resource {
     TfArg<String>? region,
     TfArg<num>? replicaCount,
     TfArg<Map<String, String>>? tags,
-    List<NeptunegraphGraphVectorSearchConfiguration>? vectorSearchConfiguration,
+    NeptunegraphGraphVectorSearchConfiguration? vectorSearchConfiguration,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -126,7 +126,7 @@ final class AwsNeptunegraphGraph extends Resource {
            'tags': ?tags,
            if (vectorSearchConfiguration != null)
              'vector_search_configuration': TfArg.literal([
-               for (final e in vectorSearchConfiguration) e.encode(),
+               vectorSearchConfiguration.encode(),
              ]),
          },
        );

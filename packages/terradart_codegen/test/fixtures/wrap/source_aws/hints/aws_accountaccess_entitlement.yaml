@@ -4,3 +4,11 @@
 provider_version: "6.75.0"
 exactly_one_of_groups:
   - ["entitlement.principal_role.principal.identity_center.group_id", "entitlement.principal_role.principal.identity_center.user_id"]
+required_blocks:
+  - "entitlement"
+  - "entitlement.principal_role.principal"
+single_blocks:
+  - "entitlement"
+  - "entitlement.principal_role"
+  - "entitlement.principal_role.principal"
+  - "entitlement.principal_role.principal.identity_center"

@@ -7,3 +7,5 @@ properties:
     enum_values:
       - "ECS"
       - "EKS"
+required_blocks:
+  - "container_monitoring_configuration"

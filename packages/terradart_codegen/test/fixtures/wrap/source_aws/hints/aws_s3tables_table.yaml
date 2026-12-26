@@ -10,3 +10,11 @@ properties:
     enum_values:
       - "customer"
       - "aws"
+required_blocks:
+  - "metadata.iceberg"
+  - "metadata.iceberg.schema"
+  - "metadata.iceberg.schema.field"
+single_blocks:
+  - "metadata"
+  - "metadata.iceberg"
+  - "metadata.iceberg.schema"

@@ -69,3 +69,9 @@ properties:
           - "SSHFP"
           - "SVCB"
           - "HTTPS"
+single_blocks:
+  - "resource_record_set.alias_target"
+  - "resource_record_set.cidr_routing_config"
+  - "resource_record_set.geolocation"
+  - "resource_record_set.geoproximity_location"
+  - "resource_record_set.geoproximity_location.coordinates"

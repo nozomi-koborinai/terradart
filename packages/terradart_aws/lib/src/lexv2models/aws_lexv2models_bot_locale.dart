@@ -64,7 +64,7 @@ final class AwsLexv2modelsBotLocale extends Resource {
     required TfArg<num> nLuIntentConfidenceThreshold,
     TfArg<String>? name,
     TfArg<String>? region,
-    List<Lexv2modelsBotLocaleVoiceSettings>? voiceSettings,
+    Lexv2modelsBotLocaleVoiceSettings? voiceSettings,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -80,9 +80,7 @@ final class AwsLexv2modelsBotLocale extends Resource {
            'name': ?name,
            'region': ?region,
            if (voiceSettings != null)
-             'voice_settings': TfArg.literal([
-               for (final e in voiceSettings) e.encode(),
-             ]),
+             'voice_settings': TfArg.literal([voiceSettings.encode()]),
          },
        );
 

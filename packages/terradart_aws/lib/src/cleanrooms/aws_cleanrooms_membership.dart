@@ -39,20 +39,17 @@ extension type const CleanroomsMembershipQueryLogStatus._(TfArg<String> _)
 final class CleanroomsMembershipDefaultResultConfiguration {
   const CleanroomsMembershipDefaultResultConfiguration({
     this.roleArn,
-    this.outputConfiguration,
+    required this.outputConfiguration,
   });
 
   final RefTo<AwsIamRole>? roleArn;
 
-  final List<CleanroomsMembershipOutputConfiguration>? outputConfiguration;
+  final CleanroomsMembershipOutputConfiguration outputConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
     'role_arn': ?roleArn?.encodeAs('arn').toTfJson(),
-    if (outputConfiguration != null)
-      'output_configuration': [
-        for (final e in outputConfiguration!) e.encode(),
-      ],
+    'output_configuration': [outputConfiguration.encode()],
   };
 }
 
@@ -60,13 +57,13 @@ final class CleanroomsMembershipDefaultResultConfiguration {
 /// `aws_cleanrooms_membership` (derived from provider schema).
 @immutable
 final class CleanroomsMembershipOutputConfiguration {
-  const CleanroomsMembershipOutputConfiguration({this.s3});
+  const CleanroomsMembershipOutputConfiguration({required this.s3});
 
-  final List<CleanroomsMembershipS3>? s3;
+  final CleanroomsMembershipS3 s3;
 
   @internal
   Map<String, Object?> encode() => {
-    if (s3 != null) 's3': [for (final e in s3!) e.encode()],
+    's3': [s3.encode()],
   };
 }
 
@@ -98,14 +95,13 @@ final class CleanroomsMembershipS3 {
 /// `aws_cleanrooms_membership` (derived from provider schema).
 @immutable
 final class CleanroomsMembershipPaymentConfiguration {
-  const CleanroomsMembershipPaymentConfiguration({this.queryCompute});
+  const CleanroomsMembershipPaymentConfiguration({required this.queryCompute});
 
-  final List<CleanroomsMembershipQueryCompute>? queryCompute;
+  final CleanroomsMembershipQueryCompute queryCompute;
 
   @internal
   Map<String, Object?> encode() => {
-    if (queryCompute != null)
-      'query_compute': [for (final e in queryCompute!) e.encode()],
+    'query_compute': [queryCompute.encode()],
   };
 }
 
@@ -129,9 +125,8 @@ final class AwsCleanroomsMembership extends Resource {
     required CleanroomsMembershipQueryLogStatus queryLogStatus,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<CleanroomsMembershipDefaultResultConfiguration>?
-    defaultResultConfiguration,
-    List<CleanroomsMembershipPaymentConfiguration>? paymentConfiguration,
+    CleanroomsMembershipDefaultResultConfiguration? defaultResultConfiguration,
+    CleanroomsMembershipPaymentConfiguration? paymentConfiguration,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -145,11 +140,11 @@ final class AwsCleanroomsMembership extends Resource {
            'tags': ?tags,
            if (defaultResultConfiguration != null)
              'default_result_configuration': TfArg.literal([
-               for (final e in defaultResultConfiguration) e.encode(),
+               defaultResultConfiguration.encode(),
              ]),
            if (paymentConfiguration != null)
              'payment_configuration': TfArg.literal([
-               for (final e in paymentConfiguration) e.encode(),
+               paymentConfiguration.encode(),
              ]),
          },
        );

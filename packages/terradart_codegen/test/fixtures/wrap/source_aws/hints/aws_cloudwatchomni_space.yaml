@@ -14,3 +14,5 @@ properties:
       - "ACTIVE"
       - "SUSPENDED"
       - "MOVING"
+single_blocks:
+  - "encryption_configuration"

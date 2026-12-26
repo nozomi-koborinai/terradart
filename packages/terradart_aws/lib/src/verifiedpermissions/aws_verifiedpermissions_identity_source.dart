@@ -21,22 +21,20 @@ final class VerifiedpermissionsIdentitySourceConfiguration {
     this.openIdConnectConfiguration,
   });
 
-  final List<VerifiedpermissionsIdentitySourceCognitoUserPoolConfiguration>?
+  final VerifiedpermissionsIdentitySourceCognitoUserPoolConfiguration?
   cognitoUserPoolConfiguration;
 
-  final List<VerifiedpermissionsIdentitySourceOpenIdConnectConfiguration>?
+  final VerifiedpermissionsIdentitySourceOpenIdConnectConfiguration?
   openIdConnectConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
     if (cognitoUserPoolConfiguration != null)
       'cognito_user_pool_configuration': [
-        for (final e in cognitoUserPoolConfiguration!) e.encode(),
+        cognitoUserPoolConfiguration!.encode(),
       ],
     if (openIdConnectConfiguration != null)
-      'open_id_connect_configuration': [
-        for (final e in openIdConnectConfiguration!) e.encode(),
-      ],
+      'open_id_connect_configuration': [openIdConnectConfiguration!.encode()],
   };
 }
 
@@ -54,9 +52,7 @@ final class VerifiedpermissionsIdentitySourceCognitoUserPoolConfiguration {
 
   final RefTo<AwsCognitoUserPool> userPoolArn;
 
-  final List<
-    VerifiedpermissionsIdentitySourceCognitoUserPoolConfigurationGroupConfiguration
-  >?
+  final VerifiedpermissionsIdentitySourceCognitoUserPoolConfigurationGroupConfiguration?
   groupConfiguration;
 
   @internal
@@ -64,7 +60,7 @@ final class VerifiedpermissionsIdentitySourceCognitoUserPoolConfiguration {
     'client_ids': ?clientIds?.encodeAs('id').toTfJson(),
     'user_pool_arn': userPoolArn.encodeAs('arn').toTfJson(),
     if (groupConfiguration != null)
-      'group_configuration': [for (final e in groupConfiguration!) e.encode()],
+      'group_configuration': [groupConfiguration!.encode()],
   };
 }
 
@@ -92,28 +88,25 @@ final class VerifiedpermissionsIdentitySourceOpenIdConnectConfiguration {
     this.entityIdPrefix,
     required this.issuer,
     this.groupConfiguration,
-    this.tokenSelection,
+    required this.tokenSelection,
   });
 
   final TfArg<String>? entityIdPrefix;
 
   final TfArg<String> issuer;
 
-  final List<
-    VerifiedpermissionsIdentitySourceOpenIdConnectConfigurationGroupConfiguration
-  >?
+  final VerifiedpermissionsIdentitySourceOpenIdConnectConfigurationGroupConfiguration?
   groupConfiguration;
 
-  final List<VerifiedpermissionsIdentitySourceTokenSelection>? tokenSelection;
+  final VerifiedpermissionsIdentitySourceTokenSelection tokenSelection;
 
   @internal
   Map<String, Object?> encode() => {
     'entity_id_prefix': ?entityIdPrefix?.toTfJson(),
     'issuer': issuer.toTfJson(),
     if (groupConfiguration != null)
-      'group_configuration': [for (final e in groupConfiguration!) e.encode()],
-    if (tokenSelection != null)
-      'token_selection': [for (final e in tokenSelection!) e.encode()],
+      'group_configuration': [groupConfiguration!.encode()],
+    'token_selection': [tokenSelection.encode()],
   };
 }
 
@@ -146,17 +139,16 @@ final class VerifiedpermissionsIdentitySourceTokenSelection {
     this.identityTokenOnly,
   });
 
-  final List<VerifiedpermissionsIdentitySourceAccessTokenOnly>? accessTokenOnly;
+  final VerifiedpermissionsIdentitySourceAccessTokenOnly? accessTokenOnly;
 
-  final List<VerifiedpermissionsIdentitySourceIdentityTokenOnly>?
-  identityTokenOnly;
+  final VerifiedpermissionsIdentitySourceIdentityTokenOnly? identityTokenOnly;
 
   @internal
   Map<String, Object?> encode() => {
     if (accessTokenOnly != null)
-      'access_token_only': [for (final e in accessTokenOnly!) e.encode()],
+      'access_token_only': [accessTokenOnly!.encode()],
     if (identityTokenOnly != null)
-      'identity_token_only': [for (final e in identityTokenOnly!) e.encode()],
+      'identity_token_only': [identityTokenOnly!.encode()],
   };
 }
 
@@ -207,7 +199,7 @@ final class AwsVerifiedpermissionsIdentitySource extends Resource {
     required RefTo<AwsVerifiedpermissionsPolicyStore> policyStoreId,
     TfArg<String>? principalEntityType,
     TfArg<String>? region,
-    List<VerifiedpermissionsIdentitySourceConfiguration>? configuration,
+    required VerifiedpermissionsIdentitySourceConfiguration configuration,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -218,10 +210,7 @@ final class AwsVerifiedpermissionsIdentitySource extends Resource {
            'policy_store_id': policyStoreId.encodeAs('id'),
            'principal_entity_type': ?principalEntityType,
            'region': ?region,
-           if (configuration != null)
-             'configuration': TfArg.literal([
-               for (final e in configuration) e.encode(),
-             ]),
+           'configuration': TfArg.literal([configuration.encode()]),
          },
        );
 

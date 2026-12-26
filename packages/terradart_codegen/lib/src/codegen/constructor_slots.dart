@@ -165,6 +165,7 @@ final class ConstructorSlots {
     required: child.required,
     repeated: child.repeated,
     keyed: child.keyed,
+    singleInList: child.singleInList,
     wrapInTfArg: false,
   );
 
@@ -264,6 +265,8 @@ final class ConstructorSlots {
         ? '[for (final e in $dartName) e.encode()]'
         : spec.keyed
         ? '{for (final e in $dartName.entries) e.key: e.value.encode()}'
+        : spec.singleInList
+        ? '[$dartName.encode()]'
         : '$dartName.encode()';
     final entry = "'${spec.tfName}': TfArg.literal($encodeExpr),";
     final argMapEntry = isRequired ? entry : 'if ($dartName != null) $entry';
@@ -279,6 +282,7 @@ HelperMember _helperMember({
   required bool repeated,
   required bool keyed,
   required bool wrapInTfArg,
+  bool singleInList = false,
   bool sensitive = false,
 }) {
   final ident = safeDartIdentifier(dartName);
@@ -302,11 +306,13 @@ HelperMember _helperMember({
   } else if (keyed) {
     final source = required ? ident : '$ident!';
     valueExpr = '{for (final e in $source.entries) e.key: e.value$accessor}';
+  } else if (singleInList) {
+    valueExpr = '[${required ? ident : '$ident!'}$accessor]';
   } else {
     valueExpr = required ? '$ident$accessor' : '?$ident?$accessor';
   }
   final entry = "'$tfName': $valueExpr,";
-  final encodeEntry = required || !(repeated || keyed)
+  final encodeEntry = required || !(repeated || keyed || singleInList)
       ? entry
       : 'if ($ident != null) $entry';
   return (ctorParam: ctorParam, fieldDecl: fieldDecl, encodeEntry: encodeEntry);

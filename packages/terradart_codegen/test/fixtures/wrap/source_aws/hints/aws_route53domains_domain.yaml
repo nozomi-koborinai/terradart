@@ -789,3 +789,11 @@ properties:
           - "ZA"
           - "ZM"
           - "ZW"
+required_blocks:
+  - "admin_contact"
+  - "registrant_contact"
+  - "tech_contact"
+single_blocks:
+  - "admin_contact"
+  - "registrant_contact"
+  - "tech_contact"

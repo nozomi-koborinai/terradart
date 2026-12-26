@@ -34,3 +34,10 @@ properties:
       - "OPEN"
       - "AUTH"
       - "MTLS"
+single_blocks:
+  - "ingress_point_configuration"
+  - "ingress_point_configuration.tls_auth_configuration"
+  - "ingress_point_configuration.tls_auth_configuration.trust_store"
+  - "network_configuration"
+  - "network_configuration.private_network_configuration"
+  - "network_configuration.public_network_configuration"

@@ -14,3 +14,5 @@ properties:
           - "ENABLED"
           - "DISABLED"
           - "ENABLED_UNTIL_EARLIEST_ALLOWED_END"
+single_blocks:
+  - "minimum_throughput_billing_commitment"

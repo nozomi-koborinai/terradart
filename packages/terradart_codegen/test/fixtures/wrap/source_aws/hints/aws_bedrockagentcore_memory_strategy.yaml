@@ -34,3 +34,24 @@ properties:
       - "EPISODIC"
 exactly_one_of_groups:
   - ["memory_record_schema.metadata_schema.extraction_config.llm_extraction_config.validation.number_validation", "memory_record_schema.metadata_schema.extraction_config.llm_extraction_config.validation.string_list_validation", "memory_record_schema.metadata_schema.extraction_config.llm_extraction_config.validation.string_validation"]
+required_blocks:
+  - "configuration.self_managed_configuration.invocation_configuration"
+single_blocks:
+  - "configuration"
+  - "configuration.consolidation"
+  - "configuration.extraction"
+  - "configuration.reflection"
+  - "configuration.self_managed_configuration"
+  - "configuration.self_managed_configuration.invocation_configuration"
+  - "configuration.self_managed_configuration.trigger_conditions"
+  - "configuration.self_managed_configuration.trigger_conditions.message_based_trigger"
+  - "configuration.self_managed_configuration.trigger_conditions.time_based_trigger"
+  - "configuration.self_managed_configuration.trigger_conditions.token_based_trigger"
+  - "memory_record_schema"
+  - "memory_record_schema.metadata_schema.extraction_config"
+  - "memory_record_schema.metadata_schema.extraction_config.llm_extraction_config"
+  - "memory_record_schema.metadata_schema.extraction_config.llm_extraction_config.validation"
+  - "memory_record_schema.metadata_schema.extraction_config.llm_extraction_config.validation.number_validation"
+  - "memory_record_schema.metadata_schema.extraction_config.llm_extraction_config.validation.string_list_validation"
+  - "memory_record_schema.metadata_schema.extraction_config.llm_extraction_config.validation.string_validation"
+  - "reflection_configuration"

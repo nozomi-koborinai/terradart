@@ -4,3 +4,7 @@
 provider_version: "6.75.0"
 exactly_one_of_groups:
   - ["content.bytes", "content.text"]
+required_blocks:
+  - "content"
+single_blocks:
+  - "content"

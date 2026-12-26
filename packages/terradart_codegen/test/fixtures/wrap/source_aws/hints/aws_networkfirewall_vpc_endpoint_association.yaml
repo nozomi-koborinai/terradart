@@ -10,3 +10,7 @@ properties:
           - "DUALSTACK"
           - "IPV4"
           - "IPV6"
+required_blocks:
+  - "subnet_mapping"
+single_blocks:
+  - "subnet_mapping"

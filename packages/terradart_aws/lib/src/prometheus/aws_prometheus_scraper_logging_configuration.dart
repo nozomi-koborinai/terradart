@@ -46,16 +46,14 @@ extension type const PrometheusScraperLoggingConfigurationScraperComponents._(
 @immutable
 final class PrometheusScraperLoggingConfigurationLoggingDestination {
   const PrometheusScraperLoggingConfigurationLoggingDestination({
-    this.cloudwatchLogs,
+    required this.cloudwatchLogs,
   });
 
-  final List<PrometheusScraperLoggingConfigurationCloudwatchLogs>?
-  cloudwatchLogs;
+  final PrometheusScraperLoggingConfigurationCloudwatchLogs cloudwatchLogs;
 
   @internal
   Map<String, Object?> encode() => {
-    if (cloudwatchLogs != null)
-      'cloudwatch_logs': [for (final e in cloudwatchLogs!) e.encode()],
+    'cloudwatch_logs': [cloudwatchLogs.encode()],
   };
 }
 
@@ -83,7 +81,7 @@ final class AwsPrometheusScraperLoggingConfiguration extends Resource {
     EnumList<PrometheusScraperLoggingConfigurationScraperComponents>?
     scraperComponents,
     required RefTo<AwsPrometheusScraper> scraperId,
-    List<PrometheusScraperLoggingConfigurationLoggingDestination>?
+    required PrometheusScraperLoggingConfigurationLoggingDestination
     loggingDestination,
     super.lifecycle,
     super.dependsOn,
@@ -95,10 +93,7 @@ final class AwsPrometheusScraperLoggingConfiguration extends Resource {
            'region': ?region,
            'scraper_components': ?scraperComponents,
            'scraper_id': scraperId.encodeAs('id'),
-           if (loggingDestination != null)
-             'logging_destination': TfArg.literal([
-               for (final e in loggingDestination) e.encode(),
-             ]),
+           'logging_destination': TfArg.literal([loggingDestination.encode()]),
          },
        );
 

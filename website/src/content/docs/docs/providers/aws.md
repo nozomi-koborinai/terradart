@@ -374,12 +374,10 @@ final class DartServerStack extends Stack {
       cpu: .literal('256'),
       memory: .literal('512'),
       healthCheckPath: .literal('/'),
-      primaryContainer: [
-        EcsExpressGatewayServicePrimaryContainer(
-          image: .literal(image),
-          containerPort: .literal(8080),
-        ),
-      ],
+      primaryContainer: EcsExpressGatewayServicePrimaryContainer(
+        image: .literal(image),
+        containerPort: .literal(8080),
+      ),
     ));
   }
 }

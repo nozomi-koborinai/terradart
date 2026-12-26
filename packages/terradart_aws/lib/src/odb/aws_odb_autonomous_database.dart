@@ -283,7 +283,7 @@ sealed class OdbAutonomousDatabaseAdminPassword {
 
   /// Sets `admin_password_source`.
   const factory OdbAutonomousDatabaseAdminPassword.adminPasswordSource(
-    List<OdbAutonomousDatabaseAdminPasswordSource> adminPasswordSource,
+    OdbAutonomousDatabaseAdminPasswordSource adminPasswordSource,
   ) = OdbAutonomousDatabaseAdminPasswordSourceChoice;
 
   /// Sets `admin_password_wo`.
@@ -331,7 +331,7 @@ final class OdbAutonomousDatabaseAdminPasswordSourceChoice
     this.adminPasswordSource,
   );
 
-  final List<OdbAutonomousDatabaseAdminPasswordSource> adminPasswordSource;
+  final OdbAutonomousDatabaseAdminPasswordSource adminPasswordSource;
 
   @internal
   @override
@@ -340,15 +340,13 @@ final class OdbAutonomousDatabaseAdminPasswordSourceChoice
   @internal
   @override
   Map<String, Object?> encode() => {
-    'admin_password_source': [for (final e in adminPasswordSource) e.encode()],
+    'admin_password_source': [adminPasswordSource.encode()],
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'admin_password_source': TfArg.literal([
-      for (final e in adminPasswordSource) e.encode(),
-    ]),
+    'admin_password_source': TfArg.literal([adminPasswordSource.encode()]),
   };
 }
 
@@ -384,15 +382,12 @@ final class OdbAutonomousDatabaseAdminPasswordSource {
     this.customerManagedAwsSecret,
   });
 
-  final List<OdbAutonomousDatabaseCustomerManagedAwsSecret>?
-  customerManagedAwsSecret;
+  final OdbAutonomousDatabaseCustomerManagedAwsSecret? customerManagedAwsSecret;
 
   @internal
   Map<String, Object?> encode() => {
     if (customerManagedAwsSecret != null)
-      'customer_managed_aws_secret': [
-        for (final e in customerManagedAwsSecret!) e.encode(),
-      ],
+      'customer_managed_aws_secret': [customerManagedAwsSecret!.encode()],
   };
 }
 
@@ -644,33 +639,33 @@ sealed class OdbAutonomousDatabaseSourceConfiguration {
 
   /// Sets `clone_to_refreshable`.
   const factory OdbAutonomousDatabaseSourceConfiguration.cloneToRefreshable(
-    List<OdbAutonomousDatabaseCloneToRefreshable> cloneToRefreshable,
+    OdbAutonomousDatabaseCloneToRefreshable cloneToRefreshable,
   ) = OdbAutonomousDatabaseSourceConfigurationCloneToRefreshable;
 
   /// Sets `cross_region_data_guard`.
   const factory OdbAutonomousDatabaseSourceConfiguration.crossRegionDataGuard(
-    List<OdbAutonomousDatabaseCrossRegionDataGuard> crossRegionDataGuard,
+    OdbAutonomousDatabaseCrossRegionDataGuard crossRegionDataGuard,
   ) = OdbAutonomousDatabaseSourceConfigurationCrossRegionDataGuard;
 
   /// Sets `cross_region_disaster_recovery`.
   const factory OdbAutonomousDatabaseSourceConfiguration.crossRegionDisasterRecovery(
-    List<OdbAutonomousDatabaseCrossRegionDisasterRecovery>
+    OdbAutonomousDatabaseCrossRegionDisasterRecovery
     crossRegionDisasterRecovery,
   ) = OdbAutonomousDatabaseSourceConfigurationCrossRegionDisasterRecovery;
 
   /// Sets `database_clone`.
   const factory OdbAutonomousDatabaseSourceConfiguration.databaseClone(
-    List<OdbAutonomousDatabaseClone> databaseClone,
+    OdbAutonomousDatabaseClone databaseClone,
   ) = OdbAutonomousDatabaseSourceConfigurationDatabaseClone;
 
   /// Sets `point_in_time_restore`.
   const factory OdbAutonomousDatabaseSourceConfiguration.pointInTimeRestore(
-    List<OdbAutonomousDatabasePointInTimeRestore> pointInTimeRestore,
+    OdbAutonomousDatabasePointInTimeRestore pointInTimeRestore,
   ) = OdbAutonomousDatabaseSourceConfigurationPointInTimeRestore;
 
   /// Sets `restore_from_backup`.
   const factory OdbAutonomousDatabaseSourceConfiguration.restoreFromBackup(
-    List<OdbAutonomousDatabaseRestoreFromBackup> restoreFromBackup,
+    OdbAutonomousDatabaseRestoreFromBackup restoreFromBackup,
   ) = OdbAutonomousDatabaseSourceConfigurationRestoreFromBackup;
 
   /// The Terraform argument this choice sets.
@@ -688,7 +683,7 @@ final class OdbAutonomousDatabaseSourceConfigurationCloneToRefreshable
     this.cloneToRefreshable,
   );
 
-  final List<OdbAutonomousDatabaseCloneToRefreshable> cloneToRefreshable;
+  final OdbAutonomousDatabaseCloneToRefreshable cloneToRefreshable;
 
   @internal
   @override
@@ -697,7 +692,7 @@ final class OdbAutonomousDatabaseSourceConfigurationCloneToRefreshable
   @internal
   @override
   Map<String, Object?> encode() => {
-    'clone_to_refreshable': [for (final e in cloneToRefreshable) e.encode()],
+    'clone_to_refreshable': [cloneToRefreshable.encode()],
   };
 }
 
@@ -708,7 +703,7 @@ final class OdbAutonomousDatabaseSourceConfigurationCrossRegionDataGuard
     this.crossRegionDataGuard,
   );
 
-  final List<OdbAutonomousDatabaseCrossRegionDataGuard> crossRegionDataGuard;
+  final OdbAutonomousDatabaseCrossRegionDataGuard crossRegionDataGuard;
 
   @internal
   @override
@@ -717,9 +712,7 @@ final class OdbAutonomousDatabaseSourceConfigurationCrossRegionDataGuard
   @internal
   @override
   Map<String, Object?> encode() => {
-    'cross_region_data_guard': [
-      for (final e in crossRegionDataGuard) e.encode(),
-    ],
+    'cross_region_data_guard': [crossRegionDataGuard.encode()],
   };
 }
 
@@ -730,7 +723,7 @@ final class OdbAutonomousDatabaseSourceConfigurationCrossRegionDisasterRecovery
     this.crossRegionDisasterRecovery,
   );
 
-  final List<OdbAutonomousDatabaseCrossRegionDisasterRecovery>
+  final OdbAutonomousDatabaseCrossRegionDisasterRecovery
   crossRegionDisasterRecovery;
 
   @internal
@@ -740,9 +733,7 @@ final class OdbAutonomousDatabaseSourceConfigurationCrossRegionDisasterRecovery
   @internal
   @override
   Map<String, Object?> encode() => {
-    'cross_region_disaster_recovery': [
-      for (final e in crossRegionDisasterRecovery) e.encode(),
-    ],
+    'cross_region_disaster_recovery': [crossRegionDisasterRecovery.encode()],
   };
 }
 
@@ -753,7 +744,7 @@ final class OdbAutonomousDatabaseSourceConfigurationDatabaseClone
     this.databaseClone,
   );
 
-  final List<OdbAutonomousDatabaseClone> databaseClone;
+  final OdbAutonomousDatabaseClone databaseClone;
 
   @internal
   @override
@@ -762,7 +753,7 @@ final class OdbAutonomousDatabaseSourceConfigurationDatabaseClone
   @internal
   @override
   Map<String, Object?> encode() => {
-    'database_clone': [for (final e in databaseClone) e.encode()],
+    'database_clone': [databaseClone.encode()],
   };
 }
 
@@ -773,7 +764,7 @@ final class OdbAutonomousDatabaseSourceConfigurationPointInTimeRestore
     this.pointInTimeRestore,
   );
 
-  final List<OdbAutonomousDatabasePointInTimeRestore> pointInTimeRestore;
+  final OdbAutonomousDatabasePointInTimeRestore pointInTimeRestore;
 
   @internal
   @override
@@ -782,7 +773,7 @@ final class OdbAutonomousDatabaseSourceConfigurationPointInTimeRestore
   @internal
   @override
   Map<String, Object?> encode() => {
-    'point_in_time_restore': [for (final e in pointInTimeRestore) e.encode()],
+    'point_in_time_restore': [pointInTimeRestore.encode()],
   };
 }
 
@@ -793,7 +784,7 @@ final class OdbAutonomousDatabaseSourceConfigurationRestoreFromBackup
     this.restoreFromBackup,
   );
 
-  final List<OdbAutonomousDatabaseRestoreFromBackup> restoreFromBackup;
+  final OdbAutonomousDatabaseRestoreFromBackup restoreFromBackup;
 
   @internal
   @override
@@ -802,7 +793,7 @@ final class OdbAutonomousDatabaseSourceConfigurationRestoreFromBackup
   @internal
   @override
   Map<String, Object?> encode() => {
-    'restore_from_backup': [for (final e in restoreFromBackup) e.encode()],
+    'restore_from_backup': [restoreFromBackup.encode()],
   };
 }
 
@@ -1130,11 +1121,11 @@ final class AwsOdbAutonomousDatabase extends Resource {
     List<OdbAutonomousDatabaseCustomerContactsToSendToOci>?
     customerContactsToSendToOci,
     List<OdbAutonomousDatabaseDbToolsDetails>? dbToolsDetails,
-    List<OdbAutonomousDatabaseLongTermBackupSchedule>? longTermBackupSchedule,
-    List<OdbAutonomousDatabaseResourcePoolSummary>? resourcePoolSummary,
+    OdbAutonomousDatabaseLongTermBackupSchedule? longTermBackupSchedule,
+    OdbAutonomousDatabaseResourcePoolSummary? resourcePoolSummary,
     List<OdbAutonomousDatabaseScheduledOperations>? scheduledOperations,
-    List<OdbAutonomousDatabaseSourceConfiguration>? sourceConfiguration,
-    List<OdbAutonomousDatabaseTransportableTablespace>? transportableTablespace,
+    OdbAutonomousDatabaseSourceConfiguration? sourceConfiguration,
+    OdbAutonomousDatabaseTransportableTablespace? transportableTablespace,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -1197,11 +1188,11 @@ final class AwsOdbAutonomousDatabase extends Resource {
              ]),
            if (longTermBackupSchedule != null)
              'long_term_backup_schedule': TfArg.literal([
-               for (final e in longTermBackupSchedule) e.encode(),
+               longTermBackupSchedule.encode(),
              ]),
            if (resourcePoolSummary != null)
              'resource_pool_summary': TfArg.literal([
-               for (final e in resourcePoolSummary) e.encode(),
+               resourcePoolSummary.encode(),
              ]),
            if (scheduledOperations != null)
              'scheduled_operations': TfArg.literal([
@@ -1209,11 +1200,11 @@ final class AwsOdbAutonomousDatabase extends Resource {
              ]),
            if (sourceConfiguration != null)
              'source_configuration': TfArg.literal([
-               for (final e in sourceConfiguration) e.encode(),
+               sourceConfiguration.encode(),
              ]),
            if (transportableTablespace != null)
              'transportable_tablespace': TfArg.literal([
-               for (final e in transportableTablespace) e.encode(),
+               transportableTablespace.encode(),
              ]),
          },
        );

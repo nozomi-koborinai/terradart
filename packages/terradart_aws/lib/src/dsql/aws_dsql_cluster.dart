@@ -34,7 +34,7 @@ final class AwsDsqlCluster extends Resource {
     RefTo<AwsKmsKey>? kmsEncryptionKey,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<DsqlClusterMultiRegionProperties>? multiRegionProperties,
+    DsqlClusterMultiRegionProperties? multiRegionProperties,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -49,7 +49,7 @@ final class AwsDsqlCluster extends Resource {
            'tags': ?tags,
            if (multiRegionProperties != null)
              'multi_region_properties': TfArg.literal([
-               for (final e in multiRegionProperties) e.encode(),
+               multiRegionProperties.encode(),
              ]),
          },
        );

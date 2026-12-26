@@ -24,20 +24,19 @@ final class Lexv2modelsIntentClosingSetting {
 
   final TfArg<bool>? active;
 
-  final List<Lexv2modelsIntentClosingResponse>? closingResponse;
+  final Lexv2modelsIntentClosingResponse? closingResponse;
 
-  final List<Lexv2modelsIntentConditional>? conditional;
+  final Lexv2modelsIntentConditional? conditional;
 
-  final List<Lexv2modelsIntentNextStep>? nextStep;
+  final Lexv2modelsIntentNextStep? nextStep;
 
   @internal
   Map<String, Object?> encode() => {
     'active': ?active?.toTfJson(),
     if (closingResponse != null)
-      'closing_response': [for (final e in closingResponse!) e.encode()],
-    if (conditional != null)
-      'conditional': [for (final e in conditional!) e.encode()],
-    if (nextStep != null) 'next_step': [for (final e in nextStep!) e.encode()],
+      'closing_response': [closingResponse!.encode()],
+    if (conditional != null) 'conditional': [conditional!.encode()],
+    if (nextStep != null) 'next_step': [nextStep!.encode()],
   };
 }
 
@@ -69,13 +68,13 @@ final class Lexv2modelsIntentClosingResponse {
 final class Lexv2modelsIntentMessageGroup {
   const Lexv2modelsIntentMessageGroup({this.message, this.variation});
 
-  final List<Lexv2modelsIntentMessage>? message;
+  final Lexv2modelsIntentMessage? message;
 
   final List<Lexv2modelsIntentVariation>? variation;
 
   @internal
   Map<String, Object?> encode() => {
-    if (message != null) 'message': [for (final e in message!) e.encode()],
+    if (message != null) 'message': [message!.encode()],
     if (variation != null)
       'variation': [for (final e in variation!) e.encode()],
   };
@@ -93,24 +92,22 @@ final class Lexv2modelsIntentMessage {
     this.ssmlMessage,
   });
 
-  final List<Lexv2modelsIntentCustomPayload>? customPayload;
+  final Lexv2modelsIntentCustomPayload? customPayload;
 
-  final List<Lexv2modelsIntentImageResponseCard>? imageResponseCard;
+  final Lexv2modelsIntentImageResponseCard? imageResponseCard;
 
-  final List<Lexv2modelsIntentPlainTextMessage>? plainTextMessage;
+  final Lexv2modelsIntentPlainTextMessage? plainTextMessage;
 
-  final List<Lexv2modelsIntentSsmlMessage>? ssmlMessage;
+  final Lexv2modelsIntentSsmlMessage? ssmlMessage;
 
   @internal
   Map<String, Object?> encode() => {
-    if (customPayload != null)
-      'custom_payload': [for (final e in customPayload!) e.encode()],
+    if (customPayload != null) 'custom_payload': [customPayload!.encode()],
     if (imageResponseCard != null)
-      'image_response_card': [for (final e in imageResponseCard!) e.encode()],
+      'image_response_card': [imageResponseCard!.encode()],
     if (plainTextMessage != null)
-      'plain_text_message': [for (final e in plainTextMessage!) e.encode()],
-    if (ssmlMessage != null)
-      'ssml_message': [for (final e in ssmlMessage!) e.encode()],
+      'plain_text_message': [plainTextMessage!.encode()],
+    if (ssmlMessage != null) 'ssml_message': [ssmlMessage!.encode()],
   };
 }
 
@@ -212,24 +209,22 @@ final class Lexv2modelsIntentVariation {
     this.ssmlMessage,
   });
 
-  final List<Lexv2modelsIntentCustomPayload>? customPayload;
+  final Lexv2modelsIntentCustomPayload? customPayload;
 
-  final List<Lexv2modelsIntentImageResponseCard>? imageResponseCard;
+  final Lexv2modelsIntentImageResponseCard? imageResponseCard;
 
-  final List<Lexv2modelsIntentPlainTextMessage>? plainTextMessage;
+  final Lexv2modelsIntentPlainTextMessage? plainTextMessage;
 
-  final List<Lexv2modelsIntentSsmlMessage>? ssmlMessage;
+  final Lexv2modelsIntentSsmlMessage? ssmlMessage;
 
   @internal
   Map<String, Object?> encode() => {
-    if (customPayload != null)
-      'custom_payload': [for (final e in customPayload!) e.encode()],
+    if (customPayload != null) 'custom_payload': [customPayload!.encode()],
     if (imageResponseCard != null)
-      'image_response_card': [for (final e in imageResponseCard!) e.encode()],
+      'image_response_card': [imageResponseCard!.encode()],
     if (plainTextMessage != null)
-      'plain_text_message': [for (final e in plainTextMessage!) e.encode()],
-    if (ssmlMessage != null)
-      'ssml_message': [for (final e in ssmlMessage!) e.encode()],
+      'plain_text_message': [plainTextMessage!.encode()],
+    if (ssmlMessage != null) 'ssml_message': [ssmlMessage!.encode()],
   };
 }
 
@@ -248,15 +243,14 @@ final class Lexv2modelsIntentConditional {
 
   final List<Lexv2modelsIntentConditionalBranch>? conditionalBranch;
 
-  final List<Lexv2modelsIntentDefaultBranch>? defaultBranch;
+  final Lexv2modelsIntentDefaultBranch? defaultBranch;
 
   @internal
   Map<String, Object?> encode() => {
     'active': active.toTfJson(),
     if (conditionalBranch != null)
       'conditional_branch': [for (final e in conditionalBranch!) e.encode()],
-    if (defaultBranch != null)
-      'default_branch': [for (final e in defaultBranch!) e.encode()],
+    if (defaultBranch != null) 'default_branch': [defaultBranch!.encode()],
   };
 }
 
@@ -274,19 +268,18 @@ final class Lexv2modelsIntentConditionalBranch {
 
   final TfArg<String> name;
 
-  final List<Lexv2modelsIntentCondition>? condition;
+  final Lexv2modelsIntentCondition? condition;
 
-  final List<Lexv2modelsIntentNextStep>? nextStep;
+  final Lexv2modelsIntentNextStep? nextStep;
 
-  final List<Lexv2modelsIntentResponse>? response;
+  final Lexv2modelsIntentResponse? response;
 
   @internal
   Map<String, Object?> encode() => {
     'name': name.toTfJson(),
-    if (condition != null)
-      'condition': [for (final e in condition!) e.encode()],
-    if (nextStep != null) 'next_step': [for (final e in nextStep!) e.encode()],
-    if (response != null) 'response': [for (final e in response!) e.encode()],
+    if (condition != null) 'condition': [condition!.encode()],
+    if (nextStep != null) 'next_step': [nextStep!.encode()],
+    if (response != null) 'response': [response!.encode()],
   };
 }
 
@@ -318,16 +311,15 @@ final class Lexv2modelsIntentNextStep {
 
   final TfArg<Map<String, String>>? sessionAttributes;
 
-  final List<Lexv2modelsIntentDialogAction>? dialogAction;
+  final Lexv2modelsIntentDialogAction? dialogAction;
 
-  final List<Lexv2modelsIntent>? intent;
+  final Lexv2modelsIntent? intent;
 
   @internal
   Map<String, Object?> encode() => {
     'session_attributes': ?sessionAttributes?.toTfJson(),
-    if (dialogAction != null)
-      'dialog_action': [for (final e in dialogAction!) e.encode()],
-    if (intent != null) 'intent': [for (final e in intent!) e.encode()],
+    if (dialogAction != null) 'dialog_action': [dialogAction!.encode()],
+    if (intent != null) 'intent': [intent!.encode()],
   };
 }
 
@@ -389,13 +381,13 @@ final class Lexv2modelsIntentSlot {
 
   final TfArg<String>? shape;
 
-  final List<Lexv2modelsIntentValue>? value;
+  final Lexv2modelsIntentValue? value;
 
   @internal
   Map<String, Object?> encode() => {
     'map_block_key': mapBlockKey.toTfJson(),
     'shape': ?shape?.toTfJson(),
-    if (value != null) 'value': [for (final e in value!) e.encode()],
+    if (value != null) 'value': [value!.encode()],
   };
 }
 
@@ -440,14 +432,14 @@ final class Lexv2modelsIntentResponse {
 final class Lexv2modelsIntentDefaultBranch {
   const Lexv2modelsIntentDefaultBranch({this.nextStep, this.response});
 
-  final List<Lexv2modelsIntentNextStep>? nextStep;
+  final Lexv2modelsIntentNextStep? nextStep;
 
-  final List<Lexv2modelsIntentResponse>? response;
+  final Lexv2modelsIntentResponse? response;
 
   @internal
   Map<String, Object?> encode() => {
-    if (nextStep != null) 'next_step': [for (final e in nextStep!) e.encode()],
-    if (response != null) 'response': [for (final e in response!) e.encode()],
+    if (nextStep != null) 'next_step': [nextStep!.encode()],
+    if (response != null) 'response': [response!.encode()],
   };
 }
 
@@ -473,72 +465,56 @@ final class Lexv2modelsIntentConfirmationSetting {
 
   final TfArg<bool>? active;
 
-  final List<Lexv2modelsIntentCodeHook>? codeHook;
+  final Lexv2modelsIntentCodeHook? codeHook;
 
-  final List<Lexv2modelsIntentConfirmationConditional>? confirmationConditional;
+  final Lexv2modelsIntentConfirmationConditional? confirmationConditional;
 
-  final List<Lexv2modelsIntentConfirmationNextStep>? confirmationNextStep;
+  final Lexv2modelsIntentConfirmationNextStep? confirmationNextStep;
 
-  final List<Lexv2modelsIntentConfirmationResponse>? confirmationResponse;
+  final Lexv2modelsIntentConfirmationResponse? confirmationResponse;
 
-  final List<Lexv2modelsIntentDeclinationConditional>? declinationConditional;
+  final Lexv2modelsIntentDeclinationConditional? declinationConditional;
 
-  final List<Lexv2modelsIntentDeclinationNextStep>? declinationNextStep;
+  final Lexv2modelsIntentDeclinationNextStep? declinationNextStep;
 
-  final List<Lexv2modelsIntentDeclinationResponse>? declinationResponse;
+  final Lexv2modelsIntentDeclinationResponse? declinationResponse;
 
-  final List<Lexv2modelsIntentElicitationCodeHook>? elicitationCodeHook;
+  final Lexv2modelsIntentElicitationCodeHook? elicitationCodeHook;
 
-  final List<Lexv2modelsIntentFailureConditional>? failureConditional;
+  final Lexv2modelsIntentFailureConditional? failureConditional;
 
-  final List<Lexv2modelsIntentFailureNextStep>? failureNextStep;
+  final Lexv2modelsIntentFailureNextStep? failureNextStep;
 
-  final List<Lexv2modelsIntentFailureResponse>? failureResponse;
+  final Lexv2modelsIntentFailureResponse? failureResponse;
 
-  final List<Lexv2modelsIntentPromptSpecification>? promptSpecification;
+  final Lexv2modelsIntentPromptSpecification? promptSpecification;
 
   @internal
   Map<String, Object?> encode() => {
     'active': ?active?.toTfJson(),
-    if (codeHook != null) 'code_hook': [for (final e in codeHook!) e.encode()],
+    if (codeHook != null) 'code_hook': [codeHook!.encode()],
     if (confirmationConditional != null)
-      'confirmation_conditional': [
-        for (final e in confirmationConditional!) e.encode(),
-      ],
+      'confirmation_conditional': [confirmationConditional!.encode()],
     if (confirmationNextStep != null)
-      'confirmation_next_step': [
-        for (final e in confirmationNextStep!) e.encode(),
-      ],
+      'confirmation_next_step': [confirmationNextStep!.encode()],
     if (confirmationResponse != null)
-      'confirmation_response': [
-        for (final e in confirmationResponse!) e.encode(),
-      ],
+      'confirmation_response': [confirmationResponse!.encode()],
     if (declinationConditional != null)
-      'declination_conditional': [
-        for (final e in declinationConditional!) e.encode(),
-      ],
+      'declination_conditional': [declinationConditional!.encode()],
     if (declinationNextStep != null)
-      'declination_next_step': [
-        for (final e in declinationNextStep!) e.encode(),
-      ],
+      'declination_next_step': [declinationNextStep!.encode()],
     if (declinationResponse != null)
-      'declination_response': [
-        for (final e in declinationResponse!) e.encode(),
-      ],
+      'declination_response': [declinationResponse!.encode()],
     if (elicitationCodeHook != null)
-      'elicitation_code_hook': [
-        for (final e in elicitationCodeHook!) e.encode(),
-      ],
+      'elicitation_code_hook': [elicitationCodeHook!.encode()],
     if (failureConditional != null)
-      'failure_conditional': [for (final e in failureConditional!) e.encode()],
+      'failure_conditional': [failureConditional!.encode()],
     if (failureNextStep != null)
-      'failure_next_step': [for (final e in failureNextStep!) e.encode()],
+      'failure_next_step': [failureNextStep!.encode()],
     if (failureResponse != null)
-      'failure_response': [for (final e in failureResponse!) e.encode()],
+      'failure_response': [failureResponse!.encode()],
     if (promptSpecification != null)
-      'prompt_specification': [
-        for (final e in promptSpecification!) e.encode(),
-      ],
+      'prompt_specification': [promptSpecification!.encode()],
   };
 }
 
@@ -560,8 +536,7 @@ final class Lexv2modelsIntentCodeHook {
 
   final TfArg<String>? invocationLabel;
 
-  final List<Lexv2modelsIntentPostCodeHookSpecification>?
-  postCodeHookSpecification;
+  final Lexv2modelsIntentPostCodeHookSpecification? postCodeHookSpecification;
 
   @internal
   Map<String, Object?> encode() => {
@@ -569,9 +544,7 @@ final class Lexv2modelsIntentCodeHook {
     'enable_code_hook_invocation': enableCodeHookInvocation.toTfJson(),
     'invocation_label': ?invocationLabel?.toTfJson(),
     if (postCodeHookSpecification != null)
-      'post_code_hook_specification': [
-        for (final e in postCodeHookSpecification!) e.encode(),
-      ],
+      'post_code_hook_specification': [postCodeHookSpecification!.encode()],
   };
 }
 
@@ -592,44 +565,44 @@ final class Lexv2modelsIntentPostCodeHookSpecification {
     this.timeoutResponse,
   });
 
-  final List<Lexv2modelsIntentFailureConditional>? failureConditional;
+  final Lexv2modelsIntentFailureConditional? failureConditional;
 
-  final List<Lexv2modelsIntentFailureNextStep>? failureNextStep;
+  final Lexv2modelsIntentFailureNextStep? failureNextStep;
 
-  final List<Lexv2modelsIntentFailureResponse>? failureResponse;
+  final Lexv2modelsIntentFailureResponse? failureResponse;
 
-  final List<Lexv2modelsIntentSuccessConditional>? successConditional;
+  final Lexv2modelsIntentSuccessConditional? successConditional;
 
-  final List<Lexv2modelsIntentSuccessNextStep>? successNextStep;
+  final Lexv2modelsIntentSuccessNextStep? successNextStep;
 
-  final List<Lexv2modelsIntentSuccessResponse>? successResponse;
+  final Lexv2modelsIntentSuccessResponse? successResponse;
 
-  final List<Lexv2modelsIntentTimeoutConditional>? timeoutConditional;
+  final Lexv2modelsIntentTimeoutConditional? timeoutConditional;
 
-  final List<Lexv2modelsIntentTimeoutNextStep>? timeoutNextStep;
+  final Lexv2modelsIntentTimeoutNextStep? timeoutNextStep;
 
-  final List<Lexv2modelsIntentTimeoutResponse>? timeoutResponse;
+  final Lexv2modelsIntentTimeoutResponse? timeoutResponse;
 
   @internal
   Map<String, Object?> encode() => {
     if (failureConditional != null)
-      'failure_conditional': [for (final e in failureConditional!) e.encode()],
+      'failure_conditional': [failureConditional!.encode()],
     if (failureNextStep != null)
-      'failure_next_step': [for (final e in failureNextStep!) e.encode()],
+      'failure_next_step': [failureNextStep!.encode()],
     if (failureResponse != null)
-      'failure_response': [for (final e in failureResponse!) e.encode()],
+      'failure_response': [failureResponse!.encode()],
     if (successConditional != null)
-      'success_conditional': [for (final e in successConditional!) e.encode()],
+      'success_conditional': [successConditional!.encode()],
     if (successNextStep != null)
-      'success_next_step': [for (final e in successNextStep!) e.encode()],
+      'success_next_step': [successNextStep!.encode()],
     if (successResponse != null)
-      'success_response': [for (final e in successResponse!) e.encode()],
+      'success_response': [successResponse!.encode()],
     if (timeoutConditional != null)
-      'timeout_conditional': [for (final e in timeoutConditional!) e.encode()],
+      'timeout_conditional': [timeoutConditional!.encode()],
     if (timeoutNextStep != null)
-      'timeout_next_step': [for (final e in timeoutNextStep!) e.encode()],
+      'timeout_next_step': [timeoutNextStep!.encode()],
     if (timeoutResponse != null)
-      'timeout_response': [for (final e in timeoutResponse!) e.encode()],
+      'timeout_response': [timeoutResponse!.encode()],
   };
 }
 
@@ -648,15 +621,14 @@ final class Lexv2modelsIntentFailureConditional {
 
   final List<Lexv2modelsIntentConditionalBranch>? conditionalBranch;
 
-  final List<Lexv2modelsIntentDefaultBranch>? defaultBranch;
+  final Lexv2modelsIntentDefaultBranch? defaultBranch;
 
   @internal
   Map<String, Object?> encode() => {
     'active': active.toTfJson(),
     if (conditionalBranch != null)
       'conditional_branch': [for (final e in conditionalBranch!) e.encode()],
-    if (defaultBranch != null)
-      'default_branch': [for (final e in defaultBranch!) e.encode()],
+    if (defaultBranch != null) 'default_branch': [defaultBranch!.encode()],
   };
 }
 
@@ -673,16 +645,15 @@ final class Lexv2modelsIntentFailureNextStep {
 
   final TfArg<Map<String, String>>? sessionAttributes;
 
-  final List<Lexv2modelsIntentDialogAction>? dialogAction;
+  final Lexv2modelsIntentDialogAction? dialogAction;
 
-  final List<Lexv2modelsIntent>? intent;
+  final Lexv2modelsIntent? intent;
 
   @internal
   Map<String, Object?> encode() => {
     'session_attributes': ?sessionAttributes?.toTfJson(),
-    if (dialogAction != null)
-      'dialog_action': [for (final e in dialogAction!) e.encode()],
-    if (intent != null) 'intent': [for (final e in intent!) e.encode()],
+    if (dialogAction != null) 'dialog_action': [dialogAction!.encode()],
+    if (intent != null) 'intent': [intent!.encode()],
   };
 }
 
@@ -723,15 +694,14 @@ final class Lexv2modelsIntentSuccessConditional {
 
   final List<Lexv2modelsIntentConditionalBranch>? conditionalBranch;
 
-  final List<Lexv2modelsIntentDefaultBranch>? defaultBranch;
+  final Lexv2modelsIntentDefaultBranch? defaultBranch;
 
   @internal
   Map<String, Object?> encode() => {
     'active': active.toTfJson(),
     if (conditionalBranch != null)
       'conditional_branch': [for (final e in conditionalBranch!) e.encode()],
-    if (defaultBranch != null)
-      'default_branch': [for (final e in defaultBranch!) e.encode()],
+    if (defaultBranch != null) 'default_branch': [defaultBranch!.encode()],
   };
 }
 
@@ -748,16 +718,15 @@ final class Lexv2modelsIntentSuccessNextStep {
 
   final TfArg<Map<String, String>>? sessionAttributes;
 
-  final List<Lexv2modelsIntentDialogAction>? dialogAction;
+  final Lexv2modelsIntentDialogAction? dialogAction;
 
-  final List<Lexv2modelsIntent>? intent;
+  final Lexv2modelsIntent? intent;
 
   @internal
   Map<String, Object?> encode() => {
     'session_attributes': ?sessionAttributes?.toTfJson(),
-    if (dialogAction != null)
-      'dialog_action': [for (final e in dialogAction!) e.encode()],
-    if (intent != null) 'intent': [for (final e in intent!) e.encode()],
+    if (dialogAction != null) 'dialog_action': [dialogAction!.encode()],
+    if (intent != null) 'intent': [intent!.encode()],
   };
 }
 
@@ -798,15 +767,14 @@ final class Lexv2modelsIntentTimeoutConditional {
 
   final List<Lexv2modelsIntentConditionalBranch>? conditionalBranch;
 
-  final List<Lexv2modelsIntentDefaultBranch>? defaultBranch;
+  final Lexv2modelsIntentDefaultBranch? defaultBranch;
 
   @internal
   Map<String, Object?> encode() => {
     'active': active.toTfJson(),
     if (conditionalBranch != null)
       'conditional_branch': [for (final e in conditionalBranch!) e.encode()],
-    if (defaultBranch != null)
-      'default_branch': [for (final e in defaultBranch!) e.encode()],
+    if (defaultBranch != null) 'default_branch': [defaultBranch!.encode()],
   };
 }
 
@@ -823,16 +791,15 @@ final class Lexv2modelsIntentTimeoutNextStep {
 
   final TfArg<Map<String, String>>? sessionAttributes;
 
-  final List<Lexv2modelsIntentDialogAction>? dialogAction;
+  final Lexv2modelsIntentDialogAction? dialogAction;
 
-  final List<Lexv2modelsIntent>? intent;
+  final Lexv2modelsIntent? intent;
 
   @internal
   Map<String, Object?> encode() => {
     'session_attributes': ?sessionAttributes?.toTfJson(),
-    if (dialogAction != null)
-      'dialog_action': [for (final e in dialogAction!) e.encode()],
-    if (intent != null) 'intent': [for (final e in intent!) e.encode()],
+    if (dialogAction != null) 'dialog_action': [dialogAction!.encode()],
+    if (intent != null) 'intent': [intent!.encode()],
   };
 }
 
@@ -872,15 +839,14 @@ final class Lexv2modelsIntentConfirmationConditional {
 
   final List<Lexv2modelsIntentConditionalBranch>? conditionalBranch;
 
-  final List<Lexv2modelsIntentDefaultBranch>? defaultBranch;
+  final Lexv2modelsIntentDefaultBranch? defaultBranch;
 
   @internal
   Map<String, Object?> encode() => {
     'active': active.toTfJson(),
     if (conditionalBranch != null)
       'conditional_branch': [for (final e in conditionalBranch!) e.encode()],
-    if (defaultBranch != null)
-      'default_branch': [for (final e in defaultBranch!) e.encode()],
+    if (defaultBranch != null) 'default_branch': [defaultBranch!.encode()],
   };
 }
 
@@ -896,16 +862,15 @@ final class Lexv2modelsIntentConfirmationNextStep {
 
   final TfArg<Map<String, String>>? sessionAttributes;
 
-  final List<Lexv2modelsIntentDialogAction>? dialogAction;
+  final Lexv2modelsIntentDialogAction? dialogAction;
 
-  final List<Lexv2modelsIntent>? intent;
+  final Lexv2modelsIntent? intent;
 
   @internal
   Map<String, Object?> encode() => {
     'session_attributes': ?sessionAttributes?.toTfJson(),
-    if (dialogAction != null)
-      'dialog_action': [for (final e in dialogAction!) e.encode()],
-    if (intent != null) 'intent': [for (final e in intent!) e.encode()],
+    if (dialogAction != null) 'dialog_action': [dialogAction!.encode()],
+    if (intent != null) 'intent': [intent!.encode()],
   };
 }
 
@@ -944,15 +909,14 @@ final class Lexv2modelsIntentDeclinationConditional {
 
   final List<Lexv2modelsIntentConditionalBranch>? conditionalBranch;
 
-  final List<Lexv2modelsIntentDefaultBranch>? defaultBranch;
+  final Lexv2modelsIntentDefaultBranch? defaultBranch;
 
   @internal
   Map<String, Object?> encode() => {
     'active': active.toTfJson(),
     if (conditionalBranch != null)
       'conditional_branch': [for (final e in conditionalBranch!) e.encode()],
-    if (defaultBranch != null)
-      'default_branch': [for (final e in defaultBranch!) e.encode()],
+    if (defaultBranch != null) 'default_branch': [defaultBranch!.encode()],
   };
 }
 
@@ -968,16 +932,15 @@ final class Lexv2modelsIntentDeclinationNextStep {
 
   final TfArg<Map<String, String>>? sessionAttributes;
 
-  final List<Lexv2modelsIntentDialogAction>? dialogAction;
+  final Lexv2modelsIntentDialogAction? dialogAction;
 
-  final List<Lexv2modelsIntent>? intent;
+  final Lexv2modelsIntent? intent;
 
   @internal
   Map<String, Object?> encode() => {
     'session_attributes': ?sessionAttributes?.toTfJson(),
-    if (dialogAction != null)
-      'dialog_action': [for (final e in dialogAction!) e.encode()],
-    if (intent != null) 'intent': [for (final e in intent!) e.encode()],
+    if (dialogAction != null) 'dialog_action': [dialogAction!.encode()],
+    if (intent != null) 'intent': [intent!.encode()],
   };
 }
 
@@ -1075,27 +1038,25 @@ final class Lexv2modelsIntentPromptAttemptsSpecification {
 
   final TfArg<String> mapBlockKey;
 
-  final List<Lexv2modelsIntentAllowedInputTypes>? allowedInputTypes;
+  final Lexv2modelsIntentAllowedInputTypes? allowedInputTypes;
 
-  final List<Lexv2modelsIntentAudioAndDtmfInputSpecification>?
+  final Lexv2modelsIntentAudioAndDtmfInputSpecification?
   audioAndDtmfInputSpecification;
 
-  final List<Lexv2modelsIntentTextInputSpecification>? textInputSpecification;
+  final Lexv2modelsIntentTextInputSpecification? textInputSpecification;
 
   @internal
   Map<String, Object?> encode() => {
     'allow_interrupt': ?allowInterrupt?.toTfJson(),
     'map_block_key': mapBlockKey.toTfJson(),
     if (allowedInputTypes != null)
-      'allowed_input_types': [for (final e in allowedInputTypes!) e.encode()],
+      'allowed_input_types': [allowedInputTypes!.encode()],
     if (audioAndDtmfInputSpecification != null)
       'audio_and_dtmf_input_specification': [
-        for (final e in audioAndDtmfInputSpecification!) e.encode(),
+        audioAndDtmfInputSpecification!.encode(),
       ],
     if (textInputSpecification != null)
-      'text_input_specification': [
-        for (final e in textInputSpecification!) e.encode(),
-      ],
+      'text_input_specification': [textInputSpecification!.encode()],
   };
 }
 
@@ -1131,17 +1092,17 @@ final class Lexv2modelsIntentAudioAndDtmfInputSpecification {
 
   final TfArg<num> startTimeoutMs;
 
-  final List<Lexv2modelsIntentAudioSpecification>? audioSpecification;
+  final Lexv2modelsIntentAudioSpecification? audioSpecification;
 
-  final List<Lexv2modelsIntentDtmfSpecification>? dtmfSpecification;
+  final Lexv2modelsIntentDtmfSpecification? dtmfSpecification;
 
   @internal
   Map<String, Object?> encode() => {
     'start_timeout_ms': startTimeoutMs.toTfJson(),
     if (audioSpecification != null)
-      'audio_specification': [for (final e in audioSpecification!) e.encode()],
+      'audio_specification': [audioSpecification!.encode()],
     if (dtmfSpecification != null)
-      'dtmf_specification': [for (final e in dtmfSpecification!) e.encode()],
+      'dtmf_specification': [dtmfSpecification!.encode()],
   };
 }
 
@@ -1234,10 +1195,10 @@ final class Lexv2modelsIntentFulfillmentCodeHook {
 
   final TfArg<bool> enabled;
 
-  final List<Lexv2modelsIntentFulfillmentUpdatesSpecification>?
+  final Lexv2modelsIntentFulfillmentUpdatesSpecification?
   fulfillmentUpdatesSpecification;
 
-  final List<Lexv2modelsIntentPostFulfillmentStatusSpecification>?
+  final Lexv2modelsIntentPostFulfillmentStatusSpecification?
   postFulfillmentStatusSpecification;
 
   @internal
@@ -1246,11 +1207,11 @@ final class Lexv2modelsIntentFulfillmentCodeHook {
     'enabled': enabled.toTfJson(),
     if (fulfillmentUpdatesSpecification != null)
       'fulfillment_updates_specification': [
-        for (final e in fulfillmentUpdatesSpecification!) e.encode(),
+        fulfillmentUpdatesSpecification!.encode(),
       ],
     if (postFulfillmentStatusSpecification != null)
       'post_fulfillment_status_specification': [
-        for (final e in postFulfillmentStatusSpecification!) e.encode(),
+        postFulfillmentStatusSpecification!.encode(),
       ],
   };
 }
@@ -1270,18 +1231,16 @@ final class Lexv2modelsIntentFulfillmentUpdatesSpecification {
 
   final TfArg<num>? timeoutInSeconds;
 
-  final List<Lexv2modelsIntentStartResponse>? startResponse;
+  final Lexv2modelsIntentStartResponse? startResponse;
 
-  final List<Lexv2modelsIntentUpdateResponse>? updateResponse;
+  final Lexv2modelsIntentUpdateResponse? updateResponse;
 
   @internal
   Map<String, Object?> encode() => {
     'active': active.toTfJson(),
     'timeout_in_seconds': ?timeoutInSeconds?.toTfJson(),
-    if (startResponse != null)
-      'start_response': [for (final e in startResponse!) e.encode()],
-    if (updateResponse != null)
-      'update_response': [for (final e in updateResponse!) e.encode()],
+    if (startResponse != null) 'start_response': [startResponse!.encode()],
+    if (updateResponse != null) 'update_response': [updateResponse!.encode()],
   };
 }
 
@@ -1351,44 +1310,44 @@ final class Lexv2modelsIntentPostFulfillmentStatusSpecification {
     this.timeoutResponse,
   });
 
-  final List<Lexv2modelsIntentFailureConditional>? failureConditional;
+  final Lexv2modelsIntentFailureConditional? failureConditional;
 
-  final List<Lexv2modelsIntentFailureNextStep>? failureNextStep;
+  final Lexv2modelsIntentFailureNextStep? failureNextStep;
 
-  final List<Lexv2modelsIntentFailureResponse>? failureResponse;
+  final Lexv2modelsIntentFailureResponse? failureResponse;
 
-  final List<Lexv2modelsIntentSuccessConditional>? successConditional;
+  final Lexv2modelsIntentSuccessConditional? successConditional;
 
-  final List<Lexv2modelsIntentSuccessNextStep>? successNextStep;
+  final Lexv2modelsIntentSuccessNextStep? successNextStep;
 
-  final List<Lexv2modelsIntentSuccessResponse>? successResponse;
+  final Lexv2modelsIntentSuccessResponse? successResponse;
 
-  final List<Lexv2modelsIntentTimeoutConditional>? timeoutConditional;
+  final Lexv2modelsIntentTimeoutConditional? timeoutConditional;
 
-  final List<Lexv2modelsIntentTimeoutNextStep>? timeoutNextStep;
+  final Lexv2modelsIntentTimeoutNextStep? timeoutNextStep;
 
-  final List<Lexv2modelsIntentTimeoutResponse>? timeoutResponse;
+  final Lexv2modelsIntentTimeoutResponse? timeoutResponse;
 
   @internal
   Map<String, Object?> encode() => {
     if (failureConditional != null)
-      'failure_conditional': [for (final e in failureConditional!) e.encode()],
+      'failure_conditional': [failureConditional!.encode()],
     if (failureNextStep != null)
-      'failure_next_step': [for (final e in failureNextStep!) e.encode()],
+      'failure_next_step': [failureNextStep!.encode()],
     if (failureResponse != null)
-      'failure_response': [for (final e in failureResponse!) e.encode()],
+      'failure_response': [failureResponse!.encode()],
     if (successConditional != null)
-      'success_conditional': [for (final e in successConditional!) e.encode()],
+      'success_conditional': [successConditional!.encode()],
     if (successNextStep != null)
-      'success_next_step': [for (final e in successNextStep!) e.encode()],
+      'success_next_step': [successNextStep!.encode()],
     if (successResponse != null)
-      'success_response': [for (final e in successResponse!) e.encode()],
+      'success_response': [successResponse!.encode()],
     if (timeoutConditional != null)
-      'timeout_conditional': [for (final e in timeoutConditional!) e.encode()],
+      'timeout_conditional': [timeoutConditional!.encode()],
     if (timeoutNextStep != null)
-      'timeout_next_step': [for (final e in timeoutNextStep!) e.encode()],
+      'timeout_next_step': [timeoutNextStep!.encode()],
     if (timeoutResponse != null)
-      'timeout_response': [for (final e in timeoutResponse!) e.encode()],
+      'timeout_response': [timeoutResponse!.encode()],
   };
 }
 
@@ -1403,22 +1362,21 @@ final class Lexv2modelsIntentInitialResponseSetting {
     this.nextStep,
   });
 
-  final List<Lexv2modelsIntentCodeHook>? codeHook;
+  final Lexv2modelsIntentCodeHook? codeHook;
 
-  final List<Lexv2modelsIntentConditional>? conditional;
+  final Lexv2modelsIntentConditional? conditional;
 
-  final List<Lexv2modelsIntentInitialResponse>? initialResponse;
+  final Lexv2modelsIntentInitialResponse? initialResponse;
 
-  final List<Lexv2modelsIntentNextStep>? nextStep;
+  final Lexv2modelsIntentNextStep? nextStep;
 
   @internal
   Map<String, Object?> encode() => {
-    if (codeHook != null) 'code_hook': [for (final e in codeHook!) e.encode()],
-    if (conditional != null)
-      'conditional': [for (final e in conditional!) e.encode()],
+    if (codeHook != null) 'code_hook': [codeHook!.encode()],
+    if (conditional != null) 'conditional': [conditional!.encode()],
     if (initialResponse != null)
-      'initial_response': [for (final e in initialResponse!) e.encode()],
-    if (nextStep != null) 'next_step': [for (final e in nextStep!) e.encode()],
+      'initial_response': [initialResponse!.encode()],
+    if (nextStep != null) 'next_step': [nextStep!.encode()],
   };
 }
 
@@ -1512,21 +1470,16 @@ final class Lexv2modelsIntentQnaIntentConfiguration {
     this.dataSourceConfiguration,
   });
 
-  final List<Lexv2modelsIntentBedrockModelConfiguration>?
-  bedrockModelConfiguration;
+  final Lexv2modelsIntentBedrockModelConfiguration? bedrockModelConfiguration;
 
-  final List<Lexv2modelsIntentDataSourceConfiguration>? dataSourceConfiguration;
+  final Lexv2modelsIntentDataSourceConfiguration? dataSourceConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
     if (bedrockModelConfiguration != null)
-      'bedrock_model_configuration': [
-        for (final e in bedrockModelConfiguration!) e.encode(),
-      ],
+      'bedrock_model_configuration': [bedrockModelConfiguration!.encode()],
     if (dataSourceConfiguration != null)
-      'data_source_configuration': [
-        for (final e in dataSourceConfiguration!) e.encode(),
-      ],
+      'data_source_configuration': [dataSourceConfiguration!.encode()],
   };
 }
 
@@ -1547,15 +1500,14 @@ final class Lexv2modelsIntentBedrockModelConfiguration {
 
   final TfArg<String>? traceStatus;
 
-  final List<Lexv2modelsIntentGuardrail>? guardrail;
+  final Lexv2modelsIntentGuardrail? guardrail;
 
   @internal
   Map<String, Object?> encode() => {
     'custom_prompt': ?customPrompt?.toTfJson(),
     'model_arn': modelArn.toTfJson(),
     'trace_status': ?traceStatus?.toTfJson(),
-    if (guardrail != null)
-      'guardrail': [for (final e in guardrail!) e.encode()],
+    if (guardrail != null) 'guardrail': [guardrail!.encode()],
   };
 }
 
@@ -1589,28 +1541,24 @@ final class Lexv2modelsIntentDataSourceConfiguration {
     this.opensearchConfiguration,
   });
 
-  final List<Lexv2modelsIntentBedrockKnowledgeStoreConfiguration>?
+  final Lexv2modelsIntentBedrockKnowledgeStoreConfiguration?
   bedrockKnowledgeStoreConfiguration;
 
-  final List<Lexv2modelsIntentDataSourceConfigurationKendraConfiguration>?
+  final Lexv2modelsIntentDataSourceConfigurationKendraConfiguration?
   kendraConfiguration;
 
-  final List<Lexv2modelsIntentOpensearchConfiguration>? opensearchConfiguration;
+  final Lexv2modelsIntentOpensearchConfiguration? opensearchConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
     if (bedrockKnowledgeStoreConfiguration != null)
       'bedrock_knowledge_store_configuration': [
-        for (final e in bedrockKnowledgeStoreConfiguration!) e.encode(),
+        bedrockKnowledgeStoreConfiguration!.encode(),
       ],
     if (kendraConfiguration != null)
-      'kendra_configuration': [
-        for (final e in kendraConfiguration!) e.encode(),
-      ],
+      'kendra_configuration': [kendraConfiguration!.encode()],
     if (opensearchConfiguration != null)
-      'opensearch_configuration': [
-        for (final e in opensearchConfiguration!) e.encode(),
-      ],
+      'opensearch_configuration': [opensearchConfiguration!.encode()],
   };
 }
 
@@ -1628,9 +1576,7 @@ final class Lexv2modelsIntentBedrockKnowledgeStoreConfiguration {
 
   final TfArg<bool>? exactResponse;
 
-  final List<
-    Lexv2modelsIntentBedrockKnowledgeStoreConfigurationExactResponseFields
-  >?
+  final Lexv2modelsIntentBedrockKnowledgeStoreConfigurationExactResponseFields?
   exactResponseFields;
 
   @internal
@@ -1638,9 +1584,7 @@ final class Lexv2modelsIntentBedrockKnowledgeStoreConfiguration {
     'bedrock_knowledge_base_arn': bedrockKnowledgeBaseArn.toTfJson(),
     'exact_response': ?exactResponse?.toTfJson(),
     if (exactResponseFields != null)
-      'exact_response_fields': [
-        for (final e in exactResponseFields!) e.encode(),
-      ],
+      'exact_response_fields': [exactResponseFields!.encode()],
   };
 }
 
@@ -1706,7 +1650,7 @@ final class Lexv2modelsIntentOpensearchConfiguration {
 
   final TfArg<String> indexName;
 
-  final List<Lexv2modelsIntentOpensearchConfigurationExactResponseFields>?
+  final Lexv2modelsIntentOpensearchConfigurationExactResponseFields?
   exactResponseFields;
 
   @internal
@@ -1716,9 +1660,7 @@ final class Lexv2modelsIntentOpensearchConfiguration {
     'include_fields': ?includeFields?.toTfJson(),
     'index_name': indexName.toTfJson(),
     if (exactResponseFields != null)
-      'exact_response_fields': [
-        for (final e in exactResponseFields!) e.encode(),
-      ],
+      'exact_response_fields': [exactResponseFields!.encode()],
   };
 }
 
@@ -1785,15 +1727,15 @@ final class AwsLexv2modelsIntent extends Resource {
     required TfArg<String> name,
     TfArg<String>? parentIntentSignature,
     TfArg<String>? region,
-    List<Lexv2modelsIntentClosingSetting>? closingSetting,
-    List<Lexv2modelsIntentConfirmationSetting>? confirmationSetting,
-    List<Lexv2modelsIntentDialogCodeHook>? dialogCodeHook,
-    List<Lexv2modelsIntentFulfillmentCodeHook>? fulfillmentCodeHook,
-    List<Lexv2modelsIntentInitialResponseSetting>? initialResponseSetting,
+    Lexv2modelsIntentClosingSetting? closingSetting,
+    Lexv2modelsIntentConfirmationSetting? confirmationSetting,
+    Lexv2modelsIntentDialogCodeHook? dialogCodeHook,
+    Lexv2modelsIntentFulfillmentCodeHook? fulfillmentCodeHook,
+    Lexv2modelsIntentInitialResponseSetting? initialResponseSetting,
     List<Lexv2modelsIntentInputContext>? inputContext,
-    List<Lexv2modelsIntentKendraConfiguration>? kendraConfiguration,
+    Lexv2modelsIntentKendraConfiguration? kendraConfiguration,
     List<Lexv2modelsIntentOutputContext>? outputContext,
-    List<Lexv2modelsIntentQnaIntentConfiguration>? qnaIntentConfiguration,
+    Lexv2modelsIntentQnaIntentConfiguration? qnaIntentConfiguration,
     List<Lexv2modelsIntentSampleUtterance>? sampleUtterance,
     List<Lexv2modelsIntentSlotPriority>? slotPriority,
     super.lifecycle,
@@ -1811,24 +1753,20 @@ final class AwsLexv2modelsIntent extends Resource {
            'parent_intent_signature': ?parentIntentSignature,
            'region': ?region,
            if (closingSetting != null)
-             'closing_setting': TfArg.literal([
-               for (final e in closingSetting) e.encode(),
-             ]),
+             'closing_setting': TfArg.literal([closingSetting.encode()]),
            if (confirmationSetting != null)
              'confirmation_setting': TfArg.literal([
-               for (final e in confirmationSetting) e.encode(),
+               confirmationSetting.encode(),
              ]),
            if (dialogCodeHook != null)
-             'dialog_code_hook': TfArg.literal([
-               for (final e in dialogCodeHook) e.encode(),
-             ]),
+             'dialog_code_hook': TfArg.literal([dialogCodeHook.encode()]),
            if (fulfillmentCodeHook != null)
              'fulfillment_code_hook': TfArg.literal([
-               for (final e in fulfillmentCodeHook) e.encode(),
+               fulfillmentCodeHook.encode(),
              ]),
            if (initialResponseSetting != null)
              'initial_response_setting': TfArg.literal([
-               for (final e in initialResponseSetting) e.encode(),
+               initialResponseSetting.encode(),
              ]),
            if (inputContext != null)
              'input_context': TfArg.literal([
@@ -1836,7 +1774,7 @@ final class AwsLexv2modelsIntent extends Resource {
              ]),
            if (kendraConfiguration != null)
              'kendra_configuration': TfArg.literal([
-               for (final e in kendraConfiguration) e.encode(),
+               kendraConfiguration.encode(),
              ]),
            if (outputContext != null)
              'output_context': TfArg.literal([
@@ -1844,7 +1782,7 @@ final class AwsLexv2modelsIntent extends Resource {
              ]),
            if (qnaIntentConfiguration != null)
              'qna_intent_configuration': TfArg.literal([
-               for (final e in qnaIntentConfiguration) e.encode(),
+               qnaIntentConfiguration.encode(),
              ]),
            if (sampleUtterance != null)
              'sample_utterance': TfArg.literal([

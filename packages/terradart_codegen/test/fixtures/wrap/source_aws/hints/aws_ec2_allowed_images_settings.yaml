@@ -7,3 +7,6 @@ properties:
     enum_values:
       - "enabled"
       - "audit-mode"
+single_blocks:
+  - "image_criterion.creation_date_condition"
+  - "image_criterion.deprecation_time_condition"

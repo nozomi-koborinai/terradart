@@ -18,7 +18,7 @@ final class SagemakerAlgorithmInferenceSpecification {
     this.supportedRealtimeInferenceInstanceTypes,
     this.supportedResponseMimeTypes,
     this.supportedTransformInstanceTypes,
-    this.containers,
+    required this.containers,
   });
 
   final TfArg<List<String>>? supportedContentTypes;
@@ -31,7 +31,7 @@ final class SagemakerAlgorithmInferenceSpecification {
   final EnumList<SagemakerAlgorithmSupportedTransformInstanceTypes>?
   supportedTransformInstanceTypes;
 
-  final List<SagemakerAlgorithmContainers>? containers;
+  final List<SagemakerAlgorithmContainers> containers;
 
   @internal
   Map<String, Object?> encode() => {
@@ -41,8 +41,7 @@ final class SagemakerAlgorithmInferenceSpecification {
     'supported_response_mime_types': ?supportedResponseMimeTypes?.toTfJson(),
     'supported_transform_instance_types': ?supportedTransformInstanceTypes
         ?.toTfJson(),
-    if (containers != null)
-      'containers': [for (final e in containers!) e.encode()],
+    'containers': [for (final e in containers) e.encode()],
   };
 }
 
@@ -2080,13 +2079,13 @@ final class SagemakerAlgorithmContainers {
 
   final TfArg<String>? productId;
 
-  final List<SagemakerAlgorithmAdditionalS3DataSource>? additionalS3DataSource;
+  final SagemakerAlgorithmAdditionalS3DataSource? additionalS3DataSource;
 
-  final List<SagemakerAlgorithmBaseModel>? baseModel;
+  final SagemakerAlgorithmBaseModel? baseModel;
 
-  final List<SagemakerAlgorithmModelDataSource>? modelDataSource;
+  final SagemakerAlgorithmModelDataSource? modelDataSource;
 
-  final List<SagemakerAlgorithmModelInput>? modelInput;
+  final SagemakerAlgorithmModelInput? modelInput;
 
   @internal
   Map<String, Object?> encode() => {
@@ -2102,15 +2101,11 @@ final class SagemakerAlgorithmContainers {
     'nearest_model_name': ?nearestModelName?.toTfJson(),
     'product_id': ?productId?.toTfJson(),
     if (additionalS3DataSource != null)
-      'additional_s3_data_source': [
-        for (final e in additionalS3DataSource!) e.encode(),
-      ],
-    if (baseModel != null)
-      'base_model': [for (final e in baseModel!) e.encode()],
+      'additional_s3_data_source': [additionalS3DataSource!.encode()],
+    if (baseModel != null) 'base_model': [baseModel!.encode()],
     if (modelDataSource != null)
-      'model_data_source': [for (final e in modelDataSource!) e.encode()],
-    if (modelInput != null)
-      'model_input': [for (final e in modelInput!) e.encode()],
+      'model_data_source': [modelDataSource!.encode()],
+    if (modelInput != null) 'model_input': [modelInput!.encode()],
   };
 }
 
@@ -2207,12 +2202,11 @@ final class SagemakerAlgorithmBaseModel {
 final class SagemakerAlgorithmModelDataSource {
   const SagemakerAlgorithmModelDataSource({this.s3DataSource});
 
-  final List<SagemakerAlgorithmS3DataSource>? s3DataSource;
+  final SagemakerAlgorithmS3DataSource? s3DataSource;
 
   @internal
   Map<String, Object?> encode() => {
-    if (s3DataSource != null)
-      's3_data_source': [for (final e in s3DataSource!) e.encode()],
+    if (s3DataSource != null) 's3_data_source': [s3DataSource!.encode()],
   };
 }
 
@@ -2243,9 +2237,9 @@ final class SagemakerAlgorithmS3DataSource {
 
   final TfArg<String> s3Uri;
 
-  final List<SagemakerAlgorithmHubAccessConfig>? hubAccessConfig;
+  final SagemakerAlgorithmHubAccessConfig? hubAccessConfig;
 
-  final List<SagemakerAlgorithmModelAccessConfig>? modelAccessConfig;
+  final SagemakerAlgorithmModelAccessConfig? modelAccessConfig;
 
   @internal
   Map<String, Object?> encode() => {
@@ -2256,9 +2250,9 @@ final class SagemakerAlgorithmS3DataSource {
     's3_data_type': s3DataType.toTfJson(),
     's3_uri': s3Uri.toTfJson(),
     if (hubAccessConfig != null)
-      'hub_access_config': [for (final e in hubAccessConfig!) e.encode()],
+      'hub_access_config': [hubAccessConfig!.encode()],
     if (modelAccessConfig != null)
-      'model_access_config': [for (final e in modelAccessConfig!) e.encode()],
+      'model_access_config': [modelAccessConfig!.encode()],
   };
 }
 
@@ -2340,7 +2334,7 @@ final class SagemakerAlgorithmTrainingSpecification {
     this.metricDefinitions,
     this.supportedHyperParameters,
     this.supportedTuningJobObjectiveMetrics,
-    this.trainingChannels,
+    required this.trainingChannels,
   });
 
   final EnumList<SagemakerAlgorithmSupportedTrainingInstanceTypes>
@@ -2352,7 +2346,7 @@ final class SagemakerAlgorithmTrainingSpecification {
 
   final TfArg<String>? trainingImageDigest;
 
-  final List<SagemakerAlgorithmAdditionalS3DataSource>? additionalS3DataSource;
+  final SagemakerAlgorithmAdditionalS3DataSource? additionalS3DataSource;
 
   final List<SagemakerAlgorithmMetricDefinitions>? metricDefinitions;
 
@@ -2362,7 +2356,7 @@ final class SagemakerAlgorithmTrainingSpecification {
   final List<SagemakerAlgorithmSupportedTuningJobObjectiveMetrics>?
   supportedTuningJobObjectiveMetrics;
 
-  final List<SagemakerAlgorithmTrainingChannels>? trainingChannels;
+  final List<SagemakerAlgorithmTrainingChannels> trainingChannels;
 
   @internal
   Map<String, Object?> encode() => {
@@ -2372,9 +2366,7 @@ final class SagemakerAlgorithmTrainingSpecification {
     'training_image': trainingImage.toTfJson(),
     'training_image_digest': ?trainingImageDigest?.toTfJson(),
     if (additionalS3DataSource != null)
-      'additional_s3_data_source': [
-        for (final e in additionalS3DataSource!) e.encode(),
-      ],
+      'additional_s3_data_source': [additionalS3DataSource!.encode()],
     if (metricDefinitions != null)
       'metric_definitions': [for (final e in metricDefinitions!) e.encode()],
     if (supportedHyperParameters != null)
@@ -2385,8 +2377,7 @@ final class SagemakerAlgorithmTrainingSpecification {
       'supported_tuning_job_objective_metrics': [
         for (final e in supportedTuningJobObjectiveMetrics!) e.encode(),
       ],
-    if (trainingChannels != null)
-      'training_channels': [for (final e in trainingChannels!) e.encode()],
+    'training_channels': [for (final e in trainingChannels) e.encode()],
   };
 }
 
@@ -3545,7 +3536,7 @@ final class SagemakerAlgorithmSupportedHyperParameters {
 
   final SagemakerAlgorithmSupportedHyperParametersType type;
 
-  final List<SagemakerAlgorithmRange>? range;
+  final SagemakerAlgorithmRange? range;
 
   @internal
   Map<String, Object?> encode() => {
@@ -3555,7 +3546,7 @@ final class SagemakerAlgorithmSupportedHyperParameters {
     'is_tunable': ?isTunable?.toTfJson(),
     'name': name.toTfJson(),
     'type': type.toTfJson(),
-    if (range != null) 'range': [for (final e in range!) e.encode()],
+    if (range != null) 'range': [range!.encode()],
   };
 }
 
@@ -3602,28 +3593,28 @@ final class SagemakerAlgorithmRange {
     this.integerParameterRangeSpecification,
   });
 
-  final List<SagemakerAlgorithmCategoricalParameterRangeSpecification>?
+  final SagemakerAlgorithmCategoricalParameterRangeSpecification?
   categoricalParameterRangeSpecification;
 
-  final List<SagemakerAlgorithmContinuousParameterRangeSpecification>?
+  final SagemakerAlgorithmContinuousParameterRangeSpecification?
   continuousParameterRangeSpecification;
 
-  final List<SagemakerAlgorithmIntegerParameterRangeSpecification>?
+  final SagemakerAlgorithmIntegerParameterRangeSpecification?
   integerParameterRangeSpecification;
 
   @internal
   Map<String, Object?> encode() => {
     if (categoricalParameterRangeSpecification != null)
       'categorical_parameter_range_specification': [
-        for (final e in categoricalParameterRangeSpecification!) e.encode(),
+        categoricalParameterRangeSpecification!.encode(),
       ],
     if (continuousParameterRangeSpecification != null)
       'continuous_parameter_range_specification': [
-        for (final e in continuousParameterRangeSpecification!) e.encode(),
+        continuousParameterRangeSpecification!.encode(),
       ],
     if (integerParameterRangeSpecification != null)
       'integer_parameter_range_specification': [
-        for (final e in integerParameterRangeSpecification!) e.encode(),
+        integerParameterRangeSpecification!.encode(),
       ],
   };
 }
@@ -3824,18 +3815,17 @@ extension type const SagemakerAlgorithmSupportedInputModes._(TfArg<String> _)
 final class SagemakerAlgorithmValidationSpecification {
   const SagemakerAlgorithmValidationSpecification({
     required this.validationRole,
-    this.validationProfiles,
+    required this.validationProfiles,
   });
 
   final RefTo<AwsIamRole> validationRole;
 
-  final List<SagemakerAlgorithmValidationProfiles>? validationProfiles;
+  final SagemakerAlgorithmValidationProfiles validationProfiles;
 
   @internal
   Map<String, Object?> encode() => {
     'validation_role': validationRole.encodeAs('arn').toTfJson(),
-    if (validationProfiles != null)
-      'validation_profiles': [for (final e in validationProfiles!) e.encode()],
+    'validation_profiles': [validationProfiles.encode()],
   };
 }
 
@@ -3845,27 +3835,22 @@ final class SagemakerAlgorithmValidationSpecification {
 final class SagemakerAlgorithmValidationProfiles {
   const SagemakerAlgorithmValidationProfiles({
     required this.profileName,
-    this.trainingJobDefinition,
+    required this.trainingJobDefinition,
     this.transformJobDefinition,
   });
 
   final TfArg<String> profileName;
 
-  final List<SagemakerAlgorithmTrainingJobDefinition>? trainingJobDefinition;
+  final SagemakerAlgorithmTrainingJobDefinition trainingJobDefinition;
 
-  final List<SagemakerAlgorithmTransformJobDefinition>? transformJobDefinition;
+  final SagemakerAlgorithmTransformJobDefinition? transformJobDefinition;
 
   @internal
   Map<String, Object?> encode() => {
     'profile_name': profileName.toTfJson(),
-    if (trainingJobDefinition != null)
-      'training_job_definition': [
-        for (final e in trainingJobDefinition!) e.encode(),
-      ],
+    'training_job_definition': [trainingJobDefinition.encode()],
     if (transformJobDefinition != null)
-      'transform_job_definition': [
-        for (final e in transformJobDefinition!) e.encode(),
-      ],
+      'transform_job_definition': [transformJobDefinition!.encode()],
   };
 }
 
@@ -3876,36 +3861,32 @@ final class SagemakerAlgorithmTrainingJobDefinition {
   const SagemakerAlgorithmTrainingJobDefinition({
     this.hyperParameters,
     required this.trainingInputMode,
-    this.inputDataConfig,
-    this.outputDataConfig,
-    this.resourceConfig,
-    this.stoppingCondition,
+    required this.inputDataConfig,
+    required this.outputDataConfig,
+    required this.resourceConfig,
+    required this.stoppingCondition,
   });
 
   final TfArg<Map<String, String>>? hyperParameters;
 
   final SagemakerAlgorithmTrainingInputMode trainingInputMode;
 
-  final List<SagemakerAlgorithmInputDataConfig>? inputDataConfig;
+  final List<SagemakerAlgorithmInputDataConfig> inputDataConfig;
 
-  final List<SagemakerAlgorithmOutputDataConfig>? outputDataConfig;
+  final SagemakerAlgorithmOutputDataConfig outputDataConfig;
 
-  final List<SagemakerAlgorithmResourceConfig>? resourceConfig;
+  final SagemakerAlgorithmResourceConfig resourceConfig;
 
-  final List<SagemakerAlgorithmStoppingCondition>? stoppingCondition;
+  final SagemakerAlgorithmStoppingCondition stoppingCondition;
 
   @internal
   Map<String, Object?> encode() => {
     'hyper_parameters': ?hyperParameters?.toTfJson(),
     'training_input_mode': trainingInputMode.toTfJson(),
-    if (inputDataConfig != null)
-      'input_data_config': [for (final e in inputDataConfig!) e.encode()],
-    if (outputDataConfig != null)
-      'output_data_config': [for (final e in outputDataConfig!) e.encode()],
-    if (resourceConfig != null)
-      'resource_config': [for (final e in resourceConfig!) e.encode()],
-    if (stoppingCondition != null)
-      'stopping_condition': [for (final e in stoppingCondition!) e.encode()],
+    'input_data_config': [for (final e in inputDataConfig) e.encode()],
+    'output_data_config': [outputDataConfig.encode()],
+    'resource_config': [resourceConfig.encode()],
+    'stopping_condition': [stoppingCondition.encode()],
   };
 }
 
@@ -3946,7 +3927,7 @@ final class SagemakerAlgorithmInputDataConfig {
     this.contentType,
     this.inputMode,
     this.recordWrapperType,
-    this.dataSource,
+    required this.dataSource,
     this.shuffleConfig,
   });
 
@@ -3960,9 +3941,9 @@ final class SagemakerAlgorithmInputDataConfig {
 
   final SagemakerAlgorithmRecordWrapperType? recordWrapperType;
 
-  final List<SagemakerAlgorithmInputDataConfigDataSource>? dataSource;
+  final SagemakerAlgorithmInputDataConfigDataSource dataSource;
 
-  final List<SagemakerAlgorithmShuffleConfig>? shuffleConfig;
+  final SagemakerAlgorithmShuffleConfig? shuffleConfig;
 
   @internal
   Map<String, Object?> encode() => {
@@ -3971,10 +3952,8 @@ final class SagemakerAlgorithmInputDataConfig {
     'content_type': ?contentType?.toTfJson(),
     'input_mode': ?inputMode?.toTfJson(),
     'record_wrapper_type': ?recordWrapperType?.toTfJson(),
-    if (dataSource != null)
-      'data_source': [for (final e in dataSource!) e.encode()],
-    if (shuffleConfig != null)
-      'shuffle_config': [for (final e in shuffleConfig!) e.encode()],
+    'data_source': [dataSource.encode()],
+    if (shuffleConfig != null) 'shuffle_config': [shuffleConfig!.encode()],
   };
 }
 
@@ -4032,18 +4011,15 @@ final class SagemakerAlgorithmInputDataConfigDataSource {
     this.s3DataSource,
   });
 
-  final List<SagemakerAlgorithmFileSystemDataSource>? fileSystemDataSource;
+  final SagemakerAlgorithmFileSystemDataSource? fileSystemDataSource;
 
-  final List<SagemakerAlgorithmInputDataConfigS3DataSource>? s3DataSource;
+  final SagemakerAlgorithmInputDataConfigS3DataSource? s3DataSource;
 
   @internal
   Map<String, Object?> encode() => {
     if (fileSystemDataSource != null)
-      'file_system_data_source': [
-        for (final e in fileSystemDataSource!) e.encode(),
-      ],
-    if (s3DataSource != null)
-      's3_data_source': [for (final e in s3DataSource!) e.encode()],
+      'file_system_data_source': [fileSystemDataSource!.encode()],
+    if (s3DataSource != null) 's3_data_source': [s3DataSource!.encode()],
   };
 }
 
@@ -4136,9 +4112,9 @@ final class SagemakerAlgorithmInputDataConfigS3DataSource {
 
   final TfArg<String> s3Uri;
 
-  final List<SagemakerAlgorithmHubAccessConfig>? hubAccessConfig;
+  final SagemakerAlgorithmHubAccessConfig? hubAccessConfig;
 
-  final List<SagemakerAlgorithmModelAccessConfig>? modelAccessConfig;
+  final SagemakerAlgorithmModelAccessConfig? modelAccessConfig;
 
   @internal
   Map<String, Object?> encode() => {
@@ -4148,9 +4124,9 @@ final class SagemakerAlgorithmInputDataConfigS3DataSource {
     's3_data_type': s3DataType.toTfJson(),
     's3_uri': s3Uri.toTfJson(),
     if (hubAccessConfig != null)
-      'hub_access_config': [for (final e in hubAccessConfig!) e.encode()],
+      'hub_access_config': [hubAccessConfig!.encode()],
     if (modelAccessConfig != null)
-      'model_access_config': [for (final e in modelAccessConfig!) e.encode()],
+      'model_access_config': [modelAccessConfig!.encode()],
   };
 }
 
@@ -4296,8 +4272,7 @@ final class SagemakerAlgorithmResourceConfig {
 
   final List<SagemakerAlgorithmInstanceGroups>? instanceGroups;
 
-  final List<SagemakerAlgorithmInstancePlacementConfig>?
-  instancePlacementConfig;
+  final SagemakerAlgorithmInstancePlacementConfig? instancePlacementConfig;
 
   @internal
   Map<String, Object?> encode() => {
@@ -4310,9 +4285,7 @@ final class SagemakerAlgorithmResourceConfig {
     if (instanceGroups != null)
       'instance_groups': [for (final e in instanceGroups!) e.encode()],
     if (instancePlacementConfig != null)
-      'instance_placement_config': [
-        for (final e in instancePlacementConfig!) e.encode(),
-      ],
+      'instance_placement_config': [instancePlacementConfig!.encode()],
   };
 }
 
@@ -5362,9 +5335,9 @@ final class SagemakerAlgorithmTransformJobDefinition {
     this.environment,
     this.maxConcurrentTransforms,
     this.maxPayloadInMb,
-    this.transformInput,
-    this.transformOutput,
-    this.transformResources,
+    required this.transformInput,
+    required this.transformOutput,
+    required this.transformResources,
   });
 
   final SagemakerAlgorithmBatchStrategy? batchStrategy;
@@ -5375,11 +5348,11 @@ final class SagemakerAlgorithmTransformJobDefinition {
 
   final TfArg<num>? maxPayloadInMb;
 
-  final List<SagemakerAlgorithmTransformInput>? transformInput;
+  final SagemakerAlgorithmTransformInput transformInput;
 
-  final List<SagemakerAlgorithmTransformOutput>? transformOutput;
+  final SagemakerAlgorithmTransformOutput transformOutput;
 
-  final List<SagemakerAlgorithmTransformResources>? transformResources;
+  final SagemakerAlgorithmTransformResources transformResources;
 
   @internal
   Map<String, Object?> encode() => {
@@ -5387,12 +5360,9 @@ final class SagemakerAlgorithmTransformJobDefinition {
     'environment': ?environment?.toTfJson(),
     'max_concurrent_transforms': ?maxConcurrentTransforms?.toTfJson(),
     'max_payload_in_mb': ?maxPayloadInMb?.toTfJson(),
-    if (transformInput != null)
-      'transform_input': [for (final e in transformInput!) e.encode()],
-    if (transformOutput != null)
-      'transform_output': [for (final e in transformOutput!) e.encode()],
-    if (transformResources != null)
-      'transform_resources': [for (final e in transformResources!) e.encode()],
+    'transform_input': [transformInput.encode()],
+    'transform_output': [transformOutput.encode()],
+    'transform_resources': [transformResources.encode()],
   };
 }
 
@@ -5426,7 +5396,7 @@ final class SagemakerAlgorithmTransformInput {
     this.compressionType,
     this.contentType,
     this.splitType,
-    this.dataSource,
+    required this.dataSource,
   });
 
   final SagemakerAlgorithmCompressionType? compressionType;
@@ -5435,15 +5405,14 @@ final class SagemakerAlgorithmTransformInput {
 
   final SagemakerAlgorithmSplitType? splitType;
 
-  final List<SagemakerAlgorithmTransformInputDataSource>? dataSource;
+  final SagemakerAlgorithmTransformInputDataSource dataSource;
 
   @internal
   Map<String, Object?> encode() => {
     'compression_type': ?compressionType?.toTfJson(),
     'content_type': ?contentType?.toTfJson(),
     'split_type': ?splitType?.toTfJson(),
-    if (dataSource != null)
-      'data_source': [for (final e in dataSource!) e.encode()],
+    'data_source': [dataSource.encode()],
   };
 }
 
@@ -5477,14 +5446,15 @@ extension type const SagemakerAlgorithmSplitType._(TfArg<String> _)
 /// `aws_sagemaker_algorithm` (derived from provider schema).
 @immutable
 final class SagemakerAlgorithmTransformInputDataSource {
-  const SagemakerAlgorithmTransformInputDataSource({this.s3DataSource});
+  const SagemakerAlgorithmTransformInputDataSource({
+    required this.s3DataSource,
+  });
 
-  final List<SagemakerAlgorithmTransformInputS3DataSource>? s3DataSource;
+  final SagemakerAlgorithmTransformInputS3DataSource s3DataSource;
 
   @internal
   Map<String, Object?> encode() => {
-    if (s3DataSource != null)
-      's3_data_source': [for (final e in s3DataSource!) e.encode()],
+    's3_data_source': [s3DataSource.encode()],
   };
 }
 
@@ -6164,9 +6134,9 @@ final class AwsSagemakerAlgorithm extends Resource {
     TfArg<bool>? certifyForMarketplace,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<SagemakerAlgorithmInferenceSpecification>? inferenceSpecification,
-    List<SagemakerAlgorithmTrainingSpecification>? trainingSpecification,
-    List<SagemakerAlgorithmValidationSpecification>? validationSpecification,
+    SagemakerAlgorithmInferenceSpecification? inferenceSpecification,
+    required SagemakerAlgorithmTrainingSpecification trainingSpecification,
+    SagemakerAlgorithmValidationSpecification? validationSpecification,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -6181,15 +6151,14 @@ final class AwsSagemakerAlgorithm extends Resource {
            'tags': ?tags,
            if (inferenceSpecification != null)
              'inference_specification': TfArg.literal([
-               for (final e in inferenceSpecification) e.encode(),
+               inferenceSpecification.encode(),
              ]),
-           if (trainingSpecification != null)
-             'training_specification': TfArg.literal([
-               for (final e in trainingSpecification) e.encode(),
-             ]),
+           'training_specification': TfArg.literal([
+             trainingSpecification.encode(),
+           ]),
            if (validationSpecification != null)
              'validation_specification': TfArg.literal([
-               for (final e in validationSpecification) e.encode(),
+               validationSpecification.encode(),
              ]),
          },
        );

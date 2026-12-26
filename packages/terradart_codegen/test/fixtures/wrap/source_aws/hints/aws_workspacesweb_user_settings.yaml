@@ -54,3 +54,6 @@ properties:
     enum_values:
       - "Disabled"
       - "Enabled"
+single_blocks:
+  - "cookie_synchronization_configuration"
+  - "toolbar_configuration"

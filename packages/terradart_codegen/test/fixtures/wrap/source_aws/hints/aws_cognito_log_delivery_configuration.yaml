@@ -13,3 +13,9 @@ properties:
         enum_values:
           - "ERROR"
           - "INFO"
+required_blocks:
+  - "log_configurations"
+single_blocks:
+  - "log_configurations.cloud_watch_logs_configuration"
+  - "log_configurations.firehose_configuration"
+  - "log_configurations.s3_configuration"

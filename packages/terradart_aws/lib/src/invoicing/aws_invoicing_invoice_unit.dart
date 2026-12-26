@@ -30,7 +30,7 @@ final class AwsInvoicingInvoiceUnit extends Resource {
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     TfArg<bool>? taxInheritanceDisabled,
-    List<InvoicingInvoiceUnitRule>? rule,
+    InvoicingInvoiceUnitRule? rule,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -44,8 +44,7 @@ final class AwsInvoicingInvoiceUnit extends Resource {
            'region': ?region,
            'tags': ?tags,
            'tax_inheritance_disabled': ?taxInheritanceDisabled,
-           if (rule != null)
-             'rule': TfArg.literal([for (final e in rule) e.encode()]),
+           if (rule != null) 'rule': TfArg.literal([rule.encode()]),
          },
        );
 

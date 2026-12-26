@@ -8,3 +8,6 @@ properties:
       - "AWS_CLOUD_FORMATION"
       - "AWS_SERVICE"
       - "AWS_TAGS"
+single_blocks:
+  - "cloudformation"
+  - "tags"

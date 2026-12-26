@@ -81,11 +81,9 @@ final class ShapesAwsStack extends Stack {
         'policy',
         name: literal.name,
         tier: .critical,
-        policy: [
-          ResiliencehubResiliencyPolicy(
-            region: [.new(rpo: .literal('1h'), rto: .literal('1h'))],
-          ),
-        ],
+        policy: ResiliencehubResiliencyPolicy(
+          region: .new(rpo: .literal('1h'), rto: .literal('1h')),
+        ),
       ),
     );
   }

@@ -14,3 +14,11 @@ properties:
     enum_values:
       - "ENABLED"
       - "DISABLED"
+required_blocks:
+  - "action"
+  - "criteria"
+single_blocks:
+  - "action"
+  - "action.external_integration_configuration"
+  - "action.finding_fields_update"
+  - "criteria"

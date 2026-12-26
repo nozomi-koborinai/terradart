@@ -68,7 +68,7 @@ final class AwsNetworkfirewallVpcEndpointAssociation extends Resource {
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     required RefTo<AwsVpc> vpcId,
-    List<NetworkfirewallVpcEndpointAssociationSubnetMapping>? subnetMapping,
+    required NetworkfirewallVpcEndpointAssociationSubnetMapping subnetMapping,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -81,10 +81,7 @@ final class AwsNetworkfirewallVpcEndpointAssociation extends Resource {
            'region': ?region,
            'tags': ?tags,
            'vpc_id': vpcId.encodeAs('id'),
-           if (subnetMapping != null)
-             'subnet_mapping': TfArg.literal([
-               for (final e in subnetMapping) e.encode(),
-             ]),
+           'subnet_mapping': TfArg.literal([subnetMapping.encode()]),
          },
        );
 

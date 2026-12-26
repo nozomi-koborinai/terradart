@@ -28,7 +28,7 @@ sealed class Resiliencehubv2InputSourceResourceConfiguration {
 
   /// Sets `eks`.
   const factory Resiliencehubv2InputSourceResourceConfiguration.eks(
-    List<Resiliencehubv2InputSourceEks> eks,
+    Resiliencehubv2InputSourceEks eks,
   ) = Resiliencehubv2InputSourceResourceConfigurationEks;
 
   /// Sets `resource_tag`.
@@ -92,7 +92,7 @@ final class Resiliencehubv2InputSourceResourceConfigurationEks
     extends Resiliencehubv2InputSourceResourceConfiguration {
   const Resiliencehubv2InputSourceResourceConfigurationEks(this.eks);
 
-  final List<Resiliencehubv2InputSourceEks> eks;
+  final Resiliencehubv2InputSourceEks eks;
 
   @internal
   @override
@@ -101,7 +101,7 @@ final class Resiliencehubv2InputSourceResourceConfigurationEks
   @internal
   @override
   Map<String, Object?> encode() => {
-    'eks': [for (final e in eks) e.encode()],
+    'eks': [eks.encode()],
   };
 }
 
@@ -159,14 +159,13 @@ final class Resiliencehubv2InputSourceEks {
 
   final TfArg<List<String>> namespaces;
 
-  final List<Resiliencehubv2InputSourceLabelSelector>? labelSelector;
+  final Resiliencehubv2InputSourceLabelSelector? labelSelector;
 
   @internal
   Map<String, Object?> encode() => {
     'cluster_arn': clusterArn.toTfJson(),
     'namespaces': namespaces.toTfJson(),
-    if (labelSelector != null)
-      'label_selector': [for (final e in labelSelector!) e.encode()],
+    if (labelSelector != null) 'label_selector': [labelSelector!.encode()],
   };
 }
 
@@ -271,7 +270,7 @@ final class AwsResiliencehubv2InputSource extends Resource {
     super.localName, {
     TfArg<String>? region,
     required RefTo<AwsResiliencehubv2Service> serviceArn,
-    List<Resiliencehubv2InputSourceResourceConfiguration>?
+    required Resiliencehubv2InputSourceResourceConfiguration
     resourceConfiguration,
     super.lifecycle,
     super.dependsOn,
@@ -282,10 +281,9 @@ final class AwsResiliencehubv2InputSource extends Resource {
          argMap: {
            'region': ?region,
            'service_arn': serviceArn.encodeAs('arn'),
-           if (resourceConfiguration != null)
-             'resource_configuration': TfArg.literal([
-               for (final e in resourceConfiguration) e.encode(),
-             ]),
+           'resource_configuration': TfArg.literal([
+             resourceConfiguration.encode(),
+           ]),
          },
        );
 

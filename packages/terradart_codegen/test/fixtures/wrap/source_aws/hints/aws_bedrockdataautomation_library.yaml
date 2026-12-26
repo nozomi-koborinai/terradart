@@ -7,3 +7,5 @@ properties:
     enum_values:
       - "ACTIVE"
       - "DELETING"
+single_blocks:
+  - "encryption_configuration"

@@ -178,11 +178,10 @@ final class AwsDynamodbGlobalSecondaryIndex extends Resource {
     TfArg<String>? region,
     required RefTo<AwsDynamodbTable> tableName,
     TfArg<Map<String, Object?>>? warmThroughput,
-    List<DynamodbGlobalSecondaryIndexKeySchema>? keySchema,
-    List<DynamodbGlobalSecondaryIndexOnDemandThroughput>? onDemandThroughput,
-    List<DynamodbGlobalSecondaryIndexProjection>? projection,
-    List<DynamodbGlobalSecondaryIndexProvisionedThroughput>?
-    provisionedThroughput,
+    required List<DynamodbGlobalSecondaryIndexKeySchema> keySchema,
+    DynamodbGlobalSecondaryIndexOnDemandThroughput? onDemandThroughput,
+    DynamodbGlobalSecondaryIndexProjection? projection,
+    DynamodbGlobalSecondaryIndexProvisionedThroughput? provisionedThroughput,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -194,21 +193,16 @@ final class AwsDynamodbGlobalSecondaryIndex extends Resource {
            'region': ?region,
            'table_name': tableName.encodeAs('name'),
            'warm_throughput': ?warmThroughput,
-           if (keySchema != null)
-             'key_schema': TfArg.literal([
-               for (final e in keySchema) e.encode(),
-             ]),
+           'key_schema': TfArg.literal([for (final e in keySchema) e.encode()]),
            if (onDemandThroughput != null)
              'on_demand_throughput': TfArg.literal([
-               for (final e in onDemandThroughput) e.encode(),
+               onDemandThroughput.encode(),
              ]),
            if (projection != null)
-             'projection': TfArg.literal([
-               for (final e in projection) e.encode(),
-             ]),
+             'projection': TfArg.literal([projection.encode()]),
            if (provisionedThroughput != null)
              'provisioned_throughput': TfArg.literal([
-               for (final e in provisionedThroughput) e.encode(),
+               provisionedThroughput.encode(),
              ]),
          },
        );

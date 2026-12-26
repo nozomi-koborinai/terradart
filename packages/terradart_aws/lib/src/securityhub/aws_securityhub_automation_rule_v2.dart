@@ -41,23 +41,20 @@ final class SecurityhubAutomationRuleV2Action {
 
   final SecurityhubAutomationRuleV2Type type;
 
-  final List<SecurityhubAutomationRuleV2ExternalIntegrationConfiguration>?
+  final SecurityhubAutomationRuleV2ExternalIntegrationConfiguration?
   externalIntegrationConfiguration;
 
-  final List<SecurityhubAutomationRuleV2FindingFieldsUpdate>?
-  findingFieldsUpdate;
+  final SecurityhubAutomationRuleV2FindingFieldsUpdate? findingFieldsUpdate;
 
   @internal
   Map<String, Object?> encode() => {
     'type': type.toTfJson(),
     if (externalIntegrationConfiguration != null)
       'external_integration_configuration': [
-        for (final e in externalIntegrationConfiguration!) e.encode(),
+        externalIntegrationConfiguration!.encode(),
       ],
     if (findingFieldsUpdate != null)
-      'finding_fields_update': [
-        for (final e in findingFieldsUpdate!) e.encode(),
-      ],
+      'finding_fields_update': [findingFieldsUpdate!.encode()],
   };
 }
 
@@ -151,8 +148,8 @@ final class AwsSecurityhubAutomationRuleV2 extends Resource {
     required TfArg<num> ruleOrder,
     SecurityhubAutomationRuleV2RuleStatus? ruleStatus,
     TfArg<Map<String, String>>? tags,
-    List<SecurityhubAutomationRuleV2Action>? action,
-    List<SecurityhubAutomationRuleV2Criteria>? criteria,
+    required SecurityhubAutomationRuleV2Action action,
+    required SecurityhubAutomationRuleV2Criteria criteria,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -166,10 +163,8 @@ final class AwsSecurityhubAutomationRuleV2 extends Resource {
            'rule_order': ruleOrder,
            'rule_status': ?ruleStatus,
            'tags': ?tags,
-           if (action != null)
-             'action': TfArg.literal([for (final e in action) e.encode()]),
-           if (criteria != null)
-             'criteria': TfArg.literal([for (final e in criteria) e.encode()]),
+           'action': TfArg.literal([action.encode()]),
+           'criteria': TfArg.literal([criteria.encode()]),
          },
        );
 

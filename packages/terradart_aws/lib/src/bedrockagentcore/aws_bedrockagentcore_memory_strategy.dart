@@ -60,28 +60,23 @@ final class BedrockagentcoreMemoryStrategyConfiguration {
 
   final BedrockagentcoreMemoryStrategyConfigurationType type;
 
-  final List<BedrockagentcoreMemoryStrategyConsolidation>? consolidation;
+  final BedrockagentcoreMemoryStrategyConsolidation? consolidation;
 
-  final List<BedrockagentcoreMemoryStrategyExtraction>? extraction;
+  final BedrockagentcoreMemoryStrategyExtraction? extraction;
 
-  final List<BedrockagentcoreMemoryStrategyReflection>? reflection;
+  final BedrockagentcoreMemoryStrategyReflection? reflection;
 
-  final List<BedrockagentcoreMemoryStrategySelfManagedConfiguration>?
+  final BedrockagentcoreMemoryStrategySelfManagedConfiguration?
   selfManagedConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
     'type': type.toTfJson(),
-    if (consolidation != null)
-      'consolidation': [for (final e in consolidation!) e.encode()],
-    if (extraction != null)
-      'extraction': [for (final e in extraction!) e.encode()],
-    if (reflection != null)
-      'reflection': [for (final e in reflection!) e.encode()],
+    if (consolidation != null) 'consolidation': [consolidation!.encode()],
+    if (extraction != null) 'extraction': [extraction!.encode()],
+    if (reflection != null) 'reflection': [reflection!.encode()],
     if (selfManagedConfiguration != null)
-      'self_managed_configuration': [
-        for (final e in selfManagedConfiguration!) e.encode(),
-      ],
+      'self_managed_configuration': [selfManagedConfiguration!.encode()],
   };
 }
 
@@ -196,27 +191,23 @@ final class BedrockagentcoreMemoryStrategyReflection {
 final class BedrockagentcoreMemoryStrategySelfManagedConfiguration {
   const BedrockagentcoreMemoryStrategySelfManagedConfiguration({
     this.historicalContextWindowSize,
-    this.invocationConfiguration,
+    required this.invocationConfiguration,
     this.triggerConditions,
   });
 
   final TfArg<num>? historicalContextWindowSize;
 
-  final List<BedrockagentcoreMemoryStrategyInvocationConfiguration>?
+  final BedrockagentcoreMemoryStrategyInvocationConfiguration
   invocationConfiguration;
 
-  final List<BedrockagentcoreMemoryStrategyTriggerConditions>?
-  triggerConditions;
+  final BedrockagentcoreMemoryStrategyTriggerConditions? triggerConditions;
 
   @internal
   Map<String, Object?> encode() => {
     'historical_context_window_size': ?historicalContextWindowSize?.toTfJson(),
-    if (invocationConfiguration != null)
-      'invocation_configuration': [
-        for (final e in invocationConfiguration!) e.encode(),
-      ],
+    'invocation_configuration': [invocationConfiguration.encode()],
     if (triggerConditions != null)
-      'trigger_conditions': [for (final e in triggerConditions!) e.encode()],
+      'trigger_conditions': [triggerConditions!.encode()],
   };
 }
 
@@ -252,24 +243,20 @@ final class BedrockagentcoreMemoryStrategyTriggerConditions {
     this.tokenBasedTrigger,
   });
 
-  final List<BedrockagentcoreMemoryStrategyMessageBasedTrigger>?
-  messageBasedTrigger;
+  final BedrockagentcoreMemoryStrategyMessageBasedTrigger? messageBasedTrigger;
 
-  final List<BedrockagentcoreMemoryStrategyTimeBasedTrigger>? timeBasedTrigger;
+  final BedrockagentcoreMemoryStrategyTimeBasedTrigger? timeBasedTrigger;
 
-  final List<BedrockagentcoreMemoryStrategyTokenBasedTrigger>?
-  tokenBasedTrigger;
+  final BedrockagentcoreMemoryStrategyTokenBasedTrigger? tokenBasedTrigger;
 
   @internal
   Map<String, Object?> encode() => {
     if (messageBasedTrigger != null)
-      'message_based_trigger': [
-        for (final e in messageBasedTrigger!) e.encode(),
-      ],
+      'message_based_trigger': [messageBasedTrigger!.encode()],
     if (timeBasedTrigger != null)
-      'time_based_trigger': [for (final e in timeBasedTrigger!) e.encode()],
+      'time_based_trigger': [timeBasedTrigger!.encode()],
     if (tokenBasedTrigger != null)
-      'token_based_trigger': [for (final e in tokenBasedTrigger!) e.encode()],
+      'token_based_trigger': [tokenBasedTrigger!.encode()],
   };
 }
 
@@ -349,7 +336,7 @@ final class BedrockagentcoreMemoryStrategyMetadataSchema {
 
   final BedrockagentcoreMemoryStrategyMetadataSchemaType? type;
 
-  final List<BedrockagentcoreMemoryStrategyExtractionConfig>? extractionConfig;
+  final BedrockagentcoreMemoryStrategyExtractionConfig? extractionConfig;
 
   @internal
   Map<String, Object?> encode() => {
@@ -357,7 +344,7 @@ final class BedrockagentcoreMemoryStrategyMetadataSchema {
     'key': key.toTfJson(),
     'type': ?type?.toTfJson(),
     if (extractionConfig != null)
-      'extraction_config': [for (final e in extractionConfig!) e.encode()],
+      'extraction_config': [extractionConfig!.encode()],
   };
 }
 
@@ -424,15 +411,12 @@ final class BedrockagentcoreMemoryStrategyExtractionConfig {
     this.llmExtractionConfig,
   });
 
-  final List<BedrockagentcoreMemoryStrategyLlmExtractionConfig>?
-  llmExtractionConfig;
+  final BedrockagentcoreMemoryStrategyLlmExtractionConfig? llmExtractionConfig;
 
   @internal
   Map<String, Object?> encode() => {
     if (llmExtractionConfig != null)
-      'llm_extraction_config': [
-        for (final e in llmExtractionConfig!) e.encode(),
-      ],
+      'llm_extraction_config': [llmExtractionConfig!.encode()],
   };
 }
 
@@ -450,14 +434,13 @@ final class BedrockagentcoreMemoryStrategyLlmExtractionConfig {
 
   final TfArg<String>? llmExtractionInstruction;
 
-  final List<BedrockagentcoreMemoryStrategyValidation>? validation;
+  final BedrockagentcoreMemoryStrategyValidation? validation;
 
   @internal
   Map<String, Object?> encode() => {
     'definition': definition.toTfJson(),
     'llm_extraction_instruction': ?llmExtractionInstruction?.toTfJson(),
-    if (validation != null)
-      'validation': [for (final e in validation!) e.encode()],
+    if (validation != null) 'validation': [validation!.encode()],
   };
 }
 
@@ -470,18 +453,17 @@ sealed class BedrockagentcoreMemoryStrategyValidation {
 
   /// Sets `number_validation`.
   const factory BedrockagentcoreMemoryStrategyValidation.numberValidation(
-    List<BedrockagentcoreMemoryStrategyNumberValidation> numberValidation,
+    BedrockagentcoreMemoryStrategyNumberValidation numberValidation,
   ) = BedrockagentcoreMemoryStrategyNumberValidationChoice;
 
   /// Sets `string_list_validation`.
   const factory BedrockagentcoreMemoryStrategyValidation.stringListValidation(
-    List<BedrockagentcoreMemoryStrategyStringListValidation>
-    stringListValidation,
+    BedrockagentcoreMemoryStrategyStringListValidation stringListValidation,
   ) = BedrockagentcoreMemoryStrategyStringListValidationChoice;
 
   /// Sets `string_validation`.
   const factory BedrockagentcoreMemoryStrategyValidation.stringValidation(
-    List<BedrockagentcoreMemoryStrategyStringValidation> stringValidation,
+    BedrockagentcoreMemoryStrategyStringValidation stringValidation,
   ) = BedrockagentcoreMemoryStrategyStringValidationChoice;
 
   /// The Terraform argument this choice sets.
@@ -499,7 +481,7 @@ final class BedrockagentcoreMemoryStrategyNumberValidationChoice
     this.numberValidation,
   );
 
-  final List<BedrockagentcoreMemoryStrategyNumberValidation> numberValidation;
+  final BedrockagentcoreMemoryStrategyNumberValidation numberValidation;
 
   @internal
   @override
@@ -508,7 +490,7 @@ final class BedrockagentcoreMemoryStrategyNumberValidationChoice
   @internal
   @override
   Map<String, Object?> encode() => {
-    'number_validation': [for (final e in numberValidation) e.encode()],
+    'number_validation': [numberValidation.encode()],
   };
 }
 
@@ -519,8 +501,7 @@ final class BedrockagentcoreMemoryStrategyStringListValidationChoice
     this.stringListValidation,
   );
 
-  final List<BedrockagentcoreMemoryStrategyStringListValidation>
-  stringListValidation;
+  final BedrockagentcoreMemoryStrategyStringListValidation stringListValidation;
 
   @internal
   @override
@@ -529,9 +510,7 @@ final class BedrockagentcoreMemoryStrategyStringListValidationChoice
   @internal
   @override
   Map<String, Object?> encode() => {
-    'string_list_validation': [
-      for (final e in stringListValidation) e.encode(),
-    ],
+    'string_list_validation': [stringListValidation.encode()],
   };
 }
 
@@ -542,7 +521,7 @@ final class BedrockagentcoreMemoryStrategyStringValidationChoice
     this.stringValidation,
   );
 
-  final List<BedrockagentcoreMemoryStrategyStringValidation> stringValidation;
+  final BedrockagentcoreMemoryStrategyStringValidation stringValidation;
 
   @internal
   @override
@@ -551,7 +530,7 @@ final class BedrockagentcoreMemoryStrategyStringValidationChoice
   @internal
   @override
   Map<String, Object?> encode() => {
-    'string_validation': [for (final e in stringValidation) e.encode()],
+    'string_validation': [stringValidation.encode()],
   };
 }
 
@@ -637,9 +616,9 @@ final class AwsBedrockagentcoreMemoryStrategy extends Resource {
     TfArg<List<String>>? namespaces,
     TfArg<String>? region,
     required BedrockagentcoreMemoryStrategyType type,
-    List<BedrockagentcoreMemoryStrategyConfiguration>? configuration,
-    List<BedrockagentcoreMemoryStrategyMemoryRecordSchema>? memoryRecordSchema,
-    List<BedrockagentcoreMemoryStrategyReflectionConfiguration>?
+    BedrockagentcoreMemoryStrategyConfiguration? configuration,
+    BedrockagentcoreMemoryStrategyMemoryRecordSchema? memoryRecordSchema,
+    BedrockagentcoreMemoryStrategyReflectionConfiguration?
     reflectionConfiguration,
     super.lifecycle,
     super.dependsOn,
@@ -659,16 +638,14 @@ final class AwsBedrockagentcoreMemoryStrategy extends Resource {
            'region': ?region,
            'type': type,
            if (configuration != null)
-             'configuration': TfArg.literal([
-               for (final e in configuration) e.encode(),
-             ]),
+             'configuration': TfArg.literal([configuration.encode()]),
            if (memoryRecordSchema != null)
              'memory_record_schema': TfArg.literal([
-               for (final e in memoryRecordSchema) e.encode(),
+               memoryRecordSchema.encode(),
              ]),
            if (reflectionConfiguration != null)
              'reflection_configuration': TfArg.literal([
-               for (final e in reflectionConfiguration) e.encode(),
+               reflectionConfiguration.encode(),
              ]),
          },
        );

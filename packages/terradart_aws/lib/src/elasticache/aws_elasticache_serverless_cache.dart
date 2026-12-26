@@ -71,14 +71,13 @@ final class ElasticacheServerlessCacheUsageLimits {
     this.ecpuPerSecond,
   });
 
-  final List<ElasticacheServerlessCacheDataStorage>? dataStorage;
+  final ElasticacheServerlessCacheDataStorage? dataStorage;
 
   final List<ElasticacheServerlessCacheEcpuPerSecond>? ecpuPerSecond;
 
   @internal
   Map<String, Object?> encode() => {
-    if (dataStorage != null)
-      'data_storage': [for (final e in dataStorage!) e.encode()],
+    if (dataStorage != null) 'data_storage': [dataStorage!.encode()],
     if (ecpuPerSecond != null)
       'ecpu_per_second': [for (final e in ecpuPerSecond!) e.encode()],
   };
@@ -158,7 +157,7 @@ final class AwsElasticacheServerlessCache extends Resource {
     TfArg<List<RefTo<AwsSubnet>>>? subnetIds,
     TfArg<Map<String, String>>? tags,
     RefTo<AwsElasticacheUserGroup>? userGroupId,
-    List<ElasticacheServerlessCacheUsageLimits>? cacheUsageLimits,
+    ElasticacheServerlessCacheUsageLimits? cacheUsageLimits,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -182,9 +181,7 @@ final class AwsElasticacheServerlessCache extends Resource {
            'tags': ?tags,
            'user_group_id': ?userGroupId?.encodeAs('id'),
            if (cacheUsageLimits != null)
-             'cache_usage_limits': TfArg.literal([
-               for (final e in cacheUsageLimits) e.encode(),
-             ]),
+             'cache_usage_limits': TfArg.literal([cacheUsageLimits.encode()]),
          },
        );
 

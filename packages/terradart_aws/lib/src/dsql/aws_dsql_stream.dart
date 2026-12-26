@@ -40,13 +40,13 @@ extension type const DsqlStreamOrdering._(TfArg<String> _)
 /// `aws_dsql_stream` (derived from provider schema).
 @immutable
 final class DsqlStreamTargetDefinition {
-  const DsqlStreamTargetDefinition({this.kinesis});
+  const DsqlStreamTargetDefinition({required this.kinesis});
 
-  final List<DsqlStreamKinesis>? kinesis;
+  final DsqlStreamKinesis kinesis;
 
   @internal
   Map<String, Object?> encode() => {
-    if (kinesis != null) 'kinesis': [for (final e in kinesis!) e.encode()],
+    'kinesis': [kinesis.encode()],
   };
 }
 
@@ -76,7 +76,7 @@ final class AwsDsqlStream extends Resource {
     required DsqlStreamOrdering ordering,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<DsqlStreamTargetDefinition>? targetDefinition,
+    required DsqlStreamTargetDefinition targetDefinition,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -89,10 +89,7 @@ final class AwsDsqlStream extends Resource {
            'ordering': ordering,
            'region': ?region,
            'tags': ?tags,
-           if (targetDefinition != null)
-             'target_definition': TfArg.literal([
-               for (final e in targetDefinition) e.encode(),
-             ]),
+           'target_definition': TfArg.literal([targetDefinition.encode()]),
          },
        );
 

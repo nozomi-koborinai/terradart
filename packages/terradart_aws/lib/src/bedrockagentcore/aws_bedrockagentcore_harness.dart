@@ -37,14 +37,12 @@ final class BedrockagentcoreHarnessAuthorizerConfiguration {
     this.customJwtAuthorizer,
   });
 
-  final List<BedrockagentcoreHarnessCustomJwtAuthorizer>? customJwtAuthorizer;
+  final BedrockagentcoreHarnessCustomJwtAuthorizer? customJwtAuthorizer;
 
   @internal
   Map<String, Object?> encode() => {
     if (customJwtAuthorizer != null)
-      'custom_jwt_authorizer': [
-        for (final e in customJwtAuthorizer!) e.encode(),
-      ],
+      'custom_jwt_authorizer': [customJwtAuthorizer!.encode()],
   };
 }
 
@@ -71,12 +69,12 @@ final class BedrockagentcoreHarnessCustomJwtAuthorizer {
 
   final TfArg<String> discoveryUrl;
 
-  final List<BedrockagentcoreHarnessAllowedWorkloadConfiguration>?
+  final BedrockagentcoreHarnessAllowedWorkloadConfiguration?
   allowedWorkloadConfiguration;
 
   final List<BedrockagentcoreHarnessCustomClaim>? customClaim;
 
-  final List<BedrockagentcoreHarnessPrivateEndpoint>? privateEndpoint;
+  final BedrockagentcoreHarnessPrivateEndpoint? privateEndpoint;
 
   final List<BedrockagentcoreHarnessPrivateEndpointOverrides>?
   privateEndpointOverrides;
@@ -89,12 +87,12 @@ final class BedrockagentcoreHarnessCustomJwtAuthorizer {
     'discovery_url': discoveryUrl.toTfJson(),
     if (allowedWorkloadConfiguration != null)
       'allowed_workload_configuration': [
-        for (final e in allowedWorkloadConfiguration!) e.encode(),
+        allowedWorkloadConfiguration!.encode(),
       ],
     if (customClaim != null)
       'custom_claim': [for (final e in customClaim!) e.encode()],
     if (privateEndpoint != null)
-      'private_endpoint': [for (final e in privateEndpoint!) e.encode()],
+      'private_endpoint': [privateEndpoint!.encode()],
     if (privateEndpointOverrides != null)
       'private_endpoint_overrides': [
         for (final e in privateEndpointOverrides!) e.encode(),
@@ -143,7 +141,7 @@ final class BedrockagentcoreHarnessCustomClaim {
   const BedrockagentcoreHarnessCustomClaim({
     required this.inboundTokenClaimName,
     required this.inboundTokenClaimValueType,
-    this.authorizingClaimMatchValue,
+    required this.authorizingClaimMatchValue,
   });
 
   final TfArg<String> inboundTokenClaimName;
@@ -151,17 +149,14 @@ final class BedrockagentcoreHarnessCustomClaim {
   final BedrockagentcoreHarnessInboundTokenClaimValueType
   inboundTokenClaimValueType;
 
-  final List<BedrockagentcoreHarnessAuthorizingClaimMatchValue>?
+  final BedrockagentcoreHarnessAuthorizingClaimMatchValue
   authorizingClaimMatchValue;
 
   @internal
   Map<String, Object?> encode() => {
     'inbound_token_claim_name': inboundTokenClaimName.toTfJson(),
     'inbound_token_claim_value_type': inboundTokenClaimValueType.toTfJson(),
-    if (authorizingClaimMatchValue != null)
-      'authorizing_claim_match_value': [
-        for (final e in authorizingClaimMatchValue!) e.encode(),
-      ],
+    'authorizing_claim_match_value': [authorizingClaimMatchValue.encode()],
   };
 }
 
@@ -195,18 +190,17 @@ extension type const BedrockagentcoreHarnessInboundTokenClaimValueType._(
 final class BedrockagentcoreHarnessAuthorizingClaimMatchValue {
   const BedrockagentcoreHarnessAuthorizingClaimMatchValue({
     required this.claimMatchOperator,
-    this.claimMatchValue,
+    required this.claimMatchValue,
   });
 
   final BedrockagentcoreHarnessClaimMatchOperator claimMatchOperator;
 
-  final List<BedrockagentcoreHarnessClaimMatchValue>? claimMatchValue;
+  final BedrockagentcoreHarnessClaimMatchValue claimMatchValue;
 
   @internal
   Map<String, Object?> encode() => {
     'claim_match_operator': claimMatchOperator.toTfJson(),
-    if (claimMatchValue != null)
-      'claim_match_value': [for (final e in claimMatchValue!) e.encode()],
+    'claim_match_value': [claimMatchValue.encode()],
   };
 }
 
@@ -268,12 +262,12 @@ sealed class BedrockagentcoreHarnessPrivateEndpoint {
 
   /// Sets `managed_vpc_resource`.
   const factory BedrockagentcoreHarnessPrivateEndpoint.managedVpcResource(
-    List<BedrockagentcoreHarnessManagedVpcResource> managedVpcResource,
+    BedrockagentcoreHarnessManagedVpcResource managedVpcResource,
   ) = BedrockagentcoreHarnessPrivateEndpointManagedVpcResource;
 
   /// Sets `self_managed_lattice_resource`.
   const factory BedrockagentcoreHarnessPrivateEndpoint.selfManagedLatticeResource(
-    List<BedrockagentcoreHarnessSelfManagedLatticeResource>
+    BedrockagentcoreHarnessSelfManagedLatticeResource
     selfManagedLatticeResource,
   ) = BedrockagentcoreHarnessPrivateEndpointSelfManagedLatticeResource;
 
@@ -292,7 +286,7 @@ final class BedrockagentcoreHarnessPrivateEndpointManagedVpcResource
     this.managedVpcResource,
   );
 
-  final List<BedrockagentcoreHarnessManagedVpcResource> managedVpcResource;
+  final BedrockagentcoreHarnessManagedVpcResource managedVpcResource;
 
   @internal
   @override
@@ -301,7 +295,7 @@ final class BedrockagentcoreHarnessPrivateEndpointManagedVpcResource
   @internal
   @override
   Map<String, Object?> encode() => {
-    'managed_vpc_resource': [for (final e in managedVpcResource) e.encode()],
+    'managed_vpc_resource': [managedVpcResource.encode()],
   };
 }
 
@@ -312,7 +306,7 @@ final class BedrockagentcoreHarnessPrivateEndpointSelfManagedLatticeResource
     this.selfManagedLatticeResource,
   );
 
-  final List<BedrockagentcoreHarnessSelfManagedLatticeResource>
+  final BedrockagentcoreHarnessSelfManagedLatticeResource
   selfManagedLatticeResource;
 
   @internal
@@ -322,9 +316,7 @@ final class BedrockagentcoreHarnessPrivateEndpointSelfManagedLatticeResource
   @internal
   @override
   Map<String, Object?> encode() => {
-    'self_managed_lattice_resource': [
-      for (final e in selfManagedLatticeResource) e.encode(),
-    ],
+    'self_managed_lattice_resource': [selfManagedLatticeResource.encode()],
   };
 }
 
@@ -414,18 +406,17 @@ final class BedrockagentcoreHarnessSelfManagedLatticeResource {
 final class BedrockagentcoreHarnessPrivateEndpointOverrides {
   const BedrockagentcoreHarnessPrivateEndpointOverrides({
     required this.domain,
-    this.privateEndpoint,
+    required this.privateEndpoint,
   });
 
   final TfArg<String> domain;
 
-  final List<BedrockagentcoreHarnessPrivateEndpoint>? privateEndpoint;
+  final BedrockagentcoreHarnessPrivateEndpoint privateEndpoint;
 
   @internal
   Map<String, Object?> encode() => {
     'domain': domain.toTfJson(),
-    if (privateEndpoint != null)
-      'private_endpoint': [for (final e in privateEndpoint!) e.encode()],
+    'private_endpoint': [privateEndpoint.encode()],
   };
 }
 
@@ -435,15 +426,13 @@ final class BedrockagentcoreHarnessPrivateEndpointOverrides {
 final class BedrockagentcoreHarnessEnvironment {
   const BedrockagentcoreHarnessEnvironment({this.agentcoreRuntimeEnvironment});
 
-  final List<BedrockagentcoreHarnessAgentcoreRuntimeEnvironment>?
+  final BedrockagentcoreHarnessAgentcoreRuntimeEnvironment?
   agentcoreRuntimeEnvironment;
 
   @internal
   Map<String, Object?> encode() => {
     if (agentcoreRuntimeEnvironment != null)
-      'agentcore_runtime_environment': [
-        for (final e in agentcoreRuntimeEnvironment!) e.encode(),
-      ],
+      'agentcore_runtime_environment': [agentcoreRuntimeEnvironment!.encode()],
   };
 }
 
@@ -462,7 +451,7 @@ final class BedrockagentcoreHarnessAgentcoreRuntimeEnvironment {
   final List<BedrockagentcoreHarnessFilesystemConfiguration>?
   filesystemConfiguration;
 
-  final List<BedrockagentcoreHarnessNetworkConfiguration>? networkConfiguration;
+  final BedrockagentcoreHarnessNetworkConfiguration? networkConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
@@ -472,9 +461,7 @@ final class BedrockagentcoreHarnessAgentcoreRuntimeEnvironment {
         for (final e in filesystemConfiguration!) e.encode(),
       ],
     if (networkConfiguration != null)
-      'network_configuration': [
-        for (final e in networkConfiguration!) e.encode(),
-      ],
+      'network_configuration': [networkConfiguration!.encode()],
   };
 }
 
@@ -487,17 +474,17 @@ sealed class BedrockagentcoreHarnessFilesystemConfiguration {
 
   /// Sets `efs_access_point`.
   const factory BedrockagentcoreHarnessFilesystemConfiguration.efsAccessPoint(
-    List<BedrockagentcoreHarnessEfsAccessPoint> efsAccessPoint,
+    BedrockagentcoreHarnessEfsAccessPoint efsAccessPoint,
   ) = BedrockagentcoreHarnessFilesystemConfigurationEfsAccessPoint;
 
   /// Sets `s3_files_access_point`.
   const factory BedrockagentcoreHarnessFilesystemConfiguration.s3FilesAccessPoint(
-    List<BedrockagentcoreHarnessS3FilesAccessPoint> s3FilesAccessPoint,
+    BedrockagentcoreHarnessS3FilesAccessPoint s3FilesAccessPoint,
   ) = BedrockagentcoreHarnessFilesystemConfigurationS3FilesAccessPoint;
 
   /// Sets `session_storage`.
   const factory BedrockagentcoreHarnessFilesystemConfiguration.sessionStorage(
-    List<BedrockagentcoreHarnessSessionStorage> sessionStorage,
+    BedrockagentcoreHarnessSessionStorage sessionStorage,
   ) = BedrockagentcoreHarnessFilesystemConfigurationSessionStorage;
 
   /// The Terraform argument this choice sets.
@@ -515,7 +502,7 @@ final class BedrockagentcoreHarnessFilesystemConfigurationEfsAccessPoint
     this.efsAccessPoint,
   );
 
-  final List<BedrockagentcoreHarnessEfsAccessPoint> efsAccessPoint;
+  final BedrockagentcoreHarnessEfsAccessPoint efsAccessPoint;
 
   @internal
   @override
@@ -524,7 +511,7 @@ final class BedrockagentcoreHarnessFilesystemConfigurationEfsAccessPoint
   @internal
   @override
   Map<String, Object?> encode() => {
-    'efs_access_point': [for (final e in efsAccessPoint) e.encode()],
+    'efs_access_point': [efsAccessPoint.encode()],
   };
 }
 
@@ -535,7 +522,7 @@ final class BedrockagentcoreHarnessFilesystemConfigurationS3FilesAccessPoint
     this.s3FilesAccessPoint,
   );
 
-  final List<BedrockagentcoreHarnessS3FilesAccessPoint> s3FilesAccessPoint;
+  final BedrockagentcoreHarnessS3FilesAccessPoint s3FilesAccessPoint;
 
   @internal
   @override
@@ -544,7 +531,7 @@ final class BedrockagentcoreHarnessFilesystemConfigurationS3FilesAccessPoint
   @internal
   @override
   Map<String, Object?> encode() => {
-    's3_files_access_point': [for (final e in s3FilesAccessPoint) e.encode()],
+    's3_files_access_point': [s3FilesAccessPoint.encode()],
   };
 }
 
@@ -555,7 +542,7 @@ final class BedrockagentcoreHarnessFilesystemConfigurationSessionStorage
     this.sessionStorage,
   );
 
-  final List<BedrockagentcoreHarnessSessionStorage> sessionStorage;
+  final BedrockagentcoreHarnessSessionStorage sessionStorage;
 
   @internal
   @override
@@ -564,7 +551,7 @@ final class BedrockagentcoreHarnessFilesystemConfigurationSessionStorage
   @internal
   @override
   Map<String, Object?> encode() => {
-    'session_storage': [for (final e in sessionStorage) e.encode()],
+    'session_storage': [sessionStorage.encode()],
   };
 }
 
@@ -631,13 +618,13 @@ final class BedrockagentcoreHarnessNetworkConfiguration {
 
   final BedrockagentcoreHarnessNetworkMode networkMode;
 
-  final List<BedrockagentcoreHarnessNetworkModeConfig>? networkModeConfig;
+  final BedrockagentcoreHarnessNetworkModeConfig? networkModeConfig;
 
   @internal
   Map<String, Object?> encode() => {
     'network_mode': networkMode.toTfJson(),
     if (networkModeConfig != null)
-      'network_mode_config': [for (final e in networkModeConfig!) e.encode()],
+      'network_mode_config': [networkModeConfig!.encode()],
   };
 }
 
@@ -686,15 +673,12 @@ final class BedrockagentcoreHarnessEnvironmentArtifact {
     this.containerConfiguration,
   });
 
-  final List<BedrockagentcoreHarnessContainerConfiguration>?
-  containerConfiguration;
+  final BedrockagentcoreHarnessContainerConfiguration? containerConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
     if (containerConfiguration != null)
-      'container_configuration': [
-        for (final e in containerConfiguration!) e.encode(),
-      ],
+      'container_configuration': [containerConfiguration!.encode()],
   };
 }
 
@@ -721,18 +705,18 @@ sealed class BedrockagentcoreHarnessMemory {
 
   /// Sets `agentcore_memory_configuration`.
   const factory BedrockagentcoreHarnessMemory.agentcoreMemoryConfiguration(
-    List<BedrockagentcoreHarnessAgentcoreMemoryConfiguration>
+    BedrockagentcoreHarnessAgentcoreMemoryConfiguration
     agentcoreMemoryConfiguration,
   ) = BedrockagentcoreHarnessMemoryAgentcoreMemoryConfiguration;
 
   /// Sets `disabled`.
-  const factory BedrockagentcoreHarnessMemory.disabled(
-    List<BedrockagentcoreHarnessDisabled> disabled,
-  ) = BedrockagentcoreHarnessMemoryDisabled;
+  const factory BedrockagentcoreHarnessMemory.disabled([
+    BedrockagentcoreHarnessDisabled disabled,
+  ]) = BedrockagentcoreHarnessMemoryDisabled;
 
   /// Sets `managed_memory_configuration`.
   const factory BedrockagentcoreHarnessMemory.managedMemoryConfiguration(
-    List<BedrockagentcoreHarnessManagedMemoryConfiguration>
+    BedrockagentcoreHarnessManagedMemoryConfiguration
     managedMemoryConfiguration,
   ) = BedrockagentcoreHarnessMemoryManagedMemoryConfiguration;
 
@@ -751,7 +735,7 @@ final class BedrockagentcoreHarnessMemoryAgentcoreMemoryConfiguration
     this.agentcoreMemoryConfiguration,
   );
 
-  final List<BedrockagentcoreHarnessAgentcoreMemoryConfiguration>
+  final BedrockagentcoreHarnessAgentcoreMemoryConfiguration
   agentcoreMemoryConfiguration;
 
   @internal
@@ -761,18 +745,18 @@ final class BedrockagentcoreHarnessMemoryAgentcoreMemoryConfiguration
   @internal
   @override
   Map<String, Object?> encode() => {
-    'agentcore_memory_configuration': [
-      for (final e in agentcoreMemoryConfiguration) e.encode(),
-    ],
+    'agentcore_memory_configuration': [agentcoreMemoryConfiguration.encode()],
   };
 }
 
 /// The [BedrockagentcoreHarnessMemory.disabled] choice: sets `disabled`.
 final class BedrockagentcoreHarnessMemoryDisabled
     extends BedrockagentcoreHarnessMemory {
-  const BedrockagentcoreHarnessMemoryDisabled(this.disabled);
+  const BedrockagentcoreHarnessMemoryDisabled([
+    this.disabled = const BedrockagentcoreHarnessDisabled(),
+  ]);
 
-  final List<BedrockagentcoreHarnessDisabled> disabled;
+  final BedrockagentcoreHarnessDisabled disabled;
 
   @internal
   @override
@@ -781,7 +765,7 @@ final class BedrockagentcoreHarnessMemoryDisabled
   @internal
   @override
   Map<String, Object?> encode() => {
-    'disabled': [for (final e in disabled) e.encode()],
+    'disabled': [disabled.encode()],
   };
 }
 
@@ -792,7 +776,7 @@ final class BedrockagentcoreHarnessMemoryManagedMemoryConfiguration
     this.managedMemoryConfiguration,
   );
 
-  final List<BedrockagentcoreHarnessManagedMemoryConfiguration>
+  final BedrockagentcoreHarnessManagedMemoryConfiguration
   managedMemoryConfiguration;
 
   @internal
@@ -802,9 +786,7 @@ final class BedrockagentcoreHarnessMemoryManagedMemoryConfiguration
   @internal
   @override
   Map<String, Object?> encode() => {
-    'managed_memory_configuration': [
-      for (final e in managedMemoryConfiguration) e.encode(),
-    ],
+    'managed_memory_configuration': [managedMemoryConfiguration.encode()],
   };
 }
 
@@ -825,7 +807,7 @@ final class BedrockagentcoreHarnessAgentcoreMemoryConfiguration {
 
   final TfArg<num>? messagesCount;
 
-  final List<BedrockagentcoreHarnessRetrievalConfig>? retrievalConfig;
+  final BedrockagentcoreHarnessRetrievalConfig? retrievalConfig;
 
   @internal
   Map<String, Object?> encode() => {
@@ -833,7 +815,7 @@ final class BedrockagentcoreHarnessAgentcoreMemoryConfiguration {
     'arn': arn.encodeAs('arn').toTfJson(),
     'messages_count': ?messagesCount?.toTfJson(),
     if (retrievalConfig != null)
-      'retrieval_config': [for (final e in retrievalConfig!) e.encode()],
+      'retrieval_config': [retrievalConfig!.encode()],
   };
 }
 
@@ -938,22 +920,22 @@ sealed class BedrockagentcoreHarnessModel {
 
   /// Sets `bedrock_model_config`.
   const factory BedrockagentcoreHarnessModel.bedrockModelConfig(
-    List<BedrockagentcoreHarnessBedrockModelConfig> bedrockModelConfig,
+    BedrockagentcoreHarnessBedrockModelConfig bedrockModelConfig,
   ) = BedrockagentcoreHarnessModelBedrockModelConfig;
 
   /// Sets `gemini_model_config`.
   const factory BedrockagentcoreHarnessModel.geminiModelConfig(
-    List<BedrockagentcoreHarnessGeminiModelConfig> geminiModelConfig,
+    BedrockagentcoreHarnessGeminiModelConfig geminiModelConfig,
   ) = BedrockagentcoreHarnessModelGeminiModelConfig;
 
   /// Sets `litellm_model_config`.
   const factory BedrockagentcoreHarnessModel.litellmModelConfig(
-    List<BedrockagentcoreHarnessLitellmModelConfig> litellmModelConfig,
+    BedrockagentcoreHarnessLitellmModelConfig litellmModelConfig,
   ) = BedrockagentcoreHarnessModelLitellmModelConfig;
 
   /// Sets `openai_model_config`.
   const factory BedrockagentcoreHarnessModel.openaiModelConfig(
-    List<BedrockagentcoreHarnessOpenaiModelConfig> openaiModelConfig,
+    BedrockagentcoreHarnessOpenaiModelConfig openaiModelConfig,
   ) = BedrockagentcoreHarnessModelOpenaiModelConfig;
 
   /// The Terraform argument this choice sets.
@@ -969,7 +951,7 @@ final class BedrockagentcoreHarnessModelBedrockModelConfig
     extends BedrockagentcoreHarnessModel {
   const BedrockagentcoreHarnessModelBedrockModelConfig(this.bedrockModelConfig);
 
-  final List<BedrockagentcoreHarnessBedrockModelConfig> bedrockModelConfig;
+  final BedrockagentcoreHarnessBedrockModelConfig bedrockModelConfig;
 
   @internal
   @override
@@ -978,7 +960,7 @@ final class BedrockagentcoreHarnessModelBedrockModelConfig
   @internal
   @override
   Map<String, Object?> encode() => {
-    'bedrock_model_config': [for (final e in bedrockModelConfig) e.encode()],
+    'bedrock_model_config': [bedrockModelConfig.encode()],
   };
 }
 
@@ -987,7 +969,7 @@ final class BedrockagentcoreHarnessModelGeminiModelConfig
     extends BedrockagentcoreHarnessModel {
   const BedrockagentcoreHarnessModelGeminiModelConfig(this.geminiModelConfig);
 
-  final List<BedrockagentcoreHarnessGeminiModelConfig> geminiModelConfig;
+  final BedrockagentcoreHarnessGeminiModelConfig geminiModelConfig;
 
   @internal
   @override
@@ -996,7 +978,7 @@ final class BedrockagentcoreHarnessModelGeminiModelConfig
   @internal
   @override
   Map<String, Object?> encode() => {
-    'gemini_model_config': [for (final e in geminiModelConfig) e.encode()],
+    'gemini_model_config': [geminiModelConfig.encode()],
   };
 }
 
@@ -1005,7 +987,7 @@ final class BedrockagentcoreHarnessModelLitellmModelConfig
     extends BedrockagentcoreHarnessModel {
   const BedrockagentcoreHarnessModelLitellmModelConfig(this.litellmModelConfig);
 
-  final List<BedrockagentcoreHarnessLitellmModelConfig> litellmModelConfig;
+  final BedrockagentcoreHarnessLitellmModelConfig litellmModelConfig;
 
   @internal
   @override
@@ -1014,7 +996,7 @@ final class BedrockagentcoreHarnessModelLitellmModelConfig
   @internal
   @override
   Map<String, Object?> encode() => {
-    'litellm_model_config': [for (final e in litellmModelConfig) e.encode()],
+    'litellm_model_config': [litellmModelConfig.encode()],
   };
 }
 
@@ -1023,7 +1005,7 @@ final class BedrockagentcoreHarnessModelOpenaiModelConfig
     extends BedrockagentcoreHarnessModel {
   const BedrockagentcoreHarnessModelOpenaiModelConfig(this.openaiModelConfig);
 
-  final List<BedrockagentcoreHarnessOpenaiModelConfig> openaiModelConfig;
+  final BedrockagentcoreHarnessOpenaiModelConfig openaiModelConfig;
 
   @internal
   @override
@@ -1032,7 +1014,7 @@ final class BedrockagentcoreHarnessModelOpenaiModelConfig
   @internal
   @override
   Map<String, Object?> encode() => {
-    'openai_model_config': [for (final e in openaiModelConfig) e.encode()],
+    'openai_model_config': [openaiModelConfig.encode()],
   };
 }
 
@@ -1254,12 +1236,12 @@ sealed class BedrockagentcoreHarnessSkill {
 
   /// Sets `aws_skills`.
   const factory BedrockagentcoreHarnessSkill.awsSkills(
-    List<BedrockagentcoreHarnessAwsSkills> awsSkills,
+    BedrockagentcoreHarnessAwsSkills awsSkills,
   ) = BedrockagentcoreHarnessSkillAwsSkills;
 
   /// Sets `git`.
   const factory BedrockagentcoreHarnessSkill.git(
-    List<BedrockagentcoreHarnessGit> git,
+    BedrockagentcoreHarnessGit git,
   ) = BedrockagentcoreHarnessSkillGit;
 
   /// Sets `path`.
@@ -1267,9 +1249,8 @@ sealed class BedrockagentcoreHarnessSkill {
       BedrockagentcoreHarnessSkillPath;
 
   /// Sets `s3`.
-  const factory BedrockagentcoreHarnessSkill.s3(
-    List<BedrockagentcoreHarnessS3> s3,
-  ) = BedrockagentcoreHarnessSkillS3;
+  const factory BedrockagentcoreHarnessSkill.s3(BedrockagentcoreHarnessS3 s3) =
+      BedrockagentcoreHarnessSkillS3;
 
   /// The Terraform argument this choice sets.
   @internal
@@ -1284,7 +1265,7 @@ final class BedrockagentcoreHarnessSkillAwsSkills
     extends BedrockagentcoreHarnessSkill {
   const BedrockagentcoreHarnessSkillAwsSkills(this.awsSkills);
 
-  final List<BedrockagentcoreHarnessAwsSkills> awsSkills;
+  final BedrockagentcoreHarnessAwsSkills awsSkills;
 
   @internal
   @override
@@ -1293,7 +1274,7 @@ final class BedrockagentcoreHarnessSkillAwsSkills
   @internal
   @override
   Map<String, Object?> encode() => {
-    'aws_skills': [for (final e in awsSkills) e.encode()],
+    'aws_skills': [awsSkills.encode()],
   };
 }
 
@@ -1302,7 +1283,7 @@ final class BedrockagentcoreHarnessSkillGit
     extends BedrockagentcoreHarnessSkill {
   const BedrockagentcoreHarnessSkillGit(this.git);
 
-  final List<BedrockagentcoreHarnessGit> git;
+  final BedrockagentcoreHarnessGit git;
 
   @internal
   @override
@@ -1311,7 +1292,7 @@ final class BedrockagentcoreHarnessSkillGit
   @internal
   @override
   Map<String, Object?> encode() => {
-    'git': [for (final e in git) e.encode()],
+    'git': [git.encode()],
   };
 }
 
@@ -1336,7 +1317,7 @@ final class BedrockagentcoreHarnessSkillS3
     extends BedrockagentcoreHarnessSkill {
   const BedrockagentcoreHarnessSkillS3(this.s3);
 
-  final List<BedrockagentcoreHarnessS3> s3;
+  final BedrockagentcoreHarnessS3 s3;
 
   @internal
   @override
@@ -1345,7 +1326,7 @@ final class BedrockagentcoreHarnessSkillS3
   @internal
   @override
   Map<String, Object?> encode() => {
-    's3': [for (final e in s3) e.encode()],
+    's3': [s3.encode()],
   };
 }
 
@@ -1371,13 +1352,13 @@ final class BedrockagentcoreHarnessGit {
 
   final TfArg<String> url;
 
-  final List<BedrockagentcoreHarnessAuth>? auth;
+  final BedrockagentcoreHarnessAuth? auth;
 
   @internal
   Map<String, Object?> encode() => {
     'path': ?path?.toTfJson(),
     'url': url.toTfJson(),
-    if (auth != null) 'auth': [for (final e in auth!) e.encode()],
+    if (auth != null) 'auth': [auth!.encode()],
   };
 }
 
@@ -1439,13 +1420,13 @@ final class BedrockagentcoreHarnessTool {
 
   final BedrockagentcoreHarnessType type;
 
-  final List<BedrockagentcoreHarnessConfig>? config;
+  final BedrockagentcoreHarnessConfig? config;
 
   @internal
   Map<String, Object?> encode() => {
     'name': ?name?.toTfJson(),
     'type': type.toTfJson(),
-    if (config != null) 'config': [for (final e in config!) e.encode()],
+    if (config != null) 'config': [config!.encode()],
   };
 }
 
@@ -1492,28 +1473,27 @@ sealed class BedrockagentcoreHarnessConfig {
 
   /// Sets `agentcore_browser`.
   const factory BedrockagentcoreHarnessConfig.agentcoreBrowser(
-    List<BedrockagentcoreHarnessAgentcoreBrowser> agentcoreBrowser,
+    BedrockagentcoreHarnessAgentcoreBrowser agentcoreBrowser,
   ) = BedrockagentcoreHarnessConfigAgentcoreBrowser;
 
   /// Sets `agentcore_code_interpreter`.
   const factory BedrockagentcoreHarnessConfig.agentcoreCodeInterpreter(
-    List<BedrockagentcoreHarnessAgentcoreCodeInterpreter>
-    agentcoreCodeInterpreter,
+    BedrockagentcoreHarnessAgentcoreCodeInterpreter agentcoreCodeInterpreter,
   ) = BedrockagentcoreHarnessConfigAgentcoreCodeInterpreter;
 
   /// Sets `agentcore_gateway`.
   const factory BedrockagentcoreHarnessConfig.agentcoreGateway(
-    List<BedrockagentcoreHarnessAgentcoreGateway> agentcoreGateway,
+    BedrockagentcoreHarnessAgentcoreGateway agentcoreGateway,
   ) = BedrockagentcoreHarnessConfigAgentcoreGateway;
 
   /// Sets `inline_function`.
   const factory BedrockagentcoreHarnessConfig.inlineFunction(
-    List<BedrockagentcoreHarnessInlineFunction> inlineFunction,
+    BedrockagentcoreHarnessInlineFunction inlineFunction,
   ) = BedrockagentcoreHarnessConfigInlineFunction;
 
   /// Sets `remote_mcp`.
   const factory BedrockagentcoreHarnessConfig.remoteMcp(
-    List<BedrockagentcoreHarnessRemoteMcp> remoteMcp,
+    BedrockagentcoreHarnessRemoteMcp remoteMcp,
   ) = BedrockagentcoreHarnessConfigRemoteMcp;
 
   /// The Terraform argument this choice sets.
@@ -1529,7 +1509,7 @@ final class BedrockagentcoreHarnessConfigAgentcoreBrowser
     extends BedrockagentcoreHarnessConfig {
   const BedrockagentcoreHarnessConfigAgentcoreBrowser(this.agentcoreBrowser);
 
-  final List<BedrockagentcoreHarnessAgentcoreBrowser> agentcoreBrowser;
+  final BedrockagentcoreHarnessAgentcoreBrowser agentcoreBrowser;
 
   @internal
   @override
@@ -1538,7 +1518,7 @@ final class BedrockagentcoreHarnessConfigAgentcoreBrowser
   @internal
   @override
   Map<String, Object?> encode() => {
-    'agentcore_browser': [for (final e in agentcoreBrowser) e.encode()],
+    'agentcore_browser': [agentcoreBrowser.encode()],
   };
 }
 
@@ -1549,7 +1529,7 @@ final class BedrockagentcoreHarnessConfigAgentcoreCodeInterpreter
     this.agentcoreCodeInterpreter,
   );
 
-  final List<BedrockagentcoreHarnessAgentcoreCodeInterpreter>
+  final BedrockagentcoreHarnessAgentcoreCodeInterpreter
   agentcoreCodeInterpreter;
 
   @internal
@@ -1559,9 +1539,7 @@ final class BedrockagentcoreHarnessConfigAgentcoreCodeInterpreter
   @internal
   @override
   Map<String, Object?> encode() => {
-    'agentcore_code_interpreter': [
-      for (final e in agentcoreCodeInterpreter) e.encode(),
-    ],
+    'agentcore_code_interpreter': [agentcoreCodeInterpreter.encode()],
   };
 }
 
@@ -1570,7 +1548,7 @@ final class BedrockagentcoreHarnessConfigAgentcoreGateway
     extends BedrockagentcoreHarnessConfig {
   const BedrockagentcoreHarnessConfigAgentcoreGateway(this.agentcoreGateway);
 
-  final List<BedrockagentcoreHarnessAgentcoreGateway> agentcoreGateway;
+  final BedrockagentcoreHarnessAgentcoreGateway agentcoreGateway;
 
   @internal
   @override
@@ -1579,7 +1557,7 @@ final class BedrockagentcoreHarnessConfigAgentcoreGateway
   @internal
   @override
   Map<String, Object?> encode() => {
-    'agentcore_gateway': [for (final e in agentcoreGateway) e.encode()],
+    'agentcore_gateway': [agentcoreGateway.encode()],
   };
 }
 
@@ -1588,7 +1566,7 @@ final class BedrockagentcoreHarnessConfigInlineFunction
     extends BedrockagentcoreHarnessConfig {
   const BedrockagentcoreHarnessConfigInlineFunction(this.inlineFunction);
 
-  final List<BedrockagentcoreHarnessInlineFunction> inlineFunction;
+  final BedrockagentcoreHarnessInlineFunction inlineFunction;
 
   @internal
   @override
@@ -1597,7 +1575,7 @@ final class BedrockagentcoreHarnessConfigInlineFunction
   @internal
   @override
   Map<String, Object?> encode() => {
-    'inline_function': [for (final e in inlineFunction) e.encode()],
+    'inline_function': [inlineFunction.encode()],
   };
 }
 
@@ -1606,7 +1584,7 @@ final class BedrockagentcoreHarnessConfigRemoteMcp
     extends BedrockagentcoreHarnessConfig {
   const BedrockagentcoreHarnessConfigRemoteMcp(this.remoteMcp);
 
-  final List<BedrockagentcoreHarnessRemoteMcp> remoteMcp;
+  final BedrockagentcoreHarnessRemoteMcp remoteMcp;
 
   @internal
   @override
@@ -1615,7 +1593,7 @@ final class BedrockagentcoreHarnessConfigRemoteMcp
   @internal
   @override
   Map<String, Object?> encode() => {
-    'remote_mcp': [for (final e in remoteMcp) e.encode()],
+    'remote_mcp': [remoteMcp.encode()],
   };
 }
 
@@ -1662,13 +1640,12 @@ final class BedrockagentcoreHarnessAgentcoreGateway {
 
   final RefTo<AwsBedrockagentcoreGateway> gatewayArn;
 
-  final List<BedrockagentcoreHarnessOutboundAuth>? outboundAuth;
+  final BedrockagentcoreHarnessOutboundAuth? outboundAuth;
 
   @internal
   Map<String, Object?> encode() => {
     'gateway_arn': gatewayArn.encodeAs('gateway_arn').toTfJson(),
-    if (outboundAuth != null)
-      'outbound_auth': [for (final e in outboundAuth!) e.encode()],
+    if (outboundAuth != null) 'outbound_auth': [outboundAuth!.encode()],
   };
 }
 
@@ -1689,7 +1666,7 @@ sealed class BedrockagentcoreHarnessOutboundAuth {
 
   /// Sets `oauth`.
   const factory BedrockagentcoreHarnessOutboundAuth.oauth(
-    List<BedrockagentcoreHarnessOauth> oauth,
+    BedrockagentcoreHarnessOauth oauth,
   ) = BedrockagentcoreHarnessOutboundAuthOauth;
 
   /// The Terraform argument this choice sets.
@@ -1737,7 +1714,7 @@ final class BedrockagentcoreHarnessOutboundAuthOauth
     extends BedrockagentcoreHarnessOutboundAuth {
   const BedrockagentcoreHarnessOutboundAuthOauth(this.oauth);
 
-  final List<BedrockagentcoreHarnessOauth> oauth;
+  final BedrockagentcoreHarnessOauth oauth;
 
   @internal
   @override
@@ -1746,7 +1723,7 @@ final class BedrockagentcoreHarnessOutboundAuthOauth
   @internal
   @override
   Map<String, Object?> encode() => {
-    'oauth': [for (final e in oauth) e.encode()],
+    'oauth': [oauth.encode()],
   };
 }
 
@@ -1859,14 +1836,13 @@ final class AwsBedrockagentcoreHarness extends Resource {
     TfArg<Map<String, String>>? tags,
     TfArg<num>? timeoutSeconds,
     TfArg<List<Map<String, Object?>>>? truncation,
-    List<BedrockagentcoreHarnessAuthorizerConfiguration>?
-    authorizerConfiguration,
-    List<BedrockagentcoreHarnessEnvironment>? environment,
-    List<BedrockagentcoreHarnessEnvironmentArtifact>? environmentArtifact,
-    List<BedrockagentcoreHarnessMemory>? memory,
-    List<BedrockagentcoreHarnessModel>? model,
+    BedrockagentcoreHarnessAuthorizerConfiguration? authorizerConfiguration,
+    BedrockagentcoreHarnessEnvironment? environment,
+    BedrockagentcoreHarnessEnvironmentArtifact? environmentArtifact,
+    BedrockagentcoreHarnessMemory? memory,
+    required BedrockagentcoreHarnessModel model,
     List<BedrockagentcoreHarnessSkill>? skill,
-    List<BedrockagentcoreHarnessSystemPrompt>? systemPrompt,
+    required BedrockagentcoreHarnessSystemPrompt systemPrompt,
     List<BedrockagentcoreHarnessTool>? tool,
     super.lifecycle,
     super.dependsOn,
@@ -1887,26 +1863,19 @@ final class AwsBedrockagentcoreHarness extends Resource {
            'truncation': ?truncation,
            if (authorizerConfiguration != null)
              'authorizer_configuration': TfArg.literal([
-               for (final e in authorizerConfiguration) e.encode(),
+               authorizerConfiguration.encode(),
              ]),
            if (environment != null)
-             'environment': TfArg.literal([
-               for (final e in environment) e.encode(),
-             ]),
+             'environment': TfArg.literal([environment.encode()]),
            if (environmentArtifact != null)
              'environment_artifact': TfArg.literal([
-               for (final e in environmentArtifact) e.encode(),
+               environmentArtifact.encode(),
              ]),
-           if (memory != null)
-             'memory': TfArg.literal([for (final e in memory) e.encode()]),
-           if (model != null)
-             'model': TfArg.literal([for (final e in model) e.encode()]),
+           if (memory != null) 'memory': TfArg.literal([memory.encode()]),
+           'model': TfArg.literal([model.encode()]),
            if (skill != null)
              'skill': TfArg.literal([for (final e in skill) e.encode()]),
-           if (systemPrompt != null)
-             'system_prompt': TfArg.literal([
-               for (final e in systemPrompt) e.encode(),
-             ]),
+           'system_prompt': TfArg.literal([systemPrompt.encode()]),
            if (tool != null)
              'tool': TfArg.literal([for (final e in tool) e.encode()]),
          },

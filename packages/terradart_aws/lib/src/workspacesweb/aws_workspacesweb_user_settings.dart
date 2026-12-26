@@ -390,9 +390,9 @@ final class AwsWorkspaceswebUserSettings extends Resource {
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     required WorkspaceswebUserSettingsUploadAllowed uploadAllowed,
-    List<WorkspaceswebUserSettingsCookieSynchronizationConfiguration>?
+    WorkspaceswebUserSettingsCookieSynchronizationConfiguration?
     cookieSynchronizationConfiguration,
-    List<WorkspaceswebUserSettingsToolbarConfiguration>? toolbarConfiguration,
+    WorkspaceswebUserSettingsToolbarConfiguration? toolbarConfiguration,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -415,11 +415,11 @@ final class AwsWorkspaceswebUserSettings extends Resource {
            'upload_allowed': uploadAllowed,
            if (cookieSynchronizationConfiguration != null)
              'cookie_synchronization_configuration': TfArg.literal([
-               for (final e in cookieSynchronizationConfiguration) e.encode(),
+               cookieSynchronizationConfiguration.encode(),
              ]),
            if (toolbarConfiguration != null)
              'toolbar_configuration': TfArg.literal([
-               for (final e in toolbarConfiguration) e.encode(),
+               toolbarConfiguration.encode(),
              ]),
          },
        );

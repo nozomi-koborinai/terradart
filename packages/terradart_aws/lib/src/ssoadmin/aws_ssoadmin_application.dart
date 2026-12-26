@@ -29,13 +29,12 @@ final class SsoadminApplicationPortalOptions {
 
   final SsoadminApplicationVisibility? visibility;
 
-  final List<SsoadminApplicationSignInOptions>? signInOptions;
+  final SsoadminApplicationSignInOptions? signInOptions;
 
   @internal
   Map<String, Object?> encode() => {
     'visibility': ?visibility?.toTfJson(),
-    if (signInOptions != null)
-      'sign_in_options': [for (final e in signInOptions!) e.encode()],
+    if (signInOptions != null) 'sign_in_options': [signInOptions!.encode()],
   };
 }
 
@@ -112,7 +111,7 @@ final class AwsSsoadminApplication extends Resource {
     TfArg<String>? region,
     SsoadminApplicationStatus? status,
     TfArg<Map<String, String>>? tags,
-    List<SsoadminApplicationPortalOptions>? portalOptions,
+    SsoadminApplicationPortalOptions? portalOptions,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -129,9 +128,7 @@ final class AwsSsoadminApplication extends Resource {
            'status': ?status,
            'tags': ?tags,
            if (portalOptions != null)
-             'portal_options': TfArg.literal([
-               for (final e in portalOptions) e.encode(),
-             ]),
+             'portal_options': TfArg.literal([portalOptions.encode()]),
          },
        );
 
