@@ -385,6 +385,9 @@ resource "aws_s3_bucket" "logs" {
         'appwrite_auth_team': {
           'editors': {'name': 'Editors'},
         },
+        'appwrite_auth_user': {
+          'ann': {'name': 'Ann'},
+        },
         'appwrite_storage_bucket': {
           'uploads': {
             'name': 'Uploads',
@@ -399,6 +402,12 @@ resource "aws_s3_bucket" "logs" {
               'read("somebody")',
               'share("any")',
               r'write("team:${appwrite_auth_team.editors.id}")',
+              r'delete("team:${appwrite_auth_team.editors.id}/owner")',
+              r'update("user:${appwrite_auth_user.ann.id}/verified")',
+              r'read("user:${appwrite_auth_user.ann.id}/other")',
+              r'read("user:${appwrite_auth_team.editors.id}")',
+              r'read("team:${appwrite_auth_team.editors.name}")',
+              r'read("team:x-${appwrite_auth_team.editors.id}")',
             ],
           },
         },
@@ -441,13 +450,21 @@ resource "aws_s3_bucket" "logs" {
       expect(src, contains(""".literal('share("any")')"""));
     });
 
-    test('a template and a whole-list variable stay as they are', () {
-      expect(
-        src,
-        contains(
-          r"""arg(.expression(r'write("team:${appwrite_auth_team.editors.id}")'))""",
-        ),
-      );
+    test("an id inside the string is the team's or user's ref", () {
+      expect(src, contains('.write(.team(editors.ref))'));
+      expect(src, contains(".delete(.team(editors.ref, role: 'owner'))"));
+      expect(src, contains('.update(.user(ann.ref, verified: true))'));
+    });
+
+    test('another template and a whole-list variable stay as they are', () {
+      for (final permission in [
+        r'read("user:${appwrite_auth_user.ann.id}/other")',
+        r'read("user:${appwrite_auth_team.editors.id}")',
+        r'read("team:${appwrite_auth_team.editors.name}")',
+        r'read("team:x-${appwrite_auth_team.editors.id}")',
+      ]) {
+        expect(src, contains("arg(.expression(r'$permission'))"));
+      }
       expect(src, contains("permissions: .variable('grants')"));
     });
   });
