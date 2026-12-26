@@ -40,6 +40,11 @@ export default defineConfig({
           label: "X",
           href: "https://x.com/terradart_dev",
         },
+        {
+          icon: "discord",
+          label: "Discord",
+          href: "https://discord.gg/Wuk52VBT77",
+        },
       ],
       sidebar: [
         {
