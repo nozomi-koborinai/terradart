@@ -12,20 +12,21 @@ const Set<String> _googleGeminiDataAnalyticsDataAgentIamBindingSensitive =
 
 /// Factory wrapper for `google_gemini_data_analytics_data_agent_iam_binding`.
 ///
-/// Authoritative IAM binding for a single `role`.
+/// Authoritative IAM binding for a single `role` on a Gemini Data Analytics
+/// data agent.
 ///
-/// Replaces the entire member list for that role, overwriting grants
-/// made outside this stack. Prefer the additive
-/// `google_gemini_data_analytics_data_agent_iam_member` for single grants.
+/// Replaces the entire member list for that role, also grants made outside
+/// this stack. Prefer [GoogleGeminiDataAnalyticsDataAgentIamMember] for
+/// additive grants.
 final class GoogleGeminiDataAnalyticsDataAgentIamBinding extends Resource {
   GoogleGeminiDataAnalyticsDataAgentIamBinding(
     super.localName, {
     required RefTo<GoogleGeminiDataAnalyticsDataAgent> dataAgent,
-    TfArg<String>? location,
-    required List<IamPrincipal> members,
-    TfArg<String>? project,
     required TfArg<String> role,
+    required TfArg<List<IamPrincipal>> members,
     TfArg<Map<String, dynamic>>? condition,
+    TfArg<String>? location,
+    TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -34,11 +35,11 @@ final class GoogleGeminiDataAnalyticsDataAgentIamBinding extends Resource {
          terraformType: tfType,
          argMap: {
            'data_agent_id': dataAgent.encodeAs('data_agent_id'),
-           'location': ?(location ?? dataAgent.alsoAs('location')),
-           'members': members.encode(),
-           'project': ?(project ?? dataAgent.alsoAs('project')),
            'role': role,
+           'members': members,
            'condition': ?condition,
+           'location': ?(location ?? dataAgent.alsoAs('location')),
+           'project': ?(project ?? dataAgent.alsoAs('project')),
          },
        );
 

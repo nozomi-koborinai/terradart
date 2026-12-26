@@ -10,14 +10,16 @@ const Set<String> _googleRedisClusterTokenAuthUserSensitive = <String>{};
 /// Factory wrapper for `google_redis_cluster_token_auth_user`.
 ///
 /// Represents a Token Auth User for a Google Cloud Redis Cluster.
+///
+/// Destroying this resource deletes the user and revokes all of its tokens.
 final class GoogleRedisClusterTokenAuthUser extends Resource {
   GoogleRedisClusterTokenAuthUser(
     super.localName, {
+    required TfArg<String> userId,
     required RefTo<GoogleRedisCluster> cluster,
+    TfArg<String>? region,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,
-    TfArg<String>? region,
-    required TfArg<String> userId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -25,11 +27,11 @@ final class GoogleRedisClusterTokenAuthUser extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
+           'user_id': userId,
            'cluster': cluster.encodeAs('name'),
+           'region': ?region,
            'deletion_policy': ?deletionPolicy,
            'project': ?project,
-           'region': ?region,
-           'user_id': userId,
          },
        );
 

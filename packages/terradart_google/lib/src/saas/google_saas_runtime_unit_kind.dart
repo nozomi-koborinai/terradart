@@ -225,20 +225,20 @@ final class SaasRuntimeUnitKindOutputVariableMappings {
 final class GoogleSaasRuntimeUnitKind extends Resource {
   GoogleSaasRuntimeUnitKind(
     super.localName, {
-    TfArg<Map<String, String>>? annotations,
-    RefTo<GoogleSaasRuntimeRelease>? defaultRelease,
-    TfArg<String>? deletionPolicy,
-    TfArg<Map<String, String>>? labels,
-    required TfArg<String> location,
-    TfArg<String>? project,
-    required RefTo<GoogleSaasRuntimeSaas> saas,
     required TfArg<String> unitKindId,
-    SaasRuntimeUnitKindAppParams? appParams,
-    SaasRuntimeUnitKindApplicationTemplateComponent?
-    applicationTemplateComponent,
+    required TfArg<String> location,
+    required RefTo<GoogleSaasRuntimeSaas> saas,
+    RefTo<GoogleSaasRuntimeRelease>? defaultRelease,
     List<SaasRuntimeUnitKindDependencies>? dependencies,
     List<SaasRuntimeUnitKindInputVariableMappings>? inputVariableMappings,
     List<SaasRuntimeUnitKindOutputVariableMappings>? outputVariableMappings,
+    SaasRuntimeUnitKindAppParams? appParams,
+    SaasRuntimeUnitKindApplicationTemplateComponent?
+    applicationTemplateComponent,
+    TfArg<Map<String, String>>? labels,
+    TfArg<Map<String, String>>? annotations,
+    TfArg<String>? deletionPolicy,
+    TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -246,20 +246,10 @@ final class GoogleSaasRuntimeUnitKind extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'annotations': ?annotations,
-           'default_release': ?defaultRelease?.encodeAs('id'),
-           'deletion_policy': ?deletionPolicy,
-           'labels': ?labels,
-           'location': location,
-           'project': ?project,
-           'saas': saas.encodeAs('id'),
            'unit_kind_id': unitKindId,
-           if (appParams != null)
-             'app_params': TfArg.literal(appParams.encode()),
-           if (applicationTemplateComponent != null)
-             'application_template_component': TfArg.literal(
-               applicationTemplateComponent.encode(),
-             ),
+           'location': location,
+           'saas': saas.encodeAs('id'),
+           'default_release': ?defaultRelease?.encodeAs('id'),
            if (dependencies != null)
              'dependencies': TfArg.literal([
                for (final e in dependencies) e.encode(),
@@ -272,6 +262,16 @@ final class GoogleSaasRuntimeUnitKind extends Resource {
              'output_variable_mappings': TfArg.literal([
                for (final e in outputVariableMappings) e.encode(),
              ]),
+           if (appParams != null)
+             'app_params': TfArg.literal(appParams.encode()),
+           if (applicationTemplateComponent != null)
+             'application_template_component': TfArg.literal(
+               applicationTemplateComponent.encode(),
+             ),
+           'labels': ?labels,
+           'annotations': ?annotations,
+           'deletion_policy': ?deletionPolicy,
+           'project': ?project,
          },
        );
 

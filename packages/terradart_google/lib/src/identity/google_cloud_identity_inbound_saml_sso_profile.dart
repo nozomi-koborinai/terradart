@@ -49,13 +49,18 @@ final class CloudIdentityInboundSamlSsoProfileIdpConfig {
 /// `user_project_override` to true in the provider configuration. Otherwise the
 /// Cloud Identity API will return a 403 error. Your account must have the
 /// `serviceusage.services.use` permission on the `billing_project` you defined.
+///
+/// If the customer has Multi-Party Approval enabled for sensitive actions,
+/// creating or updating a profile returns an error until a second admin
+/// approves the request in the Google Admin Console. After that, import a new
+/// profile or refresh an updated one.
 final class GoogleCloudIdentityInboundSamlSsoProfile extends Resource {
   GoogleCloudIdentityInboundSamlSsoProfile(
     super.localName, {
-    TfArg<String>? customer,
-    TfArg<String>? deletionPolicy,
     TfArg<String>? displayName,
+    TfArg<String>? customer,
     required CloudIdentityInboundSamlSsoProfileIdpConfig idpConfig,
+    TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -63,10 +68,10 @@ final class GoogleCloudIdentityInboundSamlSsoProfile extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'customer': ?customer,
-           'deletion_policy': ?deletionPolicy,
            'display_name': ?displayName,
+           'customer': ?customer,
            'idp_config': TfArg.literal(idpConfig.encode()),
+           'deletion_policy': ?deletionPolicy,
          },
        );
 

@@ -65,17 +65,17 @@ final class SaasRuntimeRolloutKindErrorBudget {
 final class GoogleSaasRuntimeRolloutKind extends Resource {
   GoogleSaasRuntimeRolloutKind(
     super.localName, {
+    required TfArg<String> rolloutKindId,
+    required TfArg<String> location,
+    required RefTo<GoogleSaasRuntimeUnitKind> unitKind,
+    TfArg<String>? rolloutOrchestrationStrategy,
+    SaasRuntimeRolloutKindUpdateUnitKindStrategy? updateUnitKindStrategy,
+    TfArg<String>? unitFilter,
+    SaasRuntimeRolloutKindErrorBudget? errorBudget,
+    TfArg<Map<String, String>>? labels,
     TfArg<Map<String, String>>? annotations,
     TfArg<String>? deletionPolicy,
-    TfArg<Map<String, String>>? labels,
-    required TfArg<String> location,
     TfArg<String>? project,
-    required TfArg<String> rolloutKindId,
-    TfArg<String>? rolloutOrchestrationStrategy,
-    TfArg<String>? unitFilter,
-    required RefTo<GoogleSaasRuntimeUnitKind> unitKind,
-    SaasRuntimeRolloutKindUpdateUnitKindStrategy? updateUnitKindStrategy,
-    SaasRuntimeRolloutKindErrorBudget? errorBudget,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -83,18 +83,18 @@ final class GoogleSaasRuntimeRolloutKind extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'annotations': ?annotations,
-           'deletion_policy': ?deletionPolicy,
-           'labels': ?labels,
-           'location': location,
-           'project': ?project,
            'rollout_kind_id': rolloutKindId,
-           'rollout_orchestration_strategy': ?rolloutOrchestrationStrategy,
-           'unit_filter': ?unitFilter,
+           'location': location,
            'unit_kind': unitKind.encodeAs('id'),
+           'rollout_orchestration_strategy': ?rolloutOrchestrationStrategy,
            'update_unit_kind_strategy': ?updateUnitKindStrategy,
+           'unit_filter': ?unitFilter,
            if (errorBudget != null)
              'error_budget': TfArg.literal(errorBudget.encode()),
+           'labels': ?labels,
+           'annotations': ?annotations,
+           'deletion_policy': ?deletionPolicy,
+           'project': ?project,
          },
        );
 

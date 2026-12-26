@@ -46,14 +46,14 @@ final class SaasRuntimeSaasLocations {
 final class GoogleSaasRuntimeSaas extends Resource {
   GoogleSaasRuntimeSaas(
     super.localName, {
+    required TfArg<String> saasId,
+    required TfArg<String> location,
+    List<SaasRuntimeSaasLocations>? locations,
+    SaasRuntimeSaasApplicationTemplate? applicationTemplate,
+    TfArg<Map<String, String>>? labels,
     TfArg<Map<String, String>>? annotations,
     TfArg<String>? deletionPolicy,
-    TfArg<Map<String, String>>? labels,
-    required TfArg<String> location,
     TfArg<String>? project,
-    required TfArg<String> saasId,
-    SaasRuntimeSaasApplicationTemplate? applicationTemplate,
-    List<SaasRuntimeSaasLocations>? locations,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -61,20 +61,20 @@ final class GoogleSaasRuntimeSaas extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'annotations': ?annotations,
-           'deletion_policy': ?deletionPolicy,
-           'labels': ?labels,
-           'location': location,
-           'project': ?project,
            'saas_id': saasId,
-           if (applicationTemplate != null)
-             'application_template': TfArg.literal(
-               applicationTemplate.encode(),
-             ),
+           'location': location,
            if (locations != null)
              'locations': TfArg.literal([
                for (final e in locations) e.encode(),
              ]),
+           if (applicationTemplate != null)
+             'application_template': TfArg.literal(
+               applicationTemplate.encode(),
+             ),
+           'labels': ?labels,
+           'annotations': ?annotations,
+           'deletion_policy': ?deletionPolicy,
+           'project': ?project,
          },
        );
 

@@ -308,14 +308,14 @@ final class VertexAiRagFileFixedLengthChunking {
 final class GoogleVertexAiRagFile extends Resource {
   GoogleVertexAiRagFile(
     super.localName, {
-    TfArg<String>? deletionPolicy,
-    TfArg<num>? maxEmbeddingRequestsPerMin,
-    TfArg<String>? project,
     required RefTo<GoogleVertexAiRagCorpus> ragCorpus,
     required TfArg<String> region,
     required VertexAiRagFileSource source,
     VertexAiRagFileParsingConfig? ragFileParsingConfig,
     VertexAiRagFileTransformationConfig? ragFileTransformationConfig,
+    TfArg<num>? maxEmbeddingRequestsPerMin,
+    TfArg<String>? deletionPolicy,
+    TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -323,9 +323,6 @@ final class GoogleVertexAiRagFile extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'deletion_policy': ?deletionPolicy,
-           'max_embedding_requests_per_min': ?maxEmbeddingRequestsPerMin,
-           'project': ?project,
            'rag_corpus': ragCorpus.encodeAs('name'),
            'region': region,
            ...source.argMap,
@@ -337,6 +334,9 @@ final class GoogleVertexAiRagFile extends Resource {
              'rag_file_transformation_config': TfArg.literal(
                ragFileTransformationConfig.encode(),
              ),
+           'max_embedding_requests_per_min': ?maxEmbeddingRequestsPerMin,
+           'deletion_policy': ?deletionPolicy,
+           'project': ?project,
          },
        );
 

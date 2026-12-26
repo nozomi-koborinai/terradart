@@ -286,14 +286,14 @@ final class GoogleDialogflowCompanionAgent extends Resource {
   GoogleDialogflowCompanionAgent(
     super.localName, {
     required TfArg<String> companionAgentId,
-    TfArg<String>? deletionPolicy,
-    TfArg<String>? description,
-    TfArg<String>? displayName,
     required TfArg<String> location,
-    TfArg<String>? project,
-    List<DialogflowCompanionAgentCesToolSpecs>? cesToolSpecs,
+    TfArg<String>? displayName,
+    TfArg<String>? description,
     List<DialogflowCompanionAgentSkillConfigs>? skillConfigs,
     List<DialogflowCompanionAgentToolsetTools>? toolsetTools,
+    List<DialogflowCompanionAgentCesToolSpecs>? cesToolSpecs,
+    TfArg<String>? deletionPolicy,
+    TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -302,15 +302,9 @@ final class GoogleDialogflowCompanionAgent extends Resource {
          terraformType: tfType,
          argMap: {
            'companion_agent_id': companionAgentId,
-           'deletion_policy': ?deletionPolicy,
-           'description': ?description,
-           'display_name': ?displayName,
            'location': location,
-           'project': ?project,
-           if (cesToolSpecs != null)
-             'ces_tool_specs': TfArg.literal([
-               for (final e in cesToolSpecs) e.encode(),
-             ]),
+           'display_name': ?displayName,
+           'description': ?description,
            if (skillConfigs != null)
              'skill_configs': TfArg.literal([
                for (final e in skillConfigs) e.encode(),
@@ -319,6 +313,12 @@ final class GoogleDialogflowCompanionAgent extends Resource {
              'toolset_tools': TfArg.literal([
                for (final e in toolsetTools) e.encode(),
              ]),
+           if (cesToolSpecs != null)
+             'ces_tool_specs': TfArg.literal([
+               for (final e in cesToolSpecs) e.encode(),
+             ]),
+           'deletion_policy': ?deletionPolicy,
+           'project': ?project,
          },
        );
 

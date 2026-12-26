@@ -36,20 +36,20 @@ final class CloudRunV2InstanceIamBindingCondition {
 
 /// Factory wrapper for `google_cloud_run_v2_instance_iam_binding`.
 ///
-/// Authoritative IAM binding for a single `role`.
+/// Authoritative IAM binding for a single `role` on a Cloud Run v2 instance.
 ///
-/// Replaces the entire member list for that role, overwriting grants
-/// made outside this stack. Prefer the additive
-/// `google_cloud_run_v2_instance_iam_member` for single grants.
+/// Replaces the entire member list for that role, also grants made outside
+/// this stack. Prefer [GoogleCloudRunV2InstanceIamMember] for additive
+/// grants.
 final class GoogleCloudRunV2InstanceIamBinding extends Resource {
   GoogleCloudRunV2InstanceIamBinding(
     super.localName, {
-    TfArg<String>? location,
-    required List<IamPrincipal> members,
     required RefTo<GoogleCloudRunV2Instance> instance,
-    TfArg<String>? project,
     required TfArg<String> role,
+    required TfArg<List<IamPrincipal>> members,
     CloudRunV2InstanceIamBindingCondition? condition,
+    TfArg<String>? location,
+    TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -57,13 +57,13 @@ final class GoogleCloudRunV2InstanceIamBinding extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'location': ?(location ?? instance.alsoAs('location')),
-           'members': members.encode(),
            'name': instance.encodeAs('name'),
-           'project': ?(project ?? instance.alsoAs('project')),
            'role': role,
+           'members': members,
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
+           'location': ?(location ?? instance.alsoAs('location')),
+           'project': ?(project ?? instance.alsoAs('project')),
          },
        );
 
