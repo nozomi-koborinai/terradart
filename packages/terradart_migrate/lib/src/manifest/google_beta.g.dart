@@ -2280,9 +2280,11 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'resource_policies',
           dartName: 'resourcePolicies',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'GoogleComputeResourcePolicy',
+          attribute: 'self_link',
         ),
         MigrateSlot(
           tfName: 'source_machine_image',
@@ -10242,9 +10244,10 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'security_policy',
           dartName: 'securityPolicy',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'GoogleComputeRegionSecurityPolicy',
+          attribute: 'self_link',
         ),
         MigrateSlot(
           tfName: 'service_class_id',

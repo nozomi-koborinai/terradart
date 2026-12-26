@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../oracle/google_oracle_database_cloud_vm_cluster.dart'
+    show GoogleOracleDatabaseCloudVmCluster;
+
 /// Sensitive field paths for `google_oracle_database_db_nodes`.
 const Set<String> _googleOracleDatabaseDbNodesSensitive = <String>{};
 
@@ -12,7 +15,7 @@ const Set<String> _googleOracleDatabaseDbNodesSensitive = <String>{};
 final class DataGoogleOracleDatabaseDbNodes extends Data {
   DataGoogleOracleDatabaseDbNodes(
     super.localName, {
-    required TfArg<String> cloudVmCluster,
+    required RefTo<GoogleOracleDatabaseCloudVmCluster> cloudVmCluster,
     required TfArg<String> location,
     TfArg<String>? project,
     super.dependsOn,
@@ -21,7 +24,7 @@ final class DataGoogleOracleDatabaseDbNodes extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cloud_vm_cluster': cloudVmCluster,
+           'cloud_vm_cluster': cloudVmCluster.encodeAs('cloud_vm_cluster_id'),
            'location': location,
            'project': ?project,
          },

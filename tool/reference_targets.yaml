@@ -641,6 +641,7 @@ hashicorp/google:
       data.google_artifact_registry_repository_iam_policy.repository: google_artifact_registry_repository.name
       data.google_backup_dr_backup.backup_vault_id: google_backup_dr_backup_vault.backup_vault_id
       data.google_backup_dr_data_source.backup_vault_id: google_backup_dr_backup_vault.backup_vault_id
+      data.google_backup_dr_data_sources.backup_vault_id: google_backup_dr_backup_vault.backup_vault_id
       data.google_beyondcorp_security_gateway_application_iam_policy.application_id: google_beyondcorp_security_gateway_application.application_id
       data.google_beyondcorp_security_gateway_application_iam_policy.security_gateway_id: google_beyondcorp_security_gateway.security_gateway_id
       data.google_beyondcorp_security_gateway_iam_policy.security_gateway_id: google_beyondcorp_security_gateway.security_gateway_id
@@ -759,6 +760,7 @@ hashicorp/google:
       data.google_network_connectivity_hub_iam_policy.hub: google_network_connectivity_hub.name
       data.google_network_management_connectivity_test_run.name: google_network_management_connectivity_test.name
       data.google_network_security_address_group_iam_policy.name: google_network_security_address_group.name
+      data.google_oracle_database_db_nodes.cloud_vm_cluster: google_oracle_database_cloud_vm_cluster.cloud_vm_cluster_id
       data.google_oracle_database_db_servers.cloud_exadata_infrastructure: google_oracle_database_cloud_exadata_infrastructure.cloud_exadata_infrastructure_id
       data.google_parameter_manager_parameter_version.parameter: google_parameter_manager_parameter.parameter_id
       data.google_parameter_manager_parameter_version_render.parameter: google_parameter_manager_parameter.parameter_id
@@ -830,6 +832,7 @@ hashicorp/google:
       google_access_context_manager_service_perimeters.service_perimeters.status.egress_policies.egress_from.sources.access_level: google_access_context_manager_access_level.name
       google_access_context_manager_service_perimeters.service_perimeters.status.ingress_policies.ingress_from.sources.access_level: google_access_context_manager_access_level.name
       google_active_directory_domain.authorized_networks: google_compute_network.id
+      google_active_directory_domain_trust.domain: google_active_directory_domain.domain_name
       google_agent_identity_auth_provider.auth_provider_type_params.xaa_auth_provider.id_token_input.id_jag_auth_provider: google_agent_identity_auth_provider.id
       google_agent_registry_binding.auth_provider_binding.auth_provider: google_agent_identity_auth_provider.id
       google_agentic_applications_analyst_agent_persona.artifact_examples.resource.bigquery_resource.bigquery_dataset: google_bigquery_dataset.id
@@ -850,6 +853,7 @@ hashicorp/google:
       google_apigee_addons_config.org: google_apigee_organization.name
       google_apigee_api_deployment.environment: google_apigee_environment.name
       google_apigee_api_deployment.proxy_id: google_apigee_api.name
+      google_apigee_api_product.environments: google_apigee_environment.name
       google_apigee_api_product.space: google_apigee_space.space_id
       google_apigee_control_plane_access.name: google_apigee_organization.name
       google_apigee_datastore.datastore_config.dataset_name: google_bigquery_dataset.dataset_id
@@ -958,6 +962,7 @@ hashicorp/google:
       google_ces_agent.remote_dialogflow_agent.agent: google_dialogflow_cx_agent.id
       google_ces_agent.tools: google_ces_tool.id
       google_ces_agent.transfer_rules.child_agent: google_ces_agent.id
+      google_ces_app.guardrails: google_ces_guardrail.id
       google_ces_app_root_agent_association.agent_id: google_ces_agent.agent_id
       google_ces_example.messages.chunks.agent_transfer.target_agent: google_ces_agent.id
       google_ces_example.messages.chunks.tool_call.tool: google_ces_tool.id
@@ -976,6 +981,7 @@ hashicorp/google:
       google_chronicle_data_table_row.data_table_id: google_chronicle_data_table.data_table_id
       google_chronicle_findings_refinement_deployment.detection_exclusion_application.rules: google_chronicle_rule.id
       google_chronicle_findings_refinement_deployment.findings_refinement: google_chronicle_findings_refinement.name
+      google_chronicle_native_dashboard.charts.dashboard_chart: google_chronicle_dashboard_chart.name
       google_chronicle_reference_list.scope_info.reference_list_scope.scope_names: google_chronicle_data_access_scope.name
       google_chronicle_retrohunt.rule: google_chronicle_rule.rule_id
       google_chronicle_rule.scope: google_chronicle_data_access_scope.id
@@ -983,6 +989,7 @@ hashicorp/google:
       google_cloud_run_service.template.spec.containers.env.value_from.secret_key_ref.name: google_secret_manager_secret.secret_id
       google_cloud_run_service.template.spec.service_account_name: google_service_account.email
       google_cloud_run_service.template.spec.volumes.secret.secret_name: google_secret_manager_secret.secret_id
+      google_cloud_run_v2_instance.volumes.cloud_sql_instance.instances: google_sql_database_instance.connection_name
       google_cloud_run_v2_instance.volumes.secret.secret: google_secret_manager_secret.secret_id
       google_cloud_run_v2_job.template.template.volumes.cloud_sql_instance.instances: google_sql_database_instance.connection_name
       google_cloud_run_v2_job.template.template.vpc_access.connector: google_vpc_access_connector.id
@@ -1024,6 +1031,7 @@ hashicorp/google:
       google_clouddeploy_target.execution_configs.private_pool.worker_pool: google_cloudbuild_worker_pool.id
       google_clouddeploy_target.execution_configs.worker_pool: google_cloudbuild_worker_pool.id
       google_clouddeploy_target.gke.cluster: google_container_cluster.id
+      google_clouddeploy_target.multi_target.target_ids: google_clouddeploy_target.name
       google_cloudfunctions2_function.build_config.docker_repository: google_artifact_registry_repository.id
       google_cloudfunctions2_function.build_config.worker_pool: google_cloudbuild_worker_pool.id
       google_cloudfunctions2_function.service_config.secret_environment_variables.secret: google_secret_manager_secret.secret_id
@@ -1077,7 +1085,11 @@ hashicorp/google:
       google_compute_instance.boot_disk.initialize_params.storage_pool: google_compute_storage_pool.id
       google_compute_instance.resource_policies: google_compute_resource_policy.self_link
       google_compute_instance_from_template.boot_disk.initialize_params.image: google_compute_image.self_link
+      google_compute_instance_from_template.boot_disk.initialize_params.resource_policies: google_compute_resource_policy.id
+      google_compute_instance_from_template.boot_disk.initialize_params.snapshot: google_compute_snapshot.name
+      google_compute_instance_from_template.boot_disk.initialize_params.storage_pool: google_compute_storage_pool.id
       google_compute_instance_from_template.network_interface.network_attachment: google_compute_network_attachment.self_link
+      google_compute_instance_from_template.resource_policies: google_compute_resource_policy.self_link
       google_compute_instance_group.instances: google_compute_instance.id
       google_compute_instance_group_manager.resource_policies.workload_policy: google_compute_resource_policy.self_link
       google_compute_instance_template.disk.disk_encryption_key.kms_key_service_account: google_service_account.email
@@ -1090,6 +1102,9 @@ hashicorp/google:
       google_compute_instance_template.network_interface.network_attachment: google_compute_network_attachment.id
       google_compute_instance_template.resource_policies: google_compute_resource_policy.self_link
       google_compute_interconnect_attachment.interconnect: google_compute_interconnect.id
+      google_compute_interconnect_attachment_group.attachments.attachment: google_compute_interconnect_attachment.self_link
+      google_compute_interconnect_attachment_group.interconnect_group: google_compute_interconnect_group.id
+      google_compute_interconnect_group.interconnects.interconnect: google_compute_interconnect.id
       google_compute_network_edge_security_service.security_policy: google_compute_region_security_policy.self_link
       google_compute_network_firewall_policy_rule.match.dest_address_groups: google_network_security_address_group.id
       google_compute_network_firewall_policy_rule.match.src_address_groups: google_network_security_address_group.id
@@ -1134,6 +1149,7 @@ hashicorp/google:
       google_compute_region_network_firewall_policy_with_rules.rule.target_secure_tag.name: google_tags_tag_value.id
       google_compute_region_target_https_proxy.certificate_manager_certificates: google_certificate_manager_certificate.id
       google_compute_router.ncc_gateway: google_network_connectivity_spoke.id
+      google_compute_router_interface.interconnect_attachment: google_compute_interconnect_attachment.self_link
       google_compute_router_interface.redundant_interface: google_compute_router_interface.name
       google_compute_router_interface.vpn_tunnel: google_compute_vpn_tunnel.name
       google_compute_router_peer.export_policies: google_compute_router_route_policy.name
@@ -1152,6 +1168,7 @@ hashicorp/google:
       google_compute_target_pool.health_checks: google_compute_http_health_check.self_link
       google_compute_target_pool.instances: google_compute_instance.self_link
       google_compute_target_ssl_proxy.certificate_map: google_certificate_manager_certificate_map.id
+      google_compute_wire_group.endpoints.interconnects.interconnect: google_compute_interconnect.id
       google_config_deployment.worker_pool: google_cloudbuild_worker_pool.id
       google_contact_center_insights_analysis_rule.annotator_selector.summarization_config.conversation_profile: google_dialogflow_conversation_profile.id
       google_contact_center_insights_qa_question.qa_scorecard: google_contact_center_insights_qa_scorecard.qa_scorecard_id
@@ -1196,10 +1213,12 @@ hashicorp/google:
       google_data_loss_prevention_content_policy.logging_configs.log_to_big_query.table_id: google_bigquery_table.table_id
       google_data_loss_prevention_discovery_config.targets.big_query_target.filter.table_reference.table_id: google_bigquery_table.table_id
       google_data_loss_prevention_discovery_config.targets.cloud_sql_target.filter.database_resource_reference.instance: google_sql_database_instance.name
+      google_data_loss_prevention_job_trigger.inspect_job.actions.deidentify.transformation_config.deidentify_template: google_data_loss_prevention_deidentify_template.id
       google_data_loss_prevention_job_trigger.inspect_job.actions.deidentify.transformation_details_storage_config.table.table_id: google_bigquery_table.table_id
       google_data_loss_prevention_job_trigger.inspect_job.actions.save_findings.output_config.table.table_id: google_bigquery_table.table_id
       google_data_loss_prevention_job_trigger.inspect_job.inspect_config.custom_info_types.stored_type.name: google_data_loss_prevention_stored_info_type.id
       google_database_migration_service_connection_profile.oracle.private_connectivity.private_connection: google_database_migration_service_private_connection.id
+      google_database_migration_service_connection_profile.postgresql.alloydb_cluster_id: google_alloydb_cluster.cluster_id
       google_database_migration_service_connection_profile.postgresql.cloud_sql_id: google_sql_database_instance.name
       google_database_migration_service_connection_profile.postgresql.private_connectivity.private_connection: google_database_migration_service_private_connection.id
       google_database_migration_service_migration_job.destination: google_database_migration_service_connection_profile.name
@@ -1237,6 +1256,7 @@ hashicorp/google:
       google_dataproc_cluster.cluster_config.staging_bucket: google_storage_bucket.name
       google_dataproc_cluster.cluster_config.temp_bucket: google_storage_bucket.name
       google_dataproc_cluster.virtual_cluster_config.auxiliary_services_config.metastore_config.dataproc_metastore_service: google_dataproc_metastore_service.id
+      google_dataproc_cluster.virtual_cluster_config.auxiliary_services_config.spark_history_server_config.dataproc_cluster: google_dataproc_cluster.id
       google_dataproc_cluster.virtual_cluster_config.kubernetes_cluster_config.gke_cluster_config.gke_cluster_target: google_container_cluster.id
       google_dataproc_gdc_spark_application.application_environment: google_dataproc_gdc_application_environment.name
       google_dataproc_job.placement.cluster_name: google_dataproc_cluster.name
@@ -1256,6 +1276,7 @@ hashicorp/google:
       google_datastream_private_connection.vpc_peering_config.vpc: google_compute_network.id
       google_datastream_stream.destination_config.destination_connection_profile: google_datastream_connection_profile.id
       google_datastream_stream.source_config.source_connection_profile: google_datastream_connection_profile.id
+      google_design_center_application.space: google_design_center_space.space_id
       google_developer_connect_connection.bitbucket_cloud_config.authorizer_credential.user_token_secret_version: google_secret_manager_secret_version.id
       google_developer_connect_connection.bitbucket_cloud_config.read_authorizer_credential.user_token_secret_version: google_secret_manager_secret_version.id
       google_developer_connect_connection.bitbucket_cloud_config.webhook_secret_secret_version: google_secret_manager_secret_version.id
@@ -1320,6 +1341,7 @@ hashicorp/google:
       google_dialogflow_cx_tool_version.parent: google_dialogflow_cx_tool.id
       google_dialogflow_cx_tool_version.tool.data_store_spec.data_store_connections.data_store: google_discovery_engine_data_store.id
       google_dialogflow_cx_webhook.parent: google_dialogflow_cx_agent.id
+      google_dialogflow_cx_webhook.security_settings: google_dialogflow_cx_security_settings.id
       google_dialogflow_generator.tools: google_dialogflow_tool.name
       google_dialogflow_intent.parent_followup_intent_name: google_dialogflow_intent.name
       google_dialogflow_tool.connector_spec.name: google_integration_connectors_connection.id
@@ -1329,6 +1351,9 @@ hashicorp/google:
       google_discovery_engine_assistant.engine_id: google_discovery_engine_search_engine.engine_id
       google_discovery_engine_chat_engine.chat_engine_config.dialogflow_agent_to_link: google_dialogflow_cx_agent.id
       google_discovery_engine_chat_engine.data_store_ids: google_discovery_engine_data_store.data_store_id
+      google_discovery_engine_control.boost_action.data_store: google_discovery_engine_data_store.name
+      google_discovery_engine_control.filter_action.data_store: google_discovery_engine_data_store.name
+      google_discovery_engine_control.promote_action.data_store: google_discovery_engine_data_store.name
       google_discovery_engine_recommendation_engine.data_store_ids: google_discovery_engine_data_store.data_store_id
       google_discovery_engine_search_engine.data_store_ids: google_discovery_engine_data_store.data_store_id
       google_discovery_engine_serving_config.boost_control_ids: google_discovery_engine_control.control_id
@@ -1464,9 +1489,11 @@ hashicorp/google:
       google_netapp_volume_snapshot.volume_name: google_netapp_volume.name
       google_network_connectivity_destination.multicloud_data_transfer_config: google_network_connectivity_multicloud_data_transfer_config.name
       google_network_connectivity_gateway_advertised_route.spoke: google_network_connectivity_spoke.name
+      google_network_connectivity_spoke.group: google_network_connectivity_group.id
       google_network_connectivity_spoke.linked_interconnect_attachments.uris: google_compute_interconnect_attachment.self_link
       google_network_connectivity_spoke.linked_router_appliance_instances.instances.virtual_machine: google_compute_instance.self_link
       google_network_connectivity_spoke.linked_vpn_tunnels.uris: google_compute_vpn_tunnel.self_link
+      google_network_connectivity_transport.hub: google_network_connectivity_hub.id
       google_network_management_connectivity_test.destination.instance: google_compute_instance.id
       google_network_management_connectivity_test.destination.redis_cluster: google_redis_cluster.id
       google_network_management_connectivity_test.destination.redis_instance: google_redis_instance.id
@@ -1478,6 +1505,7 @@ hashicorp/google:
       google_network_security_backend_authentication_config.trust_config: google_certificate_manager_trust_config.id
       google_network_security_dns_threat_detector.excluded_networks: google_compute_network.id
       google_network_security_firewall_endpoint_association.firewall_endpoint: google_network_security_firewall_endpoint.id
+      google_network_security_firewall_endpoint_association.tls_inspection_policy: google_network_security_tls_inspection_policy.id
       google_network_security_gateway_security_policy.tls_inspection_policy: google_network_security_tls_inspection_policy.id
       google_network_security_intercept_deployment.forwarding_rule: google_compute_forwarding_rule.id
       google_network_security_intercept_deployment.intercept_deployment_group: google_network_security_intercept_deployment_group.id
@@ -1515,6 +1543,8 @@ hashicorp/google:
       google_network_services_edge_cache_service.routing.path_matcher.route_rule.route_action.cdn_policy.signed_request_keyset: google_network_services_edge_cache_keyset.id
       google_network_services_gateway.certificate_urls: google_certificate_manager_certificate.id
       google_network_services_gateway.server_tls_policy: google_network_security_server_tls_policy.id
+      google_network_services_grpc_route.gateways: google_network_services_gateway.id
+      google_network_services_grpc_route.meshes: google_network_services_mesh.id
       google_network_services_http_route.gateways: google_network_services_gateway.id
       google_network_services_http_route.meshes: google_network_services_mesh.id
       google_network_services_lb_edge_extension.extension_chains.extensions.service: google_network_services_wasm_plugin.id
@@ -1538,6 +1568,7 @@ hashicorp/google:
       google_network_services_tcp_route.meshes: google_network_services_mesh.id
       google_network_services_tls_route.gateways: google_network_services_gateway.id
       google_network_services_tls_route.meshes: google_network_services_mesh.id
+      google_oracle_database_autonomous_database.source_config.autonomous_database: google_oracle_database_autonomous_database.name
       google_oracle_database_cloud_vm_cluster.odb_dns_zone: google_oracle_database_odb_dns_zone.id
       google_oracle_database_goldengate_connection.properties.goldengate_connection_properties.goldengate_deployment_id: google_oracle_database_goldengate_deployment.id
       google_organization_access_approval_settings.active_key_version: google_kms_crypto_key_version.name
@@ -1590,6 +1621,7 @@ hashicorp/google:
       google_securityposture_posture_deployment.posture_id: google_securityposture_posture.name
       google_service_networking_connection.reserved_peering_ranges: google_compute_global_address.name
       google_site_verification_owner.web_resource_id: google_site_verification_web_resource.id
+      google_sql_database_instance.clone.database_names: google_sql_database.name
       google_sql_database_instance.clone.source_instance_name: google_sql_database_instance.name
       google_sql_database_instance.master_instance_name: google_sql_database_instance.name
       google_sql_database_instance.replica_names: google_sql_database_instance.name
@@ -1609,6 +1641,7 @@ hashicorp/google:
       google_transcoder_job.config.encryptions.secret_manager_key_source.secret_version: google_secret_manager_secret_version.name
       google_transcoder_job.template_id: google_transcoder_job_template.name
       google_transcoder_job_template.config.encryptions.secret_manager_key_source.secret_version: google_secret_manager_secret_version.name
+      google_vertex_ai_custom_job.job_spec.persistent_resource_id: google_vertex_ai_persistent_resource.name
       google_vertex_ai_custom_job.job_spec.psc_interface_config.network_attachment: google_compute_network_attachment.id
       google_vertex_ai_custom_job.job_spec.reserved_ip_ranges: google_compute_global_address.name
       google_vertex_ai_custom_job.job_spec.tensorboard: google_vertex_ai_tensorboard.id
@@ -4494,6 +4527,8 @@ hashicorp/google-beta:
       google_ces_evaluation.scenario.scenario_expectations.tool_expectation.expected_tool_call.tool: google_ces_tool.id
       google_ces_evaluation.scenario.scenario_expectations.tool_expectation.mock_tool_response.tool: google_ces_tool.id
       google_compute_instance_from_machine_image.network_interface.network_attachment: google_compute_network_attachment.self_link
+      google_compute_instance_from_machine_image.network_interface.security_policy: google_compute_region_security_policy.self_link
+      google_compute_instance_from_machine_image.resource_policies: google_compute_resource_policy.self_link
       google_compute_instance_from_machine_image.source_machine_image: google_compute_machine_image.self_link
       google_compute_instance_from_machine_image.source_machine_image_encryption_key.kms_key_service_account: google_service_account.email
       google_compute_machine_image.machine_image_encryption_key.kms_key_service_account: google_service_account.email
