@@ -1,6 +1,6 @@
 name: terradart_core
 description: Core runtime for Terradart — define cloud infrastructure in typed Dart, synthesize Terraform JSON, and export typed outputs to Flutter and Dart apps.
-version: 0.39.0
+version: 0.40.0
 homepage: https://terradart.dev
 repository: https://github.com/nozomi-koborinai/terradart
 issue_tracker: https://github.com/nozomi-koborinai/terradart/issues

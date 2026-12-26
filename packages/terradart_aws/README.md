@@ -16,8 +16,8 @@ The catalog is the full `hashicorp/aws` provider at its exact pin: every resourc
 
 ```yaml
 dependencies:
-  terradart_core: ^0.39.0
-  terradart_aws: ^0.39.0
+  terradart_core: ^0.40.0
+  terradart_aws: ^0.40.0
 ```
 
 ## Usage example

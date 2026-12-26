@@ -3,13 +3,13 @@ title: Status & versioning
 description: Alpha, beta, and 1.0, and how Terradart versions releases.
 ---
 
-Terradart is currently in **alpha** on the **0.39.x** line. Pin `^0.39.0` on [pub.dev](https://pub.dev/packages/terradart_core), take patch releases freely, and read [MIGRATING.md](https://github.com/nozomi-koborinai/terradart/blob/main/MIGRATING.md) before every minor bump.
+Terradart is currently in **alpha** on the **0.40.x** line. Pin `^0.40.0` on [pub.dev](https://pub.dev/packages/terradart_core), take patch releases freely, and read [MIGRATING.md](https://github.com/nozomi-koborinai/terradart/blob/main/MIGRATING.md) before every minor bump.
 
 ## Release phases
 
 | Phase | Version line | What we promise |
 | --- | --- | --- |
-| **Alpha** | 0.39.x (current) | Early adoption while user feedback shapes the API. No breaking changes within a minor (`^0.N.x`); breaking changes land only on minor bumps with a `MIGRATING.md` section. |
+| **Alpha** | 0.40.x (current) | Early adoption while user feedback shapes the API. No breaking changes within a minor (`^0.N.x`); breaking changes land only on minor bumps with a `MIGRATING.md` section. |
 | **Beta** | TBD | The API shape is settled and every gate under [Path to beta](#path-to-beta) is verified in CI. Same change policy as alpha until 1.0.0. |
 | **1.0.0** | TBD | Stable SemVer for `terradart_core`, every provider package (`terradart_google`, `terradart_google_beta`, `terradart_aws`, `terradart_azure`, `terradart_cloudflare`, `terradart_appwrite`, `terradart_supabase`, `terradart_time`), and `terradart_cli`. `terradart_codegen`, `terradart_migrate`, and `terradart_hcl` stay outside the promise. |
 
@@ -17,7 +17,7 @@ Terradart is currently in **alpha** on the **0.39.x** line. Pin `^0.39.0` on [pu
 
 - **Patch releases (`0.N.x` → `0.N.y`):** safe to take — no intentional breaking changes to the public Dart API or emitted Terraform JSON for `terradart_core`, the provider packages, or `terradart_cli`.
 - **Minor releases (`0.N.x` → `0.M.x`):** breaking changes are allowed only with a [MIGRATING.md](https://github.com/nozomi-koborinai/terradart/blob/main/MIGRATING.md) section (summarized on [Upgrading](/docs/upgrading/)). Adding new curated factories is additive; renaming or removing one counts as breaking.
-- **Supported surfaces:** use hosted `^0.39.0` carets on [pub.dev](https://pub.dev/packages/terradart_core) (not legacy `0.x.y-dev` tags). Only the curated surfaces are supported: GA `hashicorp/google` in `terradart_google`, beta-only Google types in `terradart_google_beta` (99 resource factories), and full catalogs at their pinned provider versions in `terradart_aws`, `terradart_azure`, `terradart_cloudflare`, `terradart_appwrite`, and `terradart_supabase`.
+- **Supported surfaces:** use hosted `^0.40.0` carets on [pub.dev](https://pub.dev/packages/terradart_core) (not legacy `0.x.y-dev` tags). Only the curated surfaces are supported: GA `hashicorp/google` in `terradart_google`, beta-only Google types in `terradart_google_beta` (99 resource factories), and full catalogs at their pinned provider versions in `terradart_aws`, `terradart_azure`, `terradart_cloudflare`, `terradart_appwrite`, and `terradart_supabase`.
 
 ## Path to beta
 
