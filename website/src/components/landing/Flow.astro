@@ -31,7 +31,7 @@ Uri endpoint(String path) =>
     Uri.parse(outputs.apiUrl).resolve(path);`;
 
 const steps = [
-  { name: "synth", detail: "runs bin/infra.dart" },
+  { name: "synth", detail: "generates Terraform JSON + app reader" },
   { name: "plan + apply", detail: "provisions the Stack" },
   { name: "outputs", detail: ".terradart/dart_defines.json" },
 ];
@@ -69,7 +69,10 @@ const steps = [
               ))
             }
           </ul>
-          <p class="apply-note">Uses the engine on your PATH, or downloads a pinned, checksum-verified one.</p>
+          <p class="apply-note">
+            Uses OpenTofu or Terraform on your PATH, or downloads a pinned OpenTofu automatically (Appwrite requires
+            Terraform).
+          </p>
         </div>
       </li>
       <li class="flow-arrow flow-arrow--2" aria-hidden="true"></li>

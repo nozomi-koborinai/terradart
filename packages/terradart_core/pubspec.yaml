@@ -1,16 +1,16 @@
 name: terradart_core
-description: terradart core runtime — Stack, Resource, Provider, Variable, Data, TfArg, TfRef, and LifecycleOptions for Dart-first Terraform synthesis.
+description: Core runtime for Terradart — define cloud infrastructure in typed Dart, synthesize Terraform JSON, and export typed outputs to Flutter and Dart apps.
 version: 0.39.0
-homepage: https://github.com/nozomi-koborinai/terradart
+homepage: https://terradart.dev
 repository: https://github.com/nozomi-koborinai/terradart
 issue_tracker: https://github.com/nozomi-koborinai/terradart/issues
-documentation: https://github.com/nozomi-koborinai/terradart#readme
+documentation: https://terradart.dev/docs/
 
 topics:
   - terraform
+  - opentofu
   - infrastructure
-  - codegen
-  - google-cloud
+  - cloud
 
 environment:
   sdk: ^3.12.0

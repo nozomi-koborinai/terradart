@@ -24,7 +24,7 @@ export default defineConfig({
     starlight({
       title: "Terradart",
       description:
-        "Documentation for Terradart — type-safe infrastructure-as-code for Dart.",
+        "Documentation for Terradart — cloud infrastructure in typed Dart.",
       defaultLocale: "root",
       locales: {
         root: { label: "English", lang: "en" },
@@ -45,6 +45,7 @@ export default defineConfig({
         {
           label: "Start",
           items: [
+            { label: "Overview", slug: "docs" },
             "docs/getting-started",
             "docs/start/flutter-app",
             "docs/start/new-project",
@@ -75,6 +76,7 @@ export default defineConfig({
             "docs/cli",
             {
               label: "Coverage",
+              collapsed: true,
               items: [
                 { label: "Overview", slug: "docs/coverage" },
                 { label: "Google Cloud", slug: "docs/coverage/google" },

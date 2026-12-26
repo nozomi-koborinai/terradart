@@ -204,6 +204,10 @@ code {
   color: var(--td-mute);
 }
 
+.nav-icon:first-of-type {
+  display: grid;
+}
+
 .nav-icon:hover {
   color: var(--td-text);
 }
@@ -274,20 +278,9 @@ code {
   opacity: 0.85;
 }
 
-.hero-command {
-  margin-top: 1.75rem;
-  font-family: var(--td-font-mono);
-  font-size: clamp(1.05rem, 2.2vw, 1.45rem);
-  color: var(--td-text);
-}
-
-.hero-command-prompt {
-  color: var(--td-accent);
-}
-
 .hero-lead {
   max-width: 40rem;
-  margin-top: 2.25rem;
+  margin-top: 1.75rem;
   font-size: 1.0625rem;
   color: var(--td-text-2);
   text-wrap: balance;
@@ -301,8 +294,14 @@ code {
   margin-top: 2rem;
 }
 
+.hero-install-label {
+  margin-top: 1.5rem;
+  font-size: 0.875rem;
+  color: var(--td-mute);
+}
+
 .hero-install {
-  margin-top: 1.25rem;
+  margin-top: 0.5rem;
 }
 
 /* The Terra stratum: the composition's single indigo bar, as on the header. */
@@ -725,11 +724,13 @@ code {
 
 @media (max-width: 479px) {
   .switcher-tabs {
-    gap: 0;
+    flex-wrap: wrap;
+    overflow-x: visible;
+    gap: 0.125rem 0.25rem;
   }
 
   .switcher-tabs button {
-    padding: 0.65rem 0.6rem 0.7rem;
+    padding: 0.55rem 0.65rem 0.6rem;
     font-size: 0.875rem;
   }
 }

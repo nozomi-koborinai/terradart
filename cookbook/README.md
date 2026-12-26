@@ -1,6 +1,6 @@
 # Terradart cookbook
 
-Real-world Google Cloud recipes for [terradart](https://github.com/nozomi-koborinai/terradart), type-safe IaC for Dart.
+Real-world Google Cloud recipes for [Terradart](https://github.com/nozomi-koborinai/terradart) — cloud infrastructure in typed Dart.
 
 Each recipe is a self-contained Dart project under `cookbook/<name>/` that uses the monorepo workspace packages and ships a working Stack you can `terradart plan` and `terradart apply` against a real GCP project.
 
