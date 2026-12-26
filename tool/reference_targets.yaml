@@ -4609,7 +4609,13 @@ hashicorp/azurerm:
       azurerm_api_management_api_operation.api_management_name: azurerm_api_management.name
       azurerm_api_management_api_operation.api_name: azurerm_api_management_api.name
       azurerm_api_management_api_operation.request.header.schema_id: azurerm_api_management_api_schema.schema_id
+      azurerm_api_management_api_operation.request.query_parameter.schema_id: azurerm_api_management_api_schema.schema_id
+      azurerm_api_management_api_operation.request.representation.form_parameter.schema_id: azurerm_api_management_api_schema.schema_id
+      azurerm_api_management_api_operation.request.representation.schema_id: azurerm_api_management_api_schema.schema_id
       azurerm_api_management_api_operation.response.header.schema_id: azurerm_api_management_api_schema.schema_id
+      azurerm_api_management_api_operation.response.representation.form_parameter.schema_id: azurerm_api_management_api_schema.schema_id
+      azurerm_api_management_api_operation.response.representation.schema_id: azurerm_api_management_api_schema.schema_id
+      azurerm_api_management_api_operation.template_parameter.schema_id: azurerm_api_management_api_schema.schema_id
       azurerm_api_management_api_operation_policy.api_management_name: azurerm_api_management.name
       azurerm_api_management_api_operation_policy.api_name: azurerm_api_management_api.name
       azurerm_api_management_api_operation_policy.operation_id: azurerm_api_management_api_operation.operation_id
@@ -4623,6 +4629,7 @@ hashicorp/azurerm:
       azurerm_api_management_api_version_set.api_management_name: azurerm_api_management.name
       azurerm_api_management_authorization_server.api_management_name: azurerm_api_management.name
       azurerm_api_management_backend.api_management_name: azurerm_api_management.name
+      azurerm_api_management_backend.credentials.certificate: azurerm_api_management_certificate.thumbprint
       azurerm_api_management_backend.service_fabric_cluster.client_certificate_id: azurerm_api_management_certificate.id
       azurerm_api_management_certificate.api_management_name: azurerm_api_management.name
       azurerm_api_management_certificate.key_vault_identity_client_id: azurerm_user_assigned_identity.client_id
@@ -4785,6 +4792,7 @@ hashicorp/azurerm:
       azurerm_batch_pool.mount.azure_blob_file_system.identity_id: azurerm_user_assigned_identity.id
       azurerm_batch_pool.mount.azure_file_share.account_name: azurerm_storage_account.name
       azurerm_batch_pool.network_configuration.public_ips: azurerm_public_ip.id
+      azurerm_batch_pool.start_task.container.registry.user_assigned_identity_id: azurerm_user_assigned_identity.id
       azurerm_batch_pool.start_task.resource_file.user_assigned_identity_id: azurerm_user_assigned_identity.id
       azurerm_billing_account_cost_management_export.export_data_storage_location.container_id: azurerm_storage_container.id
       azurerm_blueprint_assignment.identity.identity_ids: azurerm_user_assigned_identity.id
@@ -4803,6 +4811,7 @@ hashicorp/azurerm:
       azurerm_cdn_frontdoor_batch_rule_set.rule.actions.route_configuration_override.origin_group.cdn_frontdoor_origin_group_id: azurerm_cdn_frontdoor_origin_group.id
       azurerm_cdn_frontdoor_custom_domain.cdn_frontdoor_profile_id: azurerm_cdn_frontdoor_profile.id
       azurerm_cdn_frontdoor_custom_domain.dns_zone_id: azurerm_dns_zone.id
+      azurerm_cdn_frontdoor_custom_domain.tls.cdn_frontdoor_secret_id: azurerm_cdn_frontdoor_secret.id
       azurerm_cdn_frontdoor_custom_domain_association.cdn_frontdoor_custom_domain_id: azurerm_cdn_frontdoor_custom_domain.id
       azurerm_cdn_frontdoor_custom_domain_association.cdn_frontdoor_route_ids: azurerm_cdn_frontdoor_route.id
       azurerm_cdn_frontdoor_endpoint.cdn_frontdoor_profile_id: azurerm_cdn_frontdoor_profile.id
@@ -4876,16 +4885,19 @@ hashicorp/azurerm:
       azurerm_container_group.container.volume.share_name: azurerm_storage_share.name
       azurerm_container_group.diagnostics.log_analytics.workspace_id: azurerm_log_analytics_workspace.workspace_id
       azurerm_container_group.identity.identity_ids: azurerm_user_assigned_identity.id
+      azurerm_container_group.image_registry_credential.user_assigned_identity_id: azurerm_user_assigned_identity.id
       azurerm_container_group.init_container.volume.share_name: azurerm_storage_share.name
       azurerm_container_group.key_vault_key_id: azurerm_key_vault_key.id
       azurerm_container_group.key_vault_user_assigned_identity_id: azurerm_user_assigned_identity.id
       azurerm_container_registry.identity.identity_ids: azurerm_user_assigned_identity.id
       azurerm_container_registry_agent_pool.container_registry_name: azurerm_container_registry.name
       azurerm_container_registry_cache_rule.container_registry_id: azurerm_container_registry.id
+      azurerm_container_registry_cache_rule.credential_set_id: azurerm_container_registry_credential_set.id
       azurerm_container_registry_credential_set.authentication_credentials.password_secret_id: azurerm_key_vault_secret.versionless_id
       azurerm_container_registry_credential_set.authentication_credentials.username_secret_id: azurerm_key_vault_secret.versionless_id
       azurerm_container_registry_credential_set.container_registry_id: azurerm_container_registry.id
       azurerm_container_registry_scope_map.container_registry_name: azurerm_container_registry.name
+      azurerm_container_registry_task.agent_pool_name: azurerm_container_registry_agent_pool.name
       azurerm_container_registry_task.container_registry_id: azurerm_container_registry.id
       azurerm_container_registry_task.identity.identity_ids: azurerm_user_assigned_identity.id
       azurerm_container_registry_task_schedule_run_now.container_registry_task_id: azurerm_container_registry_task.id
@@ -5244,12 +5256,14 @@ hashicorp/azurerm:
       azurerm_frontdoor_custom_https_configuration.custom_https_configuration.azure_key_vault_certificate_vault_id: azurerm_key_vault.id
       azurerm_frontdoor_rules_engine.frontdoor_name: azurerm_frontdoor.name
       azurerm_function_app_flex_consumption.service_plan_id: azurerm_service_plan.id
+      azurerm_function_app_flex_consumption.site_config.api_management_api_id: azurerm_api_management_api.id
       azurerm_function_app_flex_consumption.storage_user_assigned_identity_id: azurerm_user_assigned_identity.id
       azurerm_function_app_hybrid_connection.relay_id: azurerm_relay_hybrid_connection.id
       azurerm_gallery_application.gallery_id: azurerm_shared_image_gallery.id
       azurerm_gallery_application_version.gallery_application_id: azurerm_gallery_application.id
       azurerm_gallery_application_version.source.default_configuration_link: azurerm_storage_blob.id
       azurerm_gallery_application_version.source.media_link: azurerm_storage_blob.id
+      azurerm_hdinsight_hadoop_cluster.disk_encryption.key_vault_key_id: azurerm_key_vault_key.id
       azurerm_hdinsight_hadoop_cluster.extension.log_analytics_workspace_id: azurerm_log_analytics_workspace.workspace_id
       azurerm_hdinsight_hadoop_cluster.metastores.ambari.database_name: azurerm_mssql_database.name
       azurerm_hdinsight_hadoop_cluster.metastores.hive.database_name: azurerm_mssql_database.name
@@ -5261,6 +5275,7 @@ hashicorp/azurerm:
       azurerm_hdinsight_hadoop_cluster.storage_account.storage_container_url: azurerm_storage_container.url
       azurerm_hdinsight_hadoop_cluster.storage_account_gen2.filesystem_id: azurerm_storage_data_lake_gen2_filesystem.id
       azurerm_hdinsight_hadoop_cluster.storage_account_gen2.user_assigned_identity_id: azurerm_user_assigned_identity.id
+      azurerm_hdinsight_hbase_cluster.disk_encryption.key_vault_key_id: azurerm_key_vault_key.id
       azurerm_hdinsight_hbase_cluster.extension.log_analytics_workspace_id: azurerm_log_analytics_workspace.workspace_id
       azurerm_hdinsight_hbase_cluster.metastores.ambari.database_name: azurerm_mssql_database.name
       azurerm_hdinsight_hbase_cluster.metastores.hive.database_name: azurerm_mssql_database.name
@@ -5272,6 +5287,7 @@ hashicorp/azurerm:
       azurerm_hdinsight_hbase_cluster.storage_account.storage_container_url: azurerm_storage_container.url
       azurerm_hdinsight_hbase_cluster.storage_account_gen2.filesystem_id: azurerm_storage_data_lake_gen2_filesystem.id
       azurerm_hdinsight_hbase_cluster.storage_account_gen2.user_assigned_identity_id: azurerm_user_assigned_identity.id
+      azurerm_hdinsight_interactive_query_cluster.disk_encryption.key_vault_key_id: azurerm_key_vault_key.id
       azurerm_hdinsight_interactive_query_cluster.extension.log_analytics_workspace_id: azurerm_log_analytics_workspace.workspace_id
       azurerm_hdinsight_interactive_query_cluster.metastores.ambari.database_name: azurerm_mssql_database.name
       azurerm_hdinsight_interactive_query_cluster.metastores.hive.database_name: azurerm_mssql_database.name
@@ -5283,6 +5299,7 @@ hashicorp/azurerm:
       azurerm_hdinsight_interactive_query_cluster.storage_account.storage_container_url: azurerm_storage_container.url
       azurerm_hdinsight_interactive_query_cluster.storage_account_gen2.filesystem_id: azurerm_storage_data_lake_gen2_filesystem.id
       azurerm_hdinsight_interactive_query_cluster.storage_account_gen2.user_assigned_identity_id: azurerm_user_assigned_identity.id
+      azurerm_hdinsight_kafka_cluster.disk_encryption.key_vault_key_id: azurerm_key_vault_key.id
       azurerm_hdinsight_kafka_cluster.extension.log_analytics_workspace_id: azurerm_log_analytics_workspace.workspace_id
       azurerm_hdinsight_kafka_cluster.metastores.ambari.database_name: azurerm_mssql_database.name
       azurerm_hdinsight_kafka_cluster.metastores.hive.database_name: azurerm_mssql_database.name
@@ -5294,6 +5311,7 @@ hashicorp/azurerm:
       azurerm_hdinsight_kafka_cluster.storage_account.storage_container_url: azurerm_storage_container.url
       azurerm_hdinsight_kafka_cluster.storage_account_gen2.filesystem_id: azurerm_storage_data_lake_gen2_filesystem.id
       azurerm_hdinsight_kafka_cluster.storage_account_gen2.user_assigned_identity_id: azurerm_user_assigned_identity.id
+      azurerm_hdinsight_spark_cluster.disk_encryption.key_vault_key_id: azurerm_key_vault_key.id
       azurerm_hdinsight_spark_cluster.extension.log_analytics_workspace_id: azurerm_log_analytics_workspace.workspace_id
       azurerm_hdinsight_spark_cluster.metastores.ambari.database_name: azurerm_mssql_database.name
       azurerm_hdinsight_spark_cluster.metastores.hive.database_name: azurerm_mssql_database.name
@@ -5322,6 +5340,9 @@ hashicorp/azurerm:
       azurerm_healthcare_service.cosmosdb_key_vault_key_versionless_id: azurerm_key_vault_key.versionless_id
       azurerm_horizondb_cluster.identity.identity_ids: azurerm_user_assigned_identity.id
       azurerm_horizondb_cluster.point_in_time_restore.source_horizondb_cluster_id: azurerm_horizondb_cluster.id
+      azurerm_image.data_disk.disk_encryption_set_id: azurerm_disk_encryption_set.id
+      azurerm_image.data_disk.managed_disk_id: azurerm_managed_disk.id
+      azurerm_image.os_disk.disk_encryption_set_id: azurerm_disk_encryption_set.id
       azurerm_image.os_disk.managed_disk_id: azurerm_managed_disk.id
       azurerm_iot_security_device_group.iothub_id: azurerm_iothub.id
       azurerm_iot_security_solution.additional_workspace.workspace_id: azurerm_log_analytics_workspace.id
@@ -5379,6 +5400,7 @@ hashicorp/azurerm:
       azurerm_kubernetes_cluster.default_node_pool.host_group_id: azurerm_dedicated_host_group.id
       azurerm_kubernetes_cluster.default_node_pool.node_network_profile.application_security_group_ids: azurerm_application_security_group.id
       azurerm_kubernetes_cluster.default_node_pool.node_public_ip_prefix_id: azurerm_public_ip_prefix.id
+      azurerm_kubernetes_cluster.default_node_pool.proximity_placement_group_id: azurerm_proximity_placement_group.id
       azurerm_kubernetes_cluster.disk_encryption_set_id: azurerm_disk_encryption_set.id
       azurerm_kubernetes_cluster.identity.identity_ids: azurerm_user_assigned_identity.id
       azurerm_kubernetes_cluster.ingress_application_gateway.gateway_id: azurerm_application_gateway.id
@@ -5461,17 +5483,21 @@ hashicorp/azurerm:
       azurerm_linux_function_app.identity.identity_ids: azurerm_user_assigned_identity.id
       azurerm_linux_function_app.key_vault_reference_identity_id: azurerm_user_assigned_identity.id
       azurerm_linux_function_app.service_plan_id: azurerm_service_plan.id
+      azurerm_linux_function_app.site_config.api_management_api_id: azurerm_api_management_api.id
       azurerm_linux_function_app.site_config.container_registry_managed_identity_client_id: azurerm_user_assigned_identity.client_id
       azurerm_linux_function_app.storage_account.account_name: azurerm_storage_account.name
       azurerm_linux_function_app.storage_account.share_name: azurerm_storage_share.name
+      azurerm_linux_function_app_slot.function_app_id: azurerm_linux_function_app.id
       azurerm_linux_function_app_slot.identity.identity_ids: azurerm_user_assigned_identity.id
       azurerm_linux_function_app_slot.key_vault_reference_identity_id: azurerm_user_assigned_identity.id
       azurerm_linux_function_app_slot.service_plan_id: azurerm_service_plan.id
+      azurerm_linux_function_app_slot.site_config.api_management_api_id: azurerm_api_management_api.id
       azurerm_linux_function_app_slot.site_config.container_registry_managed_identity_client_id: azurerm_user_assigned_identity.client_id
       azurerm_linux_function_app_slot.storage_account.account_name: azurerm_storage_account.name
       azurerm_linux_function_app_slot.storage_account.share_name: azurerm_storage_share.name
       azurerm_linux_virtual_machine.availability_set_id: azurerm_availability_set.id
       azurerm_linux_virtual_machine.boot_diagnostics.storage_account_uri: azurerm_storage_account.primary_blob_endpoint
+      azurerm_linux_virtual_machine.capacity_reservation_group_id: azurerm_capacity_reservation_group.id
       azurerm_linux_virtual_machine.dedicated_host_group_id: azurerm_dedicated_host_group.id
       azurerm_linux_virtual_machine.dedicated_host_id: azurerm_dedicated_host.id
       azurerm_linux_virtual_machine.gallery_application.configuration_blob_uri: azurerm_storage_blob.id
@@ -5484,6 +5510,7 @@ hashicorp/azurerm:
       azurerm_linux_virtual_machine.secret.certificate.url: azurerm_key_vault_certificate.secret_id
       azurerm_linux_virtual_machine.virtual_machine_scale_set_id: azurerm_orchestrated_virtual_machine_scale_set.id
       azurerm_linux_virtual_machine_scale_set.boot_diagnostics.storage_account_uri: azurerm_storage_account.primary_blob_endpoint
+      azurerm_linux_virtual_machine_scale_set.capacity_reservation_group_id: azurerm_capacity_reservation_group.id
       azurerm_linux_virtual_machine_scale_set.data_disk.disk_encryption_set_id: azurerm_disk_encryption_set.id
       azurerm_linux_virtual_machine_scale_set.gallery_application.configuration_blob_uri: azurerm_storage_blob.id
       azurerm_linux_virtual_machine_scale_set.gallery_application.version_id: azurerm_gallery_application_version.id
@@ -5500,6 +5527,7 @@ hashicorp/azurerm:
       azurerm_linux_web_app.identity.identity_ids: azurerm_user_assigned_identity.id
       azurerm_linux_web_app.key_vault_reference_identity_id: azurerm_user_assigned_identity.id
       azurerm_linux_web_app.service_plan_id: azurerm_service_plan.id
+      azurerm_linux_web_app.site_config.api_management_api_id: azurerm_api_management_api.id
       azurerm_linux_web_app.site_config.container_registry_managed_identity_client_id: azurerm_user_assigned_identity.client_id
       azurerm_linux_web_app.storage_account.account_name: azurerm_storage_account.name
       azurerm_linux_web_app.storage_account.share_name: azurerm_storage_share.name
@@ -5507,6 +5535,7 @@ hashicorp/azurerm:
       azurerm_linux_web_app_slot.identity.identity_ids: azurerm_user_assigned_identity.id
       azurerm_linux_web_app_slot.key_vault_reference_identity_id: azurerm_user_assigned_identity.id
       azurerm_linux_web_app_slot.service_plan_id: azurerm_service_plan.id
+      azurerm_linux_web_app_slot.site_config.api_management_api_id: azurerm_api_management_api.id
       azurerm_linux_web_app_slot.site_config.container_registry_managed_identity_client_id: azurerm_user_assigned_identity.client_id
       azurerm_linux_web_app_slot.storage_account.account_name: azurerm_storage_account.name
       azurerm_linux_web_app_slot.storage_account.share_name: azurerm_storage_share.name
@@ -5588,6 +5617,7 @@ hashicorp/azurerm:
       azurerm_maintenance_assignment_virtual_machine.maintenance_configuration_id: azurerm_maintenance_configuration.id
       azurerm_maintenance_assignment_virtual_machine_scale_set.maintenance_configuration_id: azurerm_maintenance_configuration.id
       azurerm_managed_application.application_definition_id: azurerm_managed_application_definition.id
+      azurerm_managed_application_definition.authorization.role_definition_id: azurerm_role_definition.role_definition_id
       azurerm_managed_devops_pool.dev_center_project_id: azurerm_dev_center_project.id
       azurerm_managed_devops_pool.identity.identity_ids: azurerm_user_assigned_identity.id
       azurerm_managed_devops_pool.virtual_machine_scale_set_fabric.security.key_vault_management.key_vault_certificate_ids: azurerm_key_vault_certificate.versionless_secret_id
@@ -5624,6 +5654,7 @@ hashicorp/azurerm:
       azurerm_management_group_template_deployment.management_group_id: azurerm_management_group.id
       azurerm_maps_account.identity.identity_ids: azurerm_user_assigned_identity.id
       azurerm_marketplace_role_assignment.role_definition_id: azurerm_role_definition.id
+      azurerm_marketplace_role_assignment.role_definition_name: azurerm_role_definition.name
       azurerm_mongo_cluster.customer_managed_key.key_vault_key_id: azurerm_key_vault_key.versionless_id
       azurerm_mongo_cluster.customer_managed_key.user_assigned_identity_id: azurerm_user_assigned_identity.id
       azurerm_mongo_cluster.identity.identity_ids: azurerm_user_assigned_identity.id
@@ -5785,6 +5816,7 @@ hashicorp/azurerm:
       azurerm_network_interface_nat_rule_association.nat_rule_id: azurerm_lb_nat_rule.id
       azurerm_network_interface_nat_rule_association.network_interface_id: azurerm_network_interface.id
       azurerm_network_interface_security_group_association.network_interface_id: azurerm_network_interface.id
+      azurerm_network_manager.scope.management_group_ids: azurerm_management_group.id
       azurerm_network_manager_admin_rule.admin_rule_collection_id: azurerm_network_manager_admin_rule_collection.id
       azurerm_network_manager_admin_rule_collection.network_group_ids: azurerm_network_manager_network_group.id
       azurerm_network_manager_admin_rule_collection.security_admin_configuration_id: azurerm_network_manager_security_admin_configuration.id
@@ -5831,9 +5863,12 @@ hashicorp/azurerm:
       azurerm_oracle_cloud_vm_cluster.cloud_exadata_infrastructure_id: azurerm_oracle_exadata_infrastructure.id
       azurerm_orchestrated_virtual_machine_scale_set.boot_diagnostics.storage_account_uri: azurerm_storage_account.primary_blob_endpoint
       azurerm_orchestrated_virtual_machine_scale_set.capacity_reservation_group_id: azurerm_capacity_reservation_group.id
+      azurerm_orchestrated_virtual_machine_scale_set.data_disk.disk_encryption_set_id: azurerm_disk_encryption_set.id
       azurerm_orchestrated_virtual_machine_scale_set.identity.identity_ids: azurerm_user_assigned_identity.id
       azurerm_orchestrated_virtual_machine_scale_set.network_interface.ip_configuration.application_security_group_ids: azurerm_application_security_group.id
       azurerm_orchestrated_virtual_machine_scale_set.network_interface.ip_configuration.load_balancer_backend_address_pool_ids: azurerm_lb_backend_address_pool.id
+      azurerm_orchestrated_virtual_machine_scale_set.network_interface.ip_configuration.public_ip_address.public_ip_prefix_id: azurerm_public_ip_prefix.id
+      azurerm_orchestrated_virtual_machine_scale_set.os_disk.disk_encryption_set_id: azurerm_disk_encryption_set.id
       azurerm_orchestrated_virtual_machine_scale_set.proximity_placement_group_id: azurerm_proximity_placement_group.id
       azurerm_palo_alto_local_rulestack_certificate.key_vault_certificate_id: azurerm_key_vault_certificate.versionless_id
       azurerm_palo_alto_local_rulestack_certificate.rulestack_id: azurerm_palo_alto_local_rulestack.id
@@ -5913,6 +5948,7 @@ hashicorp/azurerm:
       azurerm_private_endpoint_application_security_group_association.private_endpoint_id: azurerm_private_endpoint.id
       azurerm_public_ip.ddos_protection_plan_id: azurerm_network_ddos_protection_plan.id
       azurerm_public_ip.public_ip_prefix_id: azurerm_public_ip_prefix.id
+      azurerm_public_ip_prefix.custom_ip_prefix_id: azurerm_custom_ip_prefix.id
       azurerm_purview_account.identity.identity_ids: azurerm_user_assigned_identity.id
       azurerm_recovery_services_vault.encryption.key_id: azurerm_key_vault_key.id
       azurerm_recovery_services_vault.encryption.user_assigned_identity_id: azurerm_user_assigned_identity.id
@@ -5951,6 +5987,7 @@ hashicorp/azurerm:
       azurerm_resource_management_private_link_association.resource_management_private_link_id: azurerm_resource_management_private_link.id
       azurerm_resource_policy_assignment.identity.identity_ids: azurerm_user_assigned_identity.id
       azurerm_resource_policy_exemption.policy_assignment_id: azurerm_resource_policy_assignment.id
+      azurerm_role_assignment.role_definition_id: azurerm_role_definition.role_definition_resource_id
       azurerm_role_assignment.role_definition_name: azurerm_role_definition.name
       azurerm_role_management_policy.role_definition_id: azurerm_role_definition.id
       azurerm_route.route_table_name: azurerm_route_table.name
@@ -6090,6 +6127,7 @@ hashicorp/azurerm:
       azurerm_spring_cloud_api_portal.gateway_ids: azurerm_spring_cloud_gateway.id
       azurerm_spring_cloud_api_portal.spring_cloud_service_id: azurerm_spring_cloud_service.id
       azurerm_spring_cloud_api_portal_custom_domain.spring_cloud_api_portal_id: azurerm_spring_cloud_api_portal.id
+      azurerm_spring_cloud_app.custom_persistent_disk.storage_name: azurerm_spring_cloud_storage.name
       azurerm_spring_cloud_app.identity.identity_ids: azurerm_user_assigned_identity.id
       azurerm_spring_cloud_app.service_name: azurerm_spring_cloud_service.name
       azurerm_spring_cloud_app_cosmosdb_association.cosmosdb_account_id: azurerm_cosmosdb_account.id
@@ -6290,6 +6328,7 @@ hashicorp/azurerm:
       azurerm_virtual_hub_route_table.virtual_hub_id: azurerm_virtual_hub.id
       azurerm_virtual_hub_routing_intent.virtual_hub_id: azurerm_virtual_hub.id
       azurerm_virtual_hub_security_partner_provider.virtual_hub_id: azurerm_virtual_hub.id
+      azurerm_virtual_machine.availability_set_id: azurerm_availability_set.id
       azurerm_virtual_machine.boot_diagnostics.storage_uri: azurerm_storage_account.primary_blob_endpoint
       azurerm_virtual_machine.identity.identity_ids: azurerm_user_assigned_identity.id
       azurerm_virtual_machine.network_interface_ids: azurerm_network_interface.id
@@ -6299,6 +6338,7 @@ hashicorp/azurerm:
       azurerm_virtual_machine.primary_network_interface_id: azurerm_network_interface.id
       azurerm_virtual_machine.proximity_placement_group_id: azurerm_proximity_placement_group.id
       azurerm_virtual_machine.storage_data_disk.managed_disk_id: azurerm_managed_disk.id
+      azurerm_virtual_machine.storage_os_disk.managed_disk_id: azurerm_managed_disk.id
       azurerm_virtual_machine_automanage_configuration_assignment.configuration_id: azurerm_automanage_configuration.id
       azurerm_virtual_machine_data_disk_attachment.managed_disk_id: azurerm_managed_disk.id
       azurerm_virtual_machine_gallery_application_assignment.configuration_blob_uri: azurerm_storage_blob.id
@@ -6358,16 +6398,19 @@ hashicorp/azurerm:
       azurerm_windows_function_app.identity.identity_ids: azurerm_user_assigned_identity.id
       azurerm_windows_function_app.key_vault_reference_identity_id: azurerm_user_assigned_identity.id
       azurerm_windows_function_app.service_plan_id: azurerm_service_plan.id
+      azurerm_windows_function_app.site_config.api_management_api_id: azurerm_api_management_api.id
       azurerm_windows_function_app.storage_account.account_name: azurerm_storage_account.name
       azurerm_windows_function_app.storage_account.share_name: azurerm_storage_share.name
       azurerm_windows_function_app_slot.function_app_id: azurerm_windows_function_app.id
       azurerm_windows_function_app_slot.identity.identity_ids: azurerm_user_assigned_identity.id
       azurerm_windows_function_app_slot.key_vault_reference_identity_id: azurerm_user_assigned_identity.id
       azurerm_windows_function_app_slot.service_plan_id: azurerm_service_plan.id
+      azurerm_windows_function_app_slot.site_config.api_management_api_id: azurerm_api_management_api.id
       azurerm_windows_function_app_slot.storage_account.account_name: azurerm_storage_account.name
       azurerm_windows_function_app_slot.storage_account.share_name: azurerm_storage_share.name
       azurerm_windows_virtual_machine.availability_set_id: azurerm_availability_set.id
       azurerm_windows_virtual_machine.boot_diagnostics.storage_account_uri: azurerm_storage_account.primary_blob_endpoint
+      azurerm_windows_virtual_machine.capacity_reservation_group_id: azurerm_capacity_reservation_group.id
       azurerm_windows_virtual_machine.dedicated_host_group_id: azurerm_dedicated_host_group.id
       azurerm_windows_virtual_machine.dedicated_host_id: azurerm_dedicated_host.id
       azurerm_windows_virtual_machine.gallery_application.version_id: azurerm_gallery_application_version.id
@@ -6380,6 +6423,7 @@ hashicorp/azurerm:
       azurerm_windows_virtual_machine.virtual_machine_scale_set_id: azurerm_orchestrated_virtual_machine_scale_set.id
       azurerm_windows_virtual_machine.winrm_listener.certificate_url: azurerm_key_vault_certificate.secret_id
       azurerm_windows_virtual_machine_scale_set.boot_diagnostics.storage_account_uri: azurerm_storage_account.primary_blob_endpoint
+      azurerm_windows_virtual_machine_scale_set.capacity_reservation_group_id: azurerm_capacity_reservation_group.id
       azurerm_windows_virtual_machine_scale_set.data_disk.disk_encryption_set_id: azurerm_disk_encryption_set.id
       azurerm_windows_virtual_machine_scale_set.gallery_application.configuration_blob_uri: azurerm_storage_blob.id
       azurerm_windows_virtual_machine_scale_set.gallery_application.version_id: azurerm_gallery_application_version.id
@@ -6397,12 +6441,14 @@ hashicorp/azurerm:
       azurerm_windows_web_app.identity.identity_ids: azurerm_user_assigned_identity.id
       azurerm_windows_web_app.key_vault_reference_identity_id: azurerm_user_assigned_identity.id
       azurerm_windows_web_app.service_plan_id: azurerm_service_plan.id
+      azurerm_windows_web_app.site_config.api_management_api_id: azurerm_api_management_api.id
       azurerm_windows_web_app.site_config.container_registry_managed_identity_client_id: azurerm_user_assigned_identity.client_id
       azurerm_windows_web_app.storage_account.account_name: azurerm_storage_account.name
       azurerm_windows_web_app.storage_account.share_name: azurerm_storage_share.name
       azurerm_windows_web_app_slot.identity.identity_ids: azurerm_user_assigned_identity.id
       azurerm_windows_web_app_slot.key_vault_reference_identity_id: azurerm_user_assigned_identity.id
       azurerm_windows_web_app_slot.service_plan_id: azurerm_service_plan.id
+      azurerm_windows_web_app_slot.site_config.api_management_api_id: azurerm_api_management_api.id
       azurerm_windows_web_app_slot.site_config.container_registry_managed_identity_client_id: azurerm_user_assigned_identity.client_id
       azurerm_windows_web_app_slot.storage_account.account_name: azurerm_storage_account.name
       azurerm_windows_web_app_slot.storage_account.share_name: azurerm_storage_share.name
@@ -6428,6 +6474,7 @@ hashicorp/azurerm:
       data.azurerm_cdn_frontdoor_endpoint.profile_name: azurerm_cdn_frontdoor_profile.name
       data.azurerm_cdn_frontdoor_origin_group.profile_name: azurerm_cdn_frontdoor_profile.name
       data.azurerm_cdn_frontdoor_rule_set.profile_name: azurerm_cdn_frontdoor_profile.name
+      data.azurerm_cdn_frontdoor_secret.profile_name: azurerm_cdn_frontdoor_profile.name
       data.azurerm_cdn_frontdoor_security_policy.profile_name: azurerm_cdn_frontdoor_profile.name
       data.azurerm_cognitive_account_project.cognitive_account_name: azurerm_cognitive_account.name
       data.azurerm_container_registry_scope_map.container_registry_name: azurerm_container_registry.name
@@ -6483,6 +6530,9 @@ hashicorp/azurerm:
       data.azurerm_oracle_autonomous_database_backups.autonomous_database_id: azurerm_oracle_autonomous_database.id
       data.azurerm_oracle_db_nodes.cloud_vm_cluster_id: azurerm_oracle_cloud_vm_cluster.id
       data.azurerm_oracle_db_servers.cloud_exadata_infrastructure_name: azurerm_oracle_exadata_infrastructure.name
+      data.azurerm_policy_definition.management_group_name: azurerm_management_group.name
+      data.azurerm_policy_definition_built_in.management_group_name: azurerm_management_group.name
+      data.azurerm_policy_set_definition.management_group_name: azurerm_management_group.name
       data.azurerm_private_dns_a_record.zone_name: azurerm_private_dns_zone.name
       data.azurerm_private_dns_aaaa_record.zone_name: azurerm_private_dns_zone.name
       data.azurerm_private_dns_cname_record.zone_name: azurerm_private_dns_zone.name
@@ -6508,7 +6558,9 @@ hashicorp/azurerm:
       data.azurerm_servicebus_queue_authorization_rule.queue_name: azurerm_servicebus_queue.name
       data.azurerm_servicebus_subscription.topic_id: azurerm_servicebus_topic.id
       data.azurerm_servicebus_topic.namespace_id: azurerm_servicebus_namespace.id
+      data.azurerm_servicebus_topic_authorization_rule.namespace_name: azurerm_servicebus_namespace.name
       data.azurerm_servicebus_topic_authorization_rule.topic_id: azurerm_servicebus_topic.id
+      data.azurerm_servicebus_topic_authorization_rule.topic_name: azurerm_servicebus_topic.name
       data.azurerm_shared_image_versions.gallery_name: azurerm_shared_image_gallery.name
       data.azurerm_shared_image_versions.image_name: azurerm_shared_image.name
       data.azurerm_site_recovery_fabric.recovery_vault_name: azurerm_recovery_services_vault.name

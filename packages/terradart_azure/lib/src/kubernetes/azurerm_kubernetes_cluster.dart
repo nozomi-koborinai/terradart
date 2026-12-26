@@ -9,6 +9,8 @@ import '../compute/azurerm_dedicated_host_group.dart'
     show AzurermDedicatedHostGroup;
 import '../compute/azurerm_disk_encryption_set.dart'
     show AzurermDiskEncryptionSet;
+import '../compute/azurerm_proximity_placement_group.dart'
+    show AzurermProximityPlacementGroup;
 import '../container_registry/azurerm_container_registry.dart'
     show AzurermContainerRegistry;
 import '../dns/azurerm_dns_zone.dart' show AzurermDnsZone;
@@ -621,7 +623,7 @@ final class KubernetesClusterDefaultNodePool {
 
   final RefTo<AzurermSubnet>? podSubnetId;
 
-  final TfArg<String>? proximityPlacementGroupId;
+  final RefTo<AzurermProximityPlacementGroup>? proximityPlacementGroupId;
 
   final TfArg<String>? scaleDownMode;
 
@@ -681,7 +683,9 @@ final class KubernetesClusterDefaultNodePool {
     'os_disk_type': ?osDiskType?.toTfJson(),
     'os_sku': ?osSku?.toTfJson(),
     'pod_subnet_id': ?podSubnetId?.encodeAs('id').toTfJson(),
-    'proximity_placement_group_id': ?proximityPlacementGroupId?.toTfJson(),
+    'proximity_placement_group_id': ?proximityPlacementGroupId
+        ?.encodeAs('id')
+        .toTfJson(),
     'scale_down_mode': ?scaleDownMode?.toTfJson(),
     'snapshot_id': ?snapshotId?.toTfJson(),
     'tags': ?tags?.toTfJson(),

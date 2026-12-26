@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/azurerm_disk_encryption_set.dart'
+    show AzurermDiskEncryptionSet;
 import '../compute/azurerm_managed_disk.dart' show AzurermManagedDisk;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -41,11 +43,11 @@ final class ImageDataDisk {
 
   final ImageCaching? caching;
 
-  final TfArg<String>? diskEncryptionSetId;
+  final RefTo<AzurermDiskEncryptionSet>? diskEncryptionSetId;
 
   final TfArg<num>? lun;
 
-  final TfArg<String>? managedDiskId;
+  final RefTo<AzurermManagedDisk>? managedDiskId;
 
   final TfArg<num>? sizeGb;
 
@@ -55,9 +57,9 @@ final class ImageDataDisk {
   Map<String, Object?> encode() => {
     'blob_uri': ?blobUri?.toTfJson(),
     'caching': ?caching?.toTfJson(),
-    'disk_encryption_set_id': ?diskEncryptionSetId?.toTfJson(),
+    'disk_encryption_set_id': ?diskEncryptionSetId?.encodeAs('id').toTfJson(),
     'lun': ?lun?.toTfJson(),
-    'managed_disk_id': ?managedDiskId?.toTfJson(),
+    'managed_disk_id': ?managedDiskId?.encodeAs('id').toTfJson(),
     'size_gb': ?sizeGb?.toTfJson(),
     'storage_type': storageType.toTfJson(),
   };
@@ -126,7 +128,7 @@ final class ImageOsDisk {
 
   final ImageCaching? caching;
 
-  final TfArg<String>? diskEncryptionSetId;
+  final RefTo<AzurermDiskEncryptionSet>? diskEncryptionSetId;
 
   final RefTo<AzurermManagedDisk>? managedDiskId;
 
@@ -142,7 +144,7 @@ final class ImageOsDisk {
   Map<String, Object?> encode() => {
     'blob_uri': ?blobUri?.toTfJson(),
     'caching': ?caching?.toTfJson(),
-    'disk_encryption_set_id': ?diskEncryptionSetId?.toTfJson(),
+    'disk_encryption_set_id': ?diskEncryptionSetId?.encodeAs('id').toTfJson(),
     'managed_disk_id': ?managedDiskId?.encodeAs('id').toTfJson(),
     'os_state': ?osState?.toTfJson(),
     'os_type': ?osType?.toTfJson(),

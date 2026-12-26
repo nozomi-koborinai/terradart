@@ -54,7 +54,7 @@ sealed class RoleAssignmentRoleDefinition {
 
   /// Sets `role_definition_id`.
   const factory RoleAssignmentRoleDefinition.roleDefinitionId(
-    TfArg<String> roleDefinitionId,
+    RefTo<AzurermRoleDefinition> roleDefinitionId,
   ) = RoleAssignmentRoleDefinitionId;
 
   /// Sets `role_definition_name`.
@@ -80,7 +80,7 @@ final class RoleAssignmentRoleDefinitionId
     extends RoleAssignmentRoleDefinition {
   const RoleAssignmentRoleDefinitionId(this.roleDefinitionId);
 
-  final TfArg<String> roleDefinitionId;
+  final RefTo<AzurermRoleDefinition> roleDefinitionId;
 
   @internal
   @override
@@ -89,13 +89,17 @@ final class RoleAssignmentRoleDefinitionId
   @internal
   @override
   Map<String, Object?> encode() => {
-    'role_definition_id': roleDefinitionId.toTfJson(),
+    'role_definition_id': roleDefinitionId
+        .encodeAs('role_definition_resource_id')
+        .toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'role_definition_id': roleDefinitionId,
+    'role_definition_id': roleDefinitionId.encodeAs(
+      'role_definition_resource_id',
+    ),
   };
 }
 

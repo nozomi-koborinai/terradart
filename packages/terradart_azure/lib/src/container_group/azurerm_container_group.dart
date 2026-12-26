@@ -651,7 +651,7 @@ final class ContainerGroupImageRegistryCredential {
 
   final TfArg<String> server;
 
-  final TfArg<String>? userAssignedIdentityId;
+  final RefTo<AzurermUserAssignedIdentity>? userAssignedIdentityId;
 
   final TfArg<String>? username;
 
@@ -659,7 +659,9 @@ final class ContainerGroupImageRegistryCredential {
   Map<String, Object?> encode() => {
     'password': ?password?.toTfJson(),
     'server': server.toTfJson(),
-    'user_assigned_identity_id': ?userAssignedIdentityId?.toTfJson(),
+    'user_assigned_identity_id': ?userAssignedIdentityId
+        ?.encodeAs('id')
+        .toTfJson(),
     'username': ?username?.toTfJson(),
   };
 }
