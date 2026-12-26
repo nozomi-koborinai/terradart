@@ -13,6 +13,8 @@ extension type const DataOutpostsAssetsStatusIdFilter._(TfArg<String> _)
   DataOutpostsAssetsStatusIdFilter.expression(String template)
     : this._(TfArg.expression(template));
   const DataOutpostsAssetsStatusIdFilter.arg(TfArg<String> arg) : this._(arg);
+  DataOutpostsAssetsStatusIdFilter.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const active = DataOutpostsAssetsStatusIdFilter._(
     TfArgLiteral('ACTIVE'),
@@ -42,7 +44,7 @@ final class DataAwsOutpostsAssets extends Data {
     required TfArg<String> arn,
     TfArg<List<String>>? hostIdFilter,
     TfArg<String>? region,
-    EnumList<DataOutpostsAssetsStatusIdFilter>? statusIdFilter,
+    List<DataOutpostsAssetsStatusIdFilter>? statusIdFilter,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -52,7 +54,7 @@ final class DataAwsOutpostsAssets extends Data {
            'arn': arn,
            'host_id_filter': ?hostIdFilter,
            'region': ?region,
-           'status_id_filter': ?statusIdFilter,
+           'status_id_filter': ?statusIdFilter?.encode(),
          },
        );
 

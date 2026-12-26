@@ -76,7 +76,7 @@ final class MonitorAlertProcessingRuleSuppressionAlertContext {
     required this.values,
   });
 
-  final TfArg<String> operator;
+  final MonitorAlertProcessingRuleSuppressionAlertContextOperator operator;
 
   final TfArg<List<String>> values;
 
@@ -85,6 +85,42 @@ final class MonitorAlertProcessingRuleSuppressionAlertContext {
     'operator': operator.toTfJson(),
     'values': values.toTfJson(),
   };
+}
+
+/// `operator` — derived from the provider schema description.
+extension type const MonitorAlertProcessingRuleSuppressionAlertContextOperator._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  MonitorAlertProcessingRuleSuppressionAlertContextOperator.variable(
+    String name,
+  ) : this._(TfArg.variable(name));
+  MonitorAlertProcessingRuleSuppressionAlertContextOperator.expression(
+    String template,
+  ) : this._(TfArg.expression(template));
+  const MonitorAlertProcessingRuleSuppressionAlertContextOperator.arg(
+    TfArg<String> arg,
+  ) : this._(arg);
+
+  static const contains =
+      MonitorAlertProcessingRuleSuppressionAlertContextOperator._(
+        TfArgLiteral('Contains'),
+      );
+  static const doesNotContain =
+      MonitorAlertProcessingRuleSuppressionAlertContextOperator._(
+        TfArgLiteral('DoesNotContain'),
+      );
+  static const equals =
+      MonitorAlertProcessingRuleSuppressionAlertContextOperator._(
+        TfArgLiteral('Equals'),
+      );
+  static const notEquals =
+      MonitorAlertProcessingRuleSuppressionAlertContextOperator._(
+        TfArgLiteral('NotEquals'),
+      );
+
+  static const List<MonitorAlertProcessingRuleSuppressionAlertContextOperator>
+  values = [contains, doesNotContain, equals, notEquals];
 }
 
 /// Typed helper for the `condition.alert_rule_id` block of
@@ -96,7 +132,7 @@ final class MonitorAlertProcessingRuleSuppressionAlertRuleId {
     required this.values,
   });
 
-  final TfArg<String> operator;
+  final MonitorAlertProcessingRuleSuppressionAlertContextOperator operator;
 
   final TfArg<List<String>> values;
 
@@ -116,7 +152,7 @@ final class MonitorAlertProcessingRuleSuppressionAlertRuleName {
     required this.values,
   });
 
-  final TfArg<String> operator;
+  final MonitorAlertProcessingRuleSuppressionAlertContextOperator operator;
 
   final TfArg<List<String>> values;
 
@@ -136,7 +172,7 @@ final class MonitorAlertProcessingRuleSuppressionConditionDescription {
     required this.values,
   });
 
-  final TfArg<String> operator;
+  final MonitorAlertProcessingRuleSuppressionAlertContextOperator operator;
 
   final TfArg<List<String>> values;
 
@@ -156,15 +192,77 @@ final class MonitorAlertProcessingRuleSuppressionMonitorCondition {
     required this.values,
   });
 
-  final TfArg<String> operator;
+  final MonitorAlertProcessingRuleSuppressionMonitorConditionOperator operator;
 
-  final TfArg<List<String>> values;
+  final List<MonitorAlertProcessingRuleSuppressionMonitorConditionValues>
+  values;
 
   @internal
   Map<String, Object?> encode() => {
     'operator': operator.toTfJson(),
     'values': values.toTfJson(),
   };
+}
+
+/// `operator` — derived from the provider schema description.
+extension type const MonitorAlertProcessingRuleSuppressionMonitorConditionOperator._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  MonitorAlertProcessingRuleSuppressionMonitorConditionOperator.variable(
+    String name,
+  ) : this._(TfArg.variable(name));
+  MonitorAlertProcessingRuleSuppressionMonitorConditionOperator.expression(
+    String template,
+  ) : this._(TfArg.expression(template));
+  const MonitorAlertProcessingRuleSuppressionMonitorConditionOperator.arg(
+    TfArg<String> arg,
+  ) : this._(arg);
+
+  static const equals =
+      MonitorAlertProcessingRuleSuppressionMonitorConditionOperator._(
+        TfArgLiteral('Equals'),
+      );
+  static const notEquals =
+      MonitorAlertProcessingRuleSuppressionMonitorConditionOperator._(
+        TfArgLiteral('NotEquals'),
+      );
+
+  static const List<
+    MonitorAlertProcessingRuleSuppressionMonitorConditionOperator
+  >
+  values = [equals, notEquals];
+}
+
+/// `values` — derived from the provider schema description.
+extension type const MonitorAlertProcessingRuleSuppressionMonitorConditionValues._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  MonitorAlertProcessingRuleSuppressionMonitorConditionValues.variable(
+    String name,
+  ) : this._(TfArg.variable(name));
+  MonitorAlertProcessingRuleSuppressionMonitorConditionValues.expression(
+    String template,
+  ) : this._(TfArg.expression(template));
+  const MonitorAlertProcessingRuleSuppressionMonitorConditionValues.arg(
+    TfArg<String> arg,
+  ) : this._(arg);
+  MonitorAlertProcessingRuleSuppressionMonitorConditionValues.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
+
+  static const fired =
+      MonitorAlertProcessingRuleSuppressionMonitorConditionValues._(
+        TfArgLiteral('Fired'),
+      );
+  static const resolved =
+      MonitorAlertProcessingRuleSuppressionMonitorConditionValues._(
+        TfArgLiteral('Resolved'),
+      );
+
+  static const List<MonitorAlertProcessingRuleSuppressionMonitorConditionValues>
+  values = [fired, resolved];
 }
 
 /// Typed helper for the `condition.monitor_service` block of
@@ -176,15 +274,134 @@ final class MonitorAlertProcessingRuleSuppressionMonitorService {
     required this.values,
   });
 
-  final TfArg<String> operator;
+  final MonitorAlertProcessingRuleSuppressionMonitorConditionOperator operator;
 
-  final TfArg<List<String>> values;
+  final List<MonitorAlertProcessingRuleSuppressionMonitorServiceValues> values;
 
   @internal
   Map<String, Object?> encode() => {
     'operator': operator.toTfJson(),
     'values': values.toTfJson(),
   };
+}
+
+/// `values` — derived from the provider schema description.
+extension type const MonitorAlertProcessingRuleSuppressionMonitorServiceValues._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  MonitorAlertProcessingRuleSuppressionMonitorServiceValues.variable(
+    String name,
+  ) : this._(TfArg.variable(name));
+  MonitorAlertProcessingRuleSuppressionMonitorServiceValues.expression(
+    String template,
+  ) : this._(TfArg.expression(template));
+  const MonitorAlertProcessingRuleSuppressionMonitorServiceValues.arg(
+    TfArg<String> arg,
+  ) : this._(arg);
+  MonitorAlertProcessingRuleSuppressionMonitorServiceValues.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
+
+  static const activityLogAdministrative =
+      MonitorAlertProcessingRuleSuppressionMonitorServiceValues._(
+        TfArgLiteral('ActivityLog Administrative'),
+      );
+  static const activityLogAutoscale =
+      MonitorAlertProcessingRuleSuppressionMonitorServiceValues._(
+        TfArgLiteral('ActivityLog Autoscale'),
+      );
+  static const activityLogPolicy =
+      MonitorAlertProcessingRuleSuppressionMonitorServiceValues._(
+        TfArgLiteral('ActivityLog Policy'),
+      );
+  static const activityLogRecommendation =
+      MonitorAlertProcessingRuleSuppressionMonitorServiceValues._(
+        TfArgLiteral('ActivityLog Recommendation'),
+      );
+  static const activityLogSecurity =
+      MonitorAlertProcessingRuleSuppressionMonitorServiceValues._(
+        TfArgLiteral('ActivityLog Security'),
+      );
+  static const applicationInsights =
+      MonitorAlertProcessingRuleSuppressionMonitorServiceValues._(
+        TfArgLiteral('Application Insights'),
+      );
+  static const azureBackup =
+      MonitorAlertProcessingRuleSuppressionMonitorServiceValues._(
+        TfArgLiteral('Azure Backup'),
+      );
+  static const azureStackEdge =
+      MonitorAlertProcessingRuleSuppressionMonitorServiceValues._(
+        TfArgLiteral('Azure Stack Edge'),
+      );
+  static const azureStackHub =
+      MonitorAlertProcessingRuleSuppressionMonitorServiceValues._(
+        TfArgLiteral('Azure Stack Hub'),
+      );
+  static const custom =
+      MonitorAlertProcessingRuleSuppressionMonitorServiceValues._(
+        TfArgLiteral('Custom'),
+      );
+  static const dataBoxGateway =
+      MonitorAlertProcessingRuleSuppressionMonitorServiceValues._(
+        TfArgLiteral('Data Box Gateway'),
+      );
+  static const healthPlatform =
+      MonitorAlertProcessingRuleSuppressionMonitorServiceValues._(
+        TfArgLiteral('Health Platform'),
+      );
+  static const logAlertsV2 =
+      MonitorAlertProcessingRuleSuppressionMonitorServiceValues._(
+        TfArgLiteral('Log Alerts V2'),
+      );
+  static const logAnalytics =
+      MonitorAlertProcessingRuleSuppressionMonitorServiceValues._(
+        TfArgLiteral('Log Analytics'),
+      );
+  static const platform =
+      MonitorAlertProcessingRuleSuppressionMonitorServiceValues._(
+        TfArgLiteral('Platform'),
+      );
+  static const prometheus =
+      MonitorAlertProcessingRuleSuppressionMonitorServiceValues._(
+        TfArgLiteral('Prometheus'),
+      );
+  static const resourceHealth =
+      MonitorAlertProcessingRuleSuppressionMonitorServiceValues._(
+        TfArgLiteral('Resource Health'),
+      );
+  static const smartDetector =
+      MonitorAlertProcessingRuleSuppressionMonitorServiceValues._(
+        TfArgLiteral('Smart Detector'),
+      );
+  static const vmInsightsHealth =
+      MonitorAlertProcessingRuleSuppressionMonitorServiceValues._(
+        TfArgLiteral('VM Insights - Health'),
+      );
+
+  static const List<MonitorAlertProcessingRuleSuppressionMonitorServiceValues>
+  values = [
+    activityLogAdministrative,
+    activityLogAutoscale,
+    activityLogPolicy,
+    activityLogRecommendation,
+    activityLogSecurity,
+    applicationInsights,
+    azureBackup,
+    azureStackEdge,
+    azureStackHub,
+    custom,
+    dataBoxGateway,
+    healthPlatform,
+    logAlertsV2,
+    logAnalytics,
+    platform,
+    prometheus,
+    resourceHealth,
+    smartDetector,
+    vmInsightsHealth,
+  ];
 }
 
 /// Typed helper for the `condition.severity` block of
@@ -196,15 +413,52 @@ final class MonitorAlertProcessingRuleSuppressionSeverity {
     required this.values,
   });
 
-  final TfArg<String> operator;
+  final MonitorAlertProcessingRuleSuppressionMonitorConditionOperator operator;
 
-  final TfArg<List<String>> values;
+  final List<MonitorAlertProcessingRuleSuppressionSeverityValues> values;
 
   @internal
   Map<String, Object?> encode() => {
     'operator': operator.toTfJson(),
     'values': values.toTfJson(),
   };
+}
+
+/// `values` — derived from the provider schema description.
+extension type const MonitorAlertProcessingRuleSuppressionSeverityValues._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  MonitorAlertProcessingRuleSuppressionSeverityValues.variable(String name)
+    : this._(TfArg.variable(name));
+  MonitorAlertProcessingRuleSuppressionSeverityValues.expression(
+    String template,
+  ) : this._(TfArg.expression(template));
+  const MonitorAlertProcessingRuleSuppressionSeverityValues.arg(
+    TfArg<String> arg,
+  ) : this._(arg);
+  MonitorAlertProcessingRuleSuppressionSeverityValues.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
+
+  static const sev0 = MonitorAlertProcessingRuleSuppressionSeverityValues._(
+    TfArgLiteral('Sev0'),
+  );
+  static const sev1 = MonitorAlertProcessingRuleSuppressionSeverityValues._(
+    TfArgLiteral('Sev1'),
+  );
+  static const sev2 = MonitorAlertProcessingRuleSuppressionSeverityValues._(
+    TfArgLiteral('Sev2'),
+  );
+  static const sev3 = MonitorAlertProcessingRuleSuppressionSeverityValues._(
+    TfArgLiteral('Sev3'),
+  );
+  static const sev4 = MonitorAlertProcessingRuleSuppressionSeverityValues._(
+    TfArgLiteral('Sev4'),
+  );
+
+  static const List<MonitorAlertProcessingRuleSuppressionSeverityValues>
+  values = [sev0, sev1, sev2, sev3, sev4];
 }
 
 /// Typed helper for the `condition.signal_type` block of
@@ -216,15 +470,50 @@ final class MonitorAlertProcessingRuleSuppressionSignalType {
     required this.values,
   });
 
-  final TfArg<String> operator;
+  final MonitorAlertProcessingRuleSuppressionMonitorConditionOperator operator;
 
-  final TfArg<List<String>> values;
+  final List<MonitorAlertProcessingRuleSuppressionSignalTypeValues> values;
 
   @internal
   Map<String, Object?> encode() => {
     'operator': operator.toTfJson(),
     'values': values.toTfJson(),
   };
+}
+
+/// `values` — derived from the provider schema description.
+extension type const MonitorAlertProcessingRuleSuppressionSignalTypeValues._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  MonitorAlertProcessingRuleSuppressionSignalTypeValues.variable(String name)
+    : this._(TfArg.variable(name));
+  MonitorAlertProcessingRuleSuppressionSignalTypeValues.expression(
+    String template,
+  ) : this._(TfArg.expression(template));
+  const MonitorAlertProcessingRuleSuppressionSignalTypeValues.arg(
+    TfArg<String> arg,
+  ) : this._(arg);
+  MonitorAlertProcessingRuleSuppressionSignalTypeValues.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
+
+  static const metric = MonitorAlertProcessingRuleSuppressionSignalTypeValues._(
+    TfArgLiteral('Metric'),
+  );
+  static const log = MonitorAlertProcessingRuleSuppressionSignalTypeValues._(
+    TfArgLiteral('Log'),
+  );
+  static const unknown =
+      MonitorAlertProcessingRuleSuppressionSignalTypeValues._(
+        TfArgLiteral('Unknown'),
+      );
+  static const health = MonitorAlertProcessingRuleSuppressionSignalTypeValues._(
+    TfArgLiteral('Health'),
+  );
+
+  static const List<MonitorAlertProcessingRuleSuppressionSignalTypeValues>
+  values = [metric, log, unknown, health];
 }
 
 /// Typed helper for the `condition.target_resource` block of
@@ -236,7 +525,7 @@ final class MonitorAlertProcessingRuleSuppressionTargetResource {
     required this.values,
   });
 
-  final TfArg<String> operator;
+  final MonitorAlertProcessingRuleSuppressionAlertContextOperator operator;
 
   final TfArg<List<String>> values;
 
@@ -256,7 +545,7 @@ final class MonitorAlertProcessingRuleSuppressionTargetResourceGroup {
     required this.values,
   });
 
-  final TfArg<String> operator;
+  final MonitorAlertProcessingRuleSuppressionAlertContextOperator operator;
 
   final TfArg<List<String>> values;
 
@@ -276,7 +565,7 @@ final class MonitorAlertProcessingRuleSuppressionTargetResourceType {
     required this.values,
   });
 
-  final TfArg<String> operator;
+  final MonitorAlertProcessingRuleSuppressionMonitorConditionOperator operator;
 
   final TfArg<List<String>> values;
 

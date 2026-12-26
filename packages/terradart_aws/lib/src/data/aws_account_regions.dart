@@ -16,6 +16,8 @@ extension type const DataAccountRegionsRegionOptStatusContains._(
     : this._(TfArg.expression(template));
   const DataAccountRegionsRegionOptStatusContains.arg(TfArg<String> arg)
     : this._(arg);
+  DataAccountRegionsRegionOptStatusContains.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const enabled = DataAccountRegionsRegionOptStatusContains._(
     TfArgLiteral('ENABLED'),
@@ -47,8 +49,7 @@ final class DataAwsAccountRegions extends Data {
   DataAwsAccountRegions(
     super.localName, {
     TfArg<String>? accountId,
-    EnumList<DataAccountRegionsRegionOptStatusContains>?
-    regionOptStatusContains,
+    List<DataAccountRegionsRegionOptStatusContains>? regionOptStatusContains,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -56,7 +57,7 @@ final class DataAwsAccountRegions extends Data {
          terraformType: tfType,
          argMap: {
            'account_id': ?accountId,
-           'region_opt_status_contains': ?regionOptStatusContains,
+           'region_opt_status_contains': ?regionOptStatusContains?.encode(),
          },
        );
 

@@ -15,6 +15,8 @@ extension type const DataSavingsplansOfferingsCurrencies._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const DataSavingsplansOfferingsCurrencies.arg(TfArg<String> arg)
     : this._(arg);
+  DataSavingsplansOfferingsCurrencies.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const cny = DataSavingsplansOfferingsCurrencies._(TfArgLiteral('CNY'));
   static const usd = DataSavingsplansOfferingsCurrencies._(TfArgLiteral('USD'));
@@ -36,6 +38,8 @@ extension type const DataSavingsplansOfferingsPaymentOptions._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const DataSavingsplansOfferingsPaymentOptions.arg(TfArg<String> arg)
     : this._(arg);
+  DataSavingsplansOfferingsPaymentOptions.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const allUpfront = DataSavingsplansOfferingsPaymentOptions._(
     TfArgLiteral('All Upfront'),
@@ -62,6 +66,8 @@ extension type const DataSavingsplansOfferingsPlanTypes._(TfArg<String> _)
   DataSavingsplansOfferingsPlanTypes.expression(String template)
     : this._(TfArg.expression(template));
   const DataSavingsplansOfferingsPlanTypes.arg(TfArg<String> arg) : this._(arg);
+  DataSavingsplansOfferingsPlanTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const compute = DataSavingsplansOfferingsPlanTypes._(
     TfArgLiteral('Compute'),
@@ -199,13 +205,13 @@ extension type const DataSavingsplansOfferingsName._(TfArg<String> _)
 final class DataAwsSavingsplansOfferings extends Data {
   DataAwsSavingsplansOfferings(
     super.localName, {
-    EnumList<DataSavingsplansOfferingsCurrencies>? currencies,
+    List<DataSavingsplansOfferingsCurrencies>? currencies,
     TfArg<List<String>>? descriptions,
     TfArg<List<num>>? durations,
     TfArg<List<String>>? offeringIds,
     TfArg<List<String>>? operations,
-    EnumList<DataSavingsplansOfferingsPaymentOptions>? paymentOptions,
-    EnumList<DataSavingsplansOfferingsPlanTypes>? planTypes,
+    List<DataSavingsplansOfferingsPaymentOptions>? paymentOptions,
+    List<DataSavingsplansOfferingsPlanTypes>? planTypes,
     DataSavingsplansOfferingsProductType? productType,
     TfArg<List<String>>? serviceCodes,
     TfArg<List<String>>? usageTypes,
@@ -216,13 +222,13 @@ final class DataAwsSavingsplansOfferings extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'currencies': ?currencies,
+           'currencies': ?currencies?.encode(),
            'descriptions': ?descriptions,
            'durations': ?durations,
            'offering_ids': ?offeringIds,
            'operations': ?operations,
-           'payment_options': ?paymentOptions,
-           'plan_types': ?planTypes,
+           'payment_options': ?paymentOptions?.encode(),
+           'plan_types': ?planTypes?.encode(),
            'product_type': ?productType,
            'service_codes': ?serviceCodes,
            'usage_types': ?usageTypes,

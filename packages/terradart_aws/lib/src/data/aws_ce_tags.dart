@@ -142,7 +142,7 @@ final class DataCeTagsCostCategory {
 
   final TfArg<String>? key;
 
-  final EnumList<DataCeTagsMatchOptions>? matchOptions;
+  final List<DataCeTagsMatchOptions>? matchOptions;
 
   final TfArg<List<String>>? values;
 
@@ -161,6 +161,8 @@ extension type const DataCeTagsMatchOptions._(TfArg<String> _)
   DataCeTagsMatchOptions.expression(String template)
     : this._(TfArg.expression(template));
   const DataCeTagsMatchOptions.arg(TfArg<String> arg) : this._(arg);
+  DataCeTagsMatchOptions.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const equals = DataCeTagsMatchOptions._(TfArgLiteral('EQUALS'));
   static const absent = DataCeTagsMatchOptions._(TfArgLiteral('ABSENT'));
@@ -200,7 +202,7 @@ final class DataCeTagsDimension {
 
   final DataCeTagsKey? key;
 
-  final EnumList<DataCeTagsMatchOptions>? matchOptions;
+  final List<DataCeTagsMatchOptions>? matchOptions;
 
   final TfArg<List<String>>? values;
 
@@ -339,7 +341,7 @@ final class DataCeTagsFilterTags {
 
   final TfArg<String>? key;
 
-  final EnumList<DataCeTagsMatchOptions>? matchOptions;
+  final List<DataCeTagsMatchOptions>? matchOptions;
 
   final TfArg<List<String>>? values;
 

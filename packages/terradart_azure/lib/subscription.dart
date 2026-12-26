@@ -19,25 +19,39 @@ export 'src/subscription/azurerm_subscription_cost_management_export.dart'
     show
         AzurermSubscriptionCostManagementExport,
         SubscriptionCostManagementExportDataOptions,
-        SubscriptionCostManagementExportDataStorageLocation;
+        SubscriptionCostManagementExportDataStorageLocation,
+        SubscriptionCostManagementExportFileFormat,
+        SubscriptionCostManagementExportRecurrenceType,
+        SubscriptionCostManagementExportTimeFrame,
+        SubscriptionCostManagementExportType;
 export 'src/subscription/azurerm_subscription_cost_management_view.dart'
     show
         AzurermSubscriptionCostManagementView,
         SubscriptionCostManagementViewAggregation,
+        SubscriptionCostManagementViewChartType,
         SubscriptionCostManagementViewDataset,
+        SubscriptionCostManagementViewDirection,
+        SubscriptionCostManagementViewGranularity,
         SubscriptionCostManagementViewGrouping,
         SubscriptionCostManagementViewKpi,
+        SubscriptionCostManagementViewKpiType,
         SubscriptionCostManagementViewPivot,
-        SubscriptionCostManagementViewSorting;
+        SubscriptionCostManagementViewPivotType,
+        SubscriptionCostManagementViewReportType,
+        SubscriptionCostManagementViewSorting,
+        SubscriptionCostManagementViewTimeframe;
 export 'src/subscription/azurerm_subscription_policy_assignment.dart'
     show
         AzurermSubscriptionPolicyAssignment,
         SubscriptionPolicyAssignmentIdentity,
         SubscriptionPolicyAssignmentNonComplianceMessage,
         SubscriptionPolicyAssignmentOverrides,
+        SubscriptionPolicyAssignmentOverridesKind,
         SubscriptionPolicyAssignmentOverridesSelectors,
         SubscriptionPolicyAssignmentResourceSelectors,
-        SubscriptionPolicyAssignmentResourceSelectorsSelectors;
+        SubscriptionPolicyAssignmentResourceSelectorsKind,
+        SubscriptionPolicyAssignmentResourceSelectorsSelectors,
+        SubscriptionPolicyAssignmentType;
 export 'src/subscription/azurerm_subscription_policy_exemption.dart'
     show AzurermSubscriptionPolicyExemption;
 export 'src/subscription/azurerm_subscription_policy_remediation.dart'

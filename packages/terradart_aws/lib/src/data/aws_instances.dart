@@ -14,6 +14,8 @@ extension type const DataInstancesInstanceStateNames._(TfArg<String> _)
   DataInstancesInstanceStateNames.expression(String template)
     : this._(TfArg.expression(template));
   const DataInstancesInstanceStateNames.arg(TfArg<String> arg) : this._(arg);
+  DataInstancesInstanceStateNames.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const pending = DataInstancesInstanceStateNames._(
     TfArgLiteral('pending'),
@@ -65,7 +67,7 @@ final class DataInstancesFilter {
 final class DataAwsInstances extends Data {
   DataAwsInstances(
     super.localName, {
-    EnumList<DataInstancesInstanceStateNames>? instanceStateNames,
+    List<DataInstancesInstanceStateNames>? instanceStateNames,
     TfArg<Map<String, String>>? instanceTags,
     TfArg<String>? region,
     List<DataInstancesFilter>? filter,
@@ -75,7 +77,7 @@ final class DataAwsInstances extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'instance_state_names': ?instanceStateNames,
+           'instance_state_names': ?instanceStateNames?.encode(),
            'instance_tags': ?instanceTags,
            'region': ?region,
            if (filter != null)

@@ -14,6 +14,8 @@ extension type const DataElasticacheServiceUpdatesStatus._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const DataElasticacheServiceUpdatesStatus.arg(TfArg<String> arg)
     : this._(arg);
+  DataElasticacheServiceUpdatesStatus.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const available = DataElasticacheServiceUpdatesStatus._(
     TfArgLiteral('available'),
@@ -37,13 +39,13 @@ final class DataAwsElasticacheServiceUpdates extends Data {
   DataAwsElasticacheServiceUpdates(
     super.localName, {
     TfArg<String>? region,
-    EnumList<DataElasticacheServiceUpdatesStatus>? status,
+    List<DataElasticacheServiceUpdatesStatus>? status,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'region': ?region, 'status': ?status},
+         argMap: {'region': ?region, 'status': ?status?.encode()},
        );
 
   static const String tfType = 'aws_elasticache_service_updates';

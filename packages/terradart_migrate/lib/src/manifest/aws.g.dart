@@ -506,6 +506,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'DataAccountRegionsRegionOptStatusContains',
         ),
       ],
@@ -952,6 +953,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'DataAcmCertificateKeyTypes',
         ),
         MigrateSlot(
@@ -6813,9 +6815,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'content_handling',
           dartName: 'contentHandling',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'ApiGatewayIntegrationContentHandling',
         ),
         MigrateSlot(
           tfName: 'credentials',
@@ -6828,16 +6830,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'http_method',
           dartName: 'httpMethod',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ApiGatewayIntegrationHttpMethod',
         ),
         MigrateSlot(
           tfName: 'integration_http_method',
           dartName: 'integrationHttpMethod',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'ApiGatewayIntegrationIntegrationHttpMethod',
         ),
         MigrateSlot(
           tfName: 'integration_target',
@@ -7023,16 +7025,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'content_handling',
           dartName: 'contentHandling',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'ApiGatewayIntegrationResponseContentHandling',
         ),
         MigrateSlot(
           tfName: 'http_method',
           dartName: 'httpMethod',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ApiGatewayIntegrationResponseHttpMethod',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -7168,9 +7170,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'http_method',
           dartName: 'httpMethod',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ApiGatewayMethodHttpMethod',
         ),
         MigrateSlot(
           tfName: 'operation_name',
@@ -7293,9 +7295,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'http_method',
           dartName: 'httpMethod',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ApiGatewayMethodResponseHttpMethod',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -9420,9 +9422,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'integration_method',
           dartName: 'integrationMethod',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'Apigatewayv2IntegrationMethod',
         ),
         MigrateSlot(
           tfName: 'integration_subtype',
@@ -26928,6 +26930,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'DataBillingViewsBillingViewTypes',
         ),
       ],
@@ -63910,18 +63913,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
         MigrateSlot(
-          tfName: 'bgp_asn',
+          tfName: '',
           dartName: 'bgpAsn',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'bgp_asn_long',
-          dartName: 'bgpAsnLong',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'bgp_asn': 'DxBgpPeerBgpAsnChoice',
+            'bgp_asn_long': 'DxBgpPeerBgpAsnLong',
+          },
         ),
         MigrateSlot(
           tfName: 'bgp_auth_key',
@@ -64013,9 +64014,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'bandwidth',
           dartName: 'bandwidth',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DxConnectionBandwidth',
         ),
         MigrateSlot(
           tfName: 'encryption_mode',
@@ -64628,9 +64629,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'bandwidth',
           dartName: 'bandwidth',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DxHostedConnectionBandwidth',
         ),
         MigrateSlot(
           tfName: 'connection_id',
@@ -64746,18 +64747,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
         MigrateSlot(
-          tfName: 'bgp_asn',
+          tfName: '',
           dartName: 'bgpAsn',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'bgp_asn_long',
-          dartName: 'bgpAsnLong',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'bgp_asn': 'DxHostedPrivateVirtualInterfaceBgpAsnChoice',
+            'bgp_asn_long': 'DxHostedPrivateVirtualInterfaceBgpAsnLong',
+          },
         ),
         MigrateSlot(
           tfName: 'bgp_auth_key',
@@ -65012,18 +65011,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
         MigrateSlot(
-          tfName: 'bgp_asn',
+          tfName: '',
           dartName: 'bgpAsn',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'bgp_asn_long',
-          dartName: 'bgpAsnLong',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'bgp_asn': 'DxHostedPublicVirtualInterfaceBgpAsnChoice',
+            'bgp_asn_long': 'DxHostedPublicVirtualInterfaceBgpAsnLong',
+          },
         ),
         MigrateSlot(
           tfName: 'bgp_auth_key',
@@ -65219,18 +65216,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
         MigrateSlot(
-          tfName: 'bgp_asn',
+          tfName: '',
           dartName: 'bgpAsn',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'bgp_asn_long',
-          dartName: 'bgpAsnLong',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'bgp_asn': 'DxHostedTransitVirtualInterfaceBgpAsnChoice',
+            'bgp_asn_long': 'DxHostedTransitVirtualInterfaceBgpAsnLong',
+          },
         ),
         MigrateSlot(
           tfName: 'bgp_auth_key',
@@ -65471,9 +65466,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'connections_bandwidth',
           dartName: 'connectionsBandwidth',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DxLagConnectionsBandwidth',
         ),
         MigrateSlot(
           tfName: 'force_destroy',
@@ -65776,18 +65771,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
         MigrateSlot(
-          tfName: 'bgp_asn',
+          tfName: '',
           dartName: 'bgpAsn',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'bgp_asn_long',
-          dartName: 'bgpAsnLong',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'bgp_asn': 'DxPrivateVirtualInterfaceBgpAsnChoice',
+            'bgp_asn_long': 'DxPrivateVirtualInterfaceBgpAsnLong',
+          },
         ),
         MigrateSlot(
           tfName: 'bgp_auth_key',
@@ -66205,18 +66198,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
         MigrateSlot(
-          tfName: 'bgp_asn',
+          tfName: '',
           dartName: 'bgpAsn',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'bgp_asn_long',
-          dartName: 'bgpAsnLong',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'bgp_asn': 'DxTransitVirtualInterfaceBgpAsnChoice',
+            'bgp_asn_long': 'DxTransitVirtualInterfaceBgpAsnLong',
+          },
         ),
         MigrateSlot(
           tfName: 'bgp_auth_key',
@@ -67858,9 +67849,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_tier',
           dartName: 'storageTier',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'EbsSnapshotStorageTier',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -68200,9 +68191,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_tier',
           dartName: 'storageTier',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'EbsSnapshotCopyStorageTier',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -68411,9 +68402,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_tier',
           dartName: 'storageTier',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'EbsSnapshotImportStorageTier',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -78317,9 +78308,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'name',
           dartName: 'name',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'EcsAccountSettingDefaultName',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -86383,6 +86374,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'DataElasticacheServiceUpdateActionsServiceUpdateStatus',
         ),
       ],
@@ -86429,6 +86421,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'DataElasticacheServiceUpdatesStatus',
         ),
       ],
@@ -96464,9 +96457,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'connection_type',
           dartName: 'connectionType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'GlueConnectionType',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -97418,9 +97411,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'worker_type',
           dartName: 'workerType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'GlueJobWorkerType',
         ),
         MigrateSlot(
           tfName: 'command',
@@ -107497,6 +107490,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'DataInstancesInstanceStateNames',
         ),
         MigrateSlot(
@@ -109244,10 +109238,30 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'error_action',
           dartName: 'errorAction',
-          kind: MigrateSlotKind.helper,
+          kind: MigrateSlotKind.sealed,
           required: false,
           wrapped: false,
-          helper: 'IotTopicRuleErrorAction',
+          variants: <String, String>{
+            'cloudwatch_alarm': 'IotTopicRuleErrorActionCloudwatchAlarm',
+            'cloudwatch_logs': 'IotTopicRuleErrorActionCloudwatchLogs',
+            'cloudwatch_metric': 'IotTopicRuleErrorActionCloudwatchMetric',
+            'dynamodb': 'IotTopicRuleErrorActionDynamodb',
+            'dynamodbv2': 'IotTopicRuleErrorActionDynamodbv2',
+            'elasticsearch': 'IotTopicRuleErrorActionElasticsearch',
+            'firehose': 'IotTopicRuleErrorActionFirehose',
+            'http': 'IotTopicRuleErrorActionHttp',
+            'iot_analytics': 'IotTopicRuleErrorActionIotAnalytics',
+            'iot_events': 'IotTopicRuleErrorActionIotEvents',
+            'kafka': 'IotTopicRuleErrorActionKafka',
+            'kinesis': 'IotTopicRuleErrorActionKinesis',
+            'lambda': 'IotTopicRuleErrorActionLambda',
+            'republish': 'IotTopicRuleErrorActionRepublish',
+            's3': 'IotTopicRuleErrorActionS3',
+            'sns': 'IotTopicRuleErrorActionSns',
+            'sqs': 'IotTopicRuleErrorActionSqs',
+            'step_functions': 'IotTopicRuleErrorActionStepFunctions',
+            'timestream': 'IotTopicRuleErrorActionTimestream',
+          },
         ),
         MigrateSlot(
           tfName: 'firehose',
@@ -118075,10 +118089,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'function_name',
           dartName: 'functionName',
-          kind: MigrateSlotKind.reference,
+          kind: MigrateSlotKind.scalar,
           required: true,
-          dartType: 'AwsLambdaFunction',
-          attribute: 'function_name',
+          dartType: 'String',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -118124,10 +118137,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'function_name',
           dartName: 'functionName',
-          kind: MigrateSlotKind.reference,
+          kind: MigrateSlotKind.scalar,
           required: true,
-          dartType: 'AwsLambdaFunction',
-          attribute: 'function_name',
+          dartType: 'String',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -118209,7 +118221,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartName: 'functionName',
           kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'AwsLambdaFunction',
+          dartType: 'AwsLambdawebFunction',
           attribute: 'function_name',
         ),
         MigrateSlot(
@@ -118320,7 +118332,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartName: 'functionName',
           kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'AwsLambdaFunction',
+          dartType: 'AwsLambdawebFunction',
           attribute: 'function_name',
         ),
         MigrateSlot(
@@ -118420,7 +118432,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartName: 'functionName',
           kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'AwsLambdaFunction',
+          dartType: 'AwsLambdawebFunction',
           attribute: 'function_name',
         ),
         MigrateSlot(
@@ -123911,9 +123923,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'power',
           dartName: 'power',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'LightsailContainerServicePower',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -124462,9 +124474,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'ip_address_type',
           dartName: 'ipAddressType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'LightsailDistributionIpAddressType',
         ),
         MigrateSlot(
           tfName: 'is_enabled',
@@ -149177,6 +149189,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'DataOutpostsAssetsStatusIdFilter',
         ),
       ],
@@ -151546,9 +151559,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'mms_default_status',
           dartName: 'mmsDefaultStatus',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'Pinpointsmsvoicev2ProtectConfigurationMmsDefaultStatus',
         ),
         MigrateSlot(
           tfName: 'rcs_country_rules',
@@ -151560,9 +151573,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'rcs_default_status',
           dartName: 'rcsDefaultStatus',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'Pinpointsmsvoicev2ProtectConfigurationRcsDefaultStatus',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -151581,9 +151594,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'sms_default_status',
           dartName: 'smsDefaultStatus',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'Pinpointsmsvoicev2ProtectConfigurationSmsDefaultStatus',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -151602,9 +151615,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'voice_default_status',
           dartName: 'voiceDefaultStatus',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'Pinpointsmsvoicev2ProtectConfigurationVoiceDefaultStatus',
         ),
       ],
       getters: <MigrateGetter>[
@@ -166751,85 +166764,37 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: '',
-          dartName: 'carrierIpv6',
+          dartName: 'target',
           kind: MigrateSlotKind.sealed,
-          required: false,
+          required: true,
           wrapped: false,
           merged: true,
           variants: <String, String>{
-            'carrier_gateway_id': 'RouteCarrierIpv6CarrierGatewayId',
-            'destination_ipv6_cidr_block':
-                'RouteCarrierIpv6DestinationIpv6CidrBlock',
-          },
-        ),
-        MigrateSlot(
-          tfName: 'core_network_arn',
-          dartName: 'coreNetworkArn',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: '',
-          dartName: 'ipv4Egress',
-          kind: MigrateSlotKind.sealed,
-          required: false,
-          wrapped: false,
-          merged: true,
-          variants: <String, String>{
-            'destination_cidr_block': 'RouteIpv4EgressDestinationCidrBlock',
-            'egress_only_gateway_id': 'RouteIpv4EgressOnlyGatewayId',
+            'carrier_gateway_id': 'RouteTargetCarrierGatewayId',
+            'core_network_arn': 'RouteTargetCoreNetworkArn',
+            'egress_only_gateway_id': 'RouteTargetEgressOnlyGatewayId',
+            'gateway_id': 'RouteTargetGatewayId',
+            'local_gateway_id': 'RouteTargetLocalGatewayId',
+            'nat_gateway_id': 'RouteTargetNatGatewayId',
+            'network_interface_id': 'RouteTargetNetworkInterfaceId',
+            'odb_network_arn': 'RouteTargetOdbNetworkArn',
+            'transit_gateway_id': 'RouteTargetTransitGatewayId',
+            'vpc_endpoint_id': 'RouteTargetVpcEndpointId',
+            'vpc_peering_connection_id': 'RouteTargetVpcPeeringConnectionId',
           },
         ),
         MigrateSlot(
           tfName: '',
-          dartName: 'prefixListEndpoint',
+          dartName: 'destination',
           kind: MigrateSlotKind.sealed,
-          required: false,
+          required: true,
           wrapped: false,
           merged: true,
           variants: <String, String>{
-            'destination_prefix_list_id':
-                'RoutePrefixListEndpointDestinationPrefixListId',
-            'vpc_endpoint_id': 'RoutePrefixListEndpointVpcEndpointId',
+            'destination_cidr_block': 'RouteDestinationCidrBlock',
+            'destination_ipv6_cidr_block': 'RouteDestinationIpv6CidrBlock',
+            'destination_prefix_list_id': 'RouteDestinationPrefixListId',
           },
-        ),
-        MigrateSlot(
-          tfName: 'gateway_id',
-          dartName: 'gatewayId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'local_gateway_id',
-          dartName: 'localGatewayId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'nat_gateway_id',
-          dartName: 'natGatewayId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AwsNatGateway',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'network_interface_id',
-          dartName: 'networkInterfaceId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'odb_network_arn',
-          dartName: 'odbNetworkArn',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AwsOdbNetwork',
-          attribute: 'arn',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -166844,22 +166809,6 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.scalar,
           required: true,
           dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'transit_gateway_id',
-          dartName: 'transitGatewayId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AwsEc2TransitGateway',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'vpc_peering_connection_id',
-          dartName: 'vpcPeeringConnectionId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AwsVpcPeeringConnection',
-          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -182184,6 +182133,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'DataSavingsplansOfferingsCurrencies',
         ),
         MigrateSlot(
@@ -182220,6 +182170,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'DataSavingsplansOfferingsPaymentOptions',
         ),
         MigrateSlot(
@@ -182228,6 +182179,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'DataSavingsplansOfferingsPlanTypes',
         ),
         MigrateSlot(
@@ -202195,9 +202147,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'language_code',
           dartName: 'languageCode',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'TranscribeVocabularyLanguageCode',
         ),
         MigrateSlot(
           tfName: '',
@@ -202278,9 +202230,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'language_code',
           dartName: 'languageCode',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'TranscribeVocabularyFilterLanguageCode',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -220729,9 +220681,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'protocol',
           dartName: 'protocol',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'AlbTargetGroupHealthCheckProtocol',
         ),
         MigrateSlot(
           tfName: 'timeout',
@@ -253958,9 +253910,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_filter_type',
           dartName: 'accountFilterType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'CloudformationStackInstancesAccountFilterType',
         ),
         MigrateSlot(
           tfName: 'accounts',
@@ -254187,9 +254139,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_filter_type',
           dartName: 'accountFilterType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'CloudformationStackSetInstanceAccountFilterType',
         ),
         MigrateSlot(
           tfName: 'accounts',
@@ -268278,6 +268230,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'DataCeTagsMatchOptions',
         ),
         MigrateSlot(
@@ -268305,6 +268258,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'DataCeTagsMatchOptions',
         ),
         MigrateSlot(
@@ -268387,6 +268341,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'DataCeTagsMatchOptions',
         ),
         MigrateSlot(
@@ -276870,9 +276825,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'action',
           dartName: 'action',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DefaultNetworkAclAction',
         ),
         MigrateSlot(
           tfName: 'cidr_block',
@@ -276938,9 +276893,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'action',
           dartName: 'action',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DefaultNetworkAclAction',
         ),
         MigrateSlot(
           tfName: 'cidr_block',
@@ -277449,22 +277404,48 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       ],
       shorthand: 'cidrIpv6',
     ),
-    'DirectoryServiceIpRoutesExclusiveIpRoute': MigrateHelper(
-      className: 'DirectoryServiceIpRoutesExclusiveIpRoute',
+    'DirectoryServiceIpRoutesExclusiveCidrIp': MigrateHelper(
+      className: 'DirectoryServiceIpRoutesExclusiveCidrIp',
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'cidr_ip',
           dartName: 'cidrIp',
           kind: MigrateSlotKind.scalar,
-          required: false,
+          required: true,
+          positional: true,
           dartType: 'String',
         ),
+      ],
+      shorthand: 'cidrIp',
+    ),
+    'DirectoryServiceIpRoutesExclusiveCidrIpv6': MigrateHelper(
+      className: 'DirectoryServiceIpRoutesExclusiveCidrIpv6',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'cidr_ipv6',
           dartName: 'cidrIpv6',
           kind: MigrateSlotKind.scalar,
-          required: false,
+          required: true,
+          positional: true,
           dartType: 'String',
+        ),
+      ],
+      shorthand: 'cidrIpv6',
+    ),
+    'DirectoryServiceIpRoutesExclusiveIpRoute': MigrateHelper(
+      className: 'DirectoryServiceIpRoutesExclusiveIpRoute',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: '',
+          dartName: 'cidr',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'cidr_ip': 'DirectoryServiceIpRoutesExclusiveCidrIp',
+            'cidr_ipv6': 'DirectoryServiceIpRoutesExclusiveCidrIpv6',
+          },
         ),
         MigrateSlot(
           tfName: 'description',
@@ -280505,6 +280486,34 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
+    'DxBgpPeerBgpAsnChoice': MigrateHelper(
+      className: 'DxBgpPeerBgpAsnChoice',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'bgp_asn',
+          dartName: 'bgpAsn',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'num',
+        ),
+      ],
+      shorthand: 'bgpAsn',
+    ),
+    'DxBgpPeerBgpAsnLong': MigrateHelper(
+      className: 'DxBgpPeerBgpAsnLong',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'bgp_asn_long',
+          dartName: 'bgpAsnLong',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'bgpAsnLong',
+    ),
     'DxHostedPrivateVirtualInterfaceAccepterDxGatewayId': MigrateHelper(
       className: 'DxHostedPrivateVirtualInterfaceAccepterDxGatewayId',
       slots: <MigrateSlot>[
@@ -280535,6 +280544,118 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       ],
       shorthand: 'vpnGatewayId',
     ),
+    'DxHostedPrivateVirtualInterfaceBgpAsnChoice': MigrateHelper(
+      className: 'DxHostedPrivateVirtualInterfaceBgpAsnChoice',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'bgp_asn',
+          dartName: 'bgpAsn',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'num',
+        ),
+      ],
+      shorthand: 'bgpAsn',
+    ),
+    'DxHostedPrivateVirtualInterfaceBgpAsnLong': MigrateHelper(
+      className: 'DxHostedPrivateVirtualInterfaceBgpAsnLong',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'bgp_asn_long',
+          dartName: 'bgpAsnLong',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'bgpAsnLong',
+    ),
+    'DxHostedPublicVirtualInterfaceBgpAsnChoice': MigrateHelper(
+      className: 'DxHostedPublicVirtualInterfaceBgpAsnChoice',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'bgp_asn',
+          dartName: 'bgpAsn',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'num',
+        ),
+      ],
+      shorthand: 'bgpAsn',
+    ),
+    'DxHostedPublicVirtualInterfaceBgpAsnLong': MigrateHelper(
+      className: 'DxHostedPublicVirtualInterfaceBgpAsnLong',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'bgp_asn_long',
+          dartName: 'bgpAsnLong',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'bgpAsnLong',
+    ),
+    'DxHostedTransitVirtualInterfaceBgpAsnChoice': MigrateHelper(
+      className: 'DxHostedTransitVirtualInterfaceBgpAsnChoice',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'bgp_asn',
+          dartName: 'bgpAsn',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'num',
+        ),
+      ],
+      shorthand: 'bgpAsn',
+    ),
+    'DxHostedTransitVirtualInterfaceBgpAsnLong': MigrateHelper(
+      className: 'DxHostedTransitVirtualInterfaceBgpAsnLong',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'bgp_asn_long',
+          dartName: 'bgpAsnLong',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'bgpAsnLong',
+    ),
+    'DxPrivateVirtualInterfaceBgpAsnChoice': MigrateHelper(
+      className: 'DxPrivateVirtualInterfaceBgpAsnChoice',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'bgp_asn',
+          dartName: 'bgpAsn',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'num',
+        ),
+      ],
+      shorthand: 'bgpAsn',
+    ),
+    'DxPrivateVirtualInterfaceBgpAsnLong': MigrateHelper(
+      className: 'DxPrivateVirtualInterfaceBgpAsnLong',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'bgp_asn_long',
+          dartName: 'bgpAsnLong',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'bgpAsnLong',
+    ),
     'DxPrivateVirtualInterfaceDxGatewayId': MigrateHelper(
       className: 'DxPrivateVirtualInterfaceDxGatewayId',
       slots: <MigrateSlot>[
@@ -280564,6 +280685,34 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
       shorthand: 'vpnGatewayId',
+    ),
+    'DxTransitVirtualInterfaceBgpAsnChoice': MigrateHelper(
+      className: 'DxTransitVirtualInterfaceBgpAsnChoice',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'bgp_asn',
+          dartName: 'bgpAsn',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'num',
+        ),
+      ],
+      shorthand: 'bgpAsn',
+    ),
+    'DxTransitVirtualInterfaceBgpAsnLong': MigrateHelper(
+      className: 'DxTransitVirtualInterfaceBgpAsnLong',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'bgp_asn_long',
+          dartName: 'bgpAsnLong',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'bgpAsnLong',
     ),
     'DynamodbGlobalSecondaryIndexKeySchema': MigrateHelper(
       className: 'DynamodbGlobalSecondaryIndexKeySchema',
@@ -281989,9 +282138,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'allocation_strategy',
           dartName: 'allocationStrategy',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'Ec2FleetOnDemandOptionsAllocationStrategy',
         ),
         MigrateSlot(
           tfName: 'max_total_price',
@@ -282093,9 +282242,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'allocation_strategy',
           dartName: 'allocationStrategy',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'Ec2FleetSpotOptionsAllocationStrategy',
         ),
         MigrateSlot(
           tfName: 'instance_interruption_behavior',
@@ -287922,9 +288071,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'warm_type',
           dartName: 'warmType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'ElasticsearchDomainWarmType',
         ),
         MigrateSlot(
           tfName: 'zone_awareness_enabled',
@@ -288881,9 +289030,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'instance_protocol',
           dartName: 'instanceProtocol',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ElbInstanceProtocol',
         ),
         MigrateSlot(
           tfName: 'lb_port',
@@ -288895,9 +289044,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'lb_protocol',
           dartName: 'lbProtocol',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ElbLbProtocol',
         ),
         MigrateSlot(
           tfName: 'ssl_certificate_id',
@@ -289143,9 +289292,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'EmrClusterType',
         ),
         MigrateSlot(
           tfName: 'volumes_per_instance',
@@ -289318,9 +289467,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'EmrClusterType',
         ),
         MigrateSlot(
           tfName: 'volumes_per_instance',
@@ -289595,9 +289744,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'EmrInstanceFleetType',
         ),
         MigrateSlot(
           tfName: 'volumes_per_instance',
@@ -289747,9 +289896,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'EmrInstanceGroupType',
         ),
         MigrateSlot(
           tfName: 'volumes_per_instance',
@@ -291347,9 +291496,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'key',
           dartName: 'key',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'FisExperimentTemplateKey',
         ),
         MigrateSlot(
           tfName: 'value',
@@ -291578,9 +291727,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'source',
           dartName: 'source',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'FisExperimentTemplateSource',
         ),
         MigrateSlot(
           tfName: 'value',
@@ -301992,162 +302141,290 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
-    'IotTopicRuleErrorAction': MigrateHelper(
-      className: 'IotTopicRuleErrorAction',
+    'IotTopicRuleErrorActionCloudwatchAlarm': MigrateHelper(
+      className: 'IotTopicRuleErrorActionCloudwatchAlarm',
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'cloudwatch_alarm',
           dartName: 'cloudwatchAlarm',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'IotTopicRuleCloudwatchAlarm',
         ),
+      ],
+      shorthand: 'cloudwatchAlarm',
+    ),
+    'IotTopicRuleErrorActionCloudwatchLogs': MigrateHelper(
+      className: 'IotTopicRuleErrorActionCloudwatchLogs',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'cloudwatch_logs',
           dartName: 'cloudwatchLogs',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'IotTopicRuleCloudwatchLogs',
         ),
+      ],
+      shorthand: 'cloudwatchLogs',
+    ),
+    'IotTopicRuleErrorActionCloudwatchMetric': MigrateHelper(
+      className: 'IotTopicRuleErrorActionCloudwatchMetric',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'cloudwatch_metric',
           dartName: 'cloudwatchMetric',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'IotTopicRuleCloudwatchMetric',
         ),
+      ],
+      shorthand: 'cloudwatchMetric',
+    ),
+    'IotTopicRuleErrorActionDynamodb': MigrateHelper(
+      className: 'IotTopicRuleErrorActionDynamodb',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'dynamodb',
           dartName: 'dynamodb',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'IotTopicRuleDynamodb',
         ),
+      ],
+      shorthand: 'dynamodb',
+    ),
+    'IotTopicRuleErrorActionDynamodbv2': MigrateHelper(
+      className: 'IotTopicRuleErrorActionDynamodbv2',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'dynamodbv2',
           dartName: 'dynamodbv2',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'IotTopicRuleDynamodbv2',
         ),
+      ],
+      shorthand: 'dynamodbv2',
+    ),
+    'IotTopicRuleErrorActionElasticsearch': MigrateHelper(
+      className: 'IotTopicRuleErrorActionElasticsearch',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'elasticsearch',
           dartName: 'elasticsearch',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'IotTopicRuleElasticsearch',
         ),
+      ],
+      shorthand: 'elasticsearch',
+    ),
+    'IotTopicRuleErrorActionFirehose': MigrateHelper(
+      className: 'IotTopicRuleErrorActionFirehose',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'firehose',
           dartName: 'firehose',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'IotTopicRuleFirehose',
         ),
+      ],
+      shorthand: 'firehose',
+    ),
+    'IotTopicRuleErrorActionHttp': MigrateHelper(
+      className: 'IotTopicRuleErrorActionHttp',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'http',
           dartName: 'http',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'IotTopicRuleHttp',
         ),
+      ],
+      shorthand: 'http',
+    ),
+    'IotTopicRuleErrorActionIotAnalytics': MigrateHelper(
+      className: 'IotTopicRuleErrorActionIotAnalytics',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'iot_analytics',
           dartName: 'iotAnalytics',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'IotTopicRuleIotAnalytics',
         ),
+      ],
+      shorthand: 'iotAnalytics',
+    ),
+    'IotTopicRuleErrorActionIotEvents': MigrateHelper(
+      className: 'IotTopicRuleErrorActionIotEvents',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'iot_events',
           dartName: 'iotEvents',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'IotTopicRuleIotEvents',
         ),
+      ],
+      shorthand: 'iotEvents',
+    ),
+    'IotTopicRuleErrorActionKafka': MigrateHelper(
+      className: 'IotTopicRuleErrorActionKafka',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'kafka',
           dartName: 'kafka',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'IotTopicRuleKafka',
         ),
+      ],
+      shorthand: 'kafka',
+    ),
+    'IotTopicRuleErrorActionKinesis': MigrateHelper(
+      className: 'IotTopicRuleErrorActionKinesis',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'kinesis',
           dartName: 'kinesis',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'IotTopicRuleKinesis',
         ),
+      ],
+      shorthand: 'kinesis',
+    ),
+    'IotTopicRuleErrorActionLambda': MigrateHelper(
+      className: 'IotTopicRuleErrorActionLambda',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'lambda',
           dartName: 'lambda',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'IotTopicRuleLambda',
         ),
+      ],
+      shorthand: 'lambda',
+    ),
+    'IotTopicRuleErrorActionRepublish': MigrateHelper(
+      className: 'IotTopicRuleErrorActionRepublish',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'republish',
           dartName: 'republish',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'IotTopicRuleRepublish',
         ),
+      ],
+      shorthand: 'republish',
+    ),
+    'IotTopicRuleErrorActionS3': MigrateHelper(
+      className: 'IotTopicRuleErrorActionS3',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 's3',
           dartName: 's3',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'IotTopicRuleS3',
         ),
+      ],
+      shorthand: 's3',
+    ),
+    'IotTopicRuleErrorActionSns': MigrateHelper(
+      className: 'IotTopicRuleErrorActionSns',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'sns',
           dartName: 'sns',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'IotTopicRuleSns',
         ),
+      ],
+      shorthand: 'sns',
+    ),
+    'IotTopicRuleErrorActionSqs': MigrateHelper(
+      className: 'IotTopicRuleErrorActionSqs',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'sqs',
           dartName: 'sqs',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'IotTopicRuleSqs',
         ),
+      ],
+      shorthand: 'sqs',
+    ),
+    'IotTopicRuleErrorActionStepFunctions': MigrateHelper(
+      className: 'IotTopicRuleErrorActionStepFunctions',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'step_functions',
           dartName: 'stepFunctions',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'IotTopicRuleStepFunctions',
         ),
+      ],
+      shorthand: 'stepFunctions',
+    ),
+    'IotTopicRuleErrorActionTimestream': MigrateHelper(
+      className: 'IotTopicRuleErrorActionTimestream',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'timestream',
           dartName: 'timestream',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'IotTopicRuleTimestream',
         ),
       ],
+      shorthand: 'timestream',
     ),
     'IotTopicRuleFirehose': MigrateHelper(
       className: 'IotTopicRuleFirehose',
@@ -302757,9 +303034,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'fallback_result',
           dartName: 'fallbackResult',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'IvschatRoomFallbackResult',
         ),
         MigrateSlot(
           tfName: 'uri',
@@ -313061,9 +313338,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'protocol',
           dartName: 'protocol',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'LbTargetGroupHealthCheckProtocol',
         ),
         MigrateSlot(
           tfName: 'timeout',
@@ -316805,9 +317082,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'behavior',
           dartName: 'behavior',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'LightsailDistributionBehavior',
         ),
         MigrateSlot(
           tfName: 'path',
@@ -316888,9 +317165,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'behavior',
           dartName: 'behavior',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'LightsailDistributionBehavior',
         ),
       ],
     ),
@@ -316907,9 +317184,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'option',
           dartName: 'option',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'LightsailDistributionForwardedCookiesOption',
         ),
       ],
     ),
@@ -316919,16 +317196,18 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'headers_allow_list',
           dartName: 'headersAllowList',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          wrapped: false,
+          dartType: 'LightsailDistributionHeadersAllowList',
         ),
         MigrateSlot(
           tfName: 'option',
           dartName: 'option',
           kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'LightsailDistributionOption',
+          dartType: 'LightsailDistributionForwardedHeadersOption',
         ),
       ],
     ),
@@ -316964,9 +317243,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'protocol_policy',
           dartName: 'protocolPolicy',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'LightsailDistributionProtocolPolicy',
         ),
         MigrateSlot(
           tfName: 'region_name',
@@ -316997,9 +317276,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'LightsailInstanceType',
         ),
       ],
     ),
@@ -317037,9 +317316,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'protocol',
           dartName: 'protocol',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'LightsailInstancePublicPortsProtocol',
         ),
         MigrateSlot(
           tfName: 'to_port',
@@ -330231,6 +330510,50 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       ],
       shorthand: 'or',
     ),
+    'NetworksecuritymanagerScopeFilterExclude': MigrateHelper(
+      className: 'NetworksecuritymanagerScopeFilterExclude',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'exclude',
+          dartName: 'exclude',
+          kind: MigrateSlotKind.helper,
+          required: true,
+          wrapped: false,
+          positional: true,
+          helper: 'NetworksecuritymanagerScopeResourceScopeExclude',
+        ),
+      ],
+      shorthand: 'exclude',
+    ),
+    'NetworksecuritymanagerScopeFilterInclude': MigrateHelper(
+      className: 'NetworksecuritymanagerScopeFilterInclude',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'include',
+          dartName: 'include',
+          kind: MigrateSlotKind.helper,
+          required: true,
+          wrapped: false,
+          positional: true,
+          helper: 'NetworksecuritymanagerScopeResourceScopeInclude',
+        ),
+      ],
+      shorthand: 'include',
+    ),
+    'NetworksecuritymanagerScopeFilterIncludeAll': MigrateHelper(
+      className: 'NetworksecuritymanagerScopeFilterIncludeAll',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'include_all',
+          dartName: 'includeAll',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'bool',
+        ),
+      ],
+      shorthand: 'includeAll',
+    ),
     'NetworksecuritymanagerScopeNotAlbConfig': MigrateHelper(
       className: 'NetworksecuritymanagerScopeNotAlbConfig',
       slots: <MigrateSlot>[
@@ -330294,18 +330617,15 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: '',
-          dartName: 'excludeOrIncludeOrIncludeAll',
+          dartName: 'filter',
           kind: MigrateSlotKind.sealed,
           required: true,
           wrapped: false,
           merged: true,
           variants: <String, String>{
-            'exclude':
-                'NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllExclude',
-            'include':
-                'NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllInclude',
-            'include_all':
-                'NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllChoice',
+            'exclude': 'NetworksecuritymanagerScopeFilterExclude',
+            'include': 'NetworksecuritymanagerScopeFilterInclude',
+            'include_all': 'NetworksecuritymanagerScopeFilterIncludeAll',
           },
         ),
         MigrateSlot(
@@ -330342,56 +330662,6 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
-    'NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllChoice':
-        MigrateHelper(
-          className:
-              'NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllChoice',
-          slots: <MigrateSlot>[
-            MigrateSlot(
-              tfName: 'include_all',
-              dartName: 'includeAll',
-              kind: MigrateSlotKind.scalar,
-              required: true,
-              positional: true,
-              dartType: 'bool',
-            ),
-          ],
-          shorthand: 'includeAll',
-        ),
-    'NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllExclude':
-        MigrateHelper(
-          className:
-              'NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllExclude',
-          slots: <MigrateSlot>[
-            MigrateSlot(
-              tfName: 'exclude',
-              dartName: 'exclude',
-              kind: MigrateSlotKind.helper,
-              required: true,
-              wrapped: false,
-              positional: true,
-              helper: 'NetworksecuritymanagerScopeResourceScopeExclude',
-            ),
-          ],
-          shorthand: 'exclude',
-        ),
-    'NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllInclude':
-        MigrateHelper(
-          className:
-              'NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllInclude',
-          slots: <MigrateSlot>[
-            MigrateSlot(
-              tfName: 'include',
-              dartName: 'include',
-              kind: MigrateSlotKind.helper,
-              required: true,
-              wrapped: false,
-              positional: true,
-              helper: 'NetworksecuritymanagerScopeResourceScopeInclude',
-            ),
-          ],
-          shorthand: 'include',
-        ),
     'NetworksecuritymanagerScopeResourceScopeInclude': MigrateHelper(
       className: 'NetworksecuritymanagerScopeResourceScopeInclude',
       slots: <MigrateSlot>[
@@ -380109,9 +380379,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'name',
           dartName: 'name',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'Resourceexplorer2ViewIncludedPropertyName',
         ),
       ],
     ),
@@ -381881,37 +382151,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
-    'RouteCarrierIpv6CarrierGatewayId': MigrateHelper(
-      className: 'RouteCarrierIpv6CarrierGatewayId',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'carrier_gateway_id',
-          dartName: 'carrierGatewayId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          positional: true,
-          dartType: 'AwsEc2CarrierGateway',
-          attribute: 'id',
-        ),
-      ],
-      shorthand: 'carrierGatewayId',
-    ),
-    'RouteCarrierIpv6DestinationIpv6CidrBlock': MigrateHelper(
-      className: 'RouteCarrierIpv6DestinationIpv6CidrBlock',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'destination_ipv6_cidr_block',
-          dartName: 'destinationIpv6CidrBlock',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          positional: true,
-          dartType: 'String',
-        ),
-      ],
-      shorthand: 'destinationIpv6CidrBlock',
-    ),
-    'RouteIpv4EgressDestinationCidrBlock': MigrateHelper(
-      className: 'RouteIpv4EgressDestinationCidrBlock',
+    'RouteDestinationCidrBlock': MigrateHelper(
+      className: 'RouteDestinationCidrBlock',
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'destination_cidr_block',
@@ -381924,23 +382165,22 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       ],
       shorthand: 'destinationCidrBlock',
     ),
-    'RouteIpv4EgressOnlyGatewayId': MigrateHelper(
-      className: 'RouteIpv4EgressOnlyGatewayId',
+    'RouteDestinationIpv6CidrBlock': MigrateHelper(
+      className: 'RouteDestinationIpv6CidrBlock',
       slots: <MigrateSlot>[
         MigrateSlot(
-          tfName: 'egress_only_gateway_id',
-          dartName: 'egressOnlyGatewayId',
-          kind: MigrateSlotKind.reference,
+          tfName: 'destination_ipv6_cidr_block',
+          dartName: 'destinationIpv6CidrBlock',
+          kind: MigrateSlotKind.scalar,
           required: true,
           positional: true,
-          dartType: 'AwsEgressOnlyInternetGateway',
-          attribute: 'id',
+          dartType: 'String',
         ),
       ],
-      shorthand: 'egressOnlyGatewayId',
+      shorthand: 'destinationIpv6CidrBlock',
     ),
-    'RoutePrefixListEndpointDestinationPrefixListId': MigrateHelper(
-      className: 'RoutePrefixListEndpointDestinationPrefixListId',
+    'RouteDestinationPrefixListId': MigrateHelper(
+      className: 'RouteDestinationPrefixListId',
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'destination_prefix_list_id',
@@ -381953,21 +382193,6 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
       shorthand: 'destinationPrefixListId',
-    ),
-    'RoutePrefixListEndpointVpcEndpointId': MigrateHelper(
-      className: 'RoutePrefixListEndpointVpcEndpointId',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'vpc_endpoint_id',
-          dartName: 'vpcEndpointId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          positional: true,
-          dartType: 'AwsVpcEndpoint',
-          attribute: 'id',
-        ),
-      ],
-      shorthand: 'vpcEndpointId',
     ),
     'RouteTableAssociationTargetGatewayId': MigrateHelper(
       className: 'RouteTableAssociationTargetGatewayId',
@@ -381998,6 +382223,167 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
       shorthand: 'subnetId',
+    ),
+    'RouteTargetCarrierGatewayId': MigrateHelper(
+      className: 'RouteTargetCarrierGatewayId',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'carrier_gateway_id',
+          dartName: 'carrierGatewayId',
+          kind: MigrateSlotKind.reference,
+          required: true,
+          positional: true,
+          dartType: 'AwsEc2CarrierGateway',
+          attribute: 'id',
+        ),
+      ],
+      shorthand: 'carrierGatewayId',
+    ),
+    'RouteTargetCoreNetworkArn': MigrateHelper(
+      className: 'RouteTargetCoreNetworkArn',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'core_network_arn',
+          dartName: 'coreNetworkArn',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'coreNetworkArn',
+    ),
+    'RouteTargetEgressOnlyGatewayId': MigrateHelper(
+      className: 'RouteTargetEgressOnlyGatewayId',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'egress_only_gateway_id',
+          dartName: 'egressOnlyGatewayId',
+          kind: MigrateSlotKind.reference,
+          required: true,
+          positional: true,
+          dartType: 'AwsEgressOnlyInternetGateway',
+          attribute: 'id',
+        ),
+      ],
+      shorthand: 'egressOnlyGatewayId',
+    ),
+    'RouteTargetGatewayId': MigrateHelper(
+      className: 'RouteTargetGatewayId',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'gateway_id',
+          dartName: 'gatewayId',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'gatewayId',
+    ),
+    'RouteTargetLocalGatewayId': MigrateHelper(
+      className: 'RouteTargetLocalGatewayId',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'local_gateway_id',
+          dartName: 'localGatewayId',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'localGatewayId',
+    ),
+    'RouteTargetNatGatewayId': MigrateHelper(
+      className: 'RouteTargetNatGatewayId',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'nat_gateway_id',
+          dartName: 'natGatewayId',
+          kind: MigrateSlotKind.reference,
+          required: true,
+          positional: true,
+          dartType: 'AwsNatGateway',
+          attribute: 'id',
+        ),
+      ],
+      shorthand: 'natGatewayId',
+    ),
+    'RouteTargetNetworkInterfaceId': MigrateHelper(
+      className: 'RouteTargetNetworkInterfaceId',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'network_interface_id',
+          dartName: 'networkInterfaceId',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'networkInterfaceId',
+    ),
+    'RouteTargetOdbNetworkArn': MigrateHelper(
+      className: 'RouteTargetOdbNetworkArn',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'odb_network_arn',
+          dartName: 'odbNetworkArn',
+          kind: MigrateSlotKind.reference,
+          required: true,
+          positional: true,
+          dartType: 'AwsOdbNetwork',
+          attribute: 'arn',
+        ),
+      ],
+      shorthand: 'odbNetworkArn',
+    ),
+    'RouteTargetTransitGatewayId': MigrateHelper(
+      className: 'RouteTargetTransitGatewayId',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'transit_gateway_id',
+          dartName: 'transitGatewayId',
+          kind: MigrateSlotKind.reference,
+          required: true,
+          positional: true,
+          dartType: 'AwsEc2TransitGateway',
+          attribute: 'id',
+        ),
+      ],
+      shorthand: 'transitGatewayId',
+    ),
+    'RouteTargetVpcEndpointId': MigrateHelper(
+      className: 'RouteTargetVpcEndpointId',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'vpc_endpoint_id',
+          dartName: 'vpcEndpointId',
+          kind: MigrateSlotKind.reference,
+          required: true,
+          positional: true,
+          dartType: 'AwsVpcEndpoint',
+          attribute: 'id',
+        ),
+      ],
+      shorthand: 'vpcEndpointId',
+    ),
+    'RouteTargetVpcPeeringConnectionId': MigrateHelper(
+      className: 'RouteTargetVpcPeeringConnectionId',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'vpc_peering_connection_id',
+          dartName: 'vpcPeeringConnectionId',
+          kind: MigrateSlotKind.reference,
+          required: true,
+          positional: true,
+          dartType: 'AwsVpcPeeringConnection',
+          attribute: 'id',
+        ),
+      ],
+      shorthand: 'vpcPeeringConnectionId',
     ),
     'RumAppMonitorConfiguration': MigrateHelper(
       className: 'RumAppMonitorConfiguration',
@@ -382173,10 +382559,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'acl',
           dartName: 'acl',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
           positional: true,
-          dartType: 'String',
+          dartType: 'S3BucketAcl',
         ),
       ],
       shorthand: 'acl',
@@ -382324,10 +382710,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'acl',
           dartName: 'acl',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
           positional: true,
-          dartType: 'String',
+          dartType: 'S3BucketAclAcl',
         ),
       ],
       shorthand: 'acl',
@@ -384468,9 +384854,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'status',
           dartName: 'status',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'S3BucketVersioningStatus',
         ),
       ],
     ),
@@ -410237,9 +410623,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'bgp_log_output_format',
           dartName: 'bgpLogOutputFormat',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'VpnConnectionBgpLogOutputFormat',
         ),
         MigrateSlot(
           tfName: 'log_enabled',
@@ -410259,9 +410645,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_output_format',
           dartName: 'logOutputFormat',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'VpnConnectionLogOutputFormat',
         ),
       ],
     ),
@@ -418359,6 +418745,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'gateway': 'gateway',
       },
     ),
+    'AlbTargetGroupHealthCheckProtocol': MigrateEnum(
+      name: 'AlbTargetGroupHealthCheckProtocol',
+      members: <String, String>{'HTTP': 'http', 'HTTPS': 'https', 'TCP': 'tcp'},
+    ),
     'AlbTargetGroupIpAddressType': MigrateEnum(
       name: 'AlbTargetGroupIpAddressType',
       members: <String, String>{'ipv4': 'ipv4', 'ipv6': 'ipv6'},
@@ -418617,12 +419007,65 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       name: 'ApiGatewayIntegrationConnectionType',
       members: <String, String>{'INTERNET': 'internet', 'VPC_LINK': 'vpcLink'},
     ),
+    'ApiGatewayIntegrationContentHandling': MigrateEnum(
+      name: 'ApiGatewayIntegrationContentHandling',
+      members: <String, String>{
+        'CONVERT_TO_BINARY': 'convertToBinary',
+        'CONVERT_TO_TEXT': 'convertToText',
+      },
+    ),
+    'ApiGatewayIntegrationHttpMethod': MigrateEnum(
+      name: 'ApiGatewayIntegrationHttpMethod',
+      members: <String, String>{
+        'ANY': 'any',
+        'DELETE': 'delete',
+        'GET': 'get',
+        'HEAD': 'head',
+        'OPTIONS': 'options',
+        'PATCH': 'patch',
+        'POST': 'post',
+        'PUT': 'put',
+      },
+    ),
+    'ApiGatewayIntegrationIntegrationHttpMethod': MigrateEnum(
+      name: 'ApiGatewayIntegrationIntegrationHttpMethod',
+      members: <String, String>{
+        'ANY': 'any',
+        'DELETE': 'delete',
+        'GET': 'get',
+        'HEAD': 'head',
+        'OPTIONS': 'options',
+        'PATCH': 'patch',
+        'POST': 'post',
+        'PUT': 'put',
+      },
+    ),
     'ApiGatewayIntegrationPassthroughBehavior': MigrateEnum(
       name: 'ApiGatewayIntegrationPassthroughBehavior',
       members: <String, String>{
         'WHEN_NO_MATCH': 'whenNoMatch',
         'WHEN_NO_TEMPLATES': 'whenNoTemplates',
         'NEVER': 'never',
+      },
+    ),
+    'ApiGatewayIntegrationResponseContentHandling': MigrateEnum(
+      name: 'ApiGatewayIntegrationResponseContentHandling',
+      members: <String, String>{
+        'CONVERT_TO_BINARY': 'convertToBinary',
+        'CONVERT_TO_TEXT': 'convertToText',
+      },
+    ),
+    'ApiGatewayIntegrationResponseHttpMethod': MigrateEnum(
+      name: 'ApiGatewayIntegrationResponseHttpMethod',
+      members: <String, String>{
+        'ANY': 'any',
+        'DELETE': 'delete',
+        'GET': 'get',
+        'HEAD': 'head',
+        'OPTIONS': 'options',
+        'PATCH': 'patch',
+        'POST': 'post',
+        'PUT': 'put',
       },
     ),
     'ApiGatewayIntegrationResponseTransferMode': MigrateEnum(
@@ -418637,6 +419080,32 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'MOCK': 'mock',
         'HTTP_PROXY': 'httpProxy',
         'AWS_PROXY': 'awsProxy',
+      },
+    ),
+    'ApiGatewayMethodHttpMethod': MigrateEnum(
+      name: 'ApiGatewayMethodHttpMethod',
+      members: <String, String>{
+        'ANY': 'any',
+        'DELETE': 'delete',
+        'GET': 'get',
+        'HEAD': 'head',
+        'OPTIONS': 'options',
+        'PATCH': 'patch',
+        'POST': 'post',
+        'PUT': 'put',
+      },
+    ),
+    'ApiGatewayMethodResponseHttpMethod': MigrateEnum(
+      name: 'ApiGatewayMethodResponseHttpMethod',
+      members: <String, String>{
+        'ANY': 'any',
+        'DELETE': 'delete',
+        'GET': 'get',
+        'HEAD': 'head',
+        'OPTIONS': 'options',
+        'PATCH': 'patch',
+        'POST': 'post',
+        'PUT': 'put',
       },
     ),
     'ApiGatewayMethodSettingsLoggingLevel': MigrateEnum(
@@ -418772,6 +419241,19 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       members: <String, String>{
         'CONVERT_TO_BINARY': 'convertToBinary',
         'CONVERT_TO_TEXT': 'convertToText',
+      },
+    ),
+    'Apigatewayv2IntegrationMethod': MigrateEnum(
+      name: 'Apigatewayv2IntegrationMethod',
+      members: <String, String>{
+        'ANY': 'any',
+        'DELETE': 'delete',
+        'GET': 'get',
+        'HEAD': 'head',
+        'OPTIONS': 'options',
+        'PATCH': 'patch',
+        'POST': 'post',
+        'PUT': 'put',
       },
     ),
     'Apigatewayv2IntegrationPassthroughBehavior': MigrateEnum(
@@ -422170,6 +422652,15 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'CAPABILITY_AUTO_EXPAND': 'capabilityAutoExpand',
       },
     ),
+    'CloudformationStackInstancesAccountFilterType': MigrateEnum(
+      name: 'CloudformationStackInstancesAccountFilterType',
+      members: <String, String>{
+        'NONE': 'none',
+        'INTERSECTION': 'intersection',
+        'DIFFERENCE': 'difference',
+        'UNION': 'union',
+      },
+    ),
     'CloudformationStackInstancesCallAs': MigrateEnum(
       name: 'CloudformationStackInstancesCallAs',
       members: <String, String>{
@@ -422212,6 +422703,15 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'CAPABILITY_IAM': 'capabilityIam',
         'CAPABILITY_NAMED_IAM': 'capabilityNamedIam',
         'CAPABILITY_AUTO_EXPAND': 'capabilityAutoExpand',
+      },
+    ),
+    'CloudformationStackSetInstanceAccountFilterType': MigrateEnum(
+      name: 'CloudformationStackSetInstanceAccountFilterType',
+      members: <String, String>{
+        'NONE': 'none',
+        'INTERSECTION': 'intersection',
+        'DIFFERENCE': 'difference',
+        'UNION': 'union',
       },
     ),
     'CloudformationStackSetInstanceCallAs': MigrateEnum(
@@ -426442,6 +426942,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       name: 'DbProxyTargetConnectionNetworkType',
       members: <String, String>{'IPV4': 'ipv4', 'IPV6': 'ipv6'},
     ),
+    'DefaultNetworkAclAction': MigrateEnum(
+      name: 'DefaultNetworkAclAction',
+      members: <String, String>{'allow': 'allow', 'deny': 'deny'},
+    ),
     'DefaultSubnetPrivateDnsHostnameTypeOnLaunch': MigrateEnum(
       name: 'DefaultSubnetPrivateDnsHostnameTypeOnLaunch',
       members: <String, String>{
@@ -427093,12 +427597,48 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       name: 'DxBgpPeerAddressFamily',
       members: <String, String>{'ipv4': 'ipv4', 'ipv6': 'ipv6'},
     ),
+    'DxConnectionBandwidth': MigrateEnum(
+      name: 'DxConnectionBandwidth',
+      members: <String, String>{
+        '1Gbps': 'v1gbps',
+        '2Gbps': 'v2gbps',
+        '5Gbps': 'v5gbps',
+        '10Gbps': 'v10gbps',
+        '25Gbps': 'v25gbps',
+        '100Gbps': 'v100gbps',
+        '400Gbps': 'v400gbps',
+        '50Mbps': 'v50mbps',
+        '100Mbps': 'v100mbps',
+        '200Mbps': 'v200mbps',
+        '300Mbps': 'v300mbps',
+        '400Mbps': 'v400mbps',
+        '500Mbps': 'v500mbps',
+      },
+    ),
     'DxConnectionEncryptionMode': MigrateEnum(
       name: 'DxConnectionEncryptionMode',
       members: <String, String>{
         'no_encrypt': 'noEncrypt',
         'should_encrypt': 'shouldEncrypt',
         'must_encrypt': 'mustEncrypt',
+      },
+    ),
+    'DxHostedConnectionBandwidth': MigrateEnum(
+      name: 'DxHostedConnectionBandwidth',
+      members: <String, String>{
+        '1Gbps': 'v1gbps',
+        '2Gbps': 'v2gbps',
+        '5Gbps': 'v5gbps',
+        '10Gbps': 'v10gbps',
+        '25Gbps': 'v25gbps',
+        '100Gbps': 'v100gbps',
+        '400Gbps': 'v400gbps',
+        '50Mbps': 'v50mbps',
+        '100Mbps': 'v100mbps',
+        '200Mbps': 'v200mbps',
+        '300Mbps': 'v300mbps',
+        '400Mbps': 'v400mbps',
+        '500Mbps': 'v500mbps',
       },
     ),
     'DxHostedPrivateVirtualInterfaceAddressFamily': MigrateEnum(
@@ -427112,6 +427652,24 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'DxHostedTransitVirtualInterfaceAddressFamily': MigrateEnum(
       name: 'DxHostedTransitVirtualInterfaceAddressFamily',
       members: <String, String>{'ipv4': 'ipv4', 'ipv6': 'ipv6'},
+    ),
+    'DxLagConnectionsBandwidth': MigrateEnum(
+      name: 'DxLagConnectionsBandwidth',
+      members: <String, String>{
+        '1Gbps': 'v1gbps',
+        '2Gbps': 'v2gbps',
+        '5Gbps': 'v5gbps',
+        '10Gbps': 'v10gbps',
+        '25Gbps': 'v25gbps',
+        '100Gbps': 'v100gbps',
+        '400Gbps': 'v400gbps',
+        '50Mbps': 'v50mbps',
+        '100Mbps': 'v100mbps',
+        '200Mbps': 'v200mbps',
+        '300Mbps': 'v300mbps',
+        '400Mbps': 'v400mbps',
+        '500Mbps': 'v500mbps',
+      },
     ),
     'DxPrivateVirtualInterfaceAddressFamily': MigrateEnum(
       name: 'DxPrivateVirtualInterfaceAddressFamily',
@@ -427250,9 +427808,21 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'unblocked': 'unblocked',
       },
     ),
+    'EbsSnapshotCopyStorageTier': MigrateEnum(
+      name: 'EbsSnapshotCopyStorageTier',
+      members: <String, String>{'archive': 'archive', 'standard': 'standard'},
+    ),
     'EbsSnapshotImportFormat': MigrateEnum(
       name: 'EbsSnapshotImportFormat',
       members: <String, String>{'VMDK': 'vmdk', 'RAW': 'raw', 'VHD': 'vhd'},
+    ),
+    'EbsSnapshotImportStorageTier': MigrateEnum(
+      name: 'EbsSnapshotImportStorageTier',
+      members: <String, String>{'archive': 'archive', 'standard': 'standard'},
+    ),
+    'EbsSnapshotStorageTier': MigrateEnum(
+      name: 'EbsSnapshotStorageTier',
+      members: <String, String>{'archive': 'archive', 'standard': 'standard'},
     ),
     'EbsVolumeCopyVolumeType': MigrateEnum(
       name: 'EbsVolumeCopyVolumeType',
@@ -427503,11 +428073,28 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       name: 'Ec2FleetLocalStorageTypes',
       members: <String, String>{'hdd': 'hdd', 'ssd': 'ssd'},
     ),
+    'Ec2FleetOnDemandOptionsAllocationStrategy': MigrateEnum(
+      name: 'Ec2FleetOnDemandOptionsAllocationStrategy',
+      members: <String, String>{
+        'prioritized': 'prioritized',
+        'lowestPrice': 'lowestPrice',
+      },
+    ),
     'Ec2FleetReplacementStrategy': MigrateEnum(
       name: 'Ec2FleetReplacementStrategy',
       members: <String, String>{
         'launch': 'launch',
         'launch-before-terminate': 'launchBeforeTerminate',
+      },
+    ),
+    'Ec2FleetSpotOptionsAllocationStrategy': MigrateEnum(
+      name: 'Ec2FleetSpotOptionsAllocationStrategy',
+      members: <String, String>{
+        'diversified': 'diversified',
+        'capacity-optimized': 'capacityOptimized',
+        'capacity-optimized-prioritized': 'capacityOptimizedPrioritized',
+        'price-capacity-optimized': 'priceCapacityOptimized',
+        'lowestPrice': 'lowestPrice',
       },
     ),
     'Ec2FleetTargetCapacityUnitType': MigrateEnum(
@@ -427814,6 +428401,23 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'IMMUTABLE': 'immutable',
         'IMMUTABLE_WITH_EXCLUSION': 'immutableWithExclusion',
         'MUTABLE_WITH_EXCLUSION': 'mutableWithExclusion',
+      },
+    ),
+    'EcsAccountSettingDefaultName': MigrateEnum(
+      name: 'EcsAccountSettingDefaultName',
+      members: <String, String>{
+        'serviceLongArnFormat': 'serviceLongArnFormat',
+        'taskLongArnFormat': 'taskLongArnFormat',
+        'containerInstanceLongArnFormat': 'containerInstanceLongArnFormat',
+        'awsvpcTrunking': 'awsvpcTrunking',
+        'containerInsights': 'containerInsights',
+        'fargateFIPSMode': 'fargateFipsmode',
+        'tagResourceAuthorization': 'tagResourceAuthorization',
+        'fargateTaskRetirementWaitPeriod': 'fargateTaskRetirementWaitPeriod',
+        'guardDutyActivate': 'guardDutyActivate',
+        'defaultLogDriverMode': 'defaultLogDriverMode',
+        'fargateEventWindows': 'fargateEventWindows',
+        'dualStackIPv6': 'dualStackIpv6',
       },
     ),
     'EcsCapacityProviderAcceleratorManufacturers': MigrateEnum(
@@ -428647,6 +429251,14 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'gp3': 'gp3',
       },
     ),
+    'ElasticsearchDomainWarmType': MigrateEnum(
+      name: 'ElasticsearchDomainWarmType',
+      members: <String, String>{
+        'ultrawarm1.medium.elasticsearch': 'ultrawarm1MediumElasticsearch',
+        'ultrawarm1.large.elasticsearch': 'ultrawarm1LargeElasticsearch',
+        'ultrawarm1.xlarge.elasticsearch': 'ultrawarm1XlargeElasticsearch',
+      },
+    ),
     'ElastictranscoderPipelineAccess': MigrateEnum(
       name: 'ElastictranscoderPipelineAccess',
       members: <String, String>{
@@ -428878,6 +429490,24 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'strictest': 'strictest',
       },
     ),
+    'ElbInstanceProtocol': MigrateEnum(
+      name: 'ElbInstanceProtocol',
+      members: <String, String>{
+        'HTTP': 'http',
+        'HTTPS': 'https',
+        'SSL': 'ssl',
+        'TCP': 'tcp',
+      },
+    ),
+    'ElbLbProtocol': MigrateEnum(
+      name: 'ElbLbProtocol',
+      members: <String, String>{
+        'HTTP': 'http',
+        'HTTPS': 'https',
+        'SSL': 'ssl',
+        'TCP': 'tcp',
+      },
+    ),
     'EmrClusterListStepsStates': MigrateEnum(
       name: 'EmrClusterListStepsStates',
       members: <String, String>{
@@ -428921,6 +429551,18 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'TERMINATE_CLUSTER': 'terminateCluster',
       },
     ),
+    'EmrClusterType': MigrateEnum(
+      name: 'EmrClusterType',
+      members: <String, String>{
+        'gp3': 'gp3',
+        'gp2': 'gp2',
+        'io1': 'io1',
+        'io2': 'io2',
+        'standard': 'standard',
+        'st1': 'st1',
+        'sc1': 'sc1',
+      },
+    ),
     'EmrInstanceFleetOnDemandSpecificationAllocationStrategy': MigrateEnum(
       name: 'EmrInstanceFleetOnDemandSpecificationAllocationStrategy',
       members: <String, String>{
@@ -428943,6 +429585,30 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       members: <String, String>{
         'SWITCH_TO_ON_DEMAND': 'switchToOnDemand',
         'TERMINATE_CLUSTER': 'terminateCluster',
+      },
+    ),
+    'EmrInstanceFleetType': MigrateEnum(
+      name: 'EmrInstanceFleetType',
+      members: <String, String>{
+        'gp3': 'gp3',
+        'gp2': 'gp2',
+        'io1': 'io1',
+        'io2': 'io2',
+        'standard': 'standard',
+        'st1': 'st1',
+        'sc1': 'sc1',
+      },
+    ),
+    'EmrInstanceGroupType': MigrateEnum(
+      name: 'EmrInstanceGroupType',
+      members: <String, String>{
+        'gp3': 'gp3',
+        'gp2': 'gp2',
+        'io1': 'io1',
+        'io2': 'io2',
+        'standard': 'standard',
+        'st1': 'st1',
+        'sc1': 'sc1',
       },
     ),
     'EmrManagedScalingPolicyScalingStrategy': MigrateEnum(
@@ -429049,6 +429715,39 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'FisExperimentTemplateEmptyTargetResolutionMode': MigrateEnum(
       name: 'FisExperimentTemplateEmptyTargetResolutionMode',
       members: <String, String>{'fail': 'fail', 'skip': 'skip'},
+    ),
+    'FisExperimentTemplateKey': MigrateEnum(
+      name: 'FisExperimentTemplateKey',
+      members: <String, String>{
+        'AutoScalingGroups': 'autoScalingGroups',
+        'Buckets': 'buckets',
+        'Cluster': 'cluster',
+        'Clusters': 'clusters',
+        'DBInstances': 'dbinstances',
+        'Functions': 'functions',
+        'Instances': 'instances',
+        'KinesisStreams': 'kinesisStreams',
+        'ManagedResources': 'managedResources',
+        'MultiRegionClusters': 'multiRegionClusters',
+        'Nodegroups': 'nodegroups',
+        'Pods': 'pods',
+        'ReplicationGroups': 'replicationGroups',
+        'Roles': 'roles',
+        'SpotInstances': 'spotInstances',
+        'Subnets': 'subnets',
+        'Tables': 'tables',
+        'Tasks': 'tasks',
+        'TransitGateways': 'transitGateways',
+        'Volumes': 'volumes',
+        'VPCEndpoints': 'vpcendpoints',
+      },
+    ),
+    'FisExperimentTemplateSource': MigrateEnum(
+      name: 'FisExperimentTemplateSource',
+      members: <String, String>{
+        'aws:cloudwatch:alarm': 'awsCloudwatchAlarm',
+        'none': 'none',
+      },
     ),
     'FisSafetyLeverStateStatus': MigrateEnum(
       name: 'FisSafetyLeverStateStatus',
@@ -430242,6 +430941,104 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'None': 'none',
       },
     ),
+    'GlueConnectionType': MigrateEnum(
+      name: 'GlueConnectionType',
+      members: <String, String>{
+        'JDBC': 'jdbc',
+        'SFTP': 'sftp',
+        'MONGODB': 'mongodb',
+        'KAFKA': 'kafka',
+        'NETWORK': 'network',
+        'MARKETPLACE': 'marketplace',
+        'CUSTOM': 'custom',
+        'SALESFORCE': 'salesforce',
+        'VIEW_VALIDATION_REDSHIFT': 'viewValidationRedshift',
+        'VIEW_VALIDATION_ATHENA': 'viewValidationAthena',
+        'GOOGLEADS': 'googleads',
+        'GOOGLESHEETS': 'googlesheets',
+        'GOOGLEANALYTICS4': 'googleanalytics4',
+        'SERVICENOW': 'servicenow',
+        'MARKETO': 'marketo',
+        'SAPODATA': 'sapodata',
+        'ZENDESK': 'zendesk',
+        'JIRACLOUD': 'jiracloud',
+        'NETSUITEERP': 'netsuiteerp',
+        'HUBSPOT': 'hubspot',
+        'FACEBOOKADS': 'facebookads',
+        'INSTAGRAMADS': 'instagramads',
+        'ZOHOCRM': 'zohocrm',
+        'SALESFORCEPARDOT': 'salesforcepardot',
+        'SALESFORCEMARKETINGCLOUD': 'salesforcemarketingcloud',
+        'ADOBEANALYTICS': 'adobeanalytics',
+        'SLACK': 'slack',
+        'LINKEDIN': 'linkedin',
+        'MIXPANEL': 'mixpanel',
+        'ASANA': 'asana',
+        'STRIPE': 'stripe',
+        'SMARTSHEET': 'smartsheet',
+        'DATADOG': 'datadog',
+        'WOOCOMMERCE': 'woocommerce',
+        'INTERCOM': 'intercom',
+        'SNAPCHATADS': 'snapchatads',
+        'PAYPAL': 'paypal',
+        'QUICKBOOKS': 'quickbooks',
+        'FACEBOOKPAGEINSIGHTS': 'facebookpageinsights',
+        'FRESHDESK': 'freshdesk',
+        'TWILIO': 'twilio',
+        'DOCUSIGNMONITOR': 'docusignmonitor',
+        'FRESHSALES': 'freshsales',
+        'ZOOM': 'zoom',
+        'GOOGLESEARCHCONSOLE': 'googlesearchconsole',
+        'SALESFORCECOMMERCECLOUD': 'salesforcecommercecloud',
+        'SAPCONCUR': 'sapconcur',
+        'DYNATRACE': 'dynatrace',
+        'MICROSOFTDYNAMIC365FINANCEANDOPS': 'microsoftdynamic365financeandops',
+        'MICROSOFTTEAMS': 'microsoftteams',
+        'BLACKBAUDRAISEREDGENXT': 'blackbaudraiseredgenxt',
+        'MAILCHIMP': 'mailchimp',
+        'GITLAB': 'gitlab',
+        'PENDO': 'pendo',
+        'PRODUCTBOARD': 'productboard',
+        'CIRCLECI': 'circleci',
+        'PIPEDIVE': 'pipedive',
+        'SENDGRID': 'sendgrid',
+        'AZURECOSMOS': 'azurecosmos',
+        'AZURESQL': 'azuresql',
+        'BIGQUERY': 'bigquery',
+        'BLACKBAUD': 'blackbaud',
+        'CLOUDERAHIVE': 'clouderahive',
+        'CLOUDERAIMPALA': 'clouderaimpala',
+        'CLOUDWATCH': 'cloudwatch',
+        'CLOUDWATCHMETRICS': 'cloudwatchmetrics',
+        'CMDB': 'cmdb',
+        'DATALAKEGEN2': 'datalakegen2',
+        'DB2': 'db2',
+        'DB2AS400': 'db2as400',
+        'DOCUMENTDB': 'documentdb',
+        'DOMO': 'domo',
+        'DYNAMODB': 'dynamodb',
+        'GOOGLECLOUDSTORAGE': 'googlecloudstorage',
+        'HBASE': 'hbase',
+        'KUSTOMER': 'kustomer',
+        'MICROSOFTDYNAMICS365CRM': 'microsoftdynamics365crm',
+        'MONDAY': 'monday',
+        'MYSQL': 'mysql',
+        'OKTA': 'okta',
+        'OPENSEARCH': 'opensearch',
+        'ORACLE': 'oracle',
+        'PIPEDRIVE': 'pipedrive',
+        'POSTGRESQL': 'postgresql',
+        'SAPHANA': 'saphana',
+        'SQLSERVER': 'sqlserver',
+        'SYNAPSE': 'synapse',
+        'TERADATA': 'teradata',
+        'TERADATANOS': 'teradatanos',
+        'TIMESTREAM': 'timestream',
+        'TPCDS': 'tpcds',
+        'VERTICA': 'vertica',
+        'SNOWFLAKE': 'snowflake',
+      },
+    ),
     'GlueCrawlerDeleteBehavior': MigrateEnum(
       name: 'GlueCrawlerDeleteBehavior',
       members: <String, String>{
@@ -430334,6 +431131,24 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'GlueJobRuntime': MigrateEnum(
       name: 'GlueJobRuntime',
       members: <String, String>{'Ray2.4': 'ray2p4'},
+    ),
+    'GlueJobWorkerType': MigrateEnum(
+      name: 'GlueJobWorkerType',
+      members: <String, String>{
+        'Standard': 'standard',
+        'G.1X': 'g1x',
+        'G.2X': 'g2x',
+        'G.4X': 'g4x',
+        'G.8X': 'g8x',
+        'G.025X': 'g025x',
+        'Z.2X': 'z2x',
+        'G.12X': 'g12x',
+        'G.16X': 'g16x',
+        'R.1X': 'r1x',
+        'R.2X': 'r2x',
+        'R.4X': 'r4x',
+        'R.8X': 'r8x',
+      },
     ),
     'GlueMlTransformType': MigrateEnum(
       name: 'GlueMlTransformType',
@@ -431116,6 +431931,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'IvsRecordingConfigurationRecordingMode': MigrateEnum(
       name: 'IvsRecordingConfigurationRecordingMode',
       members: <String, String>{'DISABLED': 'disabled', 'INTERVAL': 'interval'},
+    ),
+    'IvschatRoomFallbackResult': MigrateEnum(
+      name: 'IvschatRoomFallbackResult',
+      members: <String, String>{'ALLOW': 'allow', 'DENY': 'deny'},
     ),
     'KendraDataSourceType': MigrateEnum(
       name: 'KendraDataSourceType',
@@ -432533,6 +433352,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'gateway': 'gateway',
       },
     ),
+    'LbTargetGroupHealthCheckProtocol': MigrateEnum(
+      name: 'LbTargetGroupHealthCheckProtocol',
+      members: <String, String>{'HTTP': 'http', 'HTTPS': 'https', 'TCP': 'tcp'},
+    ),
     'LbTargetGroupIpAddressType': MigrateEnum(
       name: 'LbTargetGroupIpAddressType',
       members: <String, String>{'ipv4': 'ipv4', 'ipv6': 'ipv6'},
@@ -432708,12 +433531,70 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'Socket': 'socket',
       },
     ),
-    'LightsailDistributionOption': MigrateEnum(
-      name: 'LightsailDistributionOption',
+    'LightsailContainerServicePower': MigrateEnum(
+      name: 'LightsailContainerServicePower',
+      members: <String, String>{
+        'nano': 'nano',
+        'micro': 'micro',
+        'small': 'small',
+        'medium': 'medium',
+        'large': 'large',
+        'xlarge': 'xlarge',
+      },
+    ),
+    'LightsailDistributionBehavior': MigrateEnum(
+      name: 'LightsailDistributionBehavior',
+      members: <String, String>{'dont-cache': 'dontCache', 'cache': 'cache'},
+    ),
+    'LightsailDistributionForwardedCookiesOption': MigrateEnum(
+      name: 'LightsailDistributionForwardedCookiesOption',
+      members: <String, String>{
+        'none': 'none',
+        'allow-list': 'allowList',
+        'all': 'all',
+      },
+    ),
+    'LightsailDistributionForwardedHeadersOption': MigrateEnum(
+      name: 'LightsailDistributionForwardedHeadersOption',
       members: <String, String>{
         'default': 'defaultCase',
         'allow-list': 'allowList',
         'all': 'all',
+      },
+    ),
+    'LightsailDistributionHeadersAllowList': MigrateEnum(
+      name: 'LightsailDistributionHeadersAllowList',
+      members: <String, String>{
+        'Accept': 'accept',
+        'Accept-Charset': 'acceptCharset',
+        'Accept-Datetime': 'acceptDatetime',
+        'Accept-Encoding': 'acceptEncoding',
+        'Accept-Language': 'acceptLanguage',
+        'Authorization': 'authorization',
+        'CloudFront-Forwarded-Proto': 'cloudFrontForwardedProto',
+        'CloudFront-Is-Desktop-Viewer': 'cloudFrontIsDesktopViewer',
+        'CloudFront-Is-Mobile-Viewer': 'cloudFrontIsMobileViewer',
+        'CloudFront-Is-SmartTV-Viewer': 'cloudFrontIsSmartTvViewer',
+        'CloudFront-Is-Tablet-Viewer': 'cloudFrontIsTabletViewer',
+        'CloudFront-Viewer-Country': 'cloudFrontViewerCountry',
+        'Host': 'host',
+        'Origin': 'origin',
+        'Referer': 'referer',
+      },
+    ),
+    'LightsailDistributionIpAddressType': MigrateEnum(
+      name: 'LightsailDistributionIpAddressType',
+      members: <String, String>{
+        'dualstack': 'dualstack',
+        'ipv4': 'ipv4',
+        'ipv6': 'ipv6',
+      },
+    ),
+    'LightsailDistributionProtocolPolicy': MigrateEnum(
+      name: 'LightsailDistributionProtocolPolicy',
+      members: <String, String>{
+        'http-only': 'httpOnly',
+        'https-only': 'httpsOnly',
       },
     ),
     'LightsailDomainEntryType': MigrateEnum(
@@ -432729,9 +433610,26 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'TXT': 'txt',
       },
     ),
+    'LightsailInstancePublicPortsProtocol': MigrateEnum(
+      name: 'LightsailInstancePublicPortsProtocol',
+      members: <String, String>{
+        'tcp': 'tcp',
+        'all': 'all',
+        'udp': 'udp',
+        'icmp': 'icmp',
+        'icmpv6': 'icmpv6',
+      },
+    ),
     'LightsailInstanceStatus': MigrateEnum(
       name: 'LightsailInstanceStatus',
       members: <String, String>{'Enabled': 'enabled', 'Disabled': 'disabled'},
+    ),
+    'LightsailInstanceType': MigrateEnum(
+      name: 'LightsailInstanceType',
+      members: <String, String>{
+        'AutoSnapshot': 'autoSnapshot',
+        'StopInstanceOnIdle': 'stopInstanceOnIdle',
+      },
     ),
     'LightsailLbIpAddressType': MigrateEnum(
       name: 'LightsailLbIpAddressType',
@@ -434757,6 +435655,27 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'PROMOTIONAL': 'promotional',
       },
     ),
+    'Pinpointsmsvoicev2ProtectConfigurationMmsDefaultStatus': MigrateEnum(
+      name: 'Pinpointsmsvoicev2ProtectConfigurationMmsDefaultStatus',
+      members: <String, String>{'ALLOW': 'allow', 'BLOCK': 'block'},
+    ),
+    'Pinpointsmsvoicev2ProtectConfigurationRcsDefaultStatus': MigrateEnum(
+      name: 'Pinpointsmsvoicev2ProtectConfigurationRcsDefaultStatus',
+      members: <String, String>{'ALLOW': 'allow', 'BLOCK': 'block'},
+    ),
+    'Pinpointsmsvoicev2ProtectConfigurationSmsDefaultStatus': MigrateEnum(
+      name: 'Pinpointsmsvoicev2ProtectConfigurationSmsDefaultStatus',
+      members: <String, String>{
+        'ALLOW': 'allow',
+        'BLOCK': 'block',
+        'MONITOR': 'monitor',
+        'FILTER': 'filter',
+      },
+    ),
+    'Pinpointsmsvoicev2ProtectConfigurationVoiceDefaultStatus': MigrateEnum(
+      name: 'Pinpointsmsvoicev2ProtectConfigurationVoiceDefaultStatus',
+      members: <String, String>{'ALLOW': 'allow', 'BLOCK': 'block'},
+    ),
     'Pinpointsmsvoicev2SenderIdMessageTypes': MigrateEnum(
       name: 'Pinpointsmsvoicev2SenderIdMessageTypes',
       members: <String, String>{
@@ -435383,6 +436302,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'Resourceexplorer2IndexType': MigrateEnum(
       name: 'Resourceexplorer2IndexType',
       members: <String, String>{'LOCAL': 'local', 'AGGREGATOR': 'aggregator'},
+    ),
+    'Resourceexplorer2ViewIncludedPropertyName': MigrateEnum(
+      name: 'Resourceexplorer2ViewIncludedPropertyName',
+      members: <String, String>{'tags': 'tags'},
     ),
     'ResourcegroupsGroupType': MigrateEnum(
       name: 'ResourcegroupsGroupType',
@@ -436420,6 +437343,28 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       name: 'S3BucketAccelerationStatus',
       members: <String, String>{'Enabled': 'enabled', 'Suspended': 'suspended'},
     ),
+    'S3BucketAcl': MigrateEnum(
+      name: 'S3BucketAcl',
+      members: <String, String>{
+        'private': 'private',
+        'public-read': 'publicRead',
+        'public-read-write': 'publicReadWrite',
+        'authenticated-read': 'authenticatedRead',
+        'aws-exec-read': 'awsExecRead',
+        'log-delivery-write': 'logDeliveryWrite',
+      },
+    ),
+    'S3BucketAclAcl': MigrateEnum(
+      name: 'S3BucketAclAcl',
+      members: <String, String>{
+        'private': 'private',
+        'public-read': 'publicRead',
+        'public-read-write': 'publicReadWrite',
+        'authenticated-read': 'authenticatedRead',
+        'aws-exec-read': 'awsExecRead',
+        'log-delivery-write': 'logDeliveryWrite',
+      },
+    ),
     'S3BucketAclPermission': MigrateEnum(
       name: 'S3BucketAclPermission',
       members: <String, String>{
@@ -436756,6 +437701,14 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'S3BucketVersioningMfaDelete': MigrateEnum(
       name: 'S3BucketVersioningMfaDelete',
       members: <String, String>{'Enabled': 'enabled', 'Disabled': 'disabled'},
+    ),
+    'S3BucketVersioningStatus': MigrateEnum(
+      name: 'S3BucketVersioningStatus',
+      members: <String, String>{
+        'Enabled': 'enabled',
+        'Suspended': 'suspended',
+        'Disabled': 'disabled',
+      },
     ),
     'S3BucketWebsiteConfigurationProtocol': MigrateEnum(
       name: 'S3BucketWebsiteConfigurationProtocol',
@@ -443100,6 +444053,250 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       name: 'TranscribeMedicalVocabularyLanguageCode',
       members: <String, String>{'en-US': 'enUs'},
     ),
+    'TranscribeVocabularyFilterLanguageCode': MigrateEnum(
+      name: 'TranscribeVocabularyFilterLanguageCode',
+      members: <String, String>{
+        'af-ZA': 'afZa',
+        'ar-AE': 'arAe',
+        'ar-SA': 'arSa',
+        'am-ET': 'amEt',
+        'cy-GB': 'cyGb',
+        'da-DK': 'daDk',
+        'de-CH': 'deCh',
+        'de-DE': 'deDe',
+        'en-AB': 'enAb',
+        'en-AU': 'enAu',
+        'en-GB': 'enGb',
+        'en-IE': 'enIe',
+        'en-IN': 'enIn',
+        'en-US': 'enUs',
+        'en-WL': 'enWl',
+        'es-ES': 'esEs',
+        'es-MX': 'esMx',
+        'es-US': 'esUs',
+        'fa-AF': 'faAf',
+        'fa-IR': 'faIr',
+        'fr-CA': 'frCa',
+        'fr-FR': 'frFr',
+        'ga-IE': 'gaIe',
+        'gd-GB': 'gdGb',
+        'he-IL': 'heIl',
+        'hi-IN': 'hiIn',
+        'ht-HT': 'htHt',
+        'id-ID': 'idId',
+        'it-IT': 'itIt',
+        'ja-JP': 'jaJp',
+        'jv-ID': 'jvId',
+        'km-KH': 'kmKh',
+        'ko-KR': 'koKr',
+        'my-MM': 'myMm',
+        'ms-MY': 'msMy',
+        'nl-NL': 'nlNl',
+        'pt-BR': 'ptBr',
+        'pt-PT': 'ptPt',
+        'ru-RU': 'ruRu',
+        'ta-IN': 'taIn',
+        'te-IN': 'teIn',
+        'tr-TR': 'trTr',
+        'zh-CN': 'zhCn',
+        'zh-TW': 'zhTw',
+        'th-TH': 'thTh',
+        'en-ZA': 'enZa',
+        'en-NZ': 'enNz',
+        'vi-VN': 'viVn',
+        'sv-SE': 'svSe',
+        'ab-GE': 'abGe',
+        'ast-ES': 'astEs',
+        'az-AZ': 'azAz',
+        'ba-RU': 'baRu',
+        'be-BY': 'beBy',
+        'bg-BG': 'bgBg',
+        'bn-IN': 'bnIn',
+        'bs-BA': 'bsBa',
+        'ca-ES': 'caEs',
+        'ckb-IQ': 'ckbIq',
+        'ckb-IR': 'ckbIr',
+        'cs-CZ': 'csCz',
+        'cy-WL': 'cyWl',
+        'el-GR': 'elGr',
+        'et-EE': 'etEe',
+        'et-ET': 'etEt',
+        'eu-ES': 'euEs',
+        'fi-FI': 'fiFi',
+        'gl-ES': 'glEs',
+        'gu-IN': 'guIn',
+        'ha-NG': 'haNg',
+        'hr-HR': 'hrHr',
+        'hu-HU': 'huHu',
+        'hy-AM': 'hyAm',
+        'is-IS': 'isIs',
+        'ka-GE': 'kaGe',
+        'kab-DZ': 'kabDz',
+        'kk-KZ': 'kkKz',
+        'kn-IN': 'knIn',
+        'ky-KG': 'kyKg',
+        'lg-IN': 'lgIn',
+        'lt-LT': 'ltLt',
+        'lv-LV': 'lvLv',
+        'mhr-RU': 'mhrRu',
+        'mi-NZ': 'miNz',
+        'mk-MK': 'mkMk',
+        'ml-IN': 'mlIn',
+        'mn-MN': 'mnMn',
+        'mr-IN': 'mrIn',
+        'mt-MT': 'mtMt',
+        'no-NO': 'noNo',
+        'ne-NP': 'neNp',
+        'or-IN': 'orIn',
+        'pa-IN': 'paIn',
+        'pl-PL': 'plPl',
+        'ps-AF': 'psAf',
+        'ro-RO': 'roRo',
+        'rw-RW': 'rwRw',
+        'si-LK': 'siLk',
+        'sk-SK': 'skSk',
+        'sl-SI': 'slSi',
+        'so-SO': 'soSo',
+        'sq-AL': 'sqAl',
+        'sr-RS': 'srRs',
+        'su-ID': 'suId',
+        'sw-BI': 'swBi',
+        'sw-KE': 'swKe',
+        'sw-RW': 'swRw',
+        'sw-TZ': 'swTz',
+        'sw-UG': 'swUg',
+        'tl-PH': 'tlPh',
+        'tt-RU': 'ttRu',
+        'ug-CN': 'ugCn',
+        'uk-UA': 'ukUa',
+        'uz-UZ': 'uzUz',
+        'wo-SN': 'woSn',
+        'zh-HK': 'zhHk',
+        'zu-ZA': 'zuZa',
+      },
+    ),
+    'TranscribeVocabularyLanguageCode': MigrateEnum(
+      name: 'TranscribeVocabularyLanguageCode',
+      members: <String, String>{
+        'af-ZA': 'afZa',
+        'ar-AE': 'arAe',
+        'ar-SA': 'arSa',
+        'am-ET': 'amEt',
+        'cy-GB': 'cyGb',
+        'da-DK': 'daDk',
+        'de-CH': 'deCh',
+        'de-DE': 'deDe',
+        'en-AB': 'enAb',
+        'en-AU': 'enAu',
+        'en-GB': 'enGb',
+        'en-IE': 'enIe',
+        'en-IN': 'enIn',
+        'en-US': 'enUs',
+        'en-WL': 'enWl',
+        'es-ES': 'esEs',
+        'es-MX': 'esMx',
+        'es-US': 'esUs',
+        'fa-AF': 'faAf',
+        'fa-IR': 'faIr',
+        'fr-CA': 'frCa',
+        'fr-FR': 'frFr',
+        'ga-IE': 'gaIe',
+        'gd-GB': 'gdGb',
+        'he-IL': 'heIl',
+        'hi-IN': 'hiIn',
+        'ht-HT': 'htHt',
+        'id-ID': 'idId',
+        'it-IT': 'itIt',
+        'ja-JP': 'jaJp',
+        'jv-ID': 'jvId',
+        'km-KH': 'kmKh',
+        'ko-KR': 'koKr',
+        'my-MM': 'myMm',
+        'ms-MY': 'msMy',
+        'nl-NL': 'nlNl',
+        'pt-BR': 'ptBr',
+        'pt-PT': 'ptPt',
+        'ru-RU': 'ruRu',
+        'ta-IN': 'taIn',
+        'te-IN': 'teIn',
+        'tr-TR': 'trTr',
+        'zh-CN': 'zhCn',
+        'zh-TW': 'zhTw',
+        'th-TH': 'thTh',
+        'en-ZA': 'enZa',
+        'en-NZ': 'enNz',
+        'vi-VN': 'viVn',
+        'sv-SE': 'svSe',
+        'ab-GE': 'abGe',
+        'ast-ES': 'astEs',
+        'az-AZ': 'azAz',
+        'ba-RU': 'baRu',
+        'be-BY': 'beBy',
+        'bg-BG': 'bgBg',
+        'bn-IN': 'bnIn',
+        'bs-BA': 'bsBa',
+        'ca-ES': 'caEs',
+        'ckb-IQ': 'ckbIq',
+        'ckb-IR': 'ckbIr',
+        'cs-CZ': 'csCz',
+        'cy-WL': 'cyWl',
+        'el-GR': 'elGr',
+        'et-EE': 'etEe',
+        'et-ET': 'etEt',
+        'eu-ES': 'euEs',
+        'fi-FI': 'fiFi',
+        'gl-ES': 'glEs',
+        'gu-IN': 'guIn',
+        'ha-NG': 'haNg',
+        'hr-HR': 'hrHr',
+        'hu-HU': 'huHu',
+        'hy-AM': 'hyAm',
+        'is-IS': 'isIs',
+        'ka-GE': 'kaGe',
+        'kab-DZ': 'kabDz',
+        'kk-KZ': 'kkKz',
+        'kn-IN': 'knIn',
+        'ky-KG': 'kyKg',
+        'lg-IN': 'lgIn',
+        'lt-LT': 'ltLt',
+        'lv-LV': 'lvLv',
+        'mhr-RU': 'mhrRu',
+        'mi-NZ': 'miNz',
+        'mk-MK': 'mkMk',
+        'ml-IN': 'mlIn',
+        'mn-MN': 'mnMn',
+        'mr-IN': 'mrIn',
+        'mt-MT': 'mtMt',
+        'no-NO': 'noNo',
+        'ne-NP': 'neNp',
+        'or-IN': 'orIn',
+        'pa-IN': 'paIn',
+        'pl-PL': 'plPl',
+        'ps-AF': 'psAf',
+        'ro-RO': 'roRo',
+        'rw-RW': 'rwRw',
+        'si-LK': 'siLk',
+        'sk-SK': 'skSk',
+        'sl-SI': 'slSi',
+        'so-SO': 'soSo',
+        'sq-AL': 'sqAl',
+        'sr-RS': 'srRs',
+        'su-ID': 'suId',
+        'sw-BI': 'swBi',
+        'sw-KE': 'swKe',
+        'sw-RW': 'swRw',
+        'sw-TZ': 'swTz',
+        'sw-UG': 'swUg',
+        'tl-PH': 'tlPh',
+        'tt-RU': 'ttRu',
+        'ug-CN': 'ugCn',
+        'uk-UA': 'ukUa',
+        'uz-UZ': 'uzUz',
+        'wo-SN': 'woSn',
+        'zh-HK': 'zhHk',
+        'zu-ZA': 'zuZa',
+      },
+    ),
     'TransferAccessHomeDirectoryType': MigrateEnum(
       name: 'TransferAccessHomeDirectoryType',
       members: <String, String>{'PATH': 'path', 'LOGICAL': 'logical'},
@@ -443563,6 +444760,14 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'VpnConcentratorType': MigrateEnum(
       name: 'VpnConcentratorType',
       members: <String, String>{'ipsec.1': 'ipsec1'},
+    ),
+    'VpnConnectionBgpLogOutputFormat': MigrateEnum(
+      name: 'VpnConnectionBgpLogOutputFormat',
+      members: <String, String>{'json': 'json', 'text': 'text'},
+    ),
+    'VpnConnectionLogOutputFormat': MigrateEnum(
+      name: 'VpnConnectionLogOutputFormat',
+      members: <String, String>{'json': 'json', 'text': 'text'},
     ),
     'VpnConnectionOutsideIpAddressType': MigrateEnum(
       name: 'VpnConnectionOutsideIpAddressType',

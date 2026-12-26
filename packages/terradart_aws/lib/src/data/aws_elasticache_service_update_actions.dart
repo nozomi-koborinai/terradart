@@ -23,6 +23,9 @@ extension type const DataElasticacheServiceUpdateActionsServiceUpdateStatus._(
   const DataElasticacheServiceUpdateActionsServiceUpdateStatus.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  DataElasticacheServiceUpdateActionsServiceUpdateStatus.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const available =
       DataElasticacheServiceUpdateActionsServiceUpdateStatus._(
@@ -132,7 +135,7 @@ final class DataAwsElasticacheServiceUpdateActions extends Data {
     super.localName, {
     DataElasticacheServiceUpdateActionsLookup? lookup,
     TfArg<String>? region,
-    EnumList<DataElasticacheServiceUpdateActionsServiceUpdateStatus>?
+    List<DataElasticacheServiceUpdateActionsServiceUpdateStatus>?
     serviceUpdateStatus,
     super.dependsOn,
     super.provider,
@@ -142,7 +145,7 @@ final class DataAwsElasticacheServiceUpdateActions extends Data {
          argMap: {
            ...?lookup?.argMap,
            'region': ?region,
-           'service_update_status': ?serviceUpdateStatus,
+           'service_update_status': ?serviceUpdateStatus?.encode(),
          },
        );
 

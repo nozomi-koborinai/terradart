@@ -15,6 +15,8 @@ extension type const DataAcmCertificateKeyTypes._(TfArg<String> _)
   DataAcmCertificateKeyTypes.expression(String template)
     : this._(TfArg.expression(template));
   const DataAcmCertificateKeyTypes.arg(TfArg<String> arg) : this._(arg);
+  DataAcmCertificateKeyTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const rsa1024 = DataAcmCertificateKeyTypes._(TfArgLiteral('RSA_1024'));
   static const rsa2048 = DataAcmCertificateKeyTypes._(TfArgLiteral('RSA_2048'));
@@ -46,7 +48,7 @@ final class DataAwsAcmCertificate extends Data {
   DataAwsAcmCertificate(
     super.localName, {
     TfArg<String>? domain,
-    EnumList<DataAcmCertificateKeyTypes>? keyTypes,
+    List<DataAcmCertificateKeyTypes>? keyTypes,
     TfArg<bool>? mostRecent,
     TfArg<String>? region,
     TfArg<List<String>>? statuses,
@@ -59,7 +61,7 @@ final class DataAwsAcmCertificate extends Data {
          terraformType: tfType,
          argMap: {
            'domain': ?domain,
-           'key_types': ?keyTypes,
+           'key_types': ?keyTypes?.encode(),
            'most_recent': ?mostRecent,
            'region': ?region,
            'statuses': ?statuses,

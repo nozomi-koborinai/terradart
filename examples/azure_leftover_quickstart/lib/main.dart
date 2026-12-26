@@ -1483,10 +1483,10 @@ final class AzureLeftoverStack extends Stack {
         name: .literal(leftover),
         recurrencePeriodEndDate: .literal('2024-01-01T00:00:00Z'),
         recurrencePeriodStartDate: .literal('2024-01-01T00:00:00Z'),
-        recurrenceType: .literal('Annually'),
+        recurrenceType: .annually,
         exportDataOptions: BillingAccountCostManagementExportDataOptions(
-          timeFrame: .literal('Custom'),
-          type: .literal('ActualCost'),
+          timeFrame: .custom,
+          type: .actualCost,
         ),
         exportDataStorageLocation:
             BillingAccountCostManagementExportDataStorageLocation(
@@ -6746,6 +6746,29 @@ final class AzureLeftoverStack extends Stack {
     );
 
     add(
+      AzurermNetappVolumeBucket(
+        'netapp_volume_bucket',
+        fileSystem: .fileSystemCifsUsername(.literal(leftover)),
+        name: .literal(leftover),
+        volumeId: .literal(
+          '/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.NetApp/netAppAccounts/netAppAccountName/capacityPools/capacityPoolName/volumes/volumeName',
+        ),
+      ),
+    );
+
+    add(
+      AzurermNetappVolumeBucketWithServer(
+        'netapp_volume_bucket_with_server',
+        fileSystem: .fileSystemCifsUsername(.literal(leftover)),
+        name: .literal(leftover),
+        volumeId: .literal(
+          '/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.NetApp/netAppAccounts/netAppAccountName/capacityPools/capacityPoolName/volumes/volumeName',
+        ),
+        server: NetappVolumeBucketWithServer(fqdn: .literal(leftover)),
+      ),
+    );
+
+    add(
       AzurermNetappVolumeGroupOracle(
         'netapp_volume_group_oracle',
         accountName: .literal(leftover),
@@ -8221,6 +8244,18 @@ final class AzureLeftoverStack extends Stack {
     );
 
     add(
+      AzurermResourceDeploymentScriptAzurePowerShell(
+        'resource_deployment_script_azure_power_shell',
+        location: .literal(location),
+        name: .literal(leftover),
+        script: .primaryScriptUri(.literal('https://example.com')),
+        resourceGroupName: .literal(resourceGroupName),
+        retentionInterval: .literal('P1D'),
+        version: .literal('0.1'),
+      ),
+    );
+
+    add(
       AzurermResourceGroup(
         'resource_group',
         location: .literal(location),
@@ -8234,13 +8269,13 @@ final class AzureLeftoverStack extends Stack {
         name: .literal(leftover),
         recurrencePeriodEndDate: .literal('2024-01-01T00:00:00Z'),
         recurrencePeriodStartDate: .literal('2024-01-01T00:00:00Z'),
-        recurrenceType: .literal('Annually'),
+        recurrenceType: .annually,
         resourceGroupId: .literal(
           '/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/leftover',
         ),
         exportDataOptions: ResourceGroupCostManagementExportDataOptions(
-          timeFrame: .literal('Custom'),
-          type: .literal('ActualCost'),
+          timeFrame: .custom,
+          type: .actualCost,
         ),
         exportDataStorageLocation:
             ResourceGroupCostManagementExportDataStorageLocation(
@@ -8256,16 +8291,16 @@ final class AzureLeftoverStack extends Stack {
       AzurermResourceGroupCostManagementView(
         'resource_group_cost_management_view',
         accumulated: .literal(true),
-        chartType: .literal('Area'),
+        chartType: .area,
         displayName: .literal(leftover),
         name: .literal(leftover),
-        reportType: .literal('Usage'),
+        reportType: .usage,
         resourceGroupId: .literal(
           '/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/leftover',
         ),
-        timeframe: .literal('Custom'),
+        timeframe: .custom,
         dataset: ResourceGroupCostManagementViewDataset(
-          granularity: .literal('Daily'),
+          granularity: .daily,
           aggregation: [
             .new(columnName: .literal(leftover), name: .literal(leftover)),
           ],

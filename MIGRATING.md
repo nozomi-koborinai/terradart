@@ -17032,6 +17032,133 @@ The inputs and their enum types:
 - `WorkloadsSapSingleNodeVirtualInstanceIdentity.type` → `WorkloadsSapSingleNodeVirtualInstanceType`
 - `WorkloadsSapThreeTierVirtualInstanceIdentity.type` → `WorkloadsSapThreeTierVirtualInstanceType`
 
+### Azure delegated-schema enums and sealed groups
+
+**Breaking (`terradart_azure`).** 18 Azure resources whose provider
+`Arguments()` delegate to a shared base or helper now expose their provider
+value sets as generated enums (70 enum types across 93 inputs, including the 6
+remaining managed `identity.type` inputs) and their mutually exclusive pairs as
+4 required sealed groups. Pass enum members with a dot shorthand (`.annually`,
+`.systemAssigned`, `.readOnly`), or use `.arg(.literal(...))` for an unlisted
+value; `.variable(...)` and `.expression(...)` still work. For sealed groups,
+replace the two optional arguments with the required sealed argument
+(`fileSystem` or `script`). The synthesized Terraform JSON is unchanged.
+
+| Before | After |
+|---|---|
+| `ResourcePolicyAssignmentIdentity(type: .literal('SystemAssigned'))` | `ResourcePolicyAssignmentIdentity(type: .systemAssigned)` |
+| `AzurermResourceDeploymentScriptAzureCli('run', location: .literal('eastus'), name: .literal('run'), resourceGroupName: .literal('rg'), retentionInterval: .literal('P1D'), scriptContent: .literal('echo ok'), version: .literal('2.40.0'))` | `AzurermResourceDeploymentScriptAzureCli('run', location: .literal('eastus'), name: .literal('run'), resourceGroupName: .literal('rg'), retentionInterval: .literal('P1D'), script: .scriptContent(.literal('echo ok')), version: .literal('2.40.0'))` |
+| `AzurermNetappVolumeBucket('b', fileSystemCifsUsername: .literal('smb'), name: .literal('b'), volumeId: .literal('v'))` | `AzurermNetappVolumeBucket('b', fileSystem: .fileSystemCifsUsername(.literal('smb')), name: .literal('b'), volumeId: .literal('v'))` |
+
+The sealed groups:
+
+- `AzurermNetappVolumeBucket`: `fileSystemCifsUsername`, `fileSystemNfsUser` →
+  required `fileSystem` (`NetappVolumeBucketFileSystem`)
+- `AzurermNetappVolumeBucketWithServer`: `fileSystemCifsUsername`,
+  `fileSystemNfsUser` → required `fileSystem`
+  (`NetappVolumeBucketWithServerFileSystem`)
+- `AzurermResourceDeploymentScriptAzureCli`: `primaryScriptUri`,
+  `scriptContent` → required `script` (`ResourceDeploymentScriptAzureCliScript`)
+- `AzurermResourceDeploymentScriptAzurePowerShell`: `primaryScriptUri`,
+  `scriptContent` → required `script`
+  (`ResourceDeploymentScriptAzurePowerShellScript`)
+
+The enum inputs and their types:
+
+- `AzurermBillingAccountCostManagementExport.fileFormat` → `BillingAccountCostManagementExportFileFormat`
+- `AzurermBillingAccountCostManagementExport.recurrenceType` → `BillingAccountCostManagementExportRecurrenceType`
+- `BillingAccountCostManagementExportDataOptions.timeFrame` → `BillingAccountCostManagementExportTimeFrame`
+- `BillingAccountCostManagementExportDataOptions.type` → `BillingAccountCostManagementExportType`
+- `AzurermConsumptionBudgetManagementGroup.timeGrain` → `ConsumptionBudgetManagementGroupTimeGrain`
+- `ConsumptionBudgetManagementGroupDimension.name` → `ConsumptionBudgetManagementGroupDimensionName`
+- `ConsumptionBudgetManagementGroupDimension.operator` → `ConsumptionBudgetManagementGroupDimensionOperator`
+- `ConsumptionBudgetManagementGroupTag.operator` → `ConsumptionBudgetManagementGroupDimensionOperator`
+- `AzurermConsumptionBudgetResourceGroup.timeGrain` → `ConsumptionBudgetResourceGroupTimeGrain`
+- `ConsumptionBudgetResourceGroupDimension.name` → `ConsumptionBudgetResourceGroupDimensionName`
+- `ConsumptionBudgetResourceGroupDimension.operator` → `ConsumptionBudgetResourceGroupDimensionOperator`
+- `ConsumptionBudgetResourceGroupNotification.operator` → `ConsumptionBudgetResourceGroupOperator`
+- `ConsumptionBudgetResourceGroupNotification.thresholdType` → `ConsumptionBudgetResourceGroupThresholdType`
+- `ConsumptionBudgetResourceGroupTag.operator` → `ConsumptionBudgetResourceGroupDimensionOperator`
+- `AzurermConsumptionBudgetSubscription.timeGrain` → `ConsumptionBudgetSubscriptionTimeGrain`
+- `ConsumptionBudgetSubscriptionDimension.name` → `ConsumptionBudgetSubscriptionDimensionName`
+- `ConsumptionBudgetSubscriptionDimension.operator` → `ConsumptionBudgetSubscriptionDimensionOperator`
+- `ConsumptionBudgetSubscriptionNotification.operator` → `ConsumptionBudgetSubscriptionOperator`
+- `ConsumptionBudgetSubscriptionNotification.thresholdType` → `ConsumptionBudgetSubscriptionThresholdType`
+- `ConsumptionBudgetSubscriptionTag.operator` → `ConsumptionBudgetSubscriptionDimensionOperator`
+- `ManagementGroupPolicyAssignmentIdentity.type` → `ManagementGroupPolicyAssignmentType`
+- `ManagementGroupPolicyAssignmentOverridesSelectors.kind` → `ManagementGroupPolicyAssignmentOverridesKind`
+- `ManagementGroupPolicyAssignmentResourceSelectorsSelectors.kind` → `ManagementGroupPolicyAssignmentResourceSelectorsKind`
+- `MonitorAlertProcessingRuleActionGroupAlertContext.operator` → `MonitorAlertProcessingRuleActionGroupAlertContextOperator`
+- `MonitorAlertProcessingRuleActionGroupAlertRuleId.operator` → `MonitorAlertProcessingRuleActionGroupAlertContextOperator`
+- `MonitorAlertProcessingRuleActionGroupAlertRuleName.operator` → `MonitorAlertProcessingRuleActionGroupAlertContextOperator`
+- `MonitorAlertProcessingRuleActionGroupConditionDescription.operator` → `MonitorAlertProcessingRuleActionGroupAlertContextOperator`
+- `MonitorAlertProcessingRuleActionGroupMonitorCondition.operator` → `MonitorAlertProcessingRuleActionGroupMonitorConditionOperator`
+- `MonitorAlertProcessingRuleActionGroupMonitorCondition.values` → `List<MonitorAlertProcessingRuleActionGroupMonitorConditionValues>`
+- `MonitorAlertProcessingRuleActionGroupMonitorService.operator` → `MonitorAlertProcessingRuleActionGroupMonitorConditionOperator`
+- `MonitorAlertProcessingRuleActionGroupMonitorService.values` → `List<MonitorAlertProcessingRuleActionGroupMonitorServiceValues>`
+- `MonitorAlertProcessingRuleActionGroupSeverity.operator` → `MonitorAlertProcessingRuleActionGroupMonitorConditionOperator`
+- `MonitorAlertProcessingRuleActionGroupSeverity.values` → `List<MonitorAlertProcessingRuleActionGroupSeverityValues>`
+- `MonitorAlertProcessingRuleActionGroupSignalType.operator` → `MonitorAlertProcessingRuleActionGroupMonitorConditionOperator`
+- `MonitorAlertProcessingRuleActionGroupSignalType.values` → `List<MonitorAlertProcessingRuleActionGroupSignalTypeValues>`
+- `MonitorAlertProcessingRuleActionGroupTargetResource.operator` → `MonitorAlertProcessingRuleActionGroupAlertContextOperator`
+- `MonitorAlertProcessingRuleActionGroupTargetResourceGroup.operator` → `MonitorAlertProcessingRuleActionGroupAlertContextOperator`
+- `MonitorAlertProcessingRuleActionGroupTargetResourceType.operator` → `MonitorAlertProcessingRuleActionGroupMonitorConditionOperator`
+- `MonitorAlertProcessingRuleSuppressionAlertContext.operator` → `MonitorAlertProcessingRuleSuppressionAlertContextOperator`
+- `MonitorAlertProcessingRuleSuppressionAlertRuleId.operator` → `MonitorAlertProcessingRuleSuppressionAlertContextOperator`
+- `MonitorAlertProcessingRuleSuppressionAlertRuleName.operator` → `MonitorAlertProcessingRuleSuppressionAlertContextOperator`
+- `MonitorAlertProcessingRuleSuppressionConditionDescription.operator` → `MonitorAlertProcessingRuleSuppressionAlertContextOperator`
+- `MonitorAlertProcessingRuleSuppressionMonitorCondition.operator` → `MonitorAlertProcessingRuleSuppressionMonitorConditionOperator`
+- `MonitorAlertProcessingRuleSuppressionMonitorCondition.values` → `List<MonitorAlertProcessingRuleSuppressionMonitorConditionValues>`
+- `MonitorAlertProcessingRuleSuppressionMonitorService.operator` → `MonitorAlertProcessingRuleSuppressionMonitorConditionOperator`
+- `MonitorAlertProcessingRuleSuppressionMonitorService.values` → `List<MonitorAlertProcessingRuleSuppressionMonitorServiceValues>`
+- `MonitorAlertProcessingRuleSuppressionSeverity.operator` → `MonitorAlertProcessingRuleSuppressionMonitorConditionOperator`
+- `MonitorAlertProcessingRuleSuppressionSeverity.values` → `List<MonitorAlertProcessingRuleSuppressionSeverityValues>`
+- `MonitorAlertProcessingRuleSuppressionSignalType.operator` → `MonitorAlertProcessingRuleSuppressionMonitorConditionOperator`
+- `MonitorAlertProcessingRuleSuppressionSignalType.values` → `List<MonitorAlertProcessingRuleSuppressionSignalTypeValues>`
+- `MonitorAlertProcessingRuleSuppressionTargetResource.operator` → `MonitorAlertProcessingRuleSuppressionAlertContextOperator`
+- `MonitorAlertProcessingRuleSuppressionTargetResourceGroup.operator` → `MonitorAlertProcessingRuleSuppressionAlertContextOperator`
+- `MonitorAlertProcessingRuleSuppressionTargetResourceType.operator` → `MonitorAlertProcessingRuleSuppressionMonitorConditionOperator`
+- `AzurermNetappVolumeBucket.permissions` → `NetappVolumeBucketPermissions`
+- `AzurermNetappVolumeBucketWithServer.permissions` → `NetappVolumeBucketWithServerPermissions`
+- `NetappVolumeBucketWithServer.onCertificateConflictAction` → `NetappVolumeBucketWithServerOnCertificateConflictAction`
+- `AzurermResourceDeploymentScriptAzureCli.cleanupPreference` → `ResourceDeploymentScriptAzureCliCleanupPreference`
+- `ResourceDeploymentScriptAzureCliIdentity.type` → `ResourceDeploymentScriptAzureCliType`
+- `AzurermResourceDeploymentScriptAzurePowerShell.cleanupPreference` → `ResourceDeploymentScriptAzurePowerShellCleanupPreference`
+- `ResourceDeploymentScriptAzurePowerShellIdentity.type` → `ResourceDeploymentScriptAzurePowerShellType`
+- `AzurermResourceGroupCostManagementExport.fileFormat` → `ResourceGroupCostManagementExportFileFormat`
+- `AzurermResourceGroupCostManagementExport.recurrenceType` → `ResourceGroupCostManagementExportRecurrenceType`
+- `ResourceGroupCostManagementExportDataOptions.timeFrame` → `ResourceGroupCostManagementExportTimeFrame`
+- `ResourceGroupCostManagementExportDataOptions.type` → `ResourceGroupCostManagementExportType`
+- `AzurermResourceGroupCostManagementView.chartType` → `ResourceGroupCostManagementViewChartType`
+- `AzurermResourceGroupCostManagementView.reportType` → `ResourceGroupCostManagementViewReportType`
+- `AzurermResourceGroupCostManagementView.timeframe` → `ResourceGroupCostManagementViewTimeframe`
+- `ResourceGroupCostManagementViewDataset.granularity` → `ResourceGroupCostManagementViewGranularity`
+- `ResourceGroupCostManagementViewGrouping.type` → `ResourceGroupCostManagementViewPivotType`
+- `ResourceGroupCostManagementViewKpi.type` → `ResourceGroupCostManagementViewKpiType`
+- `ResourceGroupCostManagementViewPivot.type` → `ResourceGroupCostManagementViewPivotType`
+- `ResourceGroupCostManagementViewSorting.direction` → `ResourceGroupCostManagementViewDirection`
+- `ResourceGroupPolicyAssignmentIdentity.type` → `ResourceGroupPolicyAssignmentType`
+- `ResourceGroupPolicyAssignmentOverridesSelectors.kind` → `ResourceGroupPolicyAssignmentOverridesKind`
+- `ResourceGroupPolicyAssignmentResourceSelectorsSelectors.kind` → `ResourceGroupPolicyAssignmentResourceSelectorsKind`
+- `ResourcePolicyAssignmentIdentity.type` → `ResourcePolicyAssignmentType`
+- `ResourcePolicyAssignmentOverridesSelectors.kind` → `ResourcePolicyAssignmentOverridesKind`
+- `ResourcePolicyAssignmentResourceSelectorsSelectors.kind` → `ResourcePolicyAssignmentResourceSelectorsKind`
+- `AzurermSubscriptionCostManagementExport.fileFormat` → `SubscriptionCostManagementExportFileFormat`
+- `AzurermSubscriptionCostManagementExport.recurrenceType` → `SubscriptionCostManagementExportRecurrenceType`
+- `SubscriptionCostManagementExportDataOptions.timeFrame` → `SubscriptionCostManagementExportTimeFrame`
+- `SubscriptionCostManagementExportDataOptions.type` → `SubscriptionCostManagementExportType`
+- `AzurermSubscriptionCostManagementView.chartType` → `SubscriptionCostManagementViewChartType`
+- `AzurermSubscriptionCostManagementView.reportType` → `SubscriptionCostManagementViewReportType`
+- `AzurermSubscriptionCostManagementView.timeframe` → `SubscriptionCostManagementViewTimeframe`
+- `SubscriptionCostManagementViewDataset.granularity` → `SubscriptionCostManagementViewGranularity`
+- `SubscriptionCostManagementViewGrouping.type` → `SubscriptionCostManagementViewPivotType`
+- `SubscriptionCostManagementViewKpi.type` → `SubscriptionCostManagementViewKpiType`
+- `SubscriptionCostManagementViewPivot.type` → `SubscriptionCostManagementViewPivotType`
+- `SubscriptionCostManagementViewSorting.direction` → `SubscriptionCostManagementViewDirection`
+- `SubscriptionPolicyAssignmentIdentity.type` → `SubscriptionPolicyAssignmentType`
+- `SubscriptionPolicyAssignmentOverridesSelectors.kind` → `SubscriptionPolicyAssignmentOverridesKind`
+- `SubscriptionPolicyAssignmentResourceSelectorsSelectors.kind` → `SubscriptionPolicyAssignmentResourceSelectorsKind`
+
 ### More Google inputs that name another resource take `RefTo<R>`
 
 **Breaking (`terradart_google`, `terradart_google_beta`).** 33 more inputs of

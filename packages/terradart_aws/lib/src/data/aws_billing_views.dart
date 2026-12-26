@@ -13,6 +13,8 @@ extension type const DataBillingViewsBillingViewTypes._(TfArg<String> _)
   DataBillingViewsBillingViewTypes.expression(String template)
     : this._(TfArg.expression(template));
   const DataBillingViewsBillingViewTypes.arg(TfArg<String> arg) : this._(arg);
+  DataBillingViewsBillingViewTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const primary = DataBillingViewsBillingViewTypes._(
     TfArgLiteral('PRIMARY'),
@@ -43,13 +45,13 @@ extension type const DataBillingViewsBillingViewTypes._(TfArg<String> _)
 final class DataAwsBillingViews extends Data {
   DataAwsBillingViews(
     super.localName, {
-    EnumList<DataBillingViewsBillingViewTypes>? billingViewTypes,
+    List<DataBillingViewsBillingViewTypes>? billingViewTypes,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'billing_view_types': ?billingViewTypes},
+         argMap: {'billing_view_types': ?billingViewTypes?.encode()},
        );
 
   static const String tfType = 'aws_billing_views';
