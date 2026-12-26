@@ -9300,7 +9300,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_data_protection_backup_instance_cosmosdb_account`.',
+        'Factory wrapper for `azurerm_data_protection_backup_instance_cosmosdb_account`.\n\nBacks up a Cosmos DB account with a Data Protection backup vault. The\naccount must use continuous backup mode. Before this resource is created, the\nvault\'s system-assigned identity needs the `Reader` role on the resource group\nof the account and the `Cosmos DB Operator` role on the account.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_protection_backup_instance_data_lake_storage',
@@ -14187,7 +14187,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'HorizondbClusterProcessor',
     ],
     sensitiveFields: <String>['administrator_password'],
-    docComment: 'Factory wrapper for `azurerm_horizondb_cluster`.',
+    docComment:
+        'Factory wrapper for `azurerm_horizondb_cluster`.\n\nAn Azure HorizonDB cluster with its read/write pool. A password set with\n[HorizondbClusterAdministratorPassword.administratorPassword] is stored in\nTerraform state. The write-only choice keeps it out of state and also needs\n[administratorPasswordWoVersion]: raise that number to apply a new password.\n\nA cluster restored with [HorizondbClusterCreation.pointInTimeRestore] takes\nthe PostgreSQL version of its backup. A restore from another region also needs\n[HorizondbClusterPointInTimeRestore.sourceLocation].',
   ),
   CatalogEntry(
     tfType: 'azurerm_horizondb_firewall_rule',
@@ -27097,7 +27098,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['SearchServiceDatasourceBlobEncryptionKey'],
     sensitiveFields: <String>['encryption_key.client_secret'],
-    docComment: 'Factory wrapper for `azurerm_search_service_datasource_blob`.',
+    docComment:
+        'Factory wrapper for `azurerm_search_service_datasource_blob`.\n\nA blob container that an Azure AI Search indexer reads. The connection\nstring is write-only: raise [connectionStringWoVersion] to apply a new one.\n\n[softDeleteMarkerValue] needs [softDeleteColumnName]. In [encryptionKey], set\nthe client ID and the client secret together, or neither to use the search\nservice\'s system-assigned identity.',
   ),
   CatalogEntry(
     tfType: 'azurerm_search_shared_private_link_service',

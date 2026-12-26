@@ -347,6 +347,15 @@ extension type const HorizondbClusterProcessor._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_horizondb_cluster`.
+///
+/// An Azure HorizonDB cluster with its read/write pool. A password set with
+/// [HorizondbClusterAdministratorPassword.administratorPassword] is stored in
+/// Terraform state. The write-only choice keeps it out of state and also needs
+/// [administratorPasswordWoVersion]: raise that number to apply a new password.
+///
+/// A cluster restored with [HorizondbClusterCreation.pointInTimeRestore] takes
+/// the PostgreSQL version of its backup. A restore from another region also needs
+/// [HorizondbClusterPointInTimeRestore.sourceLocation].
 final class AzurermHorizondbCluster extends Resource {
   AzurermHorizondbCluster(
     super.localName, {
