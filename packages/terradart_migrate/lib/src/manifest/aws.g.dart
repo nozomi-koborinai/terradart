@@ -118111,10 +118111,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'function_name',
           dartName: 'functionName',
-          kind: MigrateSlotKind.reference,
+          kind: MigrateSlotKind.scalar,
           required: true,
-          dartType: 'AwsLambdaFunction',
-          attribute: 'function_name',
+          dartType: 'String',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -118160,10 +118159,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'function_name',
           dartName: 'functionName',
-          kind: MigrateSlotKind.reference,
+          kind: MigrateSlotKind.scalar,
           required: true,
-          dartType: 'AwsLambdaFunction',
-          attribute: 'function_name',
+          dartType: 'String',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -118245,7 +118243,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartName: 'functionName',
           kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'AwsLambdaFunction',
+          dartType: 'AwsLambdawebFunction',
           attribute: 'function_name',
         ),
         MigrateSlot(
@@ -118356,7 +118354,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartName: 'functionName',
           kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'AwsLambdaFunction',
+          dartType: 'AwsLambdawebFunction',
           attribute: 'function_name',
         ),
         MigrateSlot(
@@ -118456,7 +118454,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartName: 'functionName',
           kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'AwsLambdaFunction',
+          dartType: 'AwsLambdawebFunction',
           attribute: 'function_name',
         ),
         MigrateSlot(
@@ -151586,9 +151584,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'mms_default_status',
           dartName: 'mmsDefaultStatus',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'Pinpointsmsvoicev2ProtectConfigurationMmsDefaultStatus',
         ),
         MigrateSlot(
           tfName: 'rcs_country_rules',
@@ -151600,9 +151598,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'rcs_default_status',
           dartName: 'rcsDefaultStatus',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'Pinpointsmsvoicev2ProtectConfigurationRcsDefaultStatus',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -151621,9 +151619,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'sms_default_status',
           dartName: 'smsDefaultStatus',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'Pinpointsmsvoicev2ProtectConfigurationSmsDefaultStatus',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -151642,9 +151640,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'voice_default_status',
           dartName: 'voiceDefaultStatus',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'Pinpointsmsvoicev2ProtectConfigurationVoiceDefaultStatus',
         ),
       ],
       getters: <MigrateGetter>[
@@ -179409,9 +179407,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'hub_content_type',
           dartName: 'hubContentType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DataSagemakerHubContentType',
         ),
         MigrateSlot(
           tfName: 'hub_content_version',
@@ -275840,22 +275838,48 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       ],
       shorthand: 'cidrIpv6',
     ),
-    'DirectoryServiceIpRoutesExclusiveIpRoute': MigrateHelper(
-      className: 'DirectoryServiceIpRoutesExclusiveIpRoute',
+    'DirectoryServiceIpRoutesExclusiveCidrIp': MigrateHelper(
+      className: 'DirectoryServiceIpRoutesExclusiveCidrIp',
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'cidr_ip',
           dartName: 'cidrIp',
           kind: MigrateSlotKind.scalar,
-          required: false,
+          required: true,
+          positional: true,
           dartType: 'String',
         ),
+      ],
+      shorthand: 'cidrIp',
+    ),
+    'DirectoryServiceIpRoutesExclusiveCidrIpv6': MigrateHelper(
+      className: 'DirectoryServiceIpRoutesExclusiveCidrIpv6',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'cidr_ipv6',
           dartName: 'cidrIpv6',
           kind: MigrateSlotKind.scalar,
-          required: false,
+          required: true,
+          positional: true,
           dartType: 'String',
+        ),
+      ],
+      shorthand: 'cidrIpv6',
+    ),
+    'DirectoryServiceIpRoutesExclusiveIpRoute': MigrateHelper(
+      className: 'DirectoryServiceIpRoutesExclusiveIpRoute',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: '',
+          dartName: 'cidr',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'cidr_ip': 'DirectoryServiceIpRoutesExclusiveCidrIp',
+            'cidr_ipv6': 'DirectoryServiceIpRoutesExclusiveCidrIpv6',
+          },
         ),
         MigrateSlot(
           tfName: 'description',
@@ -328622,6 +328646,50 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       ],
       shorthand: 'or',
     ),
+    'NetworksecuritymanagerScopeFilterExclude': MigrateHelper(
+      className: 'NetworksecuritymanagerScopeFilterExclude',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'exclude',
+          dartName: 'exclude',
+          kind: MigrateSlotKind.helper,
+          required: true,
+          wrapped: false,
+          positional: true,
+          helper: 'NetworksecuritymanagerScopeResourceScopeExclude',
+        ),
+      ],
+      shorthand: 'exclude',
+    ),
+    'NetworksecuritymanagerScopeFilterInclude': MigrateHelper(
+      className: 'NetworksecuritymanagerScopeFilterInclude',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'include',
+          dartName: 'include',
+          kind: MigrateSlotKind.helper,
+          required: true,
+          wrapped: false,
+          positional: true,
+          helper: 'NetworksecuritymanagerScopeResourceScopeInclude',
+        ),
+      ],
+      shorthand: 'include',
+    ),
+    'NetworksecuritymanagerScopeFilterIncludeAll': MigrateHelper(
+      className: 'NetworksecuritymanagerScopeFilterIncludeAll',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'include_all',
+          dartName: 'includeAll',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'bool',
+        ),
+      ],
+      shorthand: 'includeAll',
+    ),
     'NetworksecuritymanagerScopeNotAlbConfig': MigrateHelper(
       className: 'NetworksecuritymanagerScopeNotAlbConfig',
       slots: <MigrateSlot>[
@@ -328685,18 +328753,15 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: '',
-          dartName: 'excludeOrIncludeOrIncludeAll',
+          dartName: 'filter',
           kind: MigrateSlotKind.sealed,
           required: true,
           wrapped: false,
           merged: true,
           variants: <String, String>{
-            'exclude':
-                'NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllExclude',
-            'include':
-                'NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllInclude',
-            'include_all':
-                'NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllChoice',
+            'exclude': 'NetworksecuritymanagerScopeFilterExclude',
+            'include': 'NetworksecuritymanagerScopeFilterInclude',
+            'include_all': 'NetworksecuritymanagerScopeFilterIncludeAll',
           },
         ),
         MigrateSlot(
@@ -328733,56 +328798,6 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
-    'NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllChoice':
-        MigrateHelper(
-          className:
-              'NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllChoice',
-          slots: <MigrateSlot>[
-            MigrateSlot(
-              tfName: 'include_all',
-              dartName: 'includeAll',
-              kind: MigrateSlotKind.scalar,
-              required: true,
-              positional: true,
-              dartType: 'bool',
-            ),
-          ],
-          shorthand: 'includeAll',
-        ),
-    'NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllExclude':
-        MigrateHelper(
-          className:
-              'NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllExclude',
-          slots: <MigrateSlot>[
-            MigrateSlot(
-              tfName: 'exclude',
-              dartName: 'exclude',
-              kind: MigrateSlotKind.helper,
-              required: true,
-              wrapped: false,
-              positional: true,
-              helper: 'NetworksecuritymanagerScopeResourceScopeExclude',
-            ),
-          ],
-          shorthand: 'exclude',
-        ),
-    'NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllInclude':
-        MigrateHelper(
-          className:
-              'NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllInclude',
-          slots: <MigrateSlot>[
-            MigrateSlot(
-              tfName: 'include',
-              dartName: 'include',
-              kind: MigrateSlotKind.helper,
-              required: true,
-              wrapped: false,
-              positional: true,
-              helper: 'NetworksecuritymanagerScopeResourceScopeInclude',
-            ),
-          ],
-          shorthand: 'include',
-        ),
     'NetworksecuritymanagerScopeResourceScopeInclude': MigrateHelper(
       className: 'NetworksecuritymanagerScopeResourceScopeInclude',
       slots: <MigrateSlot>[
@@ -423267,6 +423282,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'network': 'network',
       },
     ),
+    'DataSagemakerHubContentType': MigrateEnum(
+      name: 'DataSagemakerHubContentType',
+      members: <String, String>{
+        'Model': 'model',
+        'Notebook': 'notebook',
+        'ModelReference': 'modelReference',
+        'DataSet': 'dataSet',
+        'JsonDoc': 'jsonDoc',
+      },
+    ),
     'DataexchangeDataSetAssetType': MigrateEnum(
       name: 'DataexchangeDataSetAssetType',
       members: <String, String>{
@@ -432045,6 +432070,27 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'TRANSACTIONAL': 'transactional',
         'PROMOTIONAL': 'promotional',
       },
+    ),
+    'Pinpointsmsvoicev2ProtectConfigurationMmsDefaultStatus': MigrateEnum(
+      name: 'Pinpointsmsvoicev2ProtectConfigurationMmsDefaultStatus',
+      members: <String, String>{'ALLOW': 'allow', 'BLOCK': 'block'},
+    ),
+    'Pinpointsmsvoicev2ProtectConfigurationRcsDefaultStatus': MigrateEnum(
+      name: 'Pinpointsmsvoicev2ProtectConfigurationRcsDefaultStatus',
+      members: <String, String>{'ALLOW': 'allow', 'BLOCK': 'block'},
+    ),
+    'Pinpointsmsvoicev2ProtectConfigurationSmsDefaultStatus': MigrateEnum(
+      name: 'Pinpointsmsvoicev2ProtectConfigurationSmsDefaultStatus',
+      members: <String, String>{
+        'ALLOW': 'allow',
+        'BLOCK': 'block',
+        'FILTER': 'filter',
+        'MONITOR': 'monitor',
+      },
+    ),
+    'Pinpointsmsvoicev2ProtectConfigurationVoiceDefaultStatus': MigrateEnum(
+      name: 'Pinpointsmsvoicev2ProtectConfigurationVoiceDefaultStatus',
+      members: <String, String>{'ALLOW': 'allow', 'BLOCK': 'block'},
     ),
     'Pinpointsmsvoicev2SenderIdMessageTypes': MigrateEnum(
       name: 'Pinpointsmsvoicev2SenderIdMessageTypes',

@@ -4,3 +4,9 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
+
+curatedDoc: |-
+  /// Set up the application and its federated credentials in Azure first; this
+  /// resource does not do it. Creating the connector also creates the
+  /// `AWSServiceRoleForConfigThirdParty` service-linked role. Changing the Azure
+  /// configuration replaces the connector.

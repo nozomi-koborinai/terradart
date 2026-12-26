@@ -5590,7 +5590,7 @@ const List<CatalogEntry> terradartAwsCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `aws_bedrock_enforced_guardrail_configuration`.',
+        'Factory wrapper for `aws_bedrock_enforced_guardrail_configuration`.\n\nAn account has one enforced guardrail configuration in each Region, and it\napplies to every Bedrock inference call there. Declare it in one Stack\nonly: a second one overwrites the first.',
   ),
   CatalogEntry(
     tfType: 'aws_bedrock_evaluation_job',
@@ -10484,7 +10484,8 @@ const List<CatalogEntry> terradartAwsCatalog = <CatalogEntry>[
       'CloudwatchomniAccessGrantOperator',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `aws_cloudwatchomni_access_grant`.',
+    docComment:
+        'Factory wrapper for `aws_cloudwatchomni_access_grant`.\n\n[scopedAction] is required for the `CUSTOM` [permission], and\n[principalAttribute] works only with the `IDC_USER` [principalType].\nChanging anything except [tags] replaces the grant.',
   ),
   CatalogEntry(
     tfType: 'aws_cloudwatchomni_access_profile',
@@ -10605,7 +10606,7 @@ const List<CatalogEntry> terradartAwsCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `aws_cloudwatchomni_organization_access_grant`.',
+        'Factory wrapper for `aws_cloudwatchomni_organization_access_grant`.\n\nCreate it from the organization\'s management account, in the home Region of\nthe organization domain. Trusted access for\n`observabilityadmin.amazonaws.com` must already be on in AWS Organizations.\nChanging anything except [tags] replaces the grant.',
   ),
   CatalogEntry(
     tfType: 'aws_cloudwatchomni_organization_domain',
@@ -10628,7 +10629,8 @@ const List<CatalogEntry> terradartAwsCatalog = <CatalogEntry>[
       'CloudwatchomniOrganizationDomainIdentityCenterConfiguration',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `aws_cloudwatchomni_organization_domain`.',
+    docComment:
+        'Factory wrapper for `aws_cloudwatchomni_organization_domain`.\n\nCreate it from the organization\'s management account, in the domain\'s home\nRegion. Trusted access for `observabilityadmin.amazonaws.com` must already\nbe on in AWS Organizations, and the management account must not have a\nCloudWatch Omni domain of its own.',
   ),
   CatalogEntry(
     tfType: 'aws_cloudwatchomni_space',
@@ -10650,7 +10652,8 @@ const List<CatalogEntry> terradartAwsCatalog = <CatalogEntry>[
       'CloudwatchomniSpaceEncryptionStrategy',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `aws_cloudwatchomni_space`.',
+    docComment:
+        'Factory wrapper for `aws_cloudwatchomni_space`.\n\n[kmsKeyArn] is required when [encryptionStrategy] is\n[CloudwatchomniSpaceEncryptionStrategy.customerManaged]. An account can have one space in each\nRegion.',
   ),
   CatalogEntry(
     tfType: 'aws_cloudwatchomni_view',
@@ -12438,7 +12441,8 @@ const List<CatalogEntry> terradartAwsCatalog = <CatalogEntry>[
       'ConfigConnectorAzure',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `aws_config_connector`.',
+    docComment:
+        'Factory wrapper for `aws_config_connector`.\n\nSet up the application and its federated credentials in Azure first; this\nresource does not do it. Creating the connector also creates the\n`AWSServiceRoleForConfigThirdParty` service-linked role. Changing the Azure\nconfiguration replaces the connector.',
   ),
   CatalogEntry(
     tfType: 'aws_config_delivery_channel',
@@ -13309,7 +13313,8 @@ const List<CatalogEntry> terradartAwsCatalog = <CatalogEntry>[
       'provider_configuration.gitlab.access_token',
       'provider_configuration.s3.external_id',
     ],
-    docComment: 'Factory wrapper for `aws_continuum_integration`.',
+    docComment:
+        'Factory wrapper for `aws_continuum_integration`.\n\nAccess tokens and the GitHub authorization values are stored in Terraform\nstate. The GitHub values come from an OAuth callback, so a person has to\nauthorize the app before the first apply.',
   ),
   CatalogEntry(
     tfType: 'aws_controltower_baseline',
@@ -15338,7 +15343,8 @@ const List<CatalogEntry> terradartAwsCatalog = <CatalogEntry>[
       'DevopsagentAssetZip',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `aws_devopsagent_asset`.',
+    docComment:
+        'Factory wrapper for `aws_devopsagent_asset`.\n\n[content] and [metadata] are stored in Terraform state, and changes made\noutside Terraform are not detected. Updating ZIP content replaces every\nfile of the asset, including those that an [AwsDevopsagentAssetFile] manages.',
   ),
   CatalogEntry(
     tfType: 'aws_devopsagent_asset_file',
@@ -15543,7 +15549,7 @@ const List<CatalogEntry> terradartAwsCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `aws_directory_service_directory_setting`.',
+        'Factory wrapper for `aws_directory_service_directory_setting`.\n\nDestroying this resource leaves the setting at its last value.',
   ),
   CatalogEntry(
     tfType: 'aws_directory_service_ip_route',
@@ -15580,10 +15586,15 @@ const List<CatalogEntry> terradartAwsCatalog = <CatalogEntry>[
       'updateSecurityGroupForDirectoryControllers',
       'ipRoute',
     ],
-    nestedTypes: <String>['DirectoryServiceIpRoutesExclusiveIpRoute'],
+    nestedTypes: <String>[
+      'DirectoryServiceIpRoutesExclusiveIpRoute',
+      'DirectoryServiceIpRoutesExclusiveCidr',
+      'DirectoryServiceIpRoutesExclusiveCidrIp',
+      'DirectoryServiceIpRoutesExclusiveCidrIpv6',
+    ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `aws_directory_service_ip_routes_exclusive`.',
+        'Factory wrapper for `aws_directory_service_ip_routes_exclusive`.\n\nTakes over all IP routes of the directory: routes that are not declared here\nare removed, including those of an [AwsDirectoryServiceIpRoute]. Destroying\nit leaves the routes in place.',
   ),
   CatalogEntry(
     tfType: 'aws_directory_service_log_subscription',
@@ -17789,7 +17800,8 @@ const List<CatalogEntry> terradartAwsCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `aws_ec2_capacity_manager`.',
+    docComment:
+        'Factory wrapper for `aws_ec2_capacity_manager`.\n\nOnly one Region of an account can have Capacity Manager on. Destroying this\nresource turns it off, together with its access to AWS Organizations.',
   ),
   CatalogEntry(
     tfType: 'aws_ec2_capacity_reservation',
@@ -29439,7 +29451,8 @@ const List<CatalogEntry> terradartAwsCatalog = <CatalogEntry>[
       'LambdawebFunctionEndpointThrottleConfig',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `aws_lambdaweb_function_endpoint`.',
+    docComment:
+        'Factory wrapper for `aws_lambdaweb_function_endpoint`.\n\n[revisionWeight] is required when [autoDeploymentMode] is `Disabled` and must\nbe left out when it is `LatestRevision`, the default. With `Disabled`,\ntraffic moves to a new revision only when the weights change.\n\nA `MultiRegion` or `PerRegion` endpoint needs [autoDeploymentMode]\n`Disabled`, and `PerRegion` also needs [regions].',
   ),
   CatalogEntry(
     tfType: 'aws_lambdaweb_function_endpoint',
@@ -29484,7 +29497,8 @@ const List<CatalogEntry> terradartAwsCatalog = <CatalogEntry>[
       'LambdawebFunctionRevisionSystemLogLevel',
     ],
     sensitiveFields: <String>['service_config.environment_variables'],
-    docComment: 'Factory wrapper for `aws_lambdaweb_function_revision`.',
+    docComment:
+        'Factory wrapper for `aws_lambdaweb_function_revision`.\n\nA revision is immutable: changing any input replaces it.\n[environmentVariables] is stored in Terraform state, so pass secrets another\nway.',
   ),
   CatalogEntry(
     tfType: 'aws_lambdaweb_resource_policy',
@@ -34814,7 +34828,7 @@ const List<CatalogEntry> terradartAwsCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `aws_networksecuritymanager_admin_account`.',
+        'Factory wrapper for `aws_networksecuritymanager_admin_account`.\n\nCreate it from the organization\'s management account. Trusted access for\nNetwork Security Manager must stay on in AWS Organizations.',
   ),
   CatalogEntry(
     tfType: 'aws_networksecuritymanager_deployment',
@@ -34922,10 +34936,10 @@ const List<CatalogEntry> terradartAwsCatalog = <CatalogEntry>[
       'NetworksecuritymanagerScopeAccountFilterExclude',
       'NetworksecuritymanagerScopeAccountFilterInclude',
       'NetworksecuritymanagerScopeResourceScope',
-      'NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAll',
-      'NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllExclude',
-      'NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllInclude',
-      'NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllChoice',
+      'NetworksecuritymanagerScopeFilter',
+      'NetworksecuritymanagerScopeFilterExclude',
+      'NetworksecuritymanagerScopeFilterInclude',
+      'NetworksecuritymanagerScopeFilterIncludeAll',
       'NetworksecuritymanagerScopeResourceType',
       'NetworksecuritymanagerScopeResourceScopeExclude',
       'NetworksecuritymanagerScopeExpression',
@@ -35575,7 +35589,8 @@ const List<CatalogEntry> terradartAwsCatalog = <CatalogEntry>[
       'OdbAutonomousDatabaseTransportableTablespace',
     ],
     sensitiveFields: <String>['admin_password', 'admin_password_wo'],
-    docComment: 'Factory wrapper for `aws_odb_autonomous_database`.',
+    docComment:
+        'Factory wrapper for `aws_odb_autonomous_database`.\n\n[source] decides which inputs are required. A new database (`NONE`) needs the\nnetwork, name, workload, compute, storage, license and admin password; the\nother sources read them from [sourceConfiguration]. [kmsKeyId] applies only\nwhen [encryptionKeyProvider] is `AWS_KMS`.',
   ),
   CatalogEntry(
     tfType: 'aws_odb_autonomous_database',
@@ -35599,7 +35614,7 @@ const List<CatalogEntry> terradartAwsCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `aws_odb_autonomous_database_secrets_manager_integration`.\n\nEnables the Oracle Database@AWS Autonomous Database Serverless integration\nwith AWS Secrets Manager.',
+        'Factory wrapper for `aws_odb_autonomous_database_secrets_manager_integration`.\n\nEnables the Oracle Database@AWS Autonomous Database Serverless integration\nwith AWS Secrets Manager.\n\nAll Autonomous Databases of the account and Region share this integration.\nCreating it adopts one that is already on, and destroying it turns the\nintegration off for all of them. Declare it in one Stack only.',
   ),
   CatalogEntry(
     tfType: 'aws_odb_cloud_autonomous_vm_cluster',
@@ -37333,7 +37348,7 @@ const List<CatalogEntry> terradartAwsCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `aws_pinpointsmsvoicev2_account_default_protect_configuration`.',
+        'Factory wrapper for `aws_pinpointsmsvoicev2_account_default_protect_configuration`.\n\nAn account has one default in each Region. Creating this resource replaces\nthe existing default, and destroying it leaves the account without one.',
   ),
   CatalogEntry(
     tfType: 'aws_pinpointsmsvoicev2_configuration_set',
@@ -37492,7 +37507,12 @@ const List<CatalogEntry> terradartAwsCatalog = <CatalogEntry>[
       'voiceCountryRules',
       'voiceDefaultStatus',
     ],
-    nestedTypes: <String>[],
+    nestedTypes: <String>[
+      'Pinpointsmsvoicev2ProtectConfigurationMmsDefaultStatus',
+      'Pinpointsmsvoicev2ProtectConfigurationRcsDefaultStatus',
+      'Pinpointsmsvoicev2ProtectConfigurationSmsDefaultStatus',
+      'Pinpointsmsvoicev2ProtectConfigurationVoiceDefaultStatus',
+    ],
     sensitiveFields: <String>[],
     docComment:
         'Factory wrapper for `aws_pinpointsmsvoicev2_protect_configuration`.',
@@ -37513,7 +37533,7 @@ const List<CatalogEntry> terradartAwsCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `aws_pinpointsmsvoicev2_protect_configuration_association`.',
+        'Factory wrapper for `aws_pinpointsmsvoicev2_protect_configuration_association`.\n\nA configuration set has one protect configuration. Creating this resource\nreplaces the one that is already associated.',
   ),
   CatalogEntry(
     tfType: 'aws_pinpointsmsvoicev2_resource_policy',
@@ -37747,7 +37767,8 @@ const List<CatalogEntry> terradartAwsCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['PricingplanmanagerSubscriptionApprovalMode'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `aws_pricingplanmanager_subscription`.',
+    docComment:
+        'Factory wrapper for `aws_pricingplanmanager_subscription`.\n\n[approvalMode] decides when billing starts: with `IMMEDIATE` at creation, with\n`MANUAL` after a separate approval outside Terraform. Paid tiers default to\n`MANUAL`. Destroying a paid subscription cancels it at the end of the billing\nperiod.',
   ),
   CatalogEntry(
     tfType: 'aws_prometheus_alert_manager_definition',
@@ -40858,7 +40879,8 @@ const List<CatalogEntry> terradartAwsCatalog = <CatalogEntry>[
       'master_user_password',
       'master_user_password_wo',
     ],
-    docComment: 'Factory wrapper for `aws_rds_tenant_database`.',
+    docComment:
+        'Factory wrapper for `aws_rds_tenant_database`.\n\nRDS needs one source for the master password: set [manageMasterUserPassword]\nto true, or give a password. Do not do both.\n\nDestroying the tenant database takes a final snapshot, so set\n[finalSnapshotIdentifier], or set [skipFinalSnapshot] to true.',
   ),
   CatalogEntry(
     tfType: 'aws_redshift_authentication_profile',
@@ -45635,7 +45657,7 @@ const List<CatalogEntry> terradartAwsCatalog = <CatalogEntry>[
       'hubName',
       'region',
     ],
-    nestedTypes: <String>[],
+    nestedTypes: <String>['DataSagemakerHubContentType'],
     sensitiveFields: <String>[],
     docComment: 'Factory wrapper for `aws_sagemaker_hub_content`.',
   ),

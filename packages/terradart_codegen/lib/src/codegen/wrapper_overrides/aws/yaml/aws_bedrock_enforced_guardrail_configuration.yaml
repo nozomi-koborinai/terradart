@@ -4,3 +4,8 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
+
+curatedDoc: |-
+  /// An account has one enforced guardrail configuration in each Region, and it
+  /// applies to every Bedrock inference call there. Declare it in one Stack
+  /// only: a second one overwrites the first.

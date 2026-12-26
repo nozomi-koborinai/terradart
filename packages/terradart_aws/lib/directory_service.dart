@@ -28,6 +28,9 @@ export 'src/directory_service/aws_directory_service_ip_route.dart'
 export 'src/directory_service/aws_directory_service_ip_routes_exclusive.dart'
     show
         AwsDirectoryServiceIpRoutesExclusive,
+        DirectoryServiceIpRoutesExclusiveCidr,
+        DirectoryServiceIpRoutesExclusiveCidrIp,
+        DirectoryServiceIpRoutesExclusiveCidrIpv6,
         DirectoryServiceIpRoutesExclusiveIpRoute;
 export 'src/directory_service/aws_directory_service_log_subscription.dart'
     show AwsDirectoryServiceLogSubscription;

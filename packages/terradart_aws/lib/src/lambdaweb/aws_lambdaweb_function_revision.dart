@@ -6,7 +6,7 @@ import 'package:terradart_core/terradart_core.dart';
 import '../cloudwatch/aws_cloudwatch_log_group.dart' show AwsCloudwatchLogGroup;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
-import '../lambda/aws_lambda_function.dart' show AwsLambdaFunction;
+import '../lambdaweb/aws_lambdaweb_function.dart' show AwsLambdawebFunction;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
 import '../s3/aws_s3_object.dart' show AwsS3Object;
 
@@ -230,11 +230,15 @@ extension type const LambdawebFunctionRevisionSystemLogLevel._(TfArg<String> _)
 }
 
 /// Factory wrapper for `aws_lambdaweb_function_revision`.
+///
+/// A revision is immutable: changing any input replaces it.
+/// [environmentVariables] is stored in Terraform state, so pass secrets another
+/// way.
 final class AwsLambdawebFunctionRevision extends Resource {
   AwsLambdawebFunctionRevision(
     super.localName, {
     TfArg<String>? description,
-    required RefTo<AwsLambdaFunction> functionName,
+    required RefTo<AwsLambdawebFunction> functionName,
     RefTo<AwsKmsKey>? kmsKeyArn,
     TfArg<String>? region,
     required LambdawebFunctionRevisionBuildConfig buildConfig,

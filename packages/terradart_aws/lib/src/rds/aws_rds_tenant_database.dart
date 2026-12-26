@@ -89,6 +89,12 @@ final class RdsTenantDatabaseMasterUserPasswordWo
 }
 
 /// Factory wrapper for `aws_rds_tenant_database`.
+///
+/// RDS needs one source for the master password: set [manageMasterUserPassword]
+/// to true, or give a password. Do not do both.
+///
+/// Destroying the tenant database takes a final snapshot, so set
+/// [finalSnapshotIdentifier], or set [skipFinalSnapshot] to true.
 final class AwsRdsTenantDatabase extends Resource {
   AwsRdsTenantDatabase(
     super.localName, {

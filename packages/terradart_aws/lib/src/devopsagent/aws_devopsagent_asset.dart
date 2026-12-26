@@ -190,6 +190,10 @@ final class DevopsagentAssetZip {
 }
 
 /// Factory wrapper for `aws_devopsagent_asset`.
+///
+/// [content] and [metadata] are stored in Terraform state, and changes made
+/// outside Terraform are not detected. Updating ZIP content replaces every
+/// file of the asset, including those that an [AwsDevopsagentAssetFile] manages.
 final class AwsDevopsagentAsset extends Resource {
   AwsDevopsagentAsset(
     super.localName, {

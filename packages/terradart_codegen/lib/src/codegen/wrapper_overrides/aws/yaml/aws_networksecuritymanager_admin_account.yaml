@@ -4,3 +4,7 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
+
+curatedDoc: |-
+  /// Create it from the organization's management account. Trusted access for
+  /// Network Security Manager must stay on in AWS Organizations.

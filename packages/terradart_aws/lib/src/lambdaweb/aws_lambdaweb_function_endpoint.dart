@@ -3,7 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
-import '../lambda/aws_lambda_function.dart' show AwsLambdaFunction;
+import '../lambdaweb/aws_lambdaweb_function.dart' show AwsLambdawebFunction;
 import '../lambdaweb/aws_lambdaweb_function_revision.dart'
     show AwsLambdawebFunctionRevision;
 
@@ -130,6 +130,13 @@ final class LambdawebFunctionEndpointThrottleConfig {
 }
 
 /// Factory wrapper for `aws_lambdaweb_function_endpoint`.
+///
+/// [revisionWeight] is required when [autoDeploymentMode] is `Disabled` and must
+/// be left out when it is `LatestRevision`, the default. With `Disabled`,
+/// traffic moves to a new revision only when the weights change.
+///
+/// A `MultiRegion` or `PerRegion` endpoint needs [autoDeploymentMode]
+/// `Disabled`, and `PerRegion` also needs [regions].
 final class AwsLambdawebFunctionEndpoint extends Resource {
   AwsLambdawebFunctionEndpoint(
     super.localName, {
@@ -138,7 +145,7 @@ final class AwsLambdawebFunctionEndpoint extends Resource {
     TfArg<String>? description,
     required TfArg<String> endpointName,
     required LambdawebFunctionEndpointType endpointType,
-    required RefTo<AwsLambdaFunction> functionName,
+    required RefTo<AwsLambdawebFunction> functionName,
     TfArg<String>? region,
     TfArg<List<String>>? regions,
     List<LambdawebFunctionEndpointRevisionWeight>? revisionWeight,

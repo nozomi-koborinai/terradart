@@ -7,5 +7,4 @@
 # `sealedNames: {"<members>": <concept>}` to the override and
 # re-running wrap, which drops the entry. `wrap --check` fails
 # on a missing or stale entry.
-aws_networksecuritymanager_scope:
-  "scope_configuration.resource_scope.exclude, scope_configuration.resource_scope.include, scope_configuration.resource_scope.include_all": "awaiting-name: hashicorp/aws 6.75.0"
+{}

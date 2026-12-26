@@ -1932,6 +1932,17 @@ final class AwsLeftoverStack extends Stack {
     );
 
     add(
+      AwsBedrockdataautomationBlueprint(
+        'bedrockdataautomation_blueprint',
+        name: .literal(leftover),
+        schema: .literal(
+          '{"class":"leftover","type":"object","properties":{}}',
+        ),
+        type: .document,
+      ),
+    );
+
+    add(
       AwsBedrockdataautomationLibrary(
         'bedrockdataautomation_library',
         name: .literal(leftover),
@@ -9512,15 +9523,23 @@ final class AwsLeftoverStack extends Stack {
     );
 
     add(
+      AwsNetworksecuritymanagerRule(
+        'networksecuritymanager_rule',
+        configuration: .literal('{"DefaultAction":{"Allow":{}}}'),
+        firewallType: .waf,
+        name: .literal(leftover),
+        type: .configuration,
+      ),
+    );
+
+    add(
       AwsNetworksecuritymanagerScope(
         'networksecuritymanager_scope',
         name: .literal(leftover),
         scopeConfiguration: NetworksecuritymanagerScopeConfiguration(
           resourceScope: [
             .new(
-              excludeOrIncludeOrIncludeAll: .exclude(
-                .new(explicitArns: .literal([arn])),
-              ),
+              filter: .exclude(.new(explicitArns: .literal([arn]))),
               resourceType: .awsApiGatewayStage,
             ),
           ],
@@ -10800,6 +10819,16 @@ final class AwsLeftoverStack extends Stack {
         dbClusterIdentifier: .literal(leftover),
         dbShardGroupIdentifier: .literal(leftover),
         maxAcu: .literal(200),
+      ),
+    );
+
+    add(
+      AwsRdsTenantDatabase(
+        'rds_tenant_database',
+        dbInstanceIdentifier: .literal(leftover),
+        masterUsername: .literal(leftover),
+        tenantDbName: .literal(leftover),
+        skipFinalSnapshot: .literal(true),
       ),
     );
 
@@ -18139,7 +18168,7 @@ final class AwsLeftoverStack extends Stack {
       DataAwsSagemakerHubContent(
         'd_sagemaker_hub_content',
         hubContentName: .literal(leftover),
-        hubContentType: .literal('Model'),
+        hubContentType: .model,
         hubName: .literal(leftover),
       ),
     );

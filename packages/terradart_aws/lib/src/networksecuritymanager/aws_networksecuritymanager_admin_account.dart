@@ -212,6 +212,9 @@ final class NetworksecuritymanagerAdminAccountIncludeOnly {
 }
 
 /// Factory wrapper for `aws_networksecuritymanager_admin_account`.
+///
+/// Create it from the organization's management account. Trusted access for
+/// Network Security Manager must stay on in AWS Organizations.
 final class AwsNetworksecuritymanagerAdminAccount extends Resource {
   AwsNetworksecuritymanagerAdminAccount(
     super.localName, {

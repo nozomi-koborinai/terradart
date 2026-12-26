@@ -12,6 +12,9 @@ const Set<String>
 _awsPinpointsmsvoicev2ProtectConfigurationAssociationSensitive = <String>{};
 
 /// Factory wrapper for `aws_pinpointsmsvoicev2_protect_configuration_association`.
+///
+/// A configuration set has one protect configuration. Creating this resource
+/// replaces the one that is already associated.
 final class AwsPinpointsmsvoicev2ProtectConfigurationAssociation
     extends Resource {
   AwsPinpointsmsvoicev2ProtectConfigurationAssociation(
