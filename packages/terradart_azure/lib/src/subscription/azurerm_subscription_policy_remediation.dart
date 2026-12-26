@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../subscription/azurerm_subscription_policy_assignment.dart'
+    show AzurermSubscriptionPolicyAssignment;
+
 /// Sensitive field paths for `azurerm_subscription_policy_remediation`.
 const Set<String> _azurermSubscriptionPolicyRemediationSensitive = <String>{};
 
@@ -41,7 +44,7 @@ final class AzurermSubscriptionPolicyRemediation extends Resource {
     TfArg<List<String>>? locationFilters,
     required TfArg<String> name,
     TfArg<num>? parallelDeployments,
-    required TfArg<String> policyAssignmentId,
+    required RefTo<AzurermSubscriptionPolicyAssignment> policyAssignmentId,
     TfArg<String>? policyDefinitionReferenceId,
     TfArg<num>? resourceCount,
     SubscriptionPolicyRemediationResourceDiscoveryMode? resourceDiscoveryMode,
@@ -57,7 +60,7 @@ final class AzurermSubscriptionPolicyRemediation extends Resource {
            'location_filters': ?locationFilters,
            'name': name,
            'parallel_deployments': ?parallelDeployments,
-           'policy_assignment_id': policyAssignmentId,
+           'policy_assignment_id': policyAssignmentId.encodeAs('id'),
            'policy_definition_reference_id': ?policyDefinitionReferenceId,
            'resource_count': ?resourceCount,
            'resource_discovery_mode': ?resourceDiscoveryMode,

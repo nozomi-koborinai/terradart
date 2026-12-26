@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../spring_cloud/azurerm_spring_cloud_service.dart'
+    show AzurermSpringCloudService;
+
 /// Sensitive field paths for `azurerm_spring_cloud_application_insights_application_performance_monitoring`.
 const Set<String>
 _azurermSpringCloudApplicationInsightsApplicationPerformanceMonitoringSensitive =
@@ -19,7 +22,7 @@ final class AzurermSpringCloudApplicationInsightsApplicationPerformanceMonitorin
     TfArg<String>? roleName,
     TfArg<num>? samplingPercentage,
     TfArg<num>? samplingRequestsPerSecond,
-    required TfArg<String> springCloudServiceId,
+    required RefTo<AzurermSpringCloudService> springCloudServiceId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -34,7 +37,7 @@ final class AzurermSpringCloudApplicationInsightsApplicationPerformanceMonitorin
            'role_name': ?roleName,
            'sampling_percentage': ?samplingPercentage,
            'sampling_requests_per_second': ?samplingRequestsPerSecond,
-           'spring_cloud_service_id': springCloudServiceId,
+           'spring_cloud_service_id': springCloudServiceId.encodeAs('id'),
          },
        );
 

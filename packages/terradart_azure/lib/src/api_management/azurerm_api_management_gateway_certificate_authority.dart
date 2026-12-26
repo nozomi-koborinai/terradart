@@ -2,6 +2,13 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_management/azurerm_api_management.dart'
+    show AzurermApiManagement;
+import '../api_management/azurerm_api_management_certificate.dart'
+    show AzurermApiManagementCertificate;
+import '../api_management/azurerm_api_management_gateway.dart'
+    show AzurermApiManagementGateway;
+
 /// Sensitive field paths for `azurerm_api_management_gateway_certificate_authority`.
 const Set<String> _azurermApiManagementGatewayCertificateAuthoritySensitive =
     <String>{};
@@ -12,9 +19,9 @@ const Set<String> _azurermApiManagementGatewayCertificateAuthoritySensitive =
 final class AzurermApiManagementGatewayCertificateAuthority extends Resource {
   AzurermApiManagementGatewayCertificateAuthority(
     super.localName, {
-    required TfArg<String> apiManagementId,
-    required TfArg<String> certificateName,
-    required TfArg<String> gatewayName,
+    required RefTo<AzurermApiManagement> apiManagementId,
+    required RefTo<AzurermApiManagementCertificate> certificateName,
+    required RefTo<AzurermApiManagementGateway> gatewayName,
     TfArg<bool>? isTrusted,
     super.lifecycle,
     super.dependsOn,
@@ -23,9 +30,9 @@ final class AzurermApiManagementGatewayCertificateAuthority extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_management_id': apiManagementId,
-           'certificate_name': certificateName,
-           'gateway_name': gatewayName,
+           'api_management_id': apiManagementId.encodeAs('id'),
+           'certificate_name': certificateName.encodeAs('name'),
+           'gateway_name': gatewayName.encodeAs('name'),
            'is_trusted': ?isTrusted,
          },
        );

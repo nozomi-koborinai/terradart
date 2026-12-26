@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../spring_cloud/azurerm_spring_cloud_app.dart'
+    show AzurermSpringCloudApp;
+
 /// Sensitive field paths for `azurerm_spring_cloud_active_deployment`.
 const Set<String> _azurermSpringCloudActiveDeploymentSensitive = <String>{};
 
@@ -12,7 +15,7 @@ final class AzurermSpringCloudActiveDeployment extends Resource {
   AzurermSpringCloudActiveDeployment(
     super.localName, {
     required TfArg<String> deploymentName,
-    required TfArg<String> springCloudAppId,
+    required RefTo<AzurermSpringCloudApp> springCloudAppId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -21,7 +24,7 @@ final class AzurermSpringCloudActiveDeployment extends Resource {
          terraformType: tfType,
          argMap: {
            'deployment_name': deploymentName,
-           'spring_cloud_app_id': springCloudAppId,
+           'spring_cloud_app_id': springCloudAppId.encodeAs('id'),
          },
        );
 

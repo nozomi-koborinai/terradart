@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_horizondb_cluster`.
@@ -213,13 +215,13 @@ final class HorizondbClusterIdentity {
     required this.type,
   });
 
-  final TfArg<List<String>> identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>> identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': identityIds.toTfJson(),
+    'identity_ids': identityIds.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -236,14 +238,16 @@ final class HorizondbClusterPointInTimeRestore {
 
   final TfArg<String> pointInTimeUtc;
 
-  final TfArg<String> sourceHorizondbClusterId;
+  final RefTo<AzurermHorizondbCluster> sourceHorizondbClusterId;
 
   final TfArg<String>? sourceLocation;
 
   @internal
   Map<String, Object?> encode() => {
     'point_in_time_utc': pointInTimeUtc.toTfJson(),
-    'source_horizondb_cluster_id': sourceHorizondbClusterId.toTfJson(),
+    'source_horizondb_cluster_id': sourceHorizondbClusterId
+        .encodeAs('id')
+        .toTfJson(),
     'source_location': ?sourceLocation?.toTfJson(),
   };
 }

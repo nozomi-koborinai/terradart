@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/azurerm_gallery_application.dart'
+    show AzurermGalleryApplication;
+import '../storage/azurerm_storage_blob.dart' show AzurermStorageBlob;
+
 /// Sensitive field paths for `azurerm_gallery_application_version`.
 const Set<String> _azurermGalleryApplicationVersionSensitive = <String>{};
 
@@ -39,14 +43,16 @@ final class GalleryApplicationVersionSource {
     required this.mediaLink,
   });
 
-  final TfArg<String>? defaultConfigurationLink;
+  final RefTo<AzurermStorageBlob>? defaultConfigurationLink;
 
-  final TfArg<String> mediaLink;
+  final RefTo<AzurermStorageBlob> mediaLink;
 
   @internal
   Map<String, Object?> encode() => {
-    'default_configuration_link': ?defaultConfigurationLink?.toTfJson(),
-    'media_link': mediaLink.toTfJson(),
+    'default_configuration_link': ?defaultConfigurationLink
+        ?.encodeAs('id')
+        .toTfJson(),
+    'media_link': mediaLink.encodeAs('id').toTfJson(),
   };
 }
 
@@ -115,7 +121,7 @@ final class AzurermGalleryApplicationVersion extends Resource {
     TfArg<bool>? enableHealthCheck,
     TfArg<String>? endOfLifeDate,
     TfArg<bool>? excludeFromLatest,
-    required TfArg<String> galleryApplicationId,
+    required RefTo<AzurermGalleryApplication> galleryApplicationId,
     required TfArg<String> location,
     required TfArg<String> name,
     TfArg<String>? packageFile,
@@ -134,7 +140,7 @@ final class AzurermGalleryApplicationVersion extends Resource {
            'enable_health_check': ?enableHealthCheck,
            'end_of_life_date': ?endOfLifeDate,
            'exclude_from_latest': ?excludeFromLatest,
-           'gallery_application_id': galleryApplicationId,
+           'gallery_application_id': galleryApplicationId.encodeAs('id'),
            'location': location,
            'name': name,
            'package_file': ?packageFile,

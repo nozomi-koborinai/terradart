@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../digital/azurerm_digital_twins_instance.dart'
+    show AzurermDigitalTwinsInstance;
+import '../eventgrid/azurerm_eventgrid_topic.dart' show AzurermEventgridTopic;
+
 /// Sensitive field paths for `azurerm_digital_twins_endpoint_eventgrid`.
 const Set<String> _azurermDigitalTwinsEndpointEventgridSensitive = <String>{};
 
@@ -12,8 +16,8 @@ final class AzurermDigitalTwinsEndpointEventgrid extends Resource {
   AzurermDigitalTwinsEndpointEventgrid(
     super.localName, {
     TfArg<String>? deadLetterStorageSecret,
-    required TfArg<String> digitalTwinsId,
-    required TfArg<String> eventgridTopicEndpoint,
+    required RefTo<AzurermDigitalTwinsInstance> digitalTwinsId,
+    required RefTo<AzurermEventgridTopic> eventgridTopicEndpoint,
     required TfArg<String> eventgridTopicPrimaryAccessKey,
     required TfArg<String> eventgridTopicSecondaryAccessKey,
     required TfArg<String> name,
@@ -25,8 +29,10 @@ final class AzurermDigitalTwinsEndpointEventgrid extends Resource {
          terraformType: tfType,
          argMap: {
            'dead_letter_storage_secret': ?deadLetterStorageSecret,
-           'digital_twins_id': digitalTwinsId,
-           'eventgrid_topic_endpoint': eventgridTopicEndpoint,
+           'digital_twins_id': digitalTwinsId.encodeAs('id'),
+           'eventgrid_topic_endpoint': eventgridTopicEndpoint.encodeAs(
+             'endpoint',
+           ),
            'eventgrid_topic_primary_access_key': eventgridTopicPrimaryAccessKey,
            'eventgrid_topic_secondary_access_key':
                eventgridTopicSecondaryAccessKey,

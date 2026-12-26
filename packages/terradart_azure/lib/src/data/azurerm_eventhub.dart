@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../eventhub/azurerm_eventhub.dart';
+import '../eventhub/azurerm_eventhub_namespace.dart'
+    show AzurermEventhubNamespace;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_eventhub`.
@@ -15,7 +17,7 @@ final class DataAzurermEventhub extends Data {
   DataAzurermEventhub(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> namespaceName,
+    required RefTo<AzurermEventhubNamespace> namespaceName,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     super.dependsOn,
     super.provider,
@@ -24,7 +26,7 @@ final class DataAzurermEventhub extends Data {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'namespace_name': namespaceName,
+           'namespace_name': namespaceName.encodeAs('name'),
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },
        );

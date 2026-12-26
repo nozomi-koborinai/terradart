@@ -3,6 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../mssql/azurerm_mssql_database.dart' show AzurermMssqlDatabase;
+import '../mssql/azurerm_mssql_job_agent.dart' show AzurermMssqlJobAgent;
+import '../mssql/azurerm_mssql_job_credential.dart'
+    show AzurermMssqlJobCredential;
+import '../mssql/azurerm_mssql_server.dart' show AzurermMssqlServer;
+
 /// Sensitive field paths for `azurerm_mssql_job_target_group`.
 const Set<String> _azurermMssqlJobTargetGroupSensitive = <String>{};
 
@@ -18,23 +24,23 @@ final class MssqlJobTargetGroupJobTarget {
     required this.serverName,
   });
 
-  final TfArg<String>? databaseName;
+  final RefTo<AzurermMssqlDatabase>? databaseName;
 
   final TfArg<String>? elasticPoolName;
 
-  final TfArg<String>? jobCredentialId;
+  final RefTo<AzurermMssqlJobCredential>? jobCredentialId;
 
   final MssqlJobTargetGroupMembershipType? membershipType;
 
-  final TfArg<String> serverName;
+  final RefTo<AzurermMssqlServer> serverName;
 
   @internal
   Map<String, Object?> encode() => {
-    'database_name': ?databaseName?.toTfJson(),
+    'database_name': ?databaseName?.encodeAs('name').toTfJson(),
     'elastic_pool_name': ?elasticPoolName?.toTfJson(),
-    'job_credential_id': ?jobCredentialId?.toTfJson(),
+    'job_credential_id': ?jobCredentialId?.encodeAs('id').toTfJson(),
     'membership_type': ?membershipType?.toTfJson(),
-    'server_name': serverName.toTfJson(),
+    'server_name': serverName.encodeAs('name').toTfJson(),
   };
 }
 
@@ -64,7 +70,7 @@ extension type const MssqlJobTargetGroupMembershipType._(TfArg<String> _)
 final class AzurermMssqlJobTargetGroup extends Resource {
   AzurermMssqlJobTargetGroup(
     super.localName, {
-    required TfArg<String> jobAgentId,
+    required RefTo<AzurermMssqlJobAgent> jobAgentId,
     required TfArg<String> name,
     List<MssqlJobTargetGroupJobTarget>? jobTarget,
     super.lifecycle,
@@ -74,7 +80,7 @@ final class AzurermMssqlJobTargetGroup extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'job_agent_id': jobAgentId,
+           'job_agent_id': jobAgentId.encodeAs('id'),
            'name': name,
            if (jobTarget != null)
              'job_target': TfArg.literal([

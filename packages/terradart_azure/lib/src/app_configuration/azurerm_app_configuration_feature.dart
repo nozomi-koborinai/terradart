@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../app_configuration/azurerm_app_configuration.dart'
+    show AzurermAppConfiguration;
+
 /// Sensitive field paths for `azurerm_app_configuration_feature`.
 const Set<String> _azurermAppConfigurationFeatureSensitive = <String>{};
 
@@ -91,7 +94,7 @@ final class AppConfigurationFeatureTimewindowFilter {
 final class AzurermAppConfigurationFeature extends Resource {
   AzurermAppConfigurationFeature(
     super.localName, {
-    required TfArg<String> configurationStoreId,
+    required RefTo<AzurermAppConfiguration> configurationStoreId,
     TfArg<String>? description,
     TfArg<bool>? enabled,
     TfArg<String>? etag,
@@ -111,7 +114,7 @@ final class AzurermAppConfigurationFeature extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'configuration_store_id': configurationStoreId,
+           'configuration_store_id': configurationStoreId.encodeAs('id'),
            'description': ?description,
            'enabled': ?enabled,
            'etag': ?etag,

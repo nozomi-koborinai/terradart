@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../palo_alto/azurerm_palo_alto_local_rulestack_certificate.dart'
+    show AzurermPaloAltoLocalRulestackCertificate;
+
 /// Sensitive field paths for `azurerm_palo_alto_local_rulestack_outbound_untrust_certificate_association`.
 const Set<String>
 _azurermPaloAltoLocalRulestackOutboundUntrustCertificateAssociationSensitive =
@@ -12,12 +15,15 @@ final class AzurermPaloAltoLocalRulestackOutboundUntrustCertificateAssociation
     extends Resource {
   AzurermPaloAltoLocalRulestackOutboundUntrustCertificateAssociation(
     super.localName, {
-    required TfArg<String> certificateId,
+    required RefTo<AzurermPaloAltoLocalRulestackCertificate> certificateId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
     super.timeouts,
-  }) : super(terraformType: tfType, argMap: {'certificate_id': certificateId});
+  }) : super(
+         terraformType: tfType,
+         argMap: {'certificate_id': certificateId.encodeAs('id')},
+       );
 
   static const String tfType =
       'azurerm_palo_alto_local_rulestack_outbound_untrust_certificate_association';

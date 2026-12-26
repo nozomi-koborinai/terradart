@@ -3,6 +3,17 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../system_center/azurerm_system_center_virtual_machine_manager_availability_set.dart'
+    show AzurermSystemCenterVirtualMachineManagerAvailabilitySet;
+import '../system_center/azurerm_system_center_virtual_machine_manager_cloud.dart'
+    show AzurermSystemCenterVirtualMachineManagerCloud;
+import '../system_center/azurerm_system_center_virtual_machine_manager_server.dart'
+    show AzurermSystemCenterVirtualMachineManagerServer;
+import '../system_center/azurerm_system_center_virtual_machine_manager_virtual_machine_template.dart'
+    show AzurermSystemCenterVirtualMachineManagerVirtualMachineTemplate;
+import '../system_center/azurerm_system_center_virtual_machine_manager_virtual_network.dart'
+    show AzurermSystemCenterVirtualMachineManagerVirtualNetwork;
+
 /// Sensitive field paths for `azurerm_system_center_virtual_machine_manager_virtual_machine_instance`.
 const Set<String>
 _azurermSystemCenterVirtualMachineManagerVirtualMachineInstanceSensitive =
@@ -55,25 +66,30 @@ final class SystemCenterVirtualMachineManagerVirtualMachineInstanceInfrastructur
   final SystemCenterVirtualMachineManagerVirtualMachineInstanceCheckpointType?
   checkpointType;
 
-  final TfArg<String>? systemCenterVirtualMachineManagerCloudId;
+  final RefTo<AzurermSystemCenterVirtualMachineManagerCloud>?
+  systemCenterVirtualMachineManagerCloudId;
 
   final TfArg<String>? systemCenterVirtualMachineManagerInventoryItemId;
 
-  final TfArg<String>? systemCenterVirtualMachineManagerTemplateId;
+  final RefTo<AzurermSystemCenterVirtualMachineManagerVirtualMachineTemplate>?
+  systemCenterVirtualMachineManagerTemplateId;
 
-  final TfArg<String>? systemCenterVirtualMachineManagerVirtualMachineServerId;
+  final RefTo<AzurermSystemCenterVirtualMachineManagerServer>?
+  systemCenterVirtualMachineManagerVirtualMachineServerId;
 
   @internal
   Map<String, Object?> encode() => {
     'checkpoint_type': ?checkpointType?.toTfJson(),
     'system_center_virtual_machine_manager_cloud_id':
-        ?systemCenterVirtualMachineManagerCloudId?.toTfJson(),
+        ?systemCenterVirtualMachineManagerCloudId?.encodeAs('id').toTfJson(),
     'system_center_virtual_machine_manager_inventory_item_id':
         ?systemCenterVirtualMachineManagerInventoryItemId?.toTfJson(),
     'system_center_virtual_machine_manager_template_id':
-        ?systemCenterVirtualMachineManagerTemplateId?.toTfJson(),
+        ?systemCenterVirtualMachineManagerTemplateId?.encodeAs('id').toTfJson(),
     'system_center_virtual_machine_manager_virtual_machine_server_id':
-        ?systemCenterVirtualMachineManagerVirtualMachineServerId?.toTfJson(),
+        ?systemCenterVirtualMachineManagerVirtualMachineServerId
+            ?.encodeAs('id')
+            .toTfJson(),
   };
 }
 
@@ -138,7 +154,8 @@ final class SystemCenterVirtualMachineManagerVirtualMachineInstanceNetworkInterf
 
   final TfArg<String> name;
 
-  final TfArg<String>? virtualNetworkId;
+  final RefTo<AzurermSystemCenterVirtualMachineManagerVirtualNetwork>?
+  virtualNetworkId;
 
   @internal
   Map<String, Object?> encode() => {
@@ -146,7 +163,7 @@ final class SystemCenterVirtualMachineManagerVirtualMachineInstanceNetworkInterf
     'ipv6_address_type': ?ipv6AddressType?.toTfJson(),
     'mac_address_type': ?macAddressType?.toTfJson(),
     'name': name.toTfJson(),
-    'virtual_network_id': ?virtualNetworkId?.toTfJson(),
+    'virtual_network_id': ?virtualNetworkId?.encodeAs('id').toTfJson(),
   };
 }
 
@@ -371,7 +388,8 @@ final class AzurermSystemCenterVirtualMachineManagerVirtualMachineInstance
     super.localName, {
     required TfArg<String> customLocationId,
     required TfArg<String> scopedResourceId,
-    TfArg<List<String>>? systemCenterVirtualMachineManagerAvailabilitySetIds,
+    TfArg<List<RefTo<AzurermSystemCenterVirtualMachineManagerAvailabilitySet>>>?
+    systemCenterVirtualMachineManagerAvailabilitySetIds,
     SystemCenterVirtualMachineManagerVirtualMachineInstanceHardware? hardware,
     required SystemCenterVirtualMachineManagerVirtualMachineInstanceInfrastructure
     infrastructure,
@@ -393,7 +411,9 @@ final class AzurermSystemCenterVirtualMachineManagerVirtualMachineInstance
            'custom_location_id': customLocationId,
            'scoped_resource_id': scopedResourceId,
            'system_center_virtual_machine_manager_availability_set_ids':
-               ?systemCenterVirtualMachineManagerAvailabilitySetIds,
+               ?systemCenterVirtualMachineManagerAvailabilitySetIds?.encodeAs(
+                 'id',
+               ),
            if (hardware != null) 'hardware': TfArg.literal(hardware.encode()),
            'infrastructure': TfArg.literal(infrastructure.encode()),
            if (networkInterface != null)

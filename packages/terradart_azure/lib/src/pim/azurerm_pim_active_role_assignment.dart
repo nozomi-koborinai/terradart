@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../role/azurerm_role_definition.dart' show AzurermRoleDefinition;
+
 /// Sensitive field paths for `azurerm_pim_active_role_assignment`.
 const Set<String> _azurermPimActiveRoleAssignmentSensitive = <String>{};
 
@@ -125,7 +127,7 @@ final class AzurermPimActiveRoleAssignment extends Resource {
     super.localName, {
     TfArg<String>? justification,
     required TfArg<String> principalId,
-    required TfArg<String> roleDefinitionId,
+    required RefTo<AzurermRoleDefinition> roleDefinitionId,
     required TfArg<String> scope,
     PimActiveRoleAssignmentSchedule? schedule,
     PimActiveRoleAssignmentTicket? ticket,
@@ -138,7 +140,7 @@ final class AzurermPimActiveRoleAssignment extends Resource {
          argMap: {
            'justification': ?justification,
            'principal_id': principalId,
-           'role_definition_id': roleDefinitionId,
+           'role_definition_id': roleDefinitionId.encodeAs('id'),
            'scope': scope,
            if (schedule != null) 'schedule': TfArg.literal(schedule.encode()),
            if (ticket != null) 'ticket': TfArg.literal(ticket.encode()),

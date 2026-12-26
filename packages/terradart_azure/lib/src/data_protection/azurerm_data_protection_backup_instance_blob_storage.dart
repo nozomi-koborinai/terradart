@@ -2,7 +2,12 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_protection/azurerm_data_protection_backup_policy_blob_storage.dart'
+    show AzurermDataProtectionBackupPolicyBlobStorage;
+import '../data_protection/azurerm_data_protection_backup_vault.dart'
+    show AzurermDataProtectionBackupVault;
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../storage/azurerm_storage_container.dart' show AzurermStorageContainer;
 
 /// Sensitive field paths for `azurerm_data_protection_backup_instance_blob_storage`.
 const Set<String> _azurermDataProtectionBackupInstanceBlobStorageSensitive =
@@ -14,12 +19,12 @@ const Set<String> _azurermDataProtectionBackupInstanceBlobStorageSensitive =
 final class AzurermDataProtectionBackupInstanceBlobStorage extends Resource {
   AzurermDataProtectionBackupInstanceBlobStorage(
     super.localName, {
-    required TfArg<String> backupPolicyId,
+    required RefTo<AzurermDataProtectionBackupPolicyBlobStorage> backupPolicyId,
     required TfArg<String> location,
     required TfArg<String> name,
-    TfArg<List<String>>? storageAccountContainerNames,
+    TfArg<List<RefTo<AzurermStorageContainer>>>? storageAccountContainerNames,
     required RefTo<AzurermStorageAccount> storageAccountId,
-    required TfArg<String> vaultId,
+    required RefTo<AzurermDataProtectionBackupVault> vaultId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -27,12 +32,13 @@ final class AzurermDataProtectionBackupInstanceBlobStorage extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'backup_policy_id': backupPolicyId,
+           'backup_policy_id': backupPolicyId.encodeAs('id'),
            'location': location,
            'name': name,
-           'storage_account_container_names': ?storageAccountContainerNames,
+           'storage_account_container_names': ?storageAccountContainerNames
+               ?.encodeAs('name'),
            'storage_account_id': storageAccountId.encodeAs('id'),
-           'vault_id': vaultId,
+           'vault_id': vaultId.encodeAs('id'),
          },
        );
 

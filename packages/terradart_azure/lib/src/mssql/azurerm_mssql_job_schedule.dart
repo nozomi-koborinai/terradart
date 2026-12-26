@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../mssql/azurerm_mssql_job.dart' show AzurermMssqlJob;
+
 /// Sensitive field paths for `azurerm_mssql_job_schedule`.
 const Set<String> _azurermMssqlJobScheduleSensitive = <String>{};
 
@@ -26,7 +28,7 @@ final class AzurermMssqlJobSchedule extends Resource {
     TfArg<bool>? enabled,
     TfArg<String>? endTime,
     TfArg<String>? interval,
-    required TfArg<String> jobId,
+    required RefTo<AzurermMssqlJob> jobId,
     TfArg<String>? startTime,
     required MssqlJobScheduleType type,
     super.lifecycle,
@@ -39,7 +41,7 @@ final class AzurermMssqlJobSchedule extends Resource {
            'enabled': ?enabled,
            'end_time': ?endTime,
            'interval': ?interval,
-           'job_id': jobId,
+           'job_id': jobId.encodeAs('id'),
            'start_time': ?startTime,
            'type': type,
          },

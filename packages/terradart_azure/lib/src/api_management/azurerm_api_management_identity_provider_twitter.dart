@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_management/azurerm_api_management.dart'
+    show AzurermApiManagement;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_api_management_identity_provider_twitter`.
@@ -15,7 +17,7 @@ final class AzurermApiManagementIdentityProviderTwitter extends Resource {
   AzurermApiManagementIdentityProviderTwitter(
     super.localName, {
     required Sensitive<String> apiKey,
-    required TfArg<String> apiManagementName,
+    required RefTo<AzurermApiManagement> apiManagementName,
     required Sensitive<String> apiSecretKey,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     super.lifecycle,
@@ -26,7 +28,7 @@ final class AzurermApiManagementIdentityProviderTwitter extends Resource {
          terraformType: tfType,
          argMap: {
            'api_key': apiKey,
-           'api_management_name': apiManagementName,
+           'api_management_name': apiManagementName.encodeAs('name'),
            'api_secret_key': apiSecretKey,
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },

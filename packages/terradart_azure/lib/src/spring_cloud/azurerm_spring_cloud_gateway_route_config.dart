@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../spring_cloud/azurerm_spring_cloud_app.dart'
+    show AzurermSpringCloudApp;
+import '../spring_cloud/azurerm_spring_cloud_gateway.dart'
+    show AzurermSpringCloudGateway;
+
 /// Sensitive field paths for `azurerm_spring_cloud_gateway_route_config`.
 const Set<String> _azurermSpringCloudGatewayRouteConfigSensitive = <String>{};
 
@@ -76,8 +81,8 @@ final class AzurermSpringCloudGatewayRouteConfig extends Resource {
     required TfArg<String> name,
     TfArg<List<String>>? predicates,
     required TfArg<String> protocol,
-    TfArg<String>? springCloudAppId,
-    required TfArg<String> springCloudGatewayId,
+    RefTo<AzurermSpringCloudApp>? springCloudAppId,
+    required RefTo<AzurermSpringCloudGateway> springCloudGatewayId,
     TfArg<bool>? ssoValidationEnabled,
     SpringCloudGatewayRouteConfigOpenApi? openApi,
     List<SpringCloudGatewayRouteConfigRoute>? route,
@@ -92,8 +97,8 @@ final class AzurermSpringCloudGatewayRouteConfig extends Resource {
            'name': name,
            'predicates': ?predicates,
            'protocol': protocol,
-           'spring_cloud_app_id': ?springCloudAppId,
-           'spring_cloud_gateway_id': springCloudGatewayId,
+           'spring_cloud_app_id': ?springCloudAppId?.encodeAs('id'),
+           'spring_cloud_gateway_id': springCloudGatewayId.encodeAs('id'),
            'sso_validation_enabled': ?ssoValidationEnabled,
            if (openApi != null) 'open_api': TfArg.literal(openApi.encode()),
            if (route != null)

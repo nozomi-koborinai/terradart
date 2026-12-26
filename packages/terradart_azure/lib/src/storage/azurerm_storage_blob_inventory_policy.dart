@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../storage/azurerm_storage_container.dart' show AzurermStorageContainer;
 
 /// Sensitive field paths for `azurerm_storage_blob_inventory_policy`.
 const Set<String> _azurermStorageBlobInventoryPolicySensitive = <String>{};
@@ -32,7 +33,7 @@ final class StorageBlobInventoryPolicyRules {
 
   final StorageBlobInventoryPolicyScope scope;
 
-  final TfArg<String> storageContainerName;
+  final RefTo<AzurermStorageContainer> storageContainerName;
 
   final StorageBlobInventoryPolicyFilter? filter;
 
@@ -43,7 +44,7 @@ final class StorageBlobInventoryPolicyRules {
     'schedule': schedule.toTfJson(),
     'schema_fields': schemaFields.toTfJson(),
     'scope': scope.toTfJson(),
-    'storage_container_name': storageContainerName.toTfJson(),
+    'storage_container_name': storageContainerName.encodeAs('name').toTfJson(),
     'filter': ?filter?.encode(),
   };
 }

@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../log_analytics/azurerm_log_analytics_workspace.dart'
+    show AzurermLogAnalyticsWorkspace;
+
 /// Sensitive field paths for `azurerm_sentinel_alert_rule_anomaly`.
 const Set<String> _azurermSentinelAlertRuleAnomalySensitive = <String>{};
 
@@ -81,7 +84,7 @@ final class DataAzurermSentinelAlertRuleAnomaly extends Data {
   DataAzurermSentinelAlertRuleAnomaly(
     super.localName, {
     required DataSentinelAlertRuleAnomalyIdentifier identifier,
-    required TfArg<String> logAnalyticsWorkspaceId,
+    required RefTo<AzurermLogAnalyticsWorkspace> logAnalyticsWorkspaceId,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -89,7 +92,7 @@ final class DataAzurermSentinelAlertRuleAnomaly extends Data {
          terraformType: tfType,
          argMap: {
            ...identifier.argMap,
-           'log_analytics_workspace_id': logAnalyticsWorkspaceId,
+           'log_analytics_workspace_id': logAnalyticsWorkspaceId.encodeAs('id'),
          },
        );
 

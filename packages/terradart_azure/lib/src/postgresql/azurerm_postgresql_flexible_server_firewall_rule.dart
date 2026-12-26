@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../postgresql/azurerm_postgresql_flexible_server.dart'
+    show AzurermPostgresqlFlexibleServer;
+
 /// Sensitive field paths for `azurerm_postgresql_flexible_server_firewall_rule`.
 const Set<String> _azurermPostgresqlFlexibleServerFirewallRuleSensitive =
     <String>{};
@@ -14,7 +17,7 @@ final class AzurermPostgresqlFlexibleServerFirewallRule extends Resource {
     super.localName, {
     required TfArg<String> endIpAddress,
     required TfArg<String> name,
-    required TfArg<String> serverId,
+    required RefTo<AzurermPostgresqlFlexibleServer> serverId,
     required TfArg<String> startIpAddress,
     super.lifecycle,
     super.dependsOn,
@@ -25,7 +28,7 @@ final class AzurermPostgresqlFlexibleServerFirewallRule extends Resource {
          argMap: {
            'end_ip_address': endIpAddress,
            'name': name,
-           'server_id': serverId,
+           'server_id': serverId.encodeAs('id'),
            'start_ip_address': startIpAddress,
          },
        );

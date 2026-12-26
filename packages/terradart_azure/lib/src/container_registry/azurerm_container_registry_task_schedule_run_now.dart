@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../container_registry/azurerm_container_registry_task.dart'
+    show AzurermContainerRegistryTask;
+
 /// Sensitive field paths for `azurerm_container_registry_task_schedule_run_now`.
 const Set<String> _azurermContainerRegistryTaskScheduleRunNowSensitive =
     <String>{};
@@ -10,14 +13,16 @@ const Set<String> _azurermContainerRegistryTaskScheduleRunNowSensitive =
 final class AzurermContainerRegistryTaskScheduleRunNow extends Resource {
   AzurermContainerRegistryTaskScheduleRunNow(
     super.localName, {
-    required TfArg<String> containerRegistryTaskId,
+    required RefTo<AzurermContainerRegistryTask> containerRegistryTaskId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'container_registry_task_id': containerRegistryTaskId},
+         argMap: {
+           'container_registry_task_id': containerRegistryTaskId.encodeAs('id'),
+         },
        );
 
   static const String tfType =

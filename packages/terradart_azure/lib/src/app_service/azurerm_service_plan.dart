@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../app_service/azurerm_app_service_environment_v3.dart'
+    show AzurermAppServiceEnvironmentV3;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_service_plan`.
@@ -149,7 +151,7 @@ extension type const ServicePlanSkuName._(TfArg<String> _)
 final class AzurermServicePlan extends Resource {
   AzurermServicePlan(
     super.localName, {
-    TfArg<String>? appServiceEnvironmentId,
+    RefTo<AzurermAppServiceEnvironmentV3>? appServiceEnvironmentId,
     required TfArg<String> location,
     TfArg<num>? maximumElasticWorkerCount,
     required TfArg<String> name,
@@ -168,7 +170,9 @@ final class AzurermServicePlan extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'app_service_environment_id': ?appServiceEnvironmentId,
+           'app_service_environment_id': ?appServiceEnvironmentId?.encodeAs(
+             'id',
+           ),
            'location': location,
            'maximum_elastic_worker_count': ?maximumElasticWorkerCount,
            'name': name,

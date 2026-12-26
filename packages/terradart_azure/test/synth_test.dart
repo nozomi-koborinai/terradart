@@ -143,7 +143,7 @@ final class _NestedReferenceStack extends Stack {
         addressing: const .addressPrefixes(.literal(['10.0.1.0/24'])),
         name: const .literal('app'),
         resourceGroupName: group.ref,
-        virtualNetworkName: network.name,
+        virtualNetworkName: network.ref,
       ),
     );
     final shared = add(
@@ -151,7 +151,7 @@ final class _NestedReferenceStack extends Stack {
         'shared',
         name: const .literal('shared'),
         resourceGroupName: .literal('shared'),
-        virtualNetworkName: const .literal('shared'),
+        virtualNetworkName: .literal('shared'),
       ),
     );
     add(
@@ -181,7 +181,7 @@ final class _NestedReferenceStack extends Stack {
         location: const .literal('eastus'),
         name: const .literal('app'),
         resourceGroupName: group.ref,
-        servicePlanId: const .literal('plan'),
+        servicePlanId: .literal('plan'),
         siteConfig: .new(
           ipRestriction: [.new(virtualNetworkSubnetId: subnet.ref)],
         ),
@@ -247,7 +247,7 @@ AzurermLinuxVirtualMachine _linuxVm(LinuxVirtualMachineOsSource osSource) =>
       osSource: osSource,
       location: const .literal('eastus'),
       name: const .literal('vm'),
-      networkInterfaceIds: const .literal(['nic']),
+      networkInterfaceIds: .literal([.literal('nic')]),
       resourceGroupName: .literal('app'),
       size: const .literal('Standard_B1s'),
       osDisk: const LinuxVirtualMachineOsDisk(caching: .readwrite),
@@ -260,7 +260,7 @@ AzurermWindowsVirtualMachine _windowsVm(
   osSource: osSource,
   location: const .literal('eastus'),
   name: const .literal('vm'),
-  networkInterfaceIds: const .literal(['nic']),
+  networkInterfaceIds: .literal([.literal('nic')]),
   resourceGroupName: .literal('app'),
   size: const .literal('Standard_B1s'),
   osDisk: const WindowsVirtualMachineOsDisk(caching: .readwrite),
@@ -274,10 +274,10 @@ AzurermSiteRecoveryVmwareReplicatedVm _vmwareVm(
   diskReplication: diskReplication,
   name: const .literal('replica'),
   physicalServerCredentialName: const .literal('credential'),
-  recoveryReplicationPolicyId: const .literal('policy'),
-  recoveryVaultId: const .literal('vault'),
+  recoveryReplicationPolicyId: .literal('policy'),
+  recoveryVaultId: .literal('vault'),
   sourceVmName: const .literal('source'),
-  targetResourceGroupId: const .literal('rg'),
+  targetResourceGroupId: .literal('rg'),
   targetVmName: const .literal('target'),
 );
 
@@ -501,7 +501,7 @@ void main() {
 
   test('a VMware replicated VM with disk defaults sets both defaults', () {
     final vm = _vmwareVm(
-      const .defaults(
+      .defaults(
         defaultLogStorageAccountId: .literal('logs'),
         defaultRecoveryDiskType: .premiumLrs,
       ),

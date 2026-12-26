@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../recovery/azurerm_recovery_services_vault.dart'
+    show AzurermRecoveryServicesVault;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_backup_policy_file_share`.
@@ -279,7 +281,7 @@ final class AzurermBackupPolicyFileShare extends Resource {
     super.localName, {
     BackupPolicyFileShareBackupTier? backupTier,
     required TfArg<String> name,
-    required TfArg<String> recoveryVaultName,
+    required RefTo<AzurermRecoveryServicesVault> recoveryVaultName,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     TfArg<num>? snapshotRetentionInDays,
     TfArg<String>? timezone,
@@ -297,7 +299,7 @@ final class AzurermBackupPolicyFileShare extends Resource {
          argMap: {
            'backup_tier': ?backupTier,
            'name': name,
-           'recovery_vault_name': recoveryVaultName,
+           'recovery_vault_name': recoveryVaultName.encodeAs('name'),
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'snapshot_retention_in_days': ?snapshotRetentionInDays,
            'timezone': ?timezone,

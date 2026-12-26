@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_protection/azurerm_data_protection_backup_vault.dart'
+    show AzurermDataProtectionBackupVault;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_data_protection_backup_policy_kubernetes_cluster`.
@@ -222,7 +224,7 @@ final class AzurermDataProtectionBackupPolicyKubernetesCluster
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     TfArg<String>? timeZone,
-    required TfArg<String> vaultName,
+    required RefTo<AzurermDataProtectionBackupVault> vaultName,
     required DataProtectionBackupPolicyKubernetesClusterDefaultRetentionRule
     defaultRetentionRule,
     List<DataProtectionBackupPolicyKubernetesClusterRetentionRule>?
@@ -238,7 +240,7 @@ final class AzurermDataProtectionBackupPolicyKubernetesCluster
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'time_zone': ?timeZone,
-           'vault_name': vaultName,
+           'vault_name': vaultName.encodeAs('name'),
            'default_retention_rule': TfArg.literal(
              defaultRetentionRule.encode(),
            ),

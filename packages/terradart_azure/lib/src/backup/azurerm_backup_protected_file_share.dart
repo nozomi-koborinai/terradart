@@ -2,7 +2,13 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../backup/azurerm_backup_policy_file_share.dart'
+    show AzurermBackupPolicyFileShare;
+import '../recovery/azurerm_recovery_services_vault.dart'
+    show AzurermRecoveryServicesVault;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../storage/azurerm_storage_share.dart' show AzurermStorageShare;
 
 /// Sensitive field paths for `azurerm_backup_protected_file_share`.
 const Set<String> _azurermBackupProtectedFileShareSensitive = <String>{};
@@ -14,11 +20,11 @@ const Set<String> _azurermBackupProtectedFileShareSensitive = <String>{};
 final class AzurermBackupProtectedFileShare extends Resource {
   AzurermBackupProtectedFileShare(
     super.localName, {
-    required TfArg<String> backupPolicyId,
-    required TfArg<String> recoveryVaultName,
+    required RefTo<AzurermBackupPolicyFileShare> backupPolicyId,
+    required RefTo<AzurermRecoveryServicesVault> recoveryVaultName,
     required RefTo<AzurermResourceGroup> resourceGroupName,
-    required TfArg<String> sourceFileShareName,
-    required TfArg<String> sourceStorageAccountId,
+    required RefTo<AzurermStorageShare> sourceFileShareName,
+    required RefTo<AzurermStorageAccount> sourceStorageAccountId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -26,11 +32,11 @@ final class AzurermBackupProtectedFileShare extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'backup_policy_id': backupPolicyId,
-           'recovery_vault_name': recoveryVaultName,
+           'backup_policy_id': backupPolicyId.encodeAs('id'),
+           'recovery_vault_name': recoveryVaultName.encodeAs('name'),
            'resource_group_name': resourceGroupName.encodeAs('name'),
-           'source_file_share_name': sourceFileShareName,
-           'source_storage_account_id': sourceStorageAccountId,
+           'source_file_share_name': sourceFileShareName.encodeAs('name'),
+           'source_storage_account_id': sourceStorageAccountId.encodeAs('id'),
          },
        );
 

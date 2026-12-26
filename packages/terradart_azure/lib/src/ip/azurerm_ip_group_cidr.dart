@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ip/azurerm_ip_group.dart' show AzurermIpGroup;
+
 /// Sensitive field paths for `azurerm_ip_group_cidr`.
 const Set<String> _azurermIpGroupCidrSensitive = <String>{};
 
@@ -12,14 +14,14 @@ final class AzurermIpGroupCidr extends Resource {
   AzurermIpGroupCidr(
     super.localName, {
     required TfArg<String> cidr,
-    required TfArg<String> ipGroupId,
+    required RefTo<AzurermIpGroup> ipGroupId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'cidr': cidr, 'ip_group_id': ipGroupId},
+         argMap: {'cidr': cidr, 'ip_group_id': ipGroupId.encodeAs('id')},
        );
 
   static const String tfType = 'azurerm_ip_group_cidr';

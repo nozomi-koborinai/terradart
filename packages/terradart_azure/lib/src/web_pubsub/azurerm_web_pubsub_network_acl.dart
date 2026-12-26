@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/azurerm_private_endpoint.dart' show AzurermPrivateEndpoint;
+import '../web_pubsub/azurerm_web_pubsub.dart' show AzurermWebPubsub;
+
 /// Sensitive field paths for `azurerm_web_pubsub_network_acl`.
 const Set<String> _azurermWebPubsubNetworkAclSensitive = <String>{};
 
@@ -37,13 +40,13 @@ final class WebPubsubNetworkAclPrivateEndpoint {
 
   final EnumList<WebPubsubNetworkAclDeniedRequestTypes>? deniedRequestTypes;
 
-  final TfArg<String> id;
+  final RefTo<AzurermPrivateEndpoint> id;
 
   @internal
   Map<String, Object?> encode() => {
     'allowed_request_types': ?allowedRequestTypes?.toTfJson(),
     'denied_request_types': ?deniedRequestTypes?.toTfJson(),
-    'id': id.toTfJson(),
+    'id': id.encodeAs('id').toTfJson(),
   };
 }
 
@@ -194,7 +197,7 @@ final class AzurermWebPubsubNetworkAcl extends Resource {
   AzurermWebPubsubNetworkAcl(
     super.localName, {
     WebPubsubNetworkAclDefaultAction? defaultAction,
-    required TfArg<String> webPubsubId,
+    required RefTo<AzurermWebPubsub> webPubsubId,
     List<WebPubsubNetworkAclPrivateEndpoint>? privateEndpoint,
     required WebPubsubNetworkAclPublicNetwork publicNetwork,
     super.lifecycle,
@@ -205,7 +208,7 @@ final class AzurermWebPubsubNetworkAcl extends Resource {
          terraformType: tfType,
          argMap: {
            'default_action': ?defaultAction,
-           'web_pubsub_id': webPubsubId,
+           'web_pubsub_id': webPubsubId.encodeAs('id'),
            if (privateEndpoint != null)
              'private_endpoint': TfArg.literal([
                for (final e in privateEndpoint) e.encode(),

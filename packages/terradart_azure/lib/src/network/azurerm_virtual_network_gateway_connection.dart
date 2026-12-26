@@ -3,6 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/azurerm_local_network_gateway.dart'
+    show AzurermLocalNetworkGateway;
+import '../network/azurerm_virtual_network_gateway.dart'
+    show AzurermVirtualNetworkGateway;
+import '../network/azurerm_virtual_network_gateway_nat_rule.dart'
+    show AzurermVirtualNetworkGatewayNatRule;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_virtual_network_gateway_connection`.
@@ -461,15 +467,15 @@ final class AzurermVirtualNetworkGatewayConnection extends Resource {
     VirtualNetworkGatewayConnectionMode? connectionMode,
     VirtualNetworkGatewayConnectionProtocol? connectionProtocol,
     TfArg<num>? dpdTimeoutSeconds,
-    TfArg<List<String>>? egressNatRuleIds,
+    TfArg<List<RefTo<AzurermVirtualNetworkGatewayNatRule>>>? egressNatRuleIds,
     TfArg<String>? expressRouteCircuitId,
     TfArg<bool>? expressRouteGatewayBypass,
-    TfArg<List<String>>? ingressNatRuleIds,
+    TfArg<List<RefTo<AzurermVirtualNetworkGatewayNatRule>>>? ingressNatRuleIds,
     TfArg<bool>? localAzureIpAddressEnabled,
-    TfArg<String>? localNetworkGatewayId,
+    RefTo<AzurermLocalNetworkGateway>? localNetworkGatewayId,
     required TfArg<String> location,
     required TfArg<String> name,
-    TfArg<String>? peerVirtualNetworkGatewayId,
+    RefTo<AzurermVirtualNetworkGateway>? peerVirtualNetworkGatewayId,
     TfArg<bool>? privateLinkFastPathEnabled,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     TfArg<num>? routingWeight,
@@ -477,7 +483,7 @@ final class AzurermVirtualNetworkGatewayConnection extends Resource {
     TfArg<Map<String, String>>? tags,
     required VirtualNetworkGatewayConnectionType type,
     TfArg<bool>? usePolicyBasedTrafficSelectors,
-    required TfArg<String> virtualNetworkGatewayId,
+    required RefTo<AzurermVirtualNetworkGateway> virtualNetworkGatewayId,
     VirtualNetworkGatewayConnectionCustomBgpAddresses? customBgpAddresses,
     VirtualNetworkGatewayConnectionIpsecPolicy? ipsecPolicy,
     List<VirtualNetworkGatewayConnectionTrafficSelectorPolicy>?
@@ -494,15 +500,16 @@ final class AzurermVirtualNetworkGatewayConnection extends Resource {
            'connection_mode': ?connectionMode,
            'connection_protocol': ?connectionProtocol,
            'dpd_timeout_seconds': ?dpdTimeoutSeconds,
-           'egress_nat_rule_ids': ?egressNatRuleIds,
+           'egress_nat_rule_ids': ?egressNatRuleIds?.encodeAs('id'),
            'express_route_circuit_id': ?expressRouteCircuitId,
            'express_route_gateway_bypass': ?expressRouteGatewayBypass,
-           'ingress_nat_rule_ids': ?ingressNatRuleIds,
+           'ingress_nat_rule_ids': ?ingressNatRuleIds?.encodeAs('id'),
            'local_azure_ip_address_enabled': ?localAzureIpAddressEnabled,
-           'local_network_gateway_id': ?localNetworkGatewayId,
+           'local_network_gateway_id': ?localNetworkGatewayId?.encodeAs('id'),
            'location': location,
            'name': name,
-           'peer_virtual_network_gateway_id': ?peerVirtualNetworkGatewayId,
+           'peer_virtual_network_gateway_id': ?peerVirtualNetworkGatewayId
+               ?.encodeAs('id'),
            'private_link_fast_path_enabled': ?privateLinkFastPathEnabled,
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'routing_weight': ?routingWeight,
@@ -511,7 +518,7 @@ final class AzurermVirtualNetworkGatewayConnection extends Resource {
            'type': type,
            'use_policy_based_traffic_selectors':
                ?usePolicyBasedTrafficSelectors,
-           'virtual_network_gateway_id': virtualNetworkGatewayId,
+           'virtual_network_gateway_id': virtualNetworkGatewayId.encodeAs('id'),
            if (customBgpAddresses != null)
              'custom_bgp_addresses': TfArg.literal(customBgpAddresses.encode()),
            if (ipsecPolicy != null)

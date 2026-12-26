@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_protection/azurerm_data_protection_backup_vault.dart'
+    show AzurermDataProtectionBackupVault;
+
 /// Sensitive field paths for `azurerm_data_protection_backup_vault_customer_managed_key`.
 const Set<String> _azurermDataProtectionBackupVaultCustomerManagedKeySensitive =
     <String>{};
@@ -11,7 +14,8 @@ final class AzurermDataProtectionBackupVaultCustomerManagedKey
     extends Resource {
   AzurermDataProtectionBackupVaultCustomerManagedKey(
     super.localName, {
-    required TfArg<String> dataProtectionBackupVaultId,
+    required RefTo<AzurermDataProtectionBackupVault>
+    dataProtectionBackupVaultId,
     required TfArg<String> keyVaultKeyId,
     super.lifecycle,
     super.dependsOn,
@@ -20,7 +24,8 @@ final class AzurermDataProtectionBackupVaultCustomerManagedKey
   }) : super(
          terraformType: tfType,
          argMap: {
-           'data_protection_backup_vault_id': dataProtectionBackupVaultId,
+           'data_protection_backup_vault_id': dataProtectionBackupVaultId
+               .encodeAs('id'),
            'key_vault_key_id': keyVaultKeyId,
          },
        );

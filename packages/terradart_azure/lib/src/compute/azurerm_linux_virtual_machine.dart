@@ -3,8 +3,27 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/azurerm_availability_set.dart' show AzurermAvailabilitySet;
+import '../compute/azurerm_dedicated_host.dart' show AzurermDedicatedHost;
+import '../compute/azurerm_dedicated_host_group.dart'
+    show AzurermDedicatedHostGroup;
+import '../compute/azurerm_disk_encryption_set.dart'
+    show AzurermDiskEncryptionSet;
+import '../compute/azurerm_gallery_application_version.dart'
+    show AzurermGalleryApplicationVersion;
+import '../compute/azurerm_orchestrated_virtual_machine_scale_set.dart'
+    show AzurermOrchestratedVirtualMachineScaleSet;
+import '../compute/azurerm_proximity_placement_group.dart'
+    show AzurermProximityPlacementGroup;
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
 import '../key_vault/azurerm_key_vault.dart' show AzurermKeyVault;
+import '../key_vault/azurerm_key_vault_certificate.dart'
+    show AzurermKeyVaultCertificate;
+import '../network/azurerm_network_interface.dart' show AzurermNetworkInterface;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../storage/azurerm_storage_blob.dart' show AzurermStorageBlob;
 
 /// Sensitive field paths for `azurerm_linux_virtual_machine`.
 const Set<String> _azurermLinuxVirtualMachineSensitive = <String>{
@@ -377,12 +396,12 @@ sealed class LinuxVirtualMachineDedicatedHost {
 
   /// Sets `dedicated_host_group_id`.
   const factory LinuxVirtualMachineDedicatedHost.dedicatedHostGroupId(
-    TfArg<String> dedicatedHostGroupId,
+    RefTo<AzurermDedicatedHostGroup> dedicatedHostGroupId,
   ) = LinuxVirtualMachineDedicatedHostGroupId;
 
   /// Sets `dedicated_host_id`.
   const factory LinuxVirtualMachineDedicatedHost.dedicatedHostId(
-    TfArg<String> dedicatedHostId,
+    RefTo<AzurermDedicatedHost> dedicatedHostId,
   ) = LinuxVirtualMachineDedicatedHostId;
 
   /// The Terraform argument this choice sets.
@@ -403,7 +422,7 @@ final class LinuxVirtualMachineDedicatedHostGroupId
     extends LinuxVirtualMachineDedicatedHost {
   const LinuxVirtualMachineDedicatedHostGroupId(this.dedicatedHostGroupId);
 
-  final TfArg<String> dedicatedHostGroupId;
+  final RefTo<AzurermDedicatedHostGroup> dedicatedHostGroupId;
 
   @internal
   @override
@@ -412,13 +431,13 @@ final class LinuxVirtualMachineDedicatedHostGroupId
   @internal
   @override
   Map<String, Object?> encode() => {
-    'dedicated_host_group_id': dedicatedHostGroupId.toTfJson(),
+    'dedicated_host_group_id': dedicatedHostGroupId.encodeAs('id').toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'dedicated_host_group_id': dedicatedHostGroupId,
+    'dedicated_host_group_id': dedicatedHostGroupId.encodeAs('id'),
   };
 }
 
@@ -427,7 +446,7 @@ final class LinuxVirtualMachineDedicatedHostId
     extends LinuxVirtualMachineDedicatedHost {
   const LinuxVirtualMachineDedicatedHostId(this.dedicatedHostId);
 
-  final TfArg<String> dedicatedHostId;
+  final RefTo<AzurermDedicatedHost> dedicatedHostId;
 
   @internal
   @override
@@ -436,13 +455,13 @@ final class LinuxVirtualMachineDedicatedHostId
   @internal
   @override
   Map<String, Object?> encode() => {
-    'dedicated_host_id': dedicatedHostId.toTfJson(),
+    'dedicated_host_id': dedicatedHostId.encodeAs('id').toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'dedicated_host_id': dedicatedHostId,
+    'dedicated_host_id': dedicatedHostId.encodeAs('id'),
   };
 }
 
@@ -492,11 +511,13 @@ final class LinuxVirtualMachineAdminSshKey {
 final class LinuxVirtualMachineBootDiagnostics {
   const LinuxVirtualMachineBootDiagnostics({this.storageAccountUri});
 
-  final TfArg<String>? storageAccountUri;
+  final RefTo<AzurermStorageAccount>? storageAccountUri;
 
   @internal
   Map<String, Object?> encode() => {
-    'storage_account_uri': ?storageAccountUri?.toTfJson(),
+    'storage_account_uri': ?storageAccountUri
+        ?.encodeAs('primary_blob_endpoint')
+        .toTfJson(),
   };
 }
 
@@ -515,7 +536,7 @@ final class LinuxVirtualMachineGalleryApplication {
 
   final TfArg<bool>? automaticUpgradeEnabled;
 
-  final TfArg<String>? configurationBlobUri;
+  final RefTo<AzurermStorageBlob>? configurationBlobUri;
 
   final TfArg<num>? order;
 
@@ -523,17 +544,17 @@ final class LinuxVirtualMachineGalleryApplication {
 
   final TfArg<bool>? treatFailureAsDeploymentFailureEnabled;
 
-  final TfArg<String> versionId;
+  final RefTo<AzurermGalleryApplicationVersion> versionId;
 
   @internal
   Map<String, Object?> encode() => {
     'automatic_upgrade_enabled': ?automaticUpgradeEnabled?.toTfJson(),
-    'configuration_blob_uri': ?configurationBlobUri?.toTfJson(),
+    'configuration_blob_uri': ?configurationBlobUri?.encodeAs('id').toTfJson(),
     'order': ?order?.toTfJson(),
     'tag': ?tag?.toTfJson(),
     'treat_failure_as_deployment_failure_enabled':
         ?treatFailureAsDeploymentFailureEnabled?.toTfJson(),
-    'version_id': versionId.toTfJson(),
+    'version_id': versionId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -543,13 +564,13 @@ final class LinuxVirtualMachineGalleryApplication {
 final class LinuxVirtualMachineIdentity {
   const LinuxVirtualMachineIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -608,12 +629,12 @@ sealed class LinuxVirtualMachineEncryptionSet {
 
   /// Sets `disk_encryption_set_id`.
   const factory LinuxVirtualMachineEncryptionSet.diskEncryptionSetId(
-    TfArg<String> diskEncryptionSetId,
+    RefTo<AzurermDiskEncryptionSet> diskEncryptionSetId,
   ) = LinuxVirtualMachineEncryptionSetDiskEncryptionSetId;
 
   /// Sets `secure_vm_disk_encryption_set_id`.
   const factory LinuxVirtualMachineEncryptionSet.secureVmDiskEncryptionSetId(
-    TfArg<String> secureVmDiskEncryptionSetId,
+    RefTo<AzurermDiskEncryptionSet> secureVmDiskEncryptionSetId,
   ) = LinuxVirtualMachineEncryptionSetSecureVmDiskEncryptionSetId;
 
   /// The Terraform argument this choice sets.
@@ -631,7 +652,7 @@ final class LinuxVirtualMachineEncryptionSetDiskEncryptionSetId
     this.diskEncryptionSetId,
   );
 
-  final TfArg<String> diskEncryptionSetId;
+  final RefTo<AzurermDiskEncryptionSet> diskEncryptionSetId;
 
   @internal
   @override
@@ -640,7 +661,7 @@ final class LinuxVirtualMachineEncryptionSetDiskEncryptionSetId
   @internal
   @override
   Map<String, Object?> encode() => {
-    'disk_encryption_set_id': diskEncryptionSetId.toTfJson(),
+    'disk_encryption_set_id': diskEncryptionSetId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -651,7 +672,7 @@ final class LinuxVirtualMachineEncryptionSetSecureVmDiskEncryptionSetId
     this.secureVmDiskEncryptionSetId,
   );
 
-  final TfArg<String> secureVmDiskEncryptionSetId;
+  final RefTo<AzurermDiskEncryptionSet> secureVmDiskEncryptionSetId;
 
   @internal
   @override
@@ -660,7 +681,9 @@ final class LinuxVirtualMachineEncryptionSetSecureVmDiskEncryptionSetId
   @internal
   @override
   Map<String, Object?> encode() => {
-    'secure_vm_disk_encryption_set_id': secureVmDiskEncryptionSetId.toTfJson(),
+    'secure_vm_disk_encryption_set_id': secureVmDiskEncryptionSetId
+        .encodeAs('id')
+        .toTfJson(),
   };
 }
 
@@ -885,10 +908,12 @@ final class LinuxVirtualMachineSecret {
 final class LinuxVirtualMachineCertificate {
   const LinuxVirtualMachineCertificate({required this.url});
 
-  final TfArg<String> url;
+  final RefTo<AzurermKeyVaultCertificate> url;
 
   @internal
-  Map<String, Object?> encode() => {'url': url.toTfJson()};
+  Map<String, Object?> encode() => {
+    'url': url.encodeAs('secret_id').toTfJson(),
+  };
 }
 
 /// Typed helper for the `source_image_reference` block of
@@ -948,7 +973,7 @@ final class AzurermLinuxVirtualMachine extends Resource {
     Sensitive<String>? adminPassword,
     required LinuxVirtualMachineOsSource osSource,
     TfArg<bool>? allowExtensionOperations,
-    TfArg<String>? availabilitySetId,
+    RefTo<AzurermAvailabilitySet>? availabilitySetId,
     TfArg<bool>? bypassPlatformSafetyChecksOnUserScheduleEnabled,
     TfArg<String>? capacityReservationGroupId,
     TfArg<String>? computerName,
@@ -964,20 +989,20 @@ final class AzurermLinuxVirtualMachine extends Resource {
     required TfArg<String> location,
     TfArg<num>? maxBidPrice,
     required TfArg<String> name,
-    required TfArg<List<String>> networkInterfaceIds,
+    required TfArg<List<RefTo<AzurermNetworkInterface>>> networkInterfaceIds,
     LinuxVirtualMachinePatchAssessmentMode? patchAssessmentMode,
     LinuxVirtualMachinePatchMode? patchMode,
     TfArg<num>? platformFaultDomain,
     LinuxVirtualMachinePriority? priority,
     TfArg<bool>? provisionVmAgent,
-    TfArg<String>? proximityPlacementGroupId,
+    RefTo<AzurermProximityPlacementGroup>? proximityPlacementGroupId,
     LinuxVirtualMachineRebootSetting? rebootSetting,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     TfArg<bool>? secureBootEnabled,
     required TfArg<String> size,
     TfArg<Map<String, String>>? tags,
     TfArg<String>? userData,
-    TfArg<String>? virtualMachineScaleSetId,
+    RefTo<AzurermOrchestratedVirtualMachineScaleSet>? virtualMachineScaleSetId,
     TfArg<bool>? vtpmEnabled,
     TfArg<String>? zone,
     LinuxVirtualMachineAdditionalCapabilities? additionalCapabilities,
@@ -1000,7 +1025,7 @@ final class AzurermLinuxVirtualMachine extends Resource {
            'admin_password': ?adminPassword,
            ...osSource.argMap,
            'allow_extension_operations': ?allowExtensionOperations,
-           'availability_set_id': ?availabilitySetId,
+           'availability_set_id': ?availabilitySetId?.encodeAs('id'),
            'bypass_platform_safety_checks_on_user_schedule_enabled':
                ?bypassPlatformSafetyChecksOnUserScheduleEnabled,
            'capacity_reservation_group_id': ?capacityReservationGroupId,
@@ -1017,20 +1042,24 @@ final class AzurermLinuxVirtualMachine extends Resource {
            'location': location,
            'max_bid_price': ?maxBidPrice,
            'name': name,
-           'network_interface_ids': networkInterfaceIds,
+           'network_interface_ids': networkInterfaceIds.encodeAs('id'),
            'patch_assessment_mode': ?patchAssessmentMode,
            'patch_mode': ?patchMode,
            'platform_fault_domain': ?platformFaultDomain,
            'priority': ?priority,
            'provision_vm_agent': ?provisionVmAgent,
-           'proximity_placement_group_id': ?proximityPlacementGroupId,
+           'proximity_placement_group_id': ?proximityPlacementGroupId?.encodeAs(
+             'id',
+           ),
            'reboot_setting': ?rebootSetting,
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'secure_boot_enabled': ?secureBootEnabled,
            'size': size,
            'tags': ?tags,
            'user_data': ?userData,
-           'virtual_machine_scale_set_id': ?virtualMachineScaleSetId,
+           'virtual_machine_scale_set_id': ?virtualMachineScaleSetId?.encodeAs(
+             'id',
+           ),
            'vtpm_enabled': ?vtpmEnabled,
            'zone': ?zone,
            if (additionalCapabilities != null)

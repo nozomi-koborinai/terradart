@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../mssql/azurerm_mssql_failover_group.dart';
+import '../mssql/azurerm_mssql_server.dart' show AzurermMssqlServer;
 
 /// Sensitive field paths for `azurerm_mssql_failover_group`.
 const Set<String> _azurermMssqlFailoverGroupSensitive = <String>{};
@@ -12,13 +13,13 @@ final class DataAzurermMssqlFailoverGroup extends Data {
   DataAzurermMssqlFailoverGroup(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> serverId,
+    required RefTo<AzurermMssqlServer> serverId,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'name': name, 'server_id': serverId},
+         argMap: {'name': name, 'server_id': serverId.encodeAs('id')},
        );
 
   static const String tfType = 'azurerm_mssql_failover_group';

@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cosmosdb/azurerm_cosmosdb_account.dart' show AzurermCosmosdbAccount;
 import '../cosmosdb/azurerm_cosmosdb_mongo_database.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -15,7 +16,7 @@ const Set<String> _azurermCosmosdbMongoDatabaseSensitive = <String>{};
 final class DataAzurermCosmosdbMongoDatabase extends Data {
   DataAzurermCosmosdbMongoDatabase(
     super.localName, {
-    required TfArg<String> accountName,
+    required RefTo<AzurermCosmosdbAccount> accountName,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     super.dependsOn,
@@ -24,7 +25,7 @@ final class DataAzurermCosmosdbMongoDatabase extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'account_name': accountName,
+           'account_name': accountName.encodeAs('name'),
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },

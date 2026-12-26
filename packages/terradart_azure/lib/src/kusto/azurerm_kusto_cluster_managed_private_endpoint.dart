@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../kusto/azurerm_kusto_cluster.dart' show AzurermKustoCluster;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_kusto_cluster_managed_private_endpoint`.
@@ -14,7 +15,7 @@ const Set<String> _azurermKustoClusterManagedPrivateEndpointSensitive =
 final class AzurermKustoClusterManagedPrivateEndpoint extends Resource {
   AzurermKustoClusterManagedPrivateEndpoint(
     super.localName, {
-    required TfArg<String> clusterName,
+    required RefTo<AzurermKustoCluster> clusterName,
     required TfArg<String> groupId,
     required TfArg<String> name,
     required TfArg<String> privateLinkResourceId,
@@ -28,7 +29,7 @@ final class AzurermKustoClusterManagedPrivateEndpoint extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cluster_name': clusterName,
+           'cluster_name': clusterName.encodeAs('name'),
            'group_id': groupId,
            'name': name,
            'private_link_resource_id': privateLinkResourceId,

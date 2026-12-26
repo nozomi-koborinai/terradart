@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iothub/azurerm_iothub.dart' show AzurermIothub;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_iothub_certificate`.
@@ -16,7 +17,7 @@ final class AzurermIothubCertificate extends Resource {
   AzurermIothubCertificate(
     super.localName, {
     required Sensitive<String> certificateContent,
-    required TfArg<String> iothubName,
+    required RefTo<AzurermIothub> iothubName,
     TfArg<bool>? isVerified,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
@@ -28,7 +29,7 @@ final class AzurermIothubCertificate extends Resource {
          terraformType: tfType,
          argMap: {
            'certificate_content': certificateContent,
-           'iothub_name': iothubName,
+           'iothub_name': iothubName.encodeAs('name'),
            'is_verified': ?isVerified,
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),

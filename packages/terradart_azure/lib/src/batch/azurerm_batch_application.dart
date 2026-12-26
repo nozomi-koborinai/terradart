@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../batch/azurerm_batch_account.dart' show AzurermBatchAccount;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_batch_application`.
@@ -13,7 +14,7 @@ const Set<String> _azurermBatchApplicationSensitive = <String>{};
 final class AzurermBatchApplication extends Resource {
   AzurermBatchApplication(
     super.localName, {
-    required TfArg<String> accountName,
+    required RefTo<AzurermBatchAccount> accountName,
     TfArg<bool>? allowUpdates,
     TfArg<String>? defaultVersion,
     TfArg<String>? displayName,
@@ -26,7 +27,7 @@ final class AzurermBatchApplication extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'account_name': accountName,
+           'account_name': accountName.encodeAs('name'),
            'allow_updates': ?allowUpdates,
            'default_version': ?defaultVersion,
            'display_name': ?displayName,

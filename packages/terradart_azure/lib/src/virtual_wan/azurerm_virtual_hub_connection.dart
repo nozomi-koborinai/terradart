@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/azurerm_virtual_network.dart' show AzurermVirtualNetwork;
+import '../route/azurerm_route_map.dart' show AzurermRouteMap;
+import '../virtual_wan/azurerm_virtual_hub.dart' show AzurermVirtualHub;
+
 /// Sensitive field paths for `azurerm_virtual_hub_connection`.
 const Set<String> _azurermVirtualHubConnectionSensitive = <String>{};
 
@@ -22,9 +26,9 @@ final class VirtualHubConnectionRouting {
 
   final TfArg<String>? associatedRouteTableId;
 
-  final TfArg<String>? inboundRouteMapId;
+  final RefTo<AzurermRouteMap>? inboundRouteMapId;
 
-  final TfArg<String>? outboundRouteMapId;
+  final RefTo<AzurermRouteMap>? outboundRouteMapId;
 
   final VirtualHubConnectionStaticVnetLocalRouteOverrideCriteria?
   staticVnetLocalRouteOverrideCriteria;
@@ -38,8 +42,8 @@ final class VirtualHubConnectionRouting {
   @internal
   Map<String, Object?> encode() => {
     'associated_route_table_id': ?associatedRouteTableId?.toTfJson(),
-    'inbound_route_map_id': ?inboundRouteMapId?.toTfJson(),
-    'outbound_route_map_id': ?outboundRouteMapId?.toTfJson(),
+    'inbound_route_map_id': ?inboundRouteMapId?.encodeAs('id').toTfJson(),
+    'outbound_route_map_id': ?outboundRouteMapId?.encodeAs('id').toTfJson(),
     'static_vnet_local_route_override_criteria':
         ?staticVnetLocalRouteOverrideCriteria?.toTfJson(),
     'static_vnet_propagate_static_routes_enabled':
@@ -129,8 +133,8 @@ final class AzurermVirtualHubConnection extends Resource {
     super.localName, {
     TfArg<bool>? internetSecurityEnabled,
     required TfArg<String> name,
-    required TfArg<String> remoteVirtualNetworkId,
-    required TfArg<String> virtualHubId,
+    required RefTo<AzurermVirtualNetwork> remoteVirtualNetworkId,
+    required RefTo<AzurermVirtualHub> virtualHubId,
     VirtualHubConnectionRouting? routing,
     super.lifecycle,
     super.dependsOn,
@@ -141,8 +145,8 @@ final class AzurermVirtualHubConnection extends Resource {
          argMap: {
            'internet_security_enabled': ?internetSecurityEnabled,
            'name': name,
-           'remote_virtual_network_id': remoteVirtualNetworkId,
-           'virtual_hub_id': virtualHubId,
+           'remote_virtual_network_id': remoteVirtualNetworkId.encodeAs('id'),
+           'virtual_hub_id': virtualHubId.encodeAs('id'),
            if (routing != null) 'routing': TfArg.literal(routing.encode()),
          },
        );

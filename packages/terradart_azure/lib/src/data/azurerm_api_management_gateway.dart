@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_management/azurerm_api_management.dart'
+    show AzurermApiManagement;
 import '../api_management/azurerm_api_management_gateway.dart';
 
 /// Sensitive field paths for `azurerm_api_management_gateway`.
@@ -14,14 +16,17 @@ const Set<String> _azurermApiManagementGatewaySensitive = <String>{};
 final class DataAzurermApiManagementGateway extends Data {
   DataAzurermApiManagementGateway(
     super.localName, {
-    required TfArg<String> apiManagementId,
+    required RefTo<AzurermApiManagement> apiManagementId,
     required TfArg<String> name,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'api_management_id': apiManagementId, 'name': name},
+         argMap: {
+           'api_management_id': apiManagementId.encodeAs('id'),
+           'name': name,
+         },
        );
 
   static const String tfType = 'azurerm_api_management_gateway';

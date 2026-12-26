@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_management/azurerm_api_management.dart'
+    show AzurermApiManagement;
 import '../api_management/azurerm_api_management_api.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -15,7 +17,7 @@ const Set<String> _azurermApiManagementApiSensitive = <String>{};
 final class DataAzurermApiManagementApi extends Data {
   DataAzurermApiManagementApi(
     super.localName, {
-    required TfArg<String> apiManagementName,
+    required RefTo<AzurermApiManagement> apiManagementName,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     required TfArg<String> revision,
@@ -25,7 +27,7 @@ final class DataAzurermApiManagementApi extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_management_name': apiManagementName,
+           'api_management_name': apiManagementName.encodeAs('name'),
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'revision': revision,

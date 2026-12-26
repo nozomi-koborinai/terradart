@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../nginx/azurerm_nginx_deployment.dart' show AzurermNginxDeployment;
+
 /// Sensitive field paths for `azurerm_nginx_api_key`.
 const Set<String> _azurermNginxApiKeySensitive = <String>{'secret_text'};
 
@@ -11,7 +13,7 @@ final class AzurermNginxApiKey extends Resource {
     super.localName, {
     required TfArg<String> endDateTime,
     required TfArg<String> name,
-    required TfArg<String> nginxDeploymentId,
+    required RefTo<AzurermNginxDeployment> nginxDeploymentId,
     required Sensitive<String> secretText,
     super.lifecycle,
     super.dependsOn,
@@ -22,7 +24,7 @@ final class AzurermNginxApiKey extends Resource {
          argMap: {
            'end_date_time': endDateTime,
            'name': name,
-           'nginx_deployment_id': nginxDeploymentId,
+           'nginx_deployment_id': nginxDeploymentId.encodeAs('id'),
            'secret_text': secretText,
          },
        );

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../batch/azurerm_batch_pool.dart' show AzurermBatchPool;
+
 /// Sensitive field paths for `azurerm_batch_job`.
 const Set<String> _azurermBatchJobSensitive = <String>{};
 
@@ -9,7 +11,7 @@ const Set<String> _azurermBatchJobSensitive = <String>{};
 final class AzurermBatchJob extends Resource {
   AzurermBatchJob(
     super.localName, {
-    required TfArg<String> batchPoolId,
+    required RefTo<AzurermBatchPool> batchPoolId,
     TfArg<Map<String, String>>? commonEnvironmentProperties,
     TfArg<String>? displayName,
     required TfArg<String> name,
@@ -22,7 +24,7 @@ final class AzurermBatchJob extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'batch_pool_id': batchPoolId,
+           'batch_pool_id': batchPoolId.encodeAs('id'),
            'common_environment_properties': ?commonEnvironmentProperties,
            'display_name': ?displayName,
            'name': name,

@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../healthcare/azurerm_healthcare_fhir_service.dart'
+    show AzurermHealthcareFhirService;
+import '../healthcare/azurerm_healthcare_medtech_service.dart'
+    show AzurermHealthcareMedtechService;
+
 /// Sensitive field paths for `azurerm_healthcare_medtech_service_fhir_destination`.
 const Set<String> _azurermHealthcareMedtechServiceFhirDestinationSensitive =
     <String>{};
@@ -43,11 +48,11 @@ final class AzurermHealthcareMedtechServiceFhirDestination extends Resource {
   AzurermHealthcareMedtechServiceFhirDestination(
     super.localName, {
     required TfArg<String> destinationFhirMappingJson,
-    required TfArg<String> destinationFhirServiceId,
+    required RefTo<AzurermHealthcareFhirService> destinationFhirServiceId,
     required HealthcareMedtechServiceFhirDestinationIdentityResolutionType
     destinationIdentityResolutionType,
     required TfArg<String> location,
-    required TfArg<String> medtechServiceId,
+    required RefTo<AzurermHealthcareMedtechService> medtechServiceId,
     required TfArg<String> name,
     super.lifecycle,
     super.dependsOn,
@@ -57,11 +62,13 @@ final class AzurermHealthcareMedtechServiceFhirDestination extends Resource {
          terraformType: tfType,
          argMap: {
            'destination_fhir_mapping_json': destinationFhirMappingJson,
-           'destination_fhir_service_id': destinationFhirServiceId,
+           'destination_fhir_service_id': destinationFhirServiceId.encodeAs(
+             'id',
+           ),
            'destination_identity_resolution_type':
                destinationIdentityResolutionType,
            'location': location,
-           'medtech_service_id': medtechServiceId,
+           'medtech_service_id': medtechServiceId.encodeAs('id'),
            'name': name,
          },
        );

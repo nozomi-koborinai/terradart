@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../kubernetes/azurerm_kubernetes_cluster.dart'
+    show AzurermKubernetesCluster;
+
 /// Sensitive field paths for `azurerm_kubernetes_cluster_trusted_access_role_binding`.
 const Set<String> _azurermKubernetesClusterTrustedAccessRoleBindingSensitive =
     <String>{};
@@ -10,7 +13,7 @@ const Set<String> _azurermKubernetesClusterTrustedAccessRoleBindingSensitive =
 final class AzurermKubernetesClusterTrustedAccessRoleBinding extends Resource {
   AzurermKubernetesClusterTrustedAccessRoleBinding(
     super.localName, {
-    required TfArg<String> kubernetesClusterId,
+    required RefTo<AzurermKubernetesCluster> kubernetesClusterId,
     required TfArg<String> name,
     required TfArg<List<String>> roles,
     required TfArg<String> sourceResourceId,
@@ -21,7 +24,7 @@ final class AzurermKubernetesClusterTrustedAccessRoleBinding extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'kubernetes_cluster_id': kubernetesClusterId,
+           'kubernetes_cluster_id': kubernetesClusterId.encodeAs('id'),
            'name': name,
            'roles': roles,
            'source_resource_id': sourceResourceId,

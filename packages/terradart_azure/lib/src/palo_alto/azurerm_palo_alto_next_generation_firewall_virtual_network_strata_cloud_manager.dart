@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+import '../network/azurerm_public_ip.dart' show AzurermPublicIp;
 import '../network/azurerm_virtual_network.dart' show AzurermVirtualNetwork;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
@@ -104,12 +107,12 @@ final class PaloAltoNextGenerationFirewallVirtualNetworkStrataCloudManagerFronte
 
   final TfArg<num> port;
 
-  final TfArg<String> publicIpAddressId;
+  final RefTo<AzurermPublicIp> publicIpAddressId;
 
   @internal
   Map<String, Object?> encode() => {
     'port': port.toTfJson(),
-    'public_ip_address_id': publicIpAddressId.toTfJson(),
+    'public_ip_address_id': publicIpAddressId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -186,13 +189,13 @@ final class PaloAltoNextGenerationFirewallVirtualNetworkStrataCloudManagerIdenti
     required this.type,
   });
 
-  final TfArg<List<String>> identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>> identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': identityIds.toTfJson(),
+    'identity_ids': identityIds.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -208,9 +211,9 @@ final class PaloAltoNextGenerationFirewallVirtualNetworkStrataCloudManagerNetwor
     required this.vnetConfiguration,
   });
 
-  final TfArg<List<String>>? egressNatIpAddressIds;
+  final TfArg<List<RefTo<AzurermPublicIp>>>? egressNatIpAddressIds;
 
-  final TfArg<List<String>> publicIpAddressIds;
+  final TfArg<List<RefTo<AzurermPublicIp>>> publicIpAddressIds;
 
   final TfArg<List<String>>? trustedAddressRanges;
 
@@ -219,8 +222,10 @@ final class PaloAltoNextGenerationFirewallVirtualNetworkStrataCloudManagerNetwor
 
   @internal
   Map<String, Object?> encode() => {
-    'egress_nat_ip_address_ids': ?egressNatIpAddressIds?.toTfJson(),
-    'public_ip_address_ids': publicIpAddressIds.toTfJson(),
+    'egress_nat_ip_address_ids': ?egressNatIpAddressIds
+        ?.encodeAs('id')
+        .toTfJson(),
+    'public_ip_address_ids': publicIpAddressIds.encodeAs('id').toTfJson(),
     'trusted_address_ranges': ?trustedAddressRanges?.toTfJson(),
     'vnet_configuration': vnetConfiguration.encode(),
   };

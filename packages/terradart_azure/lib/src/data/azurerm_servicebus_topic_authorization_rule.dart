@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../servicebus/azurerm_servicebus_topic.dart'
+    show AzurermServicebusTopic;
 import '../servicebus/azurerm_servicebus_topic_authorization_rule.dart';
 
 /// Sensitive field paths for `azurerm_servicebus_topic_authorization_rule`.
@@ -26,7 +28,7 @@ final class DataAzurermServicebusTopicAuthorizationRule extends Data {
     TfArg<String>? namespaceName,
     TfArg<String>? queueName,
     RefTo<AzurermResourceGroup>? resourceGroupName,
-    TfArg<String>? topicId,
+    RefTo<AzurermServicebusTopic>? topicId,
     TfArg<String>? topicName,
     super.dependsOn,
     super.provider,
@@ -38,7 +40,7 @@ final class DataAzurermServicebusTopicAuthorizationRule extends Data {
            'namespace_name': ?namespaceName,
            'queue_name': ?queueName,
            'resource_group_name': ?resourceGroupName?.encodeAs('name'),
-           'topic_id': ?topicId,
+           'topic_id': ?topicId?.encodeAs('id'),
            'topic_name': ?topicName,
          },
        );

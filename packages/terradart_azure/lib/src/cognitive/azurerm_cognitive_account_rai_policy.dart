@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cognitive/azurerm_cognitive_account.dart'
+    show AzurermCognitiveAccount;
+
 /// Sensitive field paths for `azurerm_cognitive_account_rai_policy`.
 const Set<String> _azurermCognitiveAccountRaiPolicySensitive = <String>{};
 
@@ -140,7 +143,7 @@ final class AzurermCognitiveAccountRaiPolicy extends Resource {
   AzurermCognitiveAccountRaiPolicy(
     super.localName, {
     required TfArg<String> basePolicyName,
-    required TfArg<String> cognitiveAccountId,
+    required RefTo<AzurermCognitiveAccount> cognitiveAccountId,
     CognitiveAccountRaiPolicyMode? mode,
     required TfArg<String> name,
     TfArg<Map<String, String>>? tags,
@@ -153,7 +156,7 @@ final class AzurermCognitiveAccountRaiPolicy extends Resource {
          terraformType: tfType,
          argMap: {
            'base_policy_name': basePolicyName,
-           'cognitive_account_id': cognitiveAccountId,
+           'cognitive_account_id': cognitiveAccountId.encodeAs('id'),
            'mode': ?mode,
            'name': name,
            'tags': ?tags,

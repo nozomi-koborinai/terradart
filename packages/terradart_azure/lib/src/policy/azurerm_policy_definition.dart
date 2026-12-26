@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../management/azurerm_management_group.dart'
+    show AzurermManagementGroup;
+
 /// Sensitive field paths for `azurerm_policy_definition`.
 const Set<String> _azurermPolicyDefinitionSensitive = <String>{};
 
@@ -63,7 +66,7 @@ final class AzurermPolicyDefinition extends Resource {
     super.localName, {
     TfArg<String>? description,
     required TfArg<String> displayName,
-    TfArg<String>? managementGroupId,
+    RefTo<AzurermManagementGroup>? managementGroupId,
     TfArg<String>? metadata,
     required PolicyDefinitionMode mode,
     required TfArg<String> name,
@@ -79,7 +82,7 @@ final class AzurermPolicyDefinition extends Resource {
          argMap: {
            'description': ?description,
            'display_name': displayName,
-           'management_group_id': ?managementGroupId,
+           'management_group_id': ?managementGroupId?.encodeAs('id'),
            'metadata': ?metadata,
            'mode': mode,
            'name': name,

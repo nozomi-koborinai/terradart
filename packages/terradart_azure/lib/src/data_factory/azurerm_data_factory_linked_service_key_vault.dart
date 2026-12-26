@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_factory/azurerm_data_factory.dart' show AzurermDataFactory;
 import '../key_vault/azurerm_key_vault.dart' show AzurermKeyVault;
 
 /// Sensitive field paths for `azurerm_data_factory_linked_service_key_vault`.
@@ -17,7 +18,7 @@ final class AzurermDataFactoryLinkedServiceKeyVault extends Resource {
     super.localName, {
     TfArg<Map<String, String>>? additionalProperties,
     TfArg<List<String>>? annotations,
-    required TfArg<String> dataFactoryId,
+    required RefTo<AzurermDataFactory> dataFactoryId,
     TfArg<String>? description,
     TfArg<String>? integrationRuntimeName,
     required RefTo<AzurermKeyVault> keyVaultId,
@@ -32,7 +33,7 @@ final class AzurermDataFactoryLinkedServiceKeyVault extends Resource {
          argMap: {
            'additional_properties': ?additionalProperties,
            'annotations': ?annotations,
-           'data_factory_id': dataFactoryId,
+           'data_factory_id': dataFactoryId.encodeAs('id'),
            'description': ?description,
            'integration_runtime_name': ?integrationRuntimeName,
            'key_vault_id': keyVaultId.encodeAs('id'),

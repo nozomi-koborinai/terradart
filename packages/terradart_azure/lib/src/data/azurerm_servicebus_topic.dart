@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../servicebus/azurerm_servicebus_namespace.dart'
+    show AzurermServicebusNamespace;
 import '../servicebus/azurerm_servicebus_topic.dart';
 
 /// Sensitive field paths for `azurerm_servicebus_topic`.
@@ -15,13 +17,13 @@ final class DataAzurermServicebusTopic extends Data {
   DataAzurermServicebusTopic(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> namespaceId,
+    required RefTo<AzurermServicebusNamespace> namespaceId,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'name': name, 'namespace_id': namespaceId},
+         argMap: {'name': name, 'namespace_id': namespaceId.encodeAs('id')},
        );
 
   static const String tfType = 'azurerm_servicebus_topic';

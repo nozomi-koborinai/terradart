@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_management/azurerm_api_management.dart'
+    show AzurermApiManagement;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_api_management_user`.
@@ -43,7 +45,7 @@ extension type const ApiManagementUserState._(TfArg<String> _)
 final class AzurermApiManagementUser extends Resource {
   AzurermApiManagementUser(
     super.localName, {
-    required TfArg<String> apiManagementName,
+    required RefTo<AzurermApiManagement> apiManagementName,
     ApiManagementUserConfirmation? confirmation,
     required TfArg<String> email,
     required TfArg<String> firstName,
@@ -60,7 +62,7 @@ final class AzurermApiManagementUser extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_management_name': apiManagementName,
+           'api_management_name': apiManagementName.encodeAs('name'),
            'confirmation': ?confirmation,
            'email': email,
            'first_name': firstName,

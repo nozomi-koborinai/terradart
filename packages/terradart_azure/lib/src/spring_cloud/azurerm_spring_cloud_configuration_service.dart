@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../spring_cloud/azurerm_spring_cloud_certificate.dart'
+    show AzurermSpringCloudCertificate;
+import '../spring_cloud/azurerm_spring_cloud_service.dart'
+    show AzurermSpringCloudService;
+
 /// Sensitive field paths for `azurerm_spring_cloud_configuration_service`.
 const Set<String> _azurermSpringCloudConfigurationServiceSensitive = <String>{
   'repository.password',
@@ -70,7 +75,7 @@ final class SpringCloudConfigurationServiceRepository {
     this.username,
   });
 
-  final TfArg<String>? caCertificateId;
+  final RefTo<AzurermSpringCloudCertificate>? caCertificateId;
 
   final TfArg<String>? hostKey;
 
@@ -96,7 +101,7 @@ final class SpringCloudConfigurationServiceRepository {
 
   @internal
   Map<String, Object?> encode() => {
-    'ca_certificate_id': ?caCertificateId?.toTfJson(),
+    'ca_certificate_id': ?caCertificateId?.encodeAs('id').toTfJson(),
     'host_key': ?hostKey?.toTfJson(),
     'host_key_algorithm': ?hostKeyAlgorithm?.toTfJson(),
     'label': label.toTfJson(),
@@ -118,7 +123,7 @@ final class AzurermSpringCloudConfigurationService extends Resource {
     SpringCloudConfigurationServiceGeneration? generation,
     required SpringCloudConfigurationServiceName name,
     TfArg<num>? refreshIntervalInSeconds,
-    required TfArg<String> springCloudServiceId,
+    required RefTo<AzurermSpringCloudService> springCloudServiceId,
     List<SpringCloudConfigurationServiceRepository>? repository,
     super.lifecycle,
     super.dependsOn,
@@ -130,7 +135,7 @@ final class AzurermSpringCloudConfigurationService extends Resource {
            'generation': ?generation,
            'name': name,
            'refresh_interval_in_seconds': ?refreshIntervalInSeconds,
-           'spring_cloud_service_id': springCloudServiceId,
+           'spring_cloud_service_id': springCloudServiceId.encodeAs('id'),
            if (repository != null)
              'repository': TfArg.literal([
                for (final e in repository) e.encode(),

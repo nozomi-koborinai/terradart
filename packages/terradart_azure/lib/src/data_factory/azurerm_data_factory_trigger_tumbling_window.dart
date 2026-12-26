@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_factory/azurerm_data_factory.dart' show AzurermDataFactory;
+import '../data_factory/azurerm_data_factory_pipeline.dart'
+    show AzurermDataFactoryPipeline;
+
 /// Sensitive field paths for `azurerm_data_factory_trigger_tumbling_window`.
 const Set<String> _azurermDataFactoryTriggerTumblingWindowSensitive =
     <String>{};
@@ -16,13 +20,13 @@ final class DataFactoryTriggerTumblingWindowPipeline {
     this.parameters,
   });
 
-  final TfArg<String> name;
+  final RefTo<AzurermDataFactoryPipeline> name;
 
   final TfArg<Map<String, String>>? parameters;
 
   @internal
   Map<String, Object?> encode() => {
-    'name': name.toTfJson(),
+    'name': name.encodeAs('name').toTfJson(),
     'parameters': ?parameters?.toTfJson(),
   };
 }
@@ -61,13 +65,13 @@ final class DataFactoryTriggerTumblingWindowTriggerDependency {
 
   final TfArg<String>? size;
 
-  final TfArg<String>? triggerName;
+  final RefTo<AzurermDataFactoryTriggerTumblingWindow>? triggerName;
 
   @internal
   Map<String, Object?> encode() => {
     'offset': ?offset?.toTfJson(),
     'size': ?size?.toTfJson(),
-    'trigger_name': ?triggerName?.toTfJson(),
+    'trigger_name': ?triggerName?.encodeAs('name').toTfJson(),
   };
 }
 
@@ -80,7 +84,7 @@ final class AzurermDataFactoryTriggerTumblingWindow extends Resource {
     TfArg<bool>? activated,
     TfArg<Map<String, String>>? additionalProperties,
     TfArg<List<String>>? annotations,
-    required TfArg<String> dataFactoryId,
+    required RefTo<AzurermDataFactory> dataFactoryId,
     TfArg<String>? delay,
     TfArg<String>? description,
     TfArg<String>? endTime,
@@ -102,7 +106,7 @@ final class AzurermDataFactoryTriggerTumblingWindow extends Resource {
            'activated': ?activated,
            'additional_properties': ?additionalProperties,
            'annotations': ?annotations,
-           'data_factory_id': dataFactoryId,
+           'data_factory_id': dataFactoryId.encodeAs('id'),
            'delay': ?delay,
            'description': ?description,
            'end_time': ?endTime,

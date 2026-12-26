@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../container_app/azurerm_container_app_environment.dart'
+    show AzurermContainerAppEnvironment;
+import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../storage/azurerm_storage_share.dart' show AzurermStorageShare;
+
 /// Sensitive field paths for `azurerm_container_app_environment_storage`.
 const Set<String> _azurermContainerAppEnvironmentStorageSensitive = <String>{
   'access_key',
@@ -41,7 +46,7 @@ sealed class ContainerAppEnvironmentStorageBackend {
 
   /// Sets `account_name`.
   const factory ContainerAppEnvironmentStorageBackend.accountName(
-    TfArg<String> accountName,
+    RefTo<AzurermStorageAccount> accountName,
   ) = ContainerAppEnvironmentStorageBackendAccountName;
 
   /// Sets `nfs_server_url`.
@@ -67,7 +72,7 @@ final class ContainerAppEnvironmentStorageBackendAccountName
     extends ContainerAppEnvironmentStorageBackend {
   const ContainerAppEnvironmentStorageBackendAccountName(this.accountName);
 
-  final TfArg<String> accountName;
+  final RefTo<AzurermStorageAccount> accountName;
 
   @internal
   @override
@@ -75,11 +80,15 @@ final class ContainerAppEnvironmentStorageBackendAccountName
 
   @internal
   @override
-  Map<String, Object?> encode() => {'account_name': accountName.toTfJson()};
+  Map<String, Object?> encode() => {
+    'account_name': accountName.encodeAs('name').toTfJson(),
+  };
 
   @internal
   @override
-  Map<String, TfArg<Object?>> get argMap => {'account_name': accountName};
+  Map<String, TfArg<Object?>> get argMap => {
+    'account_name': accountName.encodeAs('name'),
+  };
 }
 
 /// The [ContainerAppEnvironmentStorageBackend.nfsServerUrl] choice: sets `nfs_server_url`.
@@ -109,9 +118,9 @@ final class AzurermContainerAppEnvironmentStorage extends Resource {
     Sensitive<String>? accessKey,
     required ContainerAppEnvironmentStorageAccessMode accessMode,
     ContainerAppEnvironmentStorageBackend? backend,
-    required TfArg<String> containerAppEnvironmentId,
+    required RefTo<AzurermContainerAppEnvironment> containerAppEnvironmentId,
     required TfArg<String> name,
-    required TfArg<String> shareName,
+    required RefTo<AzurermStorageShare> shareName,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -122,9 +131,11 @@ final class AzurermContainerAppEnvironmentStorage extends Resource {
            'access_key': ?accessKey,
            'access_mode': accessMode,
            ...?backend?.argMap,
-           'container_app_environment_id': containerAppEnvironmentId,
+           'container_app_environment_id': containerAppEnvironmentId.encodeAs(
+             'id',
+           ),
            'name': name,
-           'share_name': shareName,
+           'share_name': shareName.encodeAs('name'),
          },
        );
 

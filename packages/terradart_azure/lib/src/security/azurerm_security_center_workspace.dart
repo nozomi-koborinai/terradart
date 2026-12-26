@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../log_analytics/azurerm_log_analytics_workspace.dart'
+    show AzurermLogAnalyticsWorkspace;
+
 /// Sensitive field paths for `azurerm_security_center_workspace`.
 const Set<String> _azurermSecurityCenterWorkspaceSensitive = <String>{};
 
@@ -12,14 +15,14 @@ final class AzurermSecurityCenterWorkspace extends Resource {
   AzurermSecurityCenterWorkspace(
     super.localName, {
     required TfArg<String> scope,
-    required TfArg<String> workspaceId,
+    required RefTo<AzurermLogAnalyticsWorkspace> workspaceId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'scope': scope, 'workspace_id': workspaceId},
+         argMap: {'scope': scope, 'workspace_id': workspaceId.encodeAs('id')},
        );
 
   static const String tfType = 'azurerm_security_center_workspace';

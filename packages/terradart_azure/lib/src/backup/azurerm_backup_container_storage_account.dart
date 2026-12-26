@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../recovery/azurerm_recovery_services_vault.dart'
+    show AzurermRecoveryServicesVault;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
 
@@ -20,7 +22,7 @@ const Set<String> _azurermBackupContainerStorageAccountSensitive = <String>{};
 final class AzurermBackupContainerStorageAccount extends Resource {
   AzurermBackupContainerStorageAccount(
     super.localName, {
-    required TfArg<String> recoveryVaultName,
+    required RefTo<AzurermRecoveryServicesVault> recoveryVaultName,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     required RefTo<AzurermStorageAccount> storageAccountId,
     super.lifecycle,
@@ -30,7 +32,7 @@ final class AzurermBackupContainerStorageAccount extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'recovery_vault_name': recoveryVaultName,
+           'recovery_vault_name': recoveryVaultName.encodeAs('name'),
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'storage_account_id': storageAccountId.encodeAs('id'),
          },

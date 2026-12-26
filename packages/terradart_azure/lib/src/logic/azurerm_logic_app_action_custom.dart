@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../logic/azurerm_logic_app_workflow.dart' show AzurermLogicAppWorkflow;
+
 /// Sensitive field paths for `azurerm_logic_app_action_custom`.
 const Set<String> _azurermLogicAppActionCustomSensitive = <String>{};
 
@@ -12,7 +14,7 @@ final class AzurermLogicAppActionCustom extends Resource {
   AzurermLogicAppActionCustom(
     super.localName, {
     required TfArg<String> body,
-    required TfArg<String> logicAppId,
+    required RefTo<AzurermLogicAppWorkflow> logicAppId,
     required TfArg<String> name,
     super.lifecycle,
     super.dependsOn,
@@ -20,7 +22,11 @@ final class AzurermLogicAppActionCustom extends Resource {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'body': body, 'logic_app_id': logicAppId, 'name': name},
+         argMap: {
+           'body': body,
+           'logic_app_id': logicAppId.encodeAs('id'),
+           'name': name,
+         },
        );
 
   static const String tfType = 'azurerm_logic_app_action_custom';

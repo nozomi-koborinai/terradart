@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../log_analytics/azurerm_log_analytics_workspace.dart'
+    show AzurermLogAnalyticsWorkspace;
+
 /// Sensitive field paths for `azurerm_sentinel_metadata`.
 const Set<String> _azurermSentinelMetadataSensitive = <String>{};
 
@@ -309,7 +312,7 @@ final class AzurermSentinelMetadata extends Resource {
     EnumList<SentinelMetadataThreatAnalysisTactics>? threatAnalysisTactics,
     TfArg<List<String>>? threatAnalysisTechniques,
     TfArg<String>? version,
-    required TfArg<String> workspaceId,
+    required RefTo<AzurermLogAnalyticsWorkspace> workspaceId,
     SentinelMetadataAuthor? author,
     SentinelMetadataCategory? category,
     SentinelMetadataSource? source,
@@ -337,7 +340,7 @@ final class AzurermSentinelMetadata extends Resource {
            'threat_analysis_tactics': ?threatAnalysisTactics,
            'threat_analysis_techniques': ?threatAnalysisTechniques,
            'version': ?version,
-           'workspace_id': workspaceId,
+           'workspace_id': workspaceId.encodeAs('id'),
            if (author != null) 'author': TfArg.literal(author.encode()),
            if (category != null) 'category': TfArg.literal(category.encode()),
            if (source != null) 'source': TfArg.literal(source.encode()),

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_factory/azurerm_data_factory.dart' show AzurermDataFactory;
+
 /// Sensitive field paths for `azurerm_data_factory_trigger_schedules`.
 const Set<String> _azurermDataFactoryTriggerSchedulesSensitive = <String>{};
 
@@ -9,11 +11,14 @@ const Set<String> _azurermDataFactoryTriggerSchedulesSensitive = <String>{};
 final class DataAzurermDataFactoryTriggerSchedules extends Data {
   DataAzurermDataFactoryTriggerSchedules(
     super.localName, {
-    required TfArg<String> dataFactoryId,
+    required RefTo<AzurermDataFactory> dataFactoryId,
     super.dependsOn,
     super.provider,
     super.timeouts,
-  }) : super(terraformType: tfType, argMap: {'data_factory_id': dataFactoryId});
+  }) : super(
+         terraformType: tfType,
+         argMap: {'data_factory_id': dataFactoryId.encodeAs('id')},
+       );
 
   static const String tfType = 'azurerm_data_factory_trigger_schedules';
 

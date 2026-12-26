@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../log_analytics/azurerm_log_analytics_workspace.dart'
+    show AzurermLogAnalyticsWorkspace;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_log_analytics_datasource_windows_event`.
@@ -45,7 +47,7 @@ final class AzurermLogAnalyticsDatasourceWindowsEvent extends Resource {
     required EnumList<LogAnalyticsDatasourceWindowsEventTypes> eventTypes,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
-    required TfArg<String> workspaceName,
+    required RefTo<AzurermLogAnalyticsWorkspace> workspaceName,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -57,7 +59,7 @@ final class AzurermLogAnalyticsDatasourceWindowsEvent extends Resource {
            'event_types': eventTypes,
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
-           'workspace_name': workspaceName,
+           'workspace_name': workspaceName.encodeAs('name'),
          },
        );
 

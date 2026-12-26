@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../route/azurerm_route_table.dart' show AzurermRouteTable;
 
 /// Sensitive field paths for `azurerm_route`.
 const Set<String> _azurermRouteSensitive = <String>{};
@@ -49,7 +50,7 @@ final class AzurermRoute extends Resource {
     TfArg<String>? nextHopInIpAddress,
     required RouteNextHopType nextHopType,
     required RefTo<AzurermResourceGroup> resourceGroupName,
-    required TfArg<String> routeTableName,
+    required RefTo<AzurermRouteTable> routeTableName,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -62,7 +63,7 @@ final class AzurermRoute extends Resource {
            'next_hop_in_ip_address': ?nextHopInIpAddress,
            'next_hop_type': nextHopType,
            'resource_group_name': resourceGroupName.encodeAs('name'),
-           'route_table_name': routeTableName,
+           'route_table_name': routeTableName.encodeAs('name'),
          },
        );
 

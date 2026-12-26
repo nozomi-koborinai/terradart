@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../log_analytics/azurerm_log_analytics_workspace.dart'
+    show AzurermLogAnalyticsWorkspace;
+
 /// Sensitive field paths for `azurerm_sentinel_alert_rule_anomaly_duplicate`.
 const Set<String> _azurermSentinelAlertRuleAnomalyDuplicateSensitive =
     <String>{};
@@ -121,7 +124,7 @@ final class AzurermSentinelAlertRuleAnomalyDuplicate extends Resource {
     required TfArg<String> builtInRuleId,
     required TfArg<String> displayName,
     required TfArg<bool> enabled,
-    required TfArg<String> logAnalyticsWorkspaceId,
+    required RefTo<AzurermLogAnalyticsWorkspace> logAnalyticsWorkspaceId,
     required SentinelAlertRuleAnomalyDuplicateMode mode,
     List<SentinelAlertRuleAnomalyDuplicateMultiSelectObservation>?
     multiSelectObservation,
@@ -141,7 +144,7 @@ final class AzurermSentinelAlertRuleAnomalyDuplicate extends Resource {
            'built_in_rule_id': builtInRuleId,
            'display_name': displayName,
            'enabled': enabled,
-           'log_analytics_workspace_id': logAnalyticsWorkspaceId,
+           'log_analytics_workspace_id': logAnalyticsWorkspaceId.encodeAs('id'),
            'mode': mode,
            if (multiSelectObservation != null)
              'multi_select_observation': TfArg.literal([

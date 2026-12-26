@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_management/azurerm_api_management_workspace.dart'
+    show AzurermApiManagementWorkspace;
+
 /// Sensitive field paths for `azurerm_api_management_workspace_policy`.
 const Set<String> _azurermApiManagementWorkspacePolicySensitive = <String>{};
 
@@ -79,7 +82,7 @@ final class ApiManagementWorkspacePolicyXmlLink
 final class AzurermApiManagementWorkspacePolicy extends Resource {
   AzurermApiManagementWorkspacePolicy(
     super.localName, {
-    required TfArg<String> apiManagementWorkspaceId,
+    required RefTo<AzurermApiManagementWorkspace> apiManagementWorkspaceId,
     required ApiManagementWorkspacePolicyXml xml,
     super.lifecycle,
     super.dependsOn,
@@ -88,7 +91,9 @@ final class AzurermApiManagementWorkspacePolicy extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_management_workspace_id': apiManagementWorkspaceId,
+           'api_management_workspace_id': apiManagementWorkspaceId.encodeAs(
+             'id',
+           ),
            ...xml.argMap,
          },
        );

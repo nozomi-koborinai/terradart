@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../virtual_desktop/azurerm_virtual_desktop_host_pool.dart'
+    show AzurermVirtualDesktopHostPool;
 
 /// Sensitive field paths for `azurerm_virtual_desktop_scaling_plan`.
 const Set<String> _azurermVirtualDesktopScalingPlanSensitive = <String>{};
@@ -17,13 +19,13 @@ final class VirtualDesktopScalingPlanHostPool {
     required this.scalingPlanEnabled,
   });
 
-  final TfArg<String> hostpoolId;
+  final RefTo<AzurermVirtualDesktopHostPool> hostpoolId;
 
   final TfArg<bool> scalingPlanEnabled;
 
   @internal
   Map<String, Object?> encode() => {
-    'hostpool_id': hostpoolId.toTfJson(),
+    'hostpool_id': hostpoolId.encodeAs('id').toTfJson(),
     'scaling_plan_enabled': scalingPlanEnabled.toTfJson(),
   };
 }

@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../synapse/azurerm_synapse_workspace.dart' show AzurermSynapseWorkspace;
+
 /// Sensitive field paths for `azurerm_synapse_linked_service`.
 const Set<String> _azurermSynapseLinkedServiceSensitive = <String>{};
 
@@ -37,7 +39,7 @@ final class AzurermSynapseLinkedService extends Resource {
     TfArg<String>? description,
     required TfArg<String> name,
     TfArg<Map<String, String>>? parameters,
-    required TfArg<String> synapseWorkspaceId,
+    required RefTo<AzurermSynapseWorkspace> synapseWorkspaceId,
     required TfArg<String> type,
     required TfArg<String> typePropertiesJson,
     SynapseLinkedServiceIntegrationRuntime? integrationRuntime,
@@ -53,7 +55,7 @@ final class AzurermSynapseLinkedService extends Resource {
            'description': ?description,
            'name': name,
            'parameters': ?parameters,
-           'synapse_workspace_id': synapseWorkspaceId,
+           'synapse_workspace_id': synapseWorkspaceId.encodeAs('id'),
            'type': type,
            'type_properties_json': typePropertiesJson,
            if (integrationRuntime != null)

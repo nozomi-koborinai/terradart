@@ -5172,6 +5172,2974 @@ attribute its `ref` emits, and the inputs that take it.
 - `AwsWorkspaceswebUserSettings`, `user_settings_arn`:
   `AwsWorkspaceswebUserSettingsAssociation.userSettingsArn`.
 
+### More Azure inputs that name another resource take `RefTo<R>`
+
+**Breaking (`terradart_azure`).** 2,000 more inputs of `terradart_azure` that
+took a `TfArg<String>` or a `TfArg<List<String>>` now take the `ref` of the
+resource they name, or of the data source that reads it. To rewrite a call:
+
+1. Pass the `ref` where you passed an attribute of the resource. It emits the
+   attribute listed below. For the same Terraform JSON with another attribute,
+   wrap the attribute in `.arg(...)`.
+2. Leave `.literal(...)`, `.variable(...)` and `.expression(...)` as they are.
+   Drop an explicit `TfArg` from them, and drop a `const` around them, because
+   `RefTo.literal` is not `const`.
+3. Wrap any other `TfArg<String>`, such as a module output, in `.arg(...)`.
+4. In a list, give each string its own `.literal(...)`.
+
+| Before | After |
+|---|---|
+| `AzurermSubnet('app', addressing: const .addressPrefixes(.literal(['10.0.1.0/24'])), name: const .literal('app'), resourceGroupName: .literal('rg'), virtualNetworkName: AzurermVirtualNetwork('app', ...).name)` | `AzurermSubnet('app', addressing: const .addressPrefixes(.literal(['10.0.1.0/24'])), name: const .literal('app'), resourceGroupName: .literal('rg'), virtualNetworkName: AzurermVirtualNetwork('app', ...).ref)` |
+| `AzurermSubnet('app', addressing: const .addressPrefixes(.literal(['10.0.1.0/24'])), name: const .literal('app'), resourceGroupName: .literal('rg'), virtualNetworkName: TfArg.variable('vnet_name'))` | `AzurermSubnet('app', addressing: const .addressPrefixes(.literal(['10.0.1.0/24'])), name: const .literal('app'), resourceGroupName: .literal('rg'), virtualNetworkName: .variable('vnet_name'))` |
+| `AzurermSubnet('app', addressing: const .addressPrefixes(.literal(['10.0.1.0/24'])), name: const .literal('app'), resourceGroupName: .literal('rg'), virtualNetworkName: AzurermVirtualNetwork('app', ...).id)` | `AzurermSubnet('app', addressing: const .addressPrefixes(.literal(['10.0.1.0/24'])), name: const .literal('app'), resourceGroupName: .literal('rg'), virtualNetworkName: .arg(AzurermVirtualNetwork('app', ...).id))` |
+| `AzurermLinuxVirtualMachine('vm', location: const .literal('eastus'), name: const .literal('vm'), networkInterfaceIds: .literal([AzurermNetworkInterface('nic', ...).id.interpolation]), osDisk: const .new(caching: .readwrite), osSource: const .image(adminUsername: .literal('azureuser'), sourceImage: .sourceImageId(.literal('img'))), resourceGroupName: .literal('rg'), size: const .literal('Standard_B1s'))` | `AzurermLinuxVirtualMachine('vm', location: const .literal('eastus'), name: const .literal('vm'), networkInterfaceIds: .literal([AzurermNetworkInterface('nic', ...).ref]), osDisk: const .new(caching: .readwrite), osSource: const .image(adminUsername: .literal('azureuser'), sourceImage: .sourceImageId(.literal('img'))), resourceGroupName: .literal('rg'), size: const .literal('Standard_B1s'))` |
+| `AzurermLinuxVirtualMachine('vm', location: const .literal('eastus'), name: const .literal('vm'), networkInterfaceIds: const .literal(['/subscriptions/s/networkInterfaces/nic']), osDisk: const .new(caching: .readwrite), osSource: const .image(adminUsername: .literal('azureuser'), sourceImage: .sourceImageId(.literal('img'))), resourceGroupName: .literal('rg'), size: const .literal('Standard_B1s'))` | `AzurermLinuxVirtualMachine('vm', location: const .literal('eastus'), name: const .literal('vm'), networkInterfaceIds: .literal([.literal('/subscriptions/s/networkInterfaces/nic')]), osDisk: const .new(caching: .readwrite), osSource: const .image(adminUsername: .literal('azureuser'), sourceImage: .sourceImageId(.literal('img'))), resourceGroupName: .literal('rg'), size: const .literal('Standard_B1s'))` |
+| `const SiteRecoveryVmwareReplicatedVmDiskReplication.defaults(defaultLogStorageAccountId: .literal('logs'), defaultRecoveryDiskType: .premiumLrs)` | `SiteRecoveryVmwareReplicatedVmDiskReplication.defaults(defaultLogStorageAccountId: .literal('logs'), defaultRecoveryDiskType: .premiumLrs)` |
+
+The inputs follow by library. Each line gives the resource to pass, the
+attribute its `ref` emits, and the inputs that take it.
+
+#### `terradart_azure/active_directory.dart`
+
+- `AzurermActiveDirectoryDomainService`, `id`:
+  `AzurermActiveDirectoryDomainServiceReplicaSet.domainServiceId`,
+  `AzurermActiveDirectoryDomainServiceTrust.domainServiceId`.
+
+#### `terradart_azure/advisor.dart`
+
+- `AzurermResourceGroup`, `name`:
+  `DataAzurermAdvisorRecommendations.filterByResourceGroups`.
+
+#### `terradart_azure/ai.dart`
+
+- `AzurermAiFoundry`, `id`: `AzurermAiFoundryProject.aiServicesHubId`.
+- `AzurermApplicationInsights`, `id`: `AzurermAiFoundry.applicationInsightsId`.
+- `AzurermContainerRegistry`, `id`: `AzurermAiFoundry.containerRegistryId`.
+- `AzurermKeyVaultKey`, `id`: `AiFoundryEncryption.keyId`.
+- `AzurermUserAssignedIdentity`, `id`:
+  `AiFoundryEncryption.userAssignedIdentityId`,
+  `AiFoundryIdentity.identityIds`, `AiFoundryProjectIdentity.identityIds`,
+  `AzurermAiFoundry.primaryUserAssignedIdentity`,
+  `AzurermAiFoundryProject.primaryUserAssignedIdentity`.
+
+#### `terradart_azure/api_management.dart`
+
+- `AzurermApiManagement`, `id`:
+  `AzurermApiManagementCustomDomain.apiManagementId`,
+  `AzurermApiManagementGateway.apiManagementId`,
+  `AzurermApiManagementGatewayCertificateAuthority.apiManagementId`,
+  `AzurermApiManagementGatewayHostNameConfiguration.apiManagementId`,
+  `AzurermApiManagementNotificationRecipientEmail.apiManagementId`,
+  `AzurermApiManagementNotificationRecipientUser.apiManagementId`,
+  `AzurermApiManagementPolicy.apiManagementId`,
+  `AzurermApiManagementPolicyFragment.apiManagementId`,
+  `AzurermApiManagementRedisCache.apiManagementId`,
+  `AzurermApiManagementTag.apiManagementId`,
+  `AzurermApiManagementWorkspace.apiManagementId`,
+  `DataAzurermApiManagementGateway.apiManagementId`,
+  `DataAzurermApiManagementGatewayHostNameConfiguration.apiManagementId`,
+  `DataAzurermApiManagementSubscription.apiManagementId`,
+  `DataAzurermApiManagementWorkspace.apiManagementId`.
+- `AzurermApiManagement`, `name`: `AzurermApiManagementApi.apiManagementName`,
+  `AzurermApiManagementApiDiagnostic.apiManagementName`,
+  `AzurermApiManagementApiOperation.apiManagementName`,
+  `AzurermApiManagementApiOperationPolicy.apiManagementName`,
+  `AzurermApiManagementApiPolicy.apiManagementName`,
+  `AzurermApiManagementApiSchema.apiManagementName`,
+  `AzurermApiManagementApiVersionSet.apiManagementName`,
+  `AzurermApiManagementAuthorizationServer.apiManagementName`,
+  `AzurermApiManagementBackend.apiManagementName`,
+  `AzurermApiManagementCertificate.apiManagementName`,
+  `AzurermApiManagementDiagnostic.apiManagementName`,
+  `AzurermApiManagementEmailTemplate.apiManagementName`,
+  `AzurermApiManagementGlobalSchema.apiManagementName`,
+  `AzurermApiManagementGroup.apiManagementName`,
+  `AzurermApiManagementGroupUser.apiManagementName`,
+  `AzurermApiManagementIdentityProviderAad.apiManagementName`,
+  `AzurermApiManagementIdentityProviderAadb2c.apiManagementName`,
+  `AzurermApiManagementIdentityProviderFacebook.apiManagementName`,
+  `AzurermApiManagementIdentityProviderGoogle.apiManagementName`,
+  `AzurermApiManagementIdentityProviderMicrosoft.apiManagementName`,
+  `AzurermApiManagementIdentityProviderTwitter.apiManagementName`,
+  `AzurermApiManagementLogger.apiManagementName`,
+  `AzurermApiManagementNamedValue.apiManagementName`,
+  `AzurermApiManagementOpenidConnectProvider.apiManagementName`,
+  `AzurermApiManagementProduct.apiManagementName`,
+  `AzurermApiManagementProductApi.apiManagementName`,
+  `AzurermApiManagementProductGroup.apiManagementName`,
+  `AzurermApiManagementProductPolicy.apiManagementName`,
+  `AzurermApiManagementProductTag.apiManagementName`,
+  `AzurermApiManagementSubscription.apiManagementName`,
+  `AzurermApiManagementUser.apiManagementName`,
+  `DataAzurermApiManagementApi.apiManagementName`,
+  `DataAzurermApiManagementApiVersionSet.apiManagementName`,
+  `DataAzurermApiManagementGroup.apiManagementName`,
+  `DataAzurermApiManagementProduct.apiManagementName`,
+  `DataAzurermApiManagementUser.apiManagementName`.
+- `AzurermApiManagementApi`, `id`: `ApiManagementSubscriptionScopeApiId.apiId`,
+  `AzurermApiManagementApi.sourceApiId`,
+  `AzurermApiManagementApiRelease.apiId`, `AzurermApiManagementApiTag.apiId`,
+  `AzurermApiManagementGatewayApi.apiId`.
+- `AzurermApiManagementApi`, `name`:
+  `AzurermApiManagementApiDiagnostic.apiName`,
+  `AzurermApiManagementApiOperation.apiName`,
+  `AzurermApiManagementApiOperationPolicy.apiName`,
+  `AzurermApiManagementApiPolicy.apiName`,
+  `AzurermApiManagementApiSchema.apiName`,
+  `AzurermApiManagementProductApi.apiName`.
+- `AzurermApiManagementApiOperation`, `id`:
+  `AzurermApiManagementApiOperationTag.apiOperationId`.
+- `AzurermApiManagementApiOperation`, `operation_id`:
+  `AzurermApiManagementApiOperationPolicy.operationId`.
+- `AzurermApiManagementApiSchema`, `schema_id`:
+  `ApiManagementApiOperationHeader.schemaId`.
+- `AzurermApiManagementApiVersionSet`, `id`:
+  `AzurermApiManagementApi.versionSetId`.
+- `AzurermApiManagementAuthorizationServer`, `name`:
+  `ApiManagementApiOauth2Authorization.authorizationServerName`.
+- `AzurermApiManagementCertificate`, `id`:
+  `ApiManagementBackendServiceFabricCluster.clientCertificateId`,
+  `AzurermApiManagementGatewayHostNameConfiguration.certificateId`.
+- `AzurermApiManagementCertificate`, `name`:
+  `AzurermApiManagementGatewayCertificateAuthority.certificateName`.
+- `AzurermApiManagementGateway`, `id`:
+  `AzurermApiManagementGatewayApi.gatewayId`.
+- `AzurermApiManagementGateway`, `name`:
+  `AzurermApiManagementGatewayCertificateAuthority.gatewayName`,
+  `AzurermApiManagementGatewayHostNameConfiguration.gatewayName`,
+  `DataAzurermApiManagementGatewayHostNameConfiguration.gatewayName`.
+- `AzurermApiManagementGroup`, `name`:
+  `AzurermApiManagementGroupUser.groupName`,
+  `AzurermApiManagementProductGroup.groupName`.
+- `AzurermApiManagementLogger`, `id`:
+  `AzurermApiManagementApiDiagnostic.apiManagementLoggerId`,
+  `AzurermApiManagementDiagnostic.apiManagementLoggerId`.
+- `AzurermApiManagementOpenidConnectProvider`, `name`:
+  `ApiManagementApiOpenidAuthentication.openidProviderName`.
+- `AzurermApiManagementProduct`, `id`:
+  `ApiManagementSubscriptionScopeProductId.productId`.
+- `AzurermApiManagementProduct`, `product_id`:
+  `AzurermApiManagementProductApi.productId`,
+  `AzurermApiManagementProductGroup.productId`,
+  `AzurermApiManagementProductPolicy.productId`,
+  `AzurermApiManagementProductTag.apiManagementProductId`.
+- `AzurermApiManagementUser`, `id`: `AzurermApiManagementSubscription.userId`.
+- `AzurermApiManagementUser`, `user_id`:
+  `AzurermApiManagementNotificationRecipientUser.userId`.
+- `AzurermApiManagementWorkspace`, `id`:
+  `AzurermApiManagementWorkspaceApiVersionSet.apiManagementWorkspaceId`,
+  `AzurermApiManagementWorkspaceCertificate.apiManagementWorkspaceId`,
+  `AzurermApiManagementWorkspaceNamedValue.apiManagementWorkspaceId`,
+  `AzurermApiManagementWorkspacePolicy.apiManagementWorkspaceId`,
+  `AzurermApiManagementWorkspacePolicyFragment.apiManagementWorkspaceId`.
+- `AzurermEventhub`, `name`: `ApiManagementLoggerEventhub.name`.
+- `AzurermKeyVaultSecret`, `id`:
+  `ApiManagementNamedValueFromKeyVault.secretId`,
+  `ApiManagementWorkspaceNamedValueFromKeyVault.secretId`.
+- `AzurermPublicIp`, `id`: `ApiManagementAdditionalLocation.publicIpAddressId`,
+  `AzurermApiManagement.publicIpAddressId`.
+- `AzurermRedisCache`, `id`: `AzurermApiManagementRedisCache.redisCacheId`.
+- `AzurermUserAssignedIdentity`, `client_id`:
+  `ApiManagementLoggerApplicationInsights.identityClientId`,
+  `ApiManagementLoggerEventhub.userAssignedIdentityClientId`,
+  `ApiManagementNamedValueFromKeyVault.identityClientId`,
+  `ApiManagementProxy.sslKeyvaultIdentityClientId`,
+  `ApiManagementWorkspaceNamedValueFromKeyVault.identityClientId`,
+  `AzurermApiManagementCertificate.keyVaultIdentityClientId`,
+  `AzurermApiManagementWorkspaceCertificate.userAssignedIdentityClientId`.
+- `AzurermUserAssignedIdentity`, `id`: `ApiManagementIdentity.identityIds`.
+
+#### `terradart_azure/app_configuration.dart`
+
+- `AzurermAppConfiguration`, `id`:
+  `AzurermAppConfigurationFeature.configurationStoreId`,
+  `AzurermAppConfigurationKey.configurationStoreId`,
+  `DataAzurermAppConfigurationKey.configurationStoreId`,
+  `DataAzurermAppConfigurationKeys.configurationStoreId`.
+- `AzurermKeyVaultKey`, `id`:
+  `AppConfigurationEncryption.keyVaultKeyIdentifier`.
+- `AzurermUserAssignedIdentity`, `client_id`:
+  `AppConfigurationEncryption.identityClientId`.
+- `AzurermUserAssignedIdentity`, `id`: `AppConfigurationIdentity.identityIds`.
+
+#### `terradart_azure/app_service.dart`
+
+- `AzurermAppServiceCustomHostnameBinding`, `id`:
+  `AzurermAppServiceCertificateBinding.hostnameBindingId`,
+  `AzurermAppServiceManagedCertificate.customHostnameBindingId`.
+- `AzurermAppServiceEnvironmentV3`, `id`:
+  `AzurermServicePlan.appServiceEnvironmentId`.
+- `AzurermLinuxWebApp`, `id`: `AzurermLinuxWebAppSlot.appServiceId`.
+- `AzurermRelayHybridConnection`, `id`:
+  `AzurermFunctionAppHybridConnection.relayId`.
+- `AzurermServicePlan`, `id`: `AzurermAppServiceCertificate.appServicePlanId`,
+  `AzurermFunctionAppFlexConsumption.servicePlanId`,
+  `AzurermLinuxFunctionApp.servicePlanId`,
+  `AzurermLinuxFunctionAppSlot.servicePlanId`,
+  `AzurermLinuxWebApp.servicePlanId`, `AzurermLinuxWebAppSlot.servicePlanId`,
+  `AzurermWindowsFunctionApp.servicePlanId`,
+  `AzurermWindowsFunctionAppSlot.servicePlanId`,
+  `AzurermWindowsWebApp.servicePlanId`,
+  `AzurermWindowsWebAppSlot.servicePlanId`.
+- `AzurermStorageAccount`, `name`:
+  `LinuxFunctionAppSlotStorageAccount.accountName`,
+  `LinuxFunctionAppStorageAccount.accountName`,
+  `LinuxWebAppSlotStorageAccount.accountName`,
+  `LinuxWebAppStorageAccount.accountName`,
+  `WindowsFunctionAppSlotStorageAccount.accountName`,
+  `WindowsFunctionAppStorageAccount.accountName`,
+  `WindowsWebAppSlotStorageAccount.accountName`,
+  `WindowsWebAppStorageAccount.accountName`.
+- `AzurermStorageShare`, `name`:
+  `LinuxFunctionAppSlotStorageAccount.shareName`,
+  `LinuxFunctionAppStorageAccount.shareName`,
+  `LinuxWebAppSlotStorageAccount.shareName`,
+  `LinuxWebAppStorageAccount.shareName`,
+  `WindowsFunctionAppSlotStorageAccount.shareName`,
+  `WindowsFunctionAppStorageAccount.shareName`,
+  `WindowsWebAppSlotStorageAccount.shareName`,
+  `WindowsWebAppStorageAccount.shareName`.
+- `AzurermUserAssignedIdentity`, `client_id`:
+  `LinuxFunctionAppSiteConfig.containerRegistryManagedIdentityClientId`,
+  `LinuxFunctionAppSlotSiteConfig.containerRegistryManagedIdentityClientId`,
+  `LinuxWebAppSiteConfig.containerRegistryManagedIdentityClientId`,
+  `LinuxWebAppSlotSiteConfig.containerRegistryManagedIdentityClientId`,
+  `WindowsWebAppSiteConfig.containerRegistryManagedIdentityClientId`,
+  `WindowsWebAppSlotSiteConfig.containerRegistryManagedIdentityClientId`.
+- `AzurermUserAssignedIdentity`, `id`:
+  `AzurermFunctionAppFlexConsumption.storageUserAssignedIdentityId`,
+  `AzurermLinuxFunctionApp.keyVaultReferenceIdentityId`,
+  `AzurermLinuxFunctionAppSlot.keyVaultReferenceIdentityId`,
+  `AzurermLinuxWebApp.keyVaultReferenceIdentityId`,
+  `AzurermLinuxWebAppSlot.keyVaultReferenceIdentityId`,
+  `AzurermWindowsFunctionApp.keyVaultReferenceIdentityId`,
+  `AzurermWindowsFunctionAppSlot.keyVaultReferenceIdentityId`,
+  `AzurermWindowsWebApp.keyVaultReferenceIdentityId`,
+  `AzurermWindowsWebAppSlot.keyVaultReferenceIdentityId`,
+  `LinuxFunctionAppIdentity.identityIds`,
+  `LinuxFunctionAppSlotIdentity.identityIds`,
+  `LinuxWebAppIdentity.identityIds`, `LinuxWebAppSlotIdentity.identityIds`,
+  `WindowsFunctionAppIdentity.identityIds`,
+  `WindowsFunctionAppSlotIdentity.identityIds`,
+  `WindowsWebAppIdentity.identityIds`, `WindowsWebAppSlotIdentity.identityIds`.
+- `AzurermWindowsFunctionApp`, `id`:
+  `AzurermWindowsFunctionAppSlot.functionAppId`.
+
+#### `terradart_azure/application_insights.dart`
+
+- `AzurermApplicationInsights`, `id`:
+  `AzurermApplicationInsightsAnalyticsItem.applicationInsightsId`,
+  `AzurermApplicationInsightsApiKey.applicationInsightsId`,
+  `AzurermApplicationInsightsSmartDetectionRule.applicationInsightsId`,
+  `AzurermApplicationInsightsStandardWebTest.applicationInsightsId`,
+  `AzurermApplicationInsightsWebTest.applicationInsightsId`.
+- `AzurermLogAnalyticsWorkspace`, `id`:
+  `AzurermApplicationInsights.workspaceId`.
+- `AzurermStorageContainer`, `id`:
+  `AzurermApplicationInsightsWorkbook.storageContainerId`.
+- `AzurermUserAssignedIdentity`, `id`:
+  `ApplicationInsightsWorkbookIdentity.identityIds`.
+
+#### `terradart_azure/arc.dart`
+
+- `AzurermArcKubernetesCluster`, `id`:
+  `AzurermArcKubernetesClusterExtension.clusterId`,
+  `AzurermArcKubernetesFluxConfiguration.clusterId`.
+- `AzurermArcMachine`, `id`:
+  `AzurermArcMachineAutomanageConfigurationAssignment.arcMachineId`,
+  `AzurermArcMachineExtension.arcMachineId`.
+- `AzurermAutomanageConfiguration`, `id`:
+  `AzurermArcMachineAutomanageConfigurationAssignment.configurationId`.
+- `AzurermStorageContainer`, `url`:
+  `ArcKubernetesFluxConfigurationBlobStorage.containerId`.
+
+#### `terradart_azure/automation.dart`
+
+- `AzurermAutomationAccount`, `id`:
+  `AzurermAutomationPowershell72Module.automationAccountId`,
+  `AzurermAutomationRuntimeEnvironment.automationAccountId`,
+  `AzurermAutomationSourceControl.automationAccountId`,
+  `AzurermAutomationWatcher.automationAccountId`,
+  `DataAzurermAutomationVariables.automationAccountId`.
+- `AzurermAutomationAccount`, `name`:
+  `AzurermAutomationCertificate.automationAccountName`,
+  `AzurermAutomationConnection.automationAccountName`,
+  `AzurermAutomationConnectionCertificate.automationAccountName`,
+  `AzurermAutomationConnectionClassicCertificate.automationAccountName`,
+  `AzurermAutomationConnectionServicePrincipal.automationAccountName`,
+  `AzurermAutomationConnectionType.automationAccountName`,
+  `AzurermAutomationCredential.automationAccountName`,
+  `AzurermAutomationDscConfiguration.automationAccountName`,
+  `AzurermAutomationDscNodeconfiguration.automationAccountName`,
+  `AzurermAutomationHybridRunbookWorker.automationAccountName`,
+  `AzurermAutomationHybridRunbookWorkerGroup.automationAccountName`,
+  `AzurermAutomationJobSchedule.automationAccountName`,
+  `AzurermAutomationModule.automationAccountName`,
+  `AzurermAutomationPython3Package.automationAccountName`,
+  `AzurermAutomationRunbook.automationAccountName`,
+  `AzurermAutomationSchedule.automationAccountName`,
+  `AzurermAutomationVariableBool.automationAccountName`,
+  `AzurermAutomationVariableDatetime.automationAccountName`,
+  `AzurermAutomationVariableInt.automationAccountName`,
+  `AzurermAutomationVariableObject.automationAccountName`,
+  `AzurermAutomationVariableString.automationAccountName`,
+  `AzurermAutomationWebhook.automationAccountName`,
+  `DataAzurermAutomationRunbook.automationAccountName`,
+  `DataAzurermAutomationVariableBool.automationAccountName`,
+  `DataAzurermAutomationVariableDatetime.automationAccountName`,
+  `DataAzurermAutomationVariableInt.automationAccountName`,
+  `DataAzurermAutomationVariableObject.automationAccountName`,
+  `DataAzurermAutomationVariableString.automationAccountName`.
+- `AzurermAutomationCertificate`, `name`:
+  `AzurermAutomationConnectionCertificate.automationCertificateName`.
+- `AzurermAutomationCredential`, `name`:
+  `AzurermAutomationHybridRunbookWorkerGroup.credentialName`.
+- `AzurermAutomationHybridRunbookWorkerGroup`, `name`:
+  `AzurermAutomationHybridRunbookWorker.workerGroupName`,
+  `AzurermAutomationWebhook.runOnWorkerGroup`.
+- `AzurermAutomationRunbook`, `name`:
+  `AzurermAutomationJobSchedule.runbookName`,
+  `AzurermAutomationWatcher.scriptName`,
+  `AzurermAutomationWebhook.runbookName`.
+- `AzurermAutomationRuntimeEnvironment`, `id`:
+  `AzurermAutomationRuntimeEnvironmentPackage.automationRuntimeEnvironmentId`.
+- `AzurermAutomationRuntimeEnvironment`, `name`:
+  `AzurermAutomationRunbook.runtimeEnvironmentName`.
+- `AzurermAutomationSchedule`, `name`:
+  `AzurermAutomationJobSchedule.scheduleName`.
+- `AzurermKeyVaultKey`, `id`: `AutomationAccountEncryption.keyVaultKeyId`.
+- `AzurermUserAssignedIdentity`, `id`:
+  `AutomationAccountEncryption.userAssignedIdentityId`,
+  `AutomationAccountIdentity.identityIds`.
+
+#### `terradart_azure/backup.dart`
+
+- `AzurermBackupPolicyFileShare`, `id`:
+  `AzurermBackupProtectedFileShare.backupPolicyId`.
+- `AzurermBackupPolicyVm`, `id`: `AzurermBackupProtectedVm.backupPolicyId`.
+- `AzurermRecoveryServicesVault`, `name`:
+  `AzurermBackupContainerStorageAccount.recoveryVaultName`,
+  `AzurermBackupPolicyFileShare.recoveryVaultName`,
+  `AzurermBackupPolicyVm.recoveryVaultName`,
+  `AzurermBackupPolicyVmWorkload.recoveryVaultName`,
+  `AzurermBackupProtectedFileShare.recoveryVaultName`,
+  `AzurermBackupProtectedVm.recoveryVaultName`,
+  `DataAzurermBackupPolicyFileShare.recoveryVaultName`,
+  `DataAzurermBackupPolicyVm.recoveryVaultName`.
+- `AzurermStorageAccount`, `id`:
+  `AzurermBackupProtectedFileShare.sourceStorageAccountId`.
+- `AzurermStorageShare`, `name`:
+  `AzurermBackupProtectedFileShare.sourceFileShareName`.
+
+#### `terradart_azure/bastion.dart`
+
+- `AzurermPublicIp`, `id`: `BastionHostIpConfiguration.publicIpAddressId`.
+
+#### `terradart_azure/batch.dart`
+
+- `AzurermBatchAccount`, `name`: `AzurermBatchApplication.accountName`,
+  `AzurermBatchPool.accountName`, `DataAzurermBatchApplication.accountName`,
+  `DataAzurermBatchPool.accountName`.
+- `AzurermBatchPool`, `id`: `AzurermBatchJob.batchPoolId`.
+- `AzurermKeyVault`, `id`: `BatchAccountKeyVaultReference.id`.
+- `AzurermKeyVault`, `vault_uri`: `BatchAccountKeyVaultReference.url`.
+- `AzurermPublicIp`, `id`: `BatchPoolNetworkConfiguration.publicIps`.
+- `AzurermStorageAccount`, `name`: `BatchPoolAzureBlobFileSystem.accountName`,
+  `BatchPoolAzureFileShare.accountName`.
+- `AzurermStorageContainer`, `name`:
+  `BatchPoolAzureBlobFileSystem.containerName`.
+- `AzurermUserAssignedIdentity`, `id`:
+  `AzurermBatchAccount.storageAccountNodeIdentity`,
+  `BatchAccountIdentity.identityIds`,
+  `BatchPoolAzureBlobFileSystem.identityId`, `BatchPoolIdentity.identityIds`,
+  `BatchPoolResourceFile.userAssignedIdentityId`.
+
+#### `terradart_azure/billing.dart`
+
+- `AzurermStorageContainer`, `id`:
+  `BillingAccountCostManagementExportDataStorageLocation.containerId`.
+
+#### `terradart_azure/blueprint.dart`
+
+- `AzurermUserAssignedIdentity`, `id`:
+  `BlueprintAssignmentIdentity.identityIds`.
+
+#### `terradart_azure/bot.dart`
+
+- `AzurermApplicationInsights`, `app_id`:
+  `AzurermBotChannelsRegistration.developerAppInsightsApplicationId`,
+  `AzurermBotServiceAzureBot.developerAppInsightsApplicationId`,
+  `AzurermBotWebApp.developerAppInsightsApplicationId`.
+- `AzurermCognitiveAccount`, `id`:
+  `AzurermBotChannelDirectLineSpeech.cognitiveAccountId`.
+- `AzurermKeyVaultKey`, `id`: `AzurermBotChannelsRegistration.cmkKeyVaultUrl`,
+  `AzurermBotServiceAzureBot.cmkKeyVaultKeyUrl`.
+- `AzurermUserAssignedIdentity`, `id`:
+  `AzurermBotChannelsRegistration.microsoftAppUserAssignedIdentityId`,
+  `AzurermBotWebApp.microsoftAppUserAssignedIdentityId`.
+
+#### `terradart_azure/cdn.dart`
+
+- `AzurermCdnEndpoint`, `id`: `AzurermCdnEndpointCustomDomain.cdnEndpointId`.
+- `AzurermCdnFrontdoorCustomDomain`, `id`:
+  `AzurermCdnFrontdoorCustomDomainAssociation.cdnFrontdoorCustomDomainId`,
+  `AzurermCdnFrontdoorRoute.cdnFrontdoorCustomDomainIds`.
+- `AzurermCdnFrontdoorEndpoint`, `id`:
+  `AzurermCdnFrontdoorRoute.cdnFrontdoorEndpointId`.
+- `AzurermCdnFrontdoorFirewallPolicy`, `id`:
+  `CdnFrontdoorSecurityPolicyFirewall.cdnFrontdoorFirewallPolicyId`.
+- `AzurermCdnFrontdoorOrigin`, `id`:
+  `AzurermCdnFrontdoorRoute.cdnFrontdoorOriginIds`.
+- `AzurermCdnFrontdoorOriginGroup`, `id`:
+  `AzurermCdnFrontdoorOrigin.cdnFrontdoorOriginGroupId`,
+  `AzurermCdnFrontdoorRoute.cdnFrontdoorOriginGroupId`,
+  `CdnFrontdoorBatchRuleSetOriginGroup.cdnFrontdoorOriginGroupId`,
+  `CdnFrontdoorRuleOriginGroup.cdnFrontdoorOriginGroupId`.
+- `AzurermCdnFrontdoorProfile`, `id`:
+  `AzurermCdnFrontdoorBatchRuleSet.cdnFrontdoorProfileId`,
+  `AzurermCdnFrontdoorCustomDomain.cdnFrontdoorProfileId`,
+  `AzurermCdnFrontdoorEndpoint.cdnFrontdoorProfileId`,
+  `AzurermCdnFrontdoorOriginGroup.cdnFrontdoorProfileId`,
+  `AzurermCdnFrontdoorRuleSet.cdnFrontdoorProfileId`,
+  `AzurermCdnFrontdoorSecret.cdnFrontdoorProfileId`,
+  `AzurermCdnFrontdoorSecurityPolicy.cdnFrontdoorProfileId`.
+- `AzurermCdnFrontdoorProfile`, `name`:
+  `DataAzurermCdnFrontdoorBatchRuleSet.profileName`,
+  `DataAzurermCdnFrontdoorCustomDomain.profileName`,
+  `DataAzurermCdnFrontdoorEndpoint.profileName`,
+  `DataAzurermCdnFrontdoorOriginGroup.profileName`,
+  `DataAzurermCdnFrontdoorRuleSet.profileName`,
+  `DataAzurermCdnFrontdoorSecurityPolicy.profileName`.
+- `AzurermCdnFrontdoorRoute`, `id`:
+  `AzurermCdnFrontdoorCustomDomainAssociation.cdnFrontdoorRouteIds`.
+- `AzurermCdnProfile`, `name`: `AzurermCdnEndpoint.profileName`.
+- `AzurermDnsZone`, `id`: `AzurermCdnFrontdoorCustomDomain.dnsZoneId`.
+- `AzurermUserAssignedIdentity`, `id`:
+  `CdnFrontdoorProfileIdentity.identityIds`.
+
+#### `terradart_azure/chaos.dart`
+
+- `AzurermChaosStudioCapability`, `urn`: `ChaosStudioExperimentActions.urn`.
+- `AzurermChaosStudioTarget`, `id`:
+  `AzurermChaosStudioCapability.chaosStudioTargetId`,
+  `ChaosStudioExperimentSelectors.chaosStudioTargetIds`.
+- `AzurermUserAssignedIdentity`, `id`:
+  `ChaosStudioExperimentIdentity.identityIds`.
+
+#### `terradart_azure/cognitive.dart`
+
+- `AzurermCognitiveAccount`, `id`:
+  `AzurermCognitiveAccountConnectionAccountKey.cognitiveAccountId`,
+  `AzurermCognitiveAccountConnectionAccountManagedIdentity.cognitiveAccountId`,
+  `AzurermCognitiveAccountConnectionApiKey.cognitiveAccountId`,
+  `AzurermCognitiveAccountConnectionCustomKeys.cognitiveAccountId`,
+  `AzurermCognitiveAccountConnectionEntraId.cognitiveAccountId`,
+  `AzurermCognitiveAccountCustomerManagedKey.cognitiveAccountId`,
+  `AzurermCognitiveAccountProject.cognitiveAccountId`,
+  `AzurermCognitiveAccountRaiBlocklist.cognitiveAccountId`,
+  `AzurermCognitiveAccountRaiPolicy.cognitiveAccountId`,
+  `AzurermCognitiveDeployment.cognitiveAccountId`.
+- `AzurermCognitiveAccount`, `name`:
+  `DataAzurermCognitiveAccountProject.cognitiveAccountName`.
+- `AzurermCognitiveAccountProject`, `id`:
+  `AzurermCognitiveAccountProjectConnectionEntraId.cognitiveAccountProjectId`.
+- `AzurermKeyVaultKey`, `id`:
+  `AzurermCognitiveAccountCustomerManagedKey.keyVaultKeyId`,
+  `CognitiveAccountCustomerManagedKey.keyVaultKeyId`.
+- `AzurermSearchService`, `id`:
+  `AzurermCognitiveAccount.customQuestionAnsweringSearchServiceId`.
+- `AzurermUserAssignedIdentity`, `client_id`:
+  `AzurermCognitiveAccountCustomerManagedKey.identityClientId`,
+  `CognitiveAccountCustomerManagedKey.identityClientId`,
+  `CognitiveAccountStorage.identityClientId`.
+- `AzurermUserAssignedIdentity`, `id`: `CognitiveAccountIdentity.identityIds`,
+  `CognitiveAccountProjectIdentity.identityIds`.
+
+#### `terradart_azure/communication.dart`
+
+- `AzurermCommunicationService`, `id`:
+  `AzurermCommunicationServiceEmailDomainAssociation.communicationServiceId`.
+- `AzurermEmailCommunicationServiceDomain`, `id`:
+  `AzurermCommunicationServiceEmailDomainAssociation.emailServiceDomainId`.
+
+#### `terradart_azure/compute.dart`
+
+- `AzurermApplicationSecurityGroup`, `id`:
+  `LinuxVirtualMachineScaleSetIpConfiguration.applicationSecurityGroupIds`,
+  `OrchestratedVirtualMachineScaleSetIpConfiguration.applicationSecurityGroupIds`,
+  `VirtualMachineScaleSetIpConfiguration.applicationSecurityGroupIds`,
+  `WindowsVirtualMachineScaleSetIpConfiguration.applicationSecurityGroupIds`.
+- `AzurermAutomanageConfiguration`, `id`:
+  `AzurermVirtualMachineAutomanageConfigurationAssignment.configurationId`.
+- `AzurermAvailabilitySet`, `id`:
+  `AzurermLinuxVirtualMachine.availabilitySetId`,
+  `AzurermWindowsVirtualMachine.availabilitySetId`.
+- `AzurermCapacityReservationGroup`, `id`:
+  `AzurermCapacityReservation.capacityReservationGroupId`,
+  `OrchestratedVirtualMachineScaleSetCapacityReservationGroupId.capacityReservationGroupId`.
+- `AzurermDedicatedHost`, `id`:
+  `LinuxVirtualMachineDedicatedHostId.dedicatedHostId`,
+  `WindowsVirtualMachineDedicatedHostId.dedicatedHostId`.
+- `AzurermDedicatedHostGroup`, `id`:
+  `AzurermDedicatedHost.dedicatedHostGroupId`,
+  `AzurermLinuxVirtualMachineScaleSet.hostGroupId`,
+  `AzurermWindowsVirtualMachineScaleSet.hostGroupId`,
+  `LinuxVirtualMachineDedicatedHostGroupId.dedicatedHostGroupId`,
+  `WindowsVirtualMachineDedicatedHostGroupId.dedicatedHostGroupId`.
+- `AzurermDedicatedHostGroup`, `name`:
+  `DataAzurermDedicatedHost.dedicatedHostGroupName`.
+- `AzurermDiskAccess`, `id`: `AzurermManagedDisk.diskAccessId`,
+  `AzurermSnapshot.diskAccessId`.
+- `AzurermDiskEncryptionSet`, `id`:
+  `LinuxVirtualMachineEncryptionSetDiskEncryptionSetId.diskEncryptionSetId`,
+  `LinuxVirtualMachineEncryptionSetSecureVmDiskEncryptionSetId.secureVmDiskEncryptionSetId`,
+  `LinuxVirtualMachineScaleSetDataDisk.diskEncryptionSetId`,
+  `LinuxVirtualMachineScaleSetEncryptionSetDiskEncryptionSetId.diskEncryptionSetId`,
+  `ManagedDiskEncryptionSecureVmDiskEncryptionSetId.secureVmDiskEncryptionSetId`,
+  `ManagedDiskEncryptionSetId.diskEncryptionSetId`,
+  `SharedImageVersionTargetRegion.diskEncryptionSetId`,
+  `WindowsVirtualMachineEncryptionSetDiskEncryptionSetId.diskEncryptionSetId`,
+  `WindowsVirtualMachineEncryptionSetSecureVmDiskEncryptionSetId.secureVmDiskEncryptionSetId`,
+  `WindowsVirtualMachineScaleSetDataDisk.diskEncryptionSetId`,
+  `WindowsVirtualMachineScaleSetEncryptionSetDiskEncryptionSetId.diskEncryptionSetId`.
+- `AzurermGalleryApplication`, `id`:
+  `AzurermGalleryApplicationVersion.galleryApplicationId`.
+- `AzurermGalleryApplicationVersion`, `id`:
+  `AzurermVirtualMachineGalleryApplicationAssignment.galleryApplicationVersionId`,
+  `LinuxVirtualMachineGalleryApplication.versionId`,
+  `LinuxVirtualMachineScaleSetGalleryApplication.versionId`,
+  `WindowsVirtualMachineGalleryApplication.versionId`,
+  `WindowsVirtualMachineScaleSetGalleryApplication.versionId`.
+- `AzurermKeyVault`, `id`: `ManagedDiskEncryptionKey.sourceVaultId`,
+  `ManagedDiskKeyEncryptionKey.sourceVaultId`,
+  `SnapshotDiskEncryptionKey.sourceVaultId`,
+  `SnapshotKeyEncryptionKey.sourceVaultId`,
+  `VirtualMachineOsProfileSecrets.sourceVaultId`.
+- `AzurermKeyVaultCertificate`, `secret_id`:
+  `LinuxVirtualMachineCertificate.url`,
+  `LinuxVirtualMachineScaleSetCertificate.url`,
+  `VirtualMachineVaultCertificates.certificateUrl`,
+  `VirtualMachineWinrm.certificateUrl`, `WindowsVirtualMachineCertificate.url`,
+  `WindowsVirtualMachineScaleSetCertificate.url`,
+  `WindowsVirtualMachineScaleSetWinrmListener.certificateUrl`,
+  `WindowsVirtualMachineWinrmListener.certificateUrl`.
+- `AzurermKeyVaultKey`, `id`: `ManagedDiskKeyEncryptionKey.keyUrl`,
+  `SnapshotKeyEncryptionKey.keyUrl`.
+- `AzurermKeyVaultSecret`, `id`: `ManagedDiskEncryptionKey.secretUrl`,
+  `SnapshotDiskEncryptionKey.secretUrl`.
+- `AzurermLbBackendAddressPool`, `id`:
+  `LinuxVirtualMachineScaleSetIpConfiguration.loadBalancerBackendAddressPoolIds`,
+  `OrchestratedVirtualMachineScaleSetIpConfiguration.loadBalancerBackendAddressPoolIds`,
+  `VirtualMachineScaleSetIpConfiguration.loadBalancerBackendAddressPoolIds`,
+  `WindowsVirtualMachineScaleSetIpConfiguration.loadBalancerBackendAddressPoolIds`.
+- `AzurermLbNatPool`, `id`:
+  `LinuxVirtualMachineScaleSetIpConfiguration.loadBalancerInboundNatRulesIds`,
+  `VirtualMachineScaleSetIpConfiguration.loadBalancerInboundNatRulesIds`,
+  `WindowsVirtualMachineScaleSetIpConfiguration.loadBalancerInboundNatRulesIds`.
+- `AzurermLbProbe`, `id`: `AzurermLinuxVirtualMachineScaleSet.healthProbeId`,
+  `AzurermVirtualMachineScaleSet.healthProbeId`,
+  `AzurermWindowsVirtualMachineScaleSet.healthProbeId`.
+- `AzurermManagedDisk`, `id`: `AzurermManagedDiskSasToken.managedDiskId`,
+  `AzurermVirtualMachineDataDiskAttachment.managedDiskId`,
+  `ImageOsDisk.managedDiskId`, `VirtualMachineStorageDataDisk.managedDiskId`.
+- `AzurermNetworkInterface`, `id`:
+  `AzurermLinuxVirtualMachine.networkInterfaceIds`,
+  `AzurermVirtualMachine.networkInterfaceIds`,
+  `AzurermVirtualMachine.primaryNetworkInterfaceId`,
+  `AzurermWindowsVirtualMachine.networkInterfaceIds`.
+- `AzurermNetworkWatcher`, `id`:
+  `AzurermVirtualMachinePacketCapture.networkWatcherId`,
+  `AzurermVirtualMachineScaleSetPacketCapture.networkWatcherId`.
+- `AzurermOrchestratedVirtualMachineScaleSet`, `id`:
+  `AzurermLinuxVirtualMachine.virtualMachineScaleSetId`,
+  `AzurermWindowsVirtualMachine.virtualMachineScaleSetId`.
+- `AzurermProximityPlacementGroup`, `id`:
+  `AzurermAvailabilitySet.proximityPlacementGroupId`,
+  `AzurermLinuxVirtualMachine.proximityPlacementGroupId`,
+  `AzurermVirtualMachine.proximityPlacementGroupId`,
+  `AzurermVirtualMachineScaleSet.proximityPlacementGroupId`,
+  `AzurermWindowsVirtualMachine.proximityPlacementGroupId`,
+  `LinuxVirtualMachineScaleSetProximityPlacementGroupId.proximityPlacementGroupId`,
+  `OrchestratedVirtualMachineScaleSetProximityPlacementGroupId.proximityPlacementGroupId`,
+  `WindowsVirtualMachineScaleSetProximityPlacementGroupId.proximityPlacementGroupId`.
+- `AzurermPublicIpPrefix`, `id`:
+  `LinuxVirtualMachineScaleSetPublicIpAddress.publicIpPrefixId`,
+  `WindowsVirtualMachineScaleSetPublicIpAddress.publicIpPrefixId`.
+- `AzurermSharedImage`, `name`: `AzurermSharedImageVersion.imageName`,
+  `DataAzurermSharedImageVersion.imageName`,
+  `DataAzurermSharedImageVersions.imageName`.
+- `AzurermSharedImageGallery`, `id`: `AzurermGalleryApplication.galleryId`.
+- `AzurermSharedImageGallery`, `name`: `AzurermSharedImage.galleryName`,
+  `AzurermSharedImageVersion.galleryName`,
+  `DataAzurermSharedImage.galleryName`,
+  `DataAzurermSharedImageVersion.galleryName`,
+  `DataAzurermSharedImageVersions.galleryName`.
+- `AzurermSharedImageVersion`, `id`:
+  `ManagedDiskImageGalleryImageReferenceId.galleryImageReferenceId`.
+- `AzurermSnapshot`, `id`:
+  `SharedImageVersionSourceOsDiskSnapshotId.osDiskSnapshotId`.
+- `AzurermStorageAccount`, `primary_blob_endpoint`:
+  `LinuxVirtualMachineBootDiagnostics.storageAccountUri`,
+  `LinuxVirtualMachineScaleSetBootDiagnostics.storageAccountUri`,
+  `OrchestratedVirtualMachineScaleSetBootDiagnostics.storageAccountUri`,
+  `VirtualMachineBootDiagnostics.storageUri`,
+  `VirtualMachineScaleSetBootDiagnostics.storageUri`,
+  `WindowsVirtualMachineBootDiagnostics.storageAccountUri`,
+  `WindowsVirtualMachineScaleSetBootDiagnostics.storageAccountUri`.
+- `AzurermStorageBlob`, `id`:
+  `AzurermVirtualMachineGalleryApplicationAssignment.configurationBlobUri`,
+  `AzurermVirtualMachineRunCommand.errorBlobUri`,
+  `AzurermVirtualMachineRunCommand.outputBlobUri`,
+  `GalleryApplicationVersionSource.defaultConfigurationLink`,
+  `GalleryApplicationVersionSource.mediaLink`,
+  `LinuxVirtualMachineGalleryApplication.configurationBlobUri`,
+  `LinuxVirtualMachineScaleSetGalleryApplication.configurationBlobUri`,
+  `WindowsVirtualMachineScaleSetGalleryApplication.configurationBlobUri`.
+- `AzurermUserAssignedIdentity`, `id`: `DiskEncryptionSetIdentity.identityIds`,
+  `LinuxVirtualMachineIdentity.identityIds`,
+  `LinuxVirtualMachineScaleSetIdentity.identityIds`,
+  `OrchestratedVirtualMachineScaleSetIdentity.identityIds`,
+  `VirtualMachineIdentity.identityIds`,
+  `VirtualMachineScaleSetIdentity.identityIds`,
+  `WindowsVirtualMachineIdentity.identityIds`,
+  `WindowsVirtualMachineScaleSetIdentity.identityIds`.
+- `AzurermVirtualMachineRestorePointCollection`, `id`:
+  `AzurermVirtualMachineRestorePoint.virtualMachineRestorePointCollectionId`.
+
+#### `terradart_azure/consumption.dart`
+
+- `AzurermManagementGroup`, `id`:
+  `AzurermConsumptionBudgetManagementGroup.managementGroupId`.
+- `AzurermMonitorActionGroup`, `id`:
+  `ConsumptionBudgetResourceGroupNotification.contactGroups`,
+  `ConsumptionBudgetSubscriptionNotification.contactGroups`.
+- `AzurermResourceGroup`, `id`:
+  `AzurermConsumptionBudgetResourceGroup.resourceGroupId`,
+  `DataAzurermConsumptionBudgetResourceGroup.resourceGroupId`.
+
+#### `terradart_azure/container_app.dart`
+
+- `AzurermContainerApp`, `id`:
+  `AzurermContainerAppCustomDomain.containerAppId`.
+- `AzurermContainerAppEnvironment`, `id`:
+  `AzurermContainerApp.containerAppEnvironmentId`,
+  `AzurermContainerAppEnvironmentCertificate.containerAppEnvironmentId`,
+  `AzurermContainerAppEnvironmentCustomDomain.containerAppEnvironmentId`,
+  `AzurermContainerAppEnvironmentDaprComponent.containerAppEnvironmentId`,
+  `AzurermContainerAppEnvironmentManagedCertificate.containerAppEnvironmentId`,
+  `AzurermContainerAppEnvironmentStorage.containerAppEnvironmentId`,
+  `AzurermContainerAppJob.containerAppEnvironmentId`,
+  `DataAzurermContainerAppEnvironmentCertificate.containerAppEnvironmentId`,
+  `DataAzurermContainerAppEnvironmentStorage.containerAppEnvironmentId`.
+- `AzurermContainerAppEnvironmentCertificate`, `id`:
+  `AzurermContainerAppCustomDomain.containerAppEnvironmentCertificateId`.
+- `AzurermContainerAppEnvironmentStorage`, `name`:
+  `ContainerAppJobVolume.storageName`, `ContainerAppVolume.storageName`.
+- `AzurermLogAnalyticsWorkspace`, `id`:
+  `AzurermContainerAppEnvironment.logAnalyticsWorkspaceId`.
+- `AzurermStorageAccount`, `name`:
+  `ContainerAppEnvironmentStorageBackendAccountName.accountName`.
+- `AzurermStorageShare`, `name`:
+  `AzurermContainerAppEnvironmentStorage.shareName`.
+- `AzurermUserAssignedIdentity`, `id`:
+  `ContainerAppCustomScaleRule.identityId`,
+  `ContainerAppEnvironmentCertificateKeyVault.identity`,
+  `ContainerAppEnvironmentIdentity.identityIds`,
+  `ContainerAppIdentity.identityIds`, `ContainerAppJobIdentity.identityIds`,
+  `ContainerAppJobRules.identityId`, `ContainerAppJobSecret.identity`,
+  `ContainerAppSecret.identity`.
+
+#### `terradart_azure/container_group.dart`
+
+- `AzurermKeyVaultKey`, `id`: `AzurermContainerGroup.keyVaultKeyId`.
+- `AzurermLogAnalyticsWorkspace`, `workspace_id`:
+  `ContainerGroupLogAnalytics.workspaceId`.
+- `AzurermStorageShare`, `name`: `ContainerGroupVolume.shareName`.
+- `AzurermUserAssignedIdentity`, `id`:
+  `AzurermContainerGroup.keyVaultUserAssignedIdentityId`,
+  `ContainerGroupIdentity.identityIds`.
+
+#### `terradart_azure/container_registry.dart`
+
+- `AzurermContainerConnectedRegistry`, `id`:
+  `AzurermContainerConnectedRegistry.parentRegistryId`.
+- `AzurermContainerRegistry`, `id`:
+  `AzurermContainerConnectedRegistry.containerRegistryId`,
+  `AzurermContainerRegistryCacheRule.containerRegistryId`,
+  `AzurermContainerRegistryCredentialSet.containerRegistryId`,
+  `AzurermContainerRegistryTask.containerRegistryId`,
+  `DataAzurermContainerRegistryCacheRule.containerRegistryId`.
+- `AzurermContainerRegistry`, `name`:
+  `AzurermContainerRegistryAgentPool.containerRegistryName`,
+  `AzurermContainerRegistryScopeMap.containerRegistryName`,
+  `AzurermContainerRegistryToken.containerRegistryName`,
+  `AzurermContainerRegistryWebhook.registryName`,
+  `DataAzurermContainerRegistryScopeMap.containerRegistryName`,
+  `DataAzurermContainerRegistryToken.containerRegistryName`.
+- `AzurermContainerRegistryScopeMap`, `id`:
+  `AzurermContainerRegistryToken.scopeMapId`.
+- `AzurermContainerRegistryTask`, `id`:
+  `AzurermContainerRegistryTaskScheduleRunNow.containerRegistryTaskId`.
+- `AzurermContainerRegistryToken`, `id`:
+  `AzurermContainerConnectedRegistry.clientTokenIds`,
+  `AzurermContainerConnectedRegistry.syncTokenId`,
+  `AzurermContainerRegistryTokenPassword.containerRegistryTokenId`.
+- `AzurermKeyVaultSecret`, `versionless_id`:
+  `ContainerRegistryCredentialSetAuthenticationCredentials.passwordSecretId`,
+  `ContainerRegistryCredentialSetAuthenticationCredentials.usernameSecretId`.
+- `AzurermUserAssignedIdentity`, `id`: `ContainerRegistryIdentity.identityIds`,
+  `ContainerRegistryTaskIdentity.identityIds`.
+
+#### `terradart_azure/cosmosdb.dart`
+
+- `AzurermCosmosdbAccount`, `id`:
+  `AzurermCosmosdbSqlDedicatedGateway.cosmosdbAccountId`.
+- `AzurermCosmosdbAccount`, `name`:
+  `AzurermCosmosdbCassandraKeyspace.accountName`,
+  `AzurermCosmosdbGremlinDatabase.accountName`,
+  `AzurermCosmosdbGremlinGraph.accountName`,
+  `AzurermCosmosdbMongoCollection.accountName`,
+  `AzurermCosmosdbMongoDatabase.accountName`,
+  `AzurermCosmosdbSqlContainer.accountName`,
+  `AzurermCosmosdbSqlDatabase.accountName`,
+  `AzurermCosmosdbSqlRoleAssignment.accountName`,
+  `AzurermCosmosdbSqlRoleDefinition.accountName`,
+  `AzurermCosmosdbSqlStoredProcedure.accountName`,
+  `AzurermCosmosdbTable.accountName`,
+  `DataAzurermCosmosdbMongoDatabase.accountName`,
+  `DataAzurermCosmosdbSqlDatabase.accountName`,
+  `DataAzurermCosmosdbSqlRoleDefinition.accountName`.
+- `AzurermCosmosdbCassandraCluster`, `id`:
+  `AzurermCosmosdbCassandraDatacenter.cassandraClusterId`.
+- `AzurermCosmosdbCassandraKeyspace`, `id`:
+  `AzurermCosmosdbCassandraTable.cassandraKeyspaceId`.
+- `AzurermCosmosdbGremlinDatabase`, `name`:
+  `AzurermCosmosdbGremlinGraph.databaseName`,
+  `CosmosdbAccountGremlinDatabase.name`.
+- `AzurermCosmosdbGremlinGraph`, `name`:
+  `CosmosdbAccountGremlinDatabase.graphNames`.
+- `AzurermCosmosdbMongoCollection`, `name`:
+  `CosmosdbAccountDatabase.collectionNames`,
+  `CosmosdbMongoRoleDefinitionResource.collectionName`.
+- `AzurermCosmosdbMongoDatabase`, `id`:
+  `AzurermCosmosdbMongoRoleDefinition.cosmosMongoDatabaseId`,
+  `AzurermCosmosdbMongoUserDefinition.cosmosMongoDatabaseId`.
+- `AzurermCosmosdbMongoDatabase`, `name`:
+  `AzurermCosmosdbMongoCollection.databaseName`.
+- `AzurermCosmosdbMongoRoleDefinition`, `role_name`:
+  `AzurermCosmosdbMongoUserDefinition.inheritedRoleNames`.
+- `AzurermCosmosdbPostgresqlCluster`, `id`:
+  `AzurermCosmosdbPostgresqlCoordinatorConfiguration.clusterId`,
+  `AzurermCosmosdbPostgresqlFirewallRule.clusterId`,
+  `AzurermCosmosdbPostgresqlNodeConfiguration.clusterId`,
+  `AzurermCosmosdbPostgresqlRole.clusterId`.
+- `AzurermCosmosdbSqlContainer`, `id`:
+  `AzurermCosmosdbSqlFunction.containerId`,
+  `AzurermCosmosdbSqlTrigger.containerId`.
+- `AzurermCosmosdbSqlContainer`, `name`:
+  `AzurermCosmosdbSqlStoredProcedure.containerName`.
+- `AzurermCosmosdbSqlDatabase`, `name`:
+  `AzurermCosmosdbSqlContainer.databaseName`,
+  `AzurermCosmosdbSqlStoredProcedure.databaseName`.
+- `AzurermCosmosdbSqlRoleDefinition`, `id`:
+  `AzurermCosmosdbSqlRoleAssignment.roleDefinitionId`.
+- `AzurermCosmosdbTable`, `name`: `CosmosdbAccountRestore.tablesToRestore`.
+- `AzurermKeyVaultKey`, `id`:
+  `AzurermCosmosdbCassandraDatacenter.backupStorageCustomerKeyUri`,
+  `AzurermCosmosdbCassandraDatacenter.managedDiskCustomerKeyUri`.
+- `AzurermSubnet`, `id`: `CosmosdbAccountVirtualNetworkRule.id`.
+- `AzurermUserAssignedIdentity`, `id`: `CosmosdbAccountIdentity.identityIds`.
+
+#### `terradart_azure/dashboard.dart`
+
+- `AzurermDashboardGrafana`, `id`:
+  `AzurermDashboardGrafanaManagedPrivateEndpoint.grafanaId`.
+- `AzurermMonitorWorkspace`, `id`:
+  `DashboardGrafanaAzureMonitorWorkspaceIntegrations.resourceId`.
+- `AzurermUserAssignedIdentity`, `id`: `DashboardGrafanaIdentity.identityIds`,
+  `DataDashboardGrafanaIdentity.identityIds`.
+
+#### `terradart_azure/data_factory.dart`
+
+- `AzurermCosmosdbAccount`, `endpoint`:
+  `AzurermDataFactoryLinkedServiceCosmosdb.accountEndpoint`.
+- `AzurermDataFactory`, `id`:
+  `AzurermDataFactoryCredentialServicePrincipal.dataFactoryId`,
+  `AzurermDataFactoryCredentialUserManagedIdentity.dataFactoryId`,
+  `AzurermDataFactoryCustomDataset.dataFactoryId`,
+  `AzurermDataFactoryCustomerManagedKey.dataFactoryId`,
+  `AzurermDataFactoryDataFlow.dataFactoryId`,
+  `AzurermDataFactoryDatasetAzureBlob.dataFactoryId`,
+  `AzurermDataFactoryDatasetAzureSqlTable.dataFactoryId`,
+  `AzurermDataFactoryDatasetBinary.dataFactoryId`,
+  `AzurermDataFactoryDatasetCosmosdbSqlapi.dataFactoryId`,
+  `AzurermDataFactoryDatasetDelimitedText.dataFactoryId`,
+  `AzurermDataFactoryDatasetHttp.dataFactoryId`,
+  `AzurermDataFactoryDatasetJson.dataFactoryId`,
+  `AzurermDataFactoryDatasetMysql.dataFactoryId`,
+  `AzurermDataFactoryDatasetParquet.dataFactoryId`,
+  `AzurermDataFactoryDatasetPostgresql.dataFactoryId`,
+  `AzurermDataFactoryDatasetSnowflake.dataFactoryId`,
+  `AzurermDataFactoryDatasetSqlServerTable.dataFactoryId`,
+  `AzurermDataFactoryFlowletDataFlow.dataFactoryId`,
+  `AzurermDataFactoryIntegrationRuntimeAzure.dataFactoryId`,
+  `AzurermDataFactoryIntegrationRuntimeAzureSsis.dataFactoryId`,
+  `AzurermDataFactoryIntegrationRuntimeSelfHosted.dataFactoryId`,
+  `AzurermDataFactoryLinkedCustomService.dataFactoryId`,
+  `AzurermDataFactoryLinkedServiceAzureBlobStorage.dataFactoryId`,
+  `AzurermDataFactoryLinkedServiceAzureDatabricks.dataFactoryId`,
+  `AzurermDataFactoryLinkedServiceAzureFileStorage.dataFactoryId`,
+  `AzurermDataFactoryLinkedServiceAzureFunction.dataFactoryId`,
+  `AzurermDataFactoryLinkedServiceAzureSearch.dataFactoryId`,
+  `AzurermDataFactoryLinkedServiceAzureSqlDatabase.dataFactoryId`,
+  `AzurermDataFactoryLinkedServiceAzureTableStorage.dataFactoryId`,
+  `AzurermDataFactoryLinkedServiceCosmosdb.dataFactoryId`,
+  `AzurermDataFactoryLinkedServiceCosmosdbMongoapi.dataFactoryId`,
+  `AzurermDataFactoryLinkedServiceDataLakeStorageGen2.dataFactoryId`,
+  `AzurermDataFactoryLinkedServiceKeyVault.dataFactoryId`,
+  `AzurermDataFactoryLinkedServiceKusto.dataFactoryId`,
+  `AzurermDataFactoryLinkedServiceMysql.dataFactoryId`,
+  `AzurermDataFactoryLinkedServiceOdata.dataFactoryId`,
+  `AzurermDataFactoryLinkedServiceOdbc.dataFactoryId`,
+  `AzurermDataFactoryLinkedServicePostgresql.dataFactoryId`,
+  `AzurermDataFactoryLinkedServiceSftp.dataFactoryId`,
+  `AzurermDataFactoryLinkedServiceSnowflake.dataFactoryId`,
+  `AzurermDataFactoryLinkedServiceSqlManagedInstance.dataFactoryId`,
+  `AzurermDataFactoryLinkedServiceSqlServer.dataFactoryId`,
+  `AzurermDataFactoryLinkedServiceSynapse.dataFactoryId`,
+  `AzurermDataFactoryLinkedServiceWeb.dataFactoryId`,
+  `AzurermDataFactoryManagedPrivateEndpoint.dataFactoryId`,
+  `AzurermDataFactoryPipeline.dataFactoryId`,
+  `AzurermDataFactoryTriggerBlobEvent.dataFactoryId`,
+  `AzurermDataFactoryTriggerCustomEvent.dataFactoryId`,
+  `AzurermDataFactoryTriggerSchedule.dataFactoryId`,
+  `AzurermDataFactoryTriggerTumblingWindow.dataFactoryId`,
+  `DataAzurermDataFactoryTriggerSchedule.dataFactoryId`,
+  `DataAzurermDataFactoryTriggerSchedules.dataFactoryId`.
+- `AzurermDataFactoryFlowletDataFlow`, `name`:
+  `DataFactoryDataFlowFlowlet.name`.
+- `AzurermDataFactoryIntegrationRuntimeSelfHosted`, `name`:
+  `DataFactoryIntegrationRuntimeAzureSsisProxy.selfHostedIntegrationRuntimeName`.
+- `AzurermDataFactoryLinkedServiceAzureBlobStorage`, `name`:
+  `AzurermDataFactoryDatasetAzureBlob.linkedServiceName`.
+- `AzurermDataFactoryLinkedServiceAzureSqlDatabase`, `id`:
+  `AzurermDataFactoryDatasetAzureSqlTable.linkedServiceId`.
+- `AzurermDataFactoryLinkedServiceCosmosdb`, `name`:
+  `AzurermDataFactoryDatasetCosmosdbSqlapi.linkedServiceName`.
+- `AzurermDataFactoryLinkedServiceKeyVault`, `name`:
+  `DataFactoryCredentialServicePrincipalKey.linkedServiceName`,
+  `DataFactoryIntegrationRuntimeAzureSsisKeyVaultLicense.linkedServiceName`,
+  `DataFactoryIntegrationRuntimeAzureSsisKeyVaultPassword.linkedServiceName`,
+  `DataFactoryLinkedServiceAzureBlobStorageSasTokenLinkedKeyVaultKey.linkedServiceName`,
+  `DataFactoryLinkedServiceAzureBlobStorageServicePrincipalLinkedKeyVaultKey.linkedServiceName`,
+  `DataFactoryLinkedServiceAzureDatabricksKeyVaultPassword.linkedServiceName`,
+  `DataFactoryLinkedServiceAzureFileStorageKeyVaultPassword.linkedServiceName`,
+  `DataFactoryLinkedServiceAzureFunctionKeyVaultKey.linkedServiceName`,
+  `DataFactoryLinkedServiceAzureSqlDatabaseKeyVaultConnectionString.linkedServiceName`,
+  `DataFactoryLinkedServiceAzureSqlDatabaseKeyVaultPassword.linkedServiceName`,
+  `DataFactoryLinkedServiceSftpKeyVaultPassword.linkedServiceName`,
+  `DataFactoryLinkedServiceSftpKeyVaultPrivateKeyContentBase64.linkedServiceName`,
+  `DataFactoryLinkedServiceSftpKeyVaultPrivateKeyPassphrase.linkedServiceName`,
+  `DataFactoryLinkedServiceSnowflakeKeyVaultPassword.linkedServiceName`,
+  `DataFactoryLinkedServiceSqlManagedInstanceKeyVaultConnectionString.linkedServiceName`,
+  `DataFactoryLinkedServiceSqlManagedInstanceKeyVaultPassword.linkedServiceName`,
+  `DataFactoryLinkedServiceSqlServerKeyVaultConnectionString.linkedServiceName`,
+  `DataFactoryLinkedServiceSqlServerKeyVaultPassword.linkedServiceName`,
+  `DataFactoryLinkedServiceSynapseKeyVaultPassword.linkedServiceName`.
+- `AzurermDataFactoryLinkedServiceMysql`, `name`:
+  `AzurermDataFactoryDatasetMysql.linkedServiceName`.
+- `AzurermDataFactoryLinkedServicePostgresql`, `name`:
+  `AzurermDataFactoryDatasetPostgresql.linkedServiceName`.
+- `AzurermDataFactoryLinkedServiceSnowflake`, `name`:
+  `AzurermDataFactoryDatasetSnowflake.linkedServiceName`.
+- `AzurermDataFactoryLinkedServiceSqlServer`, `name`:
+  `AzurermDataFactoryDatasetSqlServerTable.linkedServiceName`.
+- `AzurermDataFactoryLinkedServiceWeb`, `name`:
+  `AzurermDataFactoryDatasetHttp.linkedServiceName`.
+- `AzurermDataFactoryPipeline`, `name`:
+  `DataFactoryTriggerBlobEventPipeline.name`,
+  `DataFactoryTriggerCustomEventPipeline.name`,
+  `DataFactoryTriggerSchedulePipeline.name`,
+  `DataFactoryTriggerSchedulePipelineTargetPipelineName.pipelineName`,
+  `DataFactoryTriggerTumblingWindowPipeline.name`.
+- `AzurermDataFactoryTriggerTumblingWindow`, `name`:
+  `DataFactoryTriggerTumblingWindowTriggerDependency.triggerName`.
+- `AzurermDatabricksWorkspace`, `id`:
+  `DataFactoryLinkedServiceAzureDatabricksCredentialMsiWorkspaceId.msiWorkspaceId`.
+- `AzurermEventgridTopic`, `id`:
+  `AzurermDataFactoryTriggerCustomEvent.eventgridTopicId`.
+- `AzurermKeyVaultKey`, `id`:
+  `AzurermDataFactoryCustomerManagedKey.customerManagedKeyId`.
+- `AzurermKeyVaultSecret`, `name`:
+  `DataFactoryCredentialServicePrincipalKey.secretName`,
+  `DataFactoryIntegrationRuntimeAzureSsisKeyVaultLicense.secretName`,
+  `DataFactoryIntegrationRuntimeAzureSsisKeyVaultPassword.secretName`.
+- `AzurermKustoCluster`, `uri`:
+  `AzurermDataFactoryLinkedServiceKusto.kustoEndpoint`.
+- `AzurermKustoDatabase`, `name`:
+  `AzurermDataFactoryLinkedServiceKusto.kustoDatabaseName`.
+- `AzurermPublicIp`, `id`:
+  `DataFactoryIntegrationRuntimeAzureSsisVnetIntegration.publicIps`.
+- `AzurermPurviewAccount`, `id`: `AzurermDataFactory.purviewId`.
+- `AzurermStorageAccount`, `primary_dfs_endpoint`:
+  `AzurermDataFactoryLinkedServiceDataLakeStorageGen2.url`.
+- `AzurermStorageContainer`, `name`:
+  `DataFactoryDatasetBinaryAzureBlobStorageLocation.container`,
+  `DataFactoryDatasetDelimitedTextAzureBlobStorageLocation.container`,
+  `DataFactoryDatasetJsonAzureBlobStorageLocation.container`,
+  `DataFactoryDatasetParquetAzureBlobStorageLocation.container`.
+- `AzurermSubnet`, `name`:
+  `DataFactoryIntegrationRuntimeAzureSsisVnetIntegration.subnetName`.
+- `AzurermUserAssignedIdentity`, `id`:
+  `AzurermDataFactory.customerManagedKeyIdentityId`,
+  `AzurermDataFactoryCredentialUserManagedIdentity.identityId`,
+  `AzurermDataFactoryCustomerManagedKey.userAssignedIdentityId`,
+  `DataFactoryIdentity.identityIds`.
+- `AzurermVirtualNetwork`, `id`:
+  `DataFactoryIntegrationRuntimeAzureSsisNetworkVnetId.vnetId`.
+
+#### `terradart_azure/data_protection.dart`
+
+- `AzurermCosmosdbAccount`, `id`:
+  `AzurermDataProtectionBackupInstanceCosmosdbAccount.cosmosdbAccountId`.
+- `AzurermDataProtectionBackupPolicyBlobStorage`, `id`:
+  `AzurermDataProtectionBackupInstanceBlobStorage.backupPolicyId`.
+- `AzurermDataProtectionBackupPolicyCosmosdbAccount`, `id`:
+  `AzurermDataProtectionBackupInstanceCosmosdbAccount.dataProtectionBackupPolicyCosmosdbAccountId`.
+- `AzurermDataProtectionBackupPolicyDataLakeStorage`, `id`:
+  `AzurermDataProtectionBackupInstanceDataLakeStorage.backupPolicyDataLakeStorageId`.
+- `AzurermDataProtectionBackupPolicyDisk`, `id`:
+  `AzurermDataProtectionBackupInstanceDisk.backupPolicyId`.
+- `AzurermDataProtectionBackupPolicyKubernetesCluster`, `id`:
+  `AzurermDataProtectionBackupInstanceKubernetesCluster.backupPolicyId`.
+- `AzurermDataProtectionBackupPolicyMysqlFlexibleServer`, `id`:
+  `AzurermDataProtectionBackupInstanceMysqlFlexibleServer.backupPolicyId`.
+- `AzurermDataProtectionBackupPolicyPostgresqlFlexibleServer`, `id`:
+  `AzurermDataProtectionBackupInstancePostgresqlFlexibleServer.backupPolicyId`.
+- `AzurermDataProtectionBackupVault`, `id`:
+  `AzurermDataProtectionBackupInstanceBlobStorage.vaultId`,
+  `AzurermDataProtectionBackupInstanceCosmosdbAccount.dataProtectionBackupVaultId`,
+  `AzurermDataProtectionBackupInstanceDataLakeStorage.dataProtectionBackupVaultId`,
+  `AzurermDataProtectionBackupInstanceDisk.vaultId`,
+  `AzurermDataProtectionBackupInstanceKubernetesCluster.vaultId`,
+  `AzurermDataProtectionBackupInstanceMysqlFlexibleServer.vaultId`,
+  `AzurermDataProtectionBackupInstancePostgresqlFlexibleServer.vaultId`,
+  `AzurermDataProtectionBackupPolicyBlobStorage.vaultId`,
+  `AzurermDataProtectionBackupPolicyCosmosdbAccount.dataProtectionBackupVaultId`,
+  `AzurermDataProtectionBackupPolicyDataLakeStorage.dataProtectionBackupVaultId`,
+  `AzurermDataProtectionBackupPolicyDisk.vaultId`,
+  `AzurermDataProtectionBackupPolicyMysqlFlexibleServer.vaultId`,
+  `AzurermDataProtectionBackupPolicyPostgresqlFlexibleServer.vaultId`,
+  `AzurermDataProtectionBackupVaultCustomerManagedKey.dataProtectionBackupVaultId`,
+  `AzurermDataProtectionBackupVaultResourceGuardAssociation.dataProtectionBackupVaultId`.
+- `AzurermDataProtectionBackupVault`, `name`:
+  `AzurermDataProtectionBackupPolicyKubernetesCluster.vaultName`.
+- `AzurermDataProtectionResourceGuard`, `id`:
+  `AzurermDataProtectionBackupVaultResourceGuardAssociation.dataProtectionResourceGuardId`.
+- `AzurermKubernetesCluster`, `id`:
+  `AzurermDataProtectionBackupInstanceKubernetesCluster.kubernetesClusterId`.
+- `AzurermManagedDisk`, `id`: `AzurermDataProtectionBackupInstanceDisk.diskId`.
+- `AzurermMysqlFlexibleServer`, `id`:
+  `AzurermDataProtectionBackupInstanceMysqlFlexibleServer.serverId`.
+- `AzurermPostgresqlFlexibleServer`, `id`:
+  `AzurermDataProtectionBackupInstancePostgresqlFlexibleServer.serverId`.
+- `AzurermResourceGroup`, `name`:
+  `AzurermDataProtectionBackupInstanceDisk.snapshotResourceGroupName`,
+  `AzurermDataProtectionBackupInstanceKubernetesCluster.snapshotResourceGroupName`.
+- `AzurermStorageContainer`, `name`:
+  `AzurermDataProtectionBackupInstanceBlobStorage.storageAccountContainerNames`,
+  `AzurermDataProtectionBackupInstanceDataLakeStorage.storageContainerNames`.
+- `AzurermUserAssignedIdentity`, `id`:
+  `DataProtectionBackupVaultIdentity.identityIds`.
+
+#### `terradart_azure/data_share.dart`
+
+- `AzurermDataShare`, `id`: `AzurermDataShareDatasetBlobStorage.dataShareId`,
+  `AzurermDataShareDatasetDataLakeGen2.shareId`,
+  `AzurermDataShareDatasetKustoCluster.shareId`,
+  `AzurermDataShareDatasetKustoDatabase.shareId`,
+  `DataAzurermDataShareDatasetBlobStorage.dataShareId`,
+  `DataAzurermDataShareDatasetDataLakeGen2.shareId`,
+  `DataAzurermDataShareDatasetKustoCluster.shareId`,
+  `DataAzurermDataShareDatasetKustoDatabase.shareId`.
+- `AzurermDataShareAccount`, `id`: `AzurermDataShare.accountId`,
+  `DataAzurermDataShare.accountId`.
+- `AzurermKustoCluster`, `id`:
+  `AzurermDataShareDatasetKustoCluster.kustoClusterId`.
+- `AzurermKustoDatabase`, `id`:
+  `AzurermDataShareDatasetKustoDatabase.kustoDatabaseId`.
+- `AzurermStorageAccount`, `name`: `DataShareDatasetBlobStorageAccount.name`.
+- `AzurermStorageContainer`, `name`:
+  `AzurermDataShareDatasetBlobStorage.containerName`.
+
+#### `terradart_azure/database.dart`
+
+- `AzurermDatabaseMigrationService`, `name`:
+  `AzurermDatabaseMigrationProject.serviceName`,
+  `DataAzurermDatabaseMigrationProject.serviceName`.
+
+#### `terradart_azure/databricks.dart`
+
+- `AzurermDatabricksAccessConnector`, `id`:
+  `AzurermDatabricksWorkspace.accessConnectorId`.
+- `AzurermDatabricksWorkspace`, `id`:
+  `AzurermDatabricksVirtualNetworkPeering.workspaceId`,
+  `AzurermDatabricksWorkspaceRootDbfsCustomerManagedKey.workspaceId`,
+  `DataAzurermDatabricksWorkspacePrivateEndpointConnection.workspaceId`.
+- `AzurermKeyVault`, `id`:
+  `AzurermDatabricksWorkspace.managedDiskCmkKeyVaultId`,
+  `AzurermDatabricksWorkspace.managedServicesCmkKeyVaultId`.
+- `AzurermLbBackendAddressPool`, `id`:
+  `AzurermDatabricksWorkspace.loadBalancerBackendAddressPoolId`.
+- `AzurermMachineLearningWorkspace`, `id`:
+  `DatabricksWorkspaceCustomParameters.machineLearningWorkspaceId`.
+- `AzurermPrivateEndpoint`, `id`:
+  `DataAzurermDatabricksWorkspacePrivateEndpointConnection.privateEndpointId`.
+- `AzurermSubnet`, `name`:
+  `DatabricksWorkspaceCustomParameters.privateSubnetName`,
+  `DatabricksWorkspaceCustomParameters.publicSubnetName`.
+- `AzurermSubnetNetworkSecurityGroupAssociation`, `id`:
+  `DatabricksWorkspaceCustomParameters.privateSubnetNetworkSecurityGroupAssociationId`,
+  `DatabricksWorkspaceCustomParameters.publicSubnetNetworkSecurityGroupAssociationId`.
+- `AzurermUserAssignedIdentity`, `id`:
+  `DatabricksAccessConnectorIdentity.identityIds`.
+- `AzurermVirtualNetwork`, `id`:
+  `AzurermDatabricksVirtualNetworkPeering.remoteVirtualNetworkId`.
+
+#### `terradart_azure/datadog.dart`
+
+- `AzurermDatadogMonitor`, `id`:
+  `AzurermDatadogMonitorSsoConfiguration.datadogMonitorId`,
+  `AzurermDatadogMonitorTagRule.datadogMonitorId`.
+
+#### `terradart_azure/dev_center.dart`
+
+- `AzurermDevCenter`, `id`: `AzurermDevCenterAttachedNetwork.devCenterId`,
+  `AzurermDevCenterCatalog.devCenterId`,
+  `AzurermDevCenterDevBoxDefinition.devCenterId`,
+  `AzurermDevCenterEnvironmentType.devCenterId`,
+  `AzurermDevCenterGallery.devCenterId`, `AzurermDevCenterProject.devCenterId`,
+  `DataAzurermDevCenterAttachedNetwork.devCenterId`,
+  `DataAzurermDevCenterCatalog.devCenterId`,
+  `DataAzurermDevCenterDevBoxDefinition.devCenterId`,
+  `DataAzurermDevCenterEnvironmentType.devCenterId`,
+  `DataAzurermDevCenterGallery.devCenterId`.
+- `AzurermDevCenterAttachedNetwork`, `name`:
+  `AzurermDevCenterProjectPool.devCenterAttachedNetworkName`.
+- `AzurermDevCenterDevBoxDefinition`, `name`:
+  `AzurermDevCenterProjectPool.devBoxDefinitionName`.
+- `AzurermDevCenterNetworkConnection`, `id`:
+  `AzurermDevCenterAttachedNetwork.networkConnectionId`.
+- `AzurermDevCenterProject`, `id`:
+  `AzurermDevCenterProjectEnvironmentType.devCenterProjectId`,
+  `AzurermDevCenterProjectPool.devCenterProjectId`,
+  `DataAzurermDevCenterProjectEnvironmentType.devCenterProjectId`,
+  `DataAzurermDevCenterProjectPool.devCenterProjectId`.
+- `AzurermSharedImageGallery`, `id`: `AzurermDevCenterGallery.sharedGalleryId`.
+- `AzurermUserAssignedIdentity`, `id`: `DevCenterIdentity.identityIds`,
+  `DevCenterProjectEnvironmentTypeIdentity.identityIds`.
+
+#### `terradart_azure/dev_test.dart`
+
+- `AzurermDevTestLab`, `name`: `AzurermDevTestLinuxVirtualMachine.labName`,
+  `AzurermDevTestPolicy.labName`, `AzurermDevTestSchedule.labName`,
+  `AzurermDevTestVirtualNetwork.labName`,
+  `AzurermDevTestWindowsVirtualMachine.labName`,
+  `DataAzurermDevTestVirtualNetwork.labName`.
+- `AzurermDevTestVirtualNetwork`, `id`:
+  `AzurermDevTestLinuxVirtualMachine.labVirtualNetworkId`,
+  `AzurermDevTestWindowsVirtualMachine.labVirtualNetworkId`.
+
+#### `terradart_azure/digital.dart`
+
+- `AzurermDigitalTwinsInstance`, `id`:
+  `AzurermDigitalTwinsEndpointEventgrid.digitalTwinsId`,
+  `AzurermDigitalTwinsEndpointEventhub.digitalTwinsId`,
+  `AzurermDigitalTwinsEndpointServicebus.digitalTwinsId`,
+  `AzurermDigitalTwinsTimeSeriesDatabaseConnection.digitalTwinsId`.
+- `AzurermEventgridTopic`, `endpoint`:
+  `AzurermDigitalTwinsEndpointEventgrid.eventgridTopicEndpoint`.
+- `AzurermEventhub`, `name`:
+  `AzurermDigitalTwinsTimeSeriesDatabaseConnection.eventhubName`.
+- `AzurermEventhubConsumerGroup`, `name`:
+  `AzurermDigitalTwinsTimeSeriesDatabaseConnection.eventhubConsumerGroupName`.
+- `AzurermEventhubNamespace`, `id`:
+  `AzurermDigitalTwinsTimeSeriesDatabaseConnection.eventhubNamespaceId`.
+- `AzurermKustoCluster`, `id`:
+  `AzurermDigitalTwinsTimeSeriesDatabaseConnection.kustoClusterId`.
+- `AzurermKustoCluster`, `uri`:
+  `AzurermDigitalTwinsTimeSeriesDatabaseConnection.kustoClusterUri`.
+- `AzurermKustoDatabase`, `name`:
+  `AzurermDigitalTwinsTimeSeriesDatabaseConnection.kustoDatabaseName`.
+- `AzurermUserAssignedIdentity`, `id`:
+  `DigitalTwinsInstanceIdentity.identityIds`.
+
+#### `terradart_azure/dns.dart`
+
+- `AzurermDnsZone`, `name`: `AzurermDnsARecord.zoneName`,
+  `AzurermDnsAaaaRecord.zoneName`, `AzurermDnsCaaRecord.zoneName`,
+  `AzurermDnsCnameRecord.zoneName`, `AzurermDnsMxRecord.zoneName`,
+  `AzurermDnsNsRecord.zoneName`, `AzurermDnsPtrRecord.zoneName`,
+  `AzurermDnsSrvRecord.zoneName`, `AzurermDnsTxtRecord.zoneName`,
+  `DataAzurermDnsARecord.zoneName`, `DataAzurermDnsAaaaRecord.zoneName`,
+  `DataAzurermDnsCaaRecord.zoneName`, `DataAzurermDnsCnameRecord.zoneName`,
+  `DataAzurermDnsMxRecord.zoneName`, `DataAzurermDnsNsRecord.zoneName`,
+  `DataAzurermDnsPtrRecord.zoneName`, `DataAzurermDnsSoaRecord.zoneName`,
+  `DataAzurermDnsSrvRecord.zoneName`, `DataAzurermDnsTxtRecord.zoneName`.
+
+#### `terradart_azure/dynatrace.dart`
+
+- `AzurermDynatraceMonitor`, `id`: `AzurermDynatraceTagRules.monitorId`.
+
+#### `terradart_azure/elastic.dart`
+
+- `AzurermElasticSan`, `id`: `AzurermElasticSanVolumeGroup.elasticSanId`,
+  `DataAzurermElasticSanVolumeGroup.elasticSanId`.
+- `AzurermElasticSanVolumeGroup`, `id`:
+  `AzurermElasticSanVolume.volumeGroupId`,
+  `DataAzurermElasticSanVolumeSnapshot.volumeGroupId`.
+- `AzurermUserAssignedIdentity`, `id`:
+  `ElasticSanVolumeGroupEncryption.userAssignedIdentityId`,
+  `ElasticSanVolumeGroupIdentity.identityIds`.
+
+#### `terradart_azure/email.dart`
+
+- `AzurermEmailCommunicationService`, `id`:
+  `AzurermEmailCommunicationServiceDomain.emailServiceId`.
+- `AzurermEmailCommunicationServiceDomain`, `id`:
+  `AzurermEmailCommunicationServiceDomainSenderUsername.emailServiceDomainId`.
+
+#### `terradart_azure/eventgrid.dart`
+
+- `AzurermEventgridDomain`, `name`: `AzurermEventgridDomainTopic.domainName`,
+  `DataAzurermEventgridDomainTopic.domainName`.
+- `AzurermEventgridNamespace`, `id`:
+  `AzurermEventgridNamespaceTopic.eventgridNamespaceId`.
+- `AzurermEventgridPartnerRegistration`, `id`:
+  `AzurermEventgridPartnerNamespace.partnerRegistrationId`.
+- `AzurermEventgridPartnerRegistration`, `partner_registration_id`:
+  `EventgridPartnerConfigurationPartnerAuthorization.partnerRegistrationId`.
+- `AzurermEventgridSystemTopic`, `name`:
+  `AzurermEventgridSystemTopicEventSubscription.systemTopic`.
+- `AzurermEventgridTopic`, `id`:
+  `EventgridNamespaceTopicSpacesConfiguration.routeTopicId`.
+- `AzurermEventhub`, `id`: `AzurermEventgridEventSubscription.eventhubId`,
+  `AzurermEventgridSystemTopicEventSubscription.eventhubId`.
+- `AzurermFunctionAppFunction`, `id`:
+  `EventgridEventSubscriptionAzureFunctionEndpoint.functionId`,
+  `EventgridSystemTopicEventSubscriptionAzureFunctionEndpoint.functionId`.
+- `AzurermRelayHybridConnection`, `id`:
+  `AzurermEventgridEventSubscription.hybridConnectionId`,
+  `AzurermEventgridSystemTopicEventSubscription.hybridConnectionId`.
+- `AzurermServicebusQueue`, `id`:
+  `AzurermEventgridEventSubscription.serviceBusQueueId`,
+  `AzurermEventgridSystemTopicEventSubscription.serviceBusQueueId`.
+- `AzurermServicebusTopic`, `id`:
+  `AzurermEventgridEventSubscription.serviceBusTopicId`,
+  `AzurermEventgridSystemTopicEventSubscription.serviceBusTopicId`.
+- `AzurermStorageContainer`, `name`:
+  `EventgridEventSubscriptionStorageBlobDeadLetterDestination.storageBlobContainerName`,
+  `EventgridSystemTopicEventSubscriptionStorageBlobDeadLetterDestination.storageBlobContainerName`.
+- `AzurermStorageQueue`, `name`:
+  `EventgridEventSubscriptionStorageQueueEndpoint.queueName`,
+  `EventgridSystemTopicEventSubscriptionStorageQueueEndpoint.queueName`.
+- `AzurermUserAssignedIdentity`, `id`: `EventgridDomainIdentity.identityIds`,
+  `EventgridEventSubscriptionDeadLetterIdentity.userAssignedIdentity`,
+  `EventgridEventSubscriptionDeliveryIdentity.userAssignedIdentity`,
+  `EventgridNamespaceIdentity.identityIds`,
+  `EventgridSystemTopicEventSubscriptionDeadLetterIdentity.userAssignedIdentity`,
+  `EventgridSystemTopicEventSubscriptionDeliveryIdentity.userAssignedIdentity`,
+  `EventgridSystemTopicIdentity.identityIds`,
+  `EventgridTopicIdentity.identityIds`.
+
+#### `terradart_azure/eventhub.dart`
+
+- `AzurermEventhub`, `name`: `AzurermEventhubAuthorizationRule.eventhubName`,
+  `AzurermEventhubConsumerGroup.eventhubName`,
+  `DataAzurermEventhubAuthorizationRule.eventhubName`,
+  `DataAzurermEventhubConsumerGroup.eventhubName`.
+- `AzurermEventhubCluster`, `id`:
+  `AzurermEventhubNamespace.dedicatedClusterId`.
+- `AzurermEventhubNamespace`, `id`: `AzurermEventhub.namespaceId`,
+  `AzurermEventhubNamespaceCustomerManagedKey.eventhubNamespaceId`,
+  `AzurermEventhubNamespaceDisasterRecoveryConfig.partnerNamespaceId`,
+  `AzurermEventhubNamespaceSchemaGroup.namespaceId`.
+- `AzurermEventhubNamespace`, `name`:
+  `AzurermEventhubAuthorizationRule.namespaceName`,
+  `AzurermEventhubConsumerGroup.namespaceName`,
+  `AzurermEventhubNamespaceAuthorizationRule.namespaceName`,
+  `AzurermEventhubNamespaceDisasterRecoveryConfig.namespaceName`,
+  `DataAzurermEventhub.namespaceName`,
+  `DataAzurermEventhubAuthorizationRule.namespaceName`,
+  `DataAzurermEventhubConsumerGroup.namespaceName`,
+  `DataAzurermEventhubNamespaceAuthorizationRule.namespaceName`.
+- `AzurermKeyVaultKey`, `id`:
+  `AzurermEventhubNamespaceCustomerManagedKey.keyVaultKeyIds`.
+- `AzurermStorageContainer`, `name`: `EventhubDestination.blobContainerName`.
+- `AzurermUserAssignedIdentity`, `id`:
+  `AzurermEventhubNamespaceCustomerManagedKey.userAssignedIdentityId`,
+  `EventhubDestination.storageAuthenticationId`,
+  `EventhubNamespaceIdentity.identityIds`.
+
+#### `terradart_azure/express.dart`
+
+- `AzurermExpressRouteCircuit`, `name`:
+  `AzurermExpressRouteCircuitAuthorization.expressRouteCircuitName`,
+  `AzurermExpressRouteCircuitPeering.expressRouteCircuitName`,
+  `DataAzurermExpressRouteCircuitPeering.expressRouteCircuitName`.
+- `AzurermExpressRouteCircuitPeering`, `id`:
+  `AzurermExpressRouteCircuitConnection.peerPeeringId`,
+  `AzurermExpressRouteCircuitConnection.peeringId`,
+  `AzurermExpressRouteConnection.expressRouteCircuitPeeringId`.
+- `AzurermExpressRouteGateway`, `id`:
+  `AzurermExpressRouteConnection.expressRouteGatewayId`.
+- `AzurermExpressRoutePort`, `id`:
+  `AzurermExpressRouteCircuit.expressRoutePortId`.
+- `AzurermExpressRoutePort`, `name`:
+  `AzurermExpressRoutePortAuthorization.expressRoutePortName`.
+- `AzurermKeyVaultSecret`, `id`:
+  `ExpressRoutePortLink1.macsecCakKeyvaultSecretId`,
+  `ExpressRoutePortLink1.macsecCknKeyvaultSecretId`,
+  `ExpressRoutePortLink2.macsecCakKeyvaultSecretId`,
+  `ExpressRoutePortLink2.macsecCknKeyvaultSecretId`.
+- `AzurermRouteFilter`, `id`:
+  `AzurermExpressRouteCircuitPeering.routeFilterId`,
+  `ExpressRouteCircuitPeeringIpv6.routeFilterId`.
+- `AzurermRouteMap`, `id`: `ExpressRouteConnectionRouting.inboundRouteMapId`,
+  `ExpressRouteConnectionRouting.outboundRouteMapId`.
+- `AzurermUserAssignedIdentity`, `id`: `ExpressRoutePortIdentity.identityIds`.
+- `AzurermVirtualHub`, `id`: `AzurermExpressRouteGateway.virtualHubId`.
+
+#### `terradart_azure/extended.dart`
+
+- `AzurermArcKubernetesClusterExtension`, `id`:
+  `AzurermExtendedLocationCustomLocation.clusterExtensionIds`.
+
+#### `terradart_azure/federated.dart`
+
+- `AzurermUserAssignedIdentity`, `id`:
+  `AzurermFederatedIdentityCredential.userAssignedIdentityId`.
+
+#### `terradart_azure/firewall.dart`
+
+- `AzurermFirewall`, `name`:
+  `AzurermFirewallApplicationRuleCollection.azureFirewallName`,
+  `AzurermFirewallNatRuleCollection.azureFirewallName`,
+  `AzurermFirewallNetworkRuleCollection.azureFirewallName`.
+- `AzurermFirewallPolicy`, `id`: `AzurermFirewall.firewallPolicyId`,
+  `AzurermFirewallPolicyRuleCollectionGroup.firewallPolicyId`.
+- `AzurermIpGroup`, `id`:
+  `FirewallApplicationRuleCollectionRule.sourceIpGroups`,
+  `FirewallNatRuleCollectionRule.sourceIpGroups`,
+  `FirewallNetworkRuleCollectionRule.destinationIpGroups`,
+  `FirewallNetworkRuleCollectionRule.sourceIpGroups`,
+  `FirewallPolicyRuleCollectionGroupApplicationRuleCollectionRule.sourceIpGroups`,
+  `FirewallPolicyRuleCollectionGroupNatRuleCollectionRule.sourceIpGroups`,
+  `FirewallPolicyRuleCollectionGroupNetworkRuleCollectionRule.destinationIpGroups`,
+  `FirewallPolicyRuleCollectionGroupNetworkRuleCollectionRule.sourceIpGroups`,
+  `FirewallPolicyTrafficBypass.destinationIpGroups`,
+  `FirewallPolicyTrafficBypass.sourceIpGroups`.
+- `AzurermLogAnalyticsWorkspace`, `id`:
+  `FirewallPolicyInsights.defaultLogAnalyticsWorkspaceId`,
+  `FirewallPolicyLogAnalyticsWorkspace.id`.
+- `AzurermPublicIp`, `id`: `FirewallIpConfiguration.publicIpAddressId`,
+  `FirewallManagementIpConfiguration.publicIpAddressId`.
+- `AzurermUserAssignedIdentity`, `id`: `FirewallPolicyIdentity.identityIds`.
+- `AzurermVirtualHub`, `id`: `FirewallVirtualHub.virtualHubId`.
+
+#### `terradart_azure/fluid.dart`
+
+- `AzurermUserAssignedIdentity`, `id`:
+  `FluidRelayServerCustomerManagedKey.userAssignedIdentityId`,
+  `FluidRelayServerIdentity.identityIds`.
+
+#### `terradart_azure/frontdoor.dart`
+
+- `AzurermFrontdoor`, `name`: `AzurermFrontdoorRulesEngine.frontdoorName`.
+- `AzurermKeyVault`, `id`:
+  `FrontdoorCustomHttpsConfiguration.azureKeyVaultCertificateVaultId`.
+
+#### `terradart_azure/hdinsight.dart`
+
+- `AzurermActiveDirectoryDomainService`, `domain_name`:
+  `HdinsightHadoopClusterSecurityProfile.domainName`,
+  `HdinsightHbaseClusterSecurityProfile.domainName`,
+  `HdinsightInteractiveQueryClusterSecurityProfile.domainName`,
+  `HdinsightKafkaClusterSecurityProfile.domainName`,
+  `HdinsightSparkClusterSecurityProfile.domainName`.
+- `AzurermActiveDirectoryDomainService`, `resource_id`:
+  `HdinsightHadoopClusterSecurityProfile.aaddsResourceId`,
+  `HdinsightHbaseClusterSecurityProfile.aaddsResourceId`,
+  `HdinsightInteractiveQueryClusterSecurityProfile.aaddsResourceId`,
+  `HdinsightKafkaClusterSecurityProfile.aaddsResourceId`,
+  `HdinsightSparkClusterSecurityProfile.aaddsResourceId`.
+- `AzurermLogAnalyticsWorkspace`, `workspace_id`:
+  `HdinsightHadoopClusterExtension.logAnalyticsWorkspaceId`,
+  `HdinsightHadoopClusterMonitor.logAnalyticsWorkspaceId`,
+  `HdinsightHbaseClusterExtension.logAnalyticsWorkspaceId`,
+  `HdinsightHbaseClusterMonitor.logAnalyticsWorkspaceId`,
+  `HdinsightInteractiveQueryClusterExtension.logAnalyticsWorkspaceId`,
+  `HdinsightInteractiveQueryClusterMonitor.logAnalyticsWorkspaceId`,
+  `HdinsightKafkaClusterExtension.logAnalyticsWorkspaceId`,
+  `HdinsightKafkaClusterMonitor.logAnalyticsWorkspaceId`,
+  `HdinsightSparkClusterExtension.logAnalyticsWorkspaceId`,
+  `HdinsightSparkClusterMonitor.logAnalyticsWorkspaceId`.
+- `AzurermMssqlDatabase`, `name`: `HdinsightHadoopClusterAmbari.databaseName`,
+  `HdinsightHadoopClusterHive.databaseName`,
+  `HdinsightHadoopClusterOozie.databaseName`,
+  `HdinsightHbaseClusterAmbari.databaseName`,
+  `HdinsightHbaseClusterHive.databaseName`,
+  `HdinsightHbaseClusterOozie.databaseName`,
+  `HdinsightInteractiveQueryClusterAmbari.databaseName`,
+  `HdinsightInteractiveQueryClusterHive.databaseName`,
+  `HdinsightInteractiveQueryClusterOozie.databaseName`,
+  `HdinsightKafkaClusterAmbari.databaseName`,
+  `HdinsightKafkaClusterHive.databaseName`,
+  `HdinsightKafkaClusterOozie.databaseName`,
+  `HdinsightSparkClusterAmbari.databaseName`,
+  `HdinsightSparkClusterHive.databaseName`,
+  `HdinsightSparkClusterOozie.databaseName`.
+- `AzurermStorageContainer`, `url`:
+  `HdinsightHadoopClusterStorageAccount.storageContainerUrl`,
+  `HdinsightHbaseClusterStorageAccount.storageContainerUrl`,
+  `HdinsightInteractiveQueryClusterStorageAccount.storageContainerUrl`,
+  `HdinsightKafkaClusterStorageAccount.storageContainerUrl`,
+  `HdinsightSparkClusterStorageAccount.storageContainerUrl`.
+- `AzurermStorageDataLakeGen2Filesystem`, `id`:
+  `HdinsightHadoopClusterStorageAccountGen2.filesystemId`,
+  `HdinsightHbaseClusterStorageAccountGen2.filesystemId`,
+  `HdinsightInteractiveQueryClusterStorageAccountGen2.filesystemId`,
+  `HdinsightKafkaClusterStorageAccountGen2.filesystemId`,
+  `HdinsightSparkClusterStorageAccountGen2.filesystemId`.
+- `AzurermUserAssignedIdentity`, `id`:
+  `HdinsightHadoopClusterSecurityProfile.msiResourceId`,
+  `HdinsightHadoopClusterStorageAccountGen2.userAssignedIdentityId`,
+  `HdinsightHbaseClusterSecurityProfile.msiResourceId`,
+  `HdinsightHbaseClusterStorageAccountGen2.userAssignedIdentityId`,
+  `HdinsightInteractiveQueryClusterSecurityProfile.msiResourceId`,
+  `HdinsightInteractiveQueryClusterStorageAccountGen2.userAssignedIdentityId`,
+  `HdinsightKafkaClusterSecurityProfile.msiResourceId`,
+  `HdinsightKafkaClusterStorageAccountGen2.userAssignedIdentityId`,
+  `HdinsightSparkClusterSecurityProfile.msiResourceId`,
+  `HdinsightSparkClusterStorageAccountGen2.userAssignedIdentityId`.
+
+#### `terradart_azure/healthcare.dart`
+
+- `AzurermEventhub`, `name`: `AzurermHealthcareMedtechService.eventhubName`.
+- `AzurermEventhubConsumerGroup`, `name`:
+  `AzurermHealthcareMedtechService.eventhubConsumerGroupName`.
+- `AzurermEventhubNamespace`, `name`:
+  `AzurermHealthcareMedtechService.eventhubNamespaceName`.
+- `AzurermHealthcareFhirService`, `id`:
+  `AzurermHealthcareMedtechServiceFhirDestination.destinationFhirServiceId`.
+- `AzurermHealthcareMedtechService`, `id`:
+  `AzurermHealthcareMedtechServiceFhirDestination.medtechServiceId`.
+- `AzurermHealthcareWorkspace`, `id`:
+  `AzurermHealthcareDicomService.workspaceId`,
+  `AzurermHealthcareFhirService.workspaceId`,
+  `AzurermHealthcareMedtechService.workspaceId`,
+  `DataAzurermHealthcareDicomService.workspaceId`,
+  `DataAzurermHealthcareFhirService.workspaceId`,
+  `DataAzurermHealthcareMedtechService.workspaceId`.
+- `AzurermKeyVaultKey`, `id`: `AzurermHealthcareDicomService.encryptionKeyUrl`.
+- `AzurermKeyVaultKey`, `versionless_id`:
+  `AzurermHealthcareService.cosmosdbKeyVaultKeyVersionlessId`.
+- `AzurermStorageAccount`, `name`:
+  `AzurermHealthcareFhirService.configurationExportStorageAccountName`,
+  `AzurermHealthcareService.configurationExportStorageAccountName`.
+- `AzurermStorageDataLakeGen2Filesystem`, `name`:
+  `HealthcareDicomServiceStorage.fileSystemName`.
+- `AzurermUserAssignedIdentity`, `id`:
+  `HealthcareDicomServiceIdentity.identityIds`,
+  `HealthcareFhirServiceIdentity.identityIds`.
+
+#### `terradart_azure/horizondb.dart`
+
+- `AzurermHorizondbCluster`, `id`:
+  `HorizondbClusterPointInTimeRestore.sourceHorizondbClusterId`.
+- `AzurermUserAssignedIdentity`, `id`: `HorizondbClusterIdentity.identityIds`.
+
+#### `terradart_azure/iot.dart`
+
+- `AzurermIothub`, `id`: `AzurermIotSecurityDeviceGroup.iothubId`,
+  `AzurermIotSecuritySolution.iothubIds`.
+- `AzurermLogAnalyticsWorkspace`, `id`:
+  `AzurermIotSecuritySolution.logAnalyticsWorkspaceId`,
+  `IotSecuritySolutionAdditionalWorkspace.workspaceId`.
+
+#### `terradart_azure/iotcentral.dart`
+
+- `AzurermIotcentralApplication`, `id`:
+  `AzurermIotcentralApplicationNetworkRuleSet.iotcentralApplicationId`,
+  `AzurermIotcentralOrganization.iotcentralApplicationId`.
+- `AzurermIotcentralOrganization`, `organization_id`:
+  `AzurermIotcentralOrganization.parentOrganizationId`.
+
+#### `terradart_azure/iothub.dart`
+
+- `AzurermCosmosdbSqlContainer`, `name`:
+  `AzurermIothubEndpointCosmosdbAccount.containerName`.
+- `AzurermCosmosdbSqlDatabase`, `name`:
+  `AzurermIothubEndpointCosmosdbAccount.databaseName`.
+- `AzurermIothub`, `id`: `AzurermIothubDeviceUpdateInstance.iothubId`,
+  `AzurermIothubEndpointCosmosdbAccount.iothubId`,
+  `AzurermIothubEndpointEventhub.iothubId`,
+  `AzurermIothubEndpointServicebusQueue.iothubId`,
+  `AzurermIothubEndpointServicebusTopic.iothubId`,
+  `AzurermIothubEndpointStorageContainer.iothubId`,
+  `AzurermIothubFileUpload.iothubId`.
+- `AzurermIothub`, `name`: `AzurermIothubCertificate.iothubName`,
+  `AzurermIothubConsumerGroup.iothubName`,
+  `AzurermIothubEnrichment.iothubName`,
+  `AzurermIothubFallbackRoute.iothubName`, `AzurermIothubRoute.iothubName`,
+  `AzurermIothubSharedAccessPolicy.iothubName`,
+  `DataAzurermIothubSharedAccessPolicy.iothubName`.
+- `AzurermIothubDeviceUpdateAccount`, `id`:
+  `AzurermIothubDeviceUpdateInstance.deviceUpdateAccountId`.
+- `AzurermIothubDps`, `name`: `AzurermIothubDpsCertificate.iotDpsName`,
+  `AzurermIothubDpsSharedAccessPolicy.iothubDpsName`,
+  `DataAzurermIothubDpsSharedAccessPolicy.iothubDpsName`.
+- `AzurermStorageAccount`, `id`:
+  `IothubDeviceUpdateInstanceDiagnosticStorageAccount.id`.
+- `AzurermStorageAccount`, `primary_blob_endpoint`:
+  `IothubEndpointStorageContainerConnectionEndpointUri.endpointUri`.
+- `AzurermStorageContainer`, `name`:
+  `AzurermIothubEndpointStorageContainer.containerName`,
+  `AzurermIothubFileUpload.containerName`, `IothubFileUpload.containerName`.
+- `AzurermUserAssignedIdentity`, `id`:
+  `AzurermIothubEndpointCosmosdbAccount.identityId`,
+  `AzurermIothubEndpointEventhub.identityId`,
+  `AzurermIothubEndpointServicebusQueue.identityId`,
+  `AzurermIothubEndpointServicebusTopic.identityId`,
+  `AzurermIothubEndpointStorageContainer.identityId`,
+  `AzurermIothubFileUpload.identityId`,
+  `IothubDeviceUpdateAccountIdentity.identityIds`,
+  `IothubFileUpload.identityId`, `IothubIdentity.identityIds`.
+
+#### `terradart_azure/ip.dart`
+
+- `AzurermIpGroup`, `id`: `AzurermIpGroupCidr.ipGroupId`.
+
+#### `terradart_azure/key_vault.dart`
+
+- `AzurermKeyVaultCertificate`, `id`:
+  `AzurermKeyVaultManagedHardwareSecurityModule.securityDomainKeyVaultCertificateIds`.
+- `AzurermKeyVaultKey`, `id`:
+  `DataAzurermKeyVaultEncryptedValue.keyVaultKeyId`.
+- `AzurermKeyVaultManagedHardwareSecurityModule`, `id`:
+  `AzurermKeyVaultManagedHardwareSecurityModuleKey.managedHsmId`,
+  `AzurermKeyVaultManagedHardwareSecurityModuleRoleAssignment.managedHsmId`,
+  `AzurermKeyVaultManagedHardwareSecurityModuleRoleDefinition.managedHsmId`,
+  `DataAzurermKeyVaultManagedHardwareSecurityModuleKey.managedHsmId`,
+  `DataAzurermKeyVaultManagedHardwareSecurityModuleRoleDefinition.managedHsmId`.
+- `AzurermKeyVaultManagedHardwareSecurityModuleKey`, `id`:
+  `AzurermKeyVaultManagedHardwareSecurityModuleKeyRotationPolicy.managedHsmKeyId`.
+- `AzurermKeyVaultManagedHardwareSecurityModuleRoleDefinition`,
+  `resource_manager_id`:
+  `AzurermKeyVaultManagedHardwareSecurityModuleRoleAssignment.roleDefinitionId`.
+- `AzurermKeyVaultManagedStorageAccount`, `id`:
+  `AzurermKeyVaultManagedStorageAccountSasTokenDefinition.managedStorageAccountId`.
+
+#### `terradart_azure/kubernetes.dart`
+
+- `AzurermApplicationGateway`, `id`:
+  `KubernetesClusterIngressApplicationGateway.gatewayId`.
+- `AzurermApplicationSecurityGroup`, `id`:
+  `KubernetesClusterNodeNetworkProfile.applicationSecurityGroupIds`,
+  `KubernetesClusterNodePoolNodeNetworkProfile.applicationSecurityGroupIds`.
+- `AzurermCapacityReservationGroup`, `id`:
+  `AzurermKubernetesClusterNodePool.capacityReservationGroupId`,
+  `KubernetesClusterDefaultNodePool.capacityReservationGroupId`.
+- `AzurermContainerRegistry`, `id`:
+  `KubernetesClusterBootstrapProfile.containerRegistryId`.
+- `AzurermDedicatedHostGroup`, `id`:
+  `AzurermKubernetesClusterNodePool.hostGroupId`,
+  `KubernetesClusterDefaultNodePool.hostGroupId`.
+- `AzurermDiskEncryptionSet`, `id`:
+  `AzurermKubernetesCluster.diskEncryptionSetId`.
+- `AzurermDnsZone`, `id`:
+  `KubernetesAutomaticClusterWebAppRoutingIngress.dnsZoneIds`,
+  `KubernetesClusterWebAppRouting.dnsZoneIds`.
+- `AzurermKeyVaultCertificate`, `name`:
+  `KubernetesClusterCertificateAuthority.certChainObjectName`,
+  `KubernetesClusterCertificateAuthority.certObjectName`,
+  `KubernetesClusterCertificateAuthority.rootCertObjectName`.
+- `AzurermKeyVaultKey`, `name`:
+  `KubernetesClusterCertificateAuthority.keyObjectName`.
+- `AzurermKubernetesCluster`, `id`:
+  `AzurermKubernetesClusterDeploymentSafeguard.kubernetesClusterId`,
+  `AzurermKubernetesClusterExtension.clusterId`,
+  `AzurermKubernetesClusterNodePool.kubernetesClusterId`,
+  `AzurermKubernetesClusterTrustedAccessRoleBinding.kubernetesClusterId`,
+  `AzurermKubernetesFleetMember.kubernetesClusterId`,
+  `AzurermKubernetesFluxConfiguration.clusterId`.
+- `AzurermKubernetesCluster`, `name`:
+  `DataAzurermKubernetesClusterNodePool.kubernetesClusterName`.
+- `AzurermKubernetesFleetManager`, `id`:
+  `AzurermKubernetesFleetMember.kubernetesFleetId`,
+  `AzurermKubernetesFleetUpdateRun.kubernetesFleetManagerId`,
+  `AzurermKubernetesFleetUpdateStrategy.kubernetesFleetManagerId`.
+- `AzurermKubernetesFleetUpdateStrategy`, `id`:
+  `KubernetesFleetUpdateRunStrategyFleetUpdateStrategyId.fleetUpdateStrategyId`.
+- `AzurermLogAnalyticsWorkspace`, `id`:
+  `KubernetesClusterMicrosoftDefender.logAnalyticsWorkspaceId`,
+  `KubernetesClusterOmsAgent.logAnalyticsWorkspaceId`.
+- `AzurermPrivateDnsZone`, `id`: `AzurermKubernetesCluster.privateDnsZoneId`,
+  `KubernetesAutomaticClusterPrivateCluster.privateDnsZoneId`.
+- `AzurermProximityPlacementGroup`, `id`:
+  `AzurermKubernetesClusterNodePool.proximityPlacementGroupId`.
+- `AzurermPublicIp`, `id`:
+  `KubernetesClusterLoadBalancerProfile.outboundIpAddressIds`.
+- `AzurermPublicIpPrefix`, `id`:
+  `AzurermKubernetesClusterNodePool.nodePublicIpPrefixId`,
+  `KubernetesClusterDefaultNodePool.nodePublicIpPrefixId`,
+  `KubernetesClusterLoadBalancerProfile.outboundIpPrefixIds`.
+- `AzurermStorageContainer`, `url`:
+  `KubernetesFluxConfigurationBlobStorage.containerId`.
+- `AzurermSubnet`, `name`: `KubernetesClusterAciConnectorLinux.subnetName`.
+- `AzurermUserAssignedIdentity`, `client_id`:
+  `KubernetesClusterKubeletIdentity.clientId`.
+- `AzurermUserAssignedIdentity`, `id`:
+  `KubernetesAutomaticClusterIdentity.identityIds`,
+  `KubernetesClusterIdentity.identityIds`,
+  `KubernetesClusterKubeletIdentity.userAssignedIdentityId`.
+- `AzurermUserAssignedIdentity`, `principal_id`:
+  `KubernetesClusterKubeletIdentity.objectId`.
+
+#### `terradart_azure/kusto.dart`
+
+- `AzurermCosmosdbSqlContainer`, `id`:
+  `AzurermKustoCosmosdbDataConnection.cosmosdbContainerId`.
+- `AzurermEventgridEventSubscription`, `id`:
+  `AzurermKustoEventgridDataConnection.eventgridEventSubscriptionId`.
+- `AzurermEventhub`, `id`: `AzurermKustoEventgridDataConnection.eventhubId`,
+  `AzurermKustoEventhubDataConnection.eventhubId`.
+- `AzurermEventhubConsumerGroup`, `name`:
+  `AzurermKustoEventgridDataConnection.eventhubConsumerGroupName`,
+  `AzurermKustoEventhubDataConnection.consumerGroup`.
+- `AzurermIothub`, `id`: `AzurermKustoIothubDataConnection.iothubId`.
+- `AzurermIothubConsumerGroup`, `name`:
+  `AzurermKustoIothubDataConnection.consumerGroup`.
+- `AzurermIothubSharedAccessPolicy`, `name`:
+  `AzurermKustoIothubDataConnection.sharedAccessPolicyName`.
+- `AzurermKeyVaultKey`, `name`:
+  `AzurermKustoClusterCustomerManagedKey.keyName`.
+- `AzurermKeyVaultManagedHardwareSecurityModuleKey`, `id`:
+  `KustoClusterCustomerManagedKeyIdentifierManagedHsmKeyId.managedHsmKeyId`.
+- `AzurermKustoCluster`, `id`:
+  `AzurermKustoAttachedDatabaseConfiguration.clusterId`,
+  `AzurermKustoClusterCustomerManagedKey.clusterId`.
+- `AzurermKustoCluster`, `name`:
+  `AzurermKustoAttachedDatabaseConfiguration.clusterName`,
+  `AzurermKustoClusterManagedPrivateEndpoint.clusterName`,
+  `AzurermKustoClusterPrincipalAssignment.clusterName`,
+  `AzurermKustoDatabase.clusterName`,
+  `AzurermKustoDatabasePrincipalAssignment.clusterName`,
+  `AzurermKustoEventgridDataConnection.clusterName`,
+  `AzurermKustoEventhubDataConnection.clusterName`,
+  `AzurermKustoIothubDataConnection.clusterName`,
+  `DataAzurermKustoDatabase.clusterName`.
+- `AzurermKustoDatabase`, `id`:
+  `AzurermKustoCosmosdbDataConnection.kustoDatabaseId`,
+  `AzurermKustoScript.databaseId`.
+- `AzurermKustoDatabase`, `name`:
+  `AzurermKustoAttachedDatabaseConfiguration.databaseName`,
+  `AzurermKustoDatabasePrincipalAssignment.databaseName`,
+  `AzurermKustoEventgridDataConnection.databaseName`,
+  `AzurermKustoEventhubDataConnection.databaseName`,
+  `AzurermKustoIothubDataConnection.databaseName`.
+- `AzurermUserAssignedIdentity`, `id`:
+  `AzurermKustoClusterCustomerManagedKey.userIdentity`,
+  `KustoClusterIdentity.identityIds`.
+
+#### `terradart_azure/lb.dart`
+
+- `AzurermLb`, `id`: `AzurermLbBackendAddressPool.loadbalancerId`,
+  `AzurermLbNatPool.loadbalancerId`, `AzurermLbNatRule.loadbalancerId`,
+  `AzurermLbOutboundRule.loadbalancerId`, `AzurermLbProbe.loadbalancerId`,
+  `AzurermLbRule.loadbalancerId`,
+  `DataAzurermLbBackendAddressPool.loadbalancerId`,
+  `DataAzurermLbOutboundRule.loadbalancerId`,
+  `DataAzurermLbRule.loadbalancerId`.
+- `AzurermLbBackendAddressPool`, `id`:
+  `AzurermLbBackendAddressPoolAddress.backendAddressPoolId`,
+  `AzurermLbNatRule.backendAddressPoolId`,
+  `AzurermLbOutboundRule.backendAddressPoolId`,
+  `AzurermLbRule.backendAddressPoolIds`.
+- `AzurermLbProbe`, `id`: `AzurermLbRule.probeId`.
+- `AzurermPublicIp`, `id`: `LbFrontendIpConfiguration.publicIpAddressId`.
+- `AzurermPublicIpPrefix`, `id`: `LbFrontendIpConfiguration.publicIpPrefixId`.
+
+#### `terradart_azure/lighthouse.dart`
+
+- `AzurermLighthouseDefinition`, `id`:
+  `AzurermLighthouseAssignment.lighthouseDefinitionId`.
+- `AzurermRoleDefinition`, `role_definition_id`:
+  `LighthouseDefinitionAuthorization.delegatedRoleDefinitionIds`,
+  `LighthouseDefinitionAuthorization.roleDefinitionId`,
+  `LighthouseDefinitionEligibleAuthorization.roleDefinitionId`.
+
+#### `terradart_azure/load_test.dart`
+
+- `AzurermKeyVaultKey`, `id`: `LoadTestEncryption.keyUrl`.
+- `AzurermUserAssignedIdentity`, `id`: `LoadTestEncryptionIdentity.identityId`,
+  `LoadTestIdentity.identityIds`.
+
+#### `terradart_azure/log_analytics.dart`
+
+- `AzurermAutomationAccount`, `id`:
+  `LogAnalyticsLinkedServiceReadAccessId.readAccessId`.
+- `AzurermLogAnalyticsCluster`, `id`:
+  `AzurermLogAnalyticsClusterCustomerManagedKey.logAnalyticsClusterId`,
+  `LogAnalyticsLinkedServiceWriteAccessId.writeAccessId`.
+- `AzurermLogAnalyticsQueryPack`, `id`:
+  `AzurermLogAnalyticsQueryPackQuery.queryPackId`.
+- `AzurermLogAnalyticsWorkspace`, `id`:
+  `AzurermLogAnalyticsDataExportRule.workspaceResourceId`,
+  `AzurermLogAnalyticsLinkedService.workspaceId`,
+  `AzurermLogAnalyticsLinkedStorageAccount.workspaceId`,
+  `AzurermLogAnalyticsSavedSearch.logAnalyticsWorkspaceId`,
+  `AzurermLogAnalyticsSolution.workspaceResourceId`,
+  `AzurermLogAnalyticsStorageInsights.workspaceId`,
+  `AzurermLogAnalyticsWorkspaceTable.workspaceId`,
+  `AzurermLogAnalyticsWorkspaceTableCustomLog.workspaceId`,
+  `AzurermLogAnalyticsWorkspaceTableMicrosoft.workspaceId`,
+  `DataAzurermLogAnalyticsWorkspaceTable.workspaceId`.
+- `AzurermLogAnalyticsWorkspace`, `name`:
+  `AzurermLogAnalyticsDatasourceWindowsEvent.workspaceName`,
+  `AzurermLogAnalyticsDatasourceWindowsPerformanceCounter.workspaceName`,
+  `AzurermLogAnalyticsSolution.workspaceName`.
+- `AzurermStorageAccount`, `id`:
+  `AzurermLogAnalyticsLinkedStorageAccount.storageAccountIds`.
+- `AzurermUserAssignedIdentity`, `id`:
+  `LogAnalyticsClusterIdentity.identityIds`,
+  `LogAnalyticsWorkspaceIdentity.identityIds`.
+
+#### `terradart_azure/logic.dart`
+
+- `AzurermKeyVaultKey`, `name`:
+  `LogicAppIntegrationAccountCertificateKeyVaultKey.keyName`.
+- `AzurermKeyVaultSecret`, `versionless_id`:
+  `LogicAppStandardStorageKeyVaultSecretId.storageKeyVaultSecretId`.
+- `AzurermLogicAppActionHttp`, `name`: `LogicAppActionHttpRunAfter.actionName`.
+- `AzurermLogicAppIntegrationAccount`, `id`:
+  `AzurermLogicAppWorkflow.logicAppIntegrationAccountId`.
+- `AzurermLogicAppIntegrationAccount`, `name`:
+  `AzurermLogicAppIntegrationAccountAgreement.integrationAccountName`,
+  `AzurermLogicAppIntegrationAccountAssembly.integrationAccountName`,
+  `AzurermLogicAppIntegrationAccountBatchConfiguration.integrationAccountName`,
+  `AzurermLogicAppIntegrationAccountCertificate.integrationAccountName`,
+  `AzurermLogicAppIntegrationAccountMap.integrationAccountName`,
+  `AzurermLogicAppIntegrationAccountPartner.integrationAccountName`,
+  `AzurermLogicAppIntegrationAccountSchema.integrationAccountName`,
+  `AzurermLogicAppIntegrationAccountSession.integrationAccountName`.
+- `AzurermLogicAppIntegrationAccountPartner`, `name`:
+  `AzurermLogicAppIntegrationAccountAgreement.guestPartnerName`,
+  `AzurermLogicAppIntegrationAccountAgreement.hostPartnerName`.
+- `AzurermLogicAppWorkflow`, `id`: `AzurermLogicAppActionCustom.logicAppId`,
+  `AzurermLogicAppActionHttp.logicAppId`,
+  `AzurermLogicAppTriggerCustom.logicAppId`,
+  `AzurermLogicAppTriggerHttpRequest.logicAppId`,
+  `AzurermLogicAppTriggerRecurrence.logicAppId`.
+- `AzurermServicePlan`, `id`: `AzurermLogicAppStandard.appServicePlanId`.
+- `AzurermStorageShare`, `name`:
+  `AzurermLogicAppStandard.storageAccountShareName`.
+- `AzurermUserAssignedIdentity`, `id`:
+  `AzurermLogicAppStandard.keyVaultReferenceIdentityId`,
+  `LogicAppStandardIdentity.identityIds`,
+  `LogicAppWorkflowIdentity.identityIds`.
+
+#### `terradart_azure/machine_learning.dart`
+
+- `AzurermApplicationInsights`, `id`:
+  `AzurermMachineLearningWorkspace.applicationInsightsId`.
+- `AzurermContainerRegistry`, `id`:
+  `AzurermMachineLearningWorkspace.containerRegistryId`.
+- `AzurermKeyVaultKey`, `id`: `MachineLearningWorkspaceEncryption.keyId`.
+- `AzurermKubernetesCluster`, `id`:
+  `AzurermMachineLearningInferenceCluster.kubernetesClusterId`.
+- `AzurermMachineLearningWorkspace`, `id`:
+  `AzurermMachineLearningComputeCluster.machineLearningWorkspaceId`,
+  `AzurermMachineLearningComputeInstance.machineLearningWorkspaceId`,
+  `AzurermMachineLearningDatastoreBlobstorage.workspaceId`,
+  `AzurermMachineLearningDatastoreDatalakeGen2.workspaceId`,
+  `AzurermMachineLearningDatastoreFileshare.workspaceId`,
+  `AzurermMachineLearningInferenceCluster.machineLearningWorkspaceId`,
+  `AzurermMachineLearningSynapseSpark.machineLearningWorkspaceId`,
+  `AzurermMachineLearningWorkspaceNetworkOutboundRuleFqdn.workspaceId`,
+  `AzurermMachineLearningWorkspaceNetworkOutboundRulePrivateEndpoint.workspaceId`,
+  `AzurermMachineLearningWorkspaceNetworkOutboundRuleServiceTag.workspaceId`.
+- `AzurermStorageContainer`, `id`:
+  `AzurermMachineLearningDatastoreBlobstorage.storageContainerId`,
+  `AzurermMachineLearningDatastoreDatalakeGen2.storageContainerId`.
+- `AzurermSynapseSparkPool`, `id`:
+  `AzurermMachineLearningSynapseSpark.synapseSparkPoolId`.
+- `AzurermUserAssignedIdentity`, `id`:
+  `AzurermMachineLearningWorkspace.primaryUserAssignedIdentity`,
+  `MachineLearningComputeClusterIdentity.identityIds`,
+  `MachineLearningComputeInstanceIdentity.identityIds`,
+  `MachineLearningInferenceClusterIdentity.identityIds`,
+  `MachineLearningRegistryIdentity.identityIds`,
+  `MachineLearningSynapseSparkIdentity.identityIds`,
+  `MachineLearningWorkspaceEncryption.userAssignedIdentityId`,
+  `MachineLearningWorkspaceIdentity.identityIds`.
+
+#### `terradart_azure/maintenance.dart`
+
+- `AzurermDedicatedHost`, `id`:
+  `AzurermMaintenanceAssignmentDedicatedHost.dedicatedHostId`.
+- `AzurermMaintenanceConfiguration`, `id`:
+  `AzurermMaintenanceAssignmentDedicatedHost.maintenanceConfigurationId`,
+  `AzurermMaintenanceAssignmentDynamicScope.maintenanceConfigurationId`,
+  `AzurermMaintenanceAssignmentVirtualMachine.maintenanceConfigurationId`,
+  `AzurermMaintenanceAssignmentVirtualMachineScaleSet.maintenanceConfigurationId`.
+- `AzurermResourceGroup`, `name`:
+  `MaintenanceAssignmentDynamicScopeFilter.resourceGroups`.
+
+#### `terradart_azure/managed_application.dart`
+
+- `AzurermManagedApplicationDefinition`, `id`:
+  `AzurermManagedApplication.applicationDefinitionId`.
+
+#### `terradart_azure/managed_devops.dart`
+
+- `AzurermDevCenterProject`, `id`:
+  `AzurermManagedDevopsPool.devCenterProjectId`.
+- `AzurermKeyVaultCertificate`, `versionless_secret_id`:
+  `ManagedDevopsPoolKeyVaultManagement.keyVaultCertificateIds`.
+- `AzurermUserAssignedIdentity`, `id`: `ManagedDevopsPoolIdentity.identityIds`.
+
+#### `terradart_azure/managed_lustre.dart`
+
+- `AzurermKeyVault`, `id`:
+  `ManagedLustreFileSystemEncryptionKey.sourceVaultId`.
+- `AzurermKeyVaultKey`, `id`: `ManagedLustreFileSystemEncryptionKey.keyUrl`.
+- `AzurermStorageContainer`, `id`:
+  `ManagedLustreFileSystemHsmSetting.containerId`,
+  `ManagedLustreFileSystemHsmSetting.loggingContainerId`.
+- `AzurermUserAssignedIdentity`, `id`:
+  `ManagedLustreFileSystemIdentity.identityIds`.
+
+#### `terradart_azure/managed_redis.dart`
+
+- `AzurermKeyVaultKey`, `id`: `ManagedRedisCustomerManagedKey.keyVaultKeyId`.
+- `AzurermManagedRedis`, `id`:
+  `AzurermManagedRedisAccessPolicyAssignment.managedRedisId`,
+  `AzurermManagedRedisGeoReplication.linkedManagedRedisIds`,
+  `AzurermManagedRedisGeoReplication.managedRedisId`.
+- `AzurermManagedRedis`, `name`:
+  `DataAzurermManagedRedisAccessPolicyAssignment.managedRedisName`.
+- `AzurermUserAssignedIdentity`, `id`:
+  `ManagedRedisCustomerManagedKey.userAssignedIdentityId`,
+  `ManagedRedisIdentity.identityIds`.
+
+#### `terradart_azure/management.dart`
+
+- `AzurermManagementGroup`, `id`:
+  `AzurermManagementGroup.parentManagementGroupId`,
+  `AzurermManagementGroupPolicyAssignment.managementGroupId`,
+  `AzurermManagementGroupPolicyExemption.managementGroupId`,
+  `AzurermManagementGroupPolicyRemediation.managementGroupId`,
+  `AzurermManagementGroupPolicySetDefinition.managementGroupId`,
+  `AzurermManagementGroupSubscriptionAssociation.managementGroupId`,
+  `AzurermManagementGroupTemplateDeployment.managementGroupId`,
+  `DataAzurermManagementGroupTemplateDeployment.managementGroupId`.
+- `AzurermManagementGroupPolicyAssignment`, `id`:
+  `AzurermManagementGroupPolicyExemption.policyAssignmentId`,
+  `AzurermManagementGroupPolicyRemediation.policyAssignmentId`.
+- `AzurermPolicyDefinition`, `id`:
+  `ManagementGroupPolicySetDefinitionPolicyDefinitionReference.policyDefinitionId`.
+- `AzurermUserAssignedIdentity`, `id`:
+  `ManagementGroupPolicyAssignmentIdentity.identityIds`.
+
+#### `terradart_azure/maps.dart`
+
+- `AzurermUserAssignedIdentity`, `id`: `MapsAccountIdentity.identityIds`.
+
+#### `terradart_azure/marketplace.dart`
+
+- `AzurermRoleDefinition`, `id`:
+  `MarketplaceRoleAssignmentRoleDefinitionId.roleDefinitionId`.
+
+#### `terradart_azure/mongo.dart`
+
+- `AzurermKeyVaultKey`, `versionless_id`:
+  `MongoClusterCustomerManagedKey.keyVaultKeyId`.
+- `AzurermMongoCluster`, `id`:
+  `AzurermMongoClusterFirewallRule.mongoClusterId`,
+  `AzurermMongoClusterUser.mongoClusterId`.
+- `AzurermUserAssignedIdentity`, `id`:
+  `MongoClusterCustomerManagedKey.userAssignedIdentityId`,
+  `MongoClusterIdentity.identityIds`.
+
+#### `terradart_azure/monitor.dart`
+
+- `AzurermApplicationInsights`, `id`:
+  `MonitorMetricAlertApplicationInsightsWebTestLocationAvailabilityCriteria.componentId`.
+- `AzurermApplicationInsightsWebTest`, `id`:
+  `MonitorMetricAlertApplicationInsightsWebTestLocationAvailabilityCriteria.webTestId`.
+- `AzurermAutomationAccount`, `id`:
+  `MonitorActionGroupAutomationRunbookReceiver.automationAccountId`.
+- `AzurermAutomationRunbook`, `name`:
+  `MonitorActionGroupAutomationRunbookReceiver.runbookName`.
+- `AzurermEventhub`, `name`: `AzurermMonitorAadDiagnosticSetting.eventhubName`,
+  `AzurermMonitorDiagnosticSetting.eventhubName`.
+- `AzurermEventhubNamespace`, `name`:
+  `MonitorActionGroupEventHubReceiver.eventHubNamespace`.
+- `AzurermEventhubNamespaceAuthorizationRule`, `id`:
+  `AzurermMonitorAadDiagnosticSetting.eventhubAuthorizationRuleId`,
+  `AzurermMonitorDiagnosticSetting.eventhubAuthorizationRuleId`.
+- `AzurermKubernetesCluster`, `name`:
+  `AzurermMonitorAlertPrometheusRuleGroup.clusterName`.
+- `AzurermLogAnalyticsWorkspace`, `id`:
+  `AzurermMonitorAadDiagnosticSetting.logAnalyticsWorkspaceId`,
+  `AzurermMonitorDiagnosticSetting.logAnalyticsWorkspaceId`,
+  `MonitorDataCollectionRuleLogAnalytics.workspaceResourceId`.
+- `AzurermLogicAppWorkflow`, `id`:
+  `MonitorActionGroupLogicAppReceiver.resourceId`.
+- `AzurermMonitorActionGroup`, `id`:
+  `AzurermMonitorAlertProcessingRuleActionGroup.addActionGroupIds`,
+  `MonitorActivityLogAlertAction.actionGroupId`,
+  `MonitorAlertPrometheusRuleGroupAction.actionGroupId`,
+  `MonitorMetricAlertAction.actionGroupId`,
+  `MonitorScheduledQueryRulesAlertAction.actionGroup`,
+  `MonitorScheduledQueryRulesAlertV2Action.actionGroups`,
+  `MonitorSmartDetectorAlertRuleActionGroup.ids`.
+- `AzurermMonitorDataCollectionEndpoint`, `id`:
+  `AzurermMonitorDataCollectionRule.dataCollectionEndpointId`,
+  `MonitorDataCollectionRuleAssociationDataCollectionEndpointId.dataCollectionEndpointId`.
+- `AzurermMonitorDataCollectionRule`, `id`:
+  `MonitorDataCollectionRuleAssociationDataCollectionRuleId.dataCollectionRuleId`.
+- `AzurermMonitorPrivateLinkScope`, `name`:
+  `AzurermMonitorPrivateLinkScopedService.scopeName`.
+- `AzurermResourceGroup`, `name`:
+  `MonitorActivityLogAlertResourceGroupChoice.resourceGroup`,
+  `MonitorActivityLogAlertResourceGroupResourceGroups.resourceGroups`.
+- `AzurermStorageContainer`, `name`:
+  `MonitorDataCollectionRuleStorageBlob.containerName`,
+  `MonitorDataCollectionRuleStorageBlobDirect.containerName`.
+- `AzurermStorageTable`, `name`:
+  `MonitorDataCollectionRuleStorageTableDirect.tableName`.
+- `AzurermUserAssignedIdentity`, `id`:
+  `MonitorDataCollectionRuleIdentity.identityIds`,
+  `MonitorScheduledQueryRulesAlertV2Identity.identityIds`.
+
+#### `terradart_azure/mssql.dart`
+
+- `AzurermKeyVaultKey`, `id`:
+  `AzurermMssqlServer.transparentDataEncryptionKeyVaultKeyId`,
+  `AzurermMssqlServerTransparentDataEncryption.keyVaultKeyId`.
+- `AzurermLb`, `id`:
+  `MssqlVirtualMachineAvailabilityGroupListenerLoadBalancerConfiguration.loadBalancerId`.
+- `AzurermMssqlDatabase`, `id`:
+  `AzurermMssqlDatabase.creationSourceDatabaseId`,
+  `AzurermMssqlDatabaseExtendedAuditingPolicy.databaseId`,
+  `AzurermMssqlFailoverGroup.databases`, `AzurermMssqlJobAgent.databaseId`,
+  `MssqlJobStepOutputTarget.mssqlDatabaseId`.
+- `AzurermMssqlDatabase`, `name`:
+  `AzurermMssqlDatabaseVulnerabilityAssessmentRuleBaseline.databaseName`,
+  `MssqlJobTargetGroupJobTarget.databaseName`.
+- `AzurermMssqlJob`, `id`: `AzurermMssqlJobSchedule.jobId`,
+  `AzurermMssqlJobStep.jobId`.
+- `AzurermMssqlJobAgent`, `id`: `AzurermMssqlJob.jobAgentId`,
+  `AzurermMssqlJobCredential.jobAgentId`,
+  `AzurermMssqlJobTargetGroup.jobAgentId`.
+- `AzurermMssqlJobCredential`, `id`: `AzurermMssqlJobStep.jobCredentialId`,
+  `MssqlJobStepOutputTarget.jobCredentialId`,
+  `MssqlJobTargetGroupJobTarget.jobCredentialId`.
+- `AzurermMssqlJobTargetGroup`, `id`: `AzurermMssqlJobStep.jobTargetGroupId`.
+- `AzurermMssqlManagedDatabase`, `id`:
+  `MssqlManagedDatabasePointInTimeRestore.sourceDatabaseId`.
+- `AzurermMssqlManagedInstance`, `id`:
+  `AzurermMssqlManagedDatabase.managedInstanceId`,
+  `AzurermMssqlManagedInstanceActiveDirectoryAdministrator.managedInstanceId`,
+  `AzurermMssqlManagedInstanceFailoverGroup.managedInstanceId`,
+  `AzurermMssqlManagedInstanceFailoverGroup.partnerManagedInstanceId`,
+  `AzurermMssqlManagedInstanceStartStopSchedule.managedInstanceId`,
+  `AzurermMssqlManagedInstanceTransparentDataEncryption.managedInstanceId`,
+  `AzurermMssqlManagedInstanceVulnerabilityAssessment.managedInstanceId`,
+  `DataAzurermMssqlManagedDatabase.managedInstanceId`.
+- `AzurermMssqlManagedInstance`, `name`:
+  `AzurermMssqlManagedInstanceSecurityAlertPolicy.managedInstanceName`.
+- `AzurermMssqlServer`, `id`: `AzurermMssqlDatabase.serverId`,
+  `AzurermMssqlFailoverGroup.serverId`, `AzurermMssqlFirewallRule.serverId`,
+  `AzurermMssqlOutboundFirewallRule.serverId`,
+  `AzurermMssqlServerDnsAlias.mssqlServerId`,
+  `AzurermMssqlServerExtendedAuditingPolicy.serverId`,
+  `AzurermMssqlServerMicrosoftSupportAuditingPolicy.serverId`,
+  `AzurermMssqlServerTransparentDataEncryption.serverId`,
+  `AzurermMssqlVirtualNetworkRule.serverId`,
+  `DataAzurermMssqlDatabase.serverId`,
+  `DataAzurermMssqlFailoverGroup.serverId`,
+  `MssqlFailoverGroupPartnerServer.id`.
+- `AzurermMssqlServer`, `name`: `AzurermMssqlElasticpool.serverName`,
+  `AzurermMssqlServerSecurityAlertPolicy.serverName`,
+  `DataAzurermMssqlElasticpool.serverName`,
+  `MssqlJobTargetGroupJobTarget.serverName`.
+- `AzurermMssqlServerSecurityAlertPolicy`, `id`:
+  `AzurermMssqlServerVulnerabilityAssessment.serverSecurityAlertPolicyId`.
+- `AzurermMssqlServerVulnerabilityAssessment`, `id`:
+  `AzurermMssqlDatabaseVulnerabilityAssessmentRuleBaseline.serverVulnerabilityAssessmentId`.
+- `AzurermMssqlVirtualMachine`, `id`:
+  `MssqlVirtualMachineAvailabilityGroupListenerLoadBalancerConfiguration.sqlVirtualMachineIds`,
+  `MssqlVirtualMachineAvailabilityGroupListenerMultiSubnetIpConfiguration.sqlVirtualMachineId`,
+  `MssqlVirtualMachineAvailabilityGroupListenerReplica.sqlVirtualMachineId`.
+- `AzurermMssqlVirtualMachineGroup`, `id`:
+  `AzurermMssqlVirtualMachine.sqlVirtualMachineGroupId`,
+  `AzurermMssqlVirtualMachineAvailabilityGroupListener.sqlVirtualMachineGroupId`.
+- `AzurermStorageAccount`, `primary_blob_endpoint`:
+  `AzurermMssqlDatabaseExtendedAuditingPolicy.blobStorageEndpoint`,
+  `AzurermMssqlManagedInstanceSecurityAlertPolicy.storageEndpoint`,
+  `AzurermMssqlServerExtendedAuditingPolicy.blobStorageEndpoint`,
+  `AzurermMssqlServerMicrosoftSupportAuditingPolicy.blobStorageEndpoint`,
+  `AzurermMssqlServerSecurityAlertPolicy.storageEndpoint`,
+  `MssqlDatabaseThreatDetectionPolicy.storageEndpoint`,
+  `MssqlVirtualMachineAutoBackup.storageBlobEndpoint`,
+  `MssqlVirtualMachineGroupWsfcDomainProfile.storageAccountUrl`.
+- `AzurermStorageBlob`, `url`: `MssqlDatabaseImport.storageUri`.
+- `AzurermUserAssignedIdentity`, `id`:
+  `AzurermMssqlServer.primaryUserAssignedIdentityId`,
+  `MssqlDatabaseIdentity.identityIds`, `MssqlJobAgentIdentity.identityIds`,
+  `MssqlManagedInstanceIdentity.identityIds`,
+  `MssqlServerIdentity.identityIds`.
+
+#### `terradart_azure/mysql.dart`
+
+- `AzurermKeyVaultKey`, `id`:
+  `MysqlFlexibleServerCustomerManagedKey.geoBackupKeyVaultKeyId`.
+- `AzurermMysqlFlexibleServer`, `id`:
+  `AzurermMysqlFlexibleServer.sourceServerId`,
+  `AzurermMysqlFlexibleServerActiveDirectoryAdministrator.serverId`.
+- `AzurermMysqlFlexibleServer`, `name`:
+  `AzurermMysqlFlexibleDatabase.serverName`,
+  `AzurermMysqlFlexibleServerConfiguration.serverName`,
+  `AzurermMysqlFlexibleServerFirewallRule.serverName`.
+- `AzurermPrivateDnsZone`, `id`: `AzurermMysqlFlexibleServer.privateDnsZoneId`.
+- `AzurermUserAssignedIdentity`, `id`:
+  `AzurermMysqlFlexibleServerActiveDirectoryAdministrator.identityId`,
+  `MysqlFlexibleServerCustomerManagedKey.geoBackupUserAssignedIdentityId`,
+  `MysqlFlexibleServerCustomerManagedKey.primaryUserAssignedIdentityId`,
+  `MysqlFlexibleServerIdentity.identityIds`.
+
+#### `terradart_azure/nat.dart`
+
+- `AzurermNatGateway`, `id`:
+  `AzurermNatGatewayPublicIpAssociation.natGatewayId`,
+  `AzurermNatGatewayPublicIpPrefixAssociation.natGatewayId`.
+- `AzurermPublicIp`, `id`:
+  `AzurermNatGatewayPublicIpAssociation.publicIpAddressId`.
+- `AzurermPublicIpPrefix`, `id`:
+  `AzurermNatGatewayPublicIpPrefixAssociation.publicIpPrefixId`.
+
+#### `terradart_azure/netapp.dart`
+
+- `AzurermKeyVault`, `vault_uri`:
+  `NetappVolumeBucketWithServerKeyVault.certificateKeyVaultUri`,
+  `NetappVolumeBucketWithServerKeyVault.credentialsKeyVaultUri`.
+- `AzurermKeyVaultCertificate`, `name`:
+  `NetappVolumeBucketWithServerKeyVault.certificateName`.
+- `AzurermKeyVaultKey`, `versionless_id`:
+  `AzurermNetappAccountEncryption.encryptionKey`.
+- `AzurermNetappAccount`, `id`:
+  `AzurermNetappAccountEncryption.netappAccountId`,
+  `DataAzurermNetappAccountEncryption.netappAccountId`.
+- `AzurermNetappAccount`, `name`: `AzurermNetappBackupPolicy.accountName`,
+  `AzurermNetappBackupVault.accountName`, `AzurermNetappPool.accountName`,
+  `AzurermNetappSnapshot.accountName`,
+  `AzurermNetappSnapshotPolicy.accountName`, `AzurermNetappVolume.accountName`,
+  `AzurermNetappVolumeGroupOracle.accountName`,
+  `AzurermNetappVolumeGroupSapHana.accountName`,
+  `DataAzurermNetappBackupPolicy.accountName`,
+  `DataAzurermNetappBackupVault.accountName`,
+  `DataAzurermNetappPool.accountName`, `DataAzurermNetappSnapshot.accountName`,
+  `DataAzurermNetappSnapshotPolicy.accountName`,
+  `DataAzurermNetappVolume.accountName`,
+  `DataAzurermNetappVolumeGroupOracle.accountName`,
+  `DataAzurermNetappVolumeGroupSapHana.accountName`.
+- `AzurermNetappBackupPolicy`, `id`:
+  `NetappVolumeDataProtectionBackupPolicy.backupPolicyId`.
+- `AzurermNetappBackupVault`, `id`:
+  `NetappVolumeDataProtectionBackupPolicy.backupVaultId`.
+- `AzurermNetappPool`, `id`: `NetappVolumeGroupOracleVolume.capacityPoolId`,
+  `NetappVolumeGroupSapHanaVolume.capacityPoolId`.
+- `AzurermNetappPool`, `name`: `AzurermNetappSnapshot.poolName`,
+  `AzurermNetappVolume.poolName`, `DataAzurermNetappSnapshot.poolName`,
+  `DataAzurermNetappVolume.poolName`.
+- `AzurermNetappSnapshot`, `id`:
+  `AzurermNetappVolume.createFromSnapshotResourceId`.
+- `AzurermNetappSnapshotPolicy`, `id`:
+  `NetappVolumeDataProtectionSnapshotPolicy.snapshotPolicyId`,
+  `NetappVolumeGroupOracleDataProtectionSnapshotPolicy.snapshotPolicyId`,
+  `NetappVolumeGroupSapHanaDataProtectionSnapshotPolicy.snapshotPolicyId`.
+- `AzurermNetappVolume`, `id`: `AzurermNetappVolumeBucket.volumeId`,
+  `AzurermNetappVolumeBucketWithServer.volumeId`,
+  `AzurermNetappVolumeQuotaRule.volumeId`,
+  `DataAzurermNetappVolumeBucket.netappVolumeId`,
+  `DataAzurermNetappVolumeBucketWithServer.netappVolumeId`,
+  `DataAzurermNetappVolumeQuotaRule.volumeId`,
+  `NetappVolumeDataProtectionReplication.remoteVolumeResourceId`.
+- `AzurermNetappVolume`, `name`: `AzurermNetappSnapshot.volumeName`,
+  `DataAzurermNetappSnapshot.volumeName`.
+- `AzurermPrivateEndpoint`, `id`:
+  `AzurermNetappVolume.keyVaultPrivateEndpointId`,
+  `NetappVolumeGroupOracleVolume.keyVaultPrivateEndpointId`,
+  `NetappVolumeGroupSapHanaVolume.keyVaultPrivateEndpointId`.
+- `AzurermProximityPlacementGroup`, `id`:
+  `NetappVolumeGroupOracleVolume.proximityPlacementGroupId`,
+  `NetappVolumeGroupSapHanaVolume.proximityPlacementGroupId`.
+- `AzurermUserAssignedIdentity`, `id`: `DataNetappAccountIdentity.identityIds`,
+  `NetappAccountEncryptionIdentityUserAssignedIdentityId.userAssignedIdentityId`,
+  `NetappAccountIdentity.identityIds`.
+
+#### `terradart_azure/network.dart`
+
+- `AzurermApplicationLoadBalancer`, `id`:
+  `AzurermApplicationLoadBalancerFrontend.applicationLoadBalancerId`,
+  `AzurermApplicationLoadBalancerSecurityPolicy.applicationLoadBalancerId`,
+  `AzurermApplicationLoadBalancerSubnetAssociation.applicationLoadBalancerId`.
+- `AzurermApplicationSecurityGroup`, `id`:
+  `AzurermNetworkInterfaceApplicationSecurityGroupAssociation.applicationSecurityGroupId`,
+  `AzurermPrivateEndpointApplicationSecurityGroupAssociation.applicationSecurityGroupId`,
+  `NetworkSecurityRuleDestinationApplicationSecurityGroupIds.destinationApplicationSecurityGroupIds`,
+  `NetworkSecurityRuleSourceApplicationSecurityGroupIds.sourceApplicationSecurityGroupIds`.
+- `AzurermCustomIpPrefix`, `id`:
+  `AzurermCustomIpPrefix.parentCustomIpPrefixId`.
+- `AzurermLbBackendAddressPool`, `id`:
+  `AzurermNetworkInterfaceBackendAddressPoolAssociation.backendAddressPoolId`.
+- `AzurermLbNatRule`, `id`:
+  `AzurermNetworkInterfaceNatRuleAssociation.natRuleId`.
+- `AzurermLocalNetworkGateway`, `id`:
+  `AzurermVirtualNetworkGatewayConnection.localNetworkGatewayId`.
+- `AzurermLogAnalyticsWorkspace`, `id`:
+  `AzurermNetworkConnectionMonitor.outputWorkspaceResourceIds`,
+  `NetworkWatcherFlowLogTrafficAnalytics.workspaceResourceId`.
+- `AzurermLogAnalyticsWorkspace`, `workspace_id`:
+  `NetworkWatcherFlowLogTrafficAnalytics.workspaceId`.
+- `AzurermManagementGroup`, `id`:
+  `AzurermNetworkManagerManagementGroupConnection.managementGroupId`.
+- `AzurermNetworkDdosProtectionPlan`, `id`:
+  `AzurermPublicIp.ddosProtectionPlanId`,
+  `VirtualNetworkDdosProtectionPlan.id`.
+- `AzurermNetworkFunctionAzureTrafficCollector`, `id`:
+  `AzurermNetworkFunctionCollectorPolicy.trafficCollectorId`.
+- `AzurermNetworkInterface`, `id`:
+  `AzurermNetworkInterfaceApplicationGatewayBackendAddressPoolAssociation.networkInterfaceId`,
+  `AzurermNetworkInterfaceApplicationSecurityGroupAssociation.networkInterfaceId`,
+  `AzurermNetworkInterfaceBackendAddressPoolAssociation.networkInterfaceId`,
+  `AzurermNetworkInterfaceNatRuleAssociation.networkInterfaceId`,
+  `AzurermNetworkInterfaceSecurityGroupAssociation.networkInterfaceId`.
+- `AzurermNetworkManager`, `id`:
+  `AzurermNetworkManagerConnectivityConfiguration.networkManagerId`,
+  `AzurermNetworkManagerDeployment.networkManagerId`,
+  `AzurermNetworkManagerIpamPool.networkManagerId`,
+  `AzurermNetworkManagerManagementGroupConnection.networkManagerId`,
+  `AzurermNetworkManagerNetworkGroup.networkManagerId`,
+  `AzurermNetworkManagerRoutingConfiguration.networkManagerId`,
+  `AzurermNetworkManagerScopeConnection.networkManagerId`,
+  `AzurermNetworkManagerSecurityAdminConfiguration.networkManagerId`,
+  `AzurermNetworkManagerSubscriptionConnection.networkManagerId`,
+  `AzurermNetworkManagerVerifierWorkspace.networkManagerId`,
+  `DataAzurermNetworkManagerConnectivityConfiguration.networkManagerId`,
+  `DataAzurermNetworkManagerIpamPool.networkManagerId`,
+  `DataAzurermNetworkManagerNetworkGroup.networkManagerId`.
+- `AzurermNetworkManagerAdminRuleCollection`, `id`:
+  `AzurermNetworkManagerAdminRule.adminRuleCollectionId`.
+- `AzurermNetworkManagerIpamPool`, `id`:
+  `AzurermNetworkManagerIpamPoolStaticCidr.ipamPoolId`,
+  `VirtualNetworkIpAddressPool.id`.
+- `AzurermNetworkManagerIpamPool`, `name`:
+  `AzurermNetworkManagerIpamPool.parentPoolName`.
+- `AzurermNetworkManagerNetworkGroup`, `id`:
+  `AzurermNetworkManagerAdminRuleCollection.networkGroupIds`,
+  `AzurermNetworkManagerRoutingRuleCollection.networkGroupIds`,
+  `AzurermNetworkManagerStaticMember.networkGroupId`,
+  `NetworkManagerConnectivityConfigurationAppliesToGroup.networkGroupId`.
+- `AzurermNetworkManagerRoutingConfiguration`, `id`:
+  `AzurermNetworkManagerRoutingRuleCollection.routingConfigurationId`.
+- `AzurermNetworkManagerRoutingRuleCollection`, `id`:
+  `AzurermNetworkManagerRoutingRule.ruleCollectionId`.
+- `AzurermNetworkManagerSecurityAdminConfiguration`, `id`:
+  `AzurermNetworkManagerAdminRuleCollection.securityAdminConfigurationId`.
+- `AzurermNetworkManagerVerifierWorkspace`, `id`:
+  `AzurermNetworkManagerVerifierWorkspaceReachabilityAnalysisIntent.verifierWorkspaceId`.
+- `AzurermNetworkSecurityGroup`, `name`:
+  `AzurermNetworkSecurityRule.networkSecurityGroupName`.
+- `AzurermNetworkSecurityPerimeter`, `id`:
+  `AzurermNetworkSecurityPerimeterProfile.networkSecurityPerimeterId`,
+  `DataAzurermNetworkSecurityPerimeterProfile.networkSecurityPerimeterId`.
+- `AzurermNetworkSecurityPerimeterProfile`, `id`:
+  `AzurermNetworkSecurityPerimeterAccessRule.networkSecurityPerimeterProfileId`,
+  `AzurermNetworkSecurityPerimeterAssociation.networkSecurityPerimeterProfileId`.
+- `AzurermNetworkWatcher`, `id`:
+  `AzurermNetworkConnectionMonitor.networkWatcherId`.
+- `AzurermNetworkWatcher`, `name`:
+  `AzurermNetworkWatcherFlowLog.networkWatcherName`.
+- `AzurermPrivateDnsZone`, `id`:
+  `PrivateEndpointPrivateDnsZoneGroup.privateDnsZoneIds`.
+- `AzurermPrivateEndpoint`, `id`:
+  `AzurermPrivateEndpointApplicationSecurityGroupAssociation.privateEndpointId`.
+- `AzurermPublicIp`, `id`:
+  `ApplicationGatewayFrontendIpConfiguration.publicIpAddressId`,
+  `NetworkInterfaceIpConfiguration.publicIpAddressId`,
+  `VirtualNetworkGatewayIpConfiguration.publicIpAddressId`.
+- `AzurermPublicIpPrefix`, `id`: `AzurermPublicIp.publicIpPrefixId`.
+- `AzurermRouteMap`, `id`: `PointToSiteVpnGatewayRoute.inboundRouteMapId`,
+  `PointToSiteVpnGatewayRoute.outboundRouteMapId`.
+- `AzurermSubnet`, `name`: `AzurermVirtualNetworkPeering.localSubnetNames`,
+  `AzurermVirtualNetworkPeering.remoteSubnetNames`.
+- `AzurermUserAssignedIdentity`, `id`:
+  `ApplicationGatewayIdentity.identityIds`.
+- `AzurermVirtualHub`, `id`: `AzurermPointToSiteVpnGateway.virtualHubId`.
+- `AzurermVirtualNetwork`, `name`:
+  `AzurermVirtualNetworkPeering.virtualNetworkName`.
+- `AzurermVirtualNetworkGateway`, `id`:
+  `AzurermVirtualNetworkGatewayConnection.peerVirtualNetworkGatewayId`,
+  `AzurermVirtualNetworkGatewayConnection.virtualNetworkGatewayId`,
+  `AzurermVirtualNetworkGatewayNatRule.virtualNetworkGatewayId`.
+- `AzurermVirtualNetworkGatewayNatRule`, `id`:
+  `AzurermVirtualNetworkGatewayConnection.egressNatRuleIds`,
+  `AzurermVirtualNetworkGatewayConnection.ingressNatRuleIds`.
+- `AzurermVpnServerConfiguration`, `id`:
+  `AzurermPointToSiteVpnGateway.vpnServerConfigurationId`.
+- `AzurermWebApplicationFirewallPolicy`, `id`:
+  `ApplicationGatewayHttpListener.firewallPolicyId`,
+  `ApplicationGatewayPathRule.firewallPolicyId`,
+  `AzurermApplicationGateway.firewallPolicyId`,
+  `AzurermApplicationLoadBalancerSecurityPolicy.webApplicationFirewallPolicyId`.
+
+#### `terradart_azure/new_relic.dart`
+
+- `AzurermNewRelicMonitor`, `id`: `AzurermNewRelicTagRule.monitorId`.
+
+#### `terradart_azure/nginx.dart`
+
+- `AzurermNginxDeployment`, `id`: `AzurermNginxApiKey.nginxDeploymentId`,
+  `AzurermNginxCertificate.nginxDeploymentId`,
+  `AzurermNginxConfiguration.nginxDeploymentId`,
+  `DataAzurermNginxApiKey.nginxDeploymentId`,
+  `DataAzurermNginxCertificate.nginxDeploymentId`,
+  `DataAzurermNginxConfiguration.nginxDeploymentId`.
+- `AzurermUserAssignedIdentity`, `id`: `NginxDeploymentIdentity.identityIds`.
+
+#### `terradart_azure/notification.dart`
+
+- `AzurermNotificationHub`, `name`:
+  `AzurermNotificationHubAuthorizationRule.notificationHubName`.
+- `AzurermNotificationHubNamespace`, `name`:
+  `AzurermNotificationHub.namespaceName`,
+  `AzurermNotificationHubAuthorizationRule.namespaceName`,
+  `DataAzurermNotificationHub.namespaceName`.
+
+#### `terradart_azure/oracle.dart`
+
+- `AzurermOracleAutonomousDatabase`, `id`:
+  `AzurermOracleAutonomousDatabaseBackup.autonomousDatabaseId`,
+  `AzurermOracleAutonomousDatabaseCloneFromBackup.sourceAutonomousDatabaseId`,
+  `AzurermOracleAutonomousDatabaseCloneFromDatabase.sourceAutonomousDatabaseId`,
+  `AzurermOracleAutonomousDatabaseCrossRegionDisasterRecovery.sourceAutonomousDatabaseId`,
+  `DataAzurermOracleAutonomousDatabaseBackup.autonomousDatabaseId`,
+  `DataAzurermOracleAutonomousDatabaseBackups.autonomousDatabaseId`.
+- `AzurermOracleCloudVmCluster`, `id`:
+  `DataAzurermOracleDbNodes.cloudVmClusterId`.
+- `AzurermOracleExadataInfrastructure`, `id`:
+  `AzurermOracleCloudVmCluster.cloudExadataInfrastructureId`.
+- `AzurermOracleExadataInfrastructure`, `name`:
+  `DataAzurermOracleDbServers.cloudExadataInfrastructureName`.
+
+#### `terradart_azure/palo_alto.dart`
+
+- `AzurermKeyVaultCertificate`, `versionless_id`:
+  `PaloAltoLocalRulestackCertificateSourceKeyVaultCertificateId.keyVaultCertificateId`.
+- `AzurermPaloAltoLocalRulestack`, `id`:
+  `AzurermPaloAltoLocalRulestackCertificate.rulestackId`,
+  `AzurermPaloAltoLocalRulestackFqdnList.rulestackId`,
+  `AzurermPaloAltoLocalRulestackPrefixList.rulestackId`,
+  `AzurermPaloAltoLocalRulestackRule.rulestackId`,
+  `AzurermPaloAltoNextGenerationFirewallVirtualHubLocalRulestack.rulestackId`,
+  `AzurermPaloAltoNextGenerationFirewallVirtualNetworkLocalRulestack.rulestackId`.
+- `AzurermPaloAltoLocalRulestackCertificate`, `id`:
+  `AzurermPaloAltoLocalRulestackOutboundTrustCertificateAssociation.certificateId`,
+  `AzurermPaloAltoLocalRulestackOutboundUntrustCertificateAssociation.certificateId`,
+  `AzurermPaloAltoLocalRulestackRule.inspectionCertificateId`.
+- `AzurermPaloAltoLocalRulestackFqdnList`, `id`:
+  `PaloAltoLocalRulestackRuleDestination.localRulestackFqdnListIds`.
+- `AzurermPaloAltoLocalRulestackPrefixList`, `id`:
+  `PaloAltoLocalRulestackRuleDestination.localRulestackPrefixListIds`,
+  `PaloAltoLocalRulestackRuleSource.localRulestackPrefixListIds`.
+- `AzurermPaloAltoVirtualNetworkAppliance`, `id`:
+  `PaloAltoNextGenerationFirewallVirtualHubLocalRulestackNetworkProfile.networkVirtualApplianceId`,
+  `PaloAltoNextGenerationFirewallVirtualHubPanoramaNetworkProfile.networkVirtualApplianceId`,
+  `PaloAltoNextGenerationFirewallVirtualHubStrataCloudManagerNetworkProfile.networkVirtualApplianceId`.
+- `AzurermPublicIp`, `id`:
+  `PaloAltoNextGenerationFirewallVirtualHubLocalRulestackFrontendConfig.publicIpAddressId`,
+  `PaloAltoNextGenerationFirewallVirtualHubLocalRulestackNetworkProfile.egressNatIpAddressIds`,
+  `PaloAltoNextGenerationFirewallVirtualHubLocalRulestackNetworkProfile.publicIpAddressIds`,
+  `PaloAltoNextGenerationFirewallVirtualHubPanoramaFrontendConfig.publicIpAddressId`,
+  `PaloAltoNextGenerationFirewallVirtualHubPanoramaNetworkProfile.egressNatIpAddressIds`,
+  `PaloAltoNextGenerationFirewallVirtualHubPanoramaNetworkProfile.publicIpAddressIds`,
+  `PaloAltoNextGenerationFirewallVirtualHubStrataCloudManagerFrontendConfig.publicIpAddressId`,
+  `PaloAltoNextGenerationFirewallVirtualHubStrataCloudManagerNetworkProfile.egressNatIpAddressIds`,
+  `PaloAltoNextGenerationFirewallVirtualHubStrataCloudManagerNetworkProfile.publicIpAddressIds`,
+  `PaloAltoNextGenerationFirewallVirtualNetworkLocalRulestackFrontendConfig.publicIpAddressId`,
+  `PaloAltoNextGenerationFirewallVirtualNetworkLocalRulestackNetworkProfile.egressNatIpAddressIds`,
+  `PaloAltoNextGenerationFirewallVirtualNetworkLocalRulestackNetworkProfile.publicIpAddressIds`,
+  `PaloAltoNextGenerationFirewallVirtualNetworkPanoramaFrontendConfig.publicIpAddressId`,
+  `PaloAltoNextGenerationFirewallVirtualNetworkPanoramaNetworkProfile.egressNatIpAddressIds`,
+  `PaloAltoNextGenerationFirewallVirtualNetworkPanoramaNetworkProfile.publicIpAddressIds`,
+  `PaloAltoNextGenerationFirewallVirtualNetworkStrataCloudManagerFrontendConfig.publicIpAddressId`,
+  `PaloAltoNextGenerationFirewallVirtualNetworkStrataCloudManagerNetworkProfile.egressNatIpAddressIds`,
+  `PaloAltoNextGenerationFirewallVirtualNetworkStrataCloudManagerNetworkProfile.publicIpAddressIds`.
+- `AzurermUserAssignedIdentity`, `id`:
+  `PaloAltoNextGenerationFirewallVirtualHubStrataCloudManagerIdentity.identityIds`,
+  `PaloAltoNextGenerationFirewallVirtualNetworkStrataCloudManagerIdentity.identityIds`.
+- `AzurermVirtualHub`, `id`:
+  `AzurermPaloAltoVirtualNetworkAppliance.virtualHubId`,
+  `PaloAltoNextGenerationFirewallVirtualHubLocalRulestackNetworkProfile.virtualHubId`,
+  `PaloAltoNextGenerationFirewallVirtualHubPanoramaNetworkProfile.virtualHubId`,
+  `PaloAltoNextGenerationFirewallVirtualHubStrataCloudManagerNetworkProfile.virtualHubId`.
+
+#### `terradart_azure/pim.dart`
+
+- `AzurermRoleDefinition`, `id`:
+  `AzurermPimActiveRoleAssignment.roleDefinitionId`,
+  `AzurermPimEligibleRoleAssignment.roleDefinitionId`.
+
+#### `terradart_azure/policy.dart`
+
+- `AzurermManagementGroup`, `id`: `AzurermPolicyDefinition.managementGroupId`.
+- `AzurermPolicyDefinition`, `id`:
+  `PolicySetDefinitionPolicyDefinitionReference.policyDefinitionId`.
+
+#### `terradart_azure/postgresql.dart`
+
+- `AzurermPostgresqlFlexibleServer`, `id`:
+  `AzurermPostgresqlFlexibleServer.sourceServerId`,
+  `AzurermPostgresqlFlexibleServerBackup.serverId`,
+  `AzurermPostgresqlFlexibleServerConfiguration.serverId`,
+  `AzurermPostgresqlFlexibleServerDatabase.serverId`,
+  `AzurermPostgresqlFlexibleServerFirewallRule.serverId`,
+  `AzurermPostgresqlFlexibleServerVirtualEndpoint.replicaServerId`,
+  `AzurermPostgresqlFlexibleServerVirtualEndpoint.sourceServerId`.
+- `AzurermPostgresqlFlexibleServer`, `name`:
+  `AzurermPostgresqlFlexibleServerActiveDirectoryAdministrator.serverName`.
+- `AzurermPrivateDnsZone`, `id`:
+  `AzurermPostgresqlFlexibleServer.privateDnsZoneId`.
+- `AzurermUserAssignedIdentity`, `id`:
+  `PostgresqlFlexibleServerCustomerManagedKey.geoBackupUserAssignedIdentityId`,
+  `PostgresqlFlexibleServerCustomerManagedKey.primaryUserAssignedIdentityId`,
+  `PostgresqlFlexibleServerIdentity.identityIds`.
+
+#### `terradart_azure/private_dns.dart`
+
+- `AzurermPrivateDnsResolver`, `id`:
+  `AzurermPrivateDnsResolverInboundEndpoint.privateDnsResolverId`,
+  `AzurermPrivateDnsResolverOutboundEndpoint.privateDnsResolverId`,
+  `DataAzurermPrivateDnsResolverInboundEndpoint.privateDnsResolverId`,
+  `DataAzurermPrivateDnsResolverOutboundEndpoint.privateDnsResolverId`.
+- `AzurermPrivateDnsResolverDnsForwardingRuleset`, `id`:
+  `AzurermPrivateDnsResolverForwardingRule.dnsForwardingRulesetId`,
+  `AzurermPrivateDnsResolverVirtualNetworkLink.dnsForwardingRulesetId`,
+  `DataAzurermPrivateDnsResolverForwardingRule.dnsForwardingRulesetId`,
+  `DataAzurermPrivateDnsResolverVirtualNetworkLink.dnsForwardingRulesetId`.
+- `AzurermPrivateDnsResolverOutboundEndpoint`, `id`:
+  `AzurermPrivateDnsResolverDnsForwardingRuleset.privateDnsResolverOutboundEndpointIds`.
+- `AzurermPrivateDnsZone`, `id`: `AzurermPrivateDnsARecord.privateDnsZoneId`,
+  `AzurermPrivateDnsAaaaRecord.privateDnsZoneId`,
+  `AzurermPrivateDnsCnameRecord.privateDnsZoneId`,
+  `AzurermPrivateDnsMxRecord.privateDnsZoneId`,
+  `AzurermPrivateDnsPtrRecord.privateDnsZoneId`,
+  `AzurermPrivateDnsSrvRecord.privateDnsZoneId`,
+  `AzurermPrivateDnsTxtRecord.privateDnsZoneId`,
+  `AzurermPrivateDnsZoneVirtualNetworkLink.privateDnsZoneId`.
+- `AzurermPrivateDnsZone`, `name`: `DataAzurermPrivateDnsARecord.zoneName`,
+  `DataAzurermPrivateDnsAaaaRecord.zoneName`,
+  `DataAzurermPrivateDnsCnameRecord.zoneName`,
+  `DataAzurermPrivateDnsMxRecord.zoneName`,
+  `DataAzurermPrivateDnsPtrRecord.zoneName`,
+  `DataAzurermPrivateDnsSoaRecord.zoneName`,
+  `DataAzurermPrivateDnsSrvRecord.zoneName`,
+  `DataAzurermPrivateDnsTxtRecord.zoneName`,
+  `DataAzurermPrivateDnsZoneVirtualNetworkLink.privateDnsZoneName`.
+
+#### `terradart_azure/purview.dart`
+
+- `AzurermUserAssignedIdentity`, `id`: `PurviewAccountIdentity.identityIds`.
+
+#### `terradart_azure/recovery.dart`
+
+- `AzurermDataProtectionResourceGuard`, `id`:
+  `AzurermRecoveryServicesVaultResourceGuardAssociation.resourceGuardId`.
+- `AzurermKeyVaultKey`, `id`: `RecoveryServicesVaultEncryption.keyId`.
+- `AzurermRecoveryServicesVault`, `id`:
+  `AzurermRecoveryServicesVaultResourceGuardAssociation.vaultId`.
+- `AzurermUserAssignedIdentity`, `id`:
+  `RecoveryServicesVaultEncryption.userAssignedIdentityId`,
+  `RecoveryServicesVaultIdentity.identityIds`.
+
+#### `terradart_azure/redhat.dart`
+
+- `AzurermDiskEncryptionSet`, `id`:
+  `RedhatOpenshiftClusterMainProfile.diskEncryptionSetId`,
+  `RedhatOpenshiftClusterWorkerProfile.diskEncryptionSetId`.
+- `AzurermUserAssignedIdentity`, `id`:
+  `RedhatOpenshiftClusterIdentity.identityIds`,
+  `RedhatOpenshiftClusterPlatformWorkloadIdentity.identityId`.
+
+#### `terradart_azure/redis.dart`
+
+- `AzurermRedisCache`, `id`: `AzurermRedisCacheAccessPolicy.redisCacheId`,
+  `AzurermRedisCacheAccessPolicyAssignment.redisCacheId`,
+  `AzurermRedisLinkedServer.linkedRedisCacheId`.
+- `AzurermRedisCache`, `name`: `AzurermRedisFirewallRule.redisCacheName`,
+  `AzurermRedisLinkedServer.targetRedisCacheName`.
+- `AzurermRedisCacheAccessPolicy`, `name`:
+  `AzurermRedisCacheAccessPolicyAssignment.accessPolicyName`.
+- `AzurermUserAssignedIdentity`, `id`: `RedisCacheIdentity.identityIds`.
+
+#### `terradart_azure/relay.dart`
+
+- `AzurermRelayHybridConnection`, `name`:
+  `AzurermRelayHybridConnectionAuthorizationRule.hybridConnectionName`.
+- `AzurermRelayNamespace`, `name`:
+  `AzurermRelayHybridConnection.relayNamespaceName`,
+  `AzurermRelayHybridConnectionAuthorizationRule.namespaceName`,
+  `AzurermRelayNamespaceAuthorizationRule.namespaceName`.
+
+#### `terradart_azure/resource.dart`
+
+- `AzurermManagementGroup`, `id`:
+  `AzurermResourceManagementPrivateLinkAssociation.managementGroupId`.
+- `AzurermResourceGroup`, `id`:
+  `AzurermResourceGroupCostManagementExport.resourceGroupId`,
+  `AzurermResourceGroupCostManagementView.resourceGroupId`,
+  `AzurermResourceGroupPolicyAssignment.resourceGroupId`,
+  `AzurermResourceGroupPolicyExemption.resourceGroupId`,
+  `AzurermResourceGroupPolicyRemediation.resourceGroupId`.
+- `AzurermResourceGroupPolicyAssignment`, `id`:
+  `AzurermResourceGroupPolicyExemption.policyAssignmentId`,
+  `AzurermResourceGroupPolicyRemediation.policyAssignmentId`.
+- `AzurermResourceManagementPrivateLink`, `id`:
+  `AzurermResourceManagementPrivateLinkAssociation.resourceManagementPrivateLinkId`.
+- `AzurermResourcePolicyAssignment`, `id`:
+  `AzurermResourcePolicyExemption.policyAssignmentId`.
+- `AzurermStorageAccount`, `name`:
+  `ResourceDeploymentScriptAzureCliStorageAccount.name`,
+  `ResourceDeploymentScriptAzurePowerShellStorageAccount.name`.
+- `AzurermStorageContainer`, `id`:
+  `ResourceGroupCostManagementExportDataStorageLocation.containerId`.
+- `AzurermUserAssignedIdentity`, `id`:
+  `ResourceDeploymentScriptAzureCliIdentity.identityIds`,
+  `ResourceDeploymentScriptAzurePowerShellIdentity.identityIds`,
+  `ResourceGroupPolicyAssignmentIdentity.identityIds`,
+  `ResourcePolicyAssignmentIdentity.identityIds`.
+
+#### `terradart_azure/role.dart`
+
+- `AzurermRoleDefinition`, `id`:
+  `AzurermRoleManagementPolicy.roleDefinitionId`,
+  `DataAzurermRoleManagementPolicy.roleDefinitionId`.
+- `AzurermRoleDefinition`, `name`:
+  `RoleAssignmentRoleDefinitionName.roleDefinitionName`.
+
+#### `terradart_azure/route.dart`
+
+- `AzurermPublicIp`, `id`: `AzurermRouteServer.publicIpAddressId`.
+- `AzurermRouteServer`, `id`: `AzurermRouteServerBgpConnection.routeServerId`.
+- `AzurermRouteTable`, `name`: `AzurermRoute.routeTableName`.
+- `AzurermVirtualHub`, `id`: `AzurermRouteMap.virtualHubId`.
+
+#### `terradart_azure/search.dart`
+
+- `AzurermKeyVaultKey`, `id`:
+  `SearchServiceDatasourceBlobEncryptionKey.keyVaultKeyId`.
+- `AzurermSearchService`, `endpoint`:
+  `AzurermSearchServiceDatasourceBlob.searchServiceEndpoint`.
+- `AzurermSearchService`, `id`:
+  `AzurermSearchSharedPrivateLinkService.searchServiceId`.
+- `AzurermStorageContainer`, `name`:
+  `AzurermSearchServiceDatasourceBlob.containerName`.
+- `AzurermUserAssignedIdentity`, `id`: `SearchServiceIdentity.identityIds`.
+
+#### `terradart_azure/security.dart`
+
+- `AzurermEventgridTopic`, `id`:
+  `AzurermSecurityCenterStorageDefender.scanResultsEventGridTopicId`.
+- `AzurermLogAnalyticsWorkspace`, `id`:
+  `AzurermSecurityCenterWorkspace.workspaceId`.
+- `AzurermSecurityCenterAssessmentPolicy`, `id`:
+  `AzurermSecurityCenterAssessment.assessmentPolicyId`.
+
+#### `terradart_azure/sentinel.dart`
+
+- `AzurermLogAnalyticsWorkspace`, `id`:
+  `AzurermSentinelAlertRuleAnomalyBuiltIn.logAnalyticsWorkspaceId`,
+  `AzurermSentinelAlertRuleAnomalyDuplicate.logAnalyticsWorkspaceId`,
+  `AzurermSentinelAlertRuleFusion.logAnalyticsWorkspaceId`,
+  `AzurermSentinelAlertRuleMachineLearningBehaviorAnalytics.logAnalyticsWorkspaceId`,
+  `AzurermSentinelAlertRuleMsSecurityIncident.logAnalyticsWorkspaceId`,
+  `AzurermSentinelAlertRuleNrt.logAnalyticsWorkspaceId`,
+  `AzurermSentinelAlertRuleScheduled.logAnalyticsWorkspaceId`,
+  `AzurermSentinelAlertRuleThreatIntelligence.logAnalyticsWorkspaceId`,
+  `AzurermSentinelAutomationRule.logAnalyticsWorkspaceId`,
+  `AzurermSentinelDataConnectorAwsCloudTrail.logAnalyticsWorkspaceId`,
+  `AzurermSentinelDataConnectorAwsS3.logAnalyticsWorkspaceId`,
+  `AzurermSentinelDataConnectorAzureActiveDirectory.logAnalyticsWorkspaceId`,
+  `AzurermSentinelDataConnectorAzureAdvancedThreatProtection.logAnalyticsWorkspaceId`,
+  `AzurermSentinelDataConnectorAzureSecurityCenter.logAnalyticsWorkspaceId`,
+  `AzurermSentinelDataConnectorDynamics365.logAnalyticsWorkspaceId`,
+  `AzurermSentinelDataConnectorIot.logAnalyticsWorkspaceId`,
+  `AzurermSentinelDataConnectorMicrosoftCloudAppSecurity.logAnalyticsWorkspaceId`,
+  `AzurermSentinelDataConnectorMicrosoftDefenderAdvancedThreatProtection.logAnalyticsWorkspaceId`,
+  `AzurermSentinelDataConnectorMicrosoftThreatIntelligence.logAnalyticsWorkspaceId`,
+  `AzurermSentinelDataConnectorMicrosoftThreatProtection.logAnalyticsWorkspaceId`,
+  `AzurermSentinelDataConnectorOffice365.logAnalyticsWorkspaceId`,
+  `AzurermSentinelDataConnectorOffice365Project.logAnalyticsWorkspaceId`,
+  `AzurermSentinelDataConnectorOfficeAtp.logAnalyticsWorkspaceId`,
+  `AzurermSentinelDataConnectorOfficeIrm.logAnalyticsWorkspaceId`,
+  `AzurermSentinelDataConnectorOfficePowerBi.logAnalyticsWorkspaceId`,
+  `AzurermSentinelDataConnectorThreatIntelligence.logAnalyticsWorkspaceId`,
+  `AzurermSentinelDataConnectorThreatIntelligenceTaxii.logAnalyticsWorkspaceId`,
+  `AzurermSentinelLogAnalyticsWorkspaceOnboarding.workspaceId`,
+  `AzurermSentinelMetadata.workspaceId`,
+  `AzurermSentinelThreatIntelligenceIndicator.workspaceId`,
+  `AzurermSentinelWatchlist.logAnalyticsWorkspaceId`,
+  `DataAzurermSentinelAlertRule.logAnalyticsWorkspaceId`,
+  `DataAzurermSentinelAlertRuleAnomaly.logAnalyticsWorkspaceId`,
+  `DataAzurermSentinelAlertRuleTemplate.logAnalyticsWorkspaceId`.
+- `AzurermLogicAppWorkflow`, `id`:
+  `SentinelAutomationRuleActionPlaybook.logicAppId`.
+- `AzurermSentinelWatchlist`, `id`: `AzurermSentinelWatchlistItem.watchlistId`.
+
+#### `terradart_azure/service_fabric.dart`
+
+- `AzurermStorageAccount`, `primary_blob_endpoint`:
+  `ServiceFabricClusterDiagnosticsConfig.blobEndpoint`.
+- `AzurermStorageAccount`, `primary_queue_endpoint`:
+  `ServiceFabricClusterDiagnosticsConfig.queueEndpoint`.
+- `AzurermStorageAccount`, `primary_table_endpoint`:
+  `ServiceFabricClusterDiagnosticsConfig.tableEndpoint`.
+
+#### `terradart_azure/servicebus.dart`
+
+- `AzurermKeyVaultKey`, `id`:
+  `AzurermServicebusNamespaceCustomerManagedKey.keyVaultKeyId`,
+  `ServicebusNamespaceCustomerManagedKey.keyVaultKeyId`.
+- `AzurermServicebusNamespace`, `id`:
+  `AzurermServicebusNamespaceAuthorizationRule.namespaceId`,
+  `AzurermServicebusNamespaceCustomerManagedKey.namespaceId`,
+  `AzurermServicebusNamespaceDisasterRecoveryConfig.partnerNamespaceId`,
+  `AzurermServicebusNamespaceDisasterRecoveryConfig.primaryNamespaceId`,
+  `AzurermServicebusQueue.namespaceId`, `AzurermServicebusTopic.namespaceId`,
+  `DataAzurermServicebusNamespaceAuthorizationRule.namespaceId`,
+  `DataAzurermServicebusNamespaceDisasterRecoveryConfig.namespaceId`,
+  `DataAzurermServicebusQueue.namespaceId`,
+  `DataAzurermServicebusTopic.namespaceId`.
+- `AzurermServicebusNamespace`, `name`:
+  `DataAzurermServicebusQueueAuthorizationRule.namespaceName`.
+- `AzurermServicebusNamespaceAuthorizationRule`, `id`:
+  `AzurermServicebusNamespaceDisasterRecoveryConfig.aliasAuthorizationRuleId`,
+  `DataAzurermServicebusNamespaceDisasterRecoveryConfig.aliasAuthorizationRuleId`.
+- `AzurermServicebusQueue`, `id`:
+  `AzurermServicebusQueueAuthorizationRule.queueId`,
+  `DataAzurermServicebusQueueAuthorizationRule.queueId`.
+- `AzurermServicebusQueue`, `name`:
+  `DataAzurermServicebusQueueAuthorizationRule.queueName`.
+- `AzurermServicebusSubscription`, `id`:
+  `AzurermServicebusSubscriptionRule.subscriptionId`.
+- `AzurermServicebusTopic`, `id`: `AzurermServicebusSubscription.topicId`,
+  `AzurermServicebusTopicAuthorizationRule.topicId`,
+  `DataAzurermServicebusSubscription.topicId`,
+  `DataAzurermServicebusTopicAuthorizationRule.topicId`.
+- `AzurermUserAssignedIdentity`, `id`:
+  `ServicebusNamespaceCustomerManagedKey.identityId`,
+  `ServicebusNamespaceIdentity.identityIds`.
+
+#### `terradart_azure/signalr.dart`
+
+- `AzurermKeyVaultCertificate`, `id`:
+  `AzurermSignalrServiceCustomCertificate.customCertificateId`.
+- `AzurermPrivateEndpoint`, `id`: `SignalrServiceNetworkAclPrivateEndpoint.id`.
+- `AzurermSignalrService`, `id`:
+  `AzurermSignalrServiceCustomCertificate.signalrServiceId`,
+  `AzurermSignalrServiceCustomDomain.signalrServiceId`,
+  `AzurermSignalrServiceNetworkAcl.signalrServiceId`,
+  `AzurermSignalrSharedPrivateLinkResource.signalrServiceId`.
+- `AzurermSignalrServiceCustomCertificate`, `id`:
+  `AzurermSignalrServiceCustomDomain.signalrCustomCertificateId`.
+- `AzurermUserAssignedIdentity`, `client_id`:
+  `SignalrServiceUpstreamEndpoint.userAssignedIdentityId`.
+- `AzurermUserAssignedIdentity`, `id`: `SignalrServiceIdentity.identityIds`.
+
+#### `terradart_azure/site_recovery.dart`
+
+- `AzurermAutomationAccount`, `id`:
+  `SiteRecoveryProtectionContainerMappingAutomaticUpdate.automationAccountId`.
+- `AzurermAvailabilitySet`, `id`:
+  `SiteRecoveryReplicatedVmTargetAvailabilitySetId.targetAvailabilitySetId`.
+- `AzurermCapacityReservationGroup`, `id`:
+  `AzurermSiteRecoveryReplicatedVm.targetCapacityReservationGroupId`.
+- `AzurermProximityPlacementGroup`, `id`:
+  `AzurermSiteRecoveryReplicatedVm.targetProximityPlacementGroupId`.
+- `AzurermRecoveryServicesVault`, `id`:
+  `AzurermSiteRecoveryHypervNetworkMapping.recoveryVaultId`,
+  `AzurermSiteRecoveryHypervReplicationPolicy.recoveryVaultId`,
+  `AzurermSiteRecoveryReplicationRecoveryPlan.recoveryVaultId`,
+  `AzurermSiteRecoveryServicesVaultHypervSite.recoveryVaultId`,
+  `AzurermSiteRecoveryVmwareReplicatedVm.recoveryVaultId`,
+  `AzurermSiteRecoveryVmwareReplicationPolicy.recoveryVaultId`,
+  `AzurermSiteRecoveryVmwareReplicationPolicyAssociation.recoveryVaultId`,
+  `DataAzurermSiteRecoveryReplicationRecoveryPlan.recoveryVaultId`.
+- `AzurermRecoveryServicesVault`, `name`:
+  `AzurermSiteRecoveryFabric.recoveryVaultName`,
+  `AzurermSiteRecoveryNetworkMapping.recoveryVaultName`,
+  `AzurermSiteRecoveryProtectionContainer.recoveryVaultName`,
+  `AzurermSiteRecoveryProtectionContainerMapping.recoveryVaultName`,
+  `AzurermSiteRecoveryReplicatedVm.recoveryVaultName`,
+  `AzurermSiteRecoveryReplicationPolicy.recoveryVaultName`,
+  `DataAzurermSiteRecoveryFabric.recoveryVaultName`,
+  `DataAzurermSiteRecoveryProtectionContainer.recoveryVaultName`,
+  `DataAzurermSiteRecoveryReplicationPolicy.recoveryVaultName`.
+- `AzurermResourceGroup`, `id`:
+  `AzurermSiteRecoveryReplicatedVm.targetResourceGroupId`,
+  `AzurermSiteRecoveryVmwareReplicatedVm.targetResourceGroupId`.
+- `AzurermSiteRecoveryFabric`, `id`:
+  `AzurermSiteRecoveryReplicatedVm.targetRecoveryFabricId`,
+  `AzurermSiteRecoveryReplicationRecoveryPlan.sourceRecoveryFabricId`,
+  `AzurermSiteRecoveryReplicationRecoveryPlan.targetRecoveryFabricId`.
+- `AzurermSiteRecoveryFabric`, `name`:
+  `AzurermSiteRecoveryNetworkMapping.sourceRecoveryFabricName`,
+  `AzurermSiteRecoveryNetworkMapping.targetRecoveryFabricName`,
+  `AzurermSiteRecoveryProtectionContainer.recoveryFabricName`,
+  `AzurermSiteRecoveryProtectionContainerMapping.recoveryFabricName`,
+  `AzurermSiteRecoveryReplicatedVm.sourceRecoveryFabricName`,
+  `DataAzurermSiteRecoveryProtectionContainer.recoveryFabricName`.
+- `AzurermSiteRecoveryHypervReplicationPolicy`, `id`:
+  `AzurermSiteRecoveryHypervReplicationPolicyAssociation.policyId`.
+- `AzurermSiteRecoveryProtectionContainer`, `id`:
+  `AzurermSiteRecoveryProtectionContainerMapping.recoveryTargetProtectionContainerId`,
+  `AzurermSiteRecoveryReplicatedVm.targetRecoveryProtectionContainerId`.
+- `AzurermSiteRecoveryProtectionContainer`, `name`:
+  `AzurermSiteRecoveryProtectionContainerMapping.recoverySourceProtectionContainerName`,
+  `AzurermSiteRecoveryReplicatedVm.sourceRecoveryProtectionContainerName`.
+- `AzurermSiteRecoveryReplicatedVm`, `id`:
+  `SiteRecoveryReplicationRecoveryPlanBootRecoveryGroup.replicatedProtectedItems`.
+- `AzurermSiteRecoveryReplicationPolicy`, `id`:
+  `AzurermSiteRecoveryProtectionContainerMapping.recoveryReplicationPolicyId`,
+  `AzurermSiteRecoveryReplicatedVm.recoveryReplicationPolicyId`.
+- `AzurermSiteRecoveryServicesVaultHypervSite`, `id`:
+  `AzurermSiteRecoveryHypervReplicationPolicyAssociation.hypervSiteId`.
+- `AzurermSiteRecoveryVmwareReplicationPolicy`, `id`:
+  `AzurermSiteRecoveryVmwareReplicatedVm.recoveryReplicationPolicyId`,
+  `AzurermSiteRecoveryVmwareReplicationPolicyAssociation.policyId`.
+- `AzurermStorageAccount`, `id`:
+  `AzurermSiteRecoveryReplicatedVm.targetBootDiagnosticStorageAccountId`,
+  `AzurermSiteRecoveryVmwareReplicatedVm.targetBootDiagnosticsStorageAccountId`,
+  `SiteRecoveryVmwareReplicatedVmDiskReplicationDefaults.defaultLogStorageAccountId`.
+- `AzurermSubnet`, `name`:
+  `SiteRecoveryVmwareReplicatedVmNetworkInterface.targetSubnetName`,
+  `SiteRecoveryVmwareReplicatedVmNetworkInterface.testSubnetName`.
+- `AzurermVirtualNetwork`, `id`:
+  `AzurermSiteRecoveryHypervNetworkMapping.targetNetworkId`,
+  `AzurermSiteRecoveryNetworkMapping.sourceNetworkId`,
+  `AzurermSiteRecoveryNetworkMapping.targetNetworkId`,
+  `AzurermSiteRecoveryReplicatedVm.targetNetworkId`,
+  `AzurermSiteRecoveryReplicatedVm.testNetworkId`,
+  `AzurermSiteRecoveryVmwareReplicatedVm.targetNetworkId`.
+
+#### `terradart_azure/spring_cloud.dart`
+
+- `AzurermCosmosdbAccount`, `id`:
+  `AzurermSpringCloudAppCosmosdbAssociation.cosmosdbAccountId`.
+- `AzurermCosmosdbCassandraKeyspace`, `name`:
+  `AzurermSpringCloudAppCosmosdbAssociation.cosmosdbCassandraKeyspaceName`.
+- `AzurermCosmosdbGremlinDatabase`, `name`:
+  `AzurermSpringCloudAppCosmosdbAssociation.cosmosdbGremlinDatabaseName`.
+- `AzurermCosmosdbGremlinGraph`, `name`:
+  `AzurermSpringCloudAppCosmosdbAssociation.cosmosdbGremlinGraphName`.
+- `AzurermCosmosdbMongoDatabase`, `name`:
+  `AzurermSpringCloudAppCosmosdbAssociation.cosmosdbMongoDatabaseName`.
+- `AzurermCosmosdbSqlDatabase`, `name`:
+  `AzurermSpringCloudAppCosmosdbAssociation.cosmosdbSqlDatabaseName`.
+- `AzurermKeyVaultCertificate`, `id`:
+  `AzurermSpringCloudCertificate.keyVaultCertificateId`.
+- `AzurermMysqlFlexibleDatabase`, `name`:
+  `AzurermSpringCloudAppMysqlAssociation.databaseName`.
+- `AzurermMysqlFlexibleServer`, `id`:
+  `AzurermSpringCloudAppMysqlAssociation.mysqlServerId`.
+- `AzurermRedisCache`, `id`:
+  `AzurermSpringCloudAppRedisAssociation.redisCacheId`.
+- `AzurermSpringCloudAccelerator`, `id`:
+  `AzurermSpringCloudCustomizedAccelerator.springCloudAcceleratorId`.
+- `AzurermSpringCloudApiPortal`, `id`:
+  `AzurermSpringCloudApiPortalCustomDomain.springCloudApiPortalId`.
+- `AzurermSpringCloudApp`, `id`:
+  `AzurermSpringCloudActiveDeployment.springCloudAppId`,
+  `AzurermSpringCloudAppCosmosdbAssociation.springCloudAppId`,
+  `AzurermSpringCloudAppMysqlAssociation.springCloudAppId`,
+  `AzurermSpringCloudAppRedisAssociation.springCloudAppId`,
+  `AzurermSpringCloudBuildDeployment.springCloudAppId`,
+  `AzurermSpringCloudContainerDeployment.springCloudAppId`,
+  `AzurermSpringCloudCustomDomain.springCloudAppId`,
+  `AzurermSpringCloudGatewayRouteConfig.springCloudAppId`,
+  `AzurermSpringCloudJavaDeployment.springCloudAppId`.
+- `AzurermSpringCloudBuilder`, `id`:
+  `AzurermSpringCloudBuildPackBinding.springCloudBuilderId`.
+- `AzurermSpringCloudCertificate`, `id`:
+  `SpringCloudConfigurationServiceRepository.caCertificateId`,
+  `SpringCloudCustomizedAcceleratorGitRepository.caCertificateId`,
+  `SpringCloudGatewayClientAuthorization.certificateIds`.
+- `AzurermSpringCloudCertificate`, `name`:
+  `AzurermSpringCloudCustomDomain.certificateName`.
+- `AzurermSpringCloudGateway`, `id`: `AzurermSpringCloudApiPortal.gatewayIds`,
+  `AzurermSpringCloudGatewayCustomDomain.springCloudGatewayId`,
+  `AzurermSpringCloudGatewayRouteConfig.springCloudGatewayId`.
+- `AzurermSpringCloudService`, `id`:
+  `AzurermSpringCloudAccelerator.springCloudServiceId`,
+  `AzurermSpringCloudApiPortal.springCloudServiceId`,
+  `AzurermSpringCloudAppDynamicsApplicationPerformanceMonitoring.springCloudServiceId`,
+  `AzurermSpringCloudApplicationInsightsApplicationPerformanceMonitoring.springCloudServiceId`,
+  `AzurermSpringCloudApplicationLiveView.springCloudServiceId`,
+  `AzurermSpringCloudBuilder.springCloudServiceId`,
+  `AzurermSpringCloudConfigurationService.springCloudServiceId`,
+  `AzurermSpringCloudDevToolPortal.springCloudServiceId`,
+  `AzurermSpringCloudDynatraceApplicationPerformanceMonitoring.springCloudServiceId`,
+  `AzurermSpringCloudElasticApplicationPerformanceMonitoring.springCloudServiceId`,
+  `AzurermSpringCloudGateway.springCloudServiceId`,
+  `AzurermSpringCloudNewRelicApplicationPerformanceMonitoring.springCloudServiceId`,
+  `AzurermSpringCloudStorage.springCloudServiceId`.
+- `AzurermSpringCloudService`, `name`: `AzurermSpringCloudApp.serviceName`,
+  `AzurermSpringCloudCertificate.serviceName`,
+  `DataAzurermSpringCloudApp.serviceName`.
+- `AzurermUserAssignedIdentity`, `id`: `SpringCloudAppIdentity.identityIds`.
+
+#### `terradart_azure/stack_hci.dart`
+
+- `AzurermAutomanageConfiguration`, `id`:
+  `AzurermStackHciCluster.automanageConfigurationId`.
+- `AzurermKeyVault`, `vault_uri`:
+  `StackHciDeploymentSettingScaleUnit.secretsLocation`.
+- `AzurermStackHciCluster`, `id`:
+  `AzurermStackHciDeploymentSetting.stackHciClusterId`.
+- `AzurermStackHciCluster`, `name`: `StackHciDeploymentSettingCluster.name`.
+- `AzurermStackHciLogicalNetwork`, `id`:
+  `StackHciNetworkInterfaceIpConfiguration.subnetId`.
+- `AzurermStackHciStoragePath`, `id`:
+  `AzurermStackHciMarketplaceGalleryImage.storagePathId`,
+  `AzurermStackHciVirtualHardDisk.storagePathId`.
+- `AzurermStorageAccount`, `name`:
+  `StackHciDeploymentSettingCluster.cloudAccountName`.
+
+#### `terradart_azure/static_web_app.dart`
+
+- `AzurermStaticWebApp`, `id`:
+  `AzurermStaticWebAppCustomDomain.staticWebAppId`,
+  `AzurermStaticWebAppFunctionAppRegistration.staticWebAppId`.
+- `AzurermUserAssignedIdentity`, `id`: `StaticWebAppIdentity.identityIds`.
+
+#### `terradart_azure/storage.dart`
+
+- `AzurermArcMachine`, `id`: `AzurermStorageMoverAgent.arcVirtualMachineId`.
+- `AzurermResourceGroup`, `id`:
+  `AzurermStorageDiscoveryWorkspace.workspaceRoots`.
+- `AzurermStorageAccount`, `id`:
+  `AzurermStorageObjectReplication.destinationStorageAccountId`,
+  `AzurermStorageObjectReplication.sourceStorageAccountId`.
+- `AzurermStorageContainer`, `id`: `AzurermStorageBlob.storageContainerId`,
+  `AzurermStorageContainerImmutabilityPolicy.storageContainerResourceManagerId`,
+  `DataAzurermStorageBlob.storageContainerId`.
+- `AzurermStorageContainer`, `name`:
+  `AzurermStorageMoverTargetEndpoint.storageContainerName`,
+  `DataAzurermStorageAccountBlobContainerSas.containerName`,
+  `StorageBlobInventoryPolicyRules.storageContainerName`,
+  `StorageObjectReplicationRules.destinationContainerName`,
+  `StorageObjectReplicationRules.sourceContainerName`.
+- `AzurermStorageDataLakeGen2Filesystem`, `name`:
+  `AzurermStorageDataLakeGen2Path.filesystemName`.
+- `AzurermStorageEncryptionScope`, `name`:
+  `AzurermStorageBlob.encryptionScope`,
+  `AzurermStorageContainer.defaultEncryptionScope`,
+  `AzurermStorageDataLakeGen2Filesystem.defaultEncryptionScope`.
+- `AzurermStorageMover`, `id`: `AzurermStorageMoverAgent.storageMoverId`,
+  `AzurermStorageMoverProject.storageMoverId`,
+  `AzurermStorageMoverSourceEndpoint.storageMoverId`,
+  `AzurermStorageMoverTargetEndpoint.storageMoverId`.
+- `AzurermStorageMoverAgent`, `name`:
+  `AzurermStorageMoverJobDefinition.agentName`.
+- `AzurermStorageMoverProject`, `id`:
+  `AzurermStorageMoverJobDefinition.storageMoverProjectId`.
+- `AzurermStorageMoverSourceEndpoint`, `name`:
+  `AzurermStorageMoverJobDefinition.sourceName`.
+- `AzurermStorageMoverTargetEndpoint`, `name`:
+  `AzurermStorageMoverJobDefinition.targetName`.
+- `AzurermStorageShare`, `name`:
+  `AzurermStorageSyncCloudEndpoint.fileShareName`.
+- `AzurermStorageShareDirectory`, `name`: `AzurermStorageShareFile.path`.
+- `AzurermStorageSync`, `id`: `AzurermStorageSyncGroup.storageSyncId`,
+  `DataAzurermStorageSyncGroup.storageSyncId`.
+- `AzurermStorageSyncGroup`, `id`:
+  `AzurermStorageSyncCloudEndpoint.storageSyncGroupId`,
+  `AzurermStorageSyncServerEndpoint.storageSyncGroupId`.
+- `AzurermStorageTable`, `id`: `AzurermStorageTableEntity.storageTableId`,
+  `DataAzurermStorageTableEntities.storageTableId`,
+  `DataAzurermStorageTableEntity.storageTableId`.
+- `AzurermUserAssignedIdentity`, `id`:
+  `AzurermStorageAccountCustomerManagedKey.userAssignedIdentityId`,
+  `StorageAccountCustomerManagedKey.userAssignedIdentityId`,
+  `StorageAccountIdentity.identityIds`.
+
+#### `terradart_azure/stream_analytics.dart`
+
+- `AzurermCosmosdbSqlContainer`, `name`:
+  `AzurermStreamAnalyticsOutputCosmosdb.containerName`.
+- `AzurermCosmosdbSqlDatabase`, `id`:
+  `AzurermStreamAnalyticsOutputCosmosdb.cosmosdbSqlDatabaseId`.
+- `AzurermEventhub`, `name`:
+  `AzurermStreamAnalyticsOutputEventhub.eventhubName`,
+  `AzurermStreamAnalyticsStreamInputEventhub.eventhubName`,
+  `AzurermStreamAnalyticsStreamInputEventhubV2.eventhubName`.
+- `AzurermEventhubConsumerGroup`, `name`:
+  `AzurermStreamAnalyticsStreamInputEventhub.eventhubConsumerGroupName`,
+  `AzurermStreamAnalyticsStreamInputEventhubV2.eventhubConsumerGroupName`.
+- `AzurermEventhubNamespace`, `name`:
+  `AzurermStreamAnalyticsOutputEventhub.servicebusNamespace`,
+  `AzurermStreamAnalyticsStreamInputEventhub.servicebusNamespace`,
+  `AzurermStreamAnalyticsStreamInputEventhubV2.servicebusNamespace`.
+- `AzurermIothub`, `name`:
+  `AzurermStreamAnalyticsStreamInputIothub.iothubNamespace`.
+- `AzurermMssqlDatabase`, `name`: `AzurermStreamAnalyticsOutputMssql.database`,
+  `AzurermStreamAnalyticsReferenceInputMssql.database`.
+- `AzurermServicebusNamespace`, `name`:
+  `AzurermStreamAnalyticsOutputServicebusQueue.servicebusNamespace`,
+  `AzurermStreamAnalyticsOutputServicebusTopic.servicebusNamespace`.
+- `AzurermServicebusQueue`, `name`:
+  `AzurermStreamAnalyticsOutputServicebusQueue.queueName`.
+- `AzurermServicebusTopic`, `name`:
+  `AzurermStreamAnalyticsOutputServicebusTopic.topicName`.
+- `AzurermStorageAccount`, `name`:
+  `StreamAnalyticsJobStorageAccount.accountName`.
+- `AzurermStorageContainer`, `name`:
+  `AzurermStreamAnalyticsOutputBlob.storageContainerName`,
+  `AzurermStreamAnalyticsReferenceInputBlob.storageContainerName`,
+  `AzurermStreamAnalyticsStreamInputBlob.storageContainerName`.
+- `AzurermStorageTable`, `name`: `AzurermStreamAnalyticsOutputTable.table`.
+- `AzurermStreamAnalyticsCluster`, `id`:
+  `AzurermStreamAnalyticsJob.streamAnalyticsClusterId`.
+- `AzurermStreamAnalyticsCluster`, `name`:
+  `AzurermStreamAnalyticsManagedPrivateEndpoint.streamAnalyticsClusterName`.
+- `AzurermStreamAnalyticsJob`, `id`:
+  `AzurermStreamAnalyticsFunctionJavascriptUda.streamAnalyticsJobId`,
+  `AzurermStreamAnalyticsJobSchedule.streamAnalyticsJobId`,
+  `AzurermStreamAnalyticsJobStorageAccount.streamAnalyticsJobId`,
+  `AzurermStreamAnalyticsOutputCosmosdb.streamAnalyticsJobId`,
+  `AzurermStreamAnalyticsOutputPowerbi.streamAnalyticsJobId`,
+  `AzurermStreamAnalyticsStreamInputEventhubV2.streamAnalyticsJobId`.
+- `AzurermStreamAnalyticsJob`, `name`:
+  `AzurermStreamAnalyticsFunctionJavascriptUdf.streamAnalyticsJobName`,
+  `AzurermStreamAnalyticsOutputBlob.streamAnalyticsJobName`,
+  `AzurermStreamAnalyticsOutputEventhub.streamAnalyticsJobName`,
+  `AzurermStreamAnalyticsOutputFunction.streamAnalyticsJobName`,
+  `AzurermStreamAnalyticsOutputMssql.streamAnalyticsJobName`,
+  `AzurermStreamAnalyticsOutputServicebusQueue.streamAnalyticsJobName`,
+  `AzurermStreamAnalyticsOutputServicebusTopic.streamAnalyticsJobName`,
+  `AzurermStreamAnalyticsOutputSynapse.streamAnalyticsJobName`,
+  `AzurermStreamAnalyticsOutputTable.streamAnalyticsJobName`,
+  `AzurermStreamAnalyticsReferenceInputBlob.streamAnalyticsJobName`,
+  `AzurermStreamAnalyticsReferenceInputMssql.streamAnalyticsJobName`,
+  `AzurermStreamAnalyticsStreamInputBlob.streamAnalyticsJobName`,
+  `AzurermStreamAnalyticsStreamInputEventhub.streamAnalyticsJobName`,
+  `AzurermStreamAnalyticsStreamInputIothub.streamAnalyticsJobName`.
+- `AzurermUserAssignedIdentity`, `id`:
+  `StreamAnalyticsJobIdentity.identityIds`.
+
+#### `terradart_azure/subnet.dart`
+
+- `AzurermNatGateway`, `id`: `AzurermSubnetNatGatewayAssociation.natGatewayId`.
+- `AzurermNetworkManagerIpamPool`, `id`: `SubnetIpAddressPool.id`.
+- `AzurermNetworkSecurityGroup`, `id`:
+  `AzurermSubnet.networkSecurityGroupIdWo`.
+- `AzurermRouteTable`, `id`: `AzurermSubnet.routeTableIdWo`,
+  `AzurermSubnetRouteTableAssociation.routeTableId`.
+- `AzurermSubnetServiceEndpointStoragePolicy`, `id`:
+  `AzurermSubnet.serviceEndpointPolicyIds`.
+- `AzurermVirtualNetwork`, `name`: `AzurermSubnet.virtualNetworkName`,
+  `DataAzurermSubnet.virtualNetworkName`.
+
+#### `terradart_azure/subscription.dart`
+
+- `AzurermStorageContainer`, `id`:
+  `SubscriptionCostManagementExportDataStorageLocation.containerId`.
+- `AzurermSubscriptionPolicyAssignment`, `id`:
+  `AzurermSubscriptionPolicyExemption.policyAssignmentId`,
+  `AzurermSubscriptionPolicyRemediation.policyAssignmentId`.
+- `AzurermUserAssignedIdentity`, `id`:
+  `SubscriptionPolicyAssignmentIdentity.identityIds`.
+
+#### `terradart_azure/synapse.dart`
+
+- `AzurermKeyVaultKey`, `versionless_id`:
+  `AzurermSynapseWorkspaceKey.customerManagedKeyVersionlessId`,
+  `SynapseWorkspaceCustomerManagedKey.keyVersionlessId`.
+- `AzurermPurviewAccount`, `id`: `AzurermSynapseWorkspace.purviewId`.
+- `AzurermStorageAccount`, `primary_blob_endpoint`:
+  `AzurermSynapseSqlPoolExtendedAuditingPolicy.storageEndpoint`,
+  `AzurermSynapseSqlPoolSecurityAlertPolicy.storageEndpoint`,
+  `AzurermSynapseWorkspaceExtendedAuditingPolicy.storageEndpoint`,
+  `AzurermSynapseWorkspaceSecurityAlertPolicy.storageEndpoint`.
+- `AzurermStorageDataLakeGen2Filesystem`, `id`:
+  `AzurermSynapseWorkspace.storageDataLakeGen2FilesystemId`.
+- `AzurermSynapseSparkPool`, `id`:
+  `SynapseRoleAssignmentSynapseSparkPoolId.synapseSparkPoolId`.
+- `AzurermSynapseSqlPool`, `id`:
+  `AzurermSynapseSqlPoolExtendedAuditingPolicy.sqlPoolId`,
+  `AzurermSynapseSqlPoolSecurityAlertPolicy.sqlPoolId`,
+  `AzurermSynapseSqlPoolWorkloadGroup.sqlPoolId`.
+- `AzurermSynapseSqlPoolSecurityAlertPolicy`, `id`:
+  `AzurermSynapseSqlPoolVulnerabilityAssessment.sqlPoolSecurityAlertPolicyId`.
+- `AzurermSynapseSqlPoolVulnerabilityAssessment`, `id`:
+  `AzurermSynapseSqlPoolVulnerabilityAssessmentBaseline.sqlPoolVulnerabilityAssessmentId`.
+- `AzurermSynapseSqlPoolWorkloadGroup`, `id`:
+  `AzurermSynapseSqlPoolWorkloadClassifier.workloadGroupId`.
+- `AzurermSynapseWorkspace`, `id`:
+  `AzurermSynapseFirewallRule.synapseWorkspaceId`,
+  `AzurermSynapseIntegrationRuntimeAzure.synapseWorkspaceId`,
+  `AzurermSynapseIntegrationRuntimeSelfHosted.synapseWorkspaceId`,
+  `AzurermSynapseLinkedService.synapseWorkspaceId`,
+  `AzurermSynapseManagedPrivateEndpoint.synapseWorkspaceId`,
+  `AzurermSynapseSparkPool.synapseWorkspaceId`,
+  `AzurermSynapseSqlPool.synapseWorkspaceId`,
+  `AzurermSynapseWorkspaceAadAdmin.synapseWorkspaceId`,
+  `AzurermSynapseWorkspaceExtendedAuditingPolicy.synapseWorkspaceId`,
+  `AzurermSynapseWorkspaceKey.synapseWorkspaceId`,
+  `AzurermSynapseWorkspaceSecurityAlertPolicy.synapseWorkspaceId`,
+  `AzurermSynapseWorkspaceSqlAadAdmin.synapseWorkspaceId`,
+  `SynapseRoleAssignmentSynapseWorkspaceId.synapseWorkspaceId`.
+- `AzurermSynapseWorkspaceSecurityAlertPolicy`, `id`:
+  `AzurermSynapseWorkspaceVulnerabilityAssessment.workspaceSecurityAlertPolicyId`.
+- `AzurermUserAssignedIdentity`, `id`:
+  `SynapseWorkspaceCustomerManagedKey.userAssignedIdentityId`,
+  `SynapseWorkspaceIdentity.identityIds`.
+
+#### `terradart_azure/system_center.dart`
+
+- `AzurermSystemCenterVirtualMachineManagerAvailabilitySet`, `id`:
+  `AzurermSystemCenterVirtualMachineManagerVirtualMachineInstance.systemCenterVirtualMachineManagerAvailabilitySetIds`.
+- `AzurermSystemCenterVirtualMachineManagerCloud`, `id`:
+  `SystemCenterVirtualMachineManagerVirtualMachineInstanceInfrastructure.systemCenterVirtualMachineManagerCloudId`.
+- `AzurermSystemCenterVirtualMachineManagerServer`, `id`:
+  `AzurermSystemCenterVirtualMachineManagerAvailabilitySet.systemCenterVirtualMachineManagerServerId`,
+  `DataAzurermSystemCenterVirtualMachineManagerInventoryItems.systemCenterVirtualMachineManagerServerId`,
+  `SystemCenterVirtualMachineManagerVirtualMachineInstanceInfrastructure.systemCenterVirtualMachineManagerVirtualMachineServerId`.
+- `AzurermSystemCenterVirtualMachineManagerVirtualMachineTemplate`, `id`:
+  `SystemCenterVirtualMachineManagerVirtualMachineInstanceInfrastructure.systemCenterVirtualMachineManagerTemplateId`.
+- `AzurermSystemCenterVirtualMachineManagerVirtualNetwork`, `id`:
+  `SystemCenterVirtualMachineManagerVirtualMachineInstanceNetworkInterface.virtualNetworkId`.
+
+#### `terradart_azure/traffic.dart`
+
+- `AzurermTrafficManagerProfile`, `id`:
+  `AzurermTrafficManagerAzureEndpoint.profileId`,
+  `AzurermTrafficManagerExternalEndpoint.profileId`,
+  `AzurermTrafficManagerNestedEndpoint.profileId`.
+
+#### `terradart_azure/video.dart`
+
+- `AzurermUserAssignedIdentity`, `id`:
+  `VideoIndexerAccountIdentity.identityIds`,
+  `VideoIndexerAccountStorage.userAssignedIdentityId`.
+
+#### `terradart_azure/virtual_desktop.dart`
+
+- `AzurermVirtualDesktopApplicationGroup`, `id`:
+  `AzurermVirtualDesktopApplication.applicationGroupId`,
+  `AzurermVirtualDesktopWorkspaceApplicationGroupAssociation.applicationGroupId`.
+- `AzurermVirtualDesktopHostPool`, `id`:
+  `AzurermVirtualDesktopApplicationGroup.hostPoolId`,
+  `AzurermVirtualDesktopHostPoolRegistrationInfo.hostpoolId`,
+  `AzurermVirtualDesktopScalingPlanHostPoolAssociation.hostPoolId`,
+  `VirtualDesktopScalingPlanHostPool.hostpoolId`.
+- `AzurermVirtualDesktopScalingPlan`, `id`:
+  `AzurermVirtualDesktopScalingPlanHostPoolAssociation.scalingPlanId`.
+- `AzurermVirtualDesktopWorkspace`, `id`:
+  `AzurermVirtualDesktopWorkspaceApplicationGroupAssociation.workspaceId`.
+
+#### `terradart_azure/virtual_wan.dart`
+
+- `AzurermPublicIp`, `id`: `AzurermVirtualHubIp.publicIpAddressId`.
+- `AzurermRouteMap`, `id`: `VirtualHubConnectionRouting.inboundRouteMapId`,
+  `VirtualHubConnectionRouting.outboundRouteMapId`.
+- `AzurermVirtualHub`, `id`: `AzurermVirtualHubBgpConnection.virtualHubId`,
+  `AzurermVirtualHubConnection.virtualHubId`,
+  `AzurermVirtualHubIp.virtualHubId`,
+  `AzurermVirtualHubRouteTable.virtualHubId`,
+  `AzurermVirtualHubRoutingIntent.virtualHubId`,
+  `AzurermVirtualHubSecurityPartnerProvider.virtualHubId`.
+- `AzurermVirtualHub`, `name`:
+  `DataAzurermVirtualHubConnection.virtualHubName`,
+  `DataAzurermVirtualHubRouteTable.virtualHubName`.
+- `AzurermVirtualHubConnection`, `id`:
+  `AzurermVirtualHubBgpConnection.virtualNetworkConnectionId`.
+- `AzurermVirtualNetwork`, `id`:
+  `AzurermVirtualHubConnection.remoteVirtualNetworkId`.
+- `AzurermVirtualWan`, `id`: `AzurermVirtualHub.virtualWanId`.
+
+#### `terradart_azure/vmware.dart`
+
+- `AzurermNetappVolume`, `id`:
+  `AzurermVmwareNetappVolumeAttachment.netappVolumeId`.
+- `AzurermVmwareCluster`, `id`:
+  `AzurermVmwareNetappVolumeAttachment.vmwareClusterId`.
+- `AzurermVmwarePrivateCloud`, `id`: `AzurermVmwareCluster.vmwareCloudId`,
+  `AzurermVmwareExpressRouteAuthorization.privateCloudId`.
+
+#### `terradart_azure/vpn.dart`
+
+- `AzurermRouteMap`, `id`: `VpnGatewayConnectionRouting.inboundRouteMapId`,
+  `VpnGatewayConnectionRouting.outboundRouteMapId`.
+- `AzurermVirtualHub`, `id`: `AzurermVpnGateway.virtualHubId`.
+- `AzurermVirtualWan`, `id`: `AzurermVpnSite.virtualWanId`.
+- `AzurermVpnGateway`, `id`: `AzurermVpnGatewayConnection.vpnGatewayId`,
+  `AzurermVpnGatewayNatRule.vpnGatewayId`.
+- `AzurermVpnGatewayNatRule`, `id`:
+  `VpnGatewayConnectionVpnLink.egressNatRuleIds`,
+  `VpnGatewayConnectionVpnLink.ingressNatRuleIds`.
+- `AzurermVpnServerConfiguration`, `id`:
+  `AzurermVpnServerConfigurationPolicyGroup.vpnServerConfigurationId`.
+- `AzurermVpnSite`, `id`: `AzurermVpnGatewayConnection.remoteVpnSiteId`.
+
+#### `terradart_azure/web.dart`
+
+- `AzurermRelayHybridConnection`, `id`:
+  `AzurermWebAppHybridConnection.relayId`.
+
+#### `terradart_azure/web_pubsub.dart`
+
+- `AzurermEventhub`, `name`: `WebPubsubHubEventListener.eventhubName`.
+- `AzurermEventhubNamespace`, `name`:
+  `WebPubsubHubEventListener.eventhubNamespaceName`.
+- `AzurermKeyVaultCertificate`, `id`:
+  `AzurermWebPubsubCustomCertificate.customCertificateId`.
+- `AzurermPrivateEndpoint`, `id`: `WebPubsubNetworkAclPrivateEndpoint.id`.
+- `AzurermUserAssignedIdentity`, `id`: `WebPubsubHubAuth.managedIdentityId`,
+  `WebPubsubIdentity.identityIds`, `WebPubsubSocketioIdentity.identityIds`.
+- `AzurermWebPubsub`, `id`: `AzurermWebPubsubCustomCertificate.webPubsubId`,
+  `AzurermWebPubsubCustomDomain.webPubsubId`,
+  `AzurermWebPubsubHub.webPubsubId`, `AzurermWebPubsubNetworkAcl.webPubsubId`,
+  `AzurermWebPubsubSharedPrivateLinkResource.webPubsubId`,
+  `DataAzurermWebPubsubPrivateLinkResource.webPubsubId`.
+- `AzurermWebPubsubCustomCertificate`, `id`:
+  `AzurermWebPubsubCustomDomain.webPubsubCustomCertificateId`.
+
+#### `terradart_azure/workloads.dart`
+
+- `AzurermResourceGroup`, `id`:
+  `WorkloadsSapThreeTierVirtualInstanceTransportCreateAndMount.resourceGroupId`.
+- `AzurermResourceGroup`, `name`:
+  `WorkloadsSapSingleNodeVirtualInstanceSingleServerConfiguration.appResourceGroupName`,
+  `WorkloadsSapThreeTierVirtualInstanceThreeTierConfiguration.appResourceGroupName`.
+- `AzurermUserAssignedIdentity`, `id`:
+  `WorkloadsSapSingleNodeVirtualInstanceIdentity.identityIds`,
+  `WorkloadsSapThreeTierVirtualInstanceIdentity.identityIds`.
+
 ## 0.38.x → 0.39.0
 
 ### Cloudflare provider 5.30.0

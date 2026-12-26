@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cognitive/azurerm_cognitive_account.dart'
+    show AzurermCognitiveAccount;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_bot_channel_direct_line_speech`.
@@ -16,7 +18,7 @@ final class AzurermBotChannelDirectLineSpeech extends Resource {
   AzurermBotChannelDirectLineSpeech(
     super.localName, {
     required TfArg<String> botName,
-    TfArg<String>? cognitiveAccountId,
+    RefTo<AzurermCognitiveAccount>? cognitiveAccountId,
     Sensitive<String>? cognitiveServiceAccessKey,
     TfArg<String>? cognitiveServiceLocation,
     TfArg<String>? customSpeechModelId,
@@ -31,7 +33,7 @@ final class AzurermBotChannelDirectLineSpeech extends Resource {
          terraformType: tfType,
          argMap: {
            'bot_name': botName,
-           'cognitive_account_id': ?cognitiveAccountId,
+           'cognitive_account_id': ?cognitiveAccountId?.encodeAs('id'),
            'cognitive_service_access_key': ?cognitiveServiceAccessKey,
            'cognitive_service_location': ?cognitiveServiceLocation,
            'custom_speech_model_id': ?customSpeechModelId,

@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../mongo/azurerm_mongo_cluster.dart' show AzurermMongoCluster;
+
 /// Sensitive field paths for `azurerm_mongo_cluster_user`.
 const Set<String> _azurermMongoClusterUserSensitive = <String>{};
 
@@ -80,7 +82,7 @@ final class AzurermMongoClusterUser extends Resource {
   AzurermMongoClusterUser(
     super.localName, {
     required MongoClusterUserIdentityProviderType identityProviderType,
-    required TfArg<String> mongoClusterId,
+    required RefTo<AzurermMongoCluster> mongoClusterId,
     required TfArg<String> objectId,
     required MongoClusterUserPrincipalType principalType,
     required List<MongoClusterUserRole> role,
@@ -92,7 +94,7 @@ final class AzurermMongoClusterUser extends Resource {
          terraformType: tfType,
          argMap: {
            'identity_provider_type': identityProviderType,
-           'mongo_cluster_id': mongoClusterId,
+           'mongo_cluster_id': mongoClusterId.encodeAs('id'),
            'object_id': objectId,
            'principal_type': principalType,
            'role': TfArg.literal([for (final e in role) e.encode()]),

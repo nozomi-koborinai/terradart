@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cosmosdb/azurerm_cosmosdb_mongo_database.dart'
+    show AzurermCosmosdbMongoDatabase;
+import '../cosmosdb/azurerm_cosmosdb_mongo_role_definition.dart'
+    show AzurermCosmosdbMongoRoleDefinition;
+
 /// Sensitive field paths for `azurerm_cosmosdb_mongo_user_definition`.
 const Set<String> _azurermCosmosdbMongoUserDefinitionSensitive = <String>{
   'password',
@@ -11,8 +16,8 @@ const Set<String> _azurermCosmosdbMongoUserDefinitionSensitive = <String>{
 final class AzurermCosmosdbMongoUserDefinition extends Resource {
   AzurermCosmosdbMongoUserDefinition(
     super.localName, {
-    required TfArg<String> cosmosMongoDatabaseId,
-    TfArg<List<String>>? inheritedRoleNames,
+    required RefTo<AzurermCosmosdbMongoDatabase> cosmosMongoDatabaseId,
+    TfArg<List<RefTo<AzurermCosmosdbMongoRoleDefinition>>>? inheritedRoleNames,
     required Sensitive<String> password,
     required TfArg<String> username,
     super.lifecycle,
@@ -22,8 +27,8 @@ final class AzurermCosmosdbMongoUserDefinition extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cosmos_mongo_database_id': cosmosMongoDatabaseId,
-           'inherited_role_names': ?inheritedRoleNames,
+           'cosmos_mongo_database_id': cosmosMongoDatabaseId.encodeAs('id'),
+           'inherited_role_names': ?inheritedRoleNames?.encodeAs('role_name'),
            'password': password,
            'username': username,
          },

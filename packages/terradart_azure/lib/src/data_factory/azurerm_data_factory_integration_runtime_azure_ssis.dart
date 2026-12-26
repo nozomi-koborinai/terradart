@@ -3,6 +3,14 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_factory/azurerm_data_factory.dart' show AzurermDataFactory;
+import '../data_factory/azurerm_data_factory_integration_runtime_self_hosted.dart'
+    show AzurermDataFactoryIntegrationRuntimeSelfHosted;
+import '../data_factory/azurerm_data_factory_linked_service_key_vault.dart'
+    show AzurermDataFactoryLinkedServiceKeyVault;
+import '../key_vault/azurerm_key_vault_secret.dart' show AzurermKeyVaultSecret;
+import '../network/azurerm_public_ip.dart' show AzurermPublicIp;
+import '../network/azurerm_virtual_network.dart' show AzurermVirtualNetwork;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_data_factory_integration_runtime_azure_ssis`.
@@ -664,19 +672,19 @@ final class DataFactoryIntegrationRuntimeAzureSsisKeyVaultPassword {
     this.secretVersion,
   });
 
-  final TfArg<String> linkedServiceName;
+  final RefTo<AzurermDataFactoryLinkedServiceKeyVault> linkedServiceName;
 
   final TfArg<Map<String, String>>? parameters;
 
-  final TfArg<String> secretName;
+  final RefTo<AzurermKeyVaultSecret> secretName;
 
   final TfArg<String>? secretVersion;
 
   @internal
   Map<String, Object?> encode() => {
-    'linked_service_name': linkedServiceName.toTfJson(),
+    'linked_service_name': linkedServiceName.encodeAs('name').toTfJson(),
     'parameters': ?parameters?.toTfJson(),
-    'secret_name': secretName.toTfJson(),
+    'secret_name': secretName.encodeAs('name').toTfJson(),
     'secret_version': ?secretVersion?.toTfJson(),
   };
 }
@@ -716,19 +724,19 @@ final class DataFactoryIntegrationRuntimeAzureSsisKeyVaultLicense {
     this.secretVersion,
   });
 
-  final TfArg<String> linkedServiceName;
+  final RefTo<AzurermDataFactoryLinkedServiceKeyVault> linkedServiceName;
 
   final TfArg<Map<String, String>>? parameters;
 
-  final TfArg<String> secretName;
+  final RefTo<AzurermKeyVaultSecret> secretName;
 
   final TfArg<String>? secretVersion;
 
   @internal
   Map<String, Object?> encode() => {
-    'linked_service_name': linkedServiceName.toTfJson(),
+    'linked_service_name': linkedServiceName.encodeAs('name').toTfJson(),
     'parameters': ?parameters?.toTfJson(),
-    'secret_name': secretName.toTfJson(),
+    'secret_name': secretName.encodeAs('name').toTfJson(),
     'secret_version': ?secretVersion?.toTfJson(),
   };
 }
@@ -805,7 +813,8 @@ final class DataFactoryIntegrationRuntimeAzureSsisProxy {
 
   final TfArg<String>? path;
 
-  final TfArg<String> selfHostedIntegrationRuntimeName;
+  final RefTo<AzurermDataFactoryIntegrationRuntimeSelfHosted>
+  selfHostedIntegrationRuntimeName;
 
   final TfArg<String> stagingStorageLinkedServiceName;
 
@@ -813,6 +822,7 @@ final class DataFactoryIntegrationRuntimeAzureSsisProxy {
   Map<String, Object?> encode() => {
     'path': ?path?.toTfJson(),
     'self_hosted_integration_runtime_name': selfHostedIntegrationRuntimeName
+        .encodeAs('name')
         .toTfJson(),
     'staging_storage_linked_service_name': stagingStorageLinkedServiceName
         .toTfJson(),
@@ -829,17 +839,17 @@ final class DataFactoryIntegrationRuntimeAzureSsisVnetIntegration {
     this.subnetName,
   });
 
-  final TfArg<List<String>>? publicIps;
+  final TfArg<List<RefTo<AzurermPublicIp>>>? publicIps;
 
   final DataFactoryIntegrationRuntimeAzureSsisNetwork network;
 
-  final TfArg<String>? subnetName;
+  final RefTo<AzurermSubnet>? subnetName;
 
   @internal
   Map<String, Object?> encode() => {
-    'public_ips': ?publicIps?.toTfJson(),
+    'public_ips': ?publicIps?.encodeAs('id').toTfJson(),
     ...network.encode(),
-    'subnet_name': ?subnetName?.toTfJson(),
+    'subnet_name': ?subnetName?.encodeAs('name').toTfJson(),
   };
 }
 
@@ -857,7 +867,7 @@ sealed class DataFactoryIntegrationRuntimeAzureSsisNetwork {
 
   /// Sets `vnet_id`.
   const factory DataFactoryIntegrationRuntimeAzureSsisNetwork.vnetId(
-    TfArg<String> vnetId,
+    RefTo<AzurermVirtualNetwork> vnetId,
   ) = DataFactoryIntegrationRuntimeAzureSsisNetworkVnetId;
 
   /// The Terraform argument this choice sets.
@@ -891,7 +901,7 @@ final class DataFactoryIntegrationRuntimeAzureSsisNetworkVnetId
     extends DataFactoryIntegrationRuntimeAzureSsisNetwork {
   const DataFactoryIntegrationRuntimeAzureSsisNetworkVnetId(this.vnetId);
 
-  final TfArg<String> vnetId;
+  final RefTo<AzurermVirtualNetwork> vnetId;
 
   @internal
   @override
@@ -899,7 +909,9 @@ final class DataFactoryIntegrationRuntimeAzureSsisNetworkVnetId
 
   @internal
   @override
-  Map<String, Object?> encode() => {'vnet_id': vnetId.toTfJson()};
+  Map<String, Object?> encode() => {
+    'vnet_id': vnetId.encodeAs('id').toTfJson(),
+  };
 }
 
 /// Factory wrapper for `azurerm_data_factory_integration_runtime_azure_ssis`.
@@ -909,7 +921,7 @@ final class AzurermDataFactoryIntegrationRuntimeAzureSsis extends Resource {
   AzurermDataFactoryIntegrationRuntimeAzureSsis(
     super.localName, {
     TfArg<String>? credentialName,
-    required TfArg<String> dataFactoryId,
+    required RefTo<AzurermDataFactory> dataFactoryId,
     TfArg<String>? description,
     DataFactoryIntegrationRuntimeAzureSsisEdition? edition,
     DataFactoryIntegrationRuntimeAzureSsisLicenseType? licenseType,
@@ -938,7 +950,7 @@ final class AzurermDataFactoryIntegrationRuntimeAzureSsis extends Resource {
          terraformType: tfType,
          argMap: {
            'credential_name': ?credentialName,
-           'data_factory_id': dataFactoryId,
+           'data_factory_id': dataFactoryId.encodeAs('id'),
            'description': ?description,
            'edition': ?edition,
            'license_type': ?licenseType,

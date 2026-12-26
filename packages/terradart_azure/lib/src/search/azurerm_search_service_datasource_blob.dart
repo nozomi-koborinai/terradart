@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../key_vault/azurerm_key_vault_key.dart' show AzurermKeyVaultKey;
+import '../search/azurerm_search_service.dart' show AzurermSearchService;
+import '../storage/azurerm_storage_container.dart' show AzurermStorageContainer;
+
 /// Sensitive field paths for `azurerm_search_service_datasource_blob`.
 const Set<String> _azurermSearchServiceDatasourceBlobSensitive = <String>{
   'encryption_key.client_secret',
@@ -22,13 +26,13 @@ final class SearchServiceDatasourceBlobEncryptionKey {
 
   final Sensitive<String>? clientSecret;
 
-  final TfArg<String> keyVaultKeyId;
+  final RefTo<AzurermKeyVaultKey> keyVaultKeyId;
 
   @internal
   Map<String, Object?> encode() => {
     'client_id': ?clientId?.toTfJson(),
     'client_secret': ?clientSecret?.toTfJson(),
-    'key_vault_key_id': keyVaultKeyId.toTfJson(),
+    'key_vault_key_id': keyVaultKeyId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -38,11 +42,11 @@ final class AzurermSearchServiceDatasourceBlob extends Resource {
     super.localName, {
     required TfArg<String> connectionStringWo,
     required TfArg<num> connectionStringWoVersion,
-    required TfArg<String> containerName,
+    required RefTo<AzurermStorageContainer> containerName,
     TfArg<String>? containerQuery,
     TfArg<String>? description,
     required TfArg<String> name,
-    required TfArg<String> searchServiceEndpoint,
+    required RefTo<AzurermSearchService> searchServiceEndpoint,
     TfArg<String>? softDeleteColumnName,
     TfArg<String>? softDeleteMarkerValue,
     SearchServiceDatasourceBlobEncryptionKey? encryptionKey,
@@ -55,11 +59,13 @@ final class AzurermSearchServiceDatasourceBlob extends Resource {
          argMap: {
            'connection_string_wo': connectionStringWo,
            'connection_string_wo_version': connectionStringWoVersion,
-           'container_name': containerName,
+           'container_name': containerName.encodeAs('name'),
            'container_query': ?containerQuery,
            'description': ?description,
            'name': name,
-           'search_service_endpoint': searchServiceEndpoint,
+           'search_service_endpoint': searchServiceEndpoint.encodeAs(
+             'endpoint',
+           ),
            'soft_delete_column_name': ?softDeleteColumnName,
            'soft_delete_marker_value': ?softDeleteMarkerValue,
            if (encryptionKey != null)

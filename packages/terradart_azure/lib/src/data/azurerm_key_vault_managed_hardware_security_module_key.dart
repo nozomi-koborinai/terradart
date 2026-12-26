@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../key_vault/azurerm_key_vault_managed_hardware_security_module.dart'
+    show AzurermKeyVaultManagedHardwareSecurityModule;
 import '../key_vault/azurerm_key_vault_managed_hardware_security_module_key.dart';
 
 /// Sensitive field paths for `azurerm_key_vault_managed_hardware_security_module_key`.
@@ -12,14 +14,14 @@ const Set<String> _azurermKeyVaultManagedHardwareSecurityModuleKeySensitive =
 final class DataAzurermKeyVaultManagedHardwareSecurityModuleKey extends Data {
   DataAzurermKeyVaultManagedHardwareSecurityModuleKey(
     super.localName, {
-    required TfArg<String> managedHsmId,
+    required RefTo<AzurermKeyVaultManagedHardwareSecurityModule> managedHsmId,
     required TfArg<String> name,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'managed_hsm_id': managedHsmId, 'name': name},
+         argMap: {'managed_hsm_id': managedHsmId.encodeAs('id'), 'name': name},
        );
 
   static const String tfType =

@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_management/azurerm_api_management.dart'
+    show AzurermApiManagement;
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+import '../key_vault/azurerm_key_vault_secret.dart' show AzurermKeyVaultSecret;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_api_management_named_value`.
@@ -90,14 +95,14 @@ final class ApiManagementNamedValueFromKeyVault {
     required this.secretId,
   });
 
-  final TfArg<String>? identityClientId;
+  final RefTo<AzurermUserAssignedIdentity>? identityClientId;
 
-  final TfArg<String> secretId;
+  final RefTo<AzurermKeyVaultSecret> secretId;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_client_id': ?identityClientId?.toTfJson(),
-    'secret_id': secretId.toTfJson(),
+    'identity_client_id': ?identityClientId?.encodeAs('client_id').toTfJson(),
+    'secret_id': secretId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -107,7 +112,7 @@ final class ApiManagementNamedValueFromKeyVault {
 final class AzurermApiManagementNamedValue extends Resource {
   AzurermApiManagementNamedValue(
     super.localName, {
-    required TfArg<String> apiManagementName,
+    required RefTo<AzurermApiManagement> apiManagementName,
     required TfArg<String> displayName,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
@@ -121,7 +126,7 @@ final class AzurermApiManagementNamedValue extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_management_name': apiManagementName,
+           'api_management_name': apiManagementName.encodeAs('name'),
            'display_name': displayName,
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),

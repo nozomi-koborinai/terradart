@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/azurerm_application_load_balancer.dart'
+    show AzurermApplicationLoadBalancer;
+
 /// Sensitive field paths for `azurerm_application_load_balancer_frontend`.
 const Set<String> _azurermApplicationLoadBalancerFrontendSensitive = <String>{};
 
@@ -9,7 +12,7 @@ const Set<String> _azurermApplicationLoadBalancerFrontendSensitive = <String>{};
 final class AzurermApplicationLoadBalancerFrontend extends Resource {
   AzurermApplicationLoadBalancerFrontend(
     super.localName, {
-    required TfArg<String> applicationLoadBalancerId,
+    required RefTo<AzurermApplicationLoadBalancer> applicationLoadBalancerId,
     required TfArg<String> name,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
@@ -19,7 +22,9 @@ final class AzurermApplicationLoadBalancerFrontend extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'application_load_balancer_id': applicationLoadBalancerId,
+           'application_load_balancer_id': applicationLoadBalancerId.encodeAs(
+             'id',
+           ),
            'name': name,
            'tags': ?tags,
          },

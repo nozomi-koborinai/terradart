@@ -3,10 +3,21 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/azurerm_capacity_reservation_group.dart'
+    show AzurermCapacityReservationGroup;
+import '../compute/azurerm_proximity_placement_group.dart'
+    show AzurermProximityPlacementGroup;
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
 import '../key_vault/azurerm_key_vault.dart' show AzurermKeyVault;
+import '../lb/azurerm_lb_backend_address_pool.dart'
+    show AzurermLbBackendAddressPool;
+import '../network/azurerm_application_security_group.dart'
+    show AzurermApplicationSecurityGroup;
 import '../network/azurerm_network_security_group.dart'
     show AzurermNetworkSecurityGroup;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_orchestrated_virtual_machine_scale_set`.
@@ -165,12 +176,12 @@ sealed class OrchestratedVirtualMachineScaleSetGroupId {
 
   /// Sets `capacity_reservation_group_id`.
   const factory OrchestratedVirtualMachineScaleSetGroupId.capacityReservationGroupId(
-    TfArg<String> capacityReservationGroupId,
+    RefTo<AzurermCapacityReservationGroup> capacityReservationGroupId,
   ) = OrchestratedVirtualMachineScaleSetCapacityReservationGroupId;
 
   /// Sets `proximity_placement_group_id`.
   const factory OrchestratedVirtualMachineScaleSetGroupId.proximityPlacementGroupId(
-    TfArg<String> proximityPlacementGroupId,
+    RefTo<AzurermProximityPlacementGroup> proximityPlacementGroupId,
   ) = OrchestratedVirtualMachineScaleSetProximityPlacementGroupId;
 
   /// The Terraform argument this choice sets.
@@ -193,7 +204,7 @@ final class OrchestratedVirtualMachineScaleSetCapacityReservationGroupId
     this.capacityReservationGroupId,
   );
 
-  final TfArg<String> capacityReservationGroupId;
+  final RefTo<AzurermCapacityReservationGroup> capacityReservationGroupId;
 
   @internal
   @override
@@ -202,13 +213,15 @@ final class OrchestratedVirtualMachineScaleSetCapacityReservationGroupId
   @internal
   @override
   Map<String, Object?> encode() => {
-    'capacity_reservation_group_id': capacityReservationGroupId.toTfJson(),
+    'capacity_reservation_group_id': capacityReservationGroupId
+        .encodeAs('id')
+        .toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'capacity_reservation_group_id': capacityReservationGroupId,
+    'capacity_reservation_group_id': capacityReservationGroupId.encodeAs('id'),
   };
 }
 
@@ -219,7 +232,7 @@ final class OrchestratedVirtualMachineScaleSetProximityPlacementGroupId
     this.proximityPlacementGroupId,
   );
 
-  final TfArg<String> proximityPlacementGroupId;
+  final RefTo<AzurermProximityPlacementGroup> proximityPlacementGroupId;
 
   @internal
   @override
@@ -228,13 +241,15 @@ final class OrchestratedVirtualMachineScaleSetProximityPlacementGroupId
   @internal
   @override
   Map<String, Object?> encode() => {
-    'proximity_placement_group_id': proximityPlacementGroupId.toTfJson(),
+    'proximity_placement_group_id': proximityPlacementGroupId
+        .encodeAs('id')
+        .toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'proximity_placement_group_id': proximityPlacementGroupId,
+    'proximity_placement_group_id': proximityPlacementGroupId.encodeAs('id'),
   };
 }
 
@@ -393,11 +408,13 @@ final class OrchestratedVirtualMachineScaleSetBootDiagnostics {
     this.storageAccountUri,
   });
 
-  final TfArg<String>? storageAccountUri;
+  final RefTo<AzurermStorageAccount>? storageAccountUri;
 
   @internal
   Map<String, Object?> encode() => {
-    'storage_account_uri': ?storageAccountUri?.toTfJson(),
+    'storage_account_uri': ?storageAccountUri
+        ?.encodeAs('primary_blob_endpoint')
+        .toTfJson(),
   };
 }
 
@@ -714,13 +731,13 @@ final class OrchestratedVirtualMachineScaleSetIdentity {
     required this.type,
   });
 
-  final TfArg<List<String>> identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>> identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': identityIds.toTfJson(),
+    'identity_ids': identityIds.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -855,9 +872,11 @@ final class OrchestratedVirtualMachineScaleSetIpConfiguration {
 
   final TfArg<List<String>>? applicationGatewayBackendAddressPoolIds;
 
-  final TfArg<List<String>>? applicationSecurityGroupIds;
+  final TfArg<List<RefTo<AzurermApplicationSecurityGroup>>>?
+  applicationSecurityGroupIds;
 
-  final TfArg<List<String>>? loadBalancerBackendAddressPoolIds;
+  final TfArg<List<RefTo<AzurermLbBackendAddressPool>>>?
+  loadBalancerBackendAddressPoolIds;
 
   final TfArg<String> name;
 
@@ -874,9 +893,12 @@ final class OrchestratedVirtualMachineScaleSetIpConfiguration {
   Map<String, Object?> encode() => {
     'application_gateway_backend_address_pool_ids':
         ?applicationGatewayBackendAddressPoolIds?.toTfJson(),
-    'application_security_group_ids': ?applicationSecurityGroupIds?.toTfJson(),
+    'application_security_group_ids': ?applicationSecurityGroupIds
+        ?.encodeAs('id')
+        .toTfJson(),
     'load_balancer_backend_address_pool_ids': ?loadBalancerBackendAddressPoolIds
-        ?.toTfJson(),
+        ?.encodeAs('id')
+        .toTfJson(),
     'name': name.toTfJson(),
     'primary': ?primary?.toTfJson(),
     'subnet_id': ?subnetId?.encodeAs('id').toTfJson(),

@@ -3,6 +3,13 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../recovery/azurerm_recovery_services_vault.dart'
+    show AzurermRecoveryServicesVault;
+import '../site_recovery/azurerm_site_recovery_fabric.dart'
+    show AzurermSiteRecoveryFabric;
+import '../site_recovery/azurerm_site_recovery_replicated_vm.dart'
+    show AzurermSiteRecoveryReplicatedVm;
+
 /// Sensitive field paths for `azurerm_site_recovery_replication_recovery_plan`.
 const Set<String> _azurermSiteRecoveryReplicationRecoveryPlanSensitive =
     <String>{};
@@ -45,7 +52,8 @@ final class SiteRecoveryReplicationRecoveryPlanBootRecoveryGroup {
     this.preAction,
   });
 
-  final TfArg<List<String>>? replicatedProtectedItems;
+  final TfArg<List<RefTo<AzurermSiteRecoveryReplicatedVm>>>?
+  replicatedProtectedItems;
 
   final List<SiteRecoveryReplicationRecoveryPlanPostAction>? postAction;
 
@@ -53,7 +61,9 @@ final class SiteRecoveryReplicationRecoveryPlanBootRecoveryGroup {
 
   @internal
   Map<String, Object?> encode() => {
-    'replicated_protected_items': ?replicatedProtectedItems?.toTfJson(),
+    'replicated_protected_items': ?replicatedProtectedItems
+        ?.encodeAs('id')
+        .toTfJson(),
     if (postAction != null)
       'post_action': [for (final e in postAction!) e.encode()],
     if (preAction != null)
@@ -200,9 +210,9 @@ final class AzurermSiteRecoveryReplicationRecoveryPlan extends Resource {
   AzurermSiteRecoveryReplicationRecoveryPlan(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> recoveryVaultId,
-    required TfArg<String> sourceRecoveryFabricId,
-    required TfArg<String> targetRecoveryFabricId,
+    required RefTo<AzurermRecoveryServicesVault> recoveryVaultId,
+    required RefTo<AzurermSiteRecoveryFabric> sourceRecoveryFabricId,
+    required RefTo<AzurermSiteRecoveryFabric> targetRecoveryFabricId,
     SiteRecoveryReplicationRecoveryPlanAzureToAzureSettings?
     azureToAzureSettings,
     required List<SiteRecoveryReplicationRecoveryPlanBootRecoveryGroup>
@@ -219,9 +229,9 @@ final class AzurermSiteRecoveryReplicationRecoveryPlan extends Resource {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'recovery_vault_id': recoveryVaultId,
-           'source_recovery_fabric_id': sourceRecoveryFabricId,
-           'target_recovery_fabric_id': targetRecoveryFabricId,
+           'recovery_vault_id': recoveryVaultId.encodeAs('id'),
+           'source_recovery_fabric_id': sourceRecoveryFabricId.encodeAs('id'),
+           'target_recovery_fabric_id': targetRecoveryFabricId.encodeAs('id'),
            if (azureToAzureSettings != null)
              'azure_to_azure_settings': TfArg.literal(
                azureToAzureSettings.encode(),

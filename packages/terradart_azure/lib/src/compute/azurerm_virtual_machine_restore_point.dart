@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/azurerm_virtual_machine_restore_point_collection.dart'
+    show AzurermVirtualMachineRestorePointCollection;
+
 /// Sensitive field paths for `azurerm_virtual_machine_restore_point`.
 const Set<String> _azurermVirtualMachineRestorePointSensitive = <String>{};
 
@@ -12,7 +15,8 @@ final class AzurermVirtualMachineRestorePoint extends Resource {
     TfArg<bool>? crashConsistencyModeEnabled,
     TfArg<List<String>>? excludedDisks,
     required TfArg<String> name,
-    required TfArg<String> virtualMachineRestorePointCollectionId,
+    required RefTo<AzurermVirtualMachineRestorePointCollection>
+    virtualMachineRestorePointCollectionId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -24,7 +28,7 @@ final class AzurermVirtualMachineRestorePoint extends Resource {
            'excluded_disks': ?excludedDisks,
            'name': name,
            'virtual_machine_restore_point_collection_id':
-               virtualMachineRestorePointCollectionId,
+               virtualMachineRestorePointCollectionId.encodeAs('id'),
          },
        );
 

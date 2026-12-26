@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../private_dns/azurerm_private_dns_zone.dart'
+    show AzurermPrivateDnsZone;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
@@ -70,12 +72,12 @@ final class PrivateEndpointPrivateDnsZoneGroup {
 
   final TfArg<String> name;
 
-  final TfArg<List<String>> privateDnsZoneIds;
+  final TfArg<List<RefTo<AzurermPrivateDnsZone>>> privateDnsZoneIds;
 
   @internal
   Map<String, Object?> encode() => {
     'name': name.toTfJson(),
-    'private_dns_zone_ids': privateDnsZoneIds.toTfJson(),
+    'private_dns_zone_ids': privateDnsZoneIds.encodeAs('id').toTfJson(),
   };
 }
 

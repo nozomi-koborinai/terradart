@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../role/azurerm_role_definition.dart' show AzurermRoleDefinition;
+
 /// Sensitive field paths for `azurerm_role_management_policy`.
 const Set<String> _azurermRoleManagementPolicySensitive = <String>{};
 
@@ -638,7 +640,7 @@ final class RoleManagementPolicyEligibleAssignments {
 final class AzurermRoleManagementPolicy extends Resource {
   AzurermRoleManagementPolicy(
     super.localName, {
-    required TfArg<String> roleDefinitionId,
+    required RefTo<AzurermRoleDefinition> roleDefinitionId,
     required TfArg<String> scope,
     RoleManagementPolicyActivationRules? activationRules,
     RoleManagementPolicyActiveAssignmentRules? activeAssignmentRules,
@@ -651,7 +653,7 @@ final class AzurermRoleManagementPolicy extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'role_definition_id': roleDefinitionId,
+           'role_definition_id': roleDefinitionId.encodeAs('id'),
            'scope': scope,
            if (activationRules != null)
              'activation_rules': TfArg.literal(activationRules.encode()),

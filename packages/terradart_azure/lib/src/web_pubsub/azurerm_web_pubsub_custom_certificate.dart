@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../key_vault/azurerm_key_vault_certificate.dart'
+    show AzurermKeyVaultCertificate;
+import '../web_pubsub/azurerm_web_pubsub.dart' show AzurermWebPubsub;
+
 /// Sensitive field paths for `azurerm_web_pubsub_custom_certificate`.
 const Set<String> _azurermWebPubsubCustomCertificateSensitive = <String>{};
 
@@ -9,9 +13,9 @@ const Set<String> _azurermWebPubsubCustomCertificateSensitive = <String>{};
 final class AzurermWebPubsubCustomCertificate extends Resource {
   AzurermWebPubsubCustomCertificate(
     super.localName, {
-    required TfArg<String> customCertificateId,
+    required RefTo<AzurermKeyVaultCertificate> customCertificateId,
     required TfArg<String> name,
-    required TfArg<String> webPubsubId,
+    required RefTo<AzurermWebPubsub> webPubsubId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -19,9 +23,9 @@ final class AzurermWebPubsubCustomCertificate extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'custom_certificate_id': customCertificateId,
+           'custom_certificate_id': customCertificateId.encodeAs('id'),
            'name': name,
-           'web_pubsub_id': webPubsubId,
+           'web_pubsub_id': webPubsubId.encodeAs('id'),
          },
        );
 

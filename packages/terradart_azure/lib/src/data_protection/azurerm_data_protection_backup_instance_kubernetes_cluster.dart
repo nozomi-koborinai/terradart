@@ -3,6 +3,14 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_protection/azurerm_data_protection_backup_policy_kubernetes_cluster.dart'
+    show AzurermDataProtectionBackupPolicyKubernetesCluster;
+import '../data_protection/azurerm_data_protection_backup_vault.dart'
+    show AzurermDataProtectionBackupVault;
+import '../kubernetes/azurerm_kubernetes_cluster.dart'
+    show AzurermKubernetesCluster;
+import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+
 /// Sensitive field paths for `azurerm_data_protection_backup_instance_kubernetes_cluster`.
 const Set<String>
 _azurermDataProtectionBackupInstanceKubernetesClusterSensitive = <String>{};
@@ -53,12 +61,13 @@ final class AzurermDataProtectionBackupInstanceKubernetesCluster
     extends Resource {
   AzurermDataProtectionBackupInstanceKubernetesCluster(
     super.localName, {
-    required TfArg<String> backupPolicyId,
-    required TfArg<String> kubernetesClusterId,
+    required RefTo<AzurermDataProtectionBackupPolicyKubernetesCluster>
+    backupPolicyId,
+    required RefTo<AzurermKubernetesCluster> kubernetesClusterId,
     required TfArg<String> location,
     required TfArg<String> name,
-    required TfArg<String> snapshotResourceGroupName,
-    required TfArg<String> vaultId,
+    required RefTo<AzurermResourceGroup> snapshotResourceGroupName,
+    required RefTo<AzurermDataProtectionBackupVault> vaultId,
     DataProtectionBackupInstanceKubernetesClusterBackupDatasourceParameters?
     backupDatasourceParameters,
     super.lifecycle,
@@ -68,12 +77,14 @@ final class AzurermDataProtectionBackupInstanceKubernetesCluster
   }) : super(
          terraformType: tfType,
          argMap: {
-           'backup_policy_id': backupPolicyId,
-           'kubernetes_cluster_id': kubernetesClusterId,
+           'backup_policy_id': backupPolicyId.encodeAs('id'),
+           'kubernetes_cluster_id': kubernetesClusterId.encodeAs('id'),
            'location': location,
            'name': name,
-           'snapshot_resource_group_name': snapshotResourceGroupName,
-           'vault_id': vaultId,
+           'snapshot_resource_group_name': snapshotResourceGroupName.encodeAs(
+             'name',
+           ),
+           'vault_id': vaultId.encodeAs('id'),
            if (backupDatasourceParameters != null)
              'backup_datasource_parameters': TfArg.literal(
                backupDatasourceParameters.encode(),

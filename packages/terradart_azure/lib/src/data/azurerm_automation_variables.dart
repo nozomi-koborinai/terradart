@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../automation/azurerm_automation_account.dart'
+    show AzurermAutomationAccount;
+
 /// Sensitive field paths for `azurerm_automation_variables`.
 const Set<String> _azurermAutomationVariablesSensitive = <String>{};
 
@@ -9,13 +12,13 @@ const Set<String> _azurermAutomationVariablesSensitive = <String>{};
 final class DataAzurermAutomationVariables extends Data {
   DataAzurermAutomationVariables(
     super.localName, {
-    required TfArg<String> automationAccountId,
+    required RefTo<AzurermAutomationAccount> automationAccountId,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'automation_account_id': automationAccountId},
+         argMap: {'automation_account_id': automationAccountId.encodeAs('id')},
        );
 
   static const String tfType = 'azurerm_automation_variables';

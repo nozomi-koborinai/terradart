@@ -2,7 +2,12 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_protection/azurerm_data_protection_backup_policy_data_lake_storage.dart'
+    show AzurermDataProtectionBackupPolicyDataLakeStorage;
+import '../data_protection/azurerm_data_protection_backup_vault.dart'
+    show AzurermDataProtectionBackupVault;
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../storage/azurerm_storage_container.dart' show AzurermStorageContainer;
 
 /// Sensitive field paths for `azurerm_data_protection_backup_instance_data_lake_storage`.
 const Set<String> _azurermDataProtectionBackupInstanceDataLakeStorageSensitive =
@@ -13,12 +18,14 @@ final class AzurermDataProtectionBackupInstanceDataLakeStorage
     extends Resource {
   AzurermDataProtectionBackupInstanceDataLakeStorage(
     super.localName, {
-    required TfArg<String> backupPolicyDataLakeStorageId,
-    required TfArg<String> dataProtectionBackupVaultId,
+    required RefTo<AzurermDataProtectionBackupPolicyDataLakeStorage>
+    backupPolicyDataLakeStorageId,
+    required RefTo<AzurermDataProtectionBackupVault>
+    dataProtectionBackupVaultId,
     required TfArg<String> location,
     required TfArg<String> name,
     required RefTo<AzurermStorageAccount> storageAccountId,
-    required TfArg<List<String>> storageContainerNames,
+    required TfArg<List<RefTo<AzurermStorageContainer>>> storageContainerNames,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -26,12 +33,14 @@ final class AzurermDataProtectionBackupInstanceDataLakeStorage
   }) : super(
          terraformType: tfType,
          argMap: {
-           'backup_policy_data_lake_storage_id': backupPolicyDataLakeStorageId,
-           'data_protection_backup_vault_id': dataProtectionBackupVaultId,
+           'backup_policy_data_lake_storage_id': backupPolicyDataLakeStorageId
+               .encodeAs('id'),
+           'data_protection_backup_vault_id': dataProtectionBackupVaultId
+               .encodeAs('id'),
            'location': location,
            'name': name,
            'storage_account_id': storageAccountId.encodeAs('id'),
-           'storage_container_names': storageContainerNames,
+           'storage_container_names': storageContainerNames.encodeAs('name'),
          },
        );
 

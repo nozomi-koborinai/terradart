@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../log_analytics/azurerm_log_analytics_workspace.dart'
+    show AzurermLogAnalyticsWorkspace;
+
 /// Sensitive field paths for `azurerm_sentinel_data_connector_threat_intelligence`.
 const Set<String> _azurermSentinelDataConnectorThreatIntelligenceSensitive =
     <String>{};
@@ -12,7 +15,7 @@ const Set<String> _azurermSentinelDataConnectorThreatIntelligenceSensitive =
 final class AzurermSentinelDataConnectorThreatIntelligence extends Resource {
   AzurermSentinelDataConnectorThreatIntelligence(
     super.localName, {
-    required TfArg<String> logAnalyticsWorkspaceId,
+    required RefTo<AzurermLogAnalyticsWorkspace> logAnalyticsWorkspaceId,
     TfArg<String>? lookbackDate,
     required TfArg<String> name,
     TfArg<String>? tenantId,
@@ -23,7 +26,7 @@ final class AzurermSentinelDataConnectorThreatIntelligence extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'log_analytics_workspace_id': logAnalyticsWorkspaceId,
+           'log_analytics_workspace_id': logAnalyticsWorkspaceId.encodeAs('id'),
            'lookback_date': ?lookbackDate,
            'name': name,
            'tenant_id': ?tenantId,

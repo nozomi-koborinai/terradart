@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../storage/azurerm_storage_encryption_scope.dart'
+    show AzurermStorageEncryptionScope;
 
 /// Sensitive field paths for `azurerm_storage_container`.
 const Set<String> _azurermStorageContainerSensitive = <String>{};
@@ -36,7 +38,7 @@ final class AzurermStorageContainer extends Resource {
   AzurermStorageContainer(
     super.localName, {
     StorageContainerAccessType? containerAccessType,
-    TfArg<String>? defaultEncryptionScope,
+    RefTo<AzurermStorageEncryptionScope>? defaultEncryptionScope,
     TfArg<bool>? encryptionScopeOverrideEnabled,
     TfArg<Map<String, String>>? metadata,
     required TfArg<String> name,
@@ -49,7 +51,9 @@ final class AzurermStorageContainer extends Resource {
          terraformType: tfType,
          argMap: {
            'container_access_type': ?containerAccessType,
-           'default_encryption_scope': ?defaultEncryptionScope,
+           'default_encryption_scope': ?defaultEncryptionScope?.encodeAs(
+             'name',
+           ),
            'encryption_scope_override_enabled': ?encryptionScopeOverrideEnabled,
            'metadata': ?metadata,
            'name': name,

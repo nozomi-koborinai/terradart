@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dev_center/azurerm_dev_center.dart' show AzurermDevCenter;
 import '../dev_center/azurerm_dev_center_dev_box_definition.dart';
 
 /// Sensitive field paths for `azurerm_dev_center_dev_box_definition`.
@@ -11,14 +12,14 @@ const Set<String> _azurermDevCenterDevBoxDefinitionSensitive = <String>{};
 final class DataAzurermDevCenterDevBoxDefinition extends Data {
   DataAzurermDevCenterDevBoxDefinition(
     super.localName, {
-    required TfArg<String> devCenterId,
+    required RefTo<AzurermDevCenter> devCenterId,
     required TfArg<String> name,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'dev_center_id': devCenterId, 'name': name},
+         argMap: {'dev_center_id': devCenterId.encodeAs('id'), 'name': name},
        );
 
   static const String tfType = 'azurerm_dev_center_dev_box_definition';

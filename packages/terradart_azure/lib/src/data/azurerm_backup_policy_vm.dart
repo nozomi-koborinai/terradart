@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../backup/azurerm_backup_policy_vm.dart';
+import '../recovery/azurerm_recovery_services_vault.dart'
+    show AzurermRecoveryServicesVault;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_backup_policy_vm`.
@@ -16,7 +18,7 @@ final class DataAzurermBackupPolicyVm extends Data {
   DataAzurermBackupPolicyVm(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> recoveryVaultName,
+    required RefTo<AzurermRecoveryServicesVault> recoveryVaultName,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     super.dependsOn,
     super.provider,
@@ -25,7 +27,7 @@ final class DataAzurermBackupPolicyVm extends Data {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'recovery_vault_name': recoveryVaultName,
+           'recovery_vault_name': recoveryVaultName.encodeAs('name'),
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },
        );

@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+import '../management/azurerm_management_group.dart'
+    show AzurermManagementGroup;
+
 /// Sensitive field paths for `azurerm_management_group_policy_assignment`.
 const Set<String> _azurermManagementGroupPolicyAssignmentSensitive = <String>{};
 
@@ -15,13 +20,13 @@ final class ManagementGroupPolicyAssignmentIdentity {
     required this.type,
   });
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -144,7 +149,7 @@ final class AzurermManagementGroupPolicyAssignment extends Resource {
     TfArg<String>? displayName,
     TfArg<bool>? enforce,
     TfArg<String>? location,
-    required TfArg<String> managementGroupId,
+    required RefTo<AzurermManagementGroup> managementGroupId,
     TfArg<String>? metadata,
     required TfArg<String> name,
     TfArg<List<String>>? notScopes,
@@ -166,7 +171,7 @@ final class AzurermManagementGroupPolicyAssignment extends Resource {
            'display_name': ?displayName,
            'enforce': ?enforce,
            'location': ?location,
-           'management_group_id': managementGroupId,
+           'management_group_id': managementGroupId.encodeAs('id'),
            'metadata': ?metadata,
            'name': name,
            'not_scopes': ?notScopes,

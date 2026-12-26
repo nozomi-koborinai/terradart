@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../static_web_app/azurerm_static_web_app.dart' show AzurermStaticWebApp;
+
 /// Sensitive field paths for `azurerm_static_web_app_function_app_registration`.
 const Set<String> _azurermStaticWebAppFunctionAppRegistrationSensitive =
     <String>{};
@@ -11,7 +13,7 @@ final class AzurermStaticWebAppFunctionAppRegistration extends Resource {
   AzurermStaticWebAppFunctionAppRegistration(
     super.localName, {
     required TfArg<String> functionAppId,
-    required TfArg<String> staticWebAppId,
+    required RefTo<AzurermStaticWebApp> staticWebAppId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -20,7 +22,7 @@ final class AzurermStaticWebAppFunctionAppRegistration extends Resource {
          terraformType: tfType,
          argMap: {
            'function_app_id': functionAppId,
-           'static_web_app_id': staticWebAppId,
+           'static_web_app_id': staticWebAppId.encodeAs('id'),
          },
        );
 

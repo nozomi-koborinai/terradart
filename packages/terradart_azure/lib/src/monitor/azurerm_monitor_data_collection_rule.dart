@@ -3,8 +3,16 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+import '../log_analytics/azurerm_log_analytics_workspace.dart'
+    show AzurermLogAnalyticsWorkspace;
+import '../monitor/azurerm_monitor_data_collection_endpoint.dart'
+    show AzurermMonitorDataCollectionEndpoint;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../storage/azurerm_storage_container.dart' show AzurermStorageContainer;
+import '../storage/azurerm_storage_table.dart' show AzurermStorageTable;
 
 /// Sensitive field paths for `azurerm_monitor_data_collection_rule`.
 const Set<String> _azurermMonitorDataCollectionRuleSensitive = <String>{};
@@ -849,12 +857,12 @@ final class MonitorDataCollectionRuleLogAnalytics {
 
   final TfArg<String> name;
 
-  final TfArg<String> workspaceResourceId;
+  final RefTo<AzurermLogAnalyticsWorkspace> workspaceResourceId;
 
   @internal
   Map<String, Object?> encode() => {
     'name': name.toTfJson(),
-    'workspace_resource_id': workspaceResourceId.toTfJson(),
+    'workspace_resource_id': workspaceResourceId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -888,7 +896,7 @@ final class MonitorDataCollectionRuleStorageBlob {
     required this.storageAccountId,
   });
 
-  final TfArg<String> containerName;
+  final RefTo<AzurermStorageContainer> containerName;
 
   final TfArg<String> name;
 
@@ -896,7 +904,7 @@ final class MonitorDataCollectionRuleStorageBlob {
 
   @internal
   Map<String, Object?> encode() => {
-    'container_name': containerName.toTfJson(),
+    'container_name': containerName.encodeAs('name').toTfJson(),
     'name': name.toTfJson(),
     'storage_account_id': storageAccountId.encodeAs('id').toTfJson(),
   };
@@ -912,7 +920,7 @@ final class MonitorDataCollectionRuleStorageBlobDirect {
     required this.storageAccountId,
   });
 
-  final TfArg<String> containerName;
+  final RefTo<AzurermStorageContainer> containerName;
 
   final TfArg<String> name;
 
@@ -920,7 +928,7 @@ final class MonitorDataCollectionRuleStorageBlobDirect {
 
   @internal
   Map<String, Object?> encode() => {
-    'container_name': containerName.toTfJson(),
+    'container_name': containerName.encodeAs('name').toTfJson(),
     'name': name.toTfJson(),
     'storage_account_id': storageAccountId.encodeAs('id').toTfJson(),
   };
@@ -940,13 +948,13 @@ final class MonitorDataCollectionRuleStorageTableDirect {
 
   final RefTo<AzurermStorageAccount> storageAccountId;
 
-  final TfArg<String> tableName;
+  final RefTo<AzurermStorageTable> tableName;
 
   @internal
   Map<String, Object?> encode() => {
     'name': name.toTfJson(),
     'storage_account_id': storageAccountId.encodeAs('id').toTfJson(),
-    'table_name': tableName.toTfJson(),
+    'table_name': tableName.encodeAs('name').toTfJson(),
   };
 }
 
@@ -959,13 +967,13 @@ final class MonitorDataCollectionRuleIdentity {
     required this.type,
   });
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -1048,7 +1056,7 @@ extension type const MonitorDataCollectionRuleType._(TfArg<String> _)
 final class AzurermMonitorDataCollectionRule extends Resource {
   AzurermMonitorDataCollectionRule(
     super.localName, {
-    TfArg<String>? dataCollectionEndpointId,
+    RefTo<AzurermMonitorDataCollectionEndpoint>? dataCollectionEndpointId,
     TfArg<String>? description,
     MonitorDataCollectionRuleKind? kind,
     required TfArg<String> location,
@@ -1067,7 +1075,9 @@ final class AzurermMonitorDataCollectionRule extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'data_collection_endpoint_id': ?dataCollectionEndpointId,
+           'data_collection_endpoint_id': ?dataCollectionEndpointId?.encodeAs(
+             'id',
+           ),
            'description': ?description,
            'kind': ?kind,
            'location': location,

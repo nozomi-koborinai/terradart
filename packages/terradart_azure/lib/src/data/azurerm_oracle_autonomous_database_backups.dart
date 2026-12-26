@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../oracle/azurerm_oracle_autonomous_database.dart'
+    show AzurermOracleAutonomousDatabase;
+
 /// Sensitive field paths for `azurerm_oracle_autonomous_database_backups`.
 const Set<String> _azurermOracleAutonomousDatabaseBackupsSensitive = <String>{};
 
@@ -9,13 +12,15 @@ const Set<String> _azurermOracleAutonomousDatabaseBackupsSensitive = <String>{};
 final class DataAzurermOracleAutonomousDatabaseBackups extends Data {
   DataAzurermOracleAutonomousDatabaseBackups(
     super.localName, {
-    required TfArg<String> autonomousDatabaseId,
+    required RefTo<AzurermOracleAutonomousDatabase> autonomousDatabaseId,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'autonomous_database_id': autonomousDatabaseId},
+         argMap: {
+           'autonomous_database_id': autonomousDatabaseId.encodeAs('id'),
+         },
        );
 
   static const String tfType = 'azurerm_oracle_autonomous_database_backups';

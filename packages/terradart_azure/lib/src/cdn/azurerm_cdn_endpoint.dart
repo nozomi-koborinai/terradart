@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cdn/azurerm_cdn_profile.dart' show AzurermCdnProfile;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_cdn_endpoint`.
@@ -805,7 +806,7 @@ final class AzurermCdnEndpoint extends Resource {
     TfArg<String>? originHostHeader,
     TfArg<String>? originPath,
     TfArg<String>? probePath,
-    required TfArg<String> profileName,
+    required RefTo<AzurermCdnProfile> profileName,
     TfArg<String>? querystringCachingBehaviour,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     TfArg<Map<String, String>>? tags,
@@ -830,7 +831,7 @@ final class AzurermCdnEndpoint extends Resource {
            'origin_host_header': ?originHostHeader,
            'origin_path': ?originPath,
            'probe_path': ?probePath,
-           'profile_name': profileName,
+           'profile_name': profileName.encodeAs('name'),
            'querystring_caching_behaviour': ?querystringCachingBehaviour,
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'tags': ?tags,

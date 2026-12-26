@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../virtual_desktop/azurerm_virtual_desktop_application_group.dart'
+    show AzurermVirtualDesktopApplicationGroup;
+import '../virtual_desktop/azurerm_virtual_desktop_workspace.dart'
+    show AzurermVirtualDesktopWorkspace;
+
 /// Sensitive field paths for `azurerm_virtual_desktop_workspace_application_group_association`.
 const Set<String>
 _azurermVirtualDesktopWorkspaceApplicationGroupAssociationSensitive =
@@ -14,8 +19,8 @@ final class AzurermVirtualDesktopWorkspaceApplicationGroupAssociation
     extends Resource {
   AzurermVirtualDesktopWorkspaceApplicationGroupAssociation(
     super.localName, {
-    required TfArg<String> applicationGroupId,
-    required TfArg<String> workspaceId,
+    required RefTo<AzurermVirtualDesktopApplicationGroup> applicationGroupId,
+    required RefTo<AzurermVirtualDesktopWorkspace> workspaceId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -23,8 +28,8 @@ final class AzurermVirtualDesktopWorkspaceApplicationGroupAssociation
   }) : super(
          terraformType: tfType,
          argMap: {
-           'application_group_id': applicationGroupId,
-           'workspace_id': workspaceId,
+           'application_group_id': applicationGroupId.encodeAs('id'),
+           'workspace_id': workspaceId.encodeAs('id'),
          },
        );
 

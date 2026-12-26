@@ -3,6 +3,15 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cdn/azurerm_cdn_frontdoor_custom_domain.dart'
+    show AzurermCdnFrontdoorCustomDomain;
+import '../cdn/azurerm_cdn_frontdoor_endpoint.dart'
+    show AzurermCdnFrontdoorEndpoint;
+import '../cdn/azurerm_cdn_frontdoor_origin.dart'
+    show AzurermCdnFrontdoorOrigin;
+import '../cdn/azurerm_cdn_frontdoor_origin_group.dart'
+    show AzurermCdnFrontdoorOriginGroup;
+
 /// Sensitive field paths for `azurerm_cdn_frontdoor_route`.
 const Set<String> _azurermCdnFrontdoorRouteSensitive = <String>{};
 
@@ -309,10 +318,11 @@ extension type const CdnFrontdoorRouteQueryStringCachingBehavior._(
 final class AzurermCdnFrontdoorRoute extends Resource {
   AzurermCdnFrontdoorRoute(
     super.localName, {
-    TfArg<List<String>>? cdnFrontdoorCustomDomainIds,
-    required TfArg<String> cdnFrontdoorEndpointId,
-    required TfArg<String> cdnFrontdoorOriginGroupId,
-    TfArg<List<String>>? cdnFrontdoorOriginIds,
+    TfArg<List<RefTo<AzurermCdnFrontdoorCustomDomain>>>?
+    cdnFrontdoorCustomDomainIds,
+    required RefTo<AzurermCdnFrontdoorEndpoint> cdnFrontdoorEndpointId,
+    required RefTo<AzurermCdnFrontdoorOriginGroup> cdnFrontdoorOriginGroupId,
+    TfArg<List<RefTo<AzurermCdnFrontdoorOrigin>>>? cdnFrontdoorOriginIds,
     TfArg<String>? cdnFrontdoorOriginPath,
     TfArg<List<String>>? cdnFrontdoorRuleSetIds,
     TfArg<bool>? enabled,
@@ -330,10 +340,13 @@ final class AzurermCdnFrontdoorRoute extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cdn_frontdoor_custom_domain_ids': ?cdnFrontdoorCustomDomainIds,
-           'cdn_frontdoor_endpoint_id': cdnFrontdoorEndpointId,
-           'cdn_frontdoor_origin_group_id': cdnFrontdoorOriginGroupId,
-           'cdn_frontdoor_origin_ids': ?cdnFrontdoorOriginIds,
+           'cdn_frontdoor_custom_domain_ids': ?cdnFrontdoorCustomDomainIds
+               ?.encodeAs('id'),
+           'cdn_frontdoor_endpoint_id': cdnFrontdoorEndpointId.encodeAs('id'),
+           'cdn_frontdoor_origin_group_id': cdnFrontdoorOriginGroupId.encodeAs(
+             'id',
+           ),
+           'cdn_frontdoor_origin_ids': ?cdnFrontdoorOriginIds?.encodeAs('id'),
            'cdn_frontdoor_origin_path': ?cdnFrontdoorOriginPath,
            'cdn_frontdoor_rule_set_ids': ?cdnFrontdoorRuleSetIds,
            'enabled': ?enabled,

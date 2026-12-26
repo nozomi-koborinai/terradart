@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_management/azurerm_api_management.dart'
+    show AzurermApiManagement;
+import '../api_management/azurerm_api_management_api.dart'
+    show AzurermApiManagementApi;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_api_management_api_schema`.
@@ -108,8 +112,8 @@ final class ApiManagementApiSchemaDocumentValue
 final class AzurermApiManagementApiSchema extends Resource {
   AzurermApiManagementApiSchema(
     super.localName, {
-    required TfArg<String> apiManagementName,
-    required TfArg<String> apiName,
+    required RefTo<AzurermApiManagement> apiManagementName,
+    required RefTo<AzurermApiManagementApi> apiName,
     required ApiManagementApiSchemaDocument document,
     required TfArg<String> contentType,
     required RefTo<AzurermResourceGroup> resourceGroupName,
@@ -121,8 +125,8 @@ final class AzurermApiManagementApiSchema extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_management_name': apiManagementName,
-           'api_name': apiName,
+           'api_management_name': apiManagementName.encodeAs('name'),
+           'api_name': apiName.encodeAs('name'),
            ...document.argMap,
            'content_type': contentType,
            'resource_group_name': resourceGroupName.encodeAs('name'),

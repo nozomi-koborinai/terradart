@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../log_analytics/azurerm_log_analytics_workspace.dart'
+    show AzurermLogAnalyticsWorkspace;
+
 /// Sensitive field paths for `azurerm_sentinel_data_connector_microsoft_cloud_app_security`.
 const Set<String>
 _azurermSentinelDataConnectorMicrosoftCloudAppSecuritySensitive = <String>{};
@@ -15,7 +18,7 @@ final class AzurermSentinelDataConnectorMicrosoftCloudAppSecurity
     super.localName, {
     TfArg<bool>? alertsEnabled,
     TfArg<bool>? discoveryLogsEnabled,
-    required TfArg<String> logAnalyticsWorkspaceId,
+    required RefTo<AzurermLogAnalyticsWorkspace> logAnalyticsWorkspaceId,
     required TfArg<String> name,
     TfArg<String>? tenantId,
     super.lifecycle,
@@ -27,7 +30,7 @@ final class AzurermSentinelDataConnectorMicrosoftCloudAppSecurity
          argMap: {
            'alerts_enabled': ?alertsEnabled,
            'discovery_logs_enabled': ?discoveryLogsEnabled,
-           'log_analytics_workspace_id': logAnalyticsWorkspaceId,
+           'log_analytics_workspace_id': logAnalyticsWorkspaceId.encodeAs('id'),
            'name': name,
            'tenant_id': ?tenantId,
          },

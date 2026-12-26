@@ -2,6 +2,12 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../automation/azurerm_automation_account.dart'
+    show AzurermAutomationAccount;
+import '../automation/azurerm_automation_hybrid_runbook_worker_group.dart'
+    show AzurermAutomationHybridRunbookWorkerGroup;
+import '../automation/azurerm_automation_runbook.dart'
+    show AzurermAutomationRunbook;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_automation_webhook`.
@@ -13,14 +19,14 @@ const Set<String> _azurermAutomationWebhookSensitive = <String>{'uri'};
 final class AzurermAutomationWebhook extends Resource {
   AzurermAutomationWebhook(
     super.localName, {
-    required TfArg<String> automationAccountName,
+    required RefTo<AzurermAutomationAccount> automationAccountName,
     TfArg<bool>? enabled,
     required TfArg<String> expiryTime,
     required TfArg<String> name,
     TfArg<Map<String, String>>? parameters,
     required RefTo<AzurermResourceGroup> resourceGroupName,
-    TfArg<String>? runOnWorkerGroup,
-    required TfArg<String> runbookName,
+    RefTo<AzurermAutomationHybridRunbookWorkerGroup>? runOnWorkerGroup,
+    required RefTo<AzurermAutomationRunbook> runbookName,
     Sensitive<String>? uri,
     super.lifecycle,
     super.dependsOn,
@@ -29,14 +35,14 @@ final class AzurermAutomationWebhook extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'automation_account_name': automationAccountName,
+           'automation_account_name': automationAccountName.encodeAs('name'),
            'enabled': ?enabled,
            'expiry_time': expiryTime,
            'name': name,
            'parameters': ?parameters,
            'resource_group_name': resourceGroupName.encodeAs('name'),
-           'run_on_worker_group': ?runOnWorkerGroup,
-           'runbook_name': runbookName,
+           'run_on_worker_group': ?runOnWorkerGroup?.encodeAs('name'),
+           'runbook_name': runbookName.encodeAs('name'),
            'uri': ?uri,
          },
        );

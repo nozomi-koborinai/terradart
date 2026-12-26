@@ -3,7 +3,15 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/azurerm_network_manager_ipam_pool.dart'
+    show AzurermNetworkManagerIpamPool;
+import '../network/azurerm_network_security_group.dart'
+    show AzurermNetworkSecurityGroup;
+import '../network/azurerm_virtual_network.dart' show AzurermVirtualNetwork;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../route/azurerm_route_table.dart' show AzurermRouteTable;
+import '../subnet/azurerm_subnet_service_endpoint_storage_policy.dart'
+    show AzurermSubnetServiceEndpointStoragePolicy;
 
 /// Sensitive field paths for `azurerm_subnet`.
 const Set<String> _azurermSubnetSensitive = <String>{};
@@ -546,13 +554,13 @@ final class SubnetIpAddressPool {
     required this.numberOfIpAddresses,
   });
 
-  final TfArg<String> id;
+  final RefTo<AzurermNetworkManagerIpamPool> id;
 
   final TfArg<String> numberOfIpAddresses;
 
   @internal
   Map<String, Object?> encode() => {
-    'id': id.toTfJson(),
+    'id': id.encodeAs('id').toTfJson(),
     'number_of_ip_addresses': numberOfIpAddresses.toTfJson(),
   };
 }
@@ -584,16 +592,17 @@ final class AzurermSubnet extends Resource {
     required SubnetAddressing addressing,
     TfArg<bool>? defaultOutboundAccessEnabled,
     required TfArg<String> name,
-    TfArg<String>? networkSecurityGroupIdWo,
+    RefTo<AzurermNetworkSecurityGroup>? networkSecurityGroupIdWo,
     TfArg<num>? networkSecurityGroupIdWoVersion,
     SubnetPrivateEndpointNetworkPolicies? privateEndpointNetworkPolicies,
     TfArg<bool>? privateLinkServiceNetworkPoliciesEnabled,
     required RefTo<AzurermResourceGroup> resourceGroupName,
-    TfArg<String>? routeTableIdWo,
+    RefTo<AzurermRouteTable>? routeTableIdWo,
     TfArg<num>? routeTableIdWoVersion,
-    TfArg<List<String>>? serviceEndpointPolicyIds,
+    TfArg<List<RefTo<AzurermSubnetServiceEndpointStoragePolicy>>>?
+    serviceEndpointPolicyIds,
     SubnetSharingScope? sharingScope,
-    required TfArg<String> virtualNetworkName,
+    required RefTo<AzurermVirtualNetwork> virtualNetworkName,
     List<SubnetDelegation>? delegation,
     List<SubnetServiceEndpoint>? serviceEndpoint,
     super.lifecycle,
@@ -606,18 +615,22 @@ final class AzurermSubnet extends Resource {
            ...addressing.argMap,
            'default_outbound_access_enabled': ?defaultOutboundAccessEnabled,
            'name': name,
-           'network_security_group_id_wo': ?networkSecurityGroupIdWo,
+           'network_security_group_id_wo': ?networkSecurityGroupIdWo?.encodeAs(
+             'id',
+           ),
            'network_security_group_id_wo_version':
                ?networkSecurityGroupIdWoVersion,
            'private_endpoint_network_policies': ?privateEndpointNetworkPolicies,
            'private_link_service_network_policies_enabled':
                ?privateLinkServiceNetworkPoliciesEnabled,
            'resource_group_name': resourceGroupName.encodeAs('name'),
-           'route_table_id_wo': ?routeTableIdWo,
+           'route_table_id_wo': ?routeTableIdWo?.encodeAs('id'),
            'route_table_id_wo_version': ?routeTableIdWoVersion,
-           'service_endpoint_policy_ids': ?serviceEndpointPolicyIds,
+           'service_endpoint_policy_ids': ?serviceEndpointPolicyIds?.encodeAs(
+             'id',
+           ),
            'sharing_scope': ?sharingScope,
-           'virtual_network_name': virtualNetworkName,
+           'virtual_network_name': virtualNetworkName.encodeAs('name'),
            if (delegation != null)
              'delegation': TfArg.literal([
                for (final e in delegation) e.encode(),

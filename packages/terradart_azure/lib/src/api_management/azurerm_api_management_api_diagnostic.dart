@@ -3,6 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_management/azurerm_api_management.dart'
+    show AzurermApiManagement;
+import '../api_management/azurerm_api_management_api.dart'
+    show AzurermApiManagementApi;
+import '../api_management/azurerm_api_management_logger.dart'
+    show AzurermApiManagementLogger;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_api_management_api_diagnostic`.
@@ -288,9 +294,9 @@ final class AzurermApiManagementApiDiagnostic extends Resource {
   AzurermApiManagementApiDiagnostic(
     super.localName, {
     TfArg<bool>? alwaysLogErrors,
-    required TfArg<String> apiManagementLoggerId,
-    required TfArg<String> apiManagementName,
-    required TfArg<String> apiName,
+    required RefTo<AzurermApiManagementLogger> apiManagementLoggerId,
+    required RefTo<AzurermApiManagement> apiManagementName,
+    required RefTo<AzurermApiManagementApi> apiName,
     ApiManagementApiDiagnosticHttpCorrelationProtocol? httpCorrelationProtocol,
     required ApiManagementApiDiagnosticIdentifier identifier,
     TfArg<bool>? logClientIp,
@@ -311,9 +317,9 @@ final class AzurermApiManagementApiDiagnostic extends Resource {
          terraformType: tfType,
          argMap: {
            'always_log_errors': ?alwaysLogErrors,
-           'api_management_logger_id': apiManagementLoggerId,
-           'api_management_name': apiManagementName,
-           'api_name': apiName,
+           'api_management_logger_id': apiManagementLoggerId.encodeAs('id'),
+           'api_management_name': apiManagementName.encodeAs('name'),
+           'api_name': apiName.encodeAs('name'),
            'http_correlation_protocol': ?httpCorrelationProtocol,
            'identifier': identifier,
            'log_client_ip': ?logClientIp,

@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../application_insights/azurerm_application_insights.dart'
+    show AzurermApplicationInsights;
+
 /// Sensitive field paths for `azurerm_application_insights_analytics_item`.
 const Set<String> _azurermApplicationInsightsAnalyticsItemSensitive =
     <String>{};
@@ -66,7 +69,7 @@ extension type const ApplicationInsightsAnalyticsItemType._(TfArg<String> _)
 final class AzurermApplicationInsightsAnalyticsItem extends Resource {
   AzurermApplicationInsightsAnalyticsItem(
     super.localName, {
-    required TfArg<String> applicationInsightsId,
+    required RefTo<AzurermApplicationInsights> applicationInsightsId,
     required TfArg<String> content,
     TfArg<String>? functionAlias,
     required TfArg<String> name,
@@ -79,7 +82,7 @@ final class AzurermApplicationInsightsAnalyticsItem extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'application_insights_id': applicationInsightsId,
+           'application_insights_id': applicationInsightsId.encodeAs('id'),
            'content': content,
            'function_alias': ?functionAlias,
            'name': name,

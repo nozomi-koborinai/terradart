@@ -3,7 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iothub/azurerm_iothub.dart' show AzurermIothub;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../stream_analytics/azurerm_stream_analytics_job.dart'
+    show AzurermStreamAnalyticsJob;
 
 /// Sensitive field paths for `azurerm_stream_analytics_stream_input_iothub`.
 const Set<String> _azurermStreamAnalyticsStreamInputIothubSensitive = <String>{
@@ -123,12 +126,12 @@ final class AzurermStreamAnalyticsStreamInputIothub extends Resource {
     super.localName, {
     required TfArg<String> endpoint,
     required TfArg<String> eventhubConsumerGroupName,
-    required TfArg<String> iothubNamespace,
+    required RefTo<AzurermIothub> iothubNamespace,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     required Sensitive<String> sharedAccessPolicyKey,
     required TfArg<String> sharedAccessPolicyName,
-    required TfArg<String> streamAnalyticsJobName,
+    required RefTo<AzurermStreamAnalyticsJob> streamAnalyticsJobName,
     required StreamAnalyticsStreamInputIothubSerialization serialization,
     super.lifecycle,
     super.dependsOn,
@@ -139,12 +142,12 @@ final class AzurermStreamAnalyticsStreamInputIothub extends Resource {
          argMap: {
            'endpoint': endpoint,
            'eventhub_consumer_group_name': eventhubConsumerGroupName,
-           'iothub_namespace': iothubNamespace,
+           'iothub_namespace': iothubNamespace.encodeAs('name'),
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'shared_access_policy_key': sharedAccessPolicyKey,
            'shared_access_policy_name': sharedAccessPolicyName,
-           'stream_analytics_job_name': streamAnalyticsJobName,
+           'stream_analytics_job_name': streamAnalyticsJobName.encodeAs('name'),
            'serialization': TfArg.literal(serialization.encode()),
          },
        );

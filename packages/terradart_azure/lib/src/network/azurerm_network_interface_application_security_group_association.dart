@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/azurerm_application_security_group.dart'
+    show AzurermApplicationSecurityGroup;
+import '../network/azurerm_network_interface.dart' show AzurermNetworkInterface;
+
 /// Sensitive field paths for `azurerm_network_interface_application_security_group_association`.
 const Set<String>
 _azurermNetworkInterfaceApplicationSecurityGroupAssociationSensitive =
@@ -15,8 +19,8 @@ final class AzurermNetworkInterfaceApplicationSecurityGroupAssociation
     extends Resource {
   AzurermNetworkInterfaceApplicationSecurityGroupAssociation(
     super.localName, {
-    required TfArg<String> applicationSecurityGroupId,
-    required TfArg<String> networkInterfaceId,
+    required RefTo<AzurermApplicationSecurityGroup> applicationSecurityGroupId,
+    required RefTo<AzurermNetworkInterface> networkInterfaceId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -24,8 +28,10 @@ final class AzurermNetworkInterfaceApplicationSecurityGroupAssociation
   }) : super(
          terraformType: tfType,
          argMap: {
-           'application_security_group_id': applicationSecurityGroupId,
-           'network_interface_id': networkInterfaceId,
+           'application_security_group_id': applicationSecurityGroupId.encodeAs(
+             'id',
+           ),
+           'network_interface_id': networkInterfaceId.encodeAs('id'),
          },
        );
 

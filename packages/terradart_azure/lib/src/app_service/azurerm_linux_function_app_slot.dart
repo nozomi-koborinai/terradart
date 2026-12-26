@@ -3,7 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../app_service/azurerm_service_plan.dart' show AzurermServicePlan;
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../storage/azurerm_storage_share.dart' show AzurermStorageShare;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_linux_function_app_slot`.
@@ -1657,13 +1661,13 @@ extension type const LinuxFunctionAppSlotConnectionStringType._(TfArg<String> _)
 final class LinuxFunctionAppSlotIdentity {
   const LinuxFunctionAppSlotIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -1728,7 +1732,8 @@ final class LinuxFunctionAppSlotSiteConfig {
 
   final TfArg<String>? autoSwapSlotName;
 
-  final TfArg<String>? containerRegistryManagedIdentityClientId;
+  final RefTo<AzurermUserAssignedIdentity>?
+  containerRegistryManagedIdentityClientId;
 
   final TfArg<bool>? containerRegistryUseManagedIdentity;
 
@@ -1800,7 +1805,9 @@ final class LinuxFunctionAppSlotSiteConfig {
     'application_insights_key': ?applicationInsightsKey?.toTfJson(),
     'auto_swap_slot_name': ?autoSwapSlotName?.toTfJson(),
     'container_registry_managed_identity_client_id':
-        ?containerRegistryManagedIdentityClientId?.toTfJson(),
+        ?containerRegistryManagedIdentityClientId
+            ?.encodeAs('client_id')
+            .toTfJson(),
     'container_registry_use_managed_identity':
         ?containerRegistryUseManagedIdentity?.toTfJson(),
     'default_documents': ?defaultDocuments?.toTfJson(),
@@ -2698,23 +2705,23 @@ final class LinuxFunctionAppSlotStorageAccount {
 
   final Sensitive<String> accessKey;
 
-  final TfArg<String> accountName;
+  final RefTo<AzurermStorageAccount> accountName;
 
   final TfArg<String>? mountPath;
 
   final TfArg<String> name;
 
-  final TfArg<String> shareName;
+  final RefTo<AzurermStorageShare> shareName;
 
   final LinuxFunctionAppSlotStorageAccountType type;
 
   @internal
   Map<String, Object?> encode() => {
     'access_key': accessKey.toTfJson(),
-    'account_name': accountName.toTfJson(),
+    'account_name': accountName.encodeAs('name').toTfJson(),
     'mount_path': ?mountPath?.toTfJson(),
     'name': name.toTfJson(),
-    'share_name': shareName.toTfJson(),
+    'share_name': shareName.encodeAs('name').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -2759,10 +2766,10 @@ final class AzurermLinuxFunctionAppSlot extends Resource {
     required TfArg<String> functionAppId,
     TfArg<String>? functionsExtensionVersion,
     TfArg<bool>? httpsOnly,
-    TfArg<String>? keyVaultReferenceIdentityId,
+    RefTo<AzurermUserAssignedIdentity>? keyVaultReferenceIdentityId,
     required TfArg<String> name,
     TfArg<bool>? publicNetworkAccessEnabled,
-    TfArg<String>? servicePlanId,
+    RefTo<AzurermServicePlan>? servicePlanId,
     LinuxFunctionAppSlotStorageAccess? storageAccess,
     required LinuxFunctionAppSlotStorage storage,
     TfArg<Map<String, String>>? tags,
@@ -2799,10 +2806,11 @@ final class AzurermLinuxFunctionAppSlot extends Resource {
            'function_app_id': functionAppId,
            'functions_extension_version': ?functionsExtensionVersion,
            'https_only': ?httpsOnly,
-           'key_vault_reference_identity_id': ?keyVaultReferenceIdentityId,
+           'key_vault_reference_identity_id': ?keyVaultReferenceIdentityId
+               ?.encodeAs('id'),
            'name': name,
            'public_network_access_enabled': ?publicNetworkAccessEnabled,
-           'service_plan_id': ?servicePlanId,
+           'service_plan_id': ?servicePlanId?.encodeAs('id'),
            ...?storageAccess?.argMap,
            ...storage.argMap,
            'tags': ?tags,

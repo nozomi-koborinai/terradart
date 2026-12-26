@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../log_analytics/azurerm_log_analytics_workspace.dart'
+    show AzurermLogAnalyticsWorkspace;
+import '../network/azurerm_network_watcher.dart' show AzurermNetworkWatcher;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
 
@@ -45,19 +48,19 @@ final class NetworkWatcherFlowLogTrafficAnalytics {
 
   final TfArg<num>? intervalInMinutes;
 
-  final TfArg<String> workspaceId;
+  final RefTo<AzurermLogAnalyticsWorkspace> workspaceId;
 
   final TfArg<String> workspaceRegion;
 
-  final TfArg<String> workspaceResourceId;
+  final RefTo<AzurermLogAnalyticsWorkspace> workspaceResourceId;
 
   @internal
   Map<String, Object?> encode() => {
     'enabled': enabled.toTfJson(),
     'interval_in_minutes': ?intervalInMinutes?.toTfJson(),
-    'workspace_id': workspaceId.toTfJson(),
+    'workspace_id': workspaceId.encodeAs('workspace_id').toTfJson(),
     'workspace_region': workspaceRegion.toTfJson(),
-    'workspace_resource_id': workspaceResourceId.toTfJson(),
+    'workspace_resource_id': workspaceResourceId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -70,7 +73,7 @@ final class AzurermNetworkWatcherFlowLog extends Resource {
     required TfArg<bool> enabled,
     TfArg<String>? location,
     required TfArg<String> name,
-    required TfArg<String> networkWatcherName,
+    required RefTo<AzurermNetworkWatcher> networkWatcherName,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     required RefTo<AzurermStorageAccount> storageAccountId,
     TfArg<Map<String, String>>? tags,
@@ -88,7 +91,7 @@ final class AzurermNetworkWatcherFlowLog extends Resource {
            'enabled': enabled,
            'location': ?location,
            'name': name,
-           'network_watcher_name': networkWatcherName,
+           'network_watcher_name': networkWatcherName.encodeAs('name'),
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'storage_account_id': storageAccountId.encodeAs('id'),
            'tags': ?tags,

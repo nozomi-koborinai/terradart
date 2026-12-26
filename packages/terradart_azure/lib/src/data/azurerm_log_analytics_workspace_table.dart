@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../log_analytics/azurerm_log_analytics_workspace.dart'
+    show AzurermLogAnalyticsWorkspace;
 import '../log_analytics/azurerm_log_analytics_workspace_table.dart';
 
 /// Sensitive field paths for `azurerm_log_analytics_workspace_table`.
@@ -12,13 +14,13 @@ final class DataAzurermLogAnalyticsWorkspaceTable extends Data {
   DataAzurermLogAnalyticsWorkspaceTable(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> workspaceId,
+    required RefTo<AzurermLogAnalyticsWorkspace> workspaceId,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'name': name, 'workspace_id': workspaceId},
+         argMap: {'name': name, 'workspace_id': workspaceId.encodeAs('id')},
        );
 
   static const String tfType = 'azurerm_log_analytics_workspace_table';

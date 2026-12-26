@@ -3,6 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../express/azurerm_express_route_circuit_peering.dart'
+    show AzurermExpressRouteCircuitPeering;
+import '../express/azurerm_express_route_gateway.dart'
+    show AzurermExpressRouteGateway;
+import '../route/azurerm_route_map.dart' show AzurermRouteMap;
+
 /// Sensitive field paths for `azurerm_express_route_connection`.
 const Set<String> _azurermExpressRouteConnectionSensitive = <String>{};
 
@@ -19,17 +25,17 @@ final class ExpressRouteConnectionRouting {
 
   final TfArg<String>? associatedRouteTableId;
 
-  final TfArg<String>? inboundRouteMapId;
+  final RefTo<AzurermRouteMap>? inboundRouteMapId;
 
-  final TfArg<String>? outboundRouteMapId;
+  final RefTo<AzurermRouteMap>? outboundRouteMapId;
 
   final ExpressRouteConnectionPropagatedRouteTable? propagatedRouteTable;
 
   @internal
   Map<String, Object?> encode() => {
     'associated_route_table_id': ?associatedRouteTableId?.toTfJson(),
-    'inbound_route_map_id': ?inboundRouteMapId?.toTfJson(),
-    'outbound_route_map_id': ?outboundRouteMapId?.toTfJson(),
+    'inbound_route_map_id': ?inboundRouteMapId?.encodeAs('id').toTfJson(),
+    'outbound_route_map_id': ?outboundRouteMapId?.encodeAs('id').toTfJson(),
     'propagated_route_table': ?propagatedRouteTable?.encode(),
   };
 }
@@ -61,9 +67,10 @@ final class AzurermExpressRouteConnection extends Resource {
   AzurermExpressRouteConnection(
     super.localName, {
     TfArg<String>? authorizationKey,
-    required TfArg<String> expressRouteCircuitPeeringId,
+    required RefTo<AzurermExpressRouteCircuitPeering>
+    expressRouteCircuitPeeringId,
     TfArg<bool>? expressRouteGatewayBypassEnabled,
-    required TfArg<String> expressRouteGatewayId,
+    required RefTo<AzurermExpressRouteGateway> expressRouteGatewayId,
     TfArg<bool>? internetSecurityEnabled,
     required TfArg<String> name,
     TfArg<num>? routingWeight,
@@ -76,10 +83,11 @@ final class AzurermExpressRouteConnection extends Resource {
          terraformType: tfType,
          argMap: {
            'authorization_key': ?authorizationKey,
-           'express_route_circuit_peering_id': expressRouteCircuitPeeringId,
+           'express_route_circuit_peering_id': expressRouteCircuitPeeringId
+               .encodeAs('id'),
            'express_route_gateway_bypass_enabled':
                ?expressRouteGatewayBypassEnabled,
-           'express_route_gateway_id': expressRouteGatewayId,
+           'express_route_gateway_id': expressRouteGatewayId.encodeAs('id'),
            'internet_security_enabled': ?internetSecurityEnabled,
            'name': name,
            'routing_weight': ?routingWeight,

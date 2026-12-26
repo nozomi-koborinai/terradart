@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../log_analytics/azurerm_log_analytics_workspace.dart'
+    show AzurermLogAnalyticsWorkspace;
+
 /// Sensitive field paths for `azurerm_log_analytics_saved_search`.
 const Set<String> _azurermLogAnalyticsSavedSearchSensitive = <String>{};
 
@@ -15,7 +18,7 @@ final class AzurermLogAnalyticsSavedSearch extends Resource {
     required TfArg<String> displayName,
     TfArg<String>? functionAlias,
     TfArg<List<String>>? functionParameters,
-    required TfArg<String> logAnalyticsWorkspaceId,
+    required RefTo<AzurermLogAnalyticsWorkspace> logAnalyticsWorkspaceId,
     required TfArg<String> name,
     required TfArg<String> query,
     TfArg<Map<String, String>>? tags,
@@ -30,7 +33,7 @@ final class AzurermLogAnalyticsSavedSearch extends Resource {
            'display_name': displayName,
            'function_alias': ?functionAlias,
            'function_parameters': ?functionParameters,
-           'log_analytics_workspace_id': logAnalyticsWorkspaceId,
+           'log_analytics_workspace_id': logAnalyticsWorkspaceId.encodeAs('id'),
            'name': name,
            'query': query,
            'tags': ?tags,

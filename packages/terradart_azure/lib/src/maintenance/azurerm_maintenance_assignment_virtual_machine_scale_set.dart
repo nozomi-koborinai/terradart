@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../maintenance/azurerm_maintenance_configuration.dart'
+    show AzurermMaintenanceConfiguration;
+
 /// Sensitive field paths for `azurerm_maintenance_assignment_virtual_machine_scale_set`.
 const Set<String> _azurermMaintenanceAssignmentVirtualMachineScaleSetSensitive =
     <String>{};
@@ -12,7 +15,7 @@ final class AzurermMaintenanceAssignmentVirtualMachineScaleSet
   AzurermMaintenanceAssignmentVirtualMachineScaleSet(
     super.localName, {
     required TfArg<String> location,
-    required TfArg<String> maintenanceConfigurationId,
+    required RefTo<AzurermMaintenanceConfiguration> maintenanceConfigurationId,
     required TfArg<String> virtualMachineScaleSetId,
     super.lifecycle,
     super.dependsOn,
@@ -22,7 +25,9 @@ final class AzurermMaintenanceAssignmentVirtualMachineScaleSet
          terraformType: tfType,
          argMap: {
            'location': location,
-           'maintenance_configuration_id': maintenanceConfigurationId,
+           'maintenance_configuration_id': maintenanceConfigurationId.encodeAs(
+             'id',
+           ),
            'virtual_machine_scale_set_id': virtualMachineScaleSetId,
          },
        );

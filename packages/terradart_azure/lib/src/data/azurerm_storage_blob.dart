@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../storage/azurerm_storage_blob.dart';
+import '../storage/azurerm_storage_container.dart' show AzurermStorageContainer;
 
 /// Sensitive field paths for `azurerm_storage_blob`.
 const Set<String> _azurermStorageBlobSensitive = <String>{};
@@ -15,7 +16,7 @@ final class DataAzurermStorageBlob extends Data {
     super.localName, {
     TfArg<Map<String, String>>? metadata,
     required TfArg<String> name,
-    required TfArg<String> storageContainerId,
+    required RefTo<AzurermStorageContainer> storageContainerId,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -24,7 +25,7 @@ final class DataAzurermStorageBlob extends Data {
          argMap: {
            'metadata': ?metadata,
            'name': name,
-           'storage_container_id': storageContainerId,
+           'storage_container_id': storageContainerId.encodeAs('id'),
          },
        );
 

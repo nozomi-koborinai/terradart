@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/azurerm_shared_image.dart';
+import '../compute/azurerm_shared_image_gallery.dart'
+    show AzurermSharedImageGallery;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_shared_image`.
@@ -15,7 +17,7 @@ const Set<String> _azurermSharedImageSensitive = <String>{};
 final class DataAzurermSharedImage extends Data {
   DataAzurermSharedImage(
     super.localName, {
-    required TfArg<String> galleryName,
+    required RefTo<AzurermSharedImageGallery> galleryName,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     super.dependsOn,
@@ -24,7 +26,7 @@ final class DataAzurermSharedImage extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'gallery_name': galleryName,
+           'gallery_name': galleryName.encodeAs('name'),
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },

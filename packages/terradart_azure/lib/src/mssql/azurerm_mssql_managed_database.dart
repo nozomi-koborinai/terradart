@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../mssql/azurerm_mssql_managed_instance.dart'
+    show AzurermMssqlManagedInstance;
+
 /// Sensitive field paths for `azurerm_mssql_managed_database`.
 const Set<String> _azurermMssqlManagedDatabaseSensitive = <String>{};
 
@@ -124,12 +127,12 @@ final class MssqlManagedDatabasePointInTimeRestore {
 
   final TfArg<String> restorePointInTime;
 
-  final TfArg<String> sourceDatabaseId;
+  final RefTo<AzurermMssqlManagedDatabase> sourceDatabaseId;
 
   @internal
   Map<String, Object?> encode() => {
     'restore_point_in_time': restorePointInTime.toTfJson(),
-    'source_database_id': sourceDatabaseId.toTfJson(),
+    'source_database_id': sourceDatabaseId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -137,7 +140,7 @@ final class MssqlManagedDatabasePointInTimeRestore {
 final class AzurermMssqlManagedDatabase extends Resource {
   AzurermMssqlManagedDatabase(
     super.localName, {
-    required TfArg<String> managedInstanceId,
+    required RefTo<AzurermMssqlManagedInstance> managedInstanceId,
     required TfArg<String> name,
     MssqlManagedDatabaseRecovery? recovery,
     TfArg<num>? shortTermRetentionDays,
@@ -150,7 +153,7 @@ final class AzurermMssqlManagedDatabase extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'managed_instance_id': managedInstanceId,
+           'managed_instance_id': managedInstanceId.encodeAs('id'),
            'name': name,
            ...?recovery?.argMap,
            'short_term_retention_days': ?shortTermRetentionDays,

@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/azurerm_network_manager_routing_rule_collection.dart'
+    show AzurermNetworkManagerRoutingRuleCollection;
+
 /// Sensitive field paths for `azurerm_network_manager_routing_rule`.
 const Set<String> _azurermNetworkManagerRoutingRuleSensitive = <String>{};
 
@@ -107,7 +110,7 @@ final class AzurermNetworkManagerRoutingRule extends Resource {
     super.localName, {
     TfArg<String>? description,
     required TfArg<String> name,
-    required TfArg<String> ruleCollectionId,
+    required RefTo<AzurermNetworkManagerRoutingRuleCollection> ruleCollectionId,
     required NetworkManagerRoutingRuleDestination destination,
     required NetworkManagerRoutingRuleNextHop nextHop,
     super.lifecycle,
@@ -119,7 +122,7 @@ final class AzurermNetworkManagerRoutingRule extends Resource {
          argMap: {
            'description': ?description,
            'name': name,
-           'rule_collection_id': ruleCollectionId,
+           'rule_collection_id': ruleCollectionId.encodeAs('id'),
            'destination': TfArg.literal(destination.encode()),
            'next_hop': TfArg.literal(nextHop.encode()),
          },

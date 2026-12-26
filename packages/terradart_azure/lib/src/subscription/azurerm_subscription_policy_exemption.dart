@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../subscription/azurerm_subscription_policy_assignment.dart'
+    show AzurermSubscriptionPolicyAssignment;
+
 /// Sensitive field paths for `azurerm_subscription_policy_exemption`.
 const Set<String> _azurermSubscriptionPolicyExemptionSensitive = <String>{};
 
@@ -17,7 +20,7 @@ final class AzurermSubscriptionPolicyExemption extends Resource {
     TfArg<String>? expiresOn,
     TfArg<String>? metadata,
     required TfArg<String> name,
-    required TfArg<String> policyAssignmentId,
+    required RefTo<AzurermSubscriptionPolicyAssignment> policyAssignmentId,
     TfArg<List<String>>? policyDefinitionReferenceIds,
     required TfArg<String> subscriptionId,
     super.lifecycle,
@@ -33,7 +36,7 @@ final class AzurermSubscriptionPolicyExemption extends Resource {
            'expires_on': ?expiresOn,
            'metadata': ?metadata,
            'name': name,
-           'policy_assignment_id': policyAssignmentId,
+           'policy_assignment_id': policyAssignmentId.encodeAs('id'),
            'policy_definition_reference_ids': ?policyDefinitionReferenceIds,
            'subscription_id': subscriptionId,
          },

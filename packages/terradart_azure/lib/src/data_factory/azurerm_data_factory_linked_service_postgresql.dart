@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_factory/azurerm_data_factory.dart' show AzurermDataFactory;
+
 /// Sensitive field paths for `azurerm_data_factory_linked_service_postgresql`.
 const Set<String> _azurermDataFactoryLinkedServicePostgresqlSensitive =
     <String>{};
@@ -16,7 +18,7 @@ final class AzurermDataFactoryLinkedServicePostgresql extends Resource {
     TfArg<Map<String, String>>? additionalProperties,
     TfArg<List<String>>? annotations,
     required TfArg<String> connectionString,
-    required TfArg<String> dataFactoryId,
+    required RefTo<AzurermDataFactory> dataFactoryId,
     TfArg<String>? description,
     TfArg<String>? integrationRuntimeName,
     required TfArg<String> name,
@@ -31,7 +33,7 @@ final class AzurermDataFactoryLinkedServicePostgresql extends Resource {
            'additional_properties': ?additionalProperties,
            'annotations': ?annotations,
            'connection_string': connectionString,
-           'data_factory_id': dataFactoryId,
+           'data_factory_id': dataFactoryId.encodeAs('id'),
            'description': ?description,
            'integration_runtime_name': ?integrationRuntimeName,
            'name': name,

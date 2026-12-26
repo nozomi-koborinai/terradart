@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../route/azurerm_route_table.dart' show AzurermRouteTable;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_subnet_route_table_association`.
@@ -14,7 +15,7 @@ const Set<String> _azurermSubnetRouteTableAssociationSensitive = <String>{};
 final class AzurermSubnetRouteTableAssociation extends Resource {
   AzurermSubnetRouteTableAssociation(
     super.localName, {
-    required TfArg<String> routeTableId,
+    required RefTo<AzurermRouteTable> routeTableId,
     required RefTo<AzurermSubnet> subnetId,
     super.lifecycle,
     super.dependsOn,
@@ -23,7 +24,7 @@ final class AzurermSubnetRouteTableAssociation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'route_table_id': routeTableId,
+           'route_table_id': routeTableId.encodeAs('id'),
            'subnet_id': subnetId.encodeAs('id'),
          },
        );

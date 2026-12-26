@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../app_configuration/azurerm_app_configuration.dart'
+    show AzurermAppConfiguration;
+
 /// Sensitive field paths for `azurerm_app_configuration_keys`.
 const Set<String> _azurermAppConfigurationKeysSensitive = <String>{};
 
@@ -9,7 +12,7 @@ const Set<String> _azurermAppConfigurationKeysSensitive = <String>{};
 final class DataAzurermAppConfigurationKeys extends Data {
   DataAzurermAppConfigurationKeys(
     super.localName, {
-    required TfArg<String> configurationStoreId,
+    required RefTo<AzurermAppConfiguration> configurationStoreId,
     TfArg<String>? key,
     TfArg<String>? label,
     super.dependsOn,
@@ -18,7 +21,7 @@ final class DataAzurermAppConfigurationKeys extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'configuration_store_id': configurationStoreId,
+           'configuration_store_id': configurationStoreId.encodeAs('id'),
            'key': ?key,
            'label': ?label,
          },

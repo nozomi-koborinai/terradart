@@ -3,6 +3,17 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/azurerm_capacity_reservation_group.dart'
+    show AzurermCapacityReservationGroup;
+import '../compute/azurerm_dedicated_host_group.dart'
+    show AzurermDedicatedHostGroup;
+import '../compute/azurerm_proximity_placement_group.dart'
+    show AzurermProximityPlacementGroup;
+import '../kubernetes/azurerm_kubernetes_cluster.dart'
+    show AzurermKubernetesCluster;
+import '../network/azurerm_application_security_group.dart'
+    show AzurermApplicationSecurityGroup;
+import '../network/azurerm_public_ip_prefix.dart' show AzurermPublicIpPrefix;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_kubernetes_cluster_node_pool`.
@@ -624,7 +635,8 @@ final class KubernetesClusterNodePoolNodeNetworkProfile {
     this.allowedHostPorts,
   });
 
-  final TfArg<List<String>>? applicationSecurityGroupIds;
+  final TfArg<List<RefTo<AzurermApplicationSecurityGroup>>>?
+  applicationSecurityGroupIds;
 
   final TfArg<Map<String, String>>? nodePublicIpTags;
 
@@ -632,7 +644,9 @@ final class KubernetesClusterNodePoolNodeNetworkProfile {
 
   @internal
   Map<String, Object?> encode() => {
-    'application_security_group_ids': ?applicationSecurityGroupIds?.toTfJson(),
+    'application_security_group_ids': ?applicationSecurityGroupIds
+        ?.encodeAs('id')
+        .toTfJson(),
     'node_public_ip_tags': ?nodePublicIpTags?.toTfJson(),
     if (allowedHostPorts != null)
       'allowed_host_ports': [for (final e in allowedHostPorts!) e.encode()],
@@ -835,15 +849,15 @@ final class AzurermKubernetesClusterNodePool extends Resource {
   AzurermKubernetesClusterNodePool(
     super.localName, {
     TfArg<bool>? autoScalingEnabled,
-    TfArg<String>? capacityReservationGroupId,
+    RefTo<AzurermCapacityReservationGroup>? capacityReservationGroupId,
     KubernetesClusterNodePoolEvictionPolicy? evictionPolicy,
     TfArg<bool>? fipsEnabled,
     KubernetesClusterNodePoolGpuDriver? gpuDriver,
     KubernetesClusterNodePoolGpuInstance? gpuInstance,
     TfArg<bool>? hostEncryptionEnabled,
-    TfArg<String>? hostGroupId,
+    RefTo<AzurermDedicatedHostGroup>? hostGroupId,
     KubernetesClusterNodePoolKubeletDiskType? kubeletDiskType,
-    required TfArg<String> kubernetesClusterId,
+    required RefTo<AzurermKubernetesCluster> kubernetesClusterId,
     TfArg<num>? maxCount,
     TfArg<num>? maxPods,
     TfArg<num>? minCount,
@@ -852,7 +866,7 @@ final class AzurermKubernetesClusterNodePool extends Resource {
     TfArg<num>? nodeCount,
     TfArg<Map<String, String>>? nodeLabels,
     TfArg<bool>? nodePublicIpEnabled,
-    TfArg<String>? nodePublicIpPrefixId,
+    RefTo<AzurermPublicIpPrefix>? nodePublicIpPrefixId,
     TfArg<List<String>>? nodeTaints,
     TfArg<String>? orchestratorVersion,
     TfArg<num>? osDiskSizeGb,
@@ -861,7 +875,7 @@ final class AzurermKubernetesClusterNodePool extends Resource {
     KubernetesClusterNodePoolOsType? osType,
     RefTo<AzurermSubnet>? podSubnetId,
     KubernetesClusterNodePoolPriority? priority,
-    TfArg<String>? proximityPlacementGroupId,
+    RefTo<AzurermProximityPlacementGroup>? proximityPlacementGroupId,
     KubernetesClusterNodePoolScaleDownMode? scaleDownMode,
     TfArg<String>? snapshotId,
     TfArg<num>? spotMaxPrice,
@@ -886,15 +900,16 @@ final class AzurermKubernetesClusterNodePool extends Resource {
          terraformType: tfType,
          argMap: {
            'auto_scaling_enabled': ?autoScalingEnabled,
-           'capacity_reservation_group_id': ?capacityReservationGroupId,
+           'capacity_reservation_group_id': ?capacityReservationGroupId
+               ?.encodeAs('id'),
            'eviction_policy': ?evictionPolicy,
            'fips_enabled': ?fipsEnabled,
            'gpu_driver': ?gpuDriver,
            'gpu_instance': ?gpuInstance,
            'host_encryption_enabled': ?hostEncryptionEnabled,
-           'host_group_id': ?hostGroupId,
+           'host_group_id': ?hostGroupId?.encodeAs('id'),
            'kubelet_disk_type': ?kubeletDiskType,
-           'kubernetes_cluster_id': kubernetesClusterId,
+           'kubernetes_cluster_id': kubernetesClusterId.encodeAs('id'),
            'max_count': ?maxCount,
            'max_pods': ?maxPods,
            'min_count': ?minCount,
@@ -903,7 +918,7 @@ final class AzurermKubernetesClusterNodePool extends Resource {
            'node_count': ?nodeCount,
            'node_labels': ?nodeLabels,
            'node_public_ip_enabled': ?nodePublicIpEnabled,
-           'node_public_ip_prefix_id': ?nodePublicIpPrefixId,
+           'node_public_ip_prefix_id': ?nodePublicIpPrefixId?.encodeAs('id'),
            'node_taints': ?nodeTaints,
            'orchestrator_version': ?orchestratorVersion,
            'os_disk_size_gb': ?osDiskSizeGb,
@@ -912,7 +927,9 @@ final class AzurermKubernetesClusterNodePool extends Resource {
            'os_type': ?osType,
            'pod_subnet_id': ?podSubnetId?.encodeAs('id'),
            'priority': ?priority,
-           'proximity_placement_group_id': ?proximityPlacementGroupId,
+           'proximity_placement_group_id': ?proximityPlacementGroupId?.encodeAs(
+             'id',
+           ),
            'scale_down_mode': ?scaleDownMode,
            'snapshot_id': ?snapshotId,
            'spot_max_price': ?spotMaxPrice,

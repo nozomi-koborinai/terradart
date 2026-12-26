@@ -2,6 +2,12 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_management/azurerm_api_management.dart'
+    show AzurermApiManagement;
+import '../api_management/azurerm_api_management_api.dart'
+    show AzurermApiManagementApi;
+import '../api_management/azurerm_api_management_product.dart'
+    show AzurermApiManagementProduct;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_api_management_product_api`.
@@ -13,9 +19,9 @@ const Set<String> _azurermApiManagementProductApiSensitive = <String>{};
 final class AzurermApiManagementProductApi extends Resource {
   AzurermApiManagementProductApi(
     super.localName, {
-    required TfArg<String> apiManagementName,
-    required TfArg<String> apiName,
-    required TfArg<String> productId,
+    required RefTo<AzurermApiManagement> apiManagementName,
+    required RefTo<AzurermApiManagementApi> apiName,
+    required RefTo<AzurermApiManagementProduct> productId,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     super.lifecycle,
     super.dependsOn,
@@ -24,9 +30,9 @@ final class AzurermApiManagementProductApi extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_management_name': apiManagementName,
-           'api_name': apiName,
-           'product_id': productId,
+           'api_management_name': apiManagementName.encodeAs('name'),
+           'api_name': apiName.encodeAs('name'),
+           'product_id': productId.encodeAs('product_id'),
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },
        );

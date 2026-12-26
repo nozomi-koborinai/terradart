@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_factory/azurerm_data_factory.dart' show AzurermDataFactory;
+import '../data_factory/azurerm_data_factory_linked_service_key_vault.dart'
+    show AzurermDataFactoryLinkedServiceKeyVault;
+
 /// Sensitive field paths for `azurerm_data_factory_linked_service_sftp`.
 const Set<String> _azurermDataFactoryLinkedServiceSftpSensitive = <String>{
   'password',
@@ -331,13 +335,13 @@ final class DataFactoryLinkedServiceSftpKeyVaultPassword {
     required this.secretName,
   });
 
-  final TfArg<String> linkedServiceName;
+  final RefTo<AzurermDataFactoryLinkedServiceKeyVault> linkedServiceName;
 
   final TfArg<String> secretName;
 
   @internal
   Map<String, Object?> encode() => {
-    'linked_service_name': linkedServiceName.toTfJson(),
+    'linked_service_name': linkedServiceName.encodeAs('name').toTfJson(),
     'secret_name': secretName.toTfJson(),
   };
 }
@@ -351,13 +355,13 @@ final class DataFactoryLinkedServiceSftpKeyVaultPrivateKeyContentBase64 {
     required this.secretName,
   });
 
-  final TfArg<String> linkedServiceName;
+  final RefTo<AzurermDataFactoryLinkedServiceKeyVault> linkedServiceName;
 
   final TfArg<String> secretName;
 
   @internal
   Map<String, Object?> encode() => {
-    'linked_service_name': linkedServiceName.toTfJson(),
+    'linked_service_name': linkedServiceName.encodeAs('name').toTfJson(),
     'secret_name': secretName.toTfJson(),
   };
 }
@@ -371,13 +375,13 @@ final class DataFactoryLinkedServiceSftpKeyVaultPrivateKeyPassphrase {
     required this.secretName,
   });
 
-  final TfArg<String> linkedServiceName;
+  final RefTo<AzurermDataFactoryLinkedServiceKeyVault> linkedServiceName;
 
   final TfArg<String> secretName;
 
   @internal
   Map<String, Object?> encode() => {
-    'linked_service_name': linkedServiceName.toTfJson(),
+    'linked_service_name': linkedServiceName.encodeAs('name').toTfJson(),
     'secret_name': secretName.toTfJson(),
   };
 }
@@ -392,7 +396,7 @@ final class AzurermDataFactoryLinkedServiceSftp extends Resource {
     TfArg<Map<String, String>>? additionalProperties,
     TfArg<List<String>>? annotations,
     required DataFactoryLinkedServiceSftpAuthenticationType authenticationType,
-    required TfArg<String> dataFactoryId,
+    required RefTo<AzurermDataFactory> dataFactoryId,
     TfArg<String>? description,
     required TfArg<String> host,
     TfArg<String>? hostKeyFingerprint,
@@ -415,7 +419,7 @@ final class AzurermDataFactoryLinkedServiceSftp extends Resource {
            'additional_properties': ?additionalProperties,
            'annotations': ?annotations,
            'authentication_type': authenticationType,
-           'data_factory_id': dataFactoryId,
+           'data_factory_id': dataFactoryId.encodeAs('id'),
            'description': ?description,
            'host': host,
            'host_key_fingerprint': ?hostKeyFingerprint,

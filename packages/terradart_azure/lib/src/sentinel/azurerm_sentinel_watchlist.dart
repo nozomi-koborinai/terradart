@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../log_analytics/azurerm_log_analytics_workspace.dart'
+    show AzurermLogAnalyticsWorkspace;
+
 /// Sensitive field paths for `azurerm_sentinel_watchlist`.
 const Set<String> _azurermSentinelWatchlistSensitive = <String>{};
 
@@ -14,7 +17,7 @@ final class AzurermSentinelWatchlist extends Resource {
     required TfArg<String> displayName,
     required TfArg<String> itemSearchKey,
     TfArg<List<String>>? labels,
-    required TfArg<String> logAnalyticsWorkspaceId,
+    required RefTo<AzurermLogAnalyticsWorkspace> logAnalyticsWorkspaceId,
     required TfArg<String> name,
     super.lifecycle,
     super.dependsOn,
@@ -28,7 +31,7 @@ final class AzurermSentinelWatchlist extends Resource {
            'display_name': displayName,
            'item_search_key': itemSearchKey,
            'labels': ?labels,
-           'log_analytics_workspace_id': logAnalyticsWorkspaceId,
+           'log_analytics_workspace_id': logAnalyticsWorkspaceId.encodeAs('id'),
            'name': name,
          },
        );

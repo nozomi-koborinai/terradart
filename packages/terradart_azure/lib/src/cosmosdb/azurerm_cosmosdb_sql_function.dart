@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cosmosdb/azurerm_cosmosdb_sql_container.dart'
+    show AzurermCosmosdbSqlContainer;
+
 /// Sensitive field paths for `azurerm_cosmosdb_sql_function`.
 const Set<String> _azurermCosmosdbSqlFunctionSensitive = <String>{};
 
@@ -12,7 +15,7 @@ final class AzurermCosmosdbSqlFunction extends Resource {
   AzurermCosmosdbSqlFunction(
     super.localName, {
     required TfArg<String> body,
-    required TfArg<String> containerId,
+    required RefTo<AzurermCosmosdbSqlContainer> containerId,
     required TfArg<String> name,
     super.lifecycle,
     super.dependsOn,
@@ -20,7 +23,11 @@ final class AzurermCosmosdbSqlFunction extends Resource {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'body': body, 'container_id': containerId, 'name': name},
+         argMap: {
+           'body': body,
+           'container_id': containerId.encodeAs('id'),
+           'name': name,
+         },
        );
 
   static const String tfType = 'azurerm_cosmosdb_sql_function';

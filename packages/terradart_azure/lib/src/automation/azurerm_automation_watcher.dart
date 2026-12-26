@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../automation/azurerm_automation_account.dart'
+    show AzurermAutomationAccount;
+import '../automation/azurerm_automation_runbook.dart'
+    show AzurermAutomationRunbook;
+
 /// Sensitive field paths for `azurerm_automation_watcher`.
 const Set<String> _azurermAutomationWatcherSensitive = <String>{};
 
@@ -9,13 +14,13 @@ const Set<String> _azurermAutomationWatcherSensitive = <String>{};
 final class AzurermAutomationWatcher extends Resource {
   AzurermAutomationWatcher(
     super.localName, {
-    required TfArg<String> automationAccountId,
+    required RefTo<AzurermAutomationAccount> automationAccountId,
     TfArg<String>? description,
     TfArg<String>? etag,
     required TfArg<num> executionFrequencyInSeconds,
     required TfArg<String> location,
     required TfArg<String> name,
-    required TfArg<String> scriptName,
+    required RefTo<AzurermAutomationRunbook> scriptName,
     TfArg<Map<String, String>>? scriptParameters,
     required TfArg<String> scriptRunOn,
     TfArg<Map<String, String>>? tags,
@@ -26,13 +31,13 @@ final class AzurermAutomationWatcher extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'automation_account_id': automationAccountId,
+           'automation_account_id': automationAccountId.encodeAs('id'),
            'description': ?description,
            'etag': ?etag,
            'execution_frequency_in_seconds': executionFrequencyInSeconds,
            'location': location,
            'name': name,
-           'script_name': scriptName,
+           'script_name': scriptName.encodeAs('name'),
            'script_parameters': ?scriptParameters,
            'script_run_on': scriptRunOn,
            'tags': ?tags,

@@ -3,7 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../storage/azurerm_storage_container.dart' show AzurermStorageContainer;
 
 /// Sensitive field paths for `azurerm_application_insights_workbook`.
 const Set<String> _azurermApplicationInsightsWorkbookSensitive = <String>{};
@@ -17,13 +20,13 @@ final class ApplicationInsightsWorkbookIdentity {
     required this.type,
   });
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -40,7 +43,7 @@ final class AzurermApplicationInsightsWorkbook extends Resource {
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     TfArg<String>? sourceId,
-    TfArg<String>? storageContainerId,
+    RefTo<AzurermStorageContainer>? storageContainerId,
     TfArg<Map<String, String>>? tags,
     ApplicationInsightsWorkbookIdentity? identity,
     super.lifecycle,
@@ -58,7 +61,7 @@ final class AzurermApplicationInsightsWorkbook extends Resource {
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'source_id': ?sourceId,
-           'storage_container_id': ?storageContainerId,
+           'storage_container_id': ?storageContainerId?.encodeAs('id'),
            'tags': ?tags,
            if (identity != null) 'identity': TfArg.literal(identity.encode()),
          },

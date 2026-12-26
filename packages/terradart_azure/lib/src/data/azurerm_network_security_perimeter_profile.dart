@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/azurerm_network_security_perimeter.dart'
+    show AzurermNetworkSecurityPerimeter;
 import '../network/azurerm_network_security_perimeter_profile.dart';
 
 /// Sensitive field paths for `azurerm_network_security_perimeter_profile`.
@@ -12,7 +14,7 @@ final class DataAzurermNetworkSecurityPerimeterProfile extends Data {
   DataAzurermNetworkSecurityPerimeterProfile(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> networkSecurityPerimeterId,
+    required RefTo<AzurermNetworkSecurityPerimeter> networkSecurityPerimeterId,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -20,7 +22,9 @@ final class DataAzurermNetworkSecurityPerimeterProfile extends Data {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'network_security_perimeter_id': networkSecurityPerimeterId,
+           'network_security_perimeter_id': networkSecurityPerimeterId.encodeAs(
+             'id',
+           ),
          },
        );
 

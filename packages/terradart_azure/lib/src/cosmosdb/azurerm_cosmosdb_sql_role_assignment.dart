@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cosmosdb/azurerm_cosmosdb_account.dart' show AzurermCosmosdbAccount;
+import '../cosmosdb/azurerm_cosmosdb_sql_role_definition.dart'
+    show AzurermCosmosdbSqlRoleDefinition;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_cosmosdb_sql_role_assignment`.
@@ -13,11 +16,11 @@ const Set<String> _azurermCosmosdbSqlRoleAssignmentSensitive = <String>{};
 final class AzurermCosmosdbSqlRoleAssignment extends Resource {
   AzurermCosmosdbSqlRoleAssignment(
     super.localName, {
-    required TfArg<String> accountName,
+    required RefTo<AzurermCosmosdbAccount> accountName,
     TfArg<String>? name,
     required TfArg<String> principalId,
     required RefTo<AzurermResourceGroup> resourceGroupName,
-    required TfArg<String> roleDefinitionId,
+    required RefTo<AzurermCosmosdbSqlRoleDefinition> roleDefinitionId,
     required TfArg<String> scope,
     super.lifecycle,
     super.dependsOn,
@@ -26,11 +29,11 @@ final class AzurermCosmosdbSqlRoleAssignment extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'account_name': accountName,
+           'account_name': accountName.encodeAs('name'),
            'name': ?name,
            'principal_id': principalId,
            'resource_group_name': resourceGroupName.encodeAs('name'),
-           'role_definition_id': roleDefinitionId,
+           'role_definition_id': roleDefinitionId.encodeAs('id'),
            'scope': scope,
          },
        );

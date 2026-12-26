@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_protection/azurerm_data_protection_backup_vault.dart'
+    show AzurermDataProtectionBackupVault;
+
 /// Sensitive field paths for `azurerm_data_protection_backup_policy_disk`.
 const Set<String> _azurermDataProtectionBackupPolicyDiskSensitive = <String>{};
 
@@ -95,7 +98,7 @@ final class AzurermDataProtectionBackupPolicyDisk extends Resource {
     required TfArg<String> defaultRetentionDuration,
     required TfArg<String> name,
     TfArg<String>? timeZone,
-    required TfArg<String> vaultId,
+    required RefTo<AzurermDataProtectionBackupVault> vaultId,
     List<DataProtectionBackupPolicyDiskRetentionRule>? retentionRule,
     super.lifecycle,
     super.dependsOn,
@@ -108,7 +111,7 @@ final class AzurermDataProtectionBackupPolicyDisk extends Resource {
            'default_retention_duration': defaultRetentionDuration,
            'name': name,
            'time_zone': ?timeZone,
-           'vault_id': vaultId,
+           'vault_id': vaultId.encodeAs('id'),
            if (retentionRule != null)
              'retention_rule': TfArg.literal([
                for (final e in retentionRule) e.encode(),

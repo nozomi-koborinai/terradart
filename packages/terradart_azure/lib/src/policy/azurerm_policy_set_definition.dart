@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../policy/azurerm_policy_definition.dart' show AzurermPolicyDefinition;
+
 /// Sensitive field paths for `azurerm_policy_set_definition`.
 const Set<String> _azurermPolicySetDefinitionSensitive = <String>{};
 
@@ -79,7 +81,7 @@ final class PolicySetDefinitionPolicyDefinitionReference {
 
   final TfArg<String>? parameterValues;
 
-  final TfArg<String> policyDefinitionId;
+  final RefTo<AzurermPolicyDefinition> policyDefinitionId;
 
   final TfArg<List<String>>? policyGroupNames;
 
@@ -90,7 +92,7 @@ final class PolicySetDefinitionPolicyDefinitionReference {
   @internal
   Map<String, Object?> encode() => {
     'parameter_values': ?parameterValues?.toTfJson(),
-    'policy_definition_id': policyDefinitionId.toTfJson(),
+    'policy_definition_id': policyDefinitionId.encodeAs('id').toTfJson(),
     'policy_group_names': ?policyGroupNames?.toTfJson(),
     'reference_id': ?referenceId?.toTfJson(),
     'version': ?version?.toTfJson(),

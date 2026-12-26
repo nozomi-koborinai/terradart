@@ -3,6 +3,13 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+import '../kubernetes/azurerm_kubernetes_cluster.dart'
+    show AzurermKubernetesCluster;
+import '../machine_learning/azurerm_machine_learning_workspace.dart'
+    show AzurermMachineLearningWorkspace;
+
 /// Sensitive field paths for `azurerm_machine_learning_inference_cluster`.
 const Set<String> _azurermMachineLearningInferenceClusterSensitive = <String>{};
 
@@ -42,13 +49,13 @@ final class MachineLearningInferenceClusterIdentity {
     required this.type,
   });
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -91,9 +98,9 @@ final class AzurermMachineLearningInferenceCluster extends Resource {
     super.localName, {
     MachineLearningInferenceClusterPurpose? clusterPurpose,
     TfArg<String>? description,
-    required TfArg<String> kubernetesClusterId,
+    required RefTo<AzurermKubernetesCluster> kubernetesClusterId,
     required TfArg<String> location,
-    required TfArg<String> machineLearningWorkspaceId,
+    required RefTo<AzurermMachineLearningWorkspace> machineLearningWorkspaceId,
     required TfArg<String> name,
     TfArg<Map<String, String>>? tags,
     MachineLearningInferenceClusterIdentity? identity,
@@ -107,9 +114,11 @@ final class AzurermMachineLearningInferenceCluster extends Resource {
          argMap: {
            'cluster_purpose': ?clusterPurpose,
            'description': ?description,
-           'kubernetes_cluster_id': kubernetesClusterId,
+           'kubernetes_cluster_id': kubernetesClusterId.encodeAs('id'),
            'location': location,
-           'machine_learning_workspace_id': machineLearningWorkspaceId,
+           'machine_learning_workspace_id': machineLearningWorkspaceId.encodeAs(
+             'id',
+           ),
            'name': name,
            'tags': ?tags,
            if (identity != null) 'identity': TfArg.literal(identity.encode()),

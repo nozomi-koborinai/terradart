@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+import '../logic/azurerm_logic_app_integration_account.dart'
+    show AzurermLogicAppIntegrationAccount;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_logic_app_workflow`.
@@ -145,13 +149,13 @@ final class LogicAppWorkflowManagement {
 final class LogicAppWorkflowIdentity {
   const LogicAppWorkflowIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -165,7 +169,7 @@ final class AzurermLogicAppWorkflow extends Resource {
     TfArg<bool>? enabled,
     TfArg<String>? integrationServiceEnvironmentId,
     required TfArg<String> location,
-    TfArg<String>? logicAppIntegrationAccountId,
+    RefTo<AzurermLogicAppIntegrationAccount>? logicAppIntegrationAccountId,
     required TfArg<String> name,
     TfArg<Map<String, String>>? parameters,
     required RefTo<AzurermResourceGroup> resourceGroupName,
@@ -186,7 +190,8 @@ final class AzurermLogicAppWorkflow extends Resource {
            'integration_service_environment_id':
                ?integrationServiceEnvironmentId,
            'location': location,
-           'logic_app_integration_account_id': ?logicAppIntegrationAccountId,
+           'logic_app_integration_account_id': ?logicAppIntegrationAccountId
+               ?.encodeAs('id'),
            'name': name,
            'parameters': ?parameters,
            'resource_group_name': resourceGroupName.encodeAs('name'),

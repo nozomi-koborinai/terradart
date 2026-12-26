@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../app_service/azurerm_service_plan.dart' show AzurermServicePlan;
 import '../key_vault/azurerm_key_vault.dart' show AzurermKeyVault;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -91,7 +92,7 @@ final class AppServiceCertificateSourcePfxBlob
 final class AzurermAppServiceCertificate extends Resource {
   AzurermAppServiceCertificate(
     super.localName, {
-    TfArg<String>? appServicePlanId,
+    RefTo<AzurermServicePlan>? appServicePlanId,
     RefTo<AzurermKeyVault>? keyVaultId,
     required AppServiceCertificateSource source,
     required TfArg<String> location,
@@ -106,7 +107,7 @@ final class AzurermAppServiceCertificate extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'app_service_plan_id': ?appServicePlanId,
+           'app_service_plan_id': ?appServicePlanId?.encodeAs('id'),
            'key_vault_id': ?keyVaultId?.encodeAs('id'),
            ...source.argMap,
            'location': location,

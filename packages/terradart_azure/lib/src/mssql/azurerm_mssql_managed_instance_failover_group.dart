@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../mssql/azurerm_mssql_managed_instance.dart'
+    show AzurermMssqlManagedInstance;
+
 /// Sensitive field paths for `azurerm_mssql_managed_instance_failover_group`.
 const Set<String> _azurermMssqlManagedInstanceFailoverGroupSensitive =
     <String>{};
@@ -80,9 +83,9 @@ final class AzurermMssqlManagedInstanceFailoverGroup extends Resource {
   AzurermMssqlManagedInstanceFailoverGroup(
     super.localName, {
     required TfArg<String> location,
-    required TfArg<String> managedInstanceId,
+    required RefTo<AzurermMssqlManagedInstance> managedInstanceId,
     required TfArg<String> name,
-    required TfArg<String> partnerManagedInstanceId,
+    required RefTo<AzurermMssqlManagedInstance> partnerManagedInstanceId,
     TfArg<bool>? readonlyEndpointFailoverPolicyEnabled,
     MssqlManagedInstanceFailoverGroupSecondaryType? secondaryType,
     required MssqlManagedInstanceFailoverGroupReadWriteEndpointFailoverPolicy
@@ -95,9 +98,11 @@ final class AzurermMssqlManagedInstanceFailoverGroup extends Resource {
          terraformType: tfType,
          argMap: {
            'location': location,
-           'managed_instance_id': managedInstanceId,
+           'managed_instance_id': managedInstanceId.encodeAs('id'),
            'name': name,
-           'partner_managed_instance_id': partnerManagedInstanceId,
+           'partner_managed_instance_id': partnerManagedInstanceId.encodeAs(
+             'id',
+           ),
            'readonly_endpoint_failover_policy_enabled':
                ?readonlyEndpointFailoverPolicyEnabled,
            'secondary_type': ?secondaryType,

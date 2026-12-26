@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../eventhub/azurerm_eventhub_cluster.dart' show AzurermEventhubCluster;
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_eventhub_namespace`.
@@ -50,13 +53,13 @@ extension type const EventhubNamespaceSku._(TfArg<String> _)
 final class EventhubNamespaceIdentity {
   const EventhubNamespaceIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -69,7 +72,7 @@ final class AzurermEventhubNamespace extends Resource {
     super.localName, {
     TfArg<bool>? autoInflateEnabled,
     TfArg<num>? capacity,
-    TfArg<String>? dedicatedClusterId,
+    RefTo<AzurermEventhubCluster>? dedicatedClusterId,
     TfArg<bool>? localAuthenticationEnabled,
     required TfArg<String> location,
     TfArg<num>? maximumThroughputUnits,
@@ -90,7 +93,7 @@ final class AzurermEventhubNamespace extends Resource {
          argMap: {
            'auto_inflate_enabled': ?autoInflateEnabled,
            'capacity': ?capacity,
-           'dedicated_cluster_id': ?dedicatedClusterId,
+           'dedicated_cluster_id': ?dedicatedClusterId?.encodeAs('id'),
            'local_authentication_enabled': ?localAuthenticationEnabled,
            'location': location,
            'maximum_throughput_units': ?maximumThroughputUnits,

@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cognitive/azurerm_cognitive_account.dart'
+    show AzurermCognitiveAccount;
+
 /// Sensitive field paths for `azurerm_cognitive_account_rai_blocklist`.
 const Set<String> _azurermCognitiveAccountRaiBlocklistSensitive = <String>{};
 
@@ -9,7 +12,7 @@ const Set<String> _azurermCognitiveAccountRaiBlocklistSensitive = <String>{};
 final class AzurermCognitiveAccountRaiBlocklist extends Resource {
   AzurermCognitiveAccountRaiBlocklist(
     super.localName, {
-    required TfArg<String> cognitiveAccountId,
+    required RefTo<AzurermCognitiveAccount> cognitiveAccountId,
     TfArg<String>? description,
     required TfArg<String> name,
     TfArg<Map<String, String>>? tags,
@@ -20,7 +23,7 @@ final class AzurermCognitiveAccountRaiBlocklist extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cognitive_account_id': cognitiveAccountId,
+           'cognitive_account_id': cognitiveAccountId.encodeAs('id'),
            'description': ?description,
            'name': name,
            'tags': ?tags,

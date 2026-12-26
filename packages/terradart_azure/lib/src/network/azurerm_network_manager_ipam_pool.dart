@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/azurerm_network_manager.dart' show AzurermNetworkManager;
+
 /// Sensitive field paths for `azurerm_network_manager_ipam_pool`.
 const Set<String> _azurermNetworkManagerIpamPoolSensitive = <String>{};
 
@@ -14,8 +16,8 @@ final class AzurermNetworkManagerIpamPool extends Resource {
     TfArg<String>? displayName,
     required TfArg<String> location,
     required TfArg<String> name,
-    required TfArg<String> networkManagerId,
-    TfArg<String>? parentPoolName,
+    required RefTo<AzurermNetworkManager> networkManagerId,
+    RefTo<AzurermNetworkManagerIpamPool>? parentPoolName,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
     super.dependsOn,
@@ -29,8 +31,8 @@ final class AzurermNetworkManagerIpamPool extends Resource {
            'display_name': ?displayName,
            'location': location,
            'name': name,
-           'network_manager_id': networkManagerId,
-           'parent_pool_name': ?parentPoolName,
+           'network_manager_id': networkManagerId.encodeAs('id'),
+           'parent_pool_name': ?parentPoolName?.encodeAs('name'),
            'tags': ?tags,
          },
        );

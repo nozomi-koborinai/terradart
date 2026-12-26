@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_management/azurerm_api_management.dart'
+    show AzurermApiManagement;
+import '../eventhub/azurerm_eventhub.dart' show AzurermEventhub;
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_api_management_logger`.
@@ -100,12 +105,12 @@ final class ApiManagementLoggerApplicationInsights {
 
   final ApiManagementLoggerCredentials credentials;
 
-  final TfArg<String>? identityClientId;
+  final RefTo<AzurermUserAssignedIdentity>? identityClientId;
 
   @internal
   Map<String, Object?> encode() => {
     ...credentials.encode(),
-    'identity_client_id': ?identityClientId?.toTfJson(),
+    'identity_client_id': ?identityClientId?.encodeAs('client_id').toTfJson(),
   };
 }
 
@@ -184,16 +189,17 @@ final class ApiManagementLoggerEventhub {
 
   final ApiManagementLoggerConnection connection;
 
-  final TfArg<String> name;
+  final RefTo<AzurermEventhub> name;
 
-  final TfArg<String>? userAssignedIdentityClientId;
+  final RefTo<AzurermUserAssignedIdentity>? userAssignedIdentityClientId;
 
   @internal
   Map<String, Object?> encode() => {
     ...connection.encode(),
-    'name': name.toTfJson(),
+    'name': name.encodeAs('name').toTfJson(),
     'user_assigned_identity_client_id': ?userAssignedIdentityClientId
-        ?.toTfJson(),
+        ?.encodeAs('client_id')
+        .toTfJson(),
   };
 }
 
@@ -262,7 +268,7 @@ final class ApiManagementLoggerConnectionEndpointUri
 final class AzurermApiManagementLogger extends Resource {
   AzurermApiManagementLogger(
     super.localName, {
-    required TfArg<String> apiManagementName,
+    required RefTo<AzurermApiManagement> apiManagementName,
     TfArg<bool>? buffered,
     TfArg<String>? description,
     required TfArg<String> name,
@@ -276,7 +282,7 @@ final class AzurermApiManagementLogger extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_management_name': apiManagementName,
+           'api_management_name': apiManagementName.encodeAs('name'),
            'buffered': ?buffered,
            'description': ?description,
            'name': name,

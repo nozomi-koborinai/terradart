@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/azurerm_network_manager.dart' show AzurermNetworkManager;
+
 /// Sensitive field paths for `azurerm_network_manager_verifier_workspace`.
 const Set<String> _azurermNetworkManagerVerifierWorkspaceSensitive = <String>{};
 
@@ -12,7 +14,7 @@ final class AzurermNetworkManagerVerifierWorkspace extends Resource {
     TfArg<String>? description,
     required TfArg<String> location,
     required TfArg<String> name,
-    required TfArg<String> networkManagerId,
+    required RefTo<AzurermNetworkManager> networkManagerId,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
     super.dependsOn,
@@ -24,7 +26,7 @@ final class AzurermNetworkManagerVerifierWorkspace extends Resource {
            'description': ?description,
            'location': location,
            'name': name,
-           'network_manager_id': networkManagerId,
+           'network_manager_id': networkManagerId.encodeAs('id'),
            'tags': ?tags,
          },
        );

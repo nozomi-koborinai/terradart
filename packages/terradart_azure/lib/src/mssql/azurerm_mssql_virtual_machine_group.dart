@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
 
 /// Sensitive field paths for `azurerm_mssql_virtual_machine_group`.
 const Set<String> _azurermMssqlVirtualMachineGroupSensitive = <String>{
@@ -62,7 +63,7 @@ final class MssqlVirtualMachineGroupWsfcDomainProfile {
 
   final Sensitive<String>? storageAccountPrimaryKey;
 
-  final TfArg<String>? storageAccountUrl;
+  final RefTo<AzurermStorageAccount>? storageAccountUrl;
 
   @internal
   Map<String, Object?> encode() => {
@@ -73,7 +74,9 @@ final class MssqlVirtualMachineGroupWsfcDomainProfile {
     'organizational_unit_path': ?organizationalUnitPath?.toTfJson(),
     'sql_service_account_name': ?sqlServiceAccountName?.toTfJson(),
     'storage_account_primary_key': ?storageAccountPrimaryKey?.toTfJson(),
-    'storage_account_url': ?storageAccountUrl?.toTfJson(),
+    'storage_account_url': ?storageAccountUrl
+        ?.encodeAs('primary_blob_endpoint')
+        .toTfJson(),
   };
 }
 

@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../eventgrid/azurerm_eventgrid_topic.dart' show AzurermEventgridTopic;
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
 
 /// Sensitive field paths for `azurerm_security_center_storage_defender`.
@@ -14,7 +15,7 @@ final class AzurermSecurityCenterStorageDefender extends Resource {
     TfArg<num>? malwareScanningOnUploadCapGbPerMonth,
     TfArg<bool>? malwareScanningOnUploadEnabled,
     TfArg<bool>? overrideSubscriptionSettingsEnabled,
-    TfArg<String>? scanResultsEventGridTopicId,
+    RefTo<AzurermEventgridTopic>? scanResultsEventGridTopicId,
     TfArg<bool>? sensitiveDataDiscoveryEnabled,
     required RefTo<AzurermStorageAccount> storageAccountId,
     super.lifecycle,
@@ -30,7 +31,8 @@ final class AzurermSecurityCenterStorageDefender extends Resource {
                ?malwareScanningOnUploadEnabled,
            'override_subscription_settings_enabled':
                ?overrideSubscriptionSettingsEnabled,
-           'scan_results_event_grid_topic_id': ?scanResultsEventGridTopicId,
+           'scan_results_event_grid_topic_id': ?scanResultsEventGridTopicId
+               ?.encodeAs('id'),
            'sensitive_data_discovery_enabled': ?sensitiveDataDiscoveryEnabled,
            'storage_account_id': storageAccountId.encodeAs('id'),
          },

@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../arc/azurerm_arc_kubernetes_cluster_extension.dart'
+    show AzurermArcKubernetesClusterExtension;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_extended_location_custom_location`.
@@ -51,7 +53,8 @@ final class ExtendedLocationCustomLocationAuthentication {
 final class AzurermExtendedLocationCustomLocation extends Resource {
   AzurermExtendedLocationCustomLocation(
     super.localName, {
-    required TfArg<List<String>> clusterExtensionIds,
+    required TfArg<List<RefTo<AzurermArcKubernetesClusterExtension>>>
+    clusterExtensionIds,
     TfArg<String>? displayName,
     required TfArg<String> hostResourceId,
     ExtendedLocationCustomLocationHostType? hostType,
@@ -67,7 +70,7 @@ final class AzurermExtendedLocationCustomLocation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cluster_extension_ids': clusterExtensionIds,
+           'cluster_extension_ids': clusterExtensionIds.encodeAs('id'),
            'display_name': ?displayName,
            'host_resource_id': hostResourceId,
            'host_type': ?hostType,

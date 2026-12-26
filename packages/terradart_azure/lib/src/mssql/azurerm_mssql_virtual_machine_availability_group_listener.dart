@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../lb/azurerm_lb.dart' show AzurermLb;
+import '../mssql/azurerm_mssql_virtual_machine.dart'
+    show AzurermMssqlVirtualMachine;
+import '../mssql/azurerm_mssql_virtual_machine_group.dart'
+    show AzurermMssqlVirtualMachineGroup;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_mssql_virtual_machine_availability_group_listener`.
@@ -115,22 +120,22 @@ final class MssqlVirtualMachineAvailabilityGroupListenerLoadBalancerConfiguratio
     required this.subnetId,
   });
 
-  final TfArg<String> loadBalancerId;
+  final RefTo<AzurermLb> loadBalancerId;
 
   final TfArg<String> privateIpAddress;
 
   final TfArg<num> probePort;
 
-  final TfArg<List<String>> sqlVirtualMachineIds;
+  final TfArg<List<RefTo<AzurermMssqlVirtualMachine>>> sqlVirtualMachineIds;
 
   final RefTo<AzurermSubnet> subnetId;
 
   @internal
   Map<String, Object?> encode() => {
-    'load_balancer_id': loadBalancerId.toTfJson(),
+    'load_balancer_id': loadBalancerId.encodeAs('id').toTfJson(),
     'private_ip_address': privateIpAddress.toTfJson(),
     'probe_port': probePort.toTfJson(),
-    'sql_virtual_machine_ids': sqlVirtualMachineIds.toTfJson(),
+    'sql_virtual_machine_ids': sqlVirtualMachineIds.encodeAs('id').toTfJson(),
     'subnet_id': subnetId.encodeAs('id').toTfJson(),
   };
 }
@@ -147,14 +152,14 @@ final class MssqlVirtualMachineAvailabilityGroupListenerMultiSubnetIpConfigurati
 
   final TfArg<String> privateIpAddress;
 
-  final TfArg<String> sqlVirtualMachineId;
+  final RefTo<AzurermMssqlVirtualMachine> sqlVirtualMachineId;
 
   final RefTo<AzurermSubnet> subnetId;
 
   @internal
   Map<String, Object?> encode() => {
     'private_ip_address': privateIpAddress.toTfJson(),
-    'sql_virtual_machine_id': sqlVirtualMachineId.toTfJson(),
+    'sql_virtual_machine_id': sqlVirtualMachineId.encodeAs('id').toTfJson(),
     'subnet_id': subnetId.encodeAs('id').toTfJson(),
   };
 }
@@ -180,7 +185,7 @@ final class MssqlVirtualMachineAvailabilityGroupListenerReplica {
 
   final MssqlVirtualMachineAvailabilityGroupListenerRole role;
 
-  final TfArg<String> sqlVirtualMachineId;
+  final RefTo<AzurermMssqlVirtualMachine> sqlVirtualMachineId;
 
   @internal
   Map<String, Object?> encode() => {
@@ -188,7 +193,7 @@ final class MssqlVirtualMachineAvailabilityGroupListenerReplica {
     'failover_mode': failoverMode.toTfJson(),
     'readable_secondary': readableSecondary.toTfJson(),
     'role': role.toTfJson(),
-    'sql_virtual_machine_id': sqlVirtualMachineId.toTfJson(),
+    'sql_virtual_machine_id': sqlVirtualMachineId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -312,7 +317,7 @@ final class AzurermMssqlVirtualMachineAvailabilityGroupListener
     TfArg<String>? availabilityGroupName,
     required TfArg<String> name,
     TfArg<num>? port,
-    required TfArg<String> sqlVirtualMachineGroupId,
+    required RefTo<AzurermMssqlVirtualMachineGroup> sqlVirtualMachineGroupId,
     required MssqlVirtualMachineAvailabilityGroupListenerNetwork network,
     required List<MssqlVirtualMachineAvailabilityGroupListenerReplica> replica,
     super.lifecycle,
@@ -325,7 +330,9 @@ final class AzurermMssqlVirtualMachineAvailabilityGroupListener
            'availability_group_name': ?availabilityGroupName,
            'name': name,
            'port': ?port,
-           'sql_virtual_machine_group_id': sqlVirtualMachineGroupId,
+           'sql_virtual_machine_group_id': sqlVirtualMachineGroupId.encodeAs(
+             'id',
+           ),
            ...network.argMap,
            'replica': TfArg.literal([for (final e in replica) e.encode()]),
          },

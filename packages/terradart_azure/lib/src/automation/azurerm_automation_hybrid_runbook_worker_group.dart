@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../automation/azurerm_automation_account.dart'
+    show AzurermAutomationAccount;
+import '../automation/azurerm_automation_credential.dart'
+    show AzurermAutomationCredential;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_automation_hybrid_runbook_worker_group`.
@@ -12,8 +16,8 @@ const Set<String> _azurermAutomationHybridRunbookWorkerGroupSensitive =
 final class AzurermAutomationHybridRunbookWorkerGroup extends Resource {
   AzurermAutomationHybridRunbookWorkerGroup(
     super.localName, {
-    required TfArg<String> automationAccountName,
-    TfArg<String>? credentialName,
+    required RefTo<AzurermAutomationAccount> automationAccountName,
+    RefTo<AzurermAutomationCredential>? credentialName,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     super.lifecycle,
@@ -23,8 +27,8 @@ final class AzurermAutomationHybridRunbookWorkerGroup extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'automation_account_name': automationAccountName,
-           'credential_name': ?credentialName,
+           'automation_account_name': automationAccountName.encodeAs('name'),
+           'credential_name': ?credentialName?.encodeAs('name'),
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },

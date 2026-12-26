@@ -2,7 +2,12 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/azurerm_virtual_network.dart' show AzurermVirtualNetwork;
+import '../recovery/azurerm_recovery_services_vault.dart'
+    show AzurermRecoveryServicesVault;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../site_recovery/azurerm_site_recovery_fabric.dart'
+    show AzurermSiteRecoveryFabric;
 
 /// Sensitive field paths for `azurerm_site_recovery_network_mapping`.
 const Set<String> _azurermSiteRecoveryNetworkMappingSensitive = <String>{};
@@ -16,12 +21,12 @@ final class AzurermSiteRecoveryNetworkMapping extends Resource {
   AzurermSiteRecoveryNetworkMapping(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> recoveryVaultName,
+    required RefTo<AzurermRecoveryServicesVault> recoveryVaultName,
     required RefTo<AzurermResourceGroup> resourceGroupName,
-    required TfArg<String> sourceNetworkId,
-    required TfArg<String> sourceRecoveryFabricName,
-    required TfArg<String> targetNetworkId,
-    required TfArg<String> targetRecoveryFabricName,
+    required RefTo<AzurermVirtualNetwork> sourceNetworkId,
+    required RefTo<AzurermSiteRecoveryFabric> sourceRecoveryFabricName,
+    required RefTo<AzurermVirtualNetwork> targetNetworkId,
+    required RefTo<AzurermSiteRecoveryFabric> targetRecoveryFabricName,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -30,12 +35,16 @@ final class AzurermSiteRecoveryNetworkMapping extends Resource {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'recovery_vault_name': recoveryVaultName,
+           'recovery_vault_name': recoveryVaultName.encodeAs('name'),
            'resource_group_name': resourceGroupName.encodeAs('name'),
-           'source_network_id': sourceNetworkId,
-           'source_recovery_fabric_name': sourceRecoveryFabricName,
-           'target_network_id': targetNetworkId,
-           'target_recovery_fabric_name': targetRecoveryFabricName,
+           'source_network_id': sourceNetworkId.encodeAs('id'),
+           'source_recovery_fabric_name': sourceRecoveryFabricName.encodeAs(
+             'name',
+           ),
+           'target_network_id': targetNetworkId.encodeAs('id'),
+           'target_recovery_fabric_name': targetRecoveryFabricName.encodeAs(
+             'name',
+           ),
          },
        );
 

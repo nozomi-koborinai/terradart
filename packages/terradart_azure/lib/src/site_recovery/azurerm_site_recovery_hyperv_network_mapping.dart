@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/azurerm_virtual_network.dart' show AzurermVirtualNetwork;
+import '../recovery/azurerm_recovery_services_vault.dart'
+    show AzurermRecoveryServicesVault;
+
 /// Sensitive field paths for `azurerm_site_recovery_hyperv_network_mapping`.
 const Set<String> _azurermSiteRecoveryHypervNetworkMappingSensitive =
     <String>{};
@@ -11,10 +15,10 @@ final class AzurermSiteRecoveryHypervNetworkMapping extends Resource {
   AzurermSiteRecoveryHypervNetworkMapping(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> recoveryVaultId,
+    required RefTo<AzurermRecoveryServicesVault> recoveryVaultId,
     required TfArg<String> sourceNetworkName,
     required TfArg<String> sourceSystemCenterVirtualMachineManagerName,
-    required TfArg<String> targetNetworkId,
+    required RefTo<AzurermVirtualNetwork> targetNetworkId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -23,11 +27,11 @@ final class AzurermSiteRecoveryHypervNetworkMapping extends Resource {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'recovery_vault_id': recoveryVaultId,
+           'recovery_vault_id': recoveryVaultId.encodeAs('id'),
            'source_network_name': sourceNetworkName,
            'source_system_center_virtual_machine_manager_name':
                sourceSystemCenterVirtualMachineManagerName,
-           'target_network_id': targetNetworkId,
+           'target_network_id': targetNetworkId.encodeAs('id'),
          },
        );
 

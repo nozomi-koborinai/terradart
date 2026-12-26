@@ -70,10 +70,10 @@ final class _NetappStack extends Stack {
     add(
       AzurermNetappVolume(
         'shared',
-        accountName: const .literal('terradart-account'),
+        accountName: .literal('terradart-account'),
         location: const .literal('westeurope'),
         name: const .literal('shared'),
-        poolName: const .literal('terradart-pool'),
+        poolName: .literal('terradart-pool'),
         resourceGroupName: .literal('terradart-rg'),
         serviceLevel: .standard,
         storageQuotaInGb: const .literal(100),

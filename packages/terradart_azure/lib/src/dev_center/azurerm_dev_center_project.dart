@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dev_center/azurerm_dev_center.dart' show AzurermDevCenter;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_dev_center_project`.
@@ -30,7 +31,7 @@ final class AzurermDevCenterProject extends Resource {
   AzurermDevCenterProject(
     super.localName, {
     TfArg<String>? description,
-    required TfArg<String> devCenterId,
+    required RefTo<AzurermDevCenter> devCenterId,
     required TfArg<String> location,
     TfArg<num>? maximumDevBoxesPerUser,
     required TfArg<String> name,
@@ -45,7 +46,7 @@ final class AzurermDevCenterProject extends Resource {
          terraformType: tfType,
          argMap: {
            'description': ?description,
-           'dev_center_id': devCenterId,
+           'dev_center_id': devCenterId.encodeAs('id'),
            'location': location,
            'maximum_dev_boxes_per_user': ?maximumDevBoxesPerUser,
            'name': name,

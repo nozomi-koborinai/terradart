@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../log_analytics/azurerm_log_analytics_workspace.dart'
+    show AzurermLogAnalyticsWorkspace;
+
 /// Sensitive field paths for `azurerm_sentinel_alert_rule_scheduled`.
 const Set<String> _azurermSentinelAlertRuleScheduledSensitive = <String>{};
 
@@ -652,7 +655,7 @@ final class AzurermSentinelAlertRuleScheduled extends Resource {
     TfArg<String>? description,
     required TfArg<String> displayName,
     TfArg<bool>? enabled,
-    required TfArg<String> logAnalyticsWorkspaceId,
+    required RefTo<AzurermLogAnalyticsWorkspace> logAnalyticsWorkspaceId,
     required TfArg<String> name,
     required TfArg<String> query,
     TfArg<String>? queryFrequency,
@@ -683,7 +686,7 @@ final class AzurermSentinelAlertRuleScheduled extends Resource {
            'description': ?description,
            'display_name': displayName,
            'enabled': ?enabled,
-           'log_analytics_workspace_id': logAnalyticsWorkspaceId,
+           'log_analytics_workspace_id': logAnalyticsWorkspaceId.encodeAs('id'),
            'name': name,
            'query': query,
            'query_frequency': ?queryFrequency,

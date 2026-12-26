@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../resource/azurerm_resource_group_policy_assignment.dart'
+    show AzurermResourceGroupPolicyAssignment;
+
 /// Sensitive field paths for `azurerm_resource_group_policy_exemption`.
 const Set<String> _azurermResourceGroupPolicyExemptionSensitive = <String>{};
 
@@ -17,9 +21,9 @@ final class AzurermResourceGroupPolicyExemption extends Resource {
     TfArg<String>? expiresOn,
     TfArg<String>? metadata,
     required TfArg<String> name,
-    required TfArg<String> policyAssignmentId,
+    required RefTo<AzurermResourceGroupPolicyAssignment> policyAssignmentId,
     TfArg<List<String>>? policyDefinitionReferenceIds,
-    required TfArg<String> resourceGroupId,
+    required RefTo<AzurermResourceGroup> resourceGroupId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -33,9 +37,9 @@ final class AzurermResourceGroupPolicyExemption extends Resource {
            'expires_on': ?expiresOn,
            'metadata': ?metadata,
            'name': name,
-           'policy_assignment_id': policyAssignmentId,
+           'policy_assignment_id': policyAssignmentId.encodeAs('id'),
            'policy_definition_reference_ids': ?policyDefinitionReferenceIds,
-           'resource_group_id': resourceGroupId,
+           'resource_group_id': resourceGroupId.encodeAs('id'),
          },
        );
 

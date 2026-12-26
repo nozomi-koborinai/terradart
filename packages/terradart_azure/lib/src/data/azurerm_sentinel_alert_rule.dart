@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../log_analytics/azurerm_log_analytics_workspace.dart'
+    show AzurermLogAnalyticsWorkspace;
+
 /// Sensitive field paths for `azurerm_sentinel_alert_rule`.
 const Set<String> _azurermSentinelAlertRuleSensitive = <String>{};
 
@@ -12,7 +15,7 @@ const Set<String> _azurermSentinelAlertRuleSensitive = <String>{};
 final class DataAzurermSentinelAlertRule extends Data {
   DataAzurermSentinelAlertRule(
     super.localName, {
-    required TfArg<String> logAnalyticsWorkspaceId,
+    required RefTo<AzurermLogAnalyticsWorkspace> logAnalyticsWorkspaceId,
     required TfArg<String> name,
     super.dependsOn,
     super.provider,
@@ -20,7 +23,7 @@ final class DataAzurermSentinelAlertRule extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'log_analytics_workspace_id': logAnalyticsWorkspaceId,
+           'log_analytics_workspace_id': logAnalyticsWorkspaceId.encodeAs('id'),
            'name': name,
          },
        );

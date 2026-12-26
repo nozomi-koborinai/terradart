@@ -3,6 +3,16 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../netapp/azurerm_netapp_account.dart' show AzurermNetappAccount;
+import '../netapp/azurerm_netapp_backup_policy.dart'
+    show AzurermNetappBackupPolicy;
+import '../netapp/azurerm_netapp_backup_vault.dart'
+    show AzurermNetappBackupVault;
+import '../netapp/azurerm_netapp_pool.dart' show AzurermNetappPool;
+import '../netapp/azurerm_netapp_snapshot.dart' show AzurermNetappSnapshot;
+import '../netapp/azurerm_netapp_snapshot_policy.dart'
+    show AzurermNetappSnapshotPolicy;
+import '../network/azurerm_private_endpoint.dart' show AzurermPrivateEndpoint;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
@@ -218,16 +228,16 @@ final class NetappVolumeDataProtectionBackupPolicy {
     this.policyEnabled,
   });
 
-  final TfArg<String> backupPolicyId;
+  final RefTo<AzurermNetappBackupPolicy> backupPolicyId;
 
-  final TfArg<String> backupVaultId;
+  final RefTo<AzurermNetappBackupVault> backupVaultId;
 
   final TfArg<bool>? policyEnabled;
 
   @internal
   Map<String, Object?> encode() => {
-    'backup_policy_id': backupPolicyId.toTfJson(),
-    'backup_vault_id': backupVaultId.toTfJson(),
+    'backup_policy_id': backupPolicyId.encodeAs('id').toTfJson(),
+    'backup_vault_id': backupVaultId.encodeAs('id').toTfJson(),
     'policy_enabled': ?policyEnabled?.toTfJson(),
   };
 }
@@ -247,7 +257,7 @@ final class NetappVolumeDataProtectionReplication {
 
   final TfArg<String> remoteVolumeLocation;
 
-  final TfArg<String> remoteVolumeResourceId;
+  final RefTo<AzurermNetappVolume> remoteVolumeResourceId;
 
   final NetappVolumeReplicationFrequency replicationFrequency;
 
@@ -255,7 +265,9 @@ final class NetappVolumeDataProtectionReplication {
   Map<String, Object?> encode() => {
     'endpoint_type': ?endpointType?.toTfJson(),
     'remote_volume_location': remoteVolumeLocation.toTfJson(),
-    'remote_volume_resource_id': remoteVolumeResourceId.toTfJson(),
+    'remote_volume_resource_id': remoteVolumeResourceId
+        .encodeAs('id')
+        .toTfJson(),
     'replication_frequency': replicationFrequency.toTfJson(),
   };
 }
@@ -307,11 +319,11 @@ final class NetappVolumeDataProtectionSnapshotPolicy {
     required this.snapshotPolicyId,
   });
 
-  final TfArg<String> snapshotPolicyId;
+  final RefTo<AzurermNetappSnapshotPolicy> snapshotPolicyId;
 
   @internal
   Map<String, Object?> encode() => {
-    'snapshot_policy_id': snapshotPolicyId.toTfJson(),
+    'snapshot_policy_id': snapshotPolicyId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -398,18 +410,18 @@ final class AzurermNetappVolume extends Resource {
     super.localName, {
     NetappVolumeAcceptGrowCapacityPoolForShortTermCloneSplit?
     acceptGrowCapacityPoolForShortTermCloneSplit,
-    required TfArg<String> accountName,
+    required RefTo<AzurermNetappAccount> accountName,
     TfArg<bool>? azureVmwareDataStoreEnabled,
     TfArg<bool>? breakthroughModeEnabled,
-    TfArg<String>? createFromSnapshotResourceId,
+    RefTo<AzurermNetappSnapshot>? createFromSnapshotResourceId,
     NetappVolumeEncryptionKeySource? encryptionKeySource,
     TfArg<bool>? kerberosEnabled,
-    TfArg<String>? keyVaultPrivateEndpointId,
+    RefTo<AzurermPrivateEndpoint>? keyVaultPrivateEndpointId,
     TfArg<bool>? largeVolumeEnabled,
     required TfArg<String> location,
     required TfArg<String> name,
     NetappVolumeNetworkFeatures? networkFeatures,
-    required TfArg<String> poolName,
+    required RefTo<AzurermNetappPool> poolName,
     EnumList<NetappVolumeProtocols>? protocols,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     AzurermNetappVolumeSecurityStyle? securityStyle,
@@ -442,18 +454,20 @@ final class AzurermNetappVolume extends Resource {
          argMap: {
            'accept_grow_capacity_pool_for_short_term_clone_split':
                ?acceptGrowCapacityPoolForShortTermCloneSplit,
-           'account_name': accountName,
+           'account_name': accountName.encodeAs('name'),
            'azure_vmware_data_store_enabled': ?azureVmwareDataStoreEnabled,
            'breakthrough_mode_enabled': ?breakthroughModeEnabled,
-           'create_from_snapshot_resource_id': ?createFromSnapshotResourceId,
+           'create_from_snapshot_resource_id': ?createFromSnapshotResourceId
+               ?.encodeAs('id'),
            'encryption_key_source': ?encryptionKeySource,
            'kerberos_enabled': ?kerberosEnabled,
-           'key_vault_private_endpoint_id': ?keyVaultPrivateEndpointId,
+           'key_vault_private_endpoint_id': ?keyVaultPrivateEndpointId
+               ?.encodeAs('id'),
            'large_volume_enabled': ?largeVolumeEnabled,
            'location': location,
            'name': name,
            'network_features': ?networkFeatures,
-           'pool_name': poolName,
+           'pool_name': poolName.encodeAs('name'),
            'protocols': ?protocols,
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'security_style': ?securityStyle,

@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../kusto/azurerm_kusto_cluster.dart' show AzurermKustoCluster;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_kusto_database`.
@@ -13,7 +14,7 @@ const Set<String> _azurermKustoDatabaseSensitive = <String>{};
 final class AzurermKustoDatabase extends Resource {
   AzurermKustoDatabase(
     super.localName, {
-    required TfArg<String> clusterName,
+    required RefTo<AzurermKustoCluster> clusterName,
     TfArg<String>? hotCachePeriod,
     required TfArg<String> location,
     required TfArg<String> name,
@@ -26,7 +27,7 @@ final class AzurermKustoDatabase extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cluster_name': clusterName,
+           'cluster_name': clusterName.encodeAs('name'),
            'hot_cache_period': ?hotCachePeriod,
            'location': location,
            'name': name,

@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../spring_cloud/azurerm_spring_cloud_certificate.dart'
+    show AzurermSpringCloudCertificate;
+import '../spring_cloud/azurerm_spring_cloud_service.dart'
+    show AzurermSpringCloudService;
+
 /// Sensitive field paths for `azurerm_spring_cloud_gateway`.
 const Set<String> _azurermSpringCloudGatewaySensitive = <String>{
   'sensitive_environment_variables',
@@ -190,13 +195,13 @@ final class SpringCloudGatewayClientAuthorization {
     this.verificationEnabled,
   });
 
-  final TfArg<List<String>>? certificateIds;
+  final TfArg<List<RefTo<AzurermSpringCloudCertificate>>>? certificateIds;
 
   final TfArg<bool>? verificationEnabled;
 
   @internal
   Map<String, Object?> encode() => {
-    'certificate_ids': ?certificateIds?.toTfJson(),
+    'certificate_ids': ?certificateIds?.encodeAs('id').toTfJson(),
     'verification_enabled': ?verificationEnabled?.toTfJson(),
   };
 }
@@ -373,7 +378,7 @@ final class AzurermSpringCloudGateway extends Resource {
     required SpringCloudGatewayName name,
     TfArg<bool>? publicNetworkAccessEnabled,
     Sensitive<Map<String, String>>? sensitiveEnvironmentVariables,
-    required TfArg<String> springCloudServiceId,
+    required RefTo<AzurermSpringCloudService> springCloudServiceId,
     SpringCloudGatewayApiMetadata? apiMetadata,
     SpringCloudGatewayClientAuthorization? clientAuthorization,
     SpringCloudGatewayCors? cors,
@@ -397,7 +402,7 @@ final class AzurermSpringCloudGateway extends Resource {
            'name': name,
            'public_network_access_enabled': ?publicNetworkAccessEnabled,
            'sensitive_environment_variables': ?sensitiveEnvironmentVariables,
-           'spring_cloud_service_id': springCloudServiceId,
+           'spring_cloud_service_id': springCloudServiceId.encodeAs('id'),
            if (apiMetadata != null)
              'api_metadata': TfArg.literal(apiMetadata.encode()),
            if (clientAuthorization != null)

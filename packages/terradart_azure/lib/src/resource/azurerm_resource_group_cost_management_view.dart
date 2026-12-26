@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+
 /// Sensitive field paths for `azurerm_resource_group_cost_management_view`.
 const Set<String> _azurermResourceGroupCostManagementViewSensitive = <String>{};
 
@@ -135,7 +137,7 @@ final class AzurermResourceGroupCostManagementView extends Resource {
     required TfArg<String> displayName,
     required TfArg<String> name,
     required TfArg<String> reportType,
-    required TfArg<String> resourceGroupId,
+    required RefTo<AzurermResourceGroup> resourceGroupId,
     required TfArg<String> timeframe,
     required ResourceGroupCostManagementViewDataset dataset,
     List<ResourceGroupCostManagementViewKpi>? kpi,
@@ -152,7 +154,7 @@ final class AzurermResourceGroupCostManagementView extends Resource {
            'display_name': displayName,
            'name': name,
            'report_type': reportType,
-           'resource_group_id': resourceGroupId,
+           'resource_group_id': resourceGroupId.encodeAs('id'),
            'timeframe': timeframe,
            'dataset': TfArg.literal(dataset.encode()),
            if (kpi != null)

@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../stream_analytics/azurerm_stream_analytics_job.dart'
+    show AzurermStreamAnalyticsJob;
 
 /// Sensitive field paths for `azurerm_stream_analytics_job_storage_account`.
 const Set<String> _azurermStreamAnalyticsJobStorageAccountSensitive = <String>{
@@ -42,7 +44,7 @@ final class AzurermStreamAnalyticsJobStorageAccount extends Resource {
     authenticationMode,
     Sensitive<String>? storageAccountKey,
     required RefTo<AzurermStorageAccount> storageAccountName,
-    required TfArg<String> streamAnalyticsJobId,
+    required RefTo<AzurermStreamAnalyticsJob> streamAnalyticsJobId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -53,7 +55,7 @@ final class AzurermStreamAnalyticsJobStorageAccount extends Resource {
            'authentication_mode': authenticationMode,
            'storage_account_key': ?storageAccountKey,
            'storage_account_name': storageAccountName.encodeAs('name'),
-           'stream_analytics_job_id': streamAnalyticsJobId,
+           'stream_analytics_job_id': streamAnalyticsJobId.encodeAs('id'),
          },
        );
 

@@ -3,6 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../application_insights/azurerm_application_insights.dart'
+    show AzurermApplicationInsights;
+import '../application_insights/azurerm_application_insights_web_test.dart'
+    show AzurermApplicationInsightsWebTest;
+import '../monitor/azurerm_monitor_action_group.dart'
+    show AzurermMonitorActionGroup;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_monitor_metric_alert`.
@@ -186,13 +192,13 @@ final class MonitorMetricAlertAction {
     this.webhookProperties,
   });
 
-  final TfArg<String> actionGroupId;
+  final RefTo<AzurermMonitorActionGroup> actionGroupId;
 
   final TfArg<Map<String, String>>? webhookProperties;
 
   @internal
   Map<String, Object?> encode() => {
-    'action_group_id': actionGroupId.toTfJson(),
+    'action_group_id': actionGroupId.encodeAs('id').toTfJson(),
     'webhook_properties': ?webhookProperties?.toTfJson(),
   };
 }
@@ -207,17 +213,17 @@ final class MonitorMetricAlertApplicationInsightsWebTestLocationAvailabilityCrit
     required this.webTestId,
   });
 
-  final TfArg<String> componentId;
+  final RefTo<AzurermApplicationInsights> componentId;
 
   final TfArg<num> failedLocationCount;
 
-  final TfArg<String> webTestId;
+  final RefTo<AzurermApplicationInsightsWebTest> webTestId;
 
   @internal
   Map<String, Object?> encode() => {
-    'component_id': componentId.toTfJson(),
+    'component_id': componentId.encodeAs('id').toTfJson(),
     'failed_location_count': failedLocationCount.toTfJson(),
-    'web_test_id': webTestId.toTfJson(),
+    'web_test_id': webTestId.encodeAs('id').toTfJson(),
   };
 }
 

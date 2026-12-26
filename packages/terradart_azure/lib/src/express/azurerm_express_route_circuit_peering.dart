@@ -3,7 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../express/azurerm_express_route_circuit.dart'
+    show AzurermExpressRouteCircuit;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../route/azurerm_route_filter.dart' show AzurermRouteFilter;
 
 /// Sensitive field paths for `azurerm_express_route_circuit_peering`.
 const Set<String> _azurermExpressRouteCircuitPeeringSensitive = <String>{
@@ -52,7 +55,7 @@ final class ExpressRouteCircuitPeeringIpv6 {
 
   final TfArg<String> primaryPeerAddressPrefix;
 
-  final TfArg<String>? routeFilterId;
+  final RefTo<AzurermRouteFilter>? routeFilterId;
 
   final TfArg<String> secondaryPeerAddressPrefix;
 
@@ -62,7 +65,7 @@ final class ExpressRouteCircuitPeeringIpv6 {
   Map<String, Object?> encode() => {
     'enabled': ?enabled?.toTfJson(),
     'primary_peer_address_prefix': primaryPeerAddressPrefix.toTfJson(),
-    'route_filter_id': ?routeFilterId?.toTfJson(),
+    'route_filter_id': ?routeFilterId?.encodeAs('id').toTfJson(),
     'secondary_peer_address_prefix': secondaryPeerAddressPrefix.toTfJson(),
     'microsoft_peering': ?microsoftPeering?.encode(),
   };
@@ -130,13 +133,13 @@ final class ExpressRouteCircuitPeeringMicrosoftPeeringConfig {
 final class AzurermExpressRouteCircuitPeering extends Resource {
   AzurermExpressRouteCircuitPeering(
     super.localName, {
-    required TfArg<String> expressRouteCircuitName,
+    required RefTo<AzurermExpressRouteCircuit> expressRouteCircuitName,
     TfArg<bool>? ipv4Enabled,
     TfArg<num>? peerAsn,
     required ExpressRouteCircuitPeeringType peeringType,
     TfArg<String>? primaryPeerAddressPrefix,
     required RefTo<AzurermResourceGroup> resourceGroupName,
-    TfArg<String>? routeFilterId,
+    RefTo<AzurermRouteFilter>? routeFilterId,
     TfArg<String>? secondaryPeerAddressPrefix,
     Sensitive<String>? sharedKey,
     required TfArg<num> vlanId,
@@ -149,13 +152,15 @@ final class AzurermExpressRouteCircuitPeering extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'express_route_circuit_name': expressRouteCircuitName,
+           'express_route_circuit_name': expressRouteCircuitName.encodeAs(
+             'name',
+           ),
            'ipv4_enabled': ?ipv4Enabled,
            'peer_asn': ?peerAsn,
            'peering_type': peeringType,
            'primary_peer_address_prefix': ?primaryPeerAddressPrefix,
            'resource_group_name': resourceGroupName.encodeAs('name'),
-           'route_filter_id': ?routeFilterId,
+           'route_filter_id': ?routeFilterId?.encodeAs('id'),
            'secondary_peer_address_prefix': ?secondaryPeerAddressPrefix,
            'shared_key': ?sharedKey,
            'vlan_id': vlanId,

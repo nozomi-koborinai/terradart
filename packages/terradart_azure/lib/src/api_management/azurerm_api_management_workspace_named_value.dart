@@ -3,6 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_management/azurerm_api_management_workspace.dart'
+    show AzurermApiManagementWorkspace;
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+import '../key_vault/azurerm_key_vault_secret.dart' show AzurermKeyVaultSecret;
+
 /// Sensitive field paths for `azurerm_api_management_workspace_named_value`.
 const Set<String> _azurermApiManagementWorkspaceNamedValueSensitive = <String>{
   'value',
@@ -93,14 +99,14 @@ final class ApiManagementWorkspaceNamedValueFromKeyVault {
     required this.secretId,
   });
 
-  final TfArg<String>? identityClientId;
+  final RefTo<AzurermUserAssignedIdentity>? identityClientId;
 
-  final TfArg<String> secretId;
+  final RefTo<AzurermKeyVaultSecret> secretId;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_client_id': ?identityClientId?.toTfJson(),
-    'secret_id': secretId.toTfJson(),
+    'identity_client_id': ?identityClientId?.encodeAs('client_id').toTfJson(),
+    'secret_id': secretId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -108,7 +114,7 @@ final class ApiManagementWorkspaceNamedValueFromKeyVault {
 final class AzurermApiManagementWorkspaceNamedValue extends Resource {
   AzurermApiManagementWorkspaceNamedValue(
     super.localName, {
-    required TfArg<String> apiManagementWorkspaceId,
+    required RefTo<AzurermApiManagementWorkspace> apiManagementWorkspaceId,
     required TfArg<String> displayName,
     required TfArg<String> name,
     TfArg<bool>? secret,
@@ -121,7 +127,9 @@ final class AzurermApiManagementWorkspaceNamedValue extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_management_workspace_id': apiManagementWorkspaceId,
+           'api_management_workspace_id': apiManagementWorkspaceId.encodeAs(
+             'id',
+           ),
            'display_name': displayName,
            'name': name,
            'secret': ?secret,

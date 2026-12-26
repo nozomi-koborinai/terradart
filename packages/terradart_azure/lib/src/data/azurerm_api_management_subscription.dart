@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_management/azurerm_api_management.dart'
+    show AzurermApiManagement;
 import '../api_management/azurerm_api_management_subscription.dart';
 
 /// Sensitive field paths for `azurerm_api_management_subscription`.
@@ -14,7 +16,7 @@ const Set<String> _azurermApiManagementSubscriptionSensitive = <String>{
 final class DataAzurermApiManagementSubscription extends Data {
   DataAzurermApiManagementSubscription(
     super.localName, {
-    required TfArg<String> apiManagementId,
+    required RefTo<AzurermApiManagement> apiManagementId,
     required TfArg<String> subscriptionId,
     super.dependsOn,
     super.provider,
@@ -22,7 +24,7 @@ final class DataAzurermApiManagementSubscription extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_management_id': apiManagementId,
+           'api_management_id': apiManagementId.encodeAs('id'),
            'subscription_id': subscriptionId,
          },
        );

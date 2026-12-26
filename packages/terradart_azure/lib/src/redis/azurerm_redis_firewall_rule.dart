@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../redis/azurerm_redis_cache.dart' show AzurermRedisCache;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_redis_firewall_rule`.
@@ -15,7 +16,7 @@ final class AzurermRedisFirewallRule extends Resource {
     super.localName, {
     required TfArg<String> endIp,
     required TfArg<String> name,
-    required TfArg<String> redisCacheName,
+    required RefTo<AzurermRedisCache> redisCacheName,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     required TfArg<String> startIp,
     super.lifecycle,
@@ -27,7 +28,7 @@ final class AzurermRedisFirewallRule extends Resource {
          argMap: {
            'end_ip': endIp,
            'name': name,
-           'redis_cache_name': redisCacheName,
+           'redis_cache_name': redisCacheName.encodeAs('name'),
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'start_ip': startIp,
          },

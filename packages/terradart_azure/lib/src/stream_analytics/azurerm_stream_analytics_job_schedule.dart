@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../stream_analytics/azurerm_stream_analytics_job.dart'
+    show AzurermStreamAnalyticsJob;
+
 /// Sensitive field paths for `azurerm_stream_analytics_job_schedule`.
 const Set<String> _azurermStreamAnalyticsJobScheduleSensitive = <String>{};
 
@@ -38,7 +41,7 @@ final class AzurermStreamAnalyticsJobSchedule extends Resource {
     super.localName, {
     required StreamAnalyticsJobScheduleStartMode startMode,
     TfArg<String>? startTime,
-    required TfArg<String> streamAnalyticsJobId,
+    required RefTo<AzurermStreamAnalyticsJob> streamAnalyticsJobId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -48,7 +51,7 @@ final class AzurermStreamAnalyticsJobSchedule extends Resource {
          argMap: {
            'start_mode': startMode,
            'start_time': ?startTime,
-           'stream_analytics_job_id': streamAnalyticsJobId,
+           'stream_analytics_job_id': streamAnalyticsJobId.encodeAs('id'),
          },
        );
 

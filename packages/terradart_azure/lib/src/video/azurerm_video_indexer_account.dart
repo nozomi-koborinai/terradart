@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
 
@@ -38,13 +40,13 @@ extension type const VideoIndexerAccountPublicNetworkAccess._(TfArg<String> _)
 final class VideoIndexerAccountIdentity {
   const VideoIndexerAccountIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -60,12 +62,14 @@ final class VideoIndexerAccountStorage {
 
   final RefTo<AzurermStorageAccount> storageAccountId;
 
-  final TfArg<String>? userAssignedIdentityId;
+  final RefTo<AzurermUserAssignedIdentity>? userAssignedIdentityId;
 
   @internal
   Map<String, Object?> encode() => {
     'storage_account_id': storageAccountId.encodeAs('id').toTfJson(),
-    'user_assigned_identity_id': ?userAssignedIdentityId?.toTfJson(),
+    'user_assigned_identity_id': ?userAssignedIdentityId
+        ?.encodeAs('id')
+        .toTfJson(),
   };
 }
 

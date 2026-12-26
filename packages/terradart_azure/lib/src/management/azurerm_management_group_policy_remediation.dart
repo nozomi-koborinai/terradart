@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../management/azurerm_management_group.dart'
+    show AzurermManagementGroup;
+import '../management/azurerm_management_group_policy_assignment.dart'
+    show AzurermManagementGroupPolicyAssignment;
+
 /// Sensitive field paths for `azurerm_management_group_policy_remediation`.
 const Set<String> _azurermManagementGroupPolicyRemediationSensitive =
     <String>{};
@@ -14,10 +19,10 @@ final class AzurermManagementGroupPolicyRemediation extends Resource {
     super.localName, {
     TfArg<num>? failurePercentage,
     TfArg<List<String>>? locationFilters,
-    required TfArg<String> managementGroupId,
+    required RefTo<AzurermManagementGroup> managementGroupId,
     required TfArg<String> name,
     TfArg<num>? parallelDeployments,
-    required TfArg<String> policyAssignmentId,
+    required RefTo<AzurermManagementGroupPolicyAssignment> policyAssignmentId,
     TfArg<String>? policyDefinitionReferenceId,
     TfArg<num>? resourceCount,
     super.lifecycle,
@@ -29,10 +34,10 @@ final class AzurermManagementGroupPolicyRemediation extends Resource {
          argMap: {
            'failure_percentage': ?failurePercentage,
            'location_filters': ?locationFilters,
-           'management_group_id': managementGroupId,
+           'management_group_id': managementGroupId.encodeAs('id'),
            'name': name,
            'parallel_deployments': ?parallelDeployments,
-           'policy_assignment_id': policyAssignmentId,
+           'policy_assignment_id': policyAssignmentId.encodeAs('id'),
            'policy_definition_reference_id': ?policyDefinitionReferenceId,
            'resource_count': ?resourceCount,
          },

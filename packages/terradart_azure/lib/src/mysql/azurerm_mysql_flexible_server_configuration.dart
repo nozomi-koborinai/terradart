@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../mysql/azurerm_mysql_flexible_server.dart'
+    show AzurermMysqlFlexibleServer;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_mysql_flexible_server_configuration`.
@@ -16,7 +18,7 @@ final class AzurermMysqlFlexibleServerConfiguration extends Resource {
     super.localName, {
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
-    required TfArg<String> serverName,
+    required RefTo<AzurermMysqlFlexibleServer> serverName,
     required TfArg<String> value,
     super.lifecycle,
     super.dependsOn,
@@ -27,7 +29,7 @@ final class AzurermMysqlFlexibleServerConfiguration extends Resource {
          argMap: {
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
-           'server_name': serverName,
+           'server_name': serverName.encodeAs('name'),
            'value': value,
          },
        );

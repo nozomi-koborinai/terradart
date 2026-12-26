@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../databricks/azurerm_databricks_workspace.dart'
+    show AzurermDatabricksWorkspace;
+import '../network/azurerm_virtual_network.dart' show AzurermVirtualNetwork;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_databricks_virtual_network_peering`.
@@ -18,10 +21,10 @@ final class AzurermDatabricksVirtualNetworkPeering extends Resource {
     TfArg<bool>? allowVirtualNetworkAccess,
     required TfArg<String> name,
     required TfArg<List<String>> remoteAddressSpacePrefixes,
-    required TfArg<String> remoteVirtualNetworkId,
+    required RefTo<AzurermVirtualNetwork> remoteVirtualNetworkId,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     TfArg<bool>? useRemoteGateways,
-    required TfArg<String> workspaceId,
+    required RefTo<AzurermDatabricksWorkspace> workspaceId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -34,10 +37,10 @@ final class AzurermDatabricksVirtualNetworkPeering extends Resource {
            'allow_virtual_network_access': ?allowVirtualNetworkAccess,
            'name': name,
            'remote_address_space_prefixes': remoteAddressSpacePrefixes,
-           'remote_virtual_network_id': remoteVirtualNetworkId,
+           'remote_virtual_network_id': remoteVirtualNetworkId.encodeAs('id'),
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'use_remote_gateways': ?useRemoteGateways,
-           'workspace_id': workspaceId,
+           'workspace_id': workspaceId.encodeAs('id'),
          },
        );
 

@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_management/azurerm_api_management_api.dart'
+    show AzurermApiManagementApi;
+
 /// Sensitive field paths for `azurerm_api_management_api_release`.
 const Set<String> _azurermApiManagementApiReleaseSensitive = <String>{};
 
@@ -11,7 +14,7 @@ const Set<String> _azurermApiManagementApiReleaseSensitive = <String>{};
 final class AzurermApiManagementApiRelease extends Resource {
   AzurermApiManagementApiRelease(
     super.localName, {
-    required TfArg<String> apiId,
+    required RefTo<AzurermApiManagementApi> apiId,
     required TfArg<String> name,
     TfArg<String>? notes,
     super.lifecycle,
@@ -20,7 +23,11 @@ final class AzurermApiManagementApiRelease extends Resource {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'api_id': apiId, 'name': name, 'notes': ?notes},
+         argMap: {
+           'api_id': apiId.encodeAs('id'),
+           'name': name,
+           'notes': ?notes,
+         },
        );
 
   static const String tfType = 'azurerm_api_management_api_release';

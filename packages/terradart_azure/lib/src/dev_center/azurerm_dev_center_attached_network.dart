@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dev_center/azurerm_dev_center.dart' show AzurermDevCenter;
+import '../dev_center/azurerm_dev_center_network_connection.dart'
+    show AzurermDevCenterNetworkConnection;
+
 /// Sensitive field paths for `azurerm_dev_center_attached_network`.
 const Set<String> _azurermDevCenterAttachedNetworkSensitive = <String>{};
 
@@ -9,9 +13,9 @@ const Set<String> _azurermDevCenterAttachedNetworkSensitive = <String>{};
 final class AzurermDevCenterAttachedNetwork extends Resource {
   AzurermDevCenterAttachedNetwork(
     super.localName, {
-    required TfArg<String> devCenterId,
+    required RefTo<AzurermDevCenter> devCenterId,
     required TfArg<String> name,
-    required TfArg<String> networkConnectionId,
+    required RefTo<AzurermDevCenterNetworkConnection> networkConnectionId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -19,9 +23,9 @@ final class AzurermDevCenterAttachedNetwork extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'dev_center_id': devCenterId,
+           'dev_center_id': devCenterId.encodeAs('id'),
            'name': name,
-           'network_connection_id': networkConnectionId,
+           'network_connection_id': networkConnectionId.encodeAs('id'),
          },
        );
 

@@ -3,7 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../healthcare/azurerm_healthcare_workspace.dart'
+    show AzurermHealthcareWorkspace;
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
 
 /// Sensitive field paths for `azurerm_healthcare_fhir_service`.
 const Set<String> _azurermHealthcareFhirServiceSensitive = <String>{};
@@ -130,13 +135,13 @@ extension type const HealthcareFhirServiceAllowedMethods._(TfArg<String> _)
 final class HealthcareFhirServiceIdentity {
   const HealthcareFhirServiceIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -173,14 +178,14 @@ final class AzurermHealthcareFhirService extends Resource {
   AzurermHealthcareFhirService(
     super.localName, {
     TfArg<List<String>>? accessPolicyObjectIds,
-    TfArg<String>? configurationExportStorageAccountName,
+    RefTo<AzurermStorageAccount>? configurationExportStorageAccountName,
     TfArg<List<String>>? containerRegistryLoginServerUrl,
     HealthcareFhirServiceKind? kind,
     required TfArg<String> location,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     TfArg<Map<String, String>>? tags,
-    required TfArg<String> workspaceId,
+    required RefTo<AzurermHealthcareWorkspace> workspaceId,
     required HealthcareFhirServiceAuthentication authentication,
     HealthcareFhirServiceCors? cors,
     HealthcareFhirServiceIdentity? identity,
@@ -194,7 +199,7 @@ final class AzurermHealthcareFhirService extends Resource {
          argMap: {
            'access_policy_object_ids': ?accessPolicyObjectIds,
            'configuration_export_storage_account_name':
-               ?configurationExportStorageAccountName,
+               ?configurationExportStorageAccountName?.encodeAs('name'),
            'container_registry_login_server_url':
                ?containerRegistryLoginServerUrl,
            'kind': ?kind,
@@ -202,7 +207,7 @@ final class AzurermHealthcareFhirService extends Resource {
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'tags': ?tags,
-           'workspace_id': workspaceId,
+           'workspace_id': workspaceId.encodeAs('id'),
            'authentication': TfArg.literal(authentication.encode()),
            if (cors != null) 'cors': TfArg.literal(cors.encode()),
            if (identity != null) 'identity': TfArg.literal(identity.encode()),

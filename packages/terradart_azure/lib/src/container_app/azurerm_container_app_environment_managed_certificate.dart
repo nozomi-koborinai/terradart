@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../container_app/azurerm_container_app_environment.dart'
+    show AzurermContainerAppEnvironment;
+
 /// Sensitive field paths for `azurerm_container_app_environment_managed_certificate`.
 const Set<String> _azurermContainerAppEnvironmentManagedCertificateSensitive =
     <String>{};
@@ -40,7 +43,7 @@ extension type const ContainerAppEnvironmentManagedCertificateDomainControlValid
 final class AzurermContainerAppEnvironmentManagedCertificate extends Resource {
   AzurermContainerAppEnvironmentManagedCertificate(
     super.localName, {
-    required TfArg<String> containerAppEnvironmentId,
+    required RefTo<AzurermContainerAppEnvironment> containerAppEnvironmentId,
     ContainerAppEnvironmentManagedCertificateDomainControlValidation?
     domainControlValidation,
     required TfArg<String> name,
@@ -53,7 +56,9 @@ final class AzurermContainerAppEnvironmentManagedCertificate extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'container_app_environment_id': containerAppEnvironmentId,
+           'container_app_environment_id': containerAppEnvironmentId.encodeAs(
+             'id',
+           ),
            'domain_control_validation': ?domainControlValidation,
            'name': name,
            'subject_name': subjectName,

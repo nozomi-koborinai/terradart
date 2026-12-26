@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/azurerm_dedicated_host.dart' show AzurermDedicatedHost;
+import '../maintenance/azurerm_maintenance_configuration.dart'
+    show AzurermMaintenanceConfiguration;
+
 /// Sensitive field paths for `azurerm_maintenance_assignment_dedicated_host`.
 const Set<String> _azurermMaintenanceAssignmentDedicatedHostSensitive =
     <String>{};
@@ -10,9 +14,9 @@ const Set<String> _azurermMaintenanceAssignmentDedicatedHostSensitive =
 final class AzurermMaintenanceAssignmentDedicatedHost extends Resource {
   AzurermMaintenanceAssignmentDedicatedHost(
     super.localName, {
-    required TfArg<String> dedicatedHostId,
+    required RefTo<AzurermDedicatedHost> dedicatedHostId,
     required TfArg<String> location,
-    required TfArg<String> maintenanceConfigurationId,
+    required RefTo<AzurermMaintenanceConfiguration> maintenanceConfigurationId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -20,9 +24,11 @@ final class AzurermMaintenanceAssignmentDedicatedHost extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'dedicated_host_id': dedicatedHostId,
+           'dedicated_host_id': dedicatedHostId.encodeAs('id'),
            'location': location,
-           'maintenance_configuration_id': maintenanceConfigurationId,
+           'maintenance_configuration_id': maintenanceConfigurationId.encodeAs(
+             'id',
+           ),
          },
        );
 

@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../eventgrid/azurerm_eventgrid_namespace.dart'
+    show AzurermEventgridNamespace;
+
 /// Sensitive field paths for `azurerm_eventgrid_namespace_topic`.
 const Set<String> _azurermEventgridNamespaceTopicSensitive = <String>{};
 
@@ -10,7 +13,7 @@ final class AzurermEventgridNamespaceTopic extends Resource {
   AzurermEventgridNamespaceTopic(
     super.localName, {
     TfArg<num>? eventRetentionInDays,
-    required TfArg<String> eventgridNamespaceId,
+    required RefTo<AzurermEventgridNamespace> eventgridNamespaceId,
     required TfArg<String> name,
     super.lifecycle,
     super.dependsOn,
@@ -20,7 +23,7 @@ final class AzurermEventgridNamespaceTopic extends Resource {
          terraformType: tfType,
          argMap: {
            'event_retention_in_days': ?eventRetentionInDays,
-           'eventgrid_namespace_id': eventgridNamespaceId,
+           'eventgrid_namespace_id': eventgridNamespaceId.encodeAs('id'),
            'name': name,
          },
        );

@@ -2,6 +2,13 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iothub/azurerm_iothub.dart' show AzurermIothub;
+import '../iothub/azurerm_iothub_consumer_group.dart'
+    show AzurermIothubConsumerGroup;
+import '../iothub/azurerm_iothub_shared_access_policy.dart'
+    show AzurermIothubSharedAccessPolicy;
+import '../kusto/azurerm_kusto_cluster.dart' show AzurermKustoCluster;
+import '../kusto/azurerm_kusto_database.dart' show AzurermKustoDatabase;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_kusto_iothub_data_connection`.
@@ -105,19 +112,19 @@ extension type const KustoIothubDataConnectionDatabaseRoutingType._(
 final class AzurermKustoIothubDataConnection extends Resource {
   AzurermKustoIothubDataConnection(
     super.localName, {
-    required TfArg<String> clusterName,
-    required TfArg<String> consumerGroup,
+    required RefTo<AzurermKustoCluster> clusterName,
+    required RefTo<AzurermIothubConsumerGroup> consumerGroup,
     KustoIothubDataConnectionDataFormat? dataFormat,
-    required TfArg<String> databaseName,
+    required RefTo<AzurermKustoDatabase> databaseName,
     KustoIothubDataConnectionDatabaseRoutingType? databaseRoutingType,
     TfArg<List<String>>? eventSystemProperties,
-    required TfArg<String> iothubId,
+    required RefTo<AzurermIothub> iothubId,
     required TfArg<String> location,
     TfArg<String>? mappingRuleName,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     TfArg<String>? retrievalStartDate,
-    required TfArg<String> sharedAccessPolicyName,
+    required RefTo<AzurermIothubSharedAccessPolicy> sharedAccessPolicyName,
     TfArg<String>? tableName,
     super.lifecycle,
     super.dependsOn,
@@ -126,19 +133,19 @@ final class AzurermKustoIothubDataConnection extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cluster_name': clusterName,
-           'consumer_group': consumerGroup,
+           'cluster_name': clusterName.encodeAs('name'),
+           'consumer_group': consumerGroup.encodeAs('name'),
            'data_format': ?dataFormat,
-           'database_name': databaseName,
+           'database_name': databaseName.encodeAs('name'),
            'database_routing_type': ?databaseRoutingType,
            'event_system_properties': ?eventSystemProperties,
-           'iothub_id': iothubId,
+           'iothub_id': iothubId.encodeAs('id'),
            'location': location,
            'mapping_rule_name': ?mappingRuleName,
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'retrieval_start_date': ?retrievalStartDate,
-           'shared_access_policy_name': sharedAccessPolicyName,
+           'shared_access_policy_name': sharedAccessPolicyName.encodeAs('name'),
            'table_name': ?tableName,
          },
        );

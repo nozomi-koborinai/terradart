@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/azurerm_dedicated_host_group.dart'
+    show AzurermDedicatedHostGroup;
+
 /// Sensitive field paths for `azurerm_dedicated_host`.
 const Set<String> _azurermDedicatedHostSensitive = <String>{};
 
@@ -150,7 +153,7 @@ final class AzurermDedicatedHost extends Resource {
   AzurermDedicatedHost(
     super.localName, {
     TfArg<bool>? autoReplaceOnFailure,
-    required TfArg<String> dedicatedHostGroupId,
+    required RefTo<AzurermDedicatedHostGroup> dedicatedHostGroupId,
     DedicatedHostLicenseType? licenseType,
     required TfArg<String> location,
     required TfArg<String> name,
@@ -165,7 +168,7 @@ final class AzurermDedicatedHost extends Resource {
          terraformType: tfType,
          argMap: {
            'auto_replace_on_failure': ?autoReplaceOnFailure,
-           'dedicated_host_group_id': dedicatedHostGroupId,
+           'dedicated_host_group_id': dedicatedHostGroupId.encodeAs('id'),
            'license_type': ?licenseType,
            'location': location,
            'name': name,

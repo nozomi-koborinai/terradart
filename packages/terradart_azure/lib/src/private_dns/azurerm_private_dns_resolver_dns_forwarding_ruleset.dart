@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../private_dns/azurerm_private_dns_resolver_outbound_endpoint.dart'
+    show AzurermPrivateDnsResolverOutboundEndpoint;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_private_dns_resolver_dns_forwarding_ruleset`.
@@ -14,7 +16,8 @@ final class AzurermPrivateDnsResolverDnsForwardingRuleset extends Resource {
     super.localName, {
     required TfArg<String> location,
     required TfArg<String> name,
-    required TfArg<List<String>> privateDnsResolverOutboundEndpointIds,
+    required TfArg<List<RefTo<AzurermPrivateDnsResolverOutboundEndpoint>>>
+    privateDnsResolverOutboundEndpointIds,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
@@ -27,7 +30,7 @@ final class AzurermPrivateDnsResolverDnsForwardingRuleset extends Resource {
            'location': location,
            'name': name,
            'private_dns_resolver_outbound_endpoint_ids':
-               privateDnsResolverOutboundEndpointIds,
+               privateDnsResolverOutboundEndpointIds.encodeAs('id'),
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'tags': ?tags,
          },

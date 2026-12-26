@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../machine_learning/azurerm_machine_learning_workspace.dart'
+    show AzurermMachineLearningWorkspace;
+
 /// Sensitive field paths for `azurerm_machine_learning_datastore_fileshare`.
 const Set<String> _azurermMachineLearningDatastoreFileshareSensitive = <String>{
   'account_key',
@@ -129,7 +132,7 @@ final class AzurermMachineLearningDatastoreFileshare extends Resource {
     MachineLearningDatastoreFileshareServiceDataIdentity? serviceDataIdentity,
     required TfArg<String> storageFileshareId,
     TfArg<Map<String, String>>? tags,
-    required TfArg<String> workspaceId,
+    required RefTo<AzurermMachineLearningWorkspace> workspaceId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -143,7 +146,7 @@ final class AzurermMachineLearningDatastoreFileshare extends Resource {
            'service_data_identity': ?serviceDataIdentity,
            'storage_fileshare_id': storageFileshareId,
            'tags': ?tags,
-           'workspace_id': workspaceId,
+           'workspace_id': workspaceId.encodeAs('id'),
          },
        );
 

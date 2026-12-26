@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/azurerm_shared_image_gallery.dart'
+    show AzurermSharedImageGallery;
+import '../dev_center/azurerm_dev_center.dart' show AzurermDevCenter;
+
 /// Sensitive field paths for `azurerm_dev_center_gallery`.
 const Set<String> _azurermDevCenterGallerySensitive = <String>{};
 
@@ -9,9 +13,9 @@ const Set<String> _azurermDevCenterGallerySensitive = <String>{};
 final class AzurermDevCenterGallery extends Resource {
   AzurermDevCenterGallery(
     super.localName, {
-    required TfArg<String> devCenterId,
+    required RefTo<AzurermDevCenter> devCenterId,
     required TfArg<String> name,
-    required TfArg<String> sharedGalleryId,
+    required RefTo<AzurermSharedImageGallery> sharedGalleryId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -19,9 +23,9 @@ final class AzurermDevCenterGallery extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'dev_center_id': devCenterId,
+           'dev_center_id': devCenterId.encodeAs('id'),
            'name': name,
-           'shared_gallery_id': sharedGalleryId,
+           'shared_gallery_id': sharedGalleryId.encodeAs('id'),
          },
        );
 

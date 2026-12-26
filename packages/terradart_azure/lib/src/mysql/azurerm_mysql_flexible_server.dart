@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+import '../key_vault/azurerm_key_vault_key.dart' show AzurermKeyVaultKey;
+import '../private_dns/azurerm_private_dns_zone.dart'
+    show AzurermPrivateDnsZone;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
@@ -190,22 +195,26 @@ final class MysqlFlexibleServerCustomerManagedKey {
     this.primaryUserAssignedIdentityId,
   });
 
-  final TfArg<String>? geoBackupKeyVaultKeyId;
+  final RefTo<AzurermKeyVaultKey>? geoBackupKeyVaultKeyId;
 
-  final TfArg<String>? geoBackupUserAssignedIdentityId;
+  final RefTo<AzurermUserAssignedIdentity>? geoBackupUserAssignedIdentityId;
 
   final TfArg<String>? keyVaultKeyId;
 
-  final TfArg<String>? primaryUserAssignedIdentityId;
+  final RefTo<AzurermUserAssignedIdentity>? primaryUserAssignedIdentityId;
 
   @internal
   Map<String, Object?> encode() => {
-    'geo_backup_key_vault_key_id': ?geoBackupKeyVaultKeyId?.toTfJson(),
+    'geo_backup_key_vault_key_id': ?geoBackupKeyVaultKeyId
+        ?.encodeAs('id')
+        .toTfJson(),
     'geo_backup_user_assigned_identity_id': ?geoBackupUserAssignedIdentityId
-        ?.toTfJson(),
+        ?.encodeAs('id')
+        .toTfJson(),
     'key_vault_key_id': ?keyVaultKeyId?.toTfJson(),
     'primary_user_assigned_identity_id': ?primaryUserAssignedIdentityId
-        ?.toTfJson(),
+        ?.encodeAs('id')
+        .toTfJson(),
   };
 }
 
@@ -254,13 +263,13 @@ final class MysqlFlexibleServerIdentity {
     required this.type,
   });
 
-  final TfArg<List<String>> identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>> identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': identityIds.toTfJson(),
+    'identity_ids': identityIds.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -337,12 +346,12 @@ final class AzurermMysqlFlexibleServer extends Resource {
     required TfArg<String> location,
     required TfArg<String> name,
     TfArg<String>? pointInTimeRestoreTimeInUtc,
-    TfArg<String>? privateDnsZoneId,
+    RefTo<AzurermPrivateDnsZone>? privateDnsZoneId,
     MysqlFlexibleServerPublicNetworkAccess? publicNetworkAccess,
     MysqlFlexibleServerReplicationRole? replicationRole,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     TfArg<String>? skuName,
-    TfArg<String>? sourceServerId,
+    RefTo<AzurermMysqlFlexibleServer>? sourceServerId,
     TfArg<Map<String, String>>? tags,
     MysqlFlexibleServerVersion? version,
     TfArg<String>? zone,
@@ -368,12 +377,12 @@ final class AzurermMysqlFlexibleServer extends Resource {
            'location': location,
            'name': name,
            'point_in_time_restore_time_in_utc': ?pointInTimeRestoreTimeInUtc,
-           'private_dns_zone_id': ?privateDnsZoneId,
+           'private_dns_zone_id': ?privateDnsZoneId?.encodeAs('id'),
            'public_network_access': ?publicNetworkAccess,
            'replication_role': ?replicationRole,
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'sku_name': ?skuName,
-           'source_server_id': ?sourceServerId,
+           'source_server_id': ?sourceServerId?.encodeAs('id'),
            'tags': ?tags,
            'version': ?version,
            'zone': ?zone,

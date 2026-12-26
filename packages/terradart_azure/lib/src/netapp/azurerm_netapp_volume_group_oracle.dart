@@ -3,6 +3,13 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/azurerm_proximity_placement_group.dart'
+    show AzurermProximityPlacementGroup;
+import '../netapp/azurerm_netapp_account.dart' show AzurermNetappAccount;
+import '../netapp/azurerm_netapp_pool.dart' show AzurermNetappPool;
+import '../netapp/azurerm_netapp_snapshot_policy.dart'
+    show AzurermNetappSnapshotPolicy;
+import '../network/azurerm_private_endpoint.dart' show AzurermPrivateEndpoint;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
@@ -36,11 +43,11 @@ final class NetappVolumeGroupOracleVolume {
     required this.exportPolicyRule,
   });
 
-  final TfArg<String> capacityPoolId;
+  final RefTo<AzurermNetappPool> capacityPoolId;
 
   final NetappVolumeGroupOracleEncryptionKeySource? encryptionKeySource;
 
-  final TfArg<String>? keyVaultPrivateEndpointId;
+  final RefTo<AzurermPrivateEndpoint>? keyVaultPrivateEndpointId;
 
   final TfArg<String> name;
 
@@ -48,7 +55,7 @@ final class NetappVolumeGroupOracleVolume {
 
   final EnumList<NetappVolumeGroupOracleProtocols> protocols;
 
-  final TfArg<String>? proximityPlacementGroupId;
+  final RefTo<AzurermProximityPlacementGroup>? proximityPlacementGroupId;
 
   final NetappVolumeGroupOracleSecurityStyle securityStyle;
 
@@ -80,13 +87,17 @@ final class NetappVolumeGroupOracleVolume {
 
   @internal
   Map<String, Object?> encode() => {
-    'capacity_pool_id': capacityPoolId.toTfJson(),
+    'capacity_pool_id': capacityPoolId.encodeAs('id').toTfJson(),
     'encryption_key_source': ?encryptionKeySource?.toTfJson(),
-    'key_vault_private_endpoint_id': ?keyVaultPrivateEndpointId?.toTfJson(),
+    'key_vault_private_endpoint_id': ?keyVaultPrivateEndpointId
+        ?.encodeAs('id')
+        .toTfJson(),
     'name': name.toTfJson(),
     'network_features': ?networkFeatures?.toTfJson(),
     'protocols': protocols.toTfJson(),
-    'proximity_placement_group_id': ?proximityPlacementGroupId?.toTfJson(),
+    'proximity_placement_group_id': ?proximityPlacementGroupId
+        ?.encodeAs('id')
+        .toTfJson(),
     'security_style': securityStyle.toTfJson(),
     'service_level': serviceLevel.toTfJson(),
     'snapshot_directory_visible': snapshotDirectoryVisible.toTfJson(),
@@ -373,11 +384,11 @@ final class NetappVolumeGroupOracleDataProtectionSnapshotPolicy {
     required this.snapshotPolicyId,
   });
 
-  final TfArg<String> snapshotPolicyId;
+  final RefTo<AzurermNetappSnapshotPolicy> snapshotPolicyId;
 
   @internal
   Map<String, Object?> encode() => {
-    'snapshot_policy_id': snapshotPolicyId.toTfJson(),
+    'snapshot_policy_id': snapshotPolicyId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -425,7 +436,7 @@ final class NetappVolumeGroupOracleExportPolicyRule {
 final class AzurermNetappVolumeGroupOracle extends Resource {
   AzurermNetappVolumeGroupOracle(
     super.localName, {
-    required TfArg<String> accountName,
+    required RefTo<AzurermNetappAccount> accountName,
     required TfArg<String> applicationIdentifier,
     required TfArg<String> groupDescription,
     required TfArg<String> location,
@@ -439,7 +450,7 @@ final class AzurermNetappVolumeGroupOracle extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'account_name': accountName,
+           'account_name': accountName.encodeAs('name'),
            'application_identifier': applicationIdentifier,
            'group_description': groupDescription,
            'location': location,

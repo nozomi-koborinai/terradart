@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../key_vault/azurerm_key_vault_managed_hardware_security_module.dart'
+    show AzurermKeyVaultManagedHardwareSecurityModule;
+import '../key_vault/azurerm_key_vault_managed_hardware_security_module_role_definition.dart'
+    show AzurermKeyVaultManagedHardwareSecurityModuleRoleDefinition;
+
 /// Sensitive field paths for `azurerm_key_vault_managed_hardware_security_module_role_assignment`.
 const Set<String>
 _azurermKeyVaultManagedHardwareSecurityModuleRoleAssignmentSensitive =
@@ -12,10 +17,11 @@ final class AzurermKeyVaultManagedHardwareSecurityModuleRoleAssignment
     extends Resource {
   AzurermKeyVaultManagedHardwareSecurityModuleRoleAssignment(
     super.localName, {
-    required TfArg<String> managedHsmId,
+    required RefTo<AzurermKeyVaultManagedHardwareSecurityModule> managedHsmId,
     required TfArg<String> name,
     required TfArg<String> principalId,
-    required TfArg<String> roleDefinitionId,
+    required RefTo<AzurermKeyVaultManagedHardwareSecurityModuleRoleDefinition>
+    roleDefinitionId,
     required TfArg<String> scope,
     super.lifecycle,
     super.dependsOn,
@@ -24,10 +30,12 @@ final class AzurermKeyVaultManagedHardwareSecurityModuleRoleAssignment
   }) : super(
          terraformType: tfType,
          argMap: {
-           'managed_hsm_id': managedHsmId,
+           'managed_hsm_id': managedHsmId.encodeAs('id'),
            'name': name,
            'principal_id': principalId,
-           'role_definition_id': roleDefinitionId,
+           'role_definition_id': roleDefinitionId.encodeAs(
+             'resource_manager_id',
+           ),
            'scope': scope,
          },
        );

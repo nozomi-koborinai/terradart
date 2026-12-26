@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_management/azurerm_api_management.dart'
+    show AzurermApiManagement;
+import '../api_management/azurerm_api_management_gateway.dart'
+    show AzurermApiManagementGateway;
 import '../api_management/azurerm_api_management_gateway_host_name_configuration.dart';
 
 /// Sensitive field paths for `azurerm_api_management_gateway_host_name_configuration`.
@@ -15,8 +19,8 @@ const Set<String> _azurermApiManagementGatewayHostNameConfigurationSensitive =
 final class DataAzurermApiManagementGatewayHostNameConfiguration extends Data {
   DataAzurermApiManagementGatewayHostNameConfiguration(
     super.localName, {
-    required TfArg<String> apiManagementId,
-    required TfArg<String> gatewayName,
+    required RefTo<AzurermApiManagement> apiManagementId,
+    required RefTo<AzurermApiManagementGateway> gatewayName,
     required TfArg<String> name,
     super.dependsOn,
     super.provider,
@@ -24,8 +28,8 @@ final class DataAzurermApiManagementGatewayHostNameConfiguration extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_management_id': apiManagementId,
-           'gateway_name': gatewayName,
+           'api_management_id': apiManagementId.encodeAs('id'),
+           'gateway_name': gatewayName.encodeAs('name'),
            'name': name,
          },
        );

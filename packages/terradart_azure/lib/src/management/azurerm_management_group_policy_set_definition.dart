@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../management/azurerm_management_group.dart'
+    show AzurermManagementGroup;
+import '../policy/azurerm_policy_definition.dart' show AzurermPolicyDefinition;
+
 /// Sensitive field paths for `azurerm_management_group_policy_set_definition`.
 const Set<String> _azurermManagementGroupPolicySetDefinitionSensitive =
     <String>{};
@@ -87,7 +91,7 @@ final class ManagementGroupPolicySetDefinitionPolicyDefinitionReference {
 
   final TfArg<String>? parameterValues;
 
-  final TfArg<String> policyDefinitionId;
+  final RefTo<AzurermPolicyDefinition> policyDefinitionId;
 
   final TfArg<List<String>>? policyGroupNames;
 
@@ -98,7 +102,7 @@ final class ManagementGroupPolicySetDefinitionPolicyDefinitionReference {
   @internal
   Map<String, Object?> encode() => {
     'parameter_values': ?parameterValues?.toTfJson(),
-    'policy_definition_id': policyDefinitionId.toTfJson(),
+    'policy_definition_id': policyDefinitionId.encodeAs('id').toTfJson(),
     'policy_group_names': ?policyGroupNames?.toTfJson(),
     'reference_id': ?referenceId?.toTfJson(),
     'version': ?version?.toTfJson(),
@@ -111,7 +115,7 @@ final class AzurermManagementGroupPolicySetDefinition extends Resource {
     super.localName, {
     TfArg<String>? description,
     required TfArg<String> displayName,
-    required TfArg<String> managementGroupId,
+    required RefTo<AzurermManagementGroup> managementGroupId,
     TfArg<String>? metadata,
     required TfArg<String> name,
     TfArg<String>? parameters,
@@ -129,7 +133,7 @@ final class AzurermManagementGroupPolicySetDefinition extends Resource {
          argMap: {
            'description': ?description,
            'display_name': displayName,
-           'management_group_id': managementGroupId,
+           'management_group_id': managementGroupId.encodeAs('id'),
            'metadata': ?metadata,
            'name': name,
            'parameters': ?parameters,

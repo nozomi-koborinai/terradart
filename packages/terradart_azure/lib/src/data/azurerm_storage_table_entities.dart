@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../storage/azurerm_storage_table.dart' show AzurermStorageTable;
+
 /// Sensitive field paths for `azurerm_storage_table_entities`.
 const Set<String> _azurermStorageTableEntitiesSensitive = <String>{};
 
@@ -11,7 +13,7 @@ final class DataAzurermStorageTableEntities extends Data {
     super.localName, {
     required TfArg<String> filter,
     TfArg<List<String>>? select,
-    required TfArg<String> storageTableId,
+    required RefTo<AzurermStorageTable> storageTableId,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -20,7 +22,7 @@ final class DataAzurermStorageTableEntities extends Data {
          argMap: {
            'filter': filter,
            'select': ?select,
-           'storage_table_id': storageTableId,
+           'storage_table_id': storageTableId.encodeAs('id'),
          },
        );
 

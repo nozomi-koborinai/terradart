@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../eventgrid/azurerm_eventgrid_partner_registration.dart'
+    show AzurermEventgridPartnerRegistration;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_eventgrid_partner_configuration`.
@@ -22,14 +24,16 @@ final class EventgridPartnerConfigurationPartnerAuthorization {
 
   final TfArg<String>? partnerName;
 
-  final TfArg<String>? partnerRegistrationId;
+  final RefTo<AzurermEventgridPartnerRegistration>? partnerRegistrationId;
 
   @internal
   Map<String, Object?> encode() => {
     'authorization_expiration_time_in_utc': ?authorizationExpirationTimeInUtc
         ?.toTfJson(),
     'partner_name': ?partnerName?.toTfJson(),
-    'partner_registration_id': ?partnerRegistrationId?.toTfJson(),
+    'partner_registration_id': ?partnerRegistrationId
+        ?.encodeAs('partner_registration_id')
+        .toTfJson(),
   };
 }
 

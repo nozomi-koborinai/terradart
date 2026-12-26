@@ -2,6 +2,12 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cosmosdb/azurerm_cosmosdb_account.dart' show AzurermCosmosdbAccount;
+import '../data_protection/azurerm_data_protection_backup_policy_cosmosdb_account.dart'
+    show AzurermDataProtectionBackupPolicyCosmosdbAccount;
+import '../data_protection/azurerm_data_protection_backup_vault.dart'
+    show AzurermDataProtectionBackupVault;
+
 /// Sensitive field paths for `azurerm_data_protection_backup_instance_cosmosdb_account`.
 const Set<String> _azurermDataProtectionBackupInstanceCosmosdbAccountSensitive =
     <String>{};
@@ -11,9 +17,11 @@ final class AzurermDataProtectionBackupInstanceCosmosdbAccount
     extends Resource {
   AzurermDataProtectionBackupInstanceCosmosdbAccount(
     super.localName, {
-    required TfArg<String> cosmosdbAccountId,
-    required TfArg<String> dataProtectionBackupPolicyCosmosdbAccountId,
-    required TfArg<String> dataProtectionBackupVaultId,
+    required RefTo<AzurermCosmosdbAccount> cosmosdbAccountId,
+    required RefTo<AzurermDataProtectionBackupPolicyCosmosdbAccount>
+    dataProtectionBackupPolicyCosmosdbAccountId,
+    required RefTo<AzurermDataProtectionBackupVault>
+    dataProtectionBackupVaultId,
     required TfArg<String> location,
     required TfArg<String> name,
     super.lifecycle,
@@ -23,10 +31,11 @@ final class AzurermDataProtectionBackupInstanceCosmosdbAccount
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cosmosdb_account_id': cosmosdbAccountId,
+           'cosmosdb_account_id': cosmosdbAccountId.encodeAs('id'),
            'data_protection_backup_policy_cosmosdb_account_id':
-               dataProtectionBackupPolicyCosmosdbAccountId,
-           'data_protection_backup_vault_id': dataProtectionBackupVaultId,
+               dataProtectionBackupPolicyCosmosdbAccountId.encodeAs('id'),
+           'data_protection_backup_vault_id': dataProtectionBackupVaultId
+               .encodeAs('id'),
            'location': location,
            'name': name,
          },

@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_management/azurerm_api_management.dart'
+    show AzurermApiManagement;
+
 /// Sensitive field paths for `azurerm_api_management_tag`.
 const Set<String> _azurermApiManagementTagSensitive = <String>{};
 
@@ -11,7 +14,7 @@ const Set<String> _azurermApiManagementTagSensitive = <String>{};
 final class AzurermApiManagementTag extends Resource {
   AzurermApiManagementTag(
     super.localName, {
-    required TfArg<String> apiManagementId,
+    required RefTo<AzurermApiManagement> apiManagementId,
     TfArg<String>? displayName,
     required TfArg<String> name,
     super.lifecycle,
@@ -21,7 +24,7 @@ final class AzurermApiManagementTag extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_management_id': apiManagementId,
+           'api_management_id': apiManagementId.encodeAs('id'),
            'display_name': ?displayName,
            'name': name,
          },

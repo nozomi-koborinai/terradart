@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../search/azurerm_search_service.dart' show AzurermSearchService;
+
 /// Sensitive field paths for `azurerm_search_shared_private_link_service`.
 const Set<String> _azurermSearchSharedPrivateLinkServiceSensitive = <String>{};
 
@@ -11,7 +13,7 @@ final class AzurermSearchSharedPrivateLinkService extends Resource {
     super.localName, {
     required TfArg<String> name,
     TfArg<String>? requestMessage,
-    required TfArg<String> searchServiceId,
+    required RefTo<AzurermSearchService> searchServiceId,
     required TfArg<String> subresourceName,
     required TfArg<String> targetResourceId,
     super.lifecycle,
@@ -23,7 +25,7 @@ final class AzurermSearchSharedPrivateLinkService extends Resource {
          argMap: {
            'name': name,
            'request_message': ?requestMessage,
-           'search_service_id': searchServiceId,
+           'search_service_id': searchServiceId.encodeAs('id'),
            'subresource_name': subresourceName,
            'target_resource_id': targetResourceId,
          },

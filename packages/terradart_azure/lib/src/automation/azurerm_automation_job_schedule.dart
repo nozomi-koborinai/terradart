@@ -2,6 +2,12 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../automation/azurerm_automation_account.dart'
+    show AzurermAutomationAccount;
+import '../automation/azurerm_automation_runbook.dart'
+    show AzurermAutomationRunbook;
+import '../automation/azurerm_automation_schedule.dart'
+    show AzurermAutomationSchedule;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_automation_job_schedule`.
@@ -13,13 +19,13 @@ const Set<String> _azurermAutomationJobScheduleSensitive = <String>{};
 final class AzurermAutomationJobSchedule extends Resource {
   AzurermAutomationJobSchedule(
     super.localName, {
-    required TfArg<String> automationAccountName,
+    required RefTo<AzurermAutomationAccount> automationAccountName,
     TfArg<String>? jobScheduleId,
     TfArg<Map<String, String>>? parameters,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     TfArg<String>? runOn,
-    required TfArg<String> runbookName,
-    required TfArg<String> scheduleName,
+    required RefTo<AzurermAutomationRunbook> runbookName,
+    required RefTo<AzurermAutomationSchedule> scheduleName,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -27,13 +33,13 @@ final class AzurermAutomationJobSchedule extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'automation_account_name': automationAccountName,
+           'automation_account_name': automationAccountName.encodeAs('name'),
            'job_schedule_id': ?jobScheduleId,
            'parameters': ?parameters,
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'run_on': ?runOn,
-           'runbook_name': runbookName,
-           'schedule_name': scheduleName,
+           'runbook_name': runbookName.encodeAs('name'),
+           'schedule_name': scheduleName.encodeAs('name'),
          },
        );
 

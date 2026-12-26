@@ -2,7 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../log_analytics/azurerm_log_analytics_workspace.dart'
+    show AzurermLogAnalyticsWorkspace;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
 
 /// Sensitive field paths for `azurerm_log_analytics_linked_storage_account`.
 const Set<String> _azurermLogAnalyticsLinkedStorageAccountSensitive =
@@ -53,8 +56,8 @@ final class AzurermLogAnalyticsLinkedStorageAccount extends Resource {
     super.localName, {
     required LogAnalyticsLinkedStorageAccountDataSourceType dataSourceType,
     required RefTo<AzurermResourceGroup> resourceGroupName,
-    required TfArg<List<String>> storageAccountIds,
-    required TfArg<String> workspaceId,
+    required TfArg<List<RefTo<AzurermStorageAccount>>> storageAccountIds,
+    required RefTo<AzurermLogAnalyticsWorkspace> workspaceId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -64,8 +67,8 @@ final class AzurermLogAnalyticsLinkedStorageAccount extends Resource {
          argMap: {
            'data_source_type': dataSourceType,
            'resource_group_name': resourceGroupName.encodeAs('name'),
-           'storage_account_ids': storageAccountIds,
-           'workspace_id': workspaceId,
+           'storage_account_ids': storageAccountIds.encodeAs('id'),
+           'workspace_id': workspaceId.encodeAs('id'),
          },
        );
 

@@ -2,7 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../recovery/azurerm_recovery_services_vault.dart'
+    show AzurermRecoveryServicesVault;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../site_recovery/azurerm_site_recovery_fabric.dart'
+    show AzurermSiteRecoveryFabric;
 
 /// Sensitive field paths for `azurerm_site_recovery_protection_container`.
 const Set<String> _azurermSiteRecoveryProtectionContainerSensitive = <String>{};
@@ -18,8 +22,8 @@ final class AzurermSiteRecoveryProtectionContainer extends Resource {
   AzurermSiteRecoveryProtectionContainer(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> recoveryFabricName,
-    required TfArg<String> recoveryVaultName,
+    required RefTo<AzurermSiteRecoveryFabric> recoveryFabricName,
+    required RefTo<AzurermRecoveryServicesVault> recoveryVaultName,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     super.lifecycle,
     super.dependsOn,
@@ -29,8 +33,8 @@ final class AzurermSiteRecoveryProtectionContainer extends Resource {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'recovery_fabric_name': recoveryFabricName,
-           'recovery_vault_name': recoveryVaultName,
+           'recovery_fabric_name': recoveryFabricName.encodeAs('name'),
+           'recovery_vault_name': recoveryVaultName.encodeAs('name'),
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },
        );

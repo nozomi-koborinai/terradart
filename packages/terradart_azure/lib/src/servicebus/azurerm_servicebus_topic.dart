@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../servicebus/azurerm_servicebus_namespace.dart'
+    show AzurermServicebusNamespace;
+
 /// Sensitive field paths for `azurerm_servicebus_topic`.
 const Set<String> _azurermServicebusTopicSensitive = <String>{};
 
@@ -33,7 +36,7 @@ final class AzurermServicebusTopic extends Resource {
     TfArg<num>? maxMessageSizeInKilobytes,
     TfArg<num>? maxSizeInMegabytes,
     required TfArg<String> name,
-    required TfArg<String> namespaceId,
+    required RefTo<AzurermServicebusNamespace> namespaceId,
     TfArg<bool>? partitioningEnabled,
     TfArg<bool>? requiresDuplicateDetection,
     ServicebusTopicStatus? status,
@@ -54,7 +57,7 @@ final class AzurermServicebusTopic extends Resource {
            'max_message_size_in_kilobytes': ?maxMessageSizeInKilobytes,
            'max_size_in_megabytes': ?maxSizeInMegabytes,
            'name': name,
-           'namespace_id': namespaceId,
+           'namespace_id': namespaceId.encodeAs('id'),
            'partitioning_enabled': ?partitioningEnabled,
            'requires_duplicate_detection': ?requiresDuplicateDetection,
            'status': ?status,

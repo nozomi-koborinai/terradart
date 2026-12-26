@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../lb/azurerm_lb.dart' show AzurermLb;
+import '../lb/azurerm_lb_backend_address_pool.dart'
+    show AzurermLbBackendAddressPool;
+
 /// Sensitive field paths for `azurerm_lb_outbound_rule`.
 const Set<String> _azurermLbOutboundRuleSensitive = <String>{};
 
@@ -40,9 +44,9 @@ final class AzurermLbOutboundRule extends Resource {
   AzurermLbOutboundRule(
     super.localName, {
     TfArg<num>? allocatedOutboundPorts,
-    required TfArg<String> backendAddressPoolId,
+    required RefTo<AzurermLbBackendAddressPool> backendAddressPoolId,
     TfArg<num>? idleTimeoutInMinutes,
-    required TfArg<String> loadbalancerId,
+    required RefTo<AzurermLb> loadbalancerId,
     required TfArg<String> name,
     required LbOutboundRuleProtocol protocol,
     TfArg<bool>? tcpResetEnabled,
@@ -55,9 +59,9 @@ final class AzurermLbOutboundRule extends Resource {
          terraformType: tfType,
          argMap: {
            'allocated_outbound_ports': ?allocatedOutboundPorts,
-           'backend_address_pool_id': backendAddressPoolId,
+           'backend_address_pool_id': backendAddressPoolId.encodeAs('id'),
            'idle_timeout_in_minutes': ?idleTimeoutInMinutes,
-           'loadbalancer_id': loadbalancerId,
+           'loadbalancer_id': loadbalancerId.encodeAs('id'),
            'name': name,
            'protocol': protocol,
            'tcp_reset_enabled': ?tcpResetEnabled,

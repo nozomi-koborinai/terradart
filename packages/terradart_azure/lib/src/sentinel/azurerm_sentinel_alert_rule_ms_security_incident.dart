@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../log_analytics/azurerm_log_analytics_workspace.dart'
+    show AzurermLogAnalyticsWorkspace;
+
 /// Sensitive field paths for `azurerm_sentinel_alert_rule_ms_security_incident`.
 const Set<String> _azurermSentinelAlertRuleMsSecurityIncidentSensitive =
     <String>{};
@@ -100,7 +103,7 @@ final class AzurermSentinelAlertRuleMsSecurityIncident extends Resource {
     TfArg<List<String>>? displayNameExcludeFilter,
     TfArg<List<String>>? displayNameFilter,
     TfArg<bool>? enabled,
-    required TfArg<String> logAnalyticsWorkspaceId,
+    required RefTo<AzurermLogAnalyticsWorkspace> logAnalyticsWorkspaceId,
     required TfArg<String> name,
     required SentinelAlertRuleMsSecurityIncidentProductFilter productFilter,
     required EnumList<SentinelAlertRuleMsSecurityIncidentSeverityFilter>
@@ -118,7 +121,7 @@ final class AzurermSentinelAlertRuleMsSecurityIncident extends Resource {
            'display_name_exclude_filter': ?displayNameExcludeFilter,
            'display_name_filter': ?displayNameFilter,
            'enabled': ?enabled,
-           'log_analytics_workspace_id': logAnalyticsWorkspaceId,
+           'log_analytics_workspace_id': logAnalyticsWorkspaceId.encodeAs('id'),
            'name': name,
            'product_filter': productFilter,
            'severity_filter': severityFilter,

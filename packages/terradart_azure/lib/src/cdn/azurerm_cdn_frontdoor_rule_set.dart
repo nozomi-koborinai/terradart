@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cdn/azurerm_cdn_frontdoor_profile.dart'
+    show AzurermCdnFrontdoorProfile;
+
 /// Sensitive field paths for `azurerm_cdn_frontdoor_rule_set`.
 const Set<String> _azurermCdnFrontdoorRuleSetSensitive = <String>{};
 
@@ -11,7 +14,7 @@ const Set<String> _azurermCdnFrontdoorRuleSetSensitive = <String>{};
 final class AzurermCdnFrontdoorRuleSet extends Resource {
   AzurermCdnFrontdoorRuleSet(
     super.localName, {
-    required TfArg<String> cdnFrontdoorProfileId,
+    required RefTo<AzurermCdnFrontdoorProfile> cdnFrontdoorProfileId,
     required TfArg<String> name,
     super.lifecycle,
     super.dependsOn,
@@ -20,7 +23,7 @@ final class AzurermCdnFrontdoorRuleSet extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cdn_frontdoor_profile_id': cdnFrontdoorProfileId,
+           'cdn_frontdoor_profile_id': cdnFrontdoorProfileId.encodeAs('id'),
            'name': name,
          },
        );

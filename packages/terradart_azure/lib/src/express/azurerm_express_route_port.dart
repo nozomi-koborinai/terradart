@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+import '../key_vault/azurerm_key_vault_secret.dart' show AzurermKeyVaultSecret;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_express_route_port`.
@@ -51,13 +54,13 @@ extension type const ExpressRoutePortEncapsulation._(TfArg<String> _)
 final class ExpressRoutePortIdentity {
   const ExpressRoutePortIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -76,20 +79,24 @@ final class ExpressRoutePortLink1 {
 
   final TfArg<bool>? adminEnabled;
 
-  final TfArg<String>? macsecCakKeyvaultSecretId;
+  final RefTo<AzurermKeyVaultSecret>? macsecCakKeyvaultSecretId;
 
   final TfArg<String>? macsecCipher;
 
-  final TfArg<String>? macsecCknKeyvaultSecretId;
+  final RefTo<AzurermKeyVaultSecret>? macsecCknKeyvaultSecretId;
 
   final TfArg<bool>? macsecSciEnabled;
 
   @internal
   Map<String, Object?> encode() => {
     'admin_enabled': ?adminEnabled?.toTfJson(),
-    'macsec_cak_keyvault_secret_id': ?macsecCakKeyvaultSecretId?.toTfJson(),
+    'macsec_cak_keyvault_secret_id': ?macsecCakKeyvaultSecretId
+        ?.encodeAs('id')
+        .toTfJson(),
     'macsec_cipher': ?macsecCipher?.toTfJson(),
-    'macsec_ckn_keyvault_secret_id': ?macsecCknKeyvaultSecretId?.toTfJson(),
+    'macsec_ckn_keyvault_secret_id': ?macsecCknKeyvaultSecretId
+        ?.encodeAs('id')
+        .toTfJson(),
     'macsec_sci_enabled': ?macsecSciEnabled?.toTfJson(),
   };
 }
@@ -108,20 +115,24 @@ final class ExpressRoutePortLink2 {
 
   final TfArg<bool>? adminEnabled;
 
-  final TfArg<String>? macsecCakKeyvaultSecretId;
+  final RefTo<AzurermKeyVaultSecret>? macsecCakKeyvaultSecretId;
 
   final TfArg<String>? macsecCipher;
 
-  final TfArg<String>? macsecCknKeyvaultSecretId;
+  final RefTo<AzurermKeyVaultSecret>? macsecCknKeyvaultSecretId;
 
   final TfArg<bool>? macsecSciEnabled;
 
   @internal
   Map<String, Object?> encode() => {
     'admin_enabled': ?adminEnabled?.toTfJson(),
-    'macsec_cak_keyvault_secret_id': ?macsecCakKeyvaultSecretId?.toTfJson(),
+    'macsec_cak_keyvault_secret_id': ?macsecCakKeyvaultSecretId
+        ?.encodeAs('id')
+        .toTfJson(),
     'macsec_cipher': ?macsecCipher?.toTfJson(),
-    'macsec_ckn_keyvault_secret_id': ?macsecCknKeyvaultSecretId?.toTfJson(),
+    'macsec_ckn_keyvault_secret_id': ?macsecCknKeyvaultSecretId
+        ?.encodeAs('id')
+        .toTfJson(),
     'macsec_sci_enabled': ?macsecSciEnabled?.toTfJson(),
   };
 }

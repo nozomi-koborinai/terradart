@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../eventhub/azurerm_eventhub_namespace.dart'
+    show AzurermEventhubNamespace;
 import '../eventhub/azurerm_eventhub_namespace_authorization_rule.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -24,7 +26,7 @@ final class DataAzurermEventhubNamespaceAuthorizationRule extends Data {
   DataAzurermEventhubNamespaceAuthorizationRule(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> namespaceName,
+    required RefTo<AzurermEventhubNamespace> namespaceName,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     super.dependsOn,
     super.provider,
@@ -33,7 +35,7 @@ final class DataAzurermEventhubNamespaceAuthorizationRule extends Data {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'namespace_name': namespaceName,
+           'namespace_name': namespaceName.encodeAs('name'),
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },
        );

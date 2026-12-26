@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../storage/azurerm_storage_container.dart' show AzurermStorageContainer;
+
 /// Sensitive field paths for `azurerm_resource_group_cost_management_export`.
 const Set<String> _azurermResourceGroupCostManagementExportSensitive =
     <String>{};
@@ -36,13 +39,13 @@ final class ResourceGroupCostManagementExportDataStorageLocation {
     required this.rootFolderPath,
   });
 
-  final TfArg<String> containerId;
+  final RefTo<AzurermStorageContainer> containerId;
 
   final TfArg<String> rootFolderPath;
 
   @internal
   Map<String, Object?> encode() => {
-    'container_id': containerId.toTfJson(),
+    'container_id': containerId.encodeAs('id').toTfJson(),
     'root_folder_path': rootFolderPath.toTfJson(),
   };
 }
@@ -57,7 +60,7 @@ final class AzurermResourceGroupCostManagementExport extends Resource {
     required TfArg<String> recurrencePeriodEndDate,
     required TfArg<String> recurrencePeriodStartDate,
     required TfArg<String> recurrenceType,
-    required TfArg<String> resourceGroupId,
+    required RefTo<AzurermResourceGroup> resourceGroupId,
     required ResourceGroupCostManagementExportDataOptions exportDataOptions,
     required ResourceGroupCostManagementExportDataStorageLocation
     exportDataStorageLocation,
@@ -74,7 +77,7 @@ final class AzurermResourceGroupCostManagementExport extends Resource {
            'recurrence_period_end_date': recurrencePeriodEndDate,
            'recurrence_period_start_date': recurrencePeriodStartDate,
            'recurrence_type': recurrenceType,
-           'resource_group_id': resourceGroupId,
+           'resource_group_id': resourceGroupId.encodeAs('id'),
            'export_data_options': TfArg.literal(exportDataOptions.encode()),
            'export_data_storage_location': TfArg.literal(
              exportDataStorageLocation.encode(),

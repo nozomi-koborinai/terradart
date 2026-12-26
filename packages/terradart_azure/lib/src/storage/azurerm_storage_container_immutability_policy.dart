@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../storage/azurerm_storage_container.dart' show AzurermStorageContainer;
+
 /// Sensitive field paths for `azurerm_storage_container_immutability_policy`.
 const Set<String> _azurermStorageContainerImmutabilityPolicySensitive =
     <String>{};
@@ -14,7 +16,7 @@ final class AzurermStorageContainerImmutabilityPolicy extends Resource {
     TfArg<bool>? locked,
     TfArg<bool>? protectedAppendWritesAllEnabled,
     TfArg<bool>? protectedAppendWritesEnabled,
-    required TfArg<String> storageContainerResourceManagerId,
+    required RefTo<AzurermStorageContainer> storageContainerResourceManagerId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -28,7 +30,7 @@ final class AzurermStorageContainerImmutabilityPolicy extends Resource {
                ?protectedAppendWritesAllEnabled,
            'protected_append_writes_enabled': ?protectedAppendWritesEnabled,
            'storage_container_resource_manager_id':
-               storageContainerResourceManagerId,
+               storageContainerResourceManagerId.encodeAs('id'),
          },
        );
 

@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cognitive/azurerm_cognitive_account.dart'
+    show AzurermCognitiveAccount;
+
 /// Sensitive field paths for `azurerm_cognitive_account_connection_account_managed_identity`.
 const Set<String>
 _azurermCognitiveAccountConnectionAccountManagedIdentitySensitive = <String>{};
@@ -47,7 +50,7 @@ final class AzurermCognitiveAccountConnectionAccountManagedIdentity
   AzurermCognitiveAccountConnectionAccountManagedIdentity(
     super.localName, {
     required CognitiveAccountConnectionAccountManagedIdentityCategory category,
-    required TfArg<String> cognitiveAccountId,
+    required RefTo<AzurermCognitiveAccount> cognitiveAccountId,
     required TfArg<Map<String, String>> metadata,
     required TfArg<String> name,
     required TfArg<String> target,
@@ -59,7 +62,7 @@ final class AzurermCognitiveAccountConnectionAccountManagedIdentity
          terraformType: tfType,
          argMap: {
            'category': category,
-           'cognitive_account_id': cognitiveAccountId,
+           'cognitive_account_id': cognitiveAccountId.encodeAs('id'),
            'metadata': metadata,
            'name': name,
            'target': target,

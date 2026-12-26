@@ -3,6 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_management/azurerm_api_management.dart'
+    show AzurermApiManagement;
+import '../api_management/azurerm_api_management_api.dart'
+    show AzurermApiManagementApi;
+import '../api_management/azurerm_api_management_api_schema.dart'
+    show AzurermApiManagementApiSchema;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_api_management_api_operation`.
@@ -63,7 +69,7 @@ final class ApiManagementApiOperationHeader {
 
   final TfArg<bool> required;
 
-  final TfArg<String>? schemaId;
+  final RefTo<AzurermApiManagementApiSchema>? schemaId;
 
   final TfArg<String> type;
 
@@ -79,7 +85,7 @@ final class ApiManagementApiOperationHeader {
     'description': ?description?.toTfJson(),
     'name': name.toTfJson(),
     'required': required.toTfJson(),
-    'schema_id': ?schemaId?.toTfJson(),
+    'schema_id': ?schemaId?.encodeAs('schema_id').toTfJson(),
     'type': type.toTfJson(),
     'type_name': ?typeName?.toTfJson(),
     'values': ?values?.toTfJson(),
@@ -334,8 +340,8 @@ final class ApiManagementApiOperationTemplateParameter {
 final class AzurermApiManagementApiOperation extends Resource {
   AzurermApiManagementApiOperation(
     super.localName, {
-    required TfArg<String> apiManagementName,
-    required TfArg<String> apiName,
+    required RefTo<AzurermApiManagement> apiManagementName,
+    required RefTo<AzurermApiManagementApi> apiName,
     TfArg<String>? description,
     required TfArg<String> displayName,
     required TfArg<String> method,
@@ -352,8 +358,8 @@ final class AzurermApiManagementApiOperation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_management_name': apiManagementName,
-           'api_name': apiName,
+           'api_management_name': apiManagementName.encodeAs('name'),
+           'api_name': apiName.encodeAs('name'),
            'description': ?description,
            'display_name': displayName,
            'method': method,

@@ -2,7 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../eventhub/azurerm_eventhub.dart' show AzurermEventhub;
 import '../eventhub/azurerm_eventhub_consumer_group.dart';
+import '../eventhub/azurerm_eventhub_namespace.dart'
+    show AzurermEventhubNamespace;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_eventhub_consumer_group`.
@@ -15,9 +18,9 @@ const Set<String> _azurermEventhubConsumerGroupSensitive = <String>{};
 final class DataAzurermEventhubConsumerGroup extends Data {
   DataAzurermEventhubConsumerGroup(
     super.localName, {
-    required TfArg<String> eventhubName,
+    required RefTo<AzurermEventhub> eventhubName,
     required TfArg<String> name,
-    required TfArg<String> namespaceName,
+    required RefTo<AzurermEventhubNamespace> namespaceName,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     super.dependsOn,
     super.provider,
@@ -25,9 +28,9 @@ final class DataAzurermEventhubConsumerGroup extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'eventhub_name': eventhubName,
+           'eventhub_name': eventhubName.encodeAs('name'),
            'name': name,
-           'namespace_name': namespaceName,
+           'namespace_name': namespaceName.encodeAs('name'),
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },
        );

@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../log_analytics/azurerm_log_analytics_workspace.dart'
+    show AzurermLogAnalyticsWorkspace;
+import '../logic/azurerm_logic_app_workflow.dart' show AzurermLogicAppWorkflow;
+
 /// Sensitive field paths for `azurerm_sentinel_automation_rule`.
 const Set<String> _azurermSentinelAutomationRuleSensitive = <String>{};
 
@@ -209,7 +213,7 @@ final class SentinelAutomationRuleActionPlaybook {
     this.tenantId,
   });
 
-  final TfArg<String> logicAppId;
+  final RefTo<AzurermLogicAppWorkflow> logicAppId;
 
   final TfArg<num> order;
 
@@ -217,7 +221,7 @@ final class SentinelAutomationRuleActionPlaybook {
 
   @internal
   Map<String, Object?> encode() => {
-    'logic_app_id': logicAppId.toTfJson(),
+    'logic_app_id': logicAppId.encodeAs('id').toTfJson(),
     'order': order.toTfJson(),
     'tenant_id': ?tenantId?.toTfJson(),
   };
@@ -233,7 +237,7 @@ final class AzurermSentinelAutomationRule extends Resource {
     required TfArg<String> displayName,
     TfArg<bool>? enabled,
     TfArg<String>? expiration,
-    required TfArg<String> logAnalyticsWorkspaceId,
+    required RefTo<AzurermLogAnalyticsWorkspace> logAnalyticsWorkspaceId,
     required TfArg<String> name,
     required TfArg<num> order,
     SentinelAutomationRuleTriggersOn? triggersOn,
@@ -252,7 +256,7 @@ final class AzurermSentinelAutomationRule extends Resource {
            'display_name': displayName,
            'enabled': ?enabled,
            'expiration': ?expiration,
-           'log_analytics_workspace_id': logAnalyticsWorkspaceId,
+           'log_analytics_workspace_id': logAnalyticsWorkspaceId.encodeAs('id'),
            'name': name,
            'order': order,
            'triggers_on': ?triggersOn,

@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../application_insights/azurerm_application_insights.dart'
+    show AzurermApplicationInsights;
+
 /// Sensitive field paths for `azurerm_application_insights_api_key`.
 const Set<String> _azurermApplicationInsightsApiKeySensitive = <String>{
   'api_key',
@@ -73,7 +76,7 @@ extension type const ApplicationInsightsApiKeyWritePermissions._(
 final class AzurermApplicationInsightsApiKey extends Resource {
   AzurermApplicationInsightsApiKey(
     super.localName, {
-    required TfArg<String> applicationInsightsId,
+    required RefTo<AzurermApplicationInsights> applicationInsightsId,
     required TfArg<String> name,
     EnumList<ApplicationInsightsApiKeyReadPermissions>? readPermissions,
     EnumList<ApplicationInsightsApiKeyWritePermissions>? writePermissions,
@@ -84,7 +87,7 @@ final class AzurermApplicationInsightsApiKey extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'application_insights_id': applicationInsightsId,
+           'application_insights_id': applicationInsightsId.encodeAs('id'),
            'name': name,
            'read_permissions': ?readPermissions,
            'write_permissions': ?writePermissions,

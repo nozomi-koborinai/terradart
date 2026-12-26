@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../log_analytics/azurerm_log_analytics_workspace.dart'
+    show AzurermLogAnalyticsWorkspace;
+
 /// Sensitive field paths for `azurerm_sentinel_data_connector_office_365`.
 const Set<String> _azurermSentinelDataConnectorOffice365Sensitive = <String>{};
 
@@ -12,7 +15,7 @@ final class AzurermSentinelDataConnectorOffice365 extends Resource {
   AzurermSentinelDataConnectorOffice365(
     super.localName, {
     TfArg<bool>? exchangeEnabled,
-    required TfArg<String> logAnalyticsWorkspaceId,
+    required RefTo<AzurermLogAnalyticsWorkspace> logAnalyticsWorkspaceId,
     required TfArg<String> name,
     TfArg<bool>? sharepointEnabled,
     TfArg<bool>? teamsEnabled,
@@ -25,7 +28,7 @@ final class AzurermSentinelDataConnectorOffice365 extends Resource {
          terraformType: tfType,
          argMap: {
            'exchange_enabled': ?exchangeEnabled,
-           'log_analytics_workspace_id': logAnalyticsWorkspaceId,
+           'log_analytics_workspace_id': logAnalyticsWorkspaceId.encodeAs('id'),
            'name': name,
            'sharepoint_enabled': ?sharepointEnabled,
            'teams_enabled': ?teamsEnabled,

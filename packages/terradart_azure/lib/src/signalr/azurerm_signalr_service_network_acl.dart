@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/azurerm_private_endpoint.dart' show AzurermPrivateEndpoint;
+import '../signalr/azurerm_signalr_service.dart' show AzurermSignalrService;
+
 /// Sensitive field paths for `azurerm_signalr_service_network_acl`.
 const Set<String> _azurermSignalrServiceNetworkAclSensitive = <String>{};
 
@@ -45,13 +48,13 @@ final class SignalrServiceNetworkAclPrivateEndpoint {
   final EnumList<SignalrServiceNetworkAclDeniedRequestTypes>?
   deniedRequestTypes;
 
-  final TfArg<String> id;
+  final RefTo<AzurermPrivateEndpoint> id;
 
   @internal
   Map<String, Object?> encode() => {
     'allowed_request_types': ?allowedRequestTypes?.toTfJson(),
     'denied_request_types': ?deniedRequestTypes?.toTfJson(),
-    'id': id.toTfJson(),
+    'id': id.encodeAs('id').toTfJson(),
   };
 }
 
@@ -207,7 +210,7 @@ final class AzurermSignalrServiceNetworkAcl extends Resource {
   AzurermSignalrServiceNetworkAcl(
     super.localName, {
     required SignalrServiceNetworkAclDefaultAction defaultAction,
-    required TfArg<String> signalrServiceId,
+    required RefTo<AzurermSignalrService> signalrServiceId,
     List<SignalrServiceNetworkAclPrivateEndpoint>? privateEndpoint,
     required SignalrServiceNetworkAclPublicNetwork publicNetwork,
     super.lifecycle,
@@ -218,7 +221,7 @@ final class AzurermSignalrServiceNetworkAcl extends Resource {
          terraformType: tfType,
          argMap: {
            'default_action': defaultAction,
-           'signalr_service_id': signalrServiceId,
+           'signalr_service_id': signalrServiceId.encodeAs('id'),
            if (privateEndpoint != null)
              'private_endpoint': TfArg.literal([
                for (final e in privateEndpoint) e.encode(),

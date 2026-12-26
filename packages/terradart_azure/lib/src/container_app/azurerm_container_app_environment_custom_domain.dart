@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../container_app/azurerm_container_app_environment.dart'
+    show AzurermContainerAppEnvironment;
+
 /// Sensitive field paths for `azurerm_container_app_environment_custom_domain`.
 const Set<String> _azurermContainerAppEnvironmentCustomDomainSensitive =
     <String>{'certificate_password'};
@@ -12,7 +15,7 @@ final class AzurermContainerAppEnvironmentCustomDomain extends Resource {
     super.localName, {
     required TfArg<String> certificateBlobBase64,
     required Sensitive<String> certificatePassword,
-    required TfArg<String> containerAppEnvironmentId,
+    required RefTo<AzurermContainerAppEnvironment> containerAppEnvironmentId,
     required TfArg<String> dnsSuffix,
     super.lifecycle,
     super.dependsOn,
@@ -23,7 +26,9 @@ final class AzurermContainerAppEnvironmentCustomDomain extends Resource {
          argMap: {
            'certificate_blob_base64': certificateBlobBase64,
            'certificate_password': certificatePassword,
-           'container_app_environment_id': containerAppEnvironmentId,
+           'container_app_environment_id': containerAppEnvironmentId.encodeAs(
+             'id',
+           ),
            'dns_suffix': dnsSuffix,
          },
        );

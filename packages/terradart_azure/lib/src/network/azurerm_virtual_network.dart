@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/azurerm_network_ddos_protection_plan.dart'
+    show AzurermNetworkDdosProtectionPlan;
+import '../network/azurerm_network_manager_ipam_pool.dart'
+    show AzurermNetworkManagerIpamPool;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_virtual_network`.
@@ -120,12 +124,12 @@ final class VirtualNetworkDdosProtectionPlan {
 
   final TfArg<bool> enable;
 
-  final TfArg<String> id;
+  final RefTo<AzurermNetworkDdosProtectionPlan> id;
 
   @internal
   Map<String, Object?> encode() => {
     'enable': enable.toTfJson(),
-    'id': id.toTfJson(),
+    'id': id.encodeAs('id').toTfJson(),
   };
 }
 
@@ -172,13 +176,13 @@ final class VirtualNetworkIpAddressPool {
     required this.numberOfIpAddresses,
   });
 
-  final TfArg<String> id;
+  final RefTo<AzurermNetworkManagerIpamPool> id;
 
   final TfArg<String> numberOfIpAddresses;
 
   @internal
   Map<String, Object?> encode() => {
-    'id': id.toTfJson(),
+    'id': id.encodeAs('id').toTfJson(),
     'number_of_ip_addresses': numberOfIpAddresses.toTfJson(),
   };
 }

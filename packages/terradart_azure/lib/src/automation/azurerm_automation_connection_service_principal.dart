@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../automation/azurerm_automation_account.dart'
+    show AzurermAutomationAccount;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_automation_connection_service_principal`.
@@ -15,7 +17,7 @@ final class AzurermAutomationConnectionServicePrincipal extends Resource {
   AzurermAutomationConnectionServicePrincipal(
     super.localName, {
     required TfArg<String> applicationId,
-    required TfArg<String> automationAccountName,
+    required RefTo<AzurermAutomationAccount> automationAccountName,
     required TfArg<String> certificateThumbprint,
     TfArg<String>? description,
     required TfArg<String> name,
@@ -30,7 +32,7 @@ final class AzurermAutomationConnectionServicePrincipal extends Resource {
          terraformType: tfType,
          argMap: {
            'application_id': applicationId,
-           'automation_account_name': automationAccountName,
+           'automation_account_name': automationAccountName.encodeAs('name'),
            'certificate_thumbprint': certificateThumbprint,
            'description': ?description,
            'name': name,

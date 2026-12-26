@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../mssql/azurerm_mssql_server.dart' show AzurermMssqlServer;
+import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+
 /// Sensitive field paths for `azurerm_mssql_server_extended_auditing_policy`.
 const Set<String> _azurermMssqlServerExtendedAuditingPolicySensitive = <String>{
   'storage_account_access_key',
@@ -15,12 +18,12 @@ final class AzurermMssqlServerExtendedAuditingPolicy extends Resource {
   AzurermMssqlServerExtendedAuditingPolicy(
     super.localName, {
     TfArg<List<String>>? auditActionsAndGroups,
-    TfArg<String>? blobStorageEndpoint,
+    RefTo<AzurermStorageAccount>? blobStorageEndpoint,
     TfArg<bool>? enabled,
     TfArg<bool>? logMonitoringEnabled,
     TfArg<String>? predicateExpression,
     TfArg<num>? retentionInDays,
-    required TfArg<String> serverId,
+    required RefTo<AzurermMssqlServer> serverId,
     Sensitive<String>? storageAccountAccessKey,
     TfArg<bool>? storageAccountAccessKeyIsSecondary,
     Sensitive<String>? storageAccountSubscriptionId,
@@ -32,12 +35,14 @@ final class AzurermMssqlServerExtendedAuditingPolicy extends Resource {
          terraformType: tfType,
          argMap: {
            'audit_actions_and_groups': ?auditActionsAndGroups,
-           'blob_storage_endpoint': ?blobStorageEndpoint,
+           'blob_storage_endpoint': ?blobStorageEndpoint?.encodeAs(
+             'primary_blob_endpoint',
+           ),
            'enabled': ?enabled,
            'log_monitoring_enabled': ?logMonitoringEnabled,
            'predicate_expression': ?predicateExpression,
            'retention_in_days': ?retentionInDays,
-           'server_id': serverId,
+           'server_id': serverId.encodeAs('id'),
            'storage_account_access_key': ?storageAccountAccessKey,
            'storage_account_access_key_is_secondary':
                ?storageAccountAccessKeyIsSecondary,

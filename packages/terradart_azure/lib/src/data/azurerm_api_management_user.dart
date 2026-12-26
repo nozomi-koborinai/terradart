@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_management/azurerm_api_management.dart'
+    show AzurermApiManagement;
 import '../api_management/azurerm_api_management_user.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -15,7 +17,7 @@ const Set<String> _azurermApiManagementUserSensitive = <String>{};
 final class DataAzurermApiManagementUser extends Data {
   DataAzurermApiManagementUser(
     super.localName, {
-    required TfArg<String> apiManagementName,
+    required RefTo<AzurermApiManagement> apiManagementName,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     required TfArg<String> userId,
     super.dependsOn,
@@ -24,7 +26,7 @@ final class DataAzurermApiManagementUser extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_management_name': apiManagementName,
+           'api_management_name': apiManagementName.encodeAs('name'),
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'user_id': userId,
          },

@@ -4,6 +4,12 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../servicebus/azurerm_servicebus_namespace.dart'
+    show AzurermServicebusNamespace;
+import '../servicebus/azurerm_servicebus_topic.dart'
+    show AzurermServicebusTopic;
+import '../stream_analytics/azurerm_stream_analytics_job.dart'
+    show AzurermStreamAnalyticsJob;
 
 /// Sensitive field paths for `azurerm_stream_analytics_output_servicebus_topic`.
 const Set<String> _azurermStreamAnalyticsOutputServicebusTopicSensitive =
@@ -183,12 +189,12 @@ final class AzurermStreamAnalyticsOutputServicebusTopic extends Resource {
     required TfArg<String> name,
     TfArg<List<String>>? propertyColumns,
     required RefTo<AzurermResourceGroup> resourceGroupName,
-    required TfArg<String> servicebusNamespace,
+    required RefTo<AzurermServicebusNamespace> servicebusNamespace,
     Sensitive<String>? sharedAccessPolicyKey,
     TfArg<String>? sharedAccessPolicyName,
-    required TfArg<String> streamAnalyticsJobName,
+    required RefTo<AzurermStreamAnalyticsJob> streamAnalyticsJobName,
     TfArg<Map<String, String>>? systemPropertyColumns,
-    required TfArg<String> topicName,
+    required RefTo<AzurermServicebusTopic> topicName,
     required StreamAnalyticsOutputServicebusTopicSerialization serialization,
     super.lifecycle,
     super.dependsOn,
@@ -201,12 +207,12 @@ final class AzurermStreamAnalyticsOutputServicebusTopic extends Resource {
            'name': name,
            'property_columns': ?propertyColumns,
            'resource_group_name': resourceGroupName.encodeAs('name'),
-           'servicebus_namespace': servicebusNamespace,
+           'servicebus_namespace': servicebusNamespace.encodeAs('name'),
            'shared_access_policy_key': ?sharedAccessPolicyKey,
            'shared_access_policy_name': ?sharedAccessPolicyName,
-           'stream_analytics_job_name': streamAnalyticsJobName,
+           'stream_analytics_job_name': streamAnalyticsJobName.encodeAs('name'),
            'system_property_columns': ?systemPropertyColumns,
-           'topic_name': topicName,
+           'topic_name': topicName.encodeAs('name'),
            'serialization': TfArg.literal(serialization.encode()),
          },
        );

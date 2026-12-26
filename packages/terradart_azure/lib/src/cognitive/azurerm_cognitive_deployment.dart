@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cognitive/azurerm_cognitive_account.dart'
+    show AzurermCognitiveAccount;
+
 /// Sensitive field paths for `azurerm_cognitive_deployment`.
 const Set<String> _azurermCognitiveDeploymentSensitive = <String>{};
 
@@ -166,7 +169,7 @@ extension type const CognitiveDeploymentTier._(TfArg<String> _)
 final class AzurermCognitiveDeployment extends Resource {
   AzurermCognitiveDeployment(
     super.localName, {
-    required TfArg<String> cognitiveAccountId,
+    required RefTo<AzurermCognitiveAccount> cognitiveAccountId,
     TfArg<bool>? dynamicThrottlingEnabled,
     required TfArg<String> name,
     TfArg<String>? raiPolicyName,
@@ -181,7 +184,7 @@ final class AzurermCognitiveDeployment extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cognitive_account_id': cognitiveAccountId,
+           'cognitive_account_id': cognitiveAccountId.encodeAs('id'),
            'dynamic_throttling_enabled': ?dynamicThrottlingEnabled,
            'name': name,
            'rai_policy_name': ?raiPolicyName,

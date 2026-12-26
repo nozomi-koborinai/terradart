@@ -2,6 +2,12 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cognitive/azurerm_cognitive_account.dart'
+    show AzurermCognitiveAccount;
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+import '../key_vault/azurerm_key_vault_key.dart' show AzurermKeyVaultKey;
+
 /// Sensitive field paths for `azurerm_cognitive_account_customer_managed_key`.
 const Set<String> _azurermCognitiveAccountCustomerManagedKeySensitive =
     <String>{};
@@ -12,9 +18,9 @@ const Set<String> _azurermCognitiveAccountCustomerManagedKeySensitive =
 final class AzurermCognitiveAccountCustomerManagedKey extends Resource {
   AzurermCognitiveAccountCustomerManagedKey(
     super.localName, {
-    required TfArg<String> cognitiveAccountId,
-    TfArg<String>? identityClientId,
-    required TfArg<String> keyVaultKeyId,
+    required RefTo<AzurermCognitiveAccount> cognitiveAccountId,
+    RefTo<AzurermUserAssignedIdentity>? identityClientId,
+    required RefTo<AzurermKeyVaultKey> keyVaultKeyId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -22,9 +28,9 @@ final class AzurermCognitiveAccountCustomerManagedKey extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cognitive_account_id': cognitiveAccountId,
-           'identity_client_id': ?identityClientId,
-           'key_vault_key_id': keyVaultKeyId,
+           'cognitive_account_id': cognitiveAccountId.encodeAs('id'),
+           'identity_client_id': ?identityClientId?.encodeAs('client_id'),
+           'key_vault_key_id': keyVaultKeyId.encodeAs('id'),
          },
        );
 

@@ -3,6 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_factory/azurerm_data_factory.dart' show AzurermDataFactory;
+import '../data_factory/azurerm_data_factory_linked_service_key_vault.dart'
+    show AzurermDataFactoryLinkedServiceKeyVault;
+import '../databricks/azurerm_databricks_workspace.dart'
+    show AzurermDatabricksWorkspace;
+
 /// Sensitive field paths for `azurerm_data_factory_linked_service_azure_databricks`.
 const Set<String> _azurermDataFactoryLinkedServiceAzureDatabricksSensitive =
     <String>{'access_token'};
@@ -26,7 +32,7 @@ sealed class DataFactoryLinkedServiceAzureDatabricksCredential {
 
   /// Sets `msi_workspace_id`.
   const factory DataFactoryLinkedServiceAzureDatabricksCredential.msiWorkspaceId(
-    TfArg<String> msiWorkspaceId,
+    RefTo<AzurermDatabricksWorkspace> msiWorkspaceId,
   ) = DataFactoryLinkedServiceAzureDatabricksCredentialMsiWorkspaceId;
 
   /// The Terraform argument this choice sets.
@@ -98,7 +104,7 @@ final class DataFactoryLinkedServiceAzureDatabricksCredentialMsiWorkspaceId
     this.msiWorkspaceId,
   );
 
-  final TfArg<String> msiWorkspaceId;
+  final RefTo<AzurermDatabricksWorkspace> msiWorkspaceId;
 
   @internal
   @override
@@ -107,13 +113,13 @@ final class DataFactoryLinkedServiceAzureDatabricksCredentialMsiWorkspaceId
   @internal
   @override
   Map<String, Object?> encode() => {
-    'msi_workspace_id': msiWorkspaceId.toTfJson(),
+    'msi_workspace_id': msiWorkspaceId.encodeAs('id').toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'msi_workspace_id': msiWorkspaceId,
+    'msi_workspace_id': msiWorkspaceId.encodeAs('id'),
   };
 }
 
@@ -266,13 +272,13 @@ final class DataFactoryLinkedServiceAzureDatabricksKeyVaultPassword {
     required this.secretName,
   });
 
-  final TfArg<String> linkedServiceName;
+  final RefTo<AzurermDataFactoryLinkedServiceKeyVault> linkedServiceName;
 
   final TfArg<String> secretName;
 
   @internal
   Map<String, Object?> encode() => {
-    'linked_service_name': linkedServiceName.toTfJson(),
+    'linked_service_name': linkedServiceName.encodeAs('name').toTfJson(),
     'secret_name': secretName.toTfJson(),
   };
 }
@@ -340,7 +346,7 @@ final class AzurermDataFactoryLinkedServiceAzureDatabricks extends Resource {
     required TfArg<String> adbDomain,
     TfArg<Map<String, String>>? additionalProperties,
     TfArg<List<String>>? annotations,
-    required TfArg<String> dataFactoryId,
+    required RefTo<AzurermDataFactory> dataFactoryId,
     TfArg<String>? description,
     required DataFactoryLinkedServiceAzureDatabricksCluster cluster,
     TfArg<String>? integrationRuntimeName,
@@ -357,7 +363,7 @@ final class AzurermDataFactoryLinkedServiceAzureDatabricks extends Resource {
            'adb_domain': adbDomain,
            'additional_properties': ?additionalProperties,
            'annotations': ?annotations,
-           'data_factory_id': dataFactoryId,
+           'data_factory_id': dataFactoryId.encodeAs('id'),
            'description': ?description,
            ...cluster.argMap,
            'integration_runtime_name': ?integrationRuntimeName,

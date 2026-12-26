@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../key_vault/azurerm_key_vault_certificate.dart'
+    show AzurermKeyVaultCertificate;
+import '../palo_alto/azurerm_palo_alto_local_rulestack.dart'
+    show AzurermPaloAltoLocalRulestack;
+
 /// Sensitive field paths for `azurerm_palo_alto_local_rulestack_certificate`.
 const Set<String> _azurermPaloAltoLocalRulestackCertificateSensitive =
     <String>{};
@@ -16,7 +21,7 @@ sealed class PaloAltoLocalRulestackCertificateSource {
 
   /// Sets `key_vault_certificate_id`.
   const factory PaloAltoLocalRulestackCertificateSource.keyVaultCertificateId(
-    TfArg<String> keyVaultCertificateId,
+    RefTo<AzurermKeyVaultCertificate> keyVaultCertificateId,
   ) = PaloAltoLocalRulestackCertificateSourceKeyVaultCertificateId;
 
   /// Sets `self_signed`.
@@ -44,7 +49,7 @@ final class PaloAltoLocalRulestackCertificateSourceKeyVaultCertificateId
     this.keyVaultCertificateId,
   );
 
-  final TfArg<String> keyVaultCertificateId;
+  final RefTo<AzurermKeyVaultCertificate> keyVaultCertificateId;
 
   @internal
   @override
@@ -53,13 +58,17 @@ final class PaloAltoLocalRulestackCertificateSourceKeyVaultCertificateId
   @internal
   @override
   Map<String, Object?> encode() => {
-    'key_vault_certificate_id': keyVaultCertificateId.toTfJson(),
+    'key_vault_certificate_id': keyVaultCertificateId
+        .encodeAs('versionless_id')
+        .toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'key_vault_certificate_id': keyVaultCertificateId,
+    'key_vault_certificate_id': keyVaultCertificateId.encodeAs(
+      'versionless_id',
+    ),
   };
 }
 
@@ -91,7 +100,7 @@ final class AzurermPaloAltoLocalRulestackCertificate extends Resource {
     TfArg<String>? description,
     required PaloAltoLocalRulestackCertificateSource source,
     required TfArg<String> name,
-    required TfArg<String> rulestackId,
+    required RefTo<AzurermPaloAltoLocalRulestack> rulestackId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -103,7 +112,7 @@ final class AzurermPaloAltoLocalRulestackCertificate extends Resource {
            'description': ?description,
            ...source.argMap,
            'name': name,
-           'rulestack_id': rulestackId,
+           'rulestack_id': rulestackId.encodeAs('id'),
          },
        );
 

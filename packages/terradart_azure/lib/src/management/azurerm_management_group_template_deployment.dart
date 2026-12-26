@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../management/azurerm_management_group.dart'
+    show AzurermManagementGroup;
+
 /// Sensitive field paths for `azurerm_management_group_template_deployment`.
 const Set<String> _azurermManagementGroupTemplateDeploymentSensitive =
     <String>{};
@@ -129,7 +132,7 @@ final class AzurermManagementGroupTemplateDeployment extends Resource {
     super.localName, {
     ManagementGroupTemplateDeploymentDebugLevel? debugLevel,
     required TfArg<String> location,
-    required TfArg<String> managementGroupId,
+    required RefTo<AzurermManagementGroup> managementGroupId,
     required TfArg<String> name,
     TfArg<String>? parametersContent,
     TfArg<Map<String, String>>? tags,
@@ -143,7 +146,7 @@ final class AzurermManagementGroupTemplateDeployment extends Resource {
          argMap: {
            'debug_level': ?debugLevel,
            'location': location,
-           'management_group_id': managementGroupId,
+           'management_group_id': managementGroupId.encodeAs('id'),
            'name': name,
            'parameters_content': ?parametersContent,
            'tags': ?tags,

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../container_registry/azurerm_container_registry.dart'
+    show AzurermContainerRegistry;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_container_registry_scope_map`.
@@ -16,7 +18,7 @@ final class AzurermContainerRegistryScopeMap extends Resource {
   AzurermContainerRegistryScopeMap(
     super.localName, {
     required TfArg<List<String>> actions,
-    required TfArg<String> containerRegistryName,
+    required RefTo<AzurermContainerRegistry> containerRegistryName,
     TfArg<String>? description,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
@@ -28,7 +30,7 @@ final class AzurermContainerRegistryScopeMap extends Resource {
          terraformType: tfType,
          argMap: {
            'actions': actions,
-           'container_registry_name': containerRegistryName,
+           'container_registry_name': containerRegistryName.encodeAs('name'),
            'description': ?description,
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),

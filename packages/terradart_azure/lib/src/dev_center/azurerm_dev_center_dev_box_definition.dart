@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dev_center/azurerm_dev_center.dart' show AzurermDevCenter;
+
 /// Sensitive field paths for `azurerm_dev_center_dev_box_definition`.
 const Set<String> _azurermDevCenterDevBoxDefinitionSensitive = <String>{};
 
@@ -9,7 +11,7 @@ const Set<String> _azurermDevCenterDevBoxDefinitionSensitive = <String>{};
 final class AzurermDevCenterDevBoxDefinition extends Resource {
   AzurermDevCenterDevBoxDefinition(
     super.localName, {
-    required TfArg<String> devCenterId,
+    required RefTo<AzurermDevCenter> devCenterId,
     TfArg<bool>? hibernateSupportEnabled,
     required TfArg<String> imageReferenceId,
     required TfArg<String> location,
@@ -23,7 +25,7 @@ final class AzurermDevCenterDevBoxDefinition extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'dev_center_id': devCenterId,
+           'dev_center_id': devCenterId.encodeAs('id'),
            'hibernate_support_enabled': ?hibernateSupportEnabled,
            'image_reference_id': imageReferenceId,
            'location': location,

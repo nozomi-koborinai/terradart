@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dev_test/azurerm_dev_test_lab.dart' show AzurermDevTestLab;
+import '../dev_test/azurerm_dev_test_virtual_network.dart'
+    show AzurermDevTestVirtualNetwork;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_dev_test_windows_virtual_machine`.
@@ -109,9 +112,9 @@ final class AzurermDevTestWindowsVirtualMachine extends Resource {
     super.localName, {
     TfArg<bool>? allowClaim,
     TfArg<bool>? disallowPublicIpAddress,
-    required TfArg<String> labName,
+    required RefTo<AzurermDevTestLab> labName,
     required TfArg<String> labSubnetName,
-    required TfArg<String> labVirtualNetworkId,
+    required RefTo<AzurermDevTestVirtualNetwork> labVirtualNetworkId,
     required TfArg<String> location,
     required TfArg<String> name,
     TfArg<String>? notes,
@@ -133,9 +136,9 @@ final class AzurermDevTestWindowsVirtualMachine extends Resource {
          argMap: {
            'allow_claim': ?allowClaim,
            'disallow_public_ip_address': ?disallowPublicIpAddress,
-           'lab_name': labName,
+           'lab_name': labName.encodeAs('name'),
            'lab_subnet_name': labSubnetName,
-           'lab_virtual_network_id': labVirtualNetworkId,
+           'lab_virtual_network_id': labVirtualNetworkId.encodeAs('id'),
            'location': location,
            'name': name,
            'notes': ?notes,

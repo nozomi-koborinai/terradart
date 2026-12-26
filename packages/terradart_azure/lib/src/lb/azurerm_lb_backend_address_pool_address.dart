@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../lb/azurerm_lb_backend_address_pool.dart'
+    show AzurermLbBackendAddressPool;
 import '../network/azurerm_virtual_network.dart' show AzurermVirtualNetwork;
 
 /// Sensitive field paths for `azurerm_lb_backend_address_pool_address`.
@@ -97,7 +99,7 @@ final class AzurermLbBackendAddressPoolAddress extends Resource {
   AzurermLbBackendAddressPoolAddress(
     super.localName, {
     LbBackendAddressPoolAddressAttachment? attachment,
-    required TfArg<String> backendAddressPoolId,
+    required RefTo<AzurermLbBackendAddressPool> backendAddressPoolId,
     TfArg<String>? ipAddress,
     required TfArg<String> name,
     super.lifecycle,
@@ -108,7 +110,7 @@ final class AzurermLbBackendAddressPoolAddress extends Resource {
          terraformType: tfType,
          argMap: {
            ...?attachment?.argMap,
-           'backend_address_pool_id': backendAddressPoolId,
+           'backend_address_pool_id': backendAddressPoolId.encodeAs('id'),
            'ip_address': ?ipAddress,
            'name': name,
          },

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_factory/azurerm_data_factory.dart' show AzurermDataFactory;
+
 /// Sensitive field paths for `azurerm_data_factory_integration_runtime_azure`.
 const Set<String> _azurermDataFactoryIntegrationRuntimeAzureSensitive =
     <String>{};
@@ -46,7 +48,7 @@ final class AzurermDataFactoryIntegrationRuntimeAzure extends Resource {
     TfArg<bool>? cleanupEnabled,
     DataFactoryIntegrationRuntimeAzureComputeType? computeType,
     TfArg<num>? coreCount,
-    required TfArg<String> dataFactoryId,
+    required RefTo<AzurermDataFactory> dataFactoryId,
     TfArg<String>? description,
     TfArg<num>? interactiveAuthoringTimeToLiveInMinutes,
     required TfArg<String> location,
@@ -63,7 +65,7 @@ final class AzurermDataFactoryIntegrationRuntimeAzure extends Resource {
            'cleanup_enabled': ?cleanupEnabled,
            'compute_type': ?computeType,
            'core_count': ?coreCount,
-           'data_factory_id': dataFactoryId,
+           'data_factory_id': dataFactoryId.encodeAs('id'),
            'description': ?description,
            'interactive_authoring_time_to_live_in_minutes':
                ?interactiveAuthoringTimeToLiveInMinutes,

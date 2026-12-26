@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../notification/azurerm_notification_hub.dart'
+    show AzurermNotificationHub;
+import '../notification/azurerm_notification_hub_namespace.dart'
+    show AzurermNotificationHubNamespace;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_notification_hub_authorization_rule`.
@@ -22,8 +26,8 @@ final class AzurermNotificationHubAuthorizationRule extends Resource {
     TfArg<bool>? listen,
     TfArg<bool>? manage,
     required TfArg<String> name,
-    required TfArg<String> namespaceName,
-    required TfArg<String> notificationHubName,
+    required RefTo<AzurermNotificationHubNamespace> namespaceName,
+    required RefTo<AzurermNotificationHub> notificationHubName,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     TfArg<bool>? send,
     super.lifecycle,
@@ -36,8 +40,8 @@ final class AzurermNotificationHubAuthorizationRule extends Resource {
            'listen': ?listen,
            'manage': ?manage,
            'name': name,
-           'namespace_name': namespaceName,
-           'notification_hub_name': notificationHubName,
+           'namespace_name': namespaceName.encodeAs('name'),
+           'notification_hub_name': notificationHubName.encodeAs('name'),
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'send': ?send,
          },

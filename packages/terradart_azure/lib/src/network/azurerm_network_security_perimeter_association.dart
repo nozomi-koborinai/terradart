@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/azurerm_network_security_perimeter_profile.dart'
+    show AzurermNetworkSecurityPerimeterProfile;
+
 /// Sensitive field paths for `azurerm_network_security_perimeter_association`.
 const Set<String> _azurermNetworkSecurityPerimeterAssociationSensitive =
     <String>{};
@@ -41,7 +44,8 @@ final class AzurermNetworkSecurityPerimeterAssociation extends Resource {
     super.localName, {
     required NetworkSecurityPerimeterAssociationAccessMode accessMode,
     required TfArg<String> name,
-    required TfArg<String> networkSecurityPerimeterProfileId,
+    required RefTo<AzurermNetworkSecurityPerimeterProfile>
+    networkSecurityPerimeterProfileId,
     required TfArg<String> resourceId,
     super.lifecycle,
     super.dependsOn,
@@ -53,7 +57,7 @@ final class AzurermNetworkSecurityPerimeterAssociation extends Resource {
            'access_mode': accessMode,
            'name': name,
            'network_security_perimeter_profile_id':
-               networkSecurityPerimeterProfileId,
+               networkSecurityPerimeterProfileId.encodeAs('id'),
            'resource_id': resourceId,
          },
        );

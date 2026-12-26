@@ -3,6 +3,13 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../automation/azurerm_automation_account.dart'
+    show AzurermAutomationAccount;
+import '../automation/azurerm_automation_runbook.dart'
+    show AzurermAutomationRunbook;
+import '../eventhub/azurerm_eventhub_namespace.dart'
+    show AzurermEventhubNamespace;
+import '../logic/azurerm_logic_app_workflow.dart' show AzurermLogicAppWorkflow;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_monitor_action_group`.
@@ -46,13 +53,13 @@ final class MonitorActionGroupAutomationRunbookReceiver {
     required this.webhookResourceId,
   });
 
-  final TfArg<String> automationAccountId;
+  final RefTo<AzurermAutomationAccount> automationAccountId;
 
   final TfArg<bool> isGlobalRunbook;
 
   final TfArg<String> name;
 
-  final TfArg<String> runbookName;
+  final RefTo<AzurermAutomationRunbook> runbookName;
 
   final TfArg<String> serviceUri;
 
@@ -62,10 +69,10 @@ final class MonitorActionGroupAutomationRunbookReceiver {
 
   @internal
   Map<String, Object?> encode() => {
-    'automation_account_id': automationAccountId.toTfJson(),
+    'automation_account_id': automationAccountId.encodeAs('id').toTfJson(),
     'is_global_runbook': isGlobalRunbook.toTfJson(),
     'name': name.toTfJson(),
-    'runbook_name': runbookName.toTfJson(),
+    'runbook_name': runbookName.encodeAs('name').toTfJson(),
     'service_uri': serviceUri.toTfJson(),
     'use_common_alert_schema': ?useCommonAlertSchema?.toTfJson(),
     'webhook_resource_id': webhookResourceId.toTfJson(),
@@ -163,7 +170,7 @@ final class MonitorActionGroupEventHubReceiver {
 
   final TfArg<String> eventHubName;
 
-  final TfArg<String> eventHubNamespace;
+  final RefTo<AzurermEventhubNamespace> eventHubNamespace;
 
   final TfArg<String> name;
 
@@ -176,7 +183,7 @@ final class MonitorActionGroupEventHubReceiver {
   @internal
   Map<String, Object?> encode() => {
     'event_hub_name': eventHubName.toTfJson(),
-    'event_hub_namespace': eventHubNamespace.toTfJson(),
+    'event_hub_namespace': eventHubNamespace.encodeAs('name').toTfJson(),
     'name': name.toTfJson(),
     'subscription_id': ?subscriptionId?.toTfJson(),
     'tenant_id': ?tenantId?.toTfJson(),
@@ -231,7 +238,7 @@ final class MonitorActionGroupLogicAppReceiver {
 
   final TfArg<String> name;
 
-  final TfArg<String> resourceId;
+  final RefTo<AzurermLogicAppWorkflow> resourceId;
 
   final TfArg<bool>? useCommonAlertSchema;
 
@@ -239,7 +246,7 @@ final class MonitorActionGroupLogicAppReceiver {
   Map<String, Object?> encode() => {
     'callback_url': callbackUrl.toTfJson(),
     'name': name.toTfJson(),
-    'resource_id': resourceId.toTfJson(),
+    'resource_id': resourceId.encodeAs('id').toTfJson(),
     'use_common_alert_schema': ?useCommonAlertSchema?.toTfJson(),
   };
 }

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_factory/azurerm_data_factory.dart' show AzurermDataFactory;
+
 /// Sensitive field paths for `azurerm_data_factory_pipeline`.
 const Set<String> _azurermDataFactoryPipelineSensitive = <String>{};
 
@@ -14,7 +16,7 @@ final class AzurermDataFactoryPipeline extends Resource {
     TfArg<String>? activitiesJson,
     TfArg<List<String>>? annotations,
     TfArg<num>? concurrency,
-    required TfArg<String> dataFactoryId,
+    required RefTo<AzurermDataFactory> dataFactoryId,
     TfArg<String>? description,
     TfArg<String>? folder,
     TfArg<String>? monitorMetricsAfterDuration,
@@ -31,7 +33,7 @@ final class AzurermDataFactoryPipeline extends Resource {
            'activities_json': ?activitiesJson,
            'annotations': ?annotations,
            'concurrency': ?concurrency,
-           'data_factory_id': dataFactoryId,
+           'data_factory_id': dataFactoryId.encodeAs('id'),
            'description': ?description,
            'folder': ?folder,
            'monitor_metrics_after_duration': ?monitorMetricsAfterDuration,

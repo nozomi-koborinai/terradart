@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../monitor/azurerm_monitor_action_group.dart'
+    show AzurermMonitorActionGroup;
+import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+
 /// Sensitive field paths for `azurerm_consumption_budget_resource_group`.
 const Set<String> _azurermConsumptionBudgetResourceGroupSensitive = <String>{};
 
@@ -88,7 +92,7 @@ final class ConsumptionBudgetResourceGroupNotification {
 
   final TfArg<List<String>>? contactEmails;
 
-  final TfArg<List<String>>? contactGroups;
+  final TfArg<List<RefTo<AzurermMonitorActionGroup>>>? contactGroups;
 
   final TfArg<List<String>>? contactRoles;
 
@@ -103,7 +107,7 @@ final class ConsumptionBudgetResourceGroupNotification {
   @internal
   Map<String, Object?> encode() => {
     'contact_emails': ?contactEmails?.toTfJson(),
-    'contact_groups': ?contactGroups?.toTfJson(),
+    'contact_groups': ?contactGroups?.encodeAs('id').toTfJson(),
     'contact_roles': ?contactRoles?.toTfJson(),
     'enabled': ?enabled?.toTfJson(),
     'operator': operator.toTfJson(),
@@ -139,7 +143,7 @@ final class AzurermConsumptionBudgetResourceGroup extends Resource {
     required TfArg<num> amount,
     TfArg<String>? etag,
     required TfArg<String> name,
-    required TfArg<String> resourceGroupId,
+    required RefTo<AzurermResourceGroup> resourceGroupId,
     TfArg<String>? timeGrain,
     ConsumptionBudgetResourceGroupFilter? filter,
     required List<ConsumptionBudgetResourceGroupNotification> notification,
@@ -154,7 +158,7 @@ final class AzurermConsumptionBudgetResourceGroup extends Resource {
            'amount': amount,
            'etag': ?etag,
            'name': name,
-           'resource_group_id': resourceGroupId,
+           'resource_group_id': resourceGroupId.encodeAs('id'),
            'time_grain': ?timeGrain,
            if (filter != null) 'filter': TfArg.literal(filter.encode()),
            'notification': TfArg.literal([

@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dashboard/azurerm_dashboard_grafana.dart'
+    show AzurermDashboardGrafana;
+
 /// Sensitive field paths for `azurerm_dashboard_grafana_managed_private_endpoint`.
 const Set<String> _azurermDashboardGrafanaManagedPrivateEndpointSensitive =
     <String>{};
@@ -10,7 +13,7 @@ const Set<String> _azurermDashboardGrafanaManagedPrivateEndpointSensitive =
 final class AzurermDashboardGrafanaManagedPrivateEndpoint extends Resource {
   AzurermDashboardGrafanaManagedPrivateEndpoint(
     super.localName, {
-    required TfArg<String> grafanaId,
+    required RefTo<AzurermDashboardGrafana> grafanaId,
     TfArg<List<String>>? groupIds,
     required TfArg<String> location,
     required TfArg<String> name,
@@ -26,7 +29,7 @@ final class AzurermDashboardGrafanaManagedPrivateEndpoint extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'grafana_id': grafanaId,
+           'grafana_id': grafanaId.encodeAs('id'),
            'group_ids': ?groupIds,
            'location': location,
            'name': name,

@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../container_app/azurerm_container_app.dart' show AzurermContainerApp;
+import '../container_app/azurerm_container_app_environment_certificate.dart'
+    show AzurermContainerAppEnvironmentCertificate;
+
 /// Sensitive field paths for `azurerm_container_app_custom_domain`.
 const Set<String> _azurermContainerAppCustomDomainSensitive = <String>{};
 
@@ -39,8 +43,9 @@ final class AzurermContainerAppCustomDomain extends Resource {
   AzurermContainerAppCustomDomain(
     super.localName, {
     ContainerAppCustomDomainCertificateBindingType? certificateBindingType,
-    TfArg<String>? containerAppEnvironmentCertificateId,
-    required TfArg<String> containerAppId,
+    RefTo<AzurermContainerAppEnvironmentCertificate>?
+    containerAppEnvironmentCertificateId,
+    required RefTo<AzurermContainerApp> containerAppId,
     required TfArg<String> name,
     super.lifecycle,
     super.dependsOn,
@@ -51,8 +56,8 @@ final class AzurermContainerAppCustomDomain extends Resource {
          argMap: {
            'certificate_binding_type': ?certificateBindingType,
            'container_app_environment_certificate_id':
-               ?containerAppEnvironmentCertificateId,
-           'container_app_id': containerAppId,
+               ?containerAppEnvironmentCertificateId?.encodeAs('id'),
+           'container_app_id': containerAppId.encodeAs('id'),
            'name': name,
          },
        );

@@ -2,7 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../key_vault/azurerm_key_vault_certificate.dart'
+    show AzurermKeyVaultCertificate;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../spring_cloud/azurerm_spring_cloud_service.dart'
+    show AzurermSpringCloudService;
 
 /// Sensitive field paths for `azurerm_spring_cloud_certificate`.
 const Set<String> _azurermSpringCloudCertificateSensitive = <String>{};
@@ -15,10 +19,10 @@ final class AzurermSpringCloudCertificate extends Resource {
     super.localName, {
     TfArg<String>? certificateContent,
     TfArg<bool>? excludePrivateKey,
-    TfArg<String>? keyVaultCertificateId,
+    RefTo<AzurermKeyVaultCertificate>? keyVaultCertificateId,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
-    required TfArg<String> serviceName,
+    required RefTo<AzurermSpringCloudService> serviceName,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -28,10 +32,10 @@ final class AzurermSpringCloudCertificate extends Resource {
          argMap: {
            'certificate_content': ?certificateContent,
            'exclude_private_key': ?excludePrivateKey,
-           'key_vault_certificate_id': ?keyVaultCertificateId,
+           'key_vault_certificate_id': ?keyVaultCertificateId?.encodeAs('id'),
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
-           'service_name': serviceName,
+           'service_name': serviceName.encodeAs('name'),
          },
        );
 

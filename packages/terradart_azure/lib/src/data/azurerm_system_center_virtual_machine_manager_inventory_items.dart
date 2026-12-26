@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../system_center/azurerm_system_center_virtual_machine_manager_server.dart'
+    show AzurermSystemCenterVirtualMachineManagerServer;
+
 /// Sensitive field paths for `azurerm_system_center_virtual_machine_manager_inventory_items`.
 const Set<String>
 _azurermSystemCenterVirtualMachineManagerInventoryItemsSensitive = <String>{};
@@ -51,7 +54,8 @@ final class DataAzurermSystemCenterVirtualMachineManagerInventoryItems
     super.localName, {
     required DataSystemCenterVirtualMachineManagerInventoryItemsInventoryType
     inventoryType,
-    required TfArg<String> systemCenterVirtualMachineManagerServerId,
+    required RefTo<AzurermSystemCenterVirtualMachineManagerServer>
+    systemCenterVirtualMachineManagerServerId,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -60,7 +64,7 @@ final class DataAzurermSystemCenterVirtualMachineManagerInventoryItems
          argMap: {
            'inventory_type': inventoryType,
            'system_center_virtual_machine_manager_server_id':
-               systemCenterVirtualMachineManagerServerId,
+               systemCenterVirtualMachineManagerServerId.encodeAs('id'),
          },
        );
 

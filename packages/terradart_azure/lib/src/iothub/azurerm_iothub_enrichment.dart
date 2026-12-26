@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iothub/azurerm_iothub.dart' show AzurermIothub;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_iothub_enrichment`.
@@ -14,7 +15,7 @@ final class AzurermIothubEnrichment extends Resource {
   AzurermIothubEnrichment(
     super.localName, {
     required TfArg<List<String>> endpointNames,
-    required TfArg<String> iothubName,
+    required RefTo<AzurermIothub> iothubName,
     required TfArg<String> key,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     required TfArg<String> value,
@@ -26,7 +27,7 @@ final class AzurermIothubEnrichment extends Resource {
          terraformType: tfType,
          argMap: {
            'endpoint_names': endpointNames,
-           'iothub_name': iothubName,
+           'iothub_name': iothubName.encodeAs('name'),
            'key': key,
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'value': value,

@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iothub/azurerm_iothub_dps.dart' show AzurermIothubDps;
 import '../iothub/azurerm_iothub_dps_shared_access_policy.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -20,7 +21,7 @@ const Set<String> _azurermIothubDpsSharedAccessPolicySensitive = <String>{
 final class DataAzurermIothubDpsSharedAccessPolicy extends Data {
   DataAzurermIothubDpsSharedAccessPolicy(
     super.localName, {
-    required TfArg<String> iothubDpsName,
+    required RefTo<AzurermIothubDps> iothubDpsName,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     super.dependsOn,
@@ -29,7 +30,7 @@ final class DataAzurermIothubDpsSharedAccessPolicy extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'iothub_dps_name': iothubDpsName,
+           'iothub_dps_name': iothubDpsName.encodeAs('name'),
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },

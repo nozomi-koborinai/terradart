@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../servicebus/azurerm_servicebus_namespace.dart'
+    show AzurermServicebusNamespace;
+import '../servicebus/azurerm_servicebus_namespace_authorization_rule.dart'
+    show AzurermServicebusNamespaceAuthorizationRule;
 import '../servicebus/azurerm_servicebus_namespace_disaster_recovery_config.dart';
 
 /// Sensitive field paths for `azurerm_servicebus_namespace_disaster_recovery_config`.
@@ -20,18 +24,21 @@ const Set<String> _azurermServicebusNamespaceDisasterRecoveryConfigSensitive =
 final class DataAzurermServicebusNamespaceDisasterRecoveryConfig extends Data {
   DataAzurermServicebusNamespaceDisasterRecoveryConfig(
     super.localName, {
-    TfArg<String>? aliasAuthorizationRuleId,
+    RefTo<AzurermServicebusNamespaceAuthorizationRule>?
+    aliasAuthorizationRuleId,
     required TfArg<String> name,
-    required TfArg<String> namespaceId,
+    required RefTo<AzurermServicebusNamespace> namespaceId,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
          argMap: {
-           'alias_authorization_rule_id': ?aliasAuthorizationRuleId,
+           'alias_authorization_rule_id': ?aliasAuthorizationRuleId?.encodeAs(
+             'id',
+           ),
            'name': name,
-           'namespace_id': namespaceId,
+           'namespace_id': namespaceId.encodeAs('id'),
          },
        );
 

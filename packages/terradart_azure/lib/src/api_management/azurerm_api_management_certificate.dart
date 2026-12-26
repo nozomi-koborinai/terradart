@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_management/azurerm_api_management.dart'
+    show AzurermApiManagement;
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_api_management_certificate`.
@@ -90,9 +94,9 @@ final class ApiManagementCertificateSourceKeyVaultSecretId
 final class AzurermApiManagementCertificate extends Resource {
   AzurermApiManagementCertificate(
     super.localName, {
-    required TfArg<String> apiManagementName,
+    required RefTo<AzurermApiManagement> apiManagementName,
     required ApiManagementCertificateSource source,
-    TfArg<String>? keyVaultIdentityClientId,
+    RefTo<AzurermUserAssignedIdentity>? keyVaultIdentityClientId,
     required TfArg<String> name,
     Sensitive<String>? password,
     required RefTo<AzurermResourceGroup> resourceGroupName,
@@ -103,9 +107,11 @@ final class AzurermApiManagementCertificate extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_management_name': apiManagementName,
+           'api_management_name': apiManagementName.encodeAs('name'),
            ...source.argMap,
-           'key_vault_identity_client_id': ?keyVaultIdentityClientId,
+           'key_vault_identity_client_id': ?keyVaultIdentityClientId?.encodeAs(
+             'client_id',
+           ),
            'name': name,
            'password': ?password,
            'resource_group_name': resourceGroupName.encodeAs('name'),

@@ -2,6 +2,13 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/azurerm_managed_disk.dart' show AzurermManagedDisk;
+import '../data_protection/azurerm_data_protection_backup_policy_disk.dart'
+    show AzurermDataProtectionBackupPolicyDisk;
+import '../data_protection/azurerm_data_protection_backup_vault.dart'
+    show AzurermDataProtectionBackupVault;
+import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+
 /// Sensitive field paths for `azurerm_data_protection_backup_instance_disk`.
 const Set<String> _azurermDataProtectionBackupInstanceDiskSensitive =
     <String>{};
@@ -12,13 +19,13 @@ const Set<String> _azurermDataProtectionBackupInstanceDiskSensitive =
 final class AzurermDataProtectionBackupInstanceDisk extends Resource {
   AzurermDataProtectionBackupInstanceDisk(
     super.localName, {
-    required TfArg<String> backupPolicyId,
-    required TfArg<String> diskId,
+    required RefTo<AzurermDataProtectionBackupPolicyDisk> backupPolicyId,
+    required RefTo<AzurermManagedDisk> diskId,
     required TfArg<String> location,
     required TfArg<String> name,
-    required TfArg<String> snapshotResourceGroupName,
+    required RefTo<AzurermResourceGroup> snapshotResourceGroupName,
     TfArg<String>? snapshotSubscriptionId,
-    required TfArg<String> vaultId,
+    required RefTo<AzurermDataProtectionBackupVault> vaultId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -26,13 +33,15 @@ final class AzurermDataProtectionBackupInstanceDisk extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'backup_policy_id': backupPolicyId,
-           'disk_id': diskId,
+           'backup_policy_id': backupPolicyId.encodeAs('id'),
+           'disk_id': diskId.encodeAs('id'),
            'location': location,
            'name': name,
-           'snapshot_resource_group_name': snapshotResourceGroupName,
+           'snapshot_resource_group_name': snapshotResourceGroupName.encodeAs(
+             'name',
+           ),
            'snapshot_subscription_id': ?snapshotSubscriptionId,
-           'vault_id': vaultId,
+           'vault_id': vaultId.encodeAs('id'),
          },
        );
 

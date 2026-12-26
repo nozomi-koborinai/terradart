@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../spring_cloud/azurerm_spring_cloud_app.dart'
+    show AzurermSpringCloudApp;
+
 /// Sensitive field paths for `azurerm_spring_cloud_java_deployment`.
 const Set<String> _azurermSpringCloudJavaDeploymentSensitive = <String>{};
 
@@ -61,7 +64,7 @@ final class AzurermSpringCloudJavaDeployment extends Resource {
     TfArg<String>? jvmOptions,
     required TfArg<String> name,
     SpringCloudJavaDeploymentRuntimeVersion? runtimeVersion,
-    required TfArg<String> springCloudAppId,
+    required RefTo<AzurermSpringCloudApp> springCloudAppId,
     SpringCloudJavaDeploymentQuota? quota,
     super.lifecycle,
     super.dependsOn,
@@ -75,7 +78,7 @@ final class AzurermSpringCloudJavaDeployment extends Resource {
            'jvm_options': ?jvmOptions,
            'name': name,
            'runtime_version': ?runtimeVersion,
-           'spring_cloud_app_id': springCloudAppId,
+           'spring_cloud_app_id': springCloudAppId.encodeAs('id'),
            if (quota != null) 'quota': TfArg.literal(quota.encode()),
          },
        );

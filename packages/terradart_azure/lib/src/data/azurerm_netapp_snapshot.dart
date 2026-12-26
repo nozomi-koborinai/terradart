@@ -2,7 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../netapp/azurerm_netapp_account.dart' show AzurermNetappAccount;
+import '../netapp/azurerm_netapp_pool.dart' show AzurermNetappPool;
 import '../netapp/azurerm_netapp_snapshot.dart';
+import '../netapp/azurerm_netapp_volume.dart' show AzurermNetappVolume;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_netapp_snapshot`.
@@ -15,22 +18,22 @@ const Set<String> _azurermNetappSnapshotSensitive = <String>{};
 final class DataAzurermNetappSnapshot extends Data {
   DataAzurermNetappSnapshot(
     super.localName, {
-    required TfArg<String> accountName,
+    required RefTo<AzurermNetappAccount> accountName,
     required TfArg<String> name,
-    required TfArg<String> poolName,
+    required RefTo<AzurermNetappPool> poolName,
     required RefTo<AzurermResourceGroup> resourceGroupName,
-    required TfArg<String> volumeName,
+    required RefTo<AzurermNetappVolume> volumeName,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
          argMap: {
-           'account_name': accountName,
+           'account_name': accountName.encodeAs('name'),
            'name': name,
-           'pool_name': poolName,
+           'pool_name': poolName.encodeAs('name'),
            'resource_group_name': resourceGroupName.encodeAs('name'),
-           'volume_name': volumeName,
+           'volume_name': volumeName.encodeAs('name'),
          },
        );
 

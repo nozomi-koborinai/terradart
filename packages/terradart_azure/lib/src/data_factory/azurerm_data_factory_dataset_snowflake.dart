@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_factory/azurerm_data_factory.dart' show AzurermDataFactory;
+import '../data_factory/azurerm_data_factory_linked_service_snowflake.dart'
+    show AzurermDataFactoryLinkedServiceSnowflake;
+
 /// Sensitive field paths for `azurerm_data_factory_dataset_snowflake`.
 const Set<String> _azurermDataFactoryDatasetSnowflakeSensitive = <String>{};
 
@@ -168,10 +172,10 @@ final class AzurermDataFactoryDatasetSnowflake extends Resource {
     super.localName, {
     TfArg<Map<String, String>>? additionalProperties,
     TfArg<List<String>>? annotations,
-    required TfArg<String> dataFactoryId,
+    required RefTo<AzurermDataFactory> dataFactoryId,
     TfArg<String>? description,
     TfArg<String>? folder,
-    required TfArg<String> linkedServiceName,
+    required RefTo<AzurermDataFactoryLinkedServiceSnowflake> linkedServiceName,
     required TfArg<String> name,
     TfArg<Map<String, String>>? parameters,
     TfArg<String>? schemaName,
@@ -186,10 +190,10 @@ final class AzurermDataFactoryDatasetSnowflake extends Resource {
          argMap: {
            'additional_properties': ?additionalProperties,
            'annotations': ?annotations,
-           'data_factory_id': dataFactoryId,
+           'data_factory_id': dataFactoryId.encodeAs('id'),
            'description': ?description,
            'folder': ?folder,
-           'linked_service_name': linkedServiceName,
+           'linked_service_name': linkedServiceName.encodeAs('name'),
            'name': name,
            'parameters': ?parameters,
            'schema_name': ?schemaName,

@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../automanage/azurerm_automanage_configuration.dart'
+    show AzurermAutomanageConfiguration;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_stack_hci_cluster`.
@@ -26,7 +28,7 @@ final class StackHciClusterIdentity {
 final class AzurermStackHciCluster extends Resource {
   AzurermStackHciCluster(
     super.localName, {
-    TfArg<String>? automanageConfigurationId,
+    RefTo<AzurermAutomanageConfiguration>? automanageConfigurationId,
     TfArg<String>? clientId,
     required TfArg<String> location,
     required TfArg<String> name,
@@ -41,7 +43,9 @@ final class AzurermStackHciCluster extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'automanage_configuration_id': ?automanageConfigurationId,
+           'automanage_configuration_id': ?automanageConfigurationId?.encodeAs(
+             'id',
+           ),
            'client_id': ?clientId,
            'location': location,
            'name': name,

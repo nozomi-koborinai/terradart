@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../log_analytics/azurerm_log_analytics_workspace.dart'
+    show AzurermLogAnalyticsWorkspace;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_application_insights`.
@@ -72,7 +74,7 @@ final class AzurermApplicationInsights extends Resource {
     TfArg<num>? retentionInDays,
     TfArg<num>? samplingPercentage,
     TfArg<Map<String, String>>? tags,
-    TfArg<String>? workspaceId,
+    RefTo<AzurermLogAnalyticsWorkspace>? workspaceId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -96,7 +98,7 @@ final class AzurermApplicationInsights extends Resource {
            'retention_in_days': ?retentionInDays,
            'sampling_percentage': ?samplingPercentage,
            'tags': ?tags,
-           'workspace_id': ?workspaceId,
+           'workspace_id': ?workspaceId?.encodeAs('id'),
          },
        );
 

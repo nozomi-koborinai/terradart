@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../virtual_wan/azurerm_virtual_hub.dart' show AzurermVirtualHub;
 
 /// Sensitive field paths for `azurerm_express_route_gateway`.
 const Set<String> _azurermExpressRouteGatewaySensitive = <String>{};
@@ -19,7 +20,7 @@ final class AzurermExpressRouteGateway extends Resource {
     required RefTo<AzurermResourceGroup> resourceGroupName,
     required TfArg<num> scaleUnits,
     TfArg<Map<String, String>>? tags,
-    required TfArg<String> virtualHubId,
+    required RefTo<AzurermVirtualHub> virtualHubId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -33,7 +34,7 @@ final class AzurermExpressRouteGateway extends Resource {
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'scale_units': scaleUnits,
            'tags': ?tags,
-           'virtual_hub_id': virtualHubId,
+           'virtual_hub_id': virtualHubId.encodeAs('id'),
          },
        );
 

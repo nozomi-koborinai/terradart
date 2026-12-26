@@ -3,7 +3,13 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+import '../key_vault/azurerm_key_vault_key.dart' show AzurermKeyVaultKey;
+import '../purview/azurerm_purview_account.dart' show AzurermPurviewAccount;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../storage/azurerm_storage_data_lake_gen2_filesystem.dart'
+    show AzurermStorageDataLakeGen2Filesystem;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_synapse_workspace`.
@@ -138,15 +144,19 @@ final class SynapseWorkspaceCustomerManagedKey {
 
   final TfArg<String>? keyName;
 
-  final TfArg<String> keyVersionlessId;
+  final RefTo<AzurermKeyVaultKey> keyVersionlessId;
 
-  final TfArg<String>? userAssignedIdentityId;
+  final RefTo<AzurermUserAssignedIdentity>? userAssignedIdentityId;
 
   @internal
   Map<String, Object?> encode() => {
     'key_name': ?keyName?.toTfJson(),
-    'key_versionless_id': keyVersionlessId.toTfJson(),
-    'user_assigned_identity_id': ?userAssignedIdentityId?.toTfJson(),
+    'key_versionless_id': keyVersionlessId
+        .encodeAs('versionless_id')
+        .toTfJson(),
+    'user_assigned_identity_id': ?userAssignedIdentityId
+        ?.encodeAs('id')
+        .toTfJson(),
   };
 }
 
@@ -192,13 +202,13 @@ final class SynapseWorkspaceGithubRepo {
 final class SynapseWorkspaceIdentity {
   const SynapseWorkspaceIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -218,12 +228,13 @@ final class AzurermSynapseWorkspace extends Resource {
     TfArg<bool>? managedVirtualNetworkEnabled,
     required TfArg<String> name,
     TfArg<bool>? publicNetworkAccessEnabled,
-    TfArg<String>? purviewId,
+    RefTo<AzurermPurviewAccount>? purviewId,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     TfArg<String>? sqlAdministratorLogin,
     Sensitive<String>? sqlAdministratorLoginPassword,
     TfArg<bool>? sqlIdentityControlEnabled,
-    required TfArg<String> storageDataLakeGen2FilesystemId,
+    required RefTo<AzurermStorageDataLakeGen2Filesystem>
+    storageDataLakeGen2FilesystemId,
     TfArg<Map<String, String>>? tags,
     SynapseWorkspaceRepo? repo,
     SynapseWorkspaceCustomerManagedKey? customerManagedKey,
@@ -245,13 +256,13 @@ final class AzurermSynapseWorkspace extends Resource {
            'managed_virtual_network_enabled': ?managedVirtualNetworkEnabled,
            'name': name,
            'public_network_access_enabled': ?publicNetworkAccessEnabled,
-           'purview_id': ?purviewId,
+           'purview_id': ?purviewId?.encodeAs('id'),
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'sql_administrator_login': ?sqlAdministratorLogin,
            'sql_administrator_login_password': ?sqlAdministratorLoginPassword,
            'sql_identity_control_enabled': ?sqlIdentityControlEnabled,
            'storage_data_lake_gen2_filesystem_id':
-               storageDataLakeGen2FilesystemId,
+               storageDataLakeGen2FilesystemId.encodeAs('id'),
            'tags': ?tags,
            ...?repo?.argMap,
            if (customerManagedKey != null)

@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
@@ -107,13 +109,13 @@ final class WorkloadsSapThreeTierVirtualInstanceIdentity {
     required this.type,
   });
 
-  final TfArg<List<String>> identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>> identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': identityIds.toTfJson(),
+    'identity_ids': identityIds.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -133,7 +135,7 @@ final class WorkloadsSapThreeTierVirtualInstanceThreeTierConfiguration {
     this.transportCreateAndMount,
   });
 
-  final TfArg<String> appResourceGroupName;
+  final RefTo<AzurermResourceGroup> appResourceGroupName;
 
   final WorkloadsSapThreeTierVirtualInstanceHighAvailabilityType?
   highAvailabilityType;
@@ -156,7 +158,7 @@ final class WorkloadsSapThreeTierVirtualInstanceThreeTierConfiguration {
 
   @internal
   Map<String, Object?> encode() => {
-    'app_resource_group_name': appResourceGroupName.toTfJson(),
+    'app_resource_group_name': appResourceGroupName.encodeAs('name').toTfJson(),
     'high_availability_type': ?highAvailabilityType?.toTfJson(),
     'secondary_ip_enabled': ?secondaryIpEnabled?.toTfJson(),
     'application_server_configuration': applicationServerConfiguration.encode(),
@@ -863,13 +865,13 @@ final class WorkloadsSapThreeTierVirtualInstanceTransportCreateAndMount {
     this.storageAccountName,
   });
 
-  final TfArg<String>? resourceGroupId;
+  final RefTo<AzurermResourceGroup>? resourceGroupId;
 
   final TfArg<String>? storageAccountName;
 
   @internal
   Map<String, Object?> encode() => {
-    'resource_group_id': ?resourceGroupId?.toTfJson(),
+    'resource_group_id': ?resourceGroupId?.encodeAs('id').toTfJson(),
     'storage_account_name': ?storageAccountName?.toTfJson(),
   };
 }

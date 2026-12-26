@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+import '../key_vault/azurerm_key_vault_key.dart' show AzurermKeyVaultKey;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
@@ -59,18 +62,18 @@ final class ServicebusNamespaceCustomerManagedKey {
     required this.keyVaultKeyId,
   });
 
-  final TfArg<String> identityId;
+  final RefTo<AzurermUserAssignedIdentity> identityId;
 
   final TfArg<bool>? infrastructureEncryptionEnabled;
 
-  final TfArg<String> keyVaultKeyId;
+  final RefTo<AzurermKeyVaultKey> keyVaultKeyId;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_id': identityId.toTfJson(),
+    'identity_id': identityId.encodeAs('id').toTfJson(),
     'infrastructure_encryption_enabled': ?infrastructureEncryptionEnabled
         ?.toTfJson(),
-    'key_vault_key_id': keyVaultKeyId.toTfJson(),
+    'key_vault_key_id': keyVaultKeyId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -80,13 +83,13 @@ final class ServicebusNamespaceCustomerManagedKey {
 final class ServicebusNamespaceIdentity {
   const ServicebusNamespaceIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }

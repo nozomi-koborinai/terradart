@@ -3,6 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../app_service/azurerm_linux_web_app.dart' show AzurermLinuxWebApp;
+import '../app_service/azurerm_service_plan.dart' show AzurermServicePlan;
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../storage/azurerm_storage_share.dart' show AzurermStorageShare;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_linux_web_app_slot`.
@@ -1472,13 +1478,13 @@ extension type const LinuxWebAppSlotConnectionStringType._(TfArg<String> _)
 final class LinuxWebAppSlotIdentity {
   const LinuxWebAppSlotIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -1756,7 +1762,8 @@ final class LinuxWebAppSlotSiteConfig {
 
   final TfArg<String>? autoSwapSlotName;
 
-  final TfArg<String>? containerRegistryManagedIdentityClientId;
+  final RefTo<AzurermUserAssignedIdentity>?
+  containerRegistryManagedIdentityClientId;
 
   final TfArg<bool>? containerRegistryUseManagedIdentity;
 
@@ -1819,7 +1826,9 @@ final class LinuxWebAppSlotSiteConfig {
     'app_command_line': ?appCommandLine?.toTfJson(),
     'auto_swap_slot_name': ?autoSwapSlotName?.toTfJson(),
     'container_registry_managed_identity_client_id':
-        ?containerRegistryManagedIdentityClientId?.toTfJson(),
+        ?containerRegistryManagedIdentityClientId
+            ?.encodeAs('client_id')
+            .toTfJson(),
     'container_registry_use_managed_identity':
         ?containerRegistryUseManagedIdentity?.toTfJson(),
     'default_documents': ?defaultDocuments?.toTfJson(),
@@ -2718,23 +2727,23 @@ final class LinuxWebAppSlotStorageAccount {
 
   final Sensitive<String> accessKey;
 
-  final TfArg<String> accountName;
+  final RefTo<AzurermStorageAccount> accountName;
 
   final TfArg<String>? mountPath;
 
   final TfArg<String> name;
 
-  final TfArg<String> shareName;
+  final RefTo<AzurermStorageShare> shareName;
 
   final LinuxWebAppSlotStorageAccountType type;
 
   @internal
   Map<String, Object?> encode() => {
     'access_key': accessKey.toTfJson(),
-    'account_name': accountName.toTfJson(),
+    'account_name': accountName.encodeAs('name').toTfJson(),
     'mount_path': ?mountPath?.toTfJson(),
     'name': name.toTfJson(),
-    'share_name': shareName.toTfJson(),
+    'share_name': shareName.encodeAs('name').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -2765,7 +2774,7 @@ extension type const LinuxWebAppSlotStorageAccountType._(TfArg<String> _)
 final class AzurermLinuxWebAppSlot extends Resource {
   AzurermLinuxWebAppSlot(
     super.localName, {
-    required TfArg<String> appServiceId,
+    required RefTo<AzurermLinuxWebApp> appServiceId,
     TfArg<Map<String, String>>? appSettings,
     TfArg<bool>? clientAffinityEnabled,
     TfArg<bool>? clientCertificateEnabled,
@@ -2775,10 +2784,10 @@ final class AzurermLinuxWebAppSlot extends Resource {
     TfArg<bool>? endToEndTlsEncryptionEnabled,
     TfArg<bool>? ftpPublishBasicAuthenticationEnabled,
     TfArg<bool>? httpsOnly,
-    TfArg<String>? keyVaultReferenceIdentityId,
+    RefTo<AzurermUserAssignedIdentity>? keyVaultReferenceIdentityId,
     required TfArg<String> name,
     TfArg<bool>? publicNetworkAccessEnabled,
-    TfArg<String>? servicePlanId,
+    RefTo<AzurermServicePlan>? servicePlanId,
     TfArg<Map<String, String>>? tags,
     TfArg<bool>? virtualNetworkBackupRestoreEnabled,
     RefTo<AzurermSubnet>? virtualNetworkSubnetId,
@@ -2800,7 +2809,7 @@ final class AzurermLinuxWebAppSlot extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'app_service_id': appServiceId,
+           'app_service_id': appServiceId.encodeAs('id'),
            'app_settings': ?appSettings,
            'client_affinity_enabled': ?clientAffinityEnabled,
            'client_certificate_enabled': ?clientCertificateEnabled,
@@ -2812,10 +2821,11 @@ final class AzurermLinuxWebAppSlot extends Resource {
            'ftp_publish_basic_authentication_enabled':
                ?ftpPublishBasicAuthenticationEnabled,
            'https_only': ?httpsOnly,
-           'key_vault_reference_identity_id': ?keyVaultReferenceIdentityId,
+           'key_vault_reference_identity_id': ?keyVaultReferenceIdentityId
+               ?.encodeAs('id'),
            'name': name,
            'public_network_access_enabled': ?publicNetworkAccessEnabled,
-           'service_plan_id': ?servicePlanId,
+           'service_plan_id': ?servicePlanId?.encodeAs('id'),
            'tags': ?tags,
            'virtual_network_backup_restore_enabled':
                ?virtualNetworkBackupRestoreEnabled,

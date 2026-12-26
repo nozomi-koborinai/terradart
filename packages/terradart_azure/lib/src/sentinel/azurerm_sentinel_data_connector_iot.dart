@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../log_analytics/azurerm_log_analytics_workspace.dart'
+    show AzurermLogAnalyticsWorkspace;
+
 /// Sensitive field paths for `azurerm_sentinel_data_connector_iot`.
 const Set<String> _azurermSentinelDataConnectorIotSensitive = <String>{};
 
@@ -9,7 +12,7 @@ const Set<String> _azurermSentinelDataConnectorIotSensitive = <String>{};
 final class AzurermSentinelDataConnectorIot extends Resource {
   AzurermSentinelDataConnectorIot(
     super.localName, {
-    required TfArg<String> logAnalyticsWorkspaceId,
+    required RefTo<AzurermLogAnalyticsWorkspace> logAnalyticsWorkspaceId,
     required TfArg<String> name,
     TfArg<String>? subscriptionId,
     super.lifecycle,
@@ -19,7 +22,7 @@ final class AzurermSentinelDataConnectorIot extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'log_analytics_workspace_id': logAnalyticsWorkspaceId,
+           'log_analytics_workspace_id': logAnalyticsWorkspaceId.encodeAs('id'),
            'name': name,
            'subscription_id': ?subscriptionId,
          },

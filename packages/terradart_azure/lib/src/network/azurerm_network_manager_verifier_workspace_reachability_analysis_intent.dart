@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/azurerm_network_manager_verifier_workspace.dart'
+    show AzurermNetworkManagerVerifierWorkspace;
+
 /// Sensitive field paths for `azurerm_network_manager_verifier_workspace_reachability_analysis_intent`.
 const Set<String>
 _azurermNetworkManagerVerifierWorkspaceReachabilityAnalysisIntentSensitive =
@@ -90,7 +93,7 @@ final class AzurermNetworkManagerVerifierWorkspaceReachabilityAnalysisIntent
     required TfArg<String> destinationResourceId,
     required TfArg<String> name,
     required TfArg<String> sourceResourceId,
-    required TfArg<String> verifierWorkspaceId,
+    required RefTo<AzurermNetworkManagerVerifierWorkspace> verifierWorkspaceId,
     required NetworkManagerVerifierWorkspaceReachabilityAnalysisIntentIpTraffic
     ipTraffic,
     super.lifecycle,
@@ -104,7 +107,7 @@ final class AzurermNetworkManagerVerifierWorkspaceReachabilityAnalysisIntent
            'destination_resource_id': destinationResourceId,
            'name': name,
            'source_resource_id': sourceResourceId,
-           'verifier_workspace_id': verifierWorkspaceId,
+           'verifier_workspace_id': verifierWorkspaceId.encodeAs('id'),
            'ip_traffic': TfArg.literal(ipTraffic.encode()),
          },
        );

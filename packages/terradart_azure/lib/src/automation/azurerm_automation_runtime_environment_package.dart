@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../automation/azurerm_automation_runtime_environment.dart'
+    show AzurermAutomationRuntimeEnvironment;
+
 /// Sensitive field paths for `azurerm_automation_runtime_environment_package`.
 const Set<String> _azurermAutomationRuntimeEnvironmentPackageSensitive =
     <String>{};
@@ -10,7 +13,8 @@ const Set<String> _azurermAutomationRuntimeEnvironmentPackageSensitive =
 final class AzurermAutomationRuntimeEnvironmentPackage extends Resource {
   AzurermAutomationRuntimeEnvironmentPackage(
     super.localName, {
-    required TfArg<String> automationRuntimeEnvironmentId,
+    required RefTo<AzurermAutomationRuntimeEnvironment>
+    automationRuntimeEnvironmentId,
     required TfArg<String> contentUri,
     TfArg<String>? contentVersion,
     TfArg<String>? hashAlgorithm,
@@ -23,7 +27,8 @@ final class AzurermAutomationRuntimeEnvironmentPackage extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'automation_runtime_environment_id': automationRuntimeEnvironmentId,
+           'automation_runtime_environment_id': automationRuntimeEnvironmentId
+               .encodeAs('id'),
            'content_uri': contentUri,
            'content_version': ?contentVersion,
            'hash_algorithm': ?hashAlgorithm,

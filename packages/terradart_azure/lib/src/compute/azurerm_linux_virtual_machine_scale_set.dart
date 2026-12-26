@@ -3,10 +3,31 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/azurerm_dedicated_host_group.dart'
+    show AzurermDedicatedHostGroup;
+import '../compute/azurerm_disk_encryption_set.dart'
+    show AzurermDiskEncryptionSet;
+import '../compute/azurerm_gallery_application_version.dart'
+    show AzurermGalleryApplicationVersion;
+import '../compute/azurerm_proximity_placement_group.dart'
+    show AzurermProximityPlacementGroup;
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
 import '../key_vault/azurerm_key_vault.dart' show AzurermKeyVault;
+import '../key_vault/azurerm_key_vault_certificate.dart'
+    show AzurermKeyVaultCertificate;
+import '../lb/azurerm_lb_backend_address_pool.dart'
+    show AzurermLbBackendAddressPool;
+import '../lb/azurerm_lb_nat_pool.dart' show AzurermLbNatPool;
+import '../lb/azurerm_lb_probe.dart' show AzurermLbProbe;
+import '../network/azurerm_application_security_group.dart'
+    show AzurermApplicationSecurityGroup;
 import '../network/azurerm_network_security_group.dart'
     show AzurermNetworkSecurityGroup;
+import '../network/azurerm_public_ip_prefix.dart' show AzurermPublicIpPrefix;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../storage/azurerm_storage_blob.dart' show AzurermStorageBlob;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_linux_virtual_machine_scale_set`.
@@ -184,7 +205,7 @@ sealed class LinuxVirtualMachineScaleSetGroupId {
 
   /// Sets `proximity_placement_group_id`.
   const factory LinuxVirtualMachineScaleSetGroupId.proximityPlacementGroupId(
-    TfArg<String> proximityPlacementGroupId,
+    RefTo<AzurermProximityPlacementGroup> proximityPlacementGroupId,
   ) = LinuxVirtualMachineScaleSetProximityPlacementGroupId;
 
   /// The Terraform argument this choice sets.
@@ -233,7 +254,7 @@ final class LinuxVirtualMachineScaleSetProximityPlacementGroupId
     this.proximityPlacementGroupId,
   );
 
-  final TfArg<String> proximityPlacementGroupId;
+  final RefTo<AzurermProximityPlacementGroup> proximityPlacementGroupId;
 
   @internal
   @override
@@ -242,13 +263,15 @@ final class LinuxVirtualMachineScaleSetProximityPlacementGroupId
   @internal
   @override
   Map<String, Object?> encode() => {
-    'proximity_placement_group_id': proximityPlacementGroupId.toTfJson(),
+    'proximity_placement_group_id': proximityPlacementGroupId
+        .encodeAs('id')
+        .toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'proximity_placement_group_id': proximityPlacementGroupId,
+    'proximity_placement_group_id': proximityPlacementGroupId.encodeAs('id'),
   };
 }
 
@@ -364,11 +387,13 @@ final class LinuxVirtualMachineScaleSetAutomaticOsUpgradePolicy {
 final class LinuxVirtualMachineScaleSetBootDiagnostics {
   const LinuxVirtualMachineScaleSetBootDiagnostics({this.storageAccountUri});
 
-  final TfArg<String>? storageAccountUri;
+  final RefTo<AzurermStorageAccount>? storageAccountUri;
 
   @internal
   Map<String, Object?> encode() => {
-    'storage_account_uri': ?storageAccountUri?.toTfJson(),
+    'storage_account_uri': ?storageAccountUri
+        ?.encodeAs('primary_blob_endpoint')
+        .toTfJson(),
   };
 }
 
@@ -393,7 +418,7 @@ final class LinuxVirtualMachineScaleSetDataDisk {
 
   final LinuxVirtualMachineScaleSetCreateOption? createOption;
 
-  final TfArg<String>? diskEncryptionSetId;
+  final RefTo<AzurermDiskEncryptionSet>? diskEncryptionSetId;
 
   final TfArg<num>? diskIopsReadWrite;
 
@@ -414,7 +439,7 @@ final class LinuxVirtualMachineScaleSetDataDisk {
   Map<String, Object?> encode() => {
     'caching': caching.toTfJson(),
     'create_option': ?createOption?.toTfJson(),
-    'disk_encryption_set_id': ?diskEncryptionSetId?.toTfJson(),
+    'disk_encryption_set_id': ?diskEncryptionSetId?.encodeAs('id').toTfJson(),
     'disk_iops_read_write': ?diskIopsReadWrite?.toTfJson(),
     'disk_mbps_read_write': ?diskMbpsReadWrite?.toTfJson(),
     'disk_size_gb': diskSizeGb.toTfJson(),
@@ -680,20 +705,20 @@ final class LinuxVirtualMachineScaleSetGalleryApplication {
     required this.versionId,
   });
 
-  final TfArg<String>? configurationBlobUri;
+  final RefTo<AzurermStorageBlob>? configurationBlobUri;
 
   final TfArg<num>? order;
 
   final TfArg<String>? tag;
 
-  final TfArg<String> versionId;
+  final RefTo<AzurermGalleryApplicationVersion> versionId;
 
   @internal
   Map<String, Object?> encode() => {
-    'configuration_blob_uri': ?configurationBlobUri?.toTfJson(),
+    'configuration_blob_uri': ?configurationBlobUri?.encodeAs('id').toTfJson(),
     'order': ?order?.toTfJson(),
     'tag': ?tag?.toTfJson(),
-    'version_id': versionId.toTfJson(),
+    'version_id': versionId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -706,13 +731,13 @@ final class LinuxVirtualMachineScaleSetIdentity {
     required this.type,
   });
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -840,11 +865,13 @@ final class LinuxVirtualMachineScaleSetIpConfiguration {
 
   final TfArg<List<String>>? applicationGatewayBackendAddressPoolIds;
 
-  final TfArg<List<String>>? applicationSecurityGroupIds;
+  final TfArg<List<RefTo<AzurermApplicationSecurityGroup>>>?
+  applicationSecurityGroupIds;
 
-  final TfArg<List<String>>? loadBalancerBackendAddressPoolIds;
+  final TfArg<List<RefTo<AzurermLbBackendAddressPool>>>?
+  loadBalancerBackendAddressPoolIds;
 
-  final TfArg<List<String>>? loadBalancerInboundNatRulesIds;
+  final TfArg<List<RefTo<AzurermLbNatPool>>>? loadBalancerInboundNatRulesIds;
 
   final TfArg<String> name;
 
@@ -860,11 +887,15 @@ final class LinuxVirtualMachineScaleSetIpConfiguration {
   Map<String, Object?> encode() => {
     'application_gateway_backend_address_pool_ids':
         ?applicationGatewayBackendAddressPoolIds?.toTfJson(),
-    'application_security_group_ids': ?applicationSecurityGroupIds?.toTfJson(),
+    'application_security_group_ids': ?applicationSecurityGroupIds
+        ?.encodeAs('id')
+        .toTfJson(),
     'load_balancer_backend_address_pool_ids': ?loadBalancerBackendAddressPoolIds
-        ?.toTfJson(),
+        ?.encodeAs('id')
+        .toTfJson(),
     'load_balancer_inbound_nat_rules_ids': ?loadBalancerInboundNatRulesIds
-        ?.toTfJson(),
+        ?.encodeAs('id')
+        .toTfJson(),
     'name': name.toTfJson(),
     'primary': ?primary?.toTfJson(),
     'subnet_id': ?subnetId?.encodeAs('id').toTfJson(),
@@ -912,7 +943,7 @@ final class LinuxVirtualMachineScaleSetPublicIpAddress {
 
   final TfArg<String> name;
 
-  final TfArg<String>? publicIpPrefixId;
+  final RefTo<AzurermPublicIpPrefix>? publicIpPrefixId;
 
   final LinuxVirtualMachineScaleSetVersion? version;
 
@@ -923,7 +954,7 @@ final class LinuxVirtualMachineScaleSetPublicIpAddress {
     'domain_name_label': ?domainNameLabel?.toTfJson(),
     'idle_timeout_in_minutes': ?idleTimeoutInMinutes?.toTfJson(),
     'name': name.toTfJson(),
-    'public_ip_prefix_id': ?publicIpPrefixId?.toTfJson(),
+    'public_ip_prefix_id': ?publicIpPrefixId?.encodeAs('id').toTfJson(),
     'version': ?version?.toTfJson(),
     if (ipTag != null) 'ip_tag': [for (final e in ipTag!) e.encode()],
   };
@@ -1000,7 +1031,7 @@ sealed class LinuxVirtualMachineScaleSetEncryptionSet {
 
   /// Sets `disk_encryption_set_id`.
   const factory LinuxVirtualMachineScaleSetEncryptionSet.diskEncryptionSetId(
-    TfArg<String> diskEncryptionSetId,
+    RefTo<AzurermDiskEncryptionSet> diskEncryptionSetId,
   ) = LinuxVirtualMachineScaleSetEncryptionSetDiskEncryptionSetId;
 
   /// Sets `secure_vm_disk_encryption_set_id`.
@@ -1023,7 +1054,7 @@ final class LinuxVirtualMachineScaleSetEncryptionSetDiskEncryptionSetId
     this.diskEncryptionSetId,
   );
 
-  final TfArg<String> diskEncryptionSetId;
+  final RefTo<AzurermDiskEncryptionSet> diskEncryptionSetId;
 
   @internal
   @override
@@ -1032,7 +1063,7 @@ final class LinuxVirtualMachineScaleSetEncryptionSetDiskEncryptionSetId
   @internal
   @override
   Map<String, Object?> encode() => {
-    'disk_encryption_set_id': diskEncryptionSetId.toTfJson(),
+    'disk_encryption_set_id': diskEncryptionSetId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -1328,10 +1359,12 @@ final class LinuxVirtualMachineScaleSetSecret {
 final class LinuxVirtualMachineScaleSetCertificate {
   const LinuxVirtualMachineScaleSetCertificate({required this.url});
 
-  final TfArg<String> url;
+  final RefTo<AzurermKeyVaultCertificate> url;
 
   @internal
-  Map<String, Object?> encode() => {'url': url.toTfJson()};
+  Map<String, Object?> encode() => {
+    'url': url.encodeAs('secret_id').toTfJson(),
+  };
 }
 
 /// Typed helper for the `source_image_reference` block of
@@ -1418,8 +1451,8 @@ final class AzurermLinuxVirtualMachineScaleSet extends Resource {
     LinuxVirtualMachineScaleSetEvictionPolicy? evictionPolicy,
     TfArg<bool>? extensionOperationsEnabled,
     TfArg<String>? extensionsTimeBudget,
-    TfArg<String>? healthProbeId,
-    TfArg<String>? hostGroupId,
+    RefTo<AzurermLbProbe>? healthProbeId,
+    RefTo<AzurermDedicatedHostGroup>? hostGroupId,
     TfArg<num>? instances,
     required TfArg<String> location,
     TfArg<num>? maxBidPrice,
@@ -1481,8 +1514,8 @@ final class AzurermLinuxVirtualMachineScaleSet extends Resource {
            'eviction_policy': ?evictionPolicy,
            'extension_operations_enabled': ?extensionOperationsEnabled,
            'extensions_time_budget': ?extensionsTimeBudget,
-           'health_probe_id': ?healthProbeId,
-           'host_group_id': ?hostGroupId,
+           'health_probe_id': ?healthProbeId?.encodeAs('id'),
+           'host_group_id': ?hostGroupId?.encodeAs('id'),
            'instances': ?instances,
            'location': location,
            'max_bid_price': ?maxBidPrice,

@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cosmosdb/azurerm_cosmosdb_cassandra_keyspace.dart'
+    show AzurermCosmosdbCassandraKeyspace;
+
 /// Sensitive field paths for `azurerm_cosmosdb_cassandra_table`.
 const Set<String> _azurermCosmosdbCassandraTableSensitive = <String>{};
 
@@ -116,7 +119,7 @@ final class AzurermCosmosdbCassandraTable extends Resource {
   AzurermCosmosdbCassandraTable(
     super.localName, {
     TfArg<num>? analyticalStorageTtl,
-    required TfArg<String> cassandraKeyspaceId,
+    required RefTo<AzurermCosmosdbCassandraKeyspace> cassandraKeyspaceId,
     TfArg<num>? defaultTtl,
     required TfArg<String> name,
     TfArg<num>? throughput,
@@ -130,7 +133,7 @@ final class AzurermCosmosdbCassandraTable extends Resource {
          terraformType: tfType,
          argMap: {
            'analytical_storage_ttl': ?analyticalStorageTtl,
-           'cassandra_keyspace_id': cassandraKeyspaceId,
+           'cassandra_keyspace_id': cassandraKeyspaceId.encodeAs('id'),
            'default_ttl': ?defaultTtl,
            'name': name,
            'throughput': ?throughput,

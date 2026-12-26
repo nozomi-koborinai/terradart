@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../storage/azurerm_storage_table.dart' show AzurermStorageTable;
+
 /// Sensitive field paths for `azurerm_storage_table_entity`.
 const Set<String> _azurermStorageTableEntitySensitive = <String>{};
 
@@ -14,7 +16,7 @@ final class AzurermStorageTableEntity extends Resource {
     required TfArg<Map<String, String>> entity,
     required TfArg<String> partitionKey,
     required TfArg<String> rowKey,
-    required TfArg<String> storageTableId,
+    required RefTo<AzurermStorageTable> storageTableId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -25,7 +27,7 @@ final class AzurermStorageTableEntity extends Resource {
            'entity': entity,
            'partition_key': partitionKey,
            'row_key': rowKey,
-           'storage_table_id': storageTableId,
+           'storage_table_id': storageTableId.encodeAs('id'),
          },
        );
 

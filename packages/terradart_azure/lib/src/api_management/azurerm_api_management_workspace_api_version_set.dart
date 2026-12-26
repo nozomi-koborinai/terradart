@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_management/azurerm_api_management_workspace.dart'
+    show AzurermApiManagementWorkspace;
+
 /// Sensitive field paths for `azurerm_api_management_workspace_api_version_set`.
 const Set<String> _azurermApiManagementWorkspaceApiVersionSetSensitive =
     <String>{};
@@ -122,7 +125,7 @@ final class ApiManagementWorkspaceApiVersionSetVersionQueryName
 final class AzurermApiManagementWorkspaceApiVersionSet extends Resource {
   AzurermApiManagementWorkspaceApiVersionSet(
     super.localName, {
-    required TfArg<String> apiManagementWorkspaceId,
+    required RefTo<AzurermApiManagementWorkspace> apiManagementWorkspaceId,
     TfArg<String>? description,
     required TfArg<String> displayName,
     required TfArg<String> name,
@@ -136,7 +139,9 @@ final class AzurermApiManagementWorkspaceApiVersionSet extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_management_workspace_id': apiManagementWorkspaceId,
+           'api_management_workspace_id': apiManagementWorkspaceId.encodeAs(
+             'id',
+           ),
            'description': ?description,
            'display_name': displayName,
            'name': name,

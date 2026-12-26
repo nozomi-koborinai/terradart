@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../batch/azurerm_batch_account.dart' show AzurermBatchAccount;
 import '../batch/azurerm_batch_application.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -15,7 +16,7 @@ const Set<String> _azurermBatchApplicationSensitive = <String>{};
 final class DataAzurermBatchApplication extends Data {
   DataAzurermBatchApplication(
     super.localName, {
-    required TfArg<String> accountName,
+    required RefTo<AzurermBatchAccount> accountName,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     super.dependsOn,
@@ -24,7 +25,7 @@ final class DataAzurermBatchApplication extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'account_name': accountName,
+           'account_name': accountName.encodeAs('name'),
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },

@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../application_insights/azurerm_application_insights.dart'
+    show AzurermApplicationInsights;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_application_insights_standard_web_test`.
@@ -171,7 +173,7 @@ final class ApplicationInsightsStandardWebTestContent {
 final class AzurermApplicationInsightsStandardWebTest extends Resource {
   AzurermApplicationInsightsStandardWebTest(
     super.localName, {
-    required TfArg<String> applicationInsightsId,
+    required RefTo<AzurermApplicationInsights> applicationInsightsId,
     TfArg<String>? description,
     TfArg<bool>? enabled,
     TfArg<num>? frequency,
@@ -191,7 +193,7 @@ final class AzurermApplicationInsightsStandardWebTest extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'application_insights_id': applicationInsightsId,
+           'application_insights_id': applicationInsightsId.encodeAs('id'),
            'description': ?description,
            'enabled': ?enabled,
            'frequency': ?frequency,

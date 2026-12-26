@@ -13,8 +13,8 @@ const referenceDebtPath = 'tool/reference_debt.yaml';
 /// The one reason `--fix` writes: a new input nobody has looked at yet.
 const awaitingReviewPrefix = 'awaiting-review:';
 
-/// A project, folder, billing account or AWS region comes from the
-/// environment, not from a resource of the same Stack.
+/// A project, folder, billing account, AWS region or Azure subscription comes
+/// from the environment, not from a resource of the same Stack.
 const _ambientTargets = {
   'google_project',
   'google_folder',
@@ -22,6 +22,7 @@ const _ambientTargets = {
   'aws_account_region',
   'aws_directory_service_region',
   'aws_ssoadmin_region',
+  'azurerm_subscription',
 };
 
 final _suffix = RegExp(r'_(ids?|names?|arns?|self_links?|uris?|urls?|links?)$');

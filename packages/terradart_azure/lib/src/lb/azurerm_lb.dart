@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/azurerm_public_ip.dart' show AzurermPublicIp;
+import '../network/azurerm_public_ip_prefix.dart' show AzurermPublicIpPrefix;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
@@ -60,9 +62,9 @@ final class LbFrontendIpConfiguration {
 
   final LbPrivateIpAddressVersion? privateIpAddressVersion;
 
-  final TfArg<String>? publicIpAddressId;
+  final RefTo<AzurermPublicIp>? publicIpAddressId;
 
-  final TfArg<String>? publicIpPrefixId;
+  final RefTo<AzurermPublicIpPrefix>? publicIpPrefixId;
 
   final RefTo<AzurermSubnet>? subnetId;
 
@@ -76,8 +78,8 @@ final class LbFrontendIpConfiguration {
     'private_ip_address': ?privateIpAddress?.toTfJson(),
     'private_ip_address_allocation': ?privateIpAddressAllocation?.toTfJson(),
     'private_ip_address_version': ?privateIpAddressVersion?.toTfJson(),
-    'public_ip_address_id': ?publicIpAddressId?.toTfJson(),
-    'public_ip_prefix_id': ?publicIpPrefixId?.toTfJson(),
+    'public_ip_address_id': ?publicIpAddressId?.encodeAs('id').toTfJson(),
+    'public_ip_prefix_id': ?publicIpPrefixId?.encodeAs('id').toTfJson(),
     'subnet_id': ?subnetId?.encodeAs('id').toTfJson(),
     'zones': ?zones?.toTfJson(),
   };

@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../eventhub/azurerm_eventhub.dart' show AzurermEventhub;
+import '../eventhub/azurerm_eventhub_consumer_group.dart'
+    show AzurermEventhubConsumerGroup;
+import '../kusto/azurerm_kusto_cluster.dart' show AzurermKustoCluster;
+import '../kusto/azurerm_kusto_database.dart' show AzurermKustoDatabase;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_kusto_eventhub_data_connection`.
@@ -141,14 +146,14 @@ extension type const KustoEventhubDataConnectionDatabaseRoutingType._(
 final class AzurermKustoEventhubDataConnection extends Resource {
   AzurermKustoEventhubDataConnection(
     super.localName, {
-    required TfArg<String> clusterName,
+    required RefTo<AzurermKustoCluster> clusterName,
     KustoEventhubDataConnectionCompression? compression,
-    required TfArg<String> consumerGroup,
+    required RefTo<AzurermEventhubConsumerGroup> consumerGroup,
     KustoEventhubDataConnectionDataFormat? dataFormat,
-    required TfArg<String> databaseName,
+    required RefTo<AzurermKustoDatabase> databaseName,
     KustoEventhubDataConnectionDatabaseRoutingType? databaseRoutingType,
     TfArg<List<String>>? eventSystemProperties,
-    required TfArg<String> eventhubId,
+    required RefTo<AzurermEventhub> eventhubId,
     TfArg<String>? identityId,
     required TfArg<String> location,
     TfArg<String>? mappingRuleName,
@@ -163,14 +168,14 @@ final class AzurermKustoEventhubDataConnection extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cluster_name': clusterName,
+           'cluster_name': clusterName.encodeAs('name'),
            'compression': ?compression,
-           'consumer_group': consumerGroup,
+           'consumer_group': consumerGroup.encodeAs('name'),
            'data_format': ?dataFormat,
-           'database_name': databaseName,
+           'database_name': databaseName.encodeAs('name'),
            'database_routing_type': ?databaseRoutingType,
            'event_system_properties': ?eventSystemProperties,
-           'eventhub_id': eventhubId,
+           'eventhub_id': eventhubId.encodeAs('id'),
            'identity_id': ?identityId,
            'location': location,
            'mapping_rule_name': ?mappingRuleName,

@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../recovery/azurerm_recovery_services_vault.dart'
+    show AzurermRecoveryServicesVault;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_backup_policy_vm`.
@@ -316,7 +318,7 @@ final class AzurermBackupPolicyVm extends Resource {
     TfArg<num>? instantRestoreRetentionDays,
     required TfArg<String> name,
     BackupPolicyVmPolicyType? policyType,
-    required TfArg<String> recoveryVaultName,
+    required RefTo<AzurermRecoveryServicesVault> recoveryVaultName,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     TfArg<String>? timezone,
     required BackupPolicyVmBackup backup,
@@ -337,7 +339,7 @@ final class AzurermBackupPolicyVm extends Resource {
            'instant_restore_retention_days': ?instantRestoreRetentionDays,
            'name': name,
            'policy_type': ?policyType,
-           'recovery_vault_name': recoveryVaultName,
+           'recovery_vault_name': recoveryVaultName.encodeAs('name'),
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'timezone': ?timezone,
            'backup': TfArg.literal(backup.encode()),

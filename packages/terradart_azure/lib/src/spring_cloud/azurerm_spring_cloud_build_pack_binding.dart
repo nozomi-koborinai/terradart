@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../spring_cloud/azurerm_spring_cloud_builder.dart'
+    show AzurermSpringCloudBuilder;
+
 /// Sensitive field paths for `azurerm_spring_cloud_build_pack_binding`.
 const Set<String> _azurermSpringCloudBuildPackBindingSensitive = <String>{};
 
@@ -69,7 +72,7 @@ final class AzurermSpringCloudBuildPackBinding extends Resource {
     super.localName, {
     SpringCloudBuildPackBindingType? bindingType,
     required TfArg<String> name,
-    required TfArg<String> springCloudBuilderId,
+    required RefTo<AzurermSpringCloudBuilder> springCloudBuilderId,
     SpringCloudBuildPackBindingLaunch? launch,
     super.lifecycle,
     super.dependsOn,
@@ -80,7 +83,7 @@ final class AzurermSpringCloudBuildPackBinding extends Resource {
          argMap: {
            'binding_type': ?bindingType,
            'name': name,
-           'spring_cloud_builder_id': springCloudBuilderId,
+           'spring_cloud_builder_id': springCloudBuilderId.encodeAs('id'),
            if (launch != null) 'launch': TfArg.literal(launch.encode()),
          },
        );

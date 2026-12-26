@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cosmosdb/azurerm_cosmosdb_cassandra_cluster.dart'
+    show AzurermCosmosdbCassandraCluster;
+import '../key_vault/azurerm_key_vault_key.dart' show AzurermKeyVaultKey;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_cosmosdb_cassandra_datacenter`.
@@ -14,14 +17,14 @@ final class AzurermCosmosdbCassandraDatacenter extends Resource {
   AzurermCosmosdbCassandraDatacenter(
     super.localName, {
     TfArg<bool>? availabilityZonesEnabled,
-    TfArg<String>? backupStorageCustomerKeyUri,
+    RefTo<AzurermKeyVaultKey>? backupStorageCustomerKeyUri,
     TfArg<String>? base64EncodedYamlFragment,
-    required TfArg<String> cassandraClusterId,
+    required RefTo<AzurermCosmosdbCassandraCluster> cassandraClusterId,
     required RefTo<AzurermSubnet> delegatedManagementSubnetId,
     TfArg<num>? diskCount,
     TfArg<String>? diskSku,
     required TfArg<String> location,
-    TfArg<String>? managedDiskCustomerKeyUri,
+    RefTo<AzurermKeyVaultKey>? managedDiskCustomerKeyUri,
     required TfArg<String> name,
     TfArg<num>? nodeCount,
     TfArg<String>? skuName,
@@ -33,15 +36,17 @@ final class AzurermCosmosdbCassandraDatacenter extends Resource {
          terraformType: tfType,
          argMap: {
            'availability_zones_enabled': ?availabilityZonesEnabled,
-           'backup_storage_customer_key_uri': ?backupStorageCustomerKeyUri,
+           'backup_storage_customer_key_uri': ?backupStorageCustomerKeyUri
+               ?.encodeAs('id'),
            'base64_encoded_yaml_fragment': ?base64EncodedYamlFragment,
-           'cassandra_cluster_id': cassandraClusterId,
+           'cassandra_cluster_id': cassandraClusterId.encodeAs('id'),
            'delegated_management_subnet_id': delegatedManagementSubnetId
                .encodeAs('id'),
            'disk_count': ?diskCount,
            'disk_sku': ?diskSku,
            'location': location,
-           'managed_disk_customer_key_uri': ?managedDiskCustomerKeyUri,
+           'managed_disk_customer_key_uri': ?managedDiskCustomerKeyUri
+               ?.encodeAs('id'),
            'name': name,
            'node_count': ?nodeCount,
            'sku_name': ?skuName,

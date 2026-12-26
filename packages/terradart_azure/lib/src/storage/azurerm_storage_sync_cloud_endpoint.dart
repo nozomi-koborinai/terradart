@@ -3,6 +3,9 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../storage/azurerm_storage_share.dart' show AzurermStorageShare;
+import '../storage/azurerm_storage_sync_group.dart'
+    show AzurermStorageSyncGroup;
 
 /// Sensitive field paths for `azurerm_storage_sync_cloud_endpoint`.
 const Set<String> _azurermStorageSyncCloudEndpointSensitive = <String>{};
@@ -13,11 +16,11 @@ const Set<String> _azurermStorageSyncCloudEndpointSensitive = <String>{};
 final class AzurermStorageSyncCloudEndpoint extends Resource {
   AzurermStorageSyncCloudEndpoint(
     super.localName, {
-    required TfArg<String> fileShareName,
+    required RefTo<AzurermStorageShare> fileShareName,
     required TfArg<String> name,
     required RefTo<AzurermStorageAccount> storageAccountId,
     TfArg<String>? storageAccountTenantId,
-    required TfArg<String> storageSyncGroupId,
+    required RefTo<AzurermStorageSyncGroup> storageSyncGroupId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -25,11 +28,11 @@ final class AzurermStorageSyncCloudEndpoint extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'file_share_name': fileShareName,
+           'file_share_name': fileShareName.encodeAs('name'),
            'name': name,
            'storage_account_id': storageAccountId.encodeAs('id'),
            'storage_account_tenant_id': ?storageAccountTenantId,
-           'storage_sync_group_id': storageSyncGroupId,
+           'storage_sync_group_id': storageSyncGroupId.encodeAs('id'),
          },
        );
 

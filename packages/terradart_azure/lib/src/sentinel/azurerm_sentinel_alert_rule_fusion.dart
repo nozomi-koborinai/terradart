@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../log_analytics/azurerm_log_analytics_workspace.dart'
+    show AzurermLogAnalyticsWorkspace;
+
 /// Sensitive field paths for `azurerm_sentinel_alert_rule_fusion`.
 const Set<String> _azurermSentinelAlertRuleFusionSensitive = <String>{};
 
@@ -93,7 +96,7 @@ final class AzurermSentinelAlertRuleFusion extends Resource {
     super.localName, {
     required TfArg<String> alertRuleTemplateGuid,
     TfArg<bool>? enabled,
-    required TfArg<String> logAnalyticsWorkspaceId,
+    required RefTo<AzurermLogAnalyticsWorkspace> logAnalyticsWorkspaceId,
     List<SentinelAlertRuleFusionSource>? source,
     super.lifecycle,
     super.dependsOn,
@@ -104,7 +107,7 @@ final class AzurermSentinelAlertRuleFusion extends Resource {
          argMap: {
            'alert_rule_template_guid': alertRuleTemplateGuid,
            'enabled': ?enabled,
-           'log_analytics_workspace_id': logAnalyticsWorkspaceId,
+           'log_analytics_workspace_id': logAnalyticsWorkspaceId.encodeAs('id'),
            if (source != null)
              'source': TfArg.literal([for (final e in source) e.encode()]),
          },

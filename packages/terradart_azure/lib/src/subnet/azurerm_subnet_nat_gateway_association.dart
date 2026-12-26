@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../nat/azurerm_nat_gateway.dart' show AzurermNatGateway;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_subnet_nat_gateway_association`.
@@ -14,7 +15,7 @@ const Set<String> _azurermSubnetNatGatewayAssociationSensitive = <String>{};
 final class AzurermSubnetNatGatewayAssociation extends Resource {
   AzurermSubnetNatGatewayAssociation(
     super.localName, {
-    required TfArg<String> natGatewayId,
+    required RefTo<AzurermNatGateway> natGatewayId,
     required RefTo<AzurermSubnet> subnetId,
     super.lifecycle,
     super.dependsOn,
@@ -23,7 +24,7 @@ final class AzurermSubnetNatGatewayAssociation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'nat_gateway_id': natGatewayId,
+           'nat_gateway_id': natGatewayId.encodeAs('id'),
            'subnet_id': subnetId.encodeAs('id'),
          },
        );

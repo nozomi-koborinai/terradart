@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../virtual_wan/azurerm_virtual_hub.dart' show AzurermVirtualHub;
+
 /// Sensitive field paths for `azurerm_virtual_hub_routing_intent`.
 const Set<String> _azurermVirtualHubRoutingIntentSensitive = <String>{};
 
@@ -58,7 +60,7 @@ final class AzurermVirtualHubRoutingIntent extends Resource {
   AzurermVirtualHubRoutingIntent(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> virtualHubId,
+    required RefTo<AzurermVirtualHub> virtualHubId,
     required List<VirtualHubRoutingIntentRoutingPolicy> routingPolicy,
     super.lifecycle,
     super.dependsOn,
@@ -68,7 +70,7 @@ final class AzurermVirtualHubRoutingIntent extends Resource {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'virtual_hub_id': virtualHubId,
+           'virtual_hub_id': virtualHubId.encodeAs('id'),
            'routing_policy': TfArg.literal([
              for (final e in routingPolicy) e.encode(),
            ]),

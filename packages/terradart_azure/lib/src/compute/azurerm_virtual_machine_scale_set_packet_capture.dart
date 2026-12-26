@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/azurerm_network_watcher.dart' show AzurermNetworkWatcher;
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
 
 /// Sensitive field paths for `azurerm_virtual_machine_scale_set_packet_capture`.
@@ -167,7 +168,7 @@ final class AzurermVirtualMachineScaleSetPacketCapture extends Resource {
     TfArg<num>? maximumBytesPerSession,
     TfArg<num>? maximumCaptureDurationInSeconds,
     required TfArg<String> name,
-    required TfArg<String> networkWatcherId,
+    required RefTo<AzurermNetworkWatcher> networkWatcherId,
     required TfArg<String> virtualMachineScaleSetId,
     List<VirtualMachineScaleSetPacketCaptureFilter>? filter,
     VirtualMachineScaleSetPacketCaptureMachineScope? machineScope,
@@ -184,7 +185,7 @@ final class AzurermVirtualMachineScaleSetPacketCapture extends Resource {
            'maximum_capture_duration_in_seconds':
                ?maximumCaptureDurationInSeconds,
            'name': name,
-           'network_watcher_id': networkWatcherId,
+           'network_watcher_id': networkWatcherId.encodeAs('id'),
            'virtual_machine_scale_set_id': virtualMachineScaleSetId,
            if (filter != null)
              'filter': TfArg.literal([for (final e in filter) e.encode()]),

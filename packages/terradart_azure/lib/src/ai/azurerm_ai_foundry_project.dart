@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ai/azurerm_ai_foundry.dart' show AzurermAiFoundry;
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+
 /// Sensitive field paths for `azurerm_ai_foundry_project`.
 const Set<String> _azurermAiFoundryProjectSensitive = <String>{};
 
@@ -12,13 +16,13 @@ const Set<String> _azurermAiFoundryProjectSensitive = <String>{};
 final class AiFoundryProjectIdentity {
   const AiFoundryProjectIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -27,13 +31,13 @@ final class AiFoundryProjectIdentity {
 final class AzurermAiFoundryProject extends Resource {
   AzurermAiFoundryProject(
     super.localName, {
-    required TfArg<String> aiServicesHubId,
+    required RefTo<AzurermAiFoundry> aiServicesHubId,
     TfArg<String>? description,
     TfArg<String>? friendlyName,
     TfArg<bool>? highBusinessImpactEnabled,
     required TfArg<String> location,
     required TfArg<String> name,
-    TfArg<String>? primaryUserAssignedIdentity,
+    RefTo<AzurermUserAssignedIdentity>? primaryUserAssignedIdentity,
     TfArg<Map<String, String>>? tags,
     AiFoundryProjectIdentity? identity,
     super.lifecycle,
@@ -43,13 +47,14 @@ final class AzurermAiFoundryProject extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'ai_services_hub_id': aiServicesHubId,
+           'ai_services_hub_id': aiServicesHubId.encodeAs('id'),
            'description': ?description,
            'friendly_name': ?friendlyName,
            'high_business_impact_enabled': ?highBusinessImpactEnabled,
            'location': location,
            'name': name,
-           'primary_user_assigned_identity': ?primaryUserAssignedIdentity,
+           'primary_user_assigned_identity': ?primaryUserAssignedIdentity
+               ?.encodeAs('id'),
            'tags': ?tags,
            if (identity != null) 'identity': TfArg.literal(identity.encode()),
          },

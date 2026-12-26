@@ -3,7 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../app_service/azurerm_service_plan.dart' show AzurermServicePlan;
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../storage/azurerm_storage_share.dart' show AzurermStorageShare;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_windows_web_app`.
@@ -1457,13 +1462,13 @@ extension type const WindowsWebAppConnectionStringType._(TfArg<String> _)
 final class WindowsWebAppIdentity {
   const WindowsWebAppIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -1738,7 +1743,8 @@ final class WindowsWebAppSiteConfig {
 
   final TfArg<String>? appCommandLine;
 
-  final TfArg<String>? containerRegistryManagedIdentityClientId;
+  final RefTo<AzurermUserAssignedIdentity>?
+  containerRegistryManagedIdentityClientId;
 
   final TfArg<bool>? containerRegistryUseManagedIdentity;
 
@@ -1804,7 +1810,9 @@ final class WindowsWebAppSiteConfig {
     'api_management_api_id': ?apiManagementApiId?.toTfJson(),
     'app_command_line': ?appCommandLine?.toTfJson(),
     'container_registry_managed_identity_client_id':
-        ?containerRegistryManagedIdentityClientId?.toTfJson(),
+        ?containerRegistryManagedIdentityClientId
+            ?.encodeAs('client_id')
+            .toTfJson(),
     'container_registry_use_managed_identity':
         ?containerRegistryUseManagedIdentity?.toTfJson(),
     'default_documents': ?defaultDocuments?.toTfJson(),
@@ -2782,23 +2790,23 @@ final class WindowsWebAppStorageAccount {
 
   final Sensitive<String> accessKey;
 
-  final TfArg<String> accountName;
+  final RefTo<AzurermStorageAccount> accountName;
 
   final TfArg<String>? mountPath;
 
   final TfArg<String> name;
 
-  final TfArg<String> shareName;
+  final RefTo<AzurermStorageShare> shareName;
 
   final WindowsWebAppStorageAccountType type;
 
   @internal
   Map<String, Object?> encode() => {
     'access_key': accessKey.toTfJson(),
-    'account_name': accountName.toTfJson(),
+    'account_name': accountName.encodeAs('name').toTfJson(),
     'mount_path': ?mountPath?.toTfJson(),
     'name': name.toTfJson(),
-    'share_name': shareName.toTfJson(),
+    'share_name': shareName.encodeAs('name').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -2832,12 +2840,12 @@ final class AzurermWindowsWebApp extends Resource {
     TfArg<bool>? endToEndTlsEncryptionEnabled,
     TfArg<bool>? ftpPublishBasicAuthenticationEnabled,
     TfArg<bool>? httpsOnly,
-    TfArg<String>? keyVaultReferenceIdentityId,
+    RefTo<AzurermUserAssignedIdentity>? keyVaultReferenceIdentityId,
     required TfArg<String> location,
     required TfArg<String> name,
     TfArg<bool>? publicNetworkAccessEnabled,
     required RefTo<AzurermResourceGroup> resourceGroupName,
-    required TfArg<String> servicePlanId,
+    required RefTo<AzurermServicePlan> servicePlanId,
     TfArg<Map<String, String>>? tags,
     TfArg<bool>? virtualNetworkBackupRestoreEnabled,
     TfArg<bool>? virtualNetworkImagePullEnabled,
@@ -2871,12 +2879,13 @@ final class AzurermWindowsWebApp extends Resource {
            'ftp_publish_basic_authentication_enabled':
                ?ftpPublishBasicAuthenticationEnabled,
            'https_only': ?httpsOnly,
-           'key_vault_reference_identity_id': ?keyVaultReferenceIdentityId,
+           'key_vault_reference_identity_id': ?keyVaultReferenceIdentityId
+               ?.encodeAs('id'),
            'location': location,
            'name': name,
            'public_network_access_enabled': ?publicNetworkAccessEnabled,
            'resource_group_name': resourceGroupName.encodeAs('name'),
-           'service_plan_id': servicePlanId,
+           'service_plan_id': servicePlanId.encodeAs('id'),
            'tags': ?tags,
            'virtual_network_backup_restore_enabled':
                ?virtualNetworkBackupRestoreEnabled,

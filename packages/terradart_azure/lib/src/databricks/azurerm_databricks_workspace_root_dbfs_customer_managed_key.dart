@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../databricks/azurerm_databricks_workspace.dart'
+    show AzurermDatabricksWorkspace;
 import '../key_vault/azurerm_key_vault.dart' show AzurermKeyVault;
 
 /// Sensitive field paths for `azurerm_databricks_workspace_root_dbfs_customer_managed_key`.
@@ -18,7 +20,7 @@ final class AzurermDatabricksWorkspaceRootDbfsCustomerManagedKey
     super.localName, {
     RefTo<AzurermKeyVault>? keyVaultId,
     required TfArg<String> keyVaultKeyId,
-    required TfArg<String> workspaceId,
+    required RefTo<AzurermDatabricksWorkspace> workspaceId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -28,7 +30,7 @@ final class AzurermDatabricksWorkspaceRootDbfsCustomerManagedKey
          argMap: {
            'key_vault_id': ?keyVaultId?.encodeAs('id'),
            'key_vault_key_id': keyVaultKeyId,
-           'workspace_id': workspaceId,
+           'workspace_id': workspaceId.encodeAs('id'),
          },
        );
 
