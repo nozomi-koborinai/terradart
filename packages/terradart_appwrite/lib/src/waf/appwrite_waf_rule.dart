@@ -60,14 +60,14 @@ extension type const WafRuleStrategy._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const WafRuleStrategy.arg(TfArg<String> arg) : this._(arg);
 
-  static const fixedwindow = WafRuleStrategy._(TfArgLiteral('fixedWindow'));
-  static const slidingwindow = WafRuleStrategy._(TfArgLiteral('slidingWindow'));
-  static const tokenbucket = WafRuleStrategy._(TfArgLiteral('tokenBucket'));
+  static const fixedWindow = WafRuleStrategy._(TfArgLiteral('fixedWindow'));
+  static const slidingWindow = WafRuleStrategy._(TfArgLiteral('slidingWindow'));
+  static const tokenBucket = WafRuleStrategy._(TfArgLiteral('tokenBucket'));
 
   static const List<WafRuleStrategy> values = [
-    fixedwindow,
-    slidingwindow,
-    tokenbucket,
+    fixedWindow,
+    slidingWindow,
+    tokenBucket,
   ];
 }
 
@@ -81,14 +81,14 @@ extension type const WafRuleAction._(TfArg<String> _) implements TfArg<String> {
   static const bypass = WafRuleAction._(TfArgLiteral('bypass'));
   static const challenge = WafRuleAction._(TfArgLiteral('challenge'));
   static const deny = WafRuleAction._(TfArgLiteral('deny'));
-  static const ratelimit = WafRuleAction._(TfArgLiteral('rateLimit'));
+  static const rateLimit = WafRuleAction._(TfArgLiteral('rateLimit'));
   static const redirect = WafRuleAction._(TfArgLiteral('redirect'));
 
   static const List<WafRuleAction> values = [
     bypass,
     challenge,
     deny,
-    ratelimit,
+    rateLimit,
     redirect,
   ];
 }

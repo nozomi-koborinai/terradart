@@ -76,7 +76,7 @@ extension type const ProjectOauthProviderName._(TfArg<String> _)
   static const okta = ProjectOauthProviderName._(TfArgLiteral('okta'));
   static const patreon = ProjectOauthProviderName._(TfArgLiteral('patreon'));
   static const paypal = ProjectOauthProviderName._(TfArgLiteral('paypal'));
-  static const paypalsandbox = ProjectOauthProviderName._(
+  static const paypalSandbox = ProjectOauthProviderName._(
     TfArgLiteral('paypalSandbox'),
   );
   static const podio = ProjectOauthProviderName._(TfArgLiteral('podio'));
@@ -96,13 +96,13 @@ extension type const ProjectOauthProviderName._(TfArg<String> _)
   static const tradeshift = ProjectOauthProviderName._(
     TfArgLiteral('tradeshift'),
   );
-  static const tradeshiftbox = ProjectOauthProviderName._(
+  static const tradeshiftBox = ProjectOauthProviderName._(
     TfArgLiteral('tradeshiftBox'),
   );
   static const twitch = ProjectOauthProviderName._(TfArgLiteral('twitch'));
   static const vercel = ProjectOauthProviderName._(TfArgLiteral('vercel'));
   static const vipps = ProjectOauthProviderName._(TfArgLiteral('vipps'));
-  static const vippssandbox = ProjectOauthProviderName._(
+  static const vippsSandbox = ProjectOauthProviderName._(
     TfArgLiteral('vippsSandbox'),
   );
   static const vk = ProjectOauthProviderName._(TfArgLiteral('vk'));
@@ -157,7 +157,7 @@ extension type const ProjectOauthProviderName._(TfArg<String> _)
     okta,
     patreon,
     paypal,
-    paypalsandbox,
+    paypalSandbox,
     podio,
     railway,
     reddit,
@@ -171,11 +171,11 @@ extension type const ProjectOauthProviderName._(TfArg<String> _)
     supabase,
     tiktok,
     tradeshift,
-    tradeshiftbox,
+    tradeshiftBox,
     twitch,
     vercel,
     vipps,
-    vippssandbox,
+    vippsSandbox,
     vk,
     webflow,
     wordpress,

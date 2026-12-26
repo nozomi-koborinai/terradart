@@ -7,7 +7,7 @@
 **Breaking (`terradart_appwrite`, `terradart_aws`, `terradart_azure`, `terradart_cloudflare`, `terradart_google`).** Generated enum
 member names now start a new word wherever a lower-case letter is followed by
 an upper-case one in the Terraform value (`ReadWrite` → `readWrite`,
-`FileStorage` → `fileStorage`), across 3193 members in 1021 enums.
+`FileStorage` → `fileStorage`), across 3204 members in 1025 enums.
 Nothing else about member naming changes, and the synthesized Terraform JSON is
 unchanged.
 
@@ -17,13 +17,24 @@ unchanged.
 | `AzurermContainerAppEnvironmentStorage('storage', accessMode: .readwrite, containerAppEnvironmentId: .literal('/subscriptions/s/resourceGroups/rg/providers/Microsoft.App/managedEnvironments/env'), name: .literal('storage'), shareName: .literal('share'))` | `AzurermContainerAppEnvironmentStorage('storage', accessMode: .readWrite, containerAppEnvironmentId: .literal('/subscriptions/s/resourceGroups/rg/providers/Microsoft.App/managedEnvironments/env'), name: .literal('storage'), shareName: .literal('share'))` |
 | `CloudflareR2BucketEventNotification('events', accountId: .literal('acc'), bucketName: .literal('bucket'), queueId: .literal('queue'), rules: [.new(actions: .literal([.putobject]))])` | `CloudflareR2BucketEventNotification('events', accountId: .literal('acc'), bucketName: .literal('bucket'), queueId: .literal('queue'), rules: [.new(actions: .literal([.putObject]))])` |
 | `GoogleFolderAccessApprovalSettings('settings', folderId: .literal('123'), enrolledServices: [.new(cloudProduct: .alloydbForPostgresql)])` | `GoogleFolderAccessApprovalSettings('settings', folderId: .literal('123'), enrolledServices: [.new(cloudProduct: .alloyDbForPostgreSql)])` |
-| `AppwriteWafRule('rule', key: .userid, name: .literal('rule'), priority: .literal(1), type: .literal('rateLimit'))` | `AppwriteWafRule('rule', key: .userId, name: .literal('rule'), priority: .literal(1), type: .literal('rateLimit'))` |
+| `AppwriteWafRule('rule', key: .userid, name: .literal('rule'), priority: .literal(1), type: .literal('rateLimit'))` | `AppwriteWafRule('rule', key: .userId, name: .literal('rule'), priority: .literal(1), type: .rateLimit)` |
 
 #### `terradart_appwrite`
 
 | Enum | Old | New |
 |---|---|---|
+| `ProjectEmailTemplateType` | `magicsession` | `magicSession` |
+| `ProjectEmailTemplateType` | `mfachallenge` | `mfaChallenge` |
+| `ProjectEmailTemplateType` | `otpsession` | `otpSession` |
+| `ProjectEmailTemplateType` | `sessionalert` | `sessionAlert` |
+| `ProjectOauthProviderName` | `paypalsandbox` | `paypalSandbox` |
+| `ProjectOauthProviderName` | `tradeshiftbox` | `tradeshiftBox` |
+| `ProjectOauthProviderName` | `vippssandbox` | `vippsSandbox` |
+| `WafRuleAction` | `ratelimit` | `rateLimit` |
 | `WafRuleKey` | `userid` | `userId` |
+| `WafRuleStrategy` | `fixedwindow` | `fixedWindow` |
+| `WafRuleStrategy` | `slidingwindow` | `slidingWindow` |
+| `WafRuleStrategy` | `tokenbucket` | `tokenBucket` |
 
 #### `terradart_aws`
 
