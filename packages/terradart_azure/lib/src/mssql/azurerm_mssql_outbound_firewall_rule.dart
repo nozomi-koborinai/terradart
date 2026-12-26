@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../mssql/azurerm_mssql_server.dart' show AzurermMssqlServer;
+
 /// Sensitive field paths for `azurerm_mssql_outbound_firewall_rule`.
 const Set<String> _azurermMssqlOutboundFirewallRuleSensitive = <String>{};
 
@@ -12,14 +14,14 @@ final class AzurermMssqlOutboundFirewallRule extends Resource {
   AzurermMssqlOutboundFirewallRule(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> serverId,
+    required RefTo<AzurermMssqlServer> serverId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'name': name, 'server_id': serverId},
+         argMap: {'name': name, 'server_id': serverId.encodeAs('id')},
        );
 
   static const String tfType = 'azurerm_mssql_outbound_firewall_rule';

@@ -2,7 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../mssql/azurerm_mssql_database.dart' show AzurermMssqlDatabase;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../stream_analytics/azurerm_stream_analytics_job.dart'
+    show AzurermStreamAnalyticsJob;
 
 /// Sensitive field paths for `azurerm_stream_analytics_reference_input_mssql`.
 const Set<String> _azurermStreamAnalyticsReferenceInputMssqlSensitive =
@@ -49,7 +52,7 @@ extension type const StreamAnalyticsReferenceInputMssqlRefreshType._(
 final class AzurermStreamAnalyticsReferenceInputMssql extends Resource {
   AzurermStreamAnalyticsReferenceInputMssql(
     super.localName, {
-    required TfArg<String> database,
+    required RefTo<AzurermMssqlDatabase> database,
     TfArg<String>? deltaSnapshotQuery,
     required TfArg<String> fullSnapshotQuery,
     required TfArg<String> name,
@@ -58,7 +61,7 @@ final class AzurermStreamAnalyticsReferenceInputMssql extends Resource {
     required StreamAnalyticsReferenceInputMssqlRefreshType refreshType,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     required TfArg<String> server,
-    required TfArg<String> streamAnalyticsJobName,
+    required RefTo<AzurermStreamAnalyticsJob> streamAnalyticsJobName,
     TfArg<String>? table,
     required TfArg<String> username,
     super.lifecycle,
@@ -68,7 +71,7 @@ final class AzurermStreamAnalyticsReferenceInputMssql extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'database': database,
+           'database': database.encodeAs('name'),
            'delta_snapshot_query': ?deltaSnapshotQuery,
            'full_snapshot_query': fullSnapshotQuery,
            'name': name,
@@ -77,7 +80,7 @@ final class AzurermStreamAnalyticsReferenceInputMssql extends Resource {
            'refresh_type': refreshType,
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'server': server,
-           'stream_analytics_job_name': streamAnalyticsJobName,
+           'stream_analytics_job_name': streamAnalyticsJobName.encodeAs('name'),
            'table': ?table,
            'username': username,
          },

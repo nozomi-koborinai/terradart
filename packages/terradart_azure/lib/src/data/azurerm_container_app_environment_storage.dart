@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../container_app/azurerm_container_app_environment.dart'
+    show AzurermContainerAppEnvironment;
 import '../container_app/azurerm_container_app_environment_storage.dart';
 
 /// Sensitive field paths for `azurerm_container_app_environment_storage`.
@@ -11,7 +13,7 @@ const Set<String> _azurermContainerAppEnvironmentStorageSensitive = <String>{};
 final class DataAzurermContainerAppEnvironmentStorage extends Data {
   DataAzurermContainerAppEnvironmentStorage(
     super.localName, {
-    required TfArg<String> containerAppEnvironmentId,
+    required RefTo<AzurermContainerAppEnvironment> containerAppEnvironmentId,
     required TfArg<String> name,
     super.dependsOn,
     super.provider,
@@ -19,7 +21,9 @@ final class DataAzurermContainerAppEnvironmentStorage extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'container_app_environment_id': containerAppEnvironmentId,
+           'container_app_environment_id': containerAppEnvironmentId.encodeAs(
+             'id',
+           ),
            'name': name,
          },
        );

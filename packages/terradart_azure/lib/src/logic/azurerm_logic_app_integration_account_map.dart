@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../logic/azurerm_logic_app_integration_account.dart'
+    show AzurermLogicAppIntegrationAccount;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_logic_app_integration_account_map`.
@@ -46,7 +48,7 @@ final class AzurermLogicAppIntegrationAccountMap extends Resource {
   AzurermLogicAppIntegrationAccountMap(
     super.localName, {
     required TfArg<String> content,
-    required TfArg<String> integrationAccountName,
+    required RefTo<AzurermLogicAppIntegrationAccount> integrationAccountName,
     required LogicAppIntegrationAccountMapType mapType,
     TfArg<Map<String, String>>? metadata,
     required TfArg<String> name,
@@ -59,7 +61,7 @@ final class AzurermLogicAppIntegrationAccountMap extends Resource {
          terraformType: tfType,
          argMap: {
            'content': content,
-           'integration_account_name': integrationAccountName,
+           'integration_account_name': integrationAccountName.encodeAs('name'),
            'map_type': mapType,
            'metadata': ?metadata,
            'name': name,

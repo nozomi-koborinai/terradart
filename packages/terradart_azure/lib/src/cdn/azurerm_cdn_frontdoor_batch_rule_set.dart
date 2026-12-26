@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cdn/azurerm_cdn_frontdoor_origin_group.dart'
+    show AzurermCdnFrontdoorOriginGroup;
+import '../cdn/azurerm_cdn_frontdoor_profile.dart'
+    show AzurermCdnFrontdoorProfile;
+
 /// Sensitive field paths for `azurerm_cdn_frontdoor_batch_rule_set`.
 const Set<String> _azurermCdnFrontdoorBatchRuleSetSensitive = <String>{};
 
@@ -305,13 +310,15 @@ final class CdnFrontdoorBatchRuleSetOriginGroup {
     required this.forwardingProtocol,
   });
 
-  final TfArg<String> cdnFrontdoorOriginGroupId;
+  final RefTo<AzurermCdnFrontdoorOriginGroup> cdnFrontdoorOriginGroupId;
 
   final CdnFrontdoorBatchRuleSetForwardingProtocol forwardingProtocol;
 
   @internal
   Map<String, Object?> encode() => {
-    'cdn_frontdoor_origin_group_id': cdnFrontdoorOriginGroupId.toTfJson(),
+    'cdn_frontdoor_origin_group_id': cdnFrontdoorOriginGroupId
+        .encodeAs('id')
+        .toTfJson(),
     'forwarding_protocol': forwardingProtocol.toTfJson(),
   };
 }
@@ -1516,7 +1523,7 @@ extension type const CdnFrontdoorBatchRuleSetSslProtocolValues._(
 final class AzurermCdnFrontdoorBatchRuleSet extends Resource {
   AzurermCdnFrontdoorBatchRuleSet(
     super.localName, {
-    required TfArg<String> cdnFrontdoorProfileId,
+    required RefTo<AzurermCdnFrontdoorProfile> cdnFrontdoorProfileId,
     required TfArg<String> name,
     required List<CdnFrontdoorBatchRuleSetRule> rule,
     super.lifecycle,
@@ -1526,7 +1533,7 @@ final class AzurermCdnFrontdoorBatchRuleSet extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cdn_frontdoor_profile_id': cdnFrontdoorProfileId,
+           'cdn_frontdoor_profile_id': cdnFrontdoorProfileId.encodeAs('id'),
            'name': name,
            'rule': TfArg.literal([for (final e in rule) e.encode()]),
          },

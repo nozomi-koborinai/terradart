@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../traffic/azurerm_traffic_manager_profile.dart'
+    show AzurermTrafficManagerProfile;
+
 /// Sensitive field paths for `azurerm_traffic_manager_external_endpoint`.
 const Set<String> _azurermTrafficManagerExternalEndpointSensitive = <String>{};
 
@@ -62,7 +65,7 @@ final class AzurermTrafficManagerExternalEndpoint extends Resource {
     TfArg<List<String>>? geoMappings,
     required TfArg<String> name,
     TfArg<num>? priority,
-    required TfArg<String> profileId,
+    required RefTo<AzurermTrafficManagerProfile> profileId,
     required TfArg<String> target,
     TfArg<num>? weight,
     List<TrafficManagerExternalEndpointCustomHeader>? customHeader,
@@ -80,7 +83,7 @@ final class AzurermTrafficManagerExternalEndpoint extends Resource {
            'geo_mappings': ?geoMappings,
            'name': name,
            'priority': ?priority,
-           'profile_id': profileId,
+           'profile_id': profileId.encodeAs('id'),
            'target': target,
            'weight': ?weight,
            if (customHeader != null)

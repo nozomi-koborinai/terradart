@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../application_insights/azurerm_application_insights.dart'
+    show AzurermApplicationInsights;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_application_insights_web_test`.
@@ -30,7 +32,7 @@ extension type const ApplicationInsightsWebTestKind._(TfArg<String> _)
 final class AzurermApplicationInsightsWebTest extends Resource {
   AzurermApplicationInsightsWebTest(
     super.localName, {
-    required TfArg<String> applicationInsightsId,
+    required RefTo<AzurermApplicationInsights> applicationInsightsId,
     required TfArg<String> configuration,
     TfArg<String>? description,
     TfArg<bool>? enabled,
@@ -50,7 +52,7 @@ final class AzurermApplicationInsightsWebTest extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'application_insights_id': applicationInsightsId,
+           'application_insights_id': applicationInsightsId.encodeAs('id'),
            'configuration': configuration,
            'description': ?description,
            'enabled': ?enabled,

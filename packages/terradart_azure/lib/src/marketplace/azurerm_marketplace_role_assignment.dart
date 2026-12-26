@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../role/azurerm_role_definition.dart' show AzurermRoleDefinition;
+
 /// Sensitive field paths for `azurerm_marketplace_role_assignment`.
 const Set<String> _azurermMarketplaceRoleAssignmentSensitive = <String>{};
 
@@ -41,7 +43,7 @@ sealed class MarketplaceRoleAssignmentRoleDefinition {
 
   /// Sets `role_definition_id`.
   const factory MarketplaceRoleAssignmentRoleDefinition.roleDefinitionId(
-    TfArg<String> roleDefinitionId,
+    RefTo<AzurermRoleDefinition> roleDefinitionId,
   ) = MarketplaceRoleAssignmentRoleDefinitionId;
 
   /// Sets `role_definition_name`.
@@ -67,7 +69,7 @@ final class MarketplaceRoleAssignmentRoleDefinitionId
     extends MarketplaceRoleAssignmentRoleDefinition {
   const MarketplaceRoleAssignmentRoleDefinitionId(this.roleDefinitionId);
 
-  final TfArg<String> roleDefinitionId;
+  final RefTo<AzurermRoleDefinition> roleDefinitionId;
 
   @internal
   @override
@@ -76,13 +78,13 @@ final class MarketplaceRoleAssignmentRoleDefinitionId
   @internal
   @override
   Map<String, Object?> encode() => {
-    'role_definition_id': roleDefinitionId.toTfJson(),
+    'role_definition_id': roleDefinitionId.encodeAs('id').toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'role_definition_id': roleDefinitionId,
+    'role_definition_id': roleDefinitionId.encodeAs('id'),
   };
 }
 

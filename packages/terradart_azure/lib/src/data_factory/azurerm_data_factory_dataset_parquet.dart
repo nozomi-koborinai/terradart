@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_factory/azurerm_data_factory.dart' show AzurermDataFactory;
+import '../storage/azurerm_storage_container.dart' show AzurermStorageContainer;
+
 /// Sensitive field paths for `azurerm_data_factory_dataset_parquet`.
 const Set<String> _azurermDataFactoryDatasetParquetSensitive = <String>{};
 
@@ -245,7 +248,7 @@ final class DataFactoryDatasetParquetAzureBlobStorageLocation {
     this.path,
   });
 
-  final TfArg<String> container;
+  final RefTo<AzurermStorageContainer> container;
 
   final TfArg<bool>? dynamicContainerEnabled;
 
@@ -259,7 +262,7 @@ final class DataFactoryDatasetParquetAzureBlobStorageLocation {
 
   @internal
   Map<String, Object?> encode() => {
-    'container': container.toTfJson(),
+    'container': container.encodeAs('name').toTfJson(),
     'dynamic_container_enabled': ?dynamicContainerEnabled?.toTfJson(),
     'dynamic_filename_enabled': ?dynamicFilenameEnabled?.toTfJson(),
     'dynamic_path_enabled': ?dynamicPathEnabled?.toTfJson(),
@@ -388,7 +391,7 @@ final class AzurermDataFactoryDatasetParquet extends Resource {
     TfArg<List<String>>? annotations,
     DataFactoryDatasetParquetCompressionCodec? compressionCodec,
     DataFactoryDatasetParquetCompressionLevel? compressionLevel,
-    required TfArg<String> dataFactoryId,
+    required RefTo<AzurermDataFactory> dataFactoryId,
     TfArg<String>? description,
     TfArg<String>? folder,
     required TfArg<String> linkedServiceName,
@@ -407,7 +410,7 @@ final class AzurermDataFactoryDatasetParquet extends Resource {
            'annotations': ?annotations,
            'compression_codec': ?compressionCodec,
            'compression_level': ?compressionLevel,
-           'data_factory_id': dataFactoryId,
+           'data_factory_id': dataFactoryId.encodeAs('id'),
            'description': ?description,
            'folder': ?folder,
            'linked_service_name': linkedServiceName,

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/azurerm_proximity_placement_group.dart'
+    show AzurermProximityPlacementGroup;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_availability_set`.
@@ -18,7 +20,7 @@ final class AzurermAvailabilitySet extends Resource {
     required TfArg<String> name,
     TfArg<num>? platformFaultDomainCount,
     TfArg<num>? platformUpdateDomainCount,
-    TfArg<String>? proximityPlacementGroupId,
+    RefTo<AzurermProximityPlacementGroup>? proximityPlacementGroupId,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
@@ -33,7 +35,9 @@ final class AzurermAvailabilitySet extends Resource {
            'name': name,
            'platform_fault_domain_count': ?platformFaultDomainCount,
            'platform_update_domain_count': ?platformUpdateDomainCount,
-           'proximity_placement_group_id': ?proximityPlacementGroupId,
+           'proximity_placement_group_id': ?proximityPlacementGroupId?.encodeAs(
+             'id',
+           ),
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'tags': ?tags,
          },

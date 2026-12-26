@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_share/azurerm_data_share.dart' show AzurermDataShare;
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
 
 /// Sensitive field paths for `azurerm_data_share_dataset_data_lake_gen2`.
@@ -88,7 +89,7 @@ final class AzurermDataShareDatasetDataLakeGen2 extends Resource {
     DataShareDatasetDataLakeGen2Path? path,
     required TfArg<String> fileSystemName,
     required TfArg<String> name,
-    required TfArg<String> shareId,
+    required RefTo<AzurermDataShare> shareId,
     required RefTo<AzurermStorageAccount> storageAccountId,
     super.lifecycle,
     super.dependsOn,
@@ -100,7 +101,7 @@ final class AzurermDataShareDatasetDataLakeGen2 extends Resource {
            ...?path?.argMap,
            'file_system_name': fileSystemName,
            'name': name,
-           'share_id': shareId,
+           'share_id': shareId.encodeAs('id'),
            'storage_account_id': storageAccountId.encodeAs('id'),
          },
        );

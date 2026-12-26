@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../key_vault/azurerm_key_vault.dart' show AzurermKeyVault;
+import '../stack_hci/azurerm_stack_hci_cluster.dart'
+    show AzurermStackHciCluster;
+import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+
 /// Sensitive field paths for `azurerm_stack_hci_deployment_setting`.
 const Set<String> _azurermStackHciDeploymentSettingSensitive = <String>{};
 
@@ -58,7 +63,7 @@ final class StackHciDeploymentSettingScaleUnit {
 
   final TfArg<String> namePrefix;
 
-  final TfArg<String> secretsLocation;
+  final RefTo<AzurermKeyVault> secretsLocation;
 
   final TfArg<bool>? sideChannelMitigationEnabled;
 
@@ -97,7 +102,7 @@ final class StackHciDeploymentSettingScaleUnit {
     'eu_location_enabled': ?euLocationEnabled?.toTfJson(),
     'hvci_protection_enabled': ?hvciProtectionEnabled?.toTfJson(),
     'name_prefix': namePrefix.toTfJson(),
-    'secrets_location': secretsLocation.toTfJson(),
+    'secrets_location': secretsLocation.encodeAs('vault_uri').toTfJson(),
     'side_channel_mitigation_enabled': ?sideChannelMitigationEnabled
         ?.toTfJson(),
     'smb_cluster_encryption_enabled': ?smbClusterEncryptionEnabled?.toTfJson(),
@@ -129,9 +134,9 @@ final class StackHciDeploymentSettingCluster {
 
   final TfArg<String> azureServiceEndpoint;
 
-  final TfArg<String> cloudAccountName;
+  final RefTo<AzurermStorageAccount> cloudAccountName;
 
-  final TfArg<String> name;
+  final RefTo<AzurermStackHciCluster> name;
 
   final TfArg<String> witnessPath;
 
@@ -140,8 +145,8 @@ final class StackHciDeploymentSettingCluster {
   @internal
   Map<String, Object?> encode() => {
     'azure_service_endpoint': azureServiceEndpoint.toTfJson(),
-    'cloud_account_name': cloudAccountName.toTfJson(),
-    'name': name.toTfJson(),
+    'cloud_account_name': cloudAccountName.encodeAs('name').toTfJson(),
+    'name': name.encodeAs('name').toTfJson(),
     'witness_path': witnessPath.toTfJson(),
     'witness_type': witnessType.toTfJson(),
   };
@@ -508,7 +513,7 @@ final class AzurermStackHciDeploymentSetting extends Resource {
   AzurermStackHciDeploymentSetting(
     super.localName, {
     required TfArg<List<String>> arcResourceIds,
-    required TfArg<String> stackHciClusterId,
+    required RefTo<AzurermStackHciCluster> stackHciClusterId,
     required TfArg<String> version,
     required List<StackHciDeploymentSettingScaleUnit> scaleUnit,
     super.lifecycle,
@@ -519,7 +524,7 @@ final class AzurermStackHciDeploymentSetting extends Resource {
          terraformType: tfType,
          argMap: {
            'arc_resource_ids': arcResourceIds,
-           'stack_hci_cluster_id': stackHciClusterId,
+           'stack_hci_cluster_id': stackHciClusterId.encodeAs('id'),
            'version': version,
            'scale_unit': TfArg.literal([for (final e in scaleUnit) e.encode()]),
          },

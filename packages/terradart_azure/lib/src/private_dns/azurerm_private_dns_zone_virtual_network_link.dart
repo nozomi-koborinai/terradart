@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../network/azurerm_virtual_network.dart' show AzurermVirtualNetwork;
+import '../private_dns/azurerm_private_dns_zone.dart'
+    show AzurermPrivateDnsZone;
 
 /// Sensitive field paths for `azurerm_private_dns_zone_virtual_network_link`.
 const Set<String> _azurermPrivateDnsZoneVirtualNetworkLinkSensitive =
@@ -43,7 +45,7 @@ final class AzurermPrivateDnsZoneVirtualNetworkLink extends Resource {
   AzurermPrivateDnsZoneVirtualNetworkLink(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> privateDnsZoneId,
+    required RefTo<AzurermPrivateDnsZone> privateDnsZoneId,
     TfArg<bool>? registrationEnabled,
     PrivateDnsZoneVirtualNetworkLinkResolutionPolicy? resolutionPolicy,
     TfArg<Map<String, String>>? tags,
@@ -56,7 +58,7 @@ final class AzurermPrivateDnsZoneVirtualNetworkLink extends Resource {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'private_dns_zone_id': privateDnsZoneId,
+           'private_dns_zone_id': privateDnsZoneId.encodeAs('id'),
            'registration_enabled': ?registrationEnabled,
            'resolution_policy': ?resolutionPolicy,
            'tags': ?tags,

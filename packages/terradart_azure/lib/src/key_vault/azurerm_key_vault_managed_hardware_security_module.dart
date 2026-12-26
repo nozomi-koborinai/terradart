@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../key_vault/azurerm_key_vault_certificate.dart'
+    show AzurermKeyVaultCertificate;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_key_vault_managed_hardware_security_module`.
@@ -109,7 +111,8 @@ final class AzurermKeyVaultManagedHardwareSecurityModule extends Resource {
     TfArg<bool>? publicNetworkAccessEnabled,
     TfArg<bool>? purgeProtectionEnabled,
     required RefTo<AzurermResourceGroup> resourceGroupName,
-    TfArg<List<String>>? securityDomainKeyVaultCertificateIds,
+    TfArg<List<RefTo<AzurermKeyVaultCertificate>>>?
+    securityDomainKeyVaultCertificateIds,
     TfArg<num>? securityDomainQuorum,
     required KeyVaultManagedHardwareSecurityModuleSkuName skuName,
     TfArg<num>? softDeleteRetentionDays,
@@ -130,7 +133,7 @@ final class AzurermKeyVaultManagedHardwareSecurityModule extends Resource {
            'purge_protection_enabled': ?purgeProtectionEnabled,
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'security_domain_key_vault_certificate_ids':
-               ?securityDomainKeyVaultCertificateIds,
+               ?securityDomainKeyVaultCertificateIds?.encodeAs('id'),
            'security_domain_quorum': ?securityDomainQuorum,
            'sku_name': skuName,
            'soft_delete_retention_days': ?softDeleteRetentionDays,

@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cosmosdb/azurerm_cosmosdb_postgresql_cluster.dart'
+    show AzurermCosmosdbPostgresqlCluster;
+
 /// Sensitive field paths for `azurerm_cosmosdb_postgresql_coordinator_configuration`.
 const Set<String> _azurermCosmosdbPostgresqlCoordinatorConfigurationSensitive =
     <String>{};
@@ -10,7 +13,7 @@ const Set<String> _azurermCosmosdbPostgresqlCoordinatorConfigurationSensitive =
 final class AzurermCosmosdbPostgresqlCoordinatorConfiguration extends Resource {
   AzurermCosmosdbPostgresqlCoordinatorConfiguration(
     super.localName, {
-    required TfArg<String> clusterId,
+    required RefTo<AzurermCosmosdbPostgresqlCluster> clusterId,
     required TfArg<String> name,
     required TfArg<String> value,
     super.lifecycle,
@@ -19,7 +22,11 @@ final class AzurermCosmosdbPostgresqlCoordinatorConfiguration extends Resource {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'cluster_id': clusterId, 'name': name, 'value': value},
+         argMap: {
+           'cluster_id': clusterId.encodeAs('id'),
+           'name': name,
+           'value': value,
+         },
        );
 
   static const String tfType =

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../virtual_wan/azurerm_virtual_hub.dart' show AzurermVirtualHub;
+
 /// Sensitive field paths for `azurerm_palo_alto_virtual_network_appliance`.
 const Set<String> _azurermPaloAltoVirtualNetworkApplianceSensitive = <String>{};
 
@@ -10,14 +12,14 @@ final class AzurermPaloAltoVirtualNetworkAppliance extends Resource {
   AzurermPaloAltoVirtualNetworkAppliance(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> virtualHubId,
+    required RefTo<AzurermVirtualHub> virtualHubId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'name': name, 'virtual_hub_id': virtualHubId},
+         argMap: {'name': name, 'virtual_hub_id': virtualHubId.encodeAs('id')},
        );
 
   static const String tfType = 'azurerm_palo_alto_virtual_network_appliance';

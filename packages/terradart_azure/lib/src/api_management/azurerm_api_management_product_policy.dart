@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_management/azurerm_api_management.dart'
+    show AzurermApiManagement;
+import '../api_management/azurerm_api_management_product.dart'
+    show AzurermApiManagementProduct;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_api_management_product_policy`.
@@ -84,8 +88,8 @@ final class ApiManagementProductPolicyXmlLink
 final class AzurermApiManagementProductPolicy extends Resource {
   AzurermApiManagementProductPolicy(
     super.localName, {
-    required TfArg<String> apiManagementName,
-    required TfArg<String> productId,
+    required RefTo<AzurermApiManagement> apiManagementName,
+    required RefTo<AzurermApiManagementProduct> productId,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     ApiManagementProductPolicyXml? xml,
     super.lifecycle,
@@ -95,8 +99,8 @@ final class AzurermApiManagementProductPolicy extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_management_name': apiManagementName,
-           'product_id': productId,
+           'api_management_name': apiManagementName.encodeAs('name'),
+           'product_id': productId.encodeAs('product_id'),
            'resource_group_name': resourceGroupName.encodeAs('name'),
            ...?xml?.argMap,
          },

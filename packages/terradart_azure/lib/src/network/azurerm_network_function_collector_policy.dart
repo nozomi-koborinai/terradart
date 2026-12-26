@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/azurerm_network_function_azure_traffic_collector.dart'
+    show AzurermNetworkFunctionAzureTrafficCollector;
+
 /// Sensitive field paths for `azurerm_network_function_collector_policy`.
 const Set<String> _azurermNetworkFunctionCollectorPolicySensitive = <String>{};
 
@@ -67,7 +70,8 @@ final class AzurermNetworkFunctionCollectorPolicy extends Resource {
     required TfArg<String> location,
     required TfArg<String> name,
     TfArg<Map<String, String>>? tags,
-    required TfArg<String> trafficCollectorId,
+    required RefTo<AzurermNetworkFunctionAzureTrafficCollector>
+    trafficCollectorId,
     required NetworkFunctionCollectorPolicyIpfxEmission ipfxEmission,
     required NetworkFunctionCollectorPolicyIpfxIngestion ipfxIngestion,
     super.lifecycle,
@@ -80,7 +84,7 @@ final class AzurermNetworkFunctionCollectorPolicy extends Resource {
            'location': location,
            'name': name,
            'tags': ?tags,
-           'traffic_collector_id': trafficCollectorId,
+           'traffic_collector_id': trafficCollectorId.encodeAs('id'),
            'ipfx_emission': TfArg.literal(ipfxEmission.encode()),
            'ipfx_ingestion': TfArg.literal(ipfxIngestion.encode()),
          },

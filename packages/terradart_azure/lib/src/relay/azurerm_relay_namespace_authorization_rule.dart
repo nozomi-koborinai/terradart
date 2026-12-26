@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../relay/azurerm_relay_namespace.dart' show AzurermRelayNamespace;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_relay_namespace_authorization_rule`.
@@ -19,7 +20,7 @@ final class AzurermRelayNamespaceAuthorizationRule extends Resource {
     TfArg<bool>? listen,
     TfArg<bool>? manage,
     required TfArg<String> name,
-    required TfArg<String> namespaceName,
+    required RefTo<AzurermRelayNamespace> namespaceName,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     TfArg<bool>? send,
     super.lifecycle,
@@ -32,7 +33,7 @@ final class AzurermRelayNamespaceAuthorizationRule extends Resource {
            'listen': ?listen,
            'manage': ?manage,
            'name': name,
-           'namespace_name': namespaceName,
+           'namespace_name': namespaceName.encodeAs('name'),
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'send': ?send,
          },

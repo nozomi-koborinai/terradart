@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/azurerm_capacity_reservation_group.dart'
+    show AzurermCapacityReservationGroup;
+
 /// Sensitive field paths for `azurerm_capacity_reservation`.
 const Set<String> _azurermCapacityReservationSensitive = <String>{};
 
@@ -29,7 +32,7 @@ final class CapacityReservationSku {
 final class AzurermCapacityReservation extends Resource {
   AzurermCapacityReservation(
     super.localName, {
-    required TfArg<String> capacityReservationGroupId,
+    required RefTo<AzurermCapacityReservationGroup> capacityReservationGroupId,
     required TfArg<String> name,
     TfArg<Map<String, String>>? tags,
     TfArg<String>? zone,
@@ -41,7 +44,9 @@ final class AzurermCapacityReservation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'capacity_reservation_group_id': capacityReservationGroupId,
+           'capacity_reservation_group_id': capacityReservationGroupId.encodeAs(
+             'id',
+           ),
            'name': name,
            'tags': ?tags,
            'zone': ?zone,

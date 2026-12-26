@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../stack_hci/azurerm_stack_hci_logical_network.dart'
+    show AzurermStackHciLogicalNetwork;
 
 /// Sensitive field paths for `azurerm_stack_hci_network_interface`.
 const Set<String> _azurermStackHciNetworkInterfaceSensitive = <String>{};
@@ -19,12 +21,12 @@ final class StackHciNetworkInterfaceIpConfiguration {
 
   final TfArg<String>? privateIpAddress;
 
-  final TfArg<String> subnetId;
+  final RefTo<AzurermStackHciLogicalNetwork> subnetId;
 
   @internal
   Map<String, Object?> encode() => {
     'private_ip_address': ?privateIpAddress?.toTfJson(),
-    'subnet_id': subnetId.toTfJson(),
+    'subnet_id': subnetId.encodeAs('id').toTfJson(),
   };
 }
 

@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/azurerm_virtual_network.dart' show AzurermVirtualNetwork;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../subnet/azurerm_subnet.dart';
 
@@ -17,7 +18,7 @@ final class DataAzurermSubnet extends Data {
     super.localName, {
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
-    required TfArg<String> virtualNetworkName,
+    required RefTo<AzurermVirtualNetwork> virtualNetworkName,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -26,7 +27,7 @@ final class DataAzurermSubnet extends Data {
          argMap: {
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
-           'virtual_network_name': virtualNetworkName,
+           'virtual_network_name': virtualNetworkName.encodeAs('name'),
          },
        );
 

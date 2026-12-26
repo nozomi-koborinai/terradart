@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_management/azurerm_api_management.dart'
+    show AzurermApiManagement;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_api_management_product`.
@@ -13,7 +15,7 @@ const Set<String> _azurermApiManagementProductSensitive = <String>{};
 final class AzurermApiManagementProduct extends Resource {
   AzurermApiManagementProduct(
     super.localName, {
-    required TfArg<String> apiManagementName,
+    required RefTo<AzurermApiManagement> apiManagementName,
     TfArg<bool>? approvalRequired,
     TfArg<String>? description,
     required TfArg<String> displayName,
@@ -30,7 +32,7 @@ final class AzurermApiManagementProduct extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_management_name': apiManagementName,
+           'api_management_name': apiManagementName.encodeAs('name'),
            'approval_required': ?approvalRequired,
            'description': ?description,
            'display_name': displayName,

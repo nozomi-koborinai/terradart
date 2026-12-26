@@ -3,8 +3,14 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+import '../key_vault/azurerm_key_vault_key.dart' show AzurermKeyVaultKey;
+import '../log_analytics/azurerm_log_analytics_workspace.dart'
+    show AzurermLogAnalyticsWorkspace;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../storage/azurerm_storage_share.dart' show AzurermStorageShare;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_container_group`.
@@ -481,7 +487,7 @@ final class ContainerGroupVolume {
 
   final Sensitive<Map<String, String>>? secret;
 
-  final TfArg<String>? shareName;
+  final RefTo<AzurermStorageShare>? shareName;
 
   final Sensitive<String>? storageAccountKey;
 
@@ -496,7 +502,7 @@ final class ContainerGroupVolume {
     'name': name.toTfJson(),
     'read_only': ?readOnly?.toTfJson(),
     'secret': ?secret?.toTfJson(),
-    'share_name': ?shareName?.toTfJson(),
+    'share_name': ?shareName?.encodeAs('name').toTfJson(),
     'storage_account_key': ?storageAccountKey?.toTfJson(),
     'storage_account_name': ?storageAccountName?.encodeAs('name').toTfJson(),
     'git_repo': ?gitRepo?.encode(),
@@ -555,7 +561,7 @@ final class ContainerGroupLogAnalytics {
 
   final TfArg<Map<String, String>>? metadata;
 
-  final TfArg<String> workspaceId;
+  final RefTo<AzurermLogAnalyticsWorkspace> workspaceId;
 
   final Sensitive<String> workspaceKey;
 
@@ -563,7 +569,7 @@ final class ContainerGroupLogAnalytics {
   Map<String, Object?> encode() => {
     'log_type': ?logType?.toTfJson(),
     'metadata': ?metadata?.toTfJson(),
-    'workspace_id': workspaceId.toTfJson(),
+    'workspace_id': workspaceId.encodeAs('workspace_id').toTfJson(),
     'workspace_key': workspaceKey.toTfJson(),
   };
 }
@@ -619,13 +625,13 @@ final class ContainerGroupDnsConfig {
 final class ContainerGroupIdentity {
   const ContainerGroupIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -708,8 +714,8 @@ final class AzurermContainerGroup extends Resource {
     ContainerGroupDnsNameLabelReusePolicy? dnsNameLabelReusePolicy,
     TfArg<List<Map<String, Object?>>>? exposedPort,
     ContainerGroupIpAddressType? ipAddressType,
-    TfArg<String>? keyVaultKeyId,
-    TfArg<String>? keyVaultUserAssignedIdentityId,
+    RefTo<AzurermKeyVaultKey>? keyVaultKeyId,
+    RefTo<AzurermUserAssignedIdentity>? keyVaultUserAssignedIdentityId,
     required TfArg<String> location,
     required TfArg<String> name,
     TfArg<String>? networkProfileId,
@@ -737,9 +743,9 @@ final class AzurermContainerGroup extends Resource {
            'dns_name_label_reuse_policy': ?dnsNameLabelReusePolicy,
            'exposed_port': ?exposedPort,
            'ip_address_type': ?ipAddressType,
-           'key_vault_key_id': ?keyVaultKeyId,
+           'key_vault_key_id': ?keyVaultKeyId?.encodeAs('id'),
            'key_vault_user_assigned_identity_id':
-               ?keyVaultUserAssignedIdentityId,
+               ?keyVaultUserAssignedIdentityId?.encodeAs('id'),
            'location': location,
            'name': name,
            'network_profile_id': ?networkProfileId,

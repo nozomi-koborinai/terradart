@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../log_analytics/azurerm_log_analytics_workspace.dart'
+    show AzurermLogAnalyticsWorkspace;
+
 /// Sensitive field paths for `azurerm_log_analytics_workspace_table_microsoft`.
 const Set<String> _azurermLogAnalyticsWorkspaceTableMicrosoftSensitive =
     <String>{};
@@ -139,7 +142,7 @@ final class AzurermLogAnalyticsWorkspaceTableMicrosoft extends Resource {
     required LogAnalyticsWorkspaceTableMicrosoftName name,
     TfArg<num>? retentionInDays,
     TfArg<num>? totalRetentionInDays,
-    required TfArg<String> workspaceId,
+    required RefTo<AzurermLogAnalyticsWorkspace> workspaceId,
     List<LogAnalyticsWorkspaceTableMicrosoftColumn>? column,
     super.lifecycle,
     super.dependsOn,
@@ -154,7 +157,7 @@ final class AzurermLogAnalyticsWorkspaceTableMicrosoft extends Resource {
            'name': name,
            'retention_in_days': ?retentionInDays,
            'total_retention_in_days': ?totalRetentionInDays,
-           'workspace_id': workspaceId,
+           'workspace_id': workspaceId.encodeAs('id'),
            if (column != null)
              'column': TfArg.literal([for (final e in column) e.encode()]),
          },

@@ -3,6 +3,15 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/azurerm_virtual_network.dart' show AzurermVirtualNetwork;
+import '../recovery/azurerm_recovery_services_vault.dart'
+    show AzurermRecoveryServicesVault;
+import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../site_recovery/azurerm_site_recovery_vmware_replication_policy.dart'
+    show AzurermSiteRecoveryVmwareReplicationPolicy;
+import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
+
 /// Sensitive field paths for `azurerm_site_recovery_vmware_replicated_vm`.
 const Set<String> _azurermSiteRecoveryVmwareReplicatedVmSensitive = <String>{};
 
@@ -101,7 +110,7 @@ sealed class SiteRecoveryVmwareReplicatedVmDiskReplication {
 
   /// Sets `default_log_storage_account_id` and `default_recovery_disk_type`.
   const factory SiteRecoveryVmwareReplicatedVmDiskReplication.defaults({
-    required TfArg<String> defaultLogStorageAccountId,
+    required RefTo<AzurermStorageAccount> defaultLogStorageAccountId,
     required SiteRecoveryVmwareReplicatedVmDefaultRecoveryDiskType
     defaultRecoveryDiskType,
   }) = SiteRecoveryVmwareReplicatedVmDiskReplicationDefaults;
@@ -132,7 +141,7 @@ final class SiteRecoveryVmwareReplicatedVmDiskReplicationDefaults
     required this.defaultRecoveryDiskType,
   });
 
-  final TfArg<String> defaultLogStorageAccountId;
+  final RefTo<AzurermStorageAccount> defaultLogStorageAccountId;
 
   final SiteRecoveryVmwareReplicatedVmDefaultRecoveryDiskType
   defaultRecoveryDiskType;
@@ -144,14 +153,16 @@ final class SiteRecoveryVmwareReplicatedVmDiskReplicationDefaults
   @internal
   @override
   Map<String, Object?> encode() => {
-    'default_log_storage_account_id': defaultLogStorageAccountId.toTfJson(),
+    'default_log_storage_account_id': defaultLogStorageAccountId
+        .encodeAs('id')
+        .toTfJson(),
     'default_recovery_disk_type': defaultRecoveryDiskType.toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'default_log_storage_account_id': defaultLogStorageAccountId,
+    'default_log_storage_account_id': defaultLogStorageAccountId.encodeAs('id'),
     'default_recovery_disk_type': defaultRecoveryDiskType,
   };
 }
@@ -305,17 +316,17 @@ final class SiteRecoveryVmwareReplicatedVmNetworkInterface {
 
   final TfArg<String>? targetStaticIp;
 
-  final TfArg<String>? targetSubnetName;
+  final RefTo<AzurermSubnet>? targetSubnetName;
 
-  final TfArg<String>? testSubnetName;
+  final RefTo<AzurermSubnet>? testSubnetName;
 
   @internal
   Map<String, Object?> encode() => {
     'is_primary': isPrimary.toTfJson(),
     'source_mac_address': sourceMacAddress.toTfJson(),
     'target_static_ip': ?targetStaticIp?.toTfJson(),
-    'target_subnet_name': ?targetSubnetName?.toTfJson(),
-    'test_subnet_name': ?testSubnetName?.toTfJson(),
+    'target_subnet_name': ?targetSubnetName?.encodeAs('name').toTfJson(),
+    'test_subnet_name': ?testSubnetName?.encodeAs('name').toTfJson(),
   };
 }
 
@@ -330,14 +341,15 @@ final class AzurermSiteRecoveryVmwareReplicatedVm extends Resource {
     TfArg<String>? multiVmGroupName,
     required TfArg<String> name,
     required TfArg<String> physicalServerCredentialName,
-    required TfArg<String> recoveryReplicationPolicyId,
-    required TfArg<String> recoveryVaultId,
+    required RefTo<AzurermSiteRecoveryVmwareReplicationPolicy>
+    recoveryReplicationPolicyId,
+    required RefTo<AzurermRecoveryServicesVault> recoveryVaultId,
     required TfArg<String> sourceVmName,
     SiteRecoveryVmwareReplicatedVmTarget? target,
-    TfArg<String>? targetBootDiagnosticsStorageAccountId,
-    TfArg<String>? targetNetworkId,
+    RefTo<AzurermStorageAccount>? targetBootDiagnosticsStorageAccountId,
+    RefTo<AzurermVirtualNetwork>? targetNetworkId,
     TfArg<String>? targetProximityPlacementGroupId,
-    required TfArg<String> targetResourceGroupId,
+    required RefTo<AzurermResourceGroup> targetResourceGroupId,
     required TfArg<String> targetVmName,
     TfArg<String>? targetVmSize,
     TfArg<String>? testNetworkId,
@@ -357,16 +369,17 @@ final class AzurermSiteRecoveryVmwareReplicatedVm extends Resource {
            'multi_vm_group_name': ?multiVmGroupName,
            'name': name,
            'physical_server_credential_name': physicalServerCredentialName,
-           'recovery_replication_policy_id': recoveryReplicationPolicyId,
-           'recovery_vault_id': recoveryVaultId,
+           'recovery_replication_policy_id': recoveryReplicationPolicyId
+               .encodeAs('id'),
+           'recovery_vault_id': recoveryVaultId.encodeAs('id'),
            'source_vm_name': sourceVmName,
            ...?target?.argMap,
            'target_boot_diagnostics_storage_account_id':
-               ?targetBootDiagnosticsStorageAccountId,
-           'target_network_id': ?targetNetworkId,
+               ?targetBootDiagnosticsStorageAccountId?.encodeAs('id'),
+           'target_network_id': ?targetNetworkId?.encodeAs('id'),
            'target_proximity_placement_group_id':
                ?targetProximityPlacementGroupId,
-           'target_resource_group_id': targetResourceGroupId,
+           'target_resource_group_id': targetResourceGroupId.encodeAs('id'),
            'target_vm_name': targetVmName,
            'target_vm_size': ?targetVmSize,
            'test_network_id': ?testNetworkId,

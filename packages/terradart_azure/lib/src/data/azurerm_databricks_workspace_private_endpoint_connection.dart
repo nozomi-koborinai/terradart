@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../databricks/azurerm_databricks_workspace.dart'
+    show AzurermDatabricksWorkspace;
+import '../network/azurerm_private_endpoint.dart' show AzurermPrivateEndpoint;
+
 /// Sensitive field paths for `azurerm_databricks_workspace_private_endpoint_connection`.
 const Set<String>
 _azurermDatabricksWorkspacePrivateEndpointConnectionSensitive = <String>{};
@@ -14,16 +18,16 @@ final class DataAzurermDatabricksWorkspacePrivateEndpointConnection
     extends Data {
   DataAzurermDatabricksWorkspacePrivateEndpointConnection(
     super.localName, {
-    required TfArg<String> privateEndpointId,
-    required TfArg<String> workspaceId,
+    required RefTo<AzurermPrivateEndpoint> privateEndpointId,
+    required RefTo<AzurermDatabricksWorkspace> workspaceId,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
          argMap: {
-           'private_endpoint_id': privateEndpointId,
-           'workspace_id': workspaceId,
+           'private_endpoint_id': privateEndpointId.encodeAs('id'),
+           'workspace_id': workspaceId.encodeAs('id'),
          },
        );
 

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../storage/azurerm_storage_mover.dart' show AzurermStorageMover;
+
 /// Sensitive field paths for `azurerm_storage_mover_source_endpoint`.
 const Set<String> _azurermStorageMoverSourceEndpointSensitive = <String>{};
 
@@ -41,7 +43,7 @@ final class AzurermStorageMoverSourceEndpoint extends Resource {
     required TfArg<String> host,
     required TfArg<String> name,
     StorageMoverSourceEndpointNfsVersion? nfsVersion,
-    required TfArg<String> storageMoverId,
+    required RefTo<AzurermStorageMover> storageMoverId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -54,7 +56,7 @@ final class AzurermStorageMoverSourceEndpoint extends Resource {
            'host': host,
            'name': name,
            'nfs_version': ?nfsVersion,
-           'storage_mover_id': storageMoverId,
+           'storage_mover_id': storageMoverId.encodeAs('id'),
          },
        );
 

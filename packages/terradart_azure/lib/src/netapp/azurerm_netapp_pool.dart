@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../netapp/azurerm_netapp_account.dart' show AzurermNetappAccount;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_netapp_pool`.
@@ -62,7 +63,7 @@ extension type const NetappPoolServiceLevel._(TfArg<String> _)
 final class AzurermNetappPool extends Resource {
   AzurermNetappPool(
     super.localName, {
-    required TfArg<String> accountName,
+    required RefTo<AzurermNetappAccount> accountName,
     TfArg<bool>? coolAccessEnabled,
     TfArg<num>? customThroughputMibps,
     NetappPoolEncryptionType? encryptionType,
@@ -80,7 +81,7 @@ final class AzurermNetappPool extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'account_name': accountName,
+           'account_name': accountName.encodeAs('name'),
            'cool_access_enabled': ?coolAccessEnabled,
            'custom_throughput_mibps': ?customThroughputMibps,
            'encryption_type': ?encryptionType,

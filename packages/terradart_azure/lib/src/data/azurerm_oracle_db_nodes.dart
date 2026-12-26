@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../oracle/azurerm_oracle_cloud_vm_cluster.dart'
+    show AzurermOracleCloudVmCluster;
+
 /// Sensitive field paths for `azurerm_oracle_db_nodes`.
 const Set<String> _azurermOracleDbNodesSensitive = <String>{};
 
@@ -9,13 +12,13 @@ const Set<String> _azurermOracleDbNodesSensitive = <String>{};
 final class DataAzurermOracleDbNodes extends Data {
   DataAzurermOracleDbNodes(
     super.localName, {
-    required TfArg<String> cloudVmClusterId,
+    required RefTo<AzurermOracleCloudVmCluster> cloudVmClusterId,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'cloud_vm_cluster_id': cloudVmClusterId},
+         argMap: {'cloud_vm_cluster_id': cloudVmClusterId.encodeAs('id')},
        );
 
   static const String tfType = 'azurerm_oracle_db_nodes';

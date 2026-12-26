@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../stack_hci/azurerm_stack_hci_storage_path.dart'
+    show AzurermStackHciStoragePath;
 
 /// Sensitive field paths for `azurerm_stack_hci_virtual_hard_disk`.
 const Set<String> _azurermStackHciVirtualHardDiskSensitive = <String>{};
@@ -57,7 +59,7 @@ final class AzurermStackHciVirtualHardDisk extends Resource {
     required TfArg<String> name,
     TfArg<num>? physicalSectorInBytes,
     required RefTo<AzurermResourceGroup> resourceGroupName,
-    TfArg<String>? storagePathId,
+    RefTo<AzurermStackHciStoragePath>? storagePathId,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
     super.dependsOn,
@@ -77,7 +79,7 @@ final class AzurermStackHciVirtualHardDisk extends Resource {
            'name': name,
            'physical_sector_in_bytes': ?physicalSectorInBytes,
            'resource_group_name': resourceGroupName.encodeAs('name'),
-           'storage_path_id': ?storagePathId,
+           'storage_path_id': ?storagePathId?.encodeAs('id'),
            'tags': ?tags,
          },
        );

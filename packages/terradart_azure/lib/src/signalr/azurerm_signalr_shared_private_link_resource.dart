@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../signalr/azurerm_signalr_service.dart' show AzurermSignalrService;
+
 /// Sensitive field paths for `azurerm_signalr_shared_private_link_resource`.
 const Set<String> _azurermSignalrSharedPrivateLinkResourceSensitive =
     <String>{};
@@ -14,7 +16,7 @@ final class AzurermSignalrSharedPrivateLinkResource extends Resource {
     super.localName, {
     required TfArg<String> name,
     TfArg<String>? requestMessage,
-    required TfArg<String> signalrServiceId,
+    required RefTo<AzurermSignalrService> signalrServiceId,
     required TfArg<String> subResourceName,
     required TfArg<String> targetResourceId,
     super.lifecycle,
@@ -26,7 +28,7 @@ final class AzurermSignalrSharedPrivateLinkResource extends Resource {
          argMap: {
            'name': name,
            'request_message': ?requestMessage,
-           'signalr_service_id': signalrServiceId,
+           'signalr_service_id': signalrServiceId.encodeAs('id'),
            'sub_resource_name': subResourceName,
            'target_resource_id': targetResourceId,
          },

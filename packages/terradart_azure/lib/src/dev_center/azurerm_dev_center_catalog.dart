@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dev_center/azurerm_dev_center.dart' show AzurermDevCenter;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_dev_center_catalog`.
@@ -68,7 +69,7 @@ final class DevCenterCatalogGithub {
 final class AzurermDevCenterCatalog extends Resource {
   AzurermDevCenterCatalog(
     super.localName, {
-    required TfArg<String> devCenterId,
+    required RefTo<AzurermDevCenter> devCenterId,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     DevCenterCatalogAdogit? catalogAdogit,
@@ -80,7 +81,7 @@ final class AzurermDevCenterCatalog extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'dev_center_id': devCenterId,
+           'dev_center_id': devCenterId.encodeAs('id'),
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
            if (catalogAdogit != null)

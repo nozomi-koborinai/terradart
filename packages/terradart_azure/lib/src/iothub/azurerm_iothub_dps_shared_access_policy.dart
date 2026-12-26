@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iothub/azurerm_iothub_dps.dart' show AzurermIothubDps;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_iothub_dps_shared_access_policy`.
@@ -20,7 +21,7 @@ final class AzurermIothubDpsSharedAccessPolicy extends Resource {
     super.localName, {
     TfArg<bool>? enrollmentRead,
     TfArg<bool>? enrollmentWrite,
-    required TfArg<String> iothubDpsName,
+    required RefTo<AzurermIothubDps> iothubDpsName,
     required TfArg<String> name,
     TfArg<bool>? registrationRead,
     TfArg<bool>? registrationWrite,
@@ -35,7 +36,7 @@ final class AzurermIothubDpsSharedAccessPolicy extends Resource {
          argMap: {
            'enrollment_read': ?enrollmentRead,
            'enrollment_write': ?enrollmentWrite,
-           'iothub_dps_name': iothubDpsName,
+           'iothub_dps_name': iothubDpsName.encodeAs('name'),
            'name': name,
            'registration_read': ?registrationRead,
            'registration_write': ?registrationWrite,

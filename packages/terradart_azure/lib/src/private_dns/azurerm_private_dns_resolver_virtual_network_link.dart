@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../network/azurerm_virtual_network.dart' show AzurermVirtualNetwork;
+import '../private_dns/azurerm_private_dns_resolver_dns_forwarding_ruleset.dart'
+    show AzurermPrivateDnsResolverDnsForwardingRuleset;
 
 /// Sensitive field paths for `azurerm_private_dns_resolver_virtual_network_link`.
 const Set<String> _azurermPrivateDnsResolverVirtualNetworkLinkSensitive =
@@ -12,7 +14,8 @@ const Set<String> _azurermPrivateDnsResolverVirtualNetworkLinkSensitive =
 final class AzurermPrivateDnsResolverVirtualNetworkLink extends Resource {
   AzurermPrivateDnsResolverVirtualNetworkLink(
     super.localName, {
-    required TfArg<String> dnsForwardingRulesetId,
+    required RefTo<AzurermPrivateDnsResolverDnsForwardingRuleset>
+    dnsForwardingRulesetId,
     TfArg<Map<String, String>>? metadata,
     required TfArg<String> name,
     required RefTo<AzurermVirtualNetwork> virtualNetworkId,
@@ -23,7 +26,7 @@ final class AzurermPrivateDnsResolverVirtualNetworkLink extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'dns_forwarding_ruleset_id': dnsForwardingRulesetId,
+           'dns_forwarding_ruleset_id': dnsForwardingRulesetId.encodeAs('id'),
            'metadata': ?metadata,
            'name': name,
            'virtual_network_id': virtualNetworkId.encodeAs('id'),

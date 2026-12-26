@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../servicebus/azurerm_servicebus_namespace.dart'
+    show AzurermServicebusNamespace;
+import '../servicebus/azurerm_servicebus_namespace_authorization_rule.dart'
+    show AzurermServicebusNamespaceAuthorizationRule;
+
 /// Sensitive field paths for `azurerm_servicebus_namespace_disaster_recovery_config`.
 const Set<String> _azurermServicebusNamespaceDisasterRecoveryConfigSensitive =
     <String>{
@@ -17,10 +22,11 @@ const Set<String> _azurermServicebusNamespaceDisasterRecoveryConfigSensitive =
 final class AzurermServicebusNamespaceDisasterRecoveryConfig extends Resource {
   AzurermServicebusNamespaceDisasterRecoveryConfig(
     super.localName, {
-    TfArg<String>? aliasAuthorizationRuleId,
+    RefTo<AzurermServicebusNamespaceAuthorizationRule>?
+    aliasAuthorizationRuleId,
     required TfArg<String> name,
-    required TfArg<String> partnerNamespaceId,
-    required TfArg<String> primaryNamespaceId,
+    required RefTo<AzurermServicebusNamespace> partnerNamespaceId,
+    required RefTo<AzurermServicebusNamespace> primaryNamespaceId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -28,10 +34,12 @@ final class AzurermServicebusNamespaceDisasterRecoveryConfig extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'alias_authorization_rule_id': ?aliasAuthorizationRuleId,
+           'alias_authorization_rule_id': ?aliasAuthorizationRuleId?.encodeAs(
+             'id',
+           ),
            'name': name,
-           'partner_namespace_id': partnerNamespaceId,
-           'primary_namespace_id': primaryNamespaceId,
+           'partner_namespace_id': partnerNamespaceId.encodeAs('id'),
+           'primary_namespace_id': primaryNamespaceId.encodeAs('id'),
          },
        );
 

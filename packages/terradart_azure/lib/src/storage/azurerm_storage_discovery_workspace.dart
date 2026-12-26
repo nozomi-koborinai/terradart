@@ -83,7 +83,7 @@ final class AzurermStorageDiscoveryWorkspace extends Resource {
     required RefTo<AzurermResourceGroup> resourceGroupName,
     StorageDiscoveryWorkspaceSku? sku,
     TfArg<Map<String, String>>? tags,
-    required TfArg<List<String>> workspaceRoots,
+    required TfArg<List<RefTo<AzurermResourceGroup>>> workspaceRoots,
     required List<StorageDiscoveryWorkspaceScope> scope,
     super.lifecycle,
     super.dependsOn,
@@ -98,7 +98,7 @@ final class AzurermStorageDiscoveryWorkspace extends Resource {
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'sku': ?sku,
            'tags': ?tags,
-           'workspace_roots': workspaceRoots,
+           'workspace_roots': workspaceRoots.encodeAs('id'),
            'scope': TfArg.literal([for (final e in scope) e.encode()]),
          },
        );

@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../kubernetes/azurerm_kubernetes_fleet_manager.dart'
+    show AzurermKubernetesFleetManager;
+
 /// Sensitive field paths for `azurerm_kubernetes_fleet_update_strategy`.
 const Set<String> _azurermKubernetesFleetUpdateStrategySensitive = <String>{};
 
@@ -46,7 +49,7 @@ final class KubernetesFleetUpdateStrategyGroup {
 final class AzurermKubernetesFleetUpdateStrategy extends Resource {
   AzurermKubernetesFleetUpdateStrategy(
     super.localName, {
-    required TfArg<String> kubernetesFleetManagerId,
+    required RefTo<AzurermKubernetesFleetManager> kubernetesFleetManagerId,
     required TfArg<String> name,
     required List<KubernetesFleetUpdateStrategyStage> stage,
     super.lifecycle,
@@ -56,7 +59,9 @@ final class AzurermKubernetesFleetUpdateStrategy extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'kubernetes_fleet_manager_id': kubernetesFleetManagerId,
+           'kubernetes_fleet_manager_id': kubernetesFleetManagerId.encodeAs(
+             'id',
+           ),
            'name': name,
            'stage': TfArg.literal([for (final e in stage) e.encode()]),
          },

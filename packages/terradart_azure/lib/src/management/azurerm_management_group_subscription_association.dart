@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../management/azurerm_management_group.dart'
+    show AzurermManagementGroup;
+
 /// Sensitive field paths for `azurerm_management_group_subscription_association`.
 const Set<String> _azurermManagementGroupSubscriptionAssociationSensitive =
     <String>{};
@@ -12,7 +15,7 @@ const Set<String> _azurermManagementGroupSubscriptionAssociationSensitive =
 final class AzurermManagementGroupSubscriptionAssociation extends Resource {
   AzurermManagementGroupSubscriptionAssociation(
     super.localName, {
-    required TfArg<String> managementGroupId,
+    required RefTo<AzurermManagementGroup> managementGroupId,
     required TfArg<String> subscriptionId,
     super.lifecycle,
     super.dependsOn,
@@ -21,7 +24,7 @@ final class AzurermManagementGroupSubscriptionAssociation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'management_group_id': managementGroupId,
+           'management_group_id': managementGroupId.encodeAs('id'),
            'subscription_id': subscriptionId,
          },
        );

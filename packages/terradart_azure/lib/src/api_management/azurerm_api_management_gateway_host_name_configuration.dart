@@ -2,6 +2,13 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_management/azurerm_api_management.dart'
+    show AzurermApiManagement;
+import '../api_management/azurerm_api_management_certificate.dart'
+    show AzurermApiManagementCertificate;
+import '../api_management/azurerm_api_management_gateway.dart'
+    show AzurermApiManagementGateway;
+
 /// Sensitive field paths for `azurerm_api_management_gateway_host_name_configuration`.
 const Set<String> _azurermApiManagementGatewayHostNameConfigurationSensitive =
     <String>{};
@@ -12,9 +19,9 @@ const Set<String> _azurermApiManagementGatewayHostNameConfigurationSensitive =
 final class AzurermApiManagementGatewayHostNameConfiguration extends Resource {
   AzurermApiManagementGatewayHostNameConfiguration(
     super.localName, {
-    required TfArg<String> apiManagementId,
-    required TfArg<String> certificateId,
-    required TfArg<String> gatewayName,
+    required RefTo<AzurermApiManagement> apiManagementId,
+    required RefTo<AzurermApiManagementCertificate> certificateId,
+    required RefTo<AzurermApiManagementGateway> gatewayName,
     required TfArg<String> hostName,
     TfArg<bool>? http2Enabled,
     required TfArg<String> name,
@@ -28,9 +35,9 @@ final class AzurermApiManagementGatewayHostNameConfiguration extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_management_id': apiManagementId,
-           'certificate_id': certificateId,
-           'gateway_name': gatewayName,
+           'api_management_id': apiManagementId.encodeAs('id'),
+           'certificate_id': certificateId.encodeAs('id'),
+           'gateway_name': gatewayName.encodeAs('name'),
            'host_name': hostName,
            'http2_enabled': ?http2Enabled,
            'name': name,

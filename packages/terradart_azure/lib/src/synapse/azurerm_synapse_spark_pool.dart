@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../synapse/azurerm_synapse_workspace.dart' show AzurermSynapseWorkspace;
+
 /// Sensitive field paths for `azurerm_synapse_spark_pool`.
 const Set<String> _azurermSynapseSparkPoolSensitive = <String>{};
 
@@ -238,7 +240,7 @@ final class AzurermSynapseSparkPool extends Resource {
     TfArg<String>? sparkEventsFolder,
     TfArg<String>? sparkLogFolder,
     required SynapseSparkPoolSparkVersion sparkVersion,
-    required TfArg<String> synapseWorkspaceId,
+    required RefTo<AzurermSynapseWorkspace> synapseWorkspaceId,
     TfArg<Map<String, String>>? tags,
     SynapseSparkPoolAutoPause? autoPause,
     SynapseSparkPoolLibraryRequirement? libraryRequirement,
@@ -264,7 +266,7 @@ final class AzurermSynapseSparkPool extends Resource {
            'spark_events_folder': ?sparkEventsFolder,
            'spark_log_folder': ?sparkLogFolder,
            'spark_version': sparkVersion,
-           'synapse_workspace_id': synapseWorkspaceId,
+           'synapse_workspace_id': synapseWorkspaceId.encodeAs('id'),
            'tags': ?tags,
            if (autoPause != null)
              'auto_pause': TfArg.literal(autoPause.encode()),

@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/azurerm_disk_encryption_set.dart'
+    show AzurermDiskEncryptionSet;
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
@@ -165,13 +169,13 @@ final class RedhatOpenshiftClusterIdentity {
     required this.type,
   });
 
-  final TfArg<List<String>> identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>> identityIds;
 
   final RedhatOpenshiftClusterType type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': identityIds.toTfJson(),
+    'identity_ids': identityIds.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -215,7 +219,7 @@ final class RedhatOpenshiftClusterMainProfile {
     required this.vmSize,
   });
 
-  final TfArg<String>? diskEncryptionSetId;
+  final RefTo<AzurermDiskEncryptionSet>? diskEncryptionSetId;
 
   final TfArg<bool>? encryptionAtHostEnabled;
 
@@ -225,7 +229,7 @@ final class RedhatOpenshiftClusterMainProfile {
 
   @internal
   Map<String, Object?> encode() => {
-    'disk_encryption_set_id': ?diskEncryptionSetId?.toTfJson(),
+    'disk_encryption_set_id': ?diskEncryptionSetId?.encodeAs('id').toTfJson(),
     'encryption_at_host_enabled': ?encryptionAtHostEnabled?.toTfJson(),
     'subnet_id': subnetId.encodeAs('id').toTfJson(),
     'vm_size': vmSize.toTfJson(),
@@ -335,13 +339,13 @@ final class RedhatOpenshiftClusterPlatformWorkloadIdentity {
     required this.name,
   });
 
-  final TfArg<String> identityId;
+  final RefTo<AzurermUserAssignedIdentity> identityId;
 
   final TfArg<String> name;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_id': identityId.toTfJson(),
+    'identity_id': identityId.encodeAs('id').toTfJson(),
     'name': name.toTfJson(),
   };
 }
@@ -379,7 +383,7 @@ final class RedhatOpenshiftClusterWorkerProfile {
     required this.vmSize,
   });
 
-  final TfArg<String>? diskEncryptionSetId;
+  final RefTo<AzurermDiskEncryptionSet>? diskEncryptionSetId;
 
   final TfArg<num> diskSizeGb;
 
@@ -393,7 +397,7 @@ final class RedhatOpenshiftClusterWorkerProfile {
 
   @internal
   Map<String, Object?> encode() => {
-    'disk_encryption_set_id': ?diskEncryptionSetId?.toTfJson(),
+    'disk_encryption_set_id': ?diskEncryptionSetId?.encodeAs('id').toTfJson(),
     'disk_size_gb': diskSizeGb.toTfJson(),
     'encryption_at_host_enabled': ?encryptionAtHostEnabled?.toTfJson(),
     'node_count': nodeCount.toTfJson(),

@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../lb/azurerm_lb.dart' show AzurermLb;
 import '../lb/azurerm_lb_rule.dart';
 
 /// Sensitive field paths for `azurerm_lb_rule`.
@@ -14,14 +15,17 @@ const Set<String> _azurermLbRuleSensitive = <String>{};
 final class DataAzurermLbRule extends Data {
   DataAzurermLbRule(
     super.localName, {
-    required TfArg<String> loadbalancerId,
+    required RefTo<AzurermLb> loadbalancerId,
     required TfArg<String> name,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'loadbalancer_id': loadbalancerId, 'name': name},
+         argMap: {
+           'loadbalancer_id': loadbalancerId.encodeAs('id'),
+           'name': name,
+         },
        );
 
   static const String tfType = 'azurerm_lb_rule';

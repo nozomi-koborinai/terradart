@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_share/azurerm_data_share.dart' show AzurermDataShare;
+import '../kusto/azurerm_kusto_database.dart' show AzurermKustoDatabase;
+
 /// Sensitive field paths for `azurerm_data_share_dataset_kusto_database`.
 const Set<String> _azurermDataShareDatasetKustoDatabaseSensitive = <String>{};
 
@@ -11,9 +14,9 @@ const Set<String> _azurermDataShareDatasetKustoDatabaseSensitive = <String>{};
 final class AzurermDataShareDatasetKustoDatabase extends Resource {
   AzurermDataShareDatasetKustoDatabase(
     super.localName, {
-    required TfArg<String> kustoDatabaseId,
+    required RefTo<AzurermKustoDatabase> kustoDatabaseId,
     required TfArg<String> name,
-    required TfArg<String> shareId,
+    required RefTo<AzurermDataShare> shareId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -21,9 +24,9 @@ final class AzurermDataShareDatasetKustoDatabase extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'kusto_database_id': kustoDatabaseId,
+           'kusto_database_id': kustoDatabaseId.encodeAs('id'),
            'name': name,
-           'share_id': shareId,
+           'share_id': shareId.encodeAs('id'),
          },
        );
 

@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cosmosdb/azurerm_cosmosdb_sql_container.dart'
+    show AzurermCosmosdbSqlContainer;
+import '../kusto/azurerm_kusto_database.dart' show AzurermKustoDatabase;
+
 /// Sensitive field paths for `azurerm_kusto_cosmosdb_data_connection`.
 const Set<String> _azurermKustoCosmosdbDataConnectionSensitive = <String>{};
 
@@ -9,8 +13,8 @@ const Set<String> _azurermKustoCosmosdbDataConnectionSensitive = <String>{};
 final class AzurermKustoCosmosdbDataConnection extends Resource {
   AzurermKustoCosmosdbDataConnection(
     super.localName, {
-    required TfArg<String> cosmosdbContainerId,
-    required TfArg<String> kustoDatabaseId,
+    required RefTo<AzurermCosmosdbSqlContainer> cosmosdbContainerId,
+    required RefTo<AzurermKustoDatabase> kustoDatabaseId,
     required TfArg<String> location,
     required TfArg<String> managedIdentityId,
     TfArg<String>? mappingRuleName,
@@ -24,8 +28,8 @@ final class AzurermKustoCosmosdbDataConnection extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cosmosdb_container_id': cosmosdbContainerId,
-           'kusto_database_id': kustoDatabaseId,
+           'cosmosdb_container_id': cosmosdbContainerId.encodeAs('id'),
+           'kusto_database_id': kustoDatabaseId.encodeAs('id'),
            'location': location,
            'managed_identity_id': managedIdentityId,
            'mapping_rule_name': ?mappingRuleName,

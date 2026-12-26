@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../mssql/azurerm_mssql_job_agent.dart' show AzurermMssqlJobAgent;
+
 /// Sensitive field paths for `azurerm_mssql_job_credential`.
 const Set<String> _azurermMssqlJobCredentialSensitive = <String>{'password'};
 
@@ -81,7 +83,7 @@ final class MssqlJobCredentialPasswordWo extends MssqlJobCredentialPassword {
 final class AzurermMssqlJobCredential extends Resource {
   AzurermMssqlJobCredential(
     super.localName, {
-    required TfArg<String> jobAgentId,
+    required RefTo<AzurermMssqlJobAgent> jobAgentId,
     required TfArg<String> name,
     required MssqlJobCredentialPassword password,
     TfArg<num>? passwordWoVersion,
@@ -93,7 +95,7 @@ final class AzurermMssqlJobCredential extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'job_agent_id': jobAgentId,
+           'job_agent_id': jobAgentId.encodeAs('id'),
            'name': name,
            ...password.argMap,
            'password_wo_version': ?passwordWoVersion,

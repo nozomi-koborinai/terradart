@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../synapse/azurerm_synapse_workspace.dart' show AzurermSynapseWorkspace;
+
 /// Sensitive field paths for `azurerm_synapse_workspace_aad_admin`.
 const Set<String> _azurermSynapseWorkspaceAadAdminSensitive = <String>{};
 
@@ -14,7 +16,7 @@ final class AzurermSynapseWorkspaceAadAdmin extends Resource {
     super.localName, {
     required TfArg<String> login,
     required TfArg<String> objectId,
-    required TfArg<String> synapseWorkspaceId,
+    required RefTo<AzurermSynapseWorkspace> synapseWorkspaceId,
     required TfArg<String> tenantId,
     super.lifecycle,
     super.dependsOn,
@@ -25,7 +27,7 @@ final class AzurermSynapseWorkspaceAadAdmin extends Resource {
          argMap: {
            'login': login,
            'object_id': objectId,
-           'synapse_workspace_id': synapseWorkspaceId,
+           'synapse_workspace_id': synapseWorkspaceId.encodeAs('id'),
            'tenant_id': tenantId,
          },
        );

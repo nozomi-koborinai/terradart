@@ -3,7 +3,22 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/azurerm_availability_set.dart' show AzurermAvailabilitySet;
+import '../compute/azurerm_capacity_reservation_group.dart'
+    show AzurermCapacityReservationGroup;
+import '../compute/azurerm_proximity_placement_group.dart'
+    show AzurermProximityPlacementGroup;
+import '../network/azurerm_virtual_network.dart' show AzurermVirtualNetwork;
+import '../recovery/azurerm_recovery_services_vault.dart'
+    show AzurermRecoveryServicesVault;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../site_recovery/azurerm_site_recovery_fabric.dart'
+    show AzurermSiteRecoveryFabric;
+import '../site_recovery/azurerm_site_recovery_protection_container.dart'
+    show AzurermSiteRecoveryProtectionContainer;
+import '../site_recovery/azurerm_site_recovery_replication_policy.dart'
+    show AzurermSiteRecoveryReplicationPolicy;
+import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
 
 /// Sensitive field paths for `azurerm_site_recovery_replicated_vm`.
 const Set<String> _azurermSiteRecoveryReplicatedVmSensitive = <String>{};
@@ -18,7 +33,7 @@ sealed class SiteRecoveryReplicatedVmTarget {
 
   /// Sets `target_availability_set_id`.
   const factory SiteRecoveryReplicatedVmTarget.targetAvailabilitySetId(
-    TfArg<String> targetAvailabilitySetId,
+    RefTo<AzurermAvailabilitySet> targetAvailabilitySetId,
   ) = SiteRecoveryReplicatedVmTargetAvailabilitySetId;
 
   /// Sets `target_zone`.
@@ -46,7 +61,7 @@ final class SiteRecoveryReplicatedVmTargetAvailabilitySetId
     this.targetAvailabilitySetId,
   );
 
-  final TfArg<String> targetAvailabilitySetId;
+  final RefTo<AzurermAvailabilitySet> targetAvailabilitySetId;
 
   @internal
   @override
@@ -55,13 +70,15 @@ final class SiteRecoveryReplicatedVmTargetAvailabilitySetId
   @internal
   @override
   Map<String, Object?> encode() => {
-    'target_availability_set_id': targetAvailabilitySetId.toTfJson(),
+    'target_availability_set_id': targetAvailabilitySetId
+        .encodeAs('id')
+        .toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'target_availability_set_id': targetAvailabilitySetId,
+    'target_availability_set_id': targetAvailabilitySetId.encodeAs('id'),
   };
 }
 
@@ -97,24 +114,27 @@ final class AzurermSiteRecoveryReplicatedVm extends Resource {
     TfArg<String>? multiVmGroupName,
     required TfArg<String> name,
     TfArg<List<Map<String, Object?>>>? networkInterface,
-    required TfArg<String> recoveryReplicationPolicyId,
-    required TfArg<String> recoveryVaultName,
+    required RefTo<AzurermSiteRecoveryReplicationPolicy>
+    recoveryReplicationPolicyId,
+    required RefTo<AzurermRecoveryServicesVault> recoveryVaultName,
     required RefTo<AzurermResourceGroup> resourceGroupName,
-    required TfArg<String> sourceRecoveryFabricName,
-    required TfArg<String> sourceRecoveryProtectionContainerName,
+    required RefTo<AzurermSiteRecoveryFabric> sourceRecoveryFabricName,
+    required RefTo<AzurermSiteRecoveryProtectionContainer>
+    sourceRecoveryProtectionContainerName,
     required TfArg<String> sourceVmId,
     SiteRecoveryReplicatedVmTarget? target,
-    TfArg<String>? targetBootDiagnosticStorageAccountId,
-    TfArg<String>? targetCapacityReservationGroupId,
+    RefTo<AzurermStorageAccount>? targetBootDiagnosticStorageAccountId,
+    RefTo<AzurermCapacityReservationGroup>? targetCapacityReservationGroupId,
     TfArg<String>? targetEdgeZone,
-    TfArg<String>? targetNetworkId,
-    TfArg<String>? targetProximityPlacementGroupId,
-    required TfArg<String> targetRecoveryFabricId,
-    required TfArg<String> targetRecoveryProtectionContainerId,
-    required TfArg<String> targetResourceGroupId,
+    RefTo<AzurermVirtualNetwork>? targetNetworkId,
+    RefTo<AzurermProximityPlacementGroup>? targetProximityPlacementGroupId,
+    required RefTo<AzurermSiteRecoveryFabric> targetRecoveryFabricId,
+    required RefTo<AzurermSiteRecoveryProtectionContainer>
+    targetRecoveryProtectionContainerId,
+    required RefTo<AzurermResourceGroup> targetResourceGroupId,
     TfArg<String>? targetVirtualMachineScaleSetId,
     TfArg<String>? targetVirtualMachineSize,
-    TfArg<String>? testNetworkId,
+    RefTo<AzurermVirtualNetwork>? testNetworkId,
     TfArg<List<Map<String, Object?>>>? unmanagedDisk,
     super.lifecycle,
     super.dependsOn,
@@ -127,30 +147,33 @@ final class AzurermSiteRecoveryReplicatedVm extends Resource {
            'multi_vm_group_name': ?multiVmGroupName,
            'name': name,
            'network_interface': ?networkInterface,
-           'recovery_replication_policy_id': recoveryReplicationPolicyId,
-           'recovery_vault_name': recoveryVaultName,
+           'recovery_replication_policy_id': recoveryReplicationPolicyId
+               .encodeAs('id'),
+           'recovery_vault_name': recoveryVaultName.encodeAs('name'),
            'resource_group_name': resourceGroupName.encodeAs('name'),
-           'source_recovery_fabric_name': sourceRecoveryFabricName,
+           'source_recovery_fabric_name': sourceRecoveryFabricName.encodeAs(
+             'name',
+           ),
            'source_recovery_protection_container_name':
-               sourceRecoveryProtectionContainerName,
+               sourceRecoveryProtectionContainerName.encodeAs('name'),
            'source_vm_id': sourceVmId,
            ...?target?.argMap,
            'target_boot_diagnostic_storage_account_id':
-               ?targetBootDiagnosticStorageAccountId,
+               ?targetBootDiagnosticStorageAccountId?.encodeAs('id'),
            'target_capacity_reservation_group_id':
-               ?targetCapacityReservationGroupId,
+               ?targetCapacityReservationGroupId?.encodeAs('id'),
            'target_edge_zone': ?targetEdgeZone,
-           'target_network_id': ?targetNetworkId,
+           'target_network_id': ?targetNetworkId?.encodeAs('id'),
            'target_proximity_placement_group_id':
-               ?targetProximityPlacementGroupId,
-           'target_recovery_fabric_id': targetRecoveryFabricId,
+               ?targetProximityPlacementGroupId?.encodeAs('id'),
+           'target_recovery_fabric_id': targetRecoveryFabricId.encodeAs('id'),
            'target_recovery_protection_container_id':
-               targetRecoveryProtectionContainerId,
-           'target_resource_group_id': targetResourceGroupId,
+               targetRecoveryProtectionContainerId.encodeAs('id'),
+           'target_resource_group_id': targetResourceGroupId.encodeAs('id'),
            'target_virtual_machine_scale_set_id':
                ?targetVirtualMachineScaleSetId,
            'target_virtual_machine_size': ?targetVirtualMachineSize,
-           'test_network_id': ?testNetworkId,
+           'test_network_id': ?testNetworkId?.encodeAs('id'),
            'unmanaged_disk': ?unmanagedDisk,
          },
        );

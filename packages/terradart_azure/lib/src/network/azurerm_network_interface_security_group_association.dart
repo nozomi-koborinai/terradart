@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/azurerm_network_interface.dart' show AzurermNetworkInterface;
 import '../network/azurerm_network_security_group.dart'
     show AzurermNetworkSecurityGroup;
 
@@ -16,7 +17,7 @@ const Set<String> _azurermNetworkInterfaceSecurityGroupAssociationSensitive =
 final class AzurermNetworkInterfaceSecurityGroupAssociation extends Resource {
   AzurermNetworkInterfaceSecurityGroupAssociation(
     super.localName, {
-    required TfArg<String> networkInterfaceId,
+    required RefTo<AzurermNetworkInterface> networkInterfaceId,
     required RefTo<AzurermNetworkSecurityGroup> networkSecurityGroupId,
     super.lifecycle,
     super.dependsOn,
@@ -25,7 +26,7 @@ final class AzurermNetworkInterfaceSecurityGroupAssociation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'network_interface_id': networkInterfaceId,
+           'network_interface_id': networkInterfaceId.encodeAs('id'),
            'network_security_group_id': networkSecurityGroupId.encodeAs('id'),
          },
        );

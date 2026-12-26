@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../lb/azurerm_lb.dart' show AzurermLb;
 import '../lb/azurerm_lb_backend_address_pool.dart';
 
 /// Sensitive field paths for `azurerm_lb_backend_address_pool`.
@@ -14,14 +15,17 @@ const Set<String> _azurermLbBackendAddressPoolSensitive = <String>{};
 final class DataAzurermLbBackendAddressPool extends Data {
   DataAzurermLbBackendAddressPool(
     super.localName, {
-    required TfArg<String> loadbalancerId,
+    required RefTo<AzurermLb> loadbalancerId,
     required TfArg<String> name,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'loadbalancer_id': loadbalancerId, 'name': name},
+         argMap: {
+           'loadbalancer_id': loadbalancerId.encodeAs('id'),
+           'name': name,
+         },
        );
 
   static const String tfType = 'azurerm_lb_backend_address_pool';

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../logic/azurerm_logic_app_integration_account.dart'
+    show AzurermLogicAppIntegrationAccount;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_logic_app_integration_account_assembly`.
@@ -18,7 +20,7 @@ final class AzurermLogicAppIntegrationAccountAssembly extends Resource {
     TfArg<String>? assemblyVersion,
     TfArg<String>? content,
     TfArg<String>? contentLinkUri,
-    required TfArg<String> integrationAccountName,
+    required RefTo<AzurermLogicAppIntegrationAccount> integrationAccountName,
     TfArg<Map<String, String>>? metadata,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
@@ -33,7 +35,7 @@ final class AzurermLogicAppIntegrationAccountAssembly extends Resource {
            'assembly_version': ?assemblyVersion,
            'content': ?content,
            'content_link_uri': ?contentLinkUri,
-           'integration_account_name': integrationAccountName,
+           'integration_account_name': integrationAccountName.encodeAs('name'),
            'metadata': ?metadata,
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),

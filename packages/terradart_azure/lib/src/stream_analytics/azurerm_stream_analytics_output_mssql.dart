@@ -2,7 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../mssql/azurerm_mssql_database.dart' show AzurermMssqlDatabase;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../stream_analytics/azurerm_stream_analytics_job.dart'
+    show AzurermStreamAnalyticsJob;
 
 /// Sensitive field paths for `azurerm_stream_analytics_output_mssql`.
 const Set<String> _azurermStreamAnalyticsOutputMssqlSensitive = <String>{
@@ -42,14 +45,14 @@ final class AzurermStreamAnalyticsOutputMssql extends Resource {
   AzurermStreamAnalyticsOutputMssql(
     super.localName, {
     StreamAnalyticsOutputMssqlAuthenticationMode? authenticationMode,
-    required TfArg<String> database,
+    required RefTo<AzurermMssqlDatabase> database,
     TfArg<num>? maxBatchCount,
     TfArg<num>? maxWriterCount,
     required TfArg<String> name,
     Sensitive<String>? password,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     required TfArg<String> server,
-    required TfArg<String> streamAnalyticsJobName,
+    required RefTo<AzurermStreamAnalyticsJob> streamAnalyticsJobName,
     required TfArg<String> table,
     TfArg<String>? user,
     super.lifecycle,
@@ -60,14 +63,14 @@ final class AzurermStreamAnalyticsOutputMssql extends Resource {
          terraformType: tfType,
          argMap: {
            'authentication_mode': ?authenticationMode,
-           'database': database,
+           'database': database.encodeAs('name'),
            'max_batch_count': ?maxBatchCount,
            'max_writer_count': ?maxWriterCount,
            'name': name,
            'password': ?password,
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'server': server,
-           'stream_analytics_job_name': streamAnalyticsJobName,
+           'stream_analytics_job_name': streamAnalyticsJobName.encodeAs('name'),
            'table': table,
            'user': ?user,
          },

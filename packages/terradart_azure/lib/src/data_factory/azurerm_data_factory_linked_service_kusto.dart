@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_factory/azurerm_data_factory.dart' show AzurermDataFactory;
+import '../kusto/azurerm_kusto_cluster.dart' show AzurermKustoCluster;
+import '../kusto/azurerm_kusto_database.dart' show AzurermKustoDatabase;
+
 /// Sensitive field paths for `azurerm_data_factory_linked_service_kusto`.
 const Set<String> _azurermDataFactoryLinkedServiceKustoSensitive = <String>{
   'service_principal_key',
@@ -99,11 +103,11 @@ final class AzurermDataFactoryLinkedServiceKusto extends Resource {
     super.localName, {
     TfArg<Map<String, String>>? additionalProperties,
     TfArg<List<String>>? annotations,
-    required TfArg<String> dataFactoryId,
+    required RefTo<AzurermDataFactory> dataFactoryId,
     TfArg<String>? description,
     TfArg<String>? integrationRuntimeName,
-    required TfArg<String> kustoDatabaseName,
-    required TfArg<String> kustoEndpoint,
+    required RefTo<AzurermKustoDatabase> kustoDatabaseName,
+    required RefTo<AzurermKustoCluster> kustoEndpoint,
     required TfArg<String> name,
     TfArg<Map<String, String>>? parameters,
     required DataFactoryLinkedServiceKustoAuthentication authentication,
@@ -118,11 +122,11 @@ final class AzurermDataFactoryLinkedServiceKusto extends Resource {
          argMap: {
            'additional_properties': ?additionalProperties,
            'annotations': ?annotations,
-           'data_factory_id': dataFactoryId,
+           'data_factory_id': dataFactoryId.encodeAs('id'),
            'description': ?description,
            'integration_runtime_name': ?integrationRuntimeName,
-           'kusto_database_name': kustoDatabaseName,
-           'kusto_endpoint': kustoEndpoint,
+           'kusto_database_name': kustoDatabaseName.encodeAs('name'),
+           'kusto_endpoint': kustoEndpoint.encodeAs('uri'),
            'name': name,
            'parameters': ?parameters,
            ...authentication.argMap,

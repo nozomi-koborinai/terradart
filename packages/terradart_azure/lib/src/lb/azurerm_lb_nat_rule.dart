@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../lb/azurerm_lb.dart' show AzurermLb;
+import '../lb/azurerm_lb_backend_address_pool.dart'
+    show AzurermLbBackendAddressPool;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_lb_nat_rule`.
@@ -28,7 +31,7 @@ extension type const LbNatRuleProtocol._(TfArg<String> _)
 final class AzurermLbNatRule extends Resource {
   AzurermLbNatRule(
     super.localName, {
-    TfArg<String>? backendAddressPoolId,
+    RefTo<AzurermLbBackendAddressPool>? backendAddressPoolId,
     required TfArg<num> backendPort,
     TfArg<bool>? floatingIpEnabled,
     required TfArg<String> frontendIpConfigurationName,
@@ -36,7 +39,7 @@ final class AzurermLbNatRule extends Resource {
     TfArg<num>? frontendPortEnd,
     TfArg<num>? frontendPortStart,
     TfArg<num>? idleTimeoutInMinutes,
-    required TfArg<String> loadbalancerId,
+    required RefTo<AzurermLb> loadbalancerId,
     required TfArg<String> name,
     required LbNatRuleProtocol protocol,
     required RefTo<AzurermResourceGroup> resourceGroupName,
@@ -48,7 +51,7 @@ final class AzurermLbNatRule extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'backend_address_pool_id': ?backendAddressPoolId,
+           'backend_address_pool_id': ?backendAddressPoolId?.encodeAs('id'),
            'backend_port': backendPort,
            'floating_ip_enabled': ?floatingIpEnabled,
            'frontend_ip_configuration_name': frontendIpConfigurationName,
@@ -56,7 +59,7 @@ final class AzurermLbNatRule extends Resource {
            'frontend_port_end': ?frontendPortEnd,
            'frontend_port_start': ?frontendPortStart,
            'idle_timeout_in_minutes': ?idleTimeoutInMinutes,
-           'loadbalancer_id': loadbalancerId,
+           'loadbalancer_id': loadbalancerId.encodeAs('id'),
            'name': name,
            'protocol': protocol,
            'resource_group_name': resourceGroupName.encodeAs('name'),

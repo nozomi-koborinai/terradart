@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../spring_cloud/azurerm_spring_cloud_service.dart'
+    show AzurermSpringCloudService;
+
 /// Sensitive field paths for `azurerm_spring_cloud_app_dynamics_application_performance_monitoring`.
 const Set<String>
 _azurermSpringCloudAppDynamicsApplicationPerformanceMonitoringSensitive =
@@ -23,7 +26,7 @@ final class AzurermSpringCloudAppDynamicsApplicationPerformanceMonitoring
     TfArg<bool>? controllerSslEnabled,
     TfArg<bool>? globallyEnabled,
     required TfArg<String> name,
-    required TfArg<String> springCloudServiceId,
+    required RefTo<AzurermSpringCloudService> springCloudServiceId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -42,7 +45,7 @@ final class AzurermSpringCloudAppDynamicsApplicationPerformanceMonitoring
            'controller_ssl_enabled': ?controllerSslEnabled,
            'globally_enabled': ?globallyEnabled,
            'name': name,
-           'spring_cloud_service_id': springCloudServiceId,
+           'spring_cloud_service_id': springCloudServiceId.encodeAs('id'),
          },
        );
 

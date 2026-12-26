@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../elastic/azurerm_elastic_san.dart' show AzurermElasticSan;
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_elastic_san_volume_group`.
@@ -60,12 +63,14 @@ final class ElasticSanVolumeGroupEncryption {
 
   final TfArg<String> keyVaultKeyId;
 
-  final TfArg<String>? userAssignedIdentityId;
+  final RefTo<AzurermUserAssignedIdentity>? userAssignedIdentityId;
 
   @internal
   Map<String, Object?> encode() => {
     'key_vault_key_id': keyVaultKeyId.toTfJson(),
-    'user_assigned_identity_id': ?userAssignedIdentityId?.toTfJson(),
+    'user_assigned_identity_id': ?userAssignedIdentityId
+        ?.encodeAs('id')
+        .toTfJson(),
   };
 }
 
@@ -75,13 +80,13 @@ final class ElasticSanVolumeGroupEncryption {
 final class ElasticSanVolumeGroupIdentity {
   const ElasticSanVolumeGroupIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -121,7 +126,7 @@ extension type const ElasticSanVolumeGroupAction._(TfArg<String> _)
 final class AzurermElasticSanVolumeGroup extends Resource {
   AzurermElasticSanVolumeGroup(
     super.localName, {
-    required TfArg<String> elasticSanId,
+    required RefTo<AzurermElasticSan> elasticSanId,
     ElasticSanVolumeGroupEncryptionType? encryptionType,
     required TfArg<String> name,
     ElasticSanVolumeGroupProtocolType? protocolType,
@@ -135,7 +140,7 @@ final class AzurermElasticSanVolumeGroup extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'elastic_san_id': elasticSanId,
+           'elastic_san_id': elasticSanId.encodeAs('id'),
            'encryption_type': ?encryptionType,
            'name': name,
            'protocol_type': ?protocolType,

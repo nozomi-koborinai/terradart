@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../storage/azurerm_storage_data_lake_gen2_filesystem.dart'
+    show AzurermStorageDataLakeGen2Filesystem;
 
 /// Sensitive field paths for `azurerm_storage_data_lake_gen2_path`.
 const Set<String> _azurermStorageDataLakeGen2PathSensitive = <String>{};
@@ -101,7 +103,7 @@ extension type const StorageDataLakeGen2PathType._(TfArg<String> _)
 final class AzurermStorageDataLakeGen2Path extends Resource {
   AzurermStorageDataLakeGen2Path(
     super.localName, {
-    required TfArg<String> filesystemName,
+    required RefTo<AzurermStorageDataLakeGen2Filesystem> filesystemName,
     TfArg<String>? group,
     TfArg<String>? owner,
     required TfArg<String> path,
@@ -115,7 +117,7 @@ final class AzurermStorageDataLakeGen2Path extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'filesystem_name': filesystemName,
+           'filesystem_name': filesystemName.encodeAs('name'),
            'group': ?group,
            'owner': ?owner,
            'path': path,

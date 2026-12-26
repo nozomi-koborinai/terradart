@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../route/azurerm_route_map.dart' show AzurermRouteMap;
+import '../vpn/azurerm_vpn_gateway.dart' show AzurermVpnGateway;
+import '../vpn/azurerm_vpn_gateway_nat_rule.dart' show AzurermVpnGatewayNatRule;
+import '../vpn/azurerm_vpn_site.dart' show AzurermVpnSite;
+
 /// Sensitive field paths for `azurerm_vpn_gateway_connection`.
 const Set<String> _azurermVpnGatewayConnectionSensitive = <String>{};
 
@@ -19,17 +24,17 @@ final class VpnGatewayConnectionRouting {
 
   final TfArg<String> associatedRouteTable;
 
-  final TfArg<String>? inboundRouteMapId;
+  final RefTo<AzurermRouteMap>? inboundRouteMapId;
 
-  final TfArg<String>? outboundRouteMapId;
+  final RefTo<AzurermRouteMap>? outboundRouteMapId;
 
   final VpnGatewayConnectionPropagatedRouteTable? propagatedRouteTable;
 
   @internal
   Map<String, Object?> encode() => {
     'associated_route_table': associatedRouteTable.toTfJson(),
-    'inbound_route_map_id': ?inboundRouteMapId?.toTfJson(),
-    'outbound_route_map_id': ?outboundRouteMapId?.toTfJson(),
+    'inbound_route_map_id': ?inboundRouteMapId?.encodeAs('id').toTfJson(),
+    'outbound_route_map_id': ?outboundRouteMapId?.encodeAs('id').toTfJson(),
     'propagated_route_table': ?propagatedRouteTable?.encode(),
   };
 }
@@ -105,9 +110,9 @@ final class VpnGatewayConnectionVpnLink {
 
   final TfArg<num>? dpdTimeoutSeconds;
 
-  final TfArg<List<String>>? egressNatRuleIds;
+  final TfArg<List<RefTo<AzurermVpnGatewayNatRule>>>? egressNatRuleIds;
 
-  final TfArg<List<String>>? ingressNatRuleIds;
+  final TfArg<List<RefTo<AzurermVpnGatewayNatRule>>>? ingressNatRuleIds;
 
   final TfArg<bool>? localAzureIpAddressEnabled;
 
@@ -135,8 +140,8 @@ final class VpnGatewayConnectionVpnLink {
     'bgp_enabled': ?bgpEnabled?.toTfJson(),
     'connection_mode': ?connectionMode?.toTfJson(),
     'dpd_timeout_seconds': ?dpdTimeoutSeconds?.toTfJson(),
-    'egress_nat_rule_ids': ?egressNatRuleIds?.toTfJson(),
-    'ingress_nat_rule_ids': ?ingressNatRuleIds?.toTfJson(),
+    'egress_nat_rule_ids': ?egressNatRuleIds?.encodeAs('id').toTfJson(),
+    'ingress_nat_rule_ids': ?ingressNatRuleIds?.encodeAs('id').toTfJson(),
     'local_azure_ip_address_enabled': ?localAzureIpAddressEnabled?.toTfJson(),
     'name': name.toTfJson(),
     'policy_based_traffic_selector_enabled': ?policyBasedTrafficSelectorEnabled
@@ -515,8 +520,8 @@ final class AzurermVpnGatewayConnection extends Resource {
     super.localName, {
     TfArg<bool>? internetSecurityEnabled,
     required TfArg<String> name,
-    required TfArg<String> remoteVpnSiteId,
-    required TfArg<String> vpnGatewayId,
+    required RefTo<AzurermVpnSite> remoteVpnSiteId,
+    required RefTo<AzurermVpnGateway> vpnGatewayId,
     VpnGatewayConnectionRouting? routing,
     List<VpnGatewayConnectionTrafficSelectorPolicy>? trafficSelectorPolicy,
     required List<VpnGatewayConnectionVpnLink> vpnLink,
@@ -529,8 +534,8 @@ final class AzurermVpnGatewayConnection extends Resource {
          argMap: {
            'internet_security_enabled': ?internetSecurityEnabled,
            'name': name,
-           'remote_vpn_site_id': remoteVpnSiteId,
-           'vpn_gateway_id': vpnGatewayId,
+           'remote_vpn_site_id': remoteVpnSiteId.encodeAs('id'),
+           'vpn_gateway_id': vpnGatewayId.encodeAs('id'),
            if (routing != null) 'routing': TfArg.literal(routing.encode()),
            if (trafficSelectorPolicy != null)
              'traffic_selector_policy': TfArg.literal([

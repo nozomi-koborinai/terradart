@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../logic/azurerm_logic_app_workflow.dart' show AzurermLogicAppWorkflow;
+
 /// Sensitive field paths for `azurerm_logic_app_trigger_recurrence`.
 const Set<String> _azurermLogicAppTriggerRecurrenceSensitive = <String>{};
 
@@ -117,7 +119,7 @@ final class AzurermLogicAppTriggerRecurrence extends Resource {
     super.localName, {
     required LogicAppTriggerRecurrenceFrequency frequency,
     required TfArg<num> interval,
-    required TfArg<String> logicAppId,
+    required RefTo<AzurermLogicAppWorkflow> logicAppId,
     required TfArg<String> name,
     TfArg<String>? startTime,
     TfArg<String>? timeZone,
@@ -131,7 +133,7 @@ final class AzurermLogicAppTriggerRecurrence extends Resource {
          argMap: {
            'frequency': frequency,
            'interval': interval,
-           'logic_app_id': logicAppId,
+           'logic_app_id': logicAppId.encodeAs('id'),
            'name': name,
            'start_time': ?startTime,
            'time_zone': ?timeZone,

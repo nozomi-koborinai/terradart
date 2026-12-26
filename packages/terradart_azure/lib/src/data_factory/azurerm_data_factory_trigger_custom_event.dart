@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_factory/azurerm_data_factory.dart' show AzurermDataFactory;
+import '../data_factory/azurerm_data_factory_pipeline.dart'
+    show AzurermDataFactoryPipeline;
+import '../eventgrid/azurerm_eventgrid_topic.dart' show AzurermEventgridTopic;
+
 /// Sensitive field paths for `azurerm_data_factory_trigger_custom_event`.
 const Set<String> _azurermDataFactoryTriggerCustomEventSensitive = <String>{};
 
@@ -15,13 +20,13 @@ final class DataFactoryTriggerCustomEventPipeline {
     this.parameters,
   });
 
-  final TfArg<String> name;
+  final RefTo<AzurermDataFactoryPipeline> name;
 
   final TfArg<Map<String, String>>? parameters;
 
   @internal
   Map<String, Object?> encode() => {
-    'name': name.toTfJson(),
+    'name': name.encodeAs('name').toTfJson(),
     'parameters': ?parameters?.toTfJson(),
   };
 }
@@ -35,9 +40,9 @@ final class AzurermDataFactoryTriggerCustomEvent extends Resource {
     TfArg<bool>? activated,
     TfArg<Map<String, String>>? additionalProperties,
     TfArg<List<String>>? annotations,
-    required TfArg<String> dataFactoryId,
+    required RefTo<AzurermDataFactory> dataFactoryId,
     TfArg<String>? description,
-    required TfArg<String> eventgridTopicId,
+    required RefTo<AzurermEventgridTopic> eventgridTopicId,
     required TfArg<List<String>> events,
     required TfArg<String> name,
     TfArg<String>? subjectBeginsWith,
@@ -53,9 +58,9 @@ final class AzurermDataFactoryTriggerCustomEvent extends Resource {
            'activated': ?activated,
            'additional_properties': ?additionalProperties,
            'annotations': ?annotations,
-           'data_factory_id': dataFactoryId,
+           'data_factory_id': dataFactoryId.encodeAs('id'),
            'description': ?description,
-           'eventgrid_topic_id': eventgridTopicId,
+           'eventgrid_topic_id': eventgridTopicId.encodeAs('id'),
            'events': events,
            'name': name,
            'subject_begins_with': ?subjectBeginsWith,

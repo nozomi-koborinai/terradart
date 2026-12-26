@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../nginx/azurerm_nginx_deployment.dart' show AzurermNginxDeployment;
+
 /// Sensitive field paths for `azurerm_nginx_certificate`.
 const Set<String> _azurermNginxCertificateSensitive = <String>{};
 
@@ -13,7 +15,7 @@ final class AzurermNginxCertificate extends Resource {
     required TfArg<String> keyVaultSecretId,
     required TfArg<String> keyVirtualPath,
     required TfArg<String> name,
-    required TfArg<String> nginxDeploymentId,
+    required RefTo<AzurermNginxDeployment> nginxDeploymentId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -25,7 +27,7 @@ final class AzurermNginxCertificate extends Resource {
            'key_vault_secret_id': keyVaultSecretId,
            'key_virtual_path': keyVirtualPath,
            'name': name,
-           'nginx_deployment_id': nginxDeploymentId,
+           'nginx_deployment_id': nginxDeploymentId.encodeAs('id'),
          },
        );
 

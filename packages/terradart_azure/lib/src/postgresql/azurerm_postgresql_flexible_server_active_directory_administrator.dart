@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../postgresql/azurerm_postgresql_flexible_server.dart'
+    show AzurermPostgresqlFlexibleServer;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_postgresql_flexible_server_active_directory_administrator`.
@@ -56,7 +58,7 @@ final class AzurermPostgresqlFlexibleServerActiveDirectoryAdministrator
     required PostgresqlFlexibleServerActiveDirectoryAdministratorPrincipalType
     principalType,
     required RefTo<AzurermResourceGroup> resourceGroupName,
-    required TfArg<String> serverName,
+    required RefTo<AzurermPostgresqlFlexibleServer> serverName,
     required TfArg<String> tenantId,
     super.lifecycle,
     super.dependsOn,
@@ -69,7 +71,7 @@ final class AzurermPostgresqlFlexibleServerActiveDirectoryAdministrator
            'principal_name': principalName,
            'principal_type': principalType,
            'resource_group_name': resourceGroupName.encodeAs('name'),
-           'server_name': serverName,
+           'server_name': serverName.encodeAs('name'),
            'tenant_id': tenantId,
          },
        );

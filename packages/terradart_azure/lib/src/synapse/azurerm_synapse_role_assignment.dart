@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../synapse/azurerm_synapse_spark_pool.dart'
+    show AzurermSynapseSparkPool;
+import '../synapse/azurerm_synapse_workspace.dart' show AzurermSynapseWorkspace;
+
 /// Sensitive field paths for `azurerm_synapse_role_assignment`.
 const Set<String> _azurermSynapseRoleAssignmentSensitive = <String>{};
 
@@ -99,12 +103,12 @@ sealed class SynapseRoleAssignmentSynapse {
 
   /// Sets `synapse_spark_pool_id`.
   const factory SynapseRoleAssignmentSynapse.synapseSparkPoolId(
-    TfArg<String> synapseSparkPoolId,
+    RefTo<AzurermSynapseSparkPool> synapseSparkPoolId,
   ) = SynapseRoleAssignmentSynapseSparkPoolId;
 
   /// Sets `synapse_workspace_id`.
   const factory SynapseRoleAssignmentSynapse.synapseWorkspaceId(
-    TfArg<String> synapseWorkspaceId,
+    RefTo<AzurermSynapseWorkspace> synapseWorkspaceId,
   ) = SynapseRoleAssignmentSynapseWorkspaceId;
 
   /// The Terraform argument this choice sets.
@@ -125,7 +129,7 @@ final class SynapseRoleAssignmentSynapseSparkPoolId
     extends SynapseRoleAssignmentSynapse {
   const SynapseRoleAssignmentSynapseSparkPoolId(this.synapseSparkPoolId);
 
-  final TfArg<String> synapseSparkPoolId;
+  final RefTo<AzurermSynapseSparkPool> synapseSparkPoolId;
 
   @internal
   @override
@@ -134,13 +138,13 @@ final class SynapseRoleAssignmentSynapseSparkPoolId
   @internal
   @override
   Map<String, Object?> encode() => {
-    'synapse_spark_pool_id': synapseSparkPoolId.toTfJson(),
+    'synapse_spark_pool_id': synapseSparkPoolId.encodeAs('id').toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'synapse_spark_pool_id': synapseSparkPoolId,
+    'synapse_spark_pool_id': synapseSparkPoolId.encodeAs('id'),
   };
 }
 
@@ -149,7 +153,7 @@ final class SynapseRoleAssignmentSynapseWorkspaceId
     extends SynapseRoleAssignmentSynapse {
   const SynapseRoleAssignmentSynapseWorkspaceId(this.synapseWorkspaceId);
 
-  final TfArg<String> synapseWorkspaceId;
+  final RefTo<AzurermSynapseWorkspace> synapseWorkspaceId;
 
   @internal
   @override
@@ -158,13 +162,13 @@ final class SynapseRoleAssignmentSynapseWorkspaceId
   @internal
   @override
   Map<String, Object?> encode() => {
-    'synapse_workspace_id': synapseWorkspaceId.toTfJson(),
+    'synapse_workspace_id': synapseWorkspaceId.encodeAs('id').toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'synapse_workspace_id': synapseWorkspaceId,
+    'synapse_workspace_id': synapseWorkspaceId.encodeAs('id'),
   };
 }
 

@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cosmosdb/azurerm_cosmosdb_postgresql_cluster.dart'
+    show AzurermCosmosdbPostgresqlCluster;
+
 /// Sensitive field paths for `azurerm_cosmosdb_postgresql_role`.
 const Set<String> _azurermCosmosdbPostgresqlRoleSensitive = <String>{
   'password',
@@ -11,7 +14,7 @@ const Set<String> _azurermCosmosdbPostgresqlRoleSensitive = <String>{
 final class AzurermCosmosdbPostgresqlRole extends Resource {
   AzurermCosmosdbPostgresqlRole(
     super.localName, {
-    required TfArg<String> clusterId,
+    required RefTo<AzurermCosmosdbPostgresqlCluster> clusterId,
     required TfArg<String> name,
     required Sensitive<String> password,
     super.lifecycle,
@@ -20,7 +23,11 @@ final class AzurermCosmosdbPostgresqlRole extends Resource {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'cluster_id': clusterId, 'name': name, 'password': password},
+         argMap: {
+           'cluster_id': clusterId.encodeAs('id'),
+           'name': name,
+           'password': password,
+         },
        );
 
   static const String tfType = 'azurerm_cosmosdb_postgresql_role';

@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../stream_analytics/azurerm_stream_analytics_job.dart'
+    show AzurermStreamAnalyticsJob;
 
 /// Sensitive field paths for `azurerm_stream_analytics_output_function`.
 const Set<String> _azurermStreamAnalyticsOutputFunctionSensitive = <String>{
@@ -20,7 +22,7 @@ final class AzurermStreamAnalyticsOutputFunction extends Resource {
     required TfArg<String> functionName,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
-    required TfArg<String> streamAnalyticsJobName,
+    required RefTo<AzurermStreamAnalyticsJob> streamAnalyticsJobName,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -35,7 +37,7 @@ final class AzurermStreamAnalyticsOutputFunction extends Resource {
            'function_name': functionName,
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
-           'stream_analytics_job_name': streamAnalyticsJobName,
+           'stream_analytics_job_name': streamAnalyticsJobName.encodeAs('name'),
          },
        );
 

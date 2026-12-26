@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../mssql/azurerm_mssql_managed_instance.dart'
+    show AzurermMssqlManagedInstance;
+
 /// Sensitive field paths for `azurerm_mssql_managed_instance_active_directory_administrator`.
 const Set<String>
 _azurermMssqlManagedInstanceActiveDirectoryAdministratorSensitive = <String>{};
@@ -13,7 +16,7 @@ final class AzurermMssqlManagedInstanceActiveDirectoryAdministrator
     super.localName, {
     TfArg<bool>? azureadAuthenticationOnly,
     required TfArg<String> loginUsername,
-    required TfArg<String> managedInstanceId,
+    required RefTo<AzurermMssqlManagedInstance> managedInstanceId,
     required TfArg<String> objectId,
     required TfArg<String> tenantId,
     super.lifecycle,
@@ -25,7 +28,7 @@ final class AzurermMssqlManagedInstanceActiveDirectoryAdministrator
          argMap: {
            'azuread_authentication_only': ?azureadAuthenticationOnly,
            'login_username': loginUsername,
-           'managed_instance_id': managedInstanceId,
+           'managed_instance_id': managedInstanceId.encodeAs('id'),
            'object_id': objectId,
            'tenant_id': tenantId,
          },

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../netapp/azurerm_netapp_volume.dart' show AzurermNetappVolume;
+
 /// Sensitive field paths for `azurerm_netapp_volume_quota_rule`.
 const Set<String> _azurermNetappVolumeQuotaRuleSensitive = <String>{};
 
@@ -44,7 +46,7 @@ final class AzurermNetappVolumeQuotaRule extends Resource {
     required TfArg<num> quotaSizeInKib,
     TfArg<String>? quotaTarget,
     required NetappVolumeQuotaRuleQuotaType quotaType,
-    required TfArg<String> volumeId,
+    required RefTo<AzurermNetappVolume> volumeId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -57,7 +59,7 @@ final class AzurermNetappVolumeQuotaRule extends Resource {
            'quota_size_in_kib': quotaSizeInKib,
            'quota_target': ?quotaTarget,
            'quota_type': quotaType,
-           'volume_id': volumeId,
+           'volume_id': volumeId.encodeAs('id'),
          },
        );
 

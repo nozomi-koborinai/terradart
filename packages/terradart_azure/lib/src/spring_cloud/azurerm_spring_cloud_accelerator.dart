@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../spring_cloud/azurerm_spring_cloud_service.dart'
+    show AzurermSpringCloudService;
+
 /// Sensitive field paths for `azurerm_spring_cloud_accelerator`.
 const Set<String> _azurermSpringCloudAcceleratorSensitive = <String>{};
 
@@ -26,7 +29,7 @@ final class AzurermSpringCloudAccelerator extends Resource {
   AzurermSpringCloudAccelerator(
     super.localName, {
     required SpringCloudAcceleratorName name,
-    required TfArg<String> springCloudServiceId,
+    required RefTo<AzurermSpringCloudService> springCloudServiceId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -35,7 +38,7 @@ final class AzurermSpringCloudAccelerator extends Resource {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'spring_cloud_service_id': springCloudServiceId,
+           'spring_cloud_service_id': springCloudServiceId.encodeAs('id'),
          },
        );
 

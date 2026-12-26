@@ -3,6 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../chaos/azurerm_chaos_studio_capability.dart'
+    show AzurermChaosStudioCapability;
+import '../chaos/azurerm_chaos_studio_target.dart'
+    show AzurermChaosStudioTarget;
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_chaos_studio_experiment`.
@@ -14,13 +20,13 @@ const Set<String> _azurermChaosStudioExperimentSensitive = <String>{};
 final class ChaosStudioExperimentIdentity {
   const ChaosStudioExperimentIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -34,13 +40,13 @@ final class ChaosStudioExperimentSelectors {
     required this.name,
   });
 
-  final TfArg<List<String>> chaosStudioTargetIds;
+  final TfArg<List<RefTo<AzurermChaosStudioTarget>>> chaosStudioTargetIds;
 
   final TfArg<String> name;
 
   @internal
   Map<String, Object?> encode() => {
-    'chaos_studio_target_ids': chaosStudioTargetIds.toTfJson(),
+    'chaos_studio_target_ids': chaosStudioTargetIds.encodeAs('id').toTfJson(),
     'name': name.toTfJson(),
   };
 }
@@ -102,7 +108,7 @@ final class ChaosStudioExperimentActions {
 
   final TfArg<String>? selectorName;
 
-  final TfArg<String>? urn;
+  final RefTo<AzurermChaosStudioCapability>? urn;
 
   @internal
   Map<String, Object?> encode() => {
@@ -110,7 +116,7 @@ final class ChaosStudioExperimentActions {
     'duration': ?duration?.toTfJson(),
     'parameters': ?parameters?.toTfJson(),
     'selector_name': ?selectorName?.toTfJson(),
-    'urn': ?urn?.toTfJson(),
+    'urn': ?urn?.encodeAs('urn').toTfJson(),
   };
 }
 

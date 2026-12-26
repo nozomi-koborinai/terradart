@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+import '../iothub/azurerm_iothub.dart' show AzurermIothub;
+import '../storage/azurerm_storage_container.dart' show AzurermStorageContainer;
+
 /// Sensitive field paths for `azurerm_iothub_file_upload`.
 const Set<String> _azurermIothubFileUploadSensitive = <String>{
   'connection_string',
@@ -13,10 +18,10 @@ final class AzurermIothubFileUpload extends Resource {
     super.localName, {
     TfArg<String>? authenticationType,
     required Sensitive<String> connectionString,
-    required TfArg<String> containerName,
+    required RefTo<AzurermStorageContainer> containerName,
     TfArg<String>? defaultTtl,
-    TfArg<String>? identityId,
-    required TfArg<String> iothubId,
+    RefTo<AzurermUserAssignedIdentity>? identityId,
+    required RefTo<AzurermIothub> iothubId,
     TfArg<String>? lockDuration,
     TfArg<num>? maxDeliveryCount,
     TfArg<bool>? notificationsEnabled,
@@ -30,10 +35,10 @@ final class AzurermIothubFileUpload extends Resource {
          argMap: {
            'authentication_type': ?authenticationType,
            'connection_string': connectionString,
-           'container_name': containerName,
+           'container_name': containerName.encodeAs('name'),
            'default_ttl': ?defaultTtl,
-           'identity_id': ?identityId,
-           'iothub_id': iothubId,
+           'identity_id': ?identityId?.encodeAs('id'),
+           'iothub_id': iothubId.encodeAs('id'),
            'lock_duration': ?lockDuration,
            'max_delivery_count': ?maxDeliveryCount,
            'notifications_enabled': ?notificationsEnabled,

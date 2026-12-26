@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../private_dns/azurerm_private_dns_resolver.dart'
+    show AzurermPrivateDnsResolver;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_private_dns_resolver_outbound_endpoint`.
@@ -14,7 +16,7 @@ final class AzurermPrivateDnsResolverOutboundEndpoint extends Resource {
     super.localName, {
     required TfArg<String> location,
     required TfArg<String> name,
-    required TfArg<String> privateDnsResolverId,
+    required RefTo<AzurermPrivateDnsResolver> privateDnsResolverId,
     required RefTo<AzurermSubnet> subnetId,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
@@ -26,7 +28,7 @@ final class AzurermPrivateDnsResolverOutboundEndpoint extends Resource {
          argMap: {
            'location': location,
            'name': name,
-           'private_dns_resolver_id': privateDnsResolverId,
+           'private_dns_resolver_id': privateDnsResolverId.encodeAs('id'),
            'subnet_id': subnetId.encodeAs('id'),
            'tags': ?tags,
          },

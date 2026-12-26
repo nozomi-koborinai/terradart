@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../private_dns/azurerm_private_dns_txt_record.dart';
+import '../private_dns/azurerm_private_dns_zone.dart'
+    show AzurermPrivateDnsZone;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_private_dns_txt_record`.
@@ -17,7 +19,7 @@ final class DataAzurermPrivateDnsTxtRecord extends Data {
     super.localName, {
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
-    required TfArg<String> zoneName,
+    required RefTo<AzurermPrivateDnsZone> zoneName,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -26,7 +28,7 @@ final class DataAzurermPrivateDnsTxtRecord extends Data {
          argMap: {
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
-           'zone_name': zoneName,
+           'zone_name': zoneName.encodeAs('name'),
          },
        );
 

@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../management/azurerm_management_group.dart'
+    show AzurermManagementGroup;
+import '../resource/azurerm_resource_management_private_link.dart'
+    show AzurermResourceManagementPrivateLink;
+
 /// Sensitive field paths for `azurerm_resource_management_private_link_association`.
 const Set<String> _azurermResourceManagementPrivateLinkAssociationSensitive =
     <String>{};
@@ -10,10 +15,11 @@ const Set<String> _azurermResourceManagementPrivateLinkAssociationSensitive =
 final class AzurermResourceManagementPrivateLinkAssociation extends Resource {
   AzurermResourceManagementPrivateLinkAssociation(
     super.localName, {
-    required TfArg<String> managementGroupId,
+    required RefTo<AzurermManagementGroup> managementGroupId,
     TfArg<String>? name,
     required TfArg<bool> publicNetworkAccessEnabled,
-    required TfArg<String> resourceManagementPrivateLinkId,
+    required RefTo<AzurermResourceManagementPrivateLink>
+    resourceManagementPrivateLinkId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -21,11 +27,11 @@ final class AzurermResourceManagementPrivateLinkAssociation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'management_group_id': managementGroupId,
+           'management_group_id': managementGroupId.encodeAs('id'),
            'name': ?name,
            'public_network_access_enabled': publicNetworkAccessEnabled,
            'resource_management_private_link_id':
-               resourceManagementPrivateLinkId,
+               resourceManagementPrivateLinkId.encodeAs('id'),
          },
        );
 

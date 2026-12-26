@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../signalr/azurerm_signalr_service.dart' show AzurermSignalrService;
+import '../signalr/azurerm_signalr_service_custom_certificate.dart'
+    show AzurermSignalrServiceCustomCertificate;
+
 /// Sensitive field paths for `azurerm_signalr_service_custom_domain`.
 const Set<String> _azurermSignalrServiceCustomDomainSensitive = <String>{};
 
@@ -11,8 +15,9 @@ final class AzurermSignalrServiceCustomDomain extends Resource {
     super.localName, {
     required TfArg<String> domainName,
     required TfArg<String> name,
-    required TfArg<String> signalrCustomCertificateId,
-    required TfArg<String> signalrServiceId,
+    required RefTo<AzurermSignalrServiceCustomCertificate>
+    signalrCustomCertificateId,
+    required RefTo<AzurermSignalrService> signalrServiceId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -22,8 +27,10 @@ final class AzurermSignalrServiceCustomDomain extends Resource {
          argMap: {
            'domain_name': domainName,
            'name': name,
-           'signalr_custom_certificate_id': signalrCustomCertificateId,
-           'signalr_service_id': signalrServiceId,
+           'signalr_custom_certificate_id': signalrCustomCertificateId.encodeAs(
+             'id',
+           ),
+           'signalr_service_id': signalrServiceId.encodeAs('id'),
          },
        );
 

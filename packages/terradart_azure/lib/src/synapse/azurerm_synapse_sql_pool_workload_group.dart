@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../synapse/azurerm_synapse_sql_pool.dart' show AzurermSynapseSqlPool;
+
 /// Sensitive field paths for `azurerm_synapse_sql_pool_workload_group`.
 const Set<String> _azurermSynapseSqlPoolWorkloadGroupSensitive = <String>{};
 
@@ -18,7 +20,7 @@ final class AzurermSynapseSqlPoolWorkloadGroup extends Resource {
     TfArg<num>? minResourcePercentPerRequest,
     required TfArg<String> name,
     TfArg<num>? queryExecutionTimeoutInSeconds,
-    required TfArg<String> sqlPoolId,
+    required RefTo<AzurermSynapseSqlPool> sqlPoolId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -34,7 +36,7 @@ final class AzurermSynapseSqlPoolWorkloadGroup extends Resource {
            'name': name,
            'query_execution_timeout_in_seconds':
                ?queryExecutionTimeoutInSeconds,
-           'sql_pool_id': sqlPoolId,
+           'sql_pool_id': sqlPoolId.encodeAs('id'),
          },
        );
 

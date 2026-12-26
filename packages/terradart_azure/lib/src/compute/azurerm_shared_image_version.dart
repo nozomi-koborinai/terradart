@@ -3,6 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/azurerm_disk_encryption_set.dart'
+    show AzurermDiskEncryptionSet;
+import '../compute/azurerm_shared_image.dart' show AzurermSharedImage;
+import '../compute/azurerm_shared_image_gallery.dart'
+    show AzurermSharedImageGallery;
+import '../compute/azurerm_snapshot.dart' show AzurermSnapshot;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
 
@@ -44,7 +50,7 @@ sealed class SharedImageVersionSource {
 
   /// Sets `os_disk_snapshot_id`.
   const factory SharedImageVersionSource.osDiskSnapshotId(
-    TfArg<String> osDiskSnapshotId,
+    RefTo<AzurermSnapshot> osDiskSnapshotId,
   ) = SharedImageVersionSourceOsDiskSnapshotId;
 
   /// The Terraform argument this choice sets.
@@ -108,7 +114,7 @@ final class SharedImageVersionSourceOsDiskSnapshotId
     extends SharedImageVersionSource {
   const SharedImageVersionSourceOsDiskSnapshotId(this.osDiskSnapshotId);
 
-  final TfArg<String> osDiskSnapshotId;
+  final RefTo<AzurermSnapshot> osDiskSnapshotId;
 
   @internal
   @override
@@ -117,13 +123,13 @@ final class SharedImageVersionSourceOsDiskSnapshotId
   @internal
   @override
   Map<String, Object?> encode() => {
-    'os_disk_snapshot_id': osDiskSnapshotId.toTfJson(),
+    'os_disk_snapshot_id': osDiskSnapshotId.encodeAs('id').toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'os_disk_snapshot_id': osDiskSnapshotId,
+    'os_disk_snapshot_id': osDiskSnapshotId.encodeAs('id'),
   };
 }
 
@@ -139,7 +145,7 @@ final class SharedImageVersionTargetRegion {
     this.storageAccountType,
   });
 
-  final TfArg<String>? diskEncryptionSetId;
+  final RefTo<AzurermDiskEncryptionSet>? diskEncryptionSetId;
 
   final TfArg<bool>? excludeFromLatestEnabled;
 
@@ -151,7 +157,7 @@ final class SharedImageVersionTargetRegion {
 
   @internal
   Map<String, Object?> encode() => {
-    'disk_encryption_set_id': ?diskEncryptionSetId?.toTfJson(),
+    'disk_encryption_set_id': ?diskEncryptionSetId?.encodeAs('id').toTfJson(),
     'exclude_from_latest_enabled': ?excludeFromLatestEnabled?.toTfJson(),
     'name': name.toTfJson(),
     'regional_replica_count': regionalReplicaCount.toTfJson(),
@@ -342,8 +348,8 @@ final class AzurermSharedImageVersion extends Resource {
     TfArg<bool>? deletionOfReplicatedLocationsEnabled,
     TfArg<String>? endOfLifeDate,
     TfArg<bool>? excludeFromLatest,
-    required TfArg<String> galleryName,
-    required TfArg<String> imageName,
+    required RefTo<AzurermSharedImageGallery> galleryName,
+    required RefTo<AzurermSharedImage> imageName,
     required TfArg<String> location,
     required TfArg<String> name,
     SharedImageVersionReplicationMode? replicationMode,
@@ -364,8 +370,8 @@ final class AzurermSharedImageVersion extends Resource {
                ?deletionOfReplicatedLocationsEnabled,
            'end_of_life_date': ?endOfLifeDate,
            'exclude_from_latest': ?excludeFromLatest,
-           'gallery_name': galleryName,
-           'image_name': imageName,
+           'gallery_name': galleryName.encodeAs('name'),
+           'image_name': imageName.encodeAs('name'),
            'location': location,
            'name': name,
            'replication_mode': ?replicationMode,

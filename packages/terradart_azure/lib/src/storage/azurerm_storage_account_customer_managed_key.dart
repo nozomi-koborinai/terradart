@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
 
 /// Sensitive field paths for `azurerm_storage_account_customer_managed_key`.
@@ -17,7 +19,7 @@ final class AzurermStorageAccountCustomerManagedKey extends Resource {
     TfArg<String>? federatedIdentityClientId,
     required TfArg<String> keyVaultKeyId,
     required RefTo<AzurermStorageAccount> storageAccountId,
-    TfArg<String>? userAssignedIdentityId,
+    RefTo<AzurermUserAssignedIdentity>? userAssignedIdentityId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -28,7 +30,7 @@ final class AzurermStorageAccountCustomerManagedKey extends Resource {
            'federated_identity_client_id': ?federatedIdentityClientId,
            'key_vault_key_id': keyVaultKeyId,
            'storage_account_id': storageAccountId.encodeAs('id'),
-           'user_assigned_identity_id': ?userAssignedIdentityId,
+           'user_assigned_identity_id': ?userAssignedIdentityId?.encodeAs('id'),
          },
        );
 

@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_protection/azurerm_data_protection_backup_vault.dart'
+    show AzurermDataProtectionBackupVault;
+
 /// Sensitive field paths for `azurerm_data_protection_backup_policy_postgresql_flexible_server`.
 const Set<String>
 _azurermDataProtectionBackupPolicyPostgresqlFlexibleServerSensitive =
@@ -367,7 +370,7 @@ final class AzurermDataProtectionBackupPolicyPostgresqlFlexibleServer
     required TfArg<List<String>> backupRepeatingTimeIntervals,
     required TfArg<String> name,
     TfArg<String>? timeZone,
-    required TfArg<String> vaultId,
+    required RefTo<AzurermDataProtectionBackupVault> vaultId,
     required DataProtectionBackupPolicyPostgresqlFlexibleServerDefaultRetentionRule
     defaultRetentionRule,
     List<DataProtectionBackupPolicyPostgresqlFlexibleServerRetentionRule>?
@@ -382,7 +385,7 @@ final class AzurermDataProtectionBackupPolicyPostgresqlFlexibleServer
            'backup_repeating_time_intervals': backupRepeatingTimeIntervals,
            'name': name,
            'time_zone': ?timeZone,
-           'vault_id': vaultId,
+           'vault_id': vaultId.encodeAs('id'),
            'default_retention_rule': TfArg.literal(
              defaultRetentionRule.encode(),
            ),

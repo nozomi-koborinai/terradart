@@ -3,7 +3,13 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../batch/azurerm_batch_account.dart' show AzurermBatchAccount;
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+import '../network/azurerm_public_ip.dart' show AzurermPublicIp;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../storage/azurerm_storage_container.dart' show AzurermStorageContainer;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_batch_pool`.
@@ -334,13 +340,13 @@ extension type const BatchPoolNodeDeallocationMethod._(TfArg<String> _)
 final class BatchPoolIdentity {
   const BatchPoolIdentity({required this.identityIds, required this.type});
 
-  final TfArg<List<String>> identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>> identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': identityIds.toTfJson(),
+    'identity_ids': identityIds.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -391,13 +397,13 @@ final class BatchPoolAzureBlobFileSystem {
 
   final Sensitive<String>? accountKey;
 
-  final TfArg<String> accountName;
+  final RefTo<AzurermStorageAccount> accountName;
 
   final TfArg<String>? blobfuseOptions;
 
-  final TfArg<String> containerName;
+  final RefTo<AzurermStorageContainer> containerName;
 
-  final TfArg<String>? identityId;
+  final RefTo<AzurermUserAssignedIdentity>? identityId;
 
   final TfArg<String> relativeMountPath;
 
@@ -406,10 +412,10 @@ final class BatchPoolAzureBlobFileSystem {
   @internal
   Map<String, Object?> encode() => {
     'account_key': ?accountKey?.toTfJson(),
-    'account_name': accountName.toTfJson(),
+    'account_name': accountName.encodeAs('name').toTfJson(),
     'blobfuse_options': ?blobfuseOptions?.toTfJson(),
-    'container_name': containerName.toTfJson(),
-    'identity_id': ?identityId?.toTfJson(),
+    'container_name': containerName.encodeAs('name').toTfJson(),
+    'identity_id': ?identityId?.encodeAs('id').toTfJson(),
     'relative_mount_path': relativeMountPath.toTfJson(),
     'sas_key': ?sasKey?.toTfJson(),
   };
@@ -429,7 +435,7 @@ final class BatchPoolAzureFileShare {
 
   final Sensitive<String> accountKey;
 
-  final TfArg<String> accountName;
+  final RefTo<AzurermStorageAccount> accountName;
 
   final TfArg<String> azureFileUrl;
 
@@ -440,7 +446,7 @@ final class BatchPoolAzureFileShare {
   @internal
   Map<String, Object?> encode() => {
     'account_key': accountKey.toTfJson(),
-    'account_name': accountName.toTfJson(),
+    'account_name': accountName.encodeAs('name').toTfJson(),
     'azure_file_url': azureFileUrl.toTfJson(),
     'mount_options': ?mountOptions?.toTfJson(),
     'relative_mount_path': relativeMountPath.toTfJson(),
@@ -522,7 +528,7 @@ final class BatchPoolNetworkConfiguration {
 
   final BatchPoolPublicAddressProvisioningType? publicAddressProvisioningType;
 
-  final TfArg<List<String>>? publicIps;
+  final TfArg<List<RefTo<AzurermPublicIp>>>? publicIps;
 
   final RefTo<AzurermSubnet>? subnetId;
 
@@ -534,7 +540,7 @@ final class BatchPoolNetworkConfiguration {
     'dynamic_vnet_assignment_scope': ?dynamicVnetAssignmentScope?.toTfJson(),
     'public_address_provisioning_type': ?publicAddressProvisioningType
         ?.toTfJson(),
-    'public_ips': ?publicIps?.toTfJson(),
+    'public_ips': ?publicIps?.encodeAs('id').toTfJson(),
     'subnet_id': ?subnetId?.encodeAs('id').toTfJson(),
     if (endpointConfiguration != null)
       'endpoint_configuration': [
@@ -900,7 +906,7 @@ final class BatchPoolResourceFile {
 
   final TfArg<String>? storageContainerUrl;
 
-  final TfArg<String>? userAssignedIdentityId;
+  final RefTo<AzurermUserAssignedIdentity>? userAssignedIdentityId;
 
   @internal
   Map<String, Object?> encode() => {
@@ -910,7 +916,9 @@ final class BatchPoolResourceFile {
     'file_path': ?filePath?.toTfJson(),
     'http_url': ?httpUrl?.toTfJson(),
     'storage_container_url': ?storageContainerUrl?.toTfJson(),
-    'user_assigned_identity_id': ?userAssignedIdentityId?.toTfJson(),
+    'user_assigned_identity_id': ?userAssignedIdentityId
+        ?.encodeAs('id')
+        .toTfJson(),
   };
 }
 
@@ -1144,7 +1152,7 @@ final class BatchPoolWindows {
 final class AzurermBatchPool extends Resource {
   AzurermBatchPool(
     super.localName, {
-    required TfArg<String> accountName,
+    required RefTo<AzurermBatchAccount> accountName,
     TfArg<String>? displayName,
     BatchPoolInterNodeCommunication? interNodeCommunication,
     TfArg<String>? licenseType,
@@ -1180,7 +1188,7 @@ final class AzurermBatchPool extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'account_name': accountName,
+           'account_name': accountName.encodeAs('name'),
            'display_name': ?displayName,
            'inter_node_communication': ?interNodeCommunication,
            'license_type': ?licenseType,

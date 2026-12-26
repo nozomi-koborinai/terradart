@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_factory/azurerm_data_factory.dart' show AzurermDataFactory;
+import '../data_factory/azurerm_data_factory_linked_service_key_vault.dart'
+    show AzurermDataFactoryLinkedServiceKeyVault;
+
 /// Sensitive field paths for `azurerm_data_factory_linked_service_azure_sql_database`.
 const Set<String> _azurermDataFactoryLinkedServiceAzureSqlDatabaseSensitive =
     <String>{};
@@ -185,13 +189,13 @@ final class DataFactoryLinkedServiceAzureSqlDatabaseKeyVaultConnectionString {
     required this.secretName,
   });
 
-  final TfArg<String> linkedServiceName;
+  final RefTo<AzurermDataFactoryLinkedServiceKeyVault> linkedServiceName;
 
   final TfArg<String> secretName;
 
   @internal
   Map<String, Object?> encode() => {
-    'linked_service_name': linkedServiceName.toTfJson(),
+    'linked_service_name': linkedServiceName.encodeAs('name').toTfJson(),
     'secret_name': secretName.toTfJson(),
   };
 }
@@ -205,13 +209,13 @@ final class DataFactoryLinkedServiceAzureSqlDatabaseKeyVaultPassword {
     required this.secretName,
   });
 
-  final TfArg<String> linkedServiceName;
+  final RefTo<AzurermDataFactoryLinkedServiceKeyVault> linkedServiceName;
 
   final TfArg<String> secretName;
 
   @internal
   Map<String, Object?> encode() => {
-    'linked_service_name': linkedServiceName.toTfJson(),
+    'linked_service_name': linkedServiceName.encodeAs('name').toTfJson(),
     'secret_name': secretName.toTfJson(),
   };
 }
@@ -227,7 +231,7 @@ final class AzurermDataFactoryLinkedServiceAzureSqlDatabase extends Resource {
     TfArg<List<String>>? annotations,
     required DataFactoryLinkedServiceAzureSqlDatabaseConnection connection,
     TfArg<String>? credentialName,
-    required TfArg<String> dataFactoryId,
+    required RefTo<AzurermDataFactory> dataFactoryId,
     TfArg<String>? description,
     TfArg<String>? integrationRuntimeName,
     required TfArg<String> name,
@@ -247,7 +251,7 @@ final class AzurermDataFactoryLinkedServiceAzureSqlDatabase extends Resource {
            'annotations': ?annotations,
            ...connection.argMap,
            'credential_name': ?credentialName,
-           'data_factory_id': dataFactoryId,
+           'data_factory_id': dataFactoryId.encodeAs('id'),
            'description': ?description,
            'integration_runtime_name': ?integrationRuntimeName,
            'name': name,

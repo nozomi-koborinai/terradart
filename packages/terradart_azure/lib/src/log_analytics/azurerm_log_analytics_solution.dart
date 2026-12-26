@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../log_analytics/azurerm_log_analytics_workspace.dart'
+    show AzurermLogAnalyticsWorkspace;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_log_analytics_solution`.
@@ -40,8 +42,8 @@ final class AzurermLogAnalyticsSolution extends Resource {
     required RefTo<AzurermResourceGroup> resourceGroupName,
     required TfArg<String> solutionName,
     TfArg<Map<String, String>>? tags,
-    required TfArg<String> workspaceName,
-    required TfArg<String> workspaceResourceId,
+    required RefTo<AzurermLogAnalyticsWorkspace> workspaceName,
+    required RefTo<AzurermLogAnalyticsWorkspace> workspaceResourceId,
     required LogAnalyticsSolutionPlan plan,
     super.lifecycle,
     super.dependsOn,
@@ -54,8 +56,8 @@ final class AzurermLogAnalyticsSolution extends Resource {
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'solution_name': solutionName,
            'tags': ?tags,
-           'workspace_name': workspaceName,
-           'workspace_resource_id': workspaceResourceId,
+           'workspace_name': workspaceName.encodeAs('name'),
+           'workspace_resource_id': workspaceResourceId.encodeAs('id'),
            'plan': TfArg.literal(plan.encode()),
          },
        );

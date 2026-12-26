@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../virtual_desktop/azurerm_virtual_desktop_host_pool.dart'
+    show AzurermVirtualDesktopHostPool;
+import '../virtual_desktop/azurerm_virtual_desktop_scaling_plan.dart'
+    show AzurermVirtualDesktopScalingPlan;
+
 /// Sensitive field paths for `azurerm_virtual_desktop_scaling_plan_host_pool_association`.
 const Set<String>
 _azurermVirtualDesktopScalingPlanHostPoolAssociationSensitive = <String>{};
@@ -14,8 +19,8 @@ final class AzurermVirtualDesktopScalingPlanHostPoolAssociation
   AzurermVirtualDesktopScalingPlanHostPoolAssociation(
     super.localName, {
     required TfArg<bool> enabled,
-    required TfArg<String> hostPoolId,
-    required TfArg<String> scalingPlanId,
+    required RefTo<AzurermVirtualDesktopHostPool> hostPoolId,
+    required RefTo<AzurermVirtualDesktopScalingPlan> scalingPlanId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -24,8 +29,8 @@ final class AzurermVirtualDesktopScalingPlanHostPoolAssociation
          terraformType: tfType,
          argMap: {
            'enabled': enabled,
-           'host_pool_id': hostPoolId,
-           'scaling_plan_id': scalingPlanId,
+           'host_pool_id': hostPoolId.encodeAs('id'),
+           'scaling_plan_id': scalingPlanId.encodeAs('id'),
          },
        );
 

@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/azurerm_shared_image.dart' show AzurermSharedImage;
+import '../compute/azurerm_shared_image_gallery.dart'
+    show AzurermSharedImageGallery;
 import '../compute/azurerm_shared_image_version.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -15,8 +18,8 @@ const Set<String> _azurermSharedImageVersionSensitive = <String>{};
 final class DataAzurermSharedImageVersion extends Data {
   DataAzurermSharedImageVersion(
     super.localName, {
-    required TfArg<String> galleryName,
-    required TfArg<String> imageName,
+    required RefTo<AzurermSharedImageGallery> galleryName,
+    required RefTo<AzurermSharedImage> imageName,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     TfArg<bool>? sortVersionsBySemver,
@@ -27,8 +30,8 @@ final class DataAzurermSharedImageVersion extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'gallery_name': galleryName,
-           'image_name': imageName,
+           'gallery_name': galleryName.encodeAs('name'),
+           'image_name': imageName.encodeAs('name'),
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'sort_versions_by_semver': ?sortVersionsBySemver,

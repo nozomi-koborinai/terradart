@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../netapp/azurerm_netapp_volume.dart' show AzurermNetappVolume;
 import '../netapp/azurerm_netapp_volume_bucket_with_server.dart';
 
 /// Sensitive field paths for `azurerm_netapp_volume_bucket_with_server`.
@@ -12,13 +13,16 @@ final class DataAzurermNetappVolumeBucketWithServer extends Data {
   DataAzurermNetappVolumeBucketWithServer(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> netappVolumeId,
+    required RefTo<AzurermNetappVolume> netappVolumeId,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'name': name, 'netapp_volume_id': netappVolumeId},
+         argMap: {
+           'name': name,
+           'netapp_volume_id': netappVolumeId.encodeAs('id'),
+         },
        );
 
   static const String tfType = 'azurerm_netapp_volume_bucket_with_server';

@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cdn/azurerm_cdn_frontdoor_custom_domain.dart'
+    show AzurermCdnFrontdoorCustomDomain;
+import '../cdn/azurerm_cdn_frontdoor_route.dart' show AzurermCdnFrontdoorRoute;
+
 /// Sensitive field paths for `azurerm_cdn_frontdoor_custom_domain_association`.
 const Set<String> _azurermCdnFrontdoorCustomDomainAssociationSensitive =
     <String>{};
@@ -13,8 +17,8 @@ const Set<String> _azurermCdnFrontdoorCustomDomainAssociationSensitive =
 final class AzurermCdnFrontdoorCustomDomainAssociation extends Resource {
   AzurermCdnFrontdoorCustomDomainAssociation(
     super.localName, {
-    required TfArg<String> cdnFrontdoorCustomDomainId,
-    required TfArg<List<String>> cdnFrontdoorRouteIds,
+    required RefTo<AzurermCdnFrontdoorCustomDomain> cdnFrontdoorCustomDomainId,
+    required TfArg<List<RefTo<AzurermCdnFrontdoorRoute>>> cdnFrontdoorRouteIds,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -22,8 +26,9 @@ final class AzurermCdnFrontdoorCustomDomainAssociation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cdn_frontdoor_custom_domain_id': cdnFrontdoorCustomDomainId,
-           'cdn_frontdoor_route_ids': cdnFrontdoorRouteIds,
+           'cdn_frontdoor_custom_domain_id': cdnFrontdoorCustomDomainId
+               .encodeAs('id'),
+           'cdn_frontdoor_route_ids': cdnFrontdoorRouteIds.encodeAs('id'),
          },
        );
 

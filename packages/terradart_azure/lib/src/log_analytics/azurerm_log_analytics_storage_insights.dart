@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../log_analytics/azurerm_log_analytics_workspace.dart'
+    show AzurermLogAnalyticsWorkspace;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
 
@@ -22,7 +24,7 @@ final class AzurermLogAnalyticsStorageInsights extends Resource {
     required RefTo<AzurermStorageAccount> storageAccountId,
     required Sensitive<String> storageAccountKey,
     TfArg<List<String>>? tableNames,
-    required TfArg<String> workspaceId,
+    required RefTo<AzurermLogAnalyticsWorkspace> workspaceId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -36,7 +38,7 @@ final class AzurermLogAnalyticsStorageInsights extends Resource {
            'storage_account_id': storageAccountId.encodeAs('id'),
            'storage_account_key': storageAccountKey,
            'table_names': ?tableNames,
-           'workspace_id': workspaceId,
+           'workspace_id': workspaceId.encodeAs('id'),
          },
        );
 

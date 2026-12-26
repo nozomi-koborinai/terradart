@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_factory/azurerm_data_factory.dart' show AzurermDataFactory;
+import '../data_factory/azurerm_data_factory_linked_service_mysql.dart'
+    show AzurermDataFactoryLinkedServiceMysql;
+
 /// Sensitive field paths for `azurerm_data_factory_dataset_mysql`.
 const Set<String> _azurermDataFactoryDatasetMysqlSensitive = <String>{};
 
@@ -88,10 +92,10 @@ final class AzurermDataFactoryDatasetMysql extends Resource {
     super.localName, {
     TfArg<Map<String, String>>? additionalProperties,
     TfArg<List<String>>? annotations,
-    required TfArg<String> dataFactoryId,
+    required RefTo<AzurermDataFactory> dataFactoryId,
     TfArg<String>? description,
     TfArg<String>? folder,
-    required TfArg<String> linkedServiceName,
+    required RefTo<AzurermDataFactoryLinkedServiceMysql> linkedServiceName,
     required TfArg<String> name,
     TfArg<Map<String, String>>? parameters,
     TfArg<String>? tableName,
@@ -105,10 +109,10 @@ final class AzurermDataFactoryDatasetMysql extends Resource {
          argMap: {
            'additional_properties': ?additionalProperties,
            'annotations': ?annotations,
-           'data_factory_id': dataFactoryId,
+           'data_factory_id': dataFactoryId.encodeAs('id'),
            'description': ?description,
            'folder': ?folder,
-           'linked_service_name': linkedServiceName,
+           'linked_service_name': linkedServiceName.encodeAs('name'),
            'name': name,
            'parameters': ?parameters,
            'table_name': ?tableName,

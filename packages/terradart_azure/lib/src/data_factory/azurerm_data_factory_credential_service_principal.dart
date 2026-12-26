@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_factory/azurerm_data_factory.dart' show AzurermDataFactory;
+import '../data_factory/azurerm_data_factory_linked_service_key_vault.dart'
+    show AzurermDataFactoryLinkedServiceKeyVault;
+import '../key_vault/azurerm_key_vault_secret.dart' show AzurermKeyVaultSecret;
+
 /// Sensitive field paths for `azurerm_data_factory_credential_service_principal`.
 const Set<String> _azurermDataFactoryCredentialServicePrincipalSensitive =
     <String>{};
@@ -17,16 +22,16 @@ final class DataFactoryCredentialServicePrincipalKey {
     this.secretVersion,
   });
 
-  final TfArg<String> linkedServiceName;
+  final RefTo<AzurermDataFactoryLinkedServiceKeyVault> linkedServiceName;
 
-  final TfArg<String> secretName;
+  final RefTo<AzurermKeyVaultSecret> secretName;
 
   final TfArg<String>? secretVersion;
 
   @internal
   Map<String, Object?> encode() => {
-    'linked_service_name': linkedServiceName.toTfJson(),
-    'secret_name': secretName.toTfJson(),
+    'linked_service_name': linkedServiceName.encodeAs('name').toTfJson(),
+    'secret_name': secretName.encodeAs('name').toTfJson(),
     'secret_version': ?secretVersion?.toTfJson(),
   };
 }
@@ -36,7 +41,7 @@ final class AzurermDataFactoryCredentialServicePrincipal extends Resource {
   AzurermDataFactoryCredentialServicePrincipal(
     super.localName, {
     TfArg<List<String>>? annotations,
-    required TfArg<String> dataFactoryId,
+    required RefTo<AzurermDataFactory> dataFactoryId,
     TfArg<String>? description,
     required TfArg<String> name,
     required TfArg<String> servicePrincipalId,
@@ -50,7 +55,7 @@ final class AzurermDataFactoryCredentialServicePrincipal extends Resource {
          terraformType: tfType,
          argMap: {
            'annotations': ?annotations,
-           'data_factory_id': dataFactoryId,
+           'data_factory_id': dataFactoryId.encodeAs('id'),
            'description': ?description,
            'name': name,
            'service_principal_id': servicePrincipalId,

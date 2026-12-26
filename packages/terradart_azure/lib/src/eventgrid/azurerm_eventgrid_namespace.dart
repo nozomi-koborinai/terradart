@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../eventgrid/azurerm_eventgrid_topic.dart' show AzurermEventgridTopic;
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_eventgrid_namespace`.
@@ -50,13 +53,13 @@ extension type const EventgridNamespaceSku._(TfArg<String> _)
 final class EventgridNamespaceIdentity {
   const EventgridNamespaceIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -111,7 +114,7 @@ final class EventgridNamespaceTopicSpacesConfiguration {
 
   final TfArg<num>? maximumSessionExpiryInHours;
 
-  final TfArg<String>? routeTopicId;
+  final RefTo<AzurermEventgridTopic>? routeTopicId;
 
   final List<EventgridNamespaceDynamicRoutingEnrichment>?
   dynamicRoutingEnrichment;
@@ -126,7 +129,7 @@ final class EventgridNamespaceTopicSpacesConfiguration {
     'maximum_client_sessions_per_authentication_name':
         ?maximumClientSessionsPerAuthenticationName?.toTfJson(),
     'maximum_session_expiry_in_hours': ?maximumSessionExpiryInHours?.toTfJson(),
-    'route_topic_id': ?routeTopicId?.toTfJson(),
+    'route_topic_id': ?routeTopicId?.encodeAs('id').toTfJson(),
     if (dynamicRoutingEnrichment != null)
       'dynamic_routing_enrichment': [
         for (final e in dynamicRoutingEnrichment!) e.encode(),

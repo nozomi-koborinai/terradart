@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../stack_hci/azurerm_stack_hci_storage_path.dart'
+    show AzurermStackHciStoragePath;
 
 /// Sensitive field paths for `azurerm_stack_hci_marketplace_gallery_image`.
 const Set<String> _azurermStackHciMarketplaceGalleryImageSensitive = <String>{};
@@ -90,7 +92,7 @@ final class AzurermStackHciMarketplaceGalleryImage extends Resource {
     required TfArg<String> name,
     required StackHciMarketplaceGalleryImageOsType osType,
     required RefTo<AzurermResourceGroup> resourceGroupName,
-    TfArg<String>? storagePathId,
+    RefTo<AzurermStackHciStoragePath>? storagePathId,
     TfArg<Map<String, String>>? tags,
     required TfArg<String> version,
     required StackHciMarketplaceGalleryImageIdentifier identifier,
@@ -107,7 +109,7 @@ final class AzurermStackHciMarketplaceGalleryImage extends Resource {
            'name': name,
            'os_type': osType,
            'resource_group_name': resourceGroupName.encodeAs('name'),
-           'storage_path_id': ?storagePathId,
+           'storage_path_id': ?storagePathId?.encodeAs('id'),
            'tags': ?tags,
            'version': version,
            'identifier': TfArg.literal(identifier.encode()),

@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../virtual_wan/azurerm_virtual_wan.dart' show AzurermVirtualWan;
 
 /// Sensitive field paths for `azurerm_virtual_hub`.
 const Set<String> _azurermVirtualHubSensitive = <String>{};
@@ -80,7 +81,7 @@ final class AzurermVirtualHub extends Resource {
     VirtualHubSku? sku,
     TfArg<Map<String, String>>? tags,
     TfArg<num>? virtualRouterAutoScaleMinCapacity,
-    TfArg<String>? virtualWanId,
+    RefTo<AzurermVirtualWan>? virtualWanId,
     List<VirtualHubRoute>? route,
     super.lifecycle,
     super.dependsOn,
@@ -99,7 +100,7 @@ final class AzurermVirtualHub extends Resource {
            'tags': ?tags,
            'virtual_router_auto_scale_min_capacity':
                ?virtualRouterAutoScaleMinCapacity,
-           'virtual_wan_id': ?virtualWanId,
+           'virtual_wan_id': ?virtualWanId?.encodeAs('id'),
            if (route != null)
              'route': TfArg.literal([for (final e in route) e.encode()]),
          },

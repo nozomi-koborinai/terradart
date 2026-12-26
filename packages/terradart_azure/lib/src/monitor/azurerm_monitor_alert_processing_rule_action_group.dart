@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../monitor/azurerm_monitor_action_group.dart'
+    show AzurermMonitorActionGroup;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_monitor_alert_processing_rule_action_group`.
@@ -411,7 +413,7 @@ final class MonitorAlertProcessingRuleActionGroupWeekly {
 final class AzurermMonitorAlertProcessingRuleActionGroup extends Resource {
   AzurermMonitorAlertProcessingRuleActionGroup(
     super.localName, {
-    required TfArg<List<String>> addActionGroupIds,
+    required TfArg<List<RefTo<AzurermMonitorActionGroup>>> addActionGroupIds,
     TfArg<String>? description,
     TfArg<bool>? enabled,
     required TfArg<String> name,
@@ -427,7 +429,7 @@ final class AzurermMonitorAlertProcessingRuleActionGroup extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'add_action_group_ids': addActionGroupIds,
+           'add_action_group_ids': addActionGroupIds.encodeAs('id'),
            'description': ?description,
            'enabled': ?enabled,
            'name': name,

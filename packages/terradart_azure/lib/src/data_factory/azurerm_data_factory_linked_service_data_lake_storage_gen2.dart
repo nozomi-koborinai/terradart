@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_factory/azurerm_data_factory.dart' show AzurermDataFactory;
+import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+
 /// Sensitive field paths for `azurerm_data_factory_linked_service_data_lake_storage_gen2`.
 const Set<String> _azurermDataFactoryLinkedServiceDataLakeStorageGen2Sensitive =
     <String>{'service_principal_key', 'storage_account_key'};
@@ -16,7 +19,7 @@ final class AzurermDataFactoryLinkedServiceDataLakeStorageGen2
     super.localName, {
     TfArg<Map<String, String>>? additionalProperties,
     TfArg<List<String>>? annotations,
-    required TfArg<String> dataFactoryId,
+    required RefTo<AzurermDataFactory> dataFactoryId,
     TfArg<String>? description,
     TfArg<String>? integrationRuntimeName,
     required TfArg<String> name,
@@ -25,7 +28,7 @@ final class AzurermDataFactoryLinkedServiceDataLakeStorageGen2
     Sensitive<String>? servicePrincipalKey,
     Sensitive<String>? storageAccountKey,
     TfArg<String>? tenant,
-    required TfArg<String> url,
+    required RefTo<AzurermStorageAccount> url,
     TfArg<bool>? useManagedIdentity,
     super.lifecycle,
     super.dependsOn,
@@ -36,7 +39,7 @@ final class AzurermDataFactoryLinkedServiceDataLakeStorageGen2
          argMap: {
            'additional_properties': ?additionalProperties,
            'annotations': ?annotations,
-           'data_factory_id': dataFactoryId,
+           'data_factory_id': dataFactoryId.encodeAs('id'),
            'description': ?description,
            'integration_runtime_name': ?integrationRuntimeName,
            'name': name,
@@ -45,7 +48,7 @@ final class AzurermDataFactoryLinkedServiceDataLakeStorageGen2
            'service_principal_key': ?servicePrincipalKey,
            'storage_account_key': ?storageAccountKey,
            'tenant': ?tenant,
-           'url': url,
+           'url': url.encodeAs('primary_dfs_endpoint'),
            'use_managed_identity': ?useManagedIdentity,
          },
        );

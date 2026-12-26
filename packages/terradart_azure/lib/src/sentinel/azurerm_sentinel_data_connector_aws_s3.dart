@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../log_analytics/azurerm_log_analytics_workspace.dart'
+    show AzurermLogAnalyticsWorkspace;
+
 /// Sensitive field paths for `azurerm_sentinel_data_connector_aws_s3`.
 const Set<String> _azurermSentinelDataConnectorAwsS3Sensitive = <String>{};
 
@@ -11,7 +14,7 @@ final class AzurermSentinelDataConnectorAwsS3 extends Resource {
     super.localName, {
     required TfArg<String> awsRoleArn,
     required TfArg<String> destinationTable,
-    required TfArg<String> logAnalyticsWorkspaceId,
+    required RefTo<AzurermLogAnalyticsWorkspace> logAnalyticsWorkspaceId,
     required TfArg<String> name,
     required TfArg<List<String>> sqsUrls,
     super.lifecycle,
@@ -23,7 +26,7 @@ final class AzurermSentinelDataConnectorAwsS3 extends Resource {
          argMap: {
            'aws_role_arn': awsRoleArn,
            'destination_table': destinationTable,
-           'log_analytics_workspace_id': logAnalyticsWorkspaceId,
+           'log_analytics_workspace_id': logAnalyticsWorkspaceId.encodeAs('id'),
            'name': name,
            'sqs_urls': sqsUrls,
          },

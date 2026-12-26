@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cdn/azurerm_cdn_frontdoor_profile.dart'
+    show AzurermCdnFrontdoorProfile;
+
 /// Sensitive field paths for `azurerm_cdn_frontdoor_origin_group`.
 const Set<String> _azurermCdnFrontdoorOriginGroupSensitive = <String>{};
 
@@ -97,7 +100,7 @@ final class CdnFrontdoorOriginGroupLoadBalancing {
 final class AzurermCdnFrontdoorOriginGroup extends Resource {
   AzurermCdnFrontdoorOriginGroup(
     super.localName, {
-    required TfArg<String> cdnFrontdoorProfileId,
+    required RefTo<AzurermCdnFrontdoorProfile> cdnFrontdoorProfileId,
     required TfArg<String> name,
     TfArg<num>? restoreTrafficTimeToHealedOrNewEndpointInMinutes,
     TfArg<bool>? sessionAffinityEnabled,
@@ -110,7 +113,7 @@ final class AzurermCdnFrontdoorOriginGroup extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cdn_frontdoor_profile_id': cdnFrontdoorProfileId,
+           'cdn_frontdoor_profile_id': cdnFrontdoorProfileId.encodeAs('id'),
            'name': name,
            'restore_traffic_time_to_healed_or_new_endpoint_in_minutes':
                ?restoreTrafficTimeToHealedOrNewEndpointInMinutes,

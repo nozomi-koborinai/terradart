@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../management/azurerm_management_group.dart'
+    show AzurermManagementGroup;
 import '../management/azurerm_management_group_template_deployment.dart';
 
 /// Sensitive field paths for `azurerm_management_group_template_deployment`.
@@ -15,14 +17,17 @@ const Set<String> _azurermManagementGroupTemplateDeploymentSensitive =
 final class DataAzurermManagementGroupTemplateDeployment extends Data {
   DataAzurermManagementGroupTemplateDeployment(
     super.localName, {
-    required TfArg<String> managementGroupId,
+    required RefTo<AzurermManagementGroup> managementGroupId,
     required TfArg<String> name,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'management_group_id': managementGroupId, 'name': name},
+         argMap: {
+           'management_group_id': managementGroupId.encodeAs('id'),
+           'name': name,
+         },
        );
 
   static const String tfType = 'azurerm_management_group_template_deployment';

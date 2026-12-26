@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../monitor/azurerm_monitor_action_group.dart'
+    show AzurermMonitorActionGroup;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_monitor_activity_log_alert`.
@@ -17,13 +19,13 @@ final class MonitorActivityLogAlertAction {
     this.webhookProperties,
   });
 
-  final TfArg<String> actionGroupId;
+  final RefTo<AzurermMonitorActionGroup> actionGroupId;
 
   final TfArg<Map<String, String>>? webhookProperties;
 
   @internal
   Map<String, Object?> encode() => {
-    'action_group_id': actionGroupId.toTfJson(),
+    'action_group_id': actionGroupId.encodeAs('id').toTfJson(),
     'webhook_properties': ?webhookProperties?.toTfJson(),
   };
 }
@@ -238,12 +240,12 @@ sealed class MonitorActivityLogAlertResourceGroup {
 
   /// Sets `resource_group`.
   const factory MonitorActivityLogAlertResourceGroup.resourceGroup(
-    TfArg<String> resourceGroup,
+    RefTo<AzurermResourceGroup> resourceGroup,
   ) = MonitorActivityLogAlertResourceGroupChoice;
 
   /// Sets `resource_groups`.
   const factory MonitorActivityLogAlertResourceGroup.resourceGroups(
-    TfArg<List<String>> resourceGroups,
+    TfArg<List<RefTo<AzurermResourceGroup>>> resourceGroups,
   ) = MonitorActivityLogAlertResourceGroupResourceGroups;
 
   /// The Terraform argument this choice sets.
@@ -259,7 +261,7 @@ final class MonitorActivityLogAlertResourceGroupChoice
     extends MonitorActivityLogAlertResourceGroup {
   const MonitorActivityLogAlertResourceGroupChoice(this.resourceGroup);
 
-  final TfArg<String> resourceGroup;
+  final RefTo<AzurermResourceGroup> resourceGroup;
 
   @internal
   @override
@@ -267,7 +269,9 @@ final class MonitorActivityLogAlertResourceGroupChoice
 
   @internal
   @override
-  Map<String, Object?> encode() => {'resource_group': resourceGroup.toTfJson()};
+  Map<String, Object?> encode() => {
+    'resource_group': resourceGroup.encodeAs('name').toTfJson(),
+  };
 }
 
 /// The [MonitorActivityLogAlertResourceGroup.resourceGroups] choice: sets `resource_groups`.
@@ -275,7 +279,7 @@ final class MonitorActivityLogAlertResourceGroupResourceGroups
     extends MonitorActivityLogAlertResourceGroup {
   const MonitorActivityLogAlertResourceGroupResourceGroups(this.resourceGroups);
 
-  final TfArg<List<String>> resourceGroups;
+  final TfArg<List<RefTo<AzurermResourceGroup>>> resourceGroups;
 
   @internal
   @override
@@ -284,7 +288,7 @@ final class MonitorActivityLogAlertResourceGroupResourceGroups
   @internal
   @override
   Map<String, Object?> encode() => {
-    'resource_groups': resourceGroups.toTfJson(),
+    'resource_groups': resourceGroups.encodeAs('name').toTfJson(),
   };
 }
 

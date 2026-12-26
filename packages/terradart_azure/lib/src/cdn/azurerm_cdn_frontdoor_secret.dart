@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cdn/azurerm_cdn_frontdoor_profile.dart'
+    show AzurermCdnFrontdoorProfile;
+
 /// Sensitive field paths for `azurerm_cdn_frontdoor_secret`.
 const Set<String> _azurermCdnFrontdoorSecretSensitive = <String>{};
 
@@ -42,7 +45,7 @@ final class CdnFrontdoorSecretCustomerCertificate {
 final class AzurermCdnFrontdoorSecret extends Resource {
   AzurermCdnFrontdoorSecret(
     super.localName, {
-    required TfArg<String> cdnFrontdoorProfileId,
+    required RefTo<AzurermCdnFrontdoorProfile> cdnFrontdoorProfileId,
     required TfArg<String> name,
     required CdnFrontdoorSecret secret,
     super.lifecycle,
@@ -52,7 +55,7 @@ final class AzurermCdnFrontdoorSecret extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cdn_frontdoor_profile_id': cdnFrontdoorProfileId,
+           'cdn_frontdoor_profile_id': cdnFrontdoorProfileId.encodeAs('id'),
            'name': name,
            'secret': TfArg.literal(secret.encode()),
          },

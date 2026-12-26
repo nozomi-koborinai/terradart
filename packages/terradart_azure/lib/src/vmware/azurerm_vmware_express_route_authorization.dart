@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../vmware/azurerm_vmware_private_cloud.dart'
+    show AzurermVmwarePrivateCloud;
+
 /// Sensitive field paths for `azurerm_vmware_express_route_authorization`.
 const Set<String> _azurermVmwareExpressRouteAuthorizationSensitive = <String>{
   'express_route_authorization_key',
@@ -14,14 +17,17 @@ final class AzurermVmwareExpressRouteAuthorization extends Resource {
   AzurermVmwareExpressRouteAuthorization(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> privateCloudId,
+    required RefTo<AzurermVmwarePrivateCloud> privateCloudId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'name': name, 'private_cloud_id': privateCloudId},
+         argMap: {
+           'name': name,
+           'private_cloud_id': privateCloudId.encodeAs('id'),
+         },
        );
 
   static const String tfType = 'azurerm_vmware_express_route_authorization';

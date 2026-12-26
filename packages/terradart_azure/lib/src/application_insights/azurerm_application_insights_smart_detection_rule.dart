@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../application_insights/azurerm_application_insights.dart'
+    show AzurermApplicationInsights;
+
 /// Sensitive field paths for `azurerm_application_insights_smart_detection_rule`.
 const Set<String> _azurermApplicationInsightsSmartDetectionRuleSensitive =
     <String>{};
@@ -79,7 +82,7 @@ final class AzurermApplicationInsightsSmartDetectionRule extends Resource {
   AzurermApplicationInsightsSmartDetectionRule(
     super.localName, {
     TfArg<List<String>>? additionalEmailRecipients,
-    required TfArg<String> applicationInsightsId,
+    required RefTo<AzurermApplicationInsights> applicationInsightsId,
     TfArg<bool>? enabled,
     required ApplicationInsightsSmartDetectionRuleName name,
     TfArg<bool>? sendEmailsToSubscriptionOwners,
@@ -91,7 +94,7 @@ final class AzurermApplicationInsightsSmartDetectionRule extends Resource {
          terraformType: tfType,
          argMap: {
            'additional_email_recipients': ?additionalEmailRecipients,
-           'application_insights_id': applicationInsightsId,
+           'application_insights_id': applicationInsightsId.encodeAs('id'),
            'enabled': ?enabled,
            'name': name,
            'send_emails_to_subscription_owners':

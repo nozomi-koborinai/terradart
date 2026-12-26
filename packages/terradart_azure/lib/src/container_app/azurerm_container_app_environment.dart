@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+import '../log_analytics/azurerm_log_analytics_workspace.dart'
+    show AzurermLogAnalyticsWorkspace;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
@@ -65,13 +69,13 @@ extension type const ContainerAppEnvironmentPublicNetworkAccess._(
 final class ContainerAppEnvironmentIdentity {
   const ContainerAppEnvironmentIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -188,7 +192,7 @@ final class AzurermContainerAppEnvironment extends Resource {
     RefTo<AzurermSubnet>? infrastructureSubnetId,
     TfArg<bool>? internalLoadBalancerEnabled,
     required TfArg<String> location,
-    TfArg<String>? logAnalyticsWorkspaceId,
+    RefTo<AzurermLogAnalyticsWorkspace>? logAnalyticsWorkspaceId,
     ContainerAppEnvironmentLogsDestination? logsDestination,
     TfArg<bool>? mutualTlsEnabled,
     required TfArg<String> name,
@@ -212,7 +216,9 @@ final class AzurermContainerAppEnvironment extends Resource {
            'infrastructure_subnet_id': ?infrastructureSubnetId?.encodeAs('id'),
            'internal_load_balancer_enabled': ?internalLoadBalancerEnabled,
            'location': location,
-           'log_analytics_workspace_id': ?logAnalyticsWorkspaceId,
+           'log_analytics_workspace_id': ?logAnalyticsWorkspaceId?.encodeAs(
+             'id',
+           ),
            'logs_destination': ?logsDestination,
            'mutual_tls_enabled': ?mutualTlsEnabled,
            'name': name,

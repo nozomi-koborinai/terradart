@@ -7,7 +7,7 @@ final class _EnumListStack extends Stack {
     add(
       AzurermApiManagementApi(
         'literal',
-        apiManagementName: const .literal('apim'),
+        apiManagementName: .literal('apim'),
         name: const .literal('api'),
         resourceGroupName: .literal('rg'),
         revision: const .literal('1'),
@@ -17,7 +17,7 @@ final class _EnumListStack extends Stack {
     add(
       AzurermApiManagementApi(
         'variable',
-        apiManagementName: const .literal('apim'),
+        apiManagementName: .literal('apim'),
         name: const .literal('api'),
         resourceGroupName: .literal('rg'),
         revision: const .literal('1'),
@@ -27,7 +27,7 @@ final class _EnumListStack extends Stack {
     add(
       AzurermApiManagementApi(
         'expression',
-        apiManagementName: const .literal('apim'),
+        apiManagementName: .literal('apim'),
         name: const .literal('api'),
         resourceGroupName: .literal('rg'),
         revision: const .literal('1'),

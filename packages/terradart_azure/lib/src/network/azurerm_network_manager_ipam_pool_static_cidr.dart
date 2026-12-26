@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/azurerm_network_manager_ipam_pool.dart'
+    show AzurermNetworkManagerIpamPool;
+
 /// Sensitive field paths for `azurerm_network_manager_ipam_pool_static_cidr`.
 const Set<String> _azurermNetworkManagerIpamPoolStaticCidrSensitive =
     <String>{};
@@ -95,7 +98,7 @@ final class AzurermNetworkManagerIpamPoolStaticCidr extends Resource {
   AzurermNetworkManagerIpamPoolStaticCidr(
     super.localName, {
     required NetworkManagerIpamPoolStaticCidrAllocation allocation,
-    required TfArg<String> ipamPoolId,
+    required RefTo<AzurermNetworkManagerIpamPool> ipamPoolId,
     required TfArg<String> name,
     super.lifecycle,
     super.dependsOn,
@@ -105,7 +108,7 @@ final class AzurermNetworkManagerIpamPoolStaticCidr extends Resource {
          terraformType: tfType,
          argMap: {
            ...allocation.argMap,
-           'ipam_pool_id': ipamPoolId,
+           'ipam_pool_id': ipamPoolId.encodeAs('id'),
            'name': name,
          },
        );

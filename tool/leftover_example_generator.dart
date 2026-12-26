@@ -889,21 +889,25 @@ final class _LeftoverRenderer {
       }
       if (json is List) {
         if (!element.startsWith('RefTo<')) return dart;
-        final items = [
-          for (final item in json)
-            switch (value) {
-              LiteralDummy() => LiteralDummy(item as Object).dart,
-              BoundDummy() => BoundDummy(item as Object).dart,
-              DartDummy() || IncludeDummy() => '$item',
-            },
-        ];
-        return '[${items.map((e) => 'RefTo.literal($e)').join(', ')}]';
+        return _refToListLiteral(value, json);
       }
       if (json is! String) return null;
       if (element == 'String') return '[$dart]';
       if (element.startsWith('RefTo<')) return '[RefTo.literal($dart)]';
     }
     return null;
+  }
+
+  String _refToListLiteral(DummyValue value, List<Object?> json) {
+    final items = [
+      for (final item in json)
+        switch (value) {
+          LiteralDummy() => LiteralDummy(item as Object).dart,
+          BoundDummy() => BoundDummy(item as Object).dart,
+          DartDummy() || IncludeDummy() => '$item',
+        },
+    ];
+    return '[${items.map((e) => 'RefTo.literal($e)').join(', ')}]';
   }
 
   String? _fitScalar(DummyValue value, String t) {
@@ -920,6 +924,9 @@ final class _LeftoverRenderer {
       return json is List && json.every((e) => e is String)
           ? '[${json.map((e) => _enumByValue(enumName, e! as String)).join(', ')},]'
           : null;
+    }
+    if (t.startsWith('List<RefTo<') && t.endsWith('>') && json is List) {
+      return _refToListLiteral(value, json);
     }
     final fits = switch (t) {
       'String' => json is String,

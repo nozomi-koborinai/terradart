@@ -3,6 +3,13 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../eventhub/azurerm_eventhub.dart' show AzurermEventhub;
+import '../eventhub/azurerm_eventhub_namespace.dart'
+    show AzurermEventhubNamespace;
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+import '../web_pubsub/azurerm_web_pubsub.dart' show AzurermWebPubsub;
+
 /// Sensitive field paths for `azurerm_web_pubsub_hub`.
 const Set<String> _azurermWebPubsubHubSensitive = <String>{};
 
@@ -63,11 +70,11 @@ extension type const WebPubsubHubSystemEvents._(TfArg<String> _)
 final class WebPubsubHubAuth {
   const WebPubsubHubAuth({required this.managedIdentityId});
 
-  final TfArg<String> managedIdentityId;
+  final RefTo<AzurermUserAssignedIdentity> managedIdentityId;
 
   @internal
   Map<String, Object?> encode() => {
-    'managed_identity_id': managedIdentityId.toTfJson(),
+    'managed_identity_id': managedIdentityId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -82,9 +89,9 @@ final class WebPubsubHubEventListener {
     this.userEventNameFilter,
   });
 
-  final TfArg<String> eventhubName;
+  final RefTo<AzurermEventhub> eventhubName;
 
-  final TfArg<String> eventhubNamespaceName;
+  final RefTo<AzurermEventhubNamespace> eventhubNamespaceName;
 
   final EnumList<WebPubsubHubSystemEventNameFilter>? systemEventNameFilter;
 
@@ -92,8 +99,10 @@ final class WebPubsubHubEventListener {
 
   @internal
   Map<String, Object?> encode() => {
-    'eventhub_name': eventhubName.toTfJson(),
-    'eventhub_namespace_name': eventhubNamespaceName.toTfJson(),
+    'eventhub_name': eventhubName.encodeAs('name').toTfJson(),
+    'eventhub_namespace_name': eventhubNamespaceName
+        .encodeAs('name')
+        .toTfJson(),
     'system_event_name_filter': ?systemEventNameFilter?.toTfJson(),
     'user_event_name_filter': ?userEventNameFilter?.toTfJson(),
   };
@@ -129,7 +138,7 @@ final class AzurermWebPubsubHub extends Resource {
     super.localName, {
     TfArg<bool>? anonymousConnectionsEnabled,
     required TfArg<String> name,
-    required TfArg<String> webPubsubId,
+    required RefTo<AzurermWebPubsub> webPubsubId,
     List<WebPubsubHubEventHandler>? eventHandler,
     List<WebPubsubHubEventListener>? eventListener,
     super.lifecycle,
@@ -141,7 +150,7 @@ final class AzurermWebPubsubHub extends Resource {
          argMap: {
            'anonymous_connections_enabled': ?anonymousConnectionsEnabled,
            'name': name,
-           'web_pubsub_id': webPubsubId,
+           'web_pubsub_id': webPubsubId.encodeAs('id'),
            if (eventHandler != null)
              'event_handler': TfArg.literal([
                for (final e in eventHandler) e.encode(),

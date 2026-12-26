@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+import '../monitor/azurerm_monitor_action_group.dart'
+    show AzurermMonitorActionGroup;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_monitor_scheduled_query_rules_alert_v2`.
@@ -333,7 +337,7 @@ final class MonitorScheduledQueryRulesAlertV2Action {
     this.emailSubject,
   });
 
-  final TfArg<List<String>>? actionGroups;
+  final TfArg<List<RefTo<AzurermMonitorActionGroup>>>? actionGroups;
 
   final TfArg<Map<String, String>>? customProperties;
 
@@ -341,7 +345,7 @@ final class MonitorScheduledQueryRulesAlertV2Action {
 
   @internal
   Map<String, Object?> encode() => {
-    'action_groups': ?actionGroups?.toTfJson(),
+    'action_groups': ?actionGroups?.encodeAs('id').toTfJson(),
     'custom_properties': ?customProperties?.toTfJson(),
     'email_subject': ?emailSubject?.toTfJson(),
   };
@@ -545,13 +549,13 @@ final class MonitorScheduledQueryRulesAlertV2Identity {
     required this.type,
   });
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }

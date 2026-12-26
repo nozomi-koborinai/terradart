@@ -3,8 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../app_service/azurerm_service_plan.dart' show AzurermServicePlan;
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../storage/azurerm_storage_share.dart' show AzurermStorageShare;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_windows_function_app`.
@@ -1642,13 +1646,13 @@ extension type const WindowsFunctionAppConnectionStringType._(TfArg<String> _)
 final class WindowsFunctionAppIdentity {
   const WindowsFunctionAppIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -2561,23 +2565,23 @@ final class WindowsFunctionAppStorageAccount {
 
   final Sensitive<String> accessKey;
 
-  final TfArg<String> accountName;
+  final RefTo<AzurermStorageAccount> accountName;
 
   final TfArg<String>? mountPath;
 
   final TfArg<String> name;
 
-  final TfArg<String> shareName;
+  final RefTo<AzurermStorageShare> shareName;
 
   final WindowsFunctionAppStorageAccountType type;
 
   @internal
   Map<String, Object?> encode() => {
     'access_key': accessKey.toTfJson(),
-    'account_name': accountName.toTfJson(),
+    'account_name': accountName.encodeAs('name').toTfJson(),
     'mount_path': ?mountPath?.toTfJson(),
     'name': name.toTfJson(),
-    'share_name': shareName.toTfJson(),
+    'share_name': shareName.encodeAs('name').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -2615,12 +2619,12 @@ final class AzurermWindowsFunctionApp extends Resource {
     TfArg<bool>? ftpPublishBasicAuthenticationEnabled,
     TfArg<String>? functionsExtensionVersion,
     TfArg<bool>? httpsOnly,
-    TfArg<String>? keyVaultReferenceIdentityId,
+    RefTo<AzurermUserAssignedIdentity>? keyVaultReferenceIdentityId,
     required TfArg<String> location,
     required TfArg<String> name,
     TfArg<bool>? publicNetworkAccessEnabled,
     required RefTo<AzurermResourceGroup> resourceGroupName,
-    required TfArg<String> servicePlanId,
+    required RefTo<AzurermServicePlan> servicePlanId,
     WindowsFunctionAppStorageAccess? storageAccess,
     required WindowsFunctionAppStorage storage,
     TfArg<Map<String, String>>? tags,
@@ -2658,12 +2662,13 @@ final class AzurermWindowsFunctionApp extends Resource {
                ?ftpPublishBasicAuthenticationEnabled,
            'functions_extension_version': ?functionsExtensionVersion,
            'https_only': ?httpsOnly,
-           'key_vault_reference_identity_id': ?keyVaultReferenceIdentityId,
+           'key_vault_reference_identity_id': ?keyVaultReferenceIdentityId
+               ?.encodeAs('id'),
            'location': location,
            'name': name,
            'public_network_access_enabled': ?publicNetworkAccessEnabled,
            'resource_group_name': resourceGroupName.encodeAs('name'),
-           'service_plan_id': servicePlanId,
+           'service_plan_id': servicePlanId.encodeAs('id'),
            ...?storageAccess?.argMap,
            ...storage.argMap,
            'tags': ?tags,

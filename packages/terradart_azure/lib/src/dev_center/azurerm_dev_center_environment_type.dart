@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dev_center/azurerm_dev_center.dart' show AzurermDevCenter;
+
 /// Sensitive field paths for `azurerm_dev_center_environment_type`.
 const Set<String> _azurermDevCenterEnvironmentTypeSensitive = <String>{};
 
@@ -9,7 +11,7 @@ const Set<String> _azurermDevCenterEnvironmentTypeSensitive = <String>{};
 final class AzurermDevCenterEnvironmentType extends Resource {
   AzurermDevCenterEnvironmentType(
     super.localName, {
-    required TfArg<String> devCenterId,
+    required RefTo<AzurermDevCenter> devCenterId,
     required TfArg<String> name,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
@@ -18,7 +20,11 @@ final class AzurermDevCenterEnvironmentType extends Resource {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'dev_center_id': devCenterId, 'name': name, 'tags': ?tags},
+         argMap: {
+           'dev_center_id': devCenterId.encodeAs('id'),
+           'name': name,
+           'tags': ?tags,
+         },
        );
 
   static const String tfType = 'azurerm_dev_center_environment_type';

@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../email/azurerm_email_communication_service_domain.dart'
+    show AzurermEmailCommunicationServiceDomain;
+
 /// Sensitive field paths for `azurerm_email_communication_service_domain_sender_username`.
 const Set<String>
 _azurermEmailCommunicationServiceDomainSenderUsernameSensitive = <String>{};
@@ -12,7 +15,7 @@ final class AzurermEmailCommunicationServiceDomainSenderUsername
   AzurermEmailCommunicationServiceDomainSenderUsername(
     super.localName, {
     TfArg<String>? displayName,
-    required TfArg<String> emailServiceDomainId,
+    required RefTo<AzurermEmailCommunicationServiceDomain> emailServiceDomainId,
     required TfArg<String> name,
     super.lifecycle,
     super.dependsOn,
@@ -22,7 +25,7 @@ final class AzurermEmailCommunicationServiceDomainSenderUsername
          terraformType: tfType,
          argMap: {
            'display_name': ?displayName,
-           'email_service_domain_id': emailServiceDomainId,
+           'email_service_domain_id': emailServiceDomainId.encodeAs('id'),
            'name': name,
          },
        );

@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_management/azurerm_api_management.dart'
+    show AzurermApiManagement;
+
 /// Sensitive field paths for `azurerm_api_management_policy_fragment`.
 const Set<String> _azurermApiManagementPolicyFragmentSensitive = <String>{};
 
@@ -28,7 +31,7 @@ extension type const ApiManagementPolicyFragmentFormat._(TfArg<String> _)
 final class AzurermApiManagementPolicyFragment extends Resource {
   AzurermApiManagementPolicyFragment(
     super.localName, {
-    required TfArg<String> apiManagementId,
+    required RefTo<AzurermApiManagement> apiManagementId,
     TfArg<String>? description,
     ApiManagementPolicyFragmentFormat? format,
     required TfArg<String> name,
@@ -40,7 +43,7 @@ final class AzurermApiManagementPolicyFragment extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_management_id': apiManagementId,
+           'api_management_id': apiManagementId.encodeAs('id'),
            'description': ?description,
            'format': ?format,
            'name': name,

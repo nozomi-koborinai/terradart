@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_factory/azurerm_data_factory.dart' show AzurermDataFactory;
+import '../storage/azurerm_storage_container.dart' show AzurermStorageContainer;
+
 /// Sensitive field paths for `azurerm_data_factory_dataset_delimited_text`.
 const Set<String> _azurermDataFactoryDatasetDelimitedTextSensitive = <String>{};
 
@@ -250,7 +253,7 @@ final class DataFactoryDatasetDelimitedTextAzureBlobStorageLocation {
     this.path,
   });
 
-  final TfArg<String> container;
+  final RefTo<AzurermStorageContainer> container;
 
   final TfArg<bool>? dynamicContainerEnabled;
 
@@ -264,7 +267,7 @@ final class DataFactoryDatasetDelimitedTextAzureBlobStorageLocation {
 
   @internal
   Map<String, Object?> encode() => {
-    'container': container.toTfJson(),
+    'container': container.encodeAs('name').toTfJson(),
     'dynamic_container_enabled': ?dynamicContainerEnabled?.toTfJson(),
     'dynamic_filename_enabled': ?dynamicFilenameEnabled?.toTfJson(),
     'dynamic_path_enabled': ?dynamicPathEnabled?.toTfJson(),
@@ -415,7 +418,7 @@ final class AzurermDataFactoryDatasetDelimitedText extends Resource {
     TfArg<String>? columnDelimiter,
     DataFactoryDatasetDelimitedTextCompressionCodec? compressionCodec,
     DataFactoryDatasetDelimitedTextCompressionLevel? compressionLevel,
-    required TfArg<String> dataFactoryId,
+    required RefTo<AzurermDataFactory> dataFactoryId,
     TfArg<String>? description,
     TfArg<String>? encoding,
     TfArg<String>? escapeCharacter,
@@ -441,7 +444,7 @@ final class AzurermDataFactoryDatasetDelimitedText extends Resource {
            'column_delimiter': ?columnDelimiter,
            'compression_codec': ?compressionCodec,
            'compression_level': ?compressionLevel,
-           'data_factory_id': dataFactoryId,
+           'data_factory_id': dataFactoryId.encodeAs('id'),
            'description': ?description,
            'encoding': ?encoding,
            'escape_character': ?escapeCharacter,

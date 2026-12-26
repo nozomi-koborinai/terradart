@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../spring_cloud/azurerm_spring_cloud_service.dart'
+    show AzurermSpringCloudService;
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
 
 /// Sensitive field paths for `azurerm_spring_cloud_storage`.
@@ -14,7 +16,7 @@ final class AzurermSpringCloudStorage extends Resource {
   AzurermSpringCloudStorage(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> springCloudServiceId,
+    required RefTo<AzurermSpringCloudService> springCloudServiceId,
     required TfArg<String> storageAccountKey,
     required RefTo<AzurermStorageAccount> storageAccountName,
     super.lifecycle,
@@ -25,7 +27,7 @@ final class AzurermSpringCloudStorage extends Resource {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'spring_cloud_service_id': springCloudServiceId,
+           'spring_cloud_service_id': springCloudServiceId.encodeAs('id'),
            'storage_account_key': storageAccountKey,
            'storage_account_name': storageAccountName.encodeAs('name'),
          },

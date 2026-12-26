@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../recovery/azurerm_recovery_services_vault.dart'
+    show AzurermRecoveryServicesVault;
+import '../site_recovery/azurerm_site_recovery_vmware_replication_policy.dart'
+    show AzurermSiteRecoveryVmwareReplicationPolicy;
+
 /// Sensitive field paths for `azurerm_site_recovery_vmware_replication_policy_association`.
 const Set<String>
 _azurermSiteRecoveryVmwareReplicationPolicyAssociationSensitive = <String>{};
@@ -12,8 +17,8 @@ final class AzurermSiteRecoveryVmwareReplicationPolicyAssociation
   AzurermSiteRecoveryVmwareReplicationPolicyAssociation(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> policyId,
-    required TfArg<String> recoveryVaultId,
+    required RefTo<AzurermSiteRecoveryVmwareReplicationPolicy> policyId,
+    required RefTo<AzurermRecoveryServicesVault> recoveryVaultId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -22,8 +27,8 @@ final class AzurermSiteRecoveryVmwareReplicationPolicyAssociation
          terraformType: tfType,
          argMap: {
            'name': name,
-           'policy_id': policyId,
-           'recovery_vault_id': recoveryVaultId,
+           'policy_id': policyId.encodeAs('id'),
+           'recovery_vault_id': recoveryVaultId.encodeAs('id'),
          },
        );
 

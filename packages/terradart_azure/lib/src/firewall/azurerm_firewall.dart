@@ -3,8 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../firewall/azurerm_firewall_policy.dart' show AzurermFirewallPolicy;
+import '../network/azurerm_public_ip.dart' show AzurermPublicIp;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
+import '../virtual_wan/azurerm_virtual_hub.dart' show AzurermVirtualHub;
 
 /// Sensitive field paths for `azurerm_firewall`.
 const Set<String> _azurermFirewallSensitive = <String>{};
@@ -65,14 +68,14 @@ final class FirewallIpConfiguration {
 
   final TfArg<String> name;
 
-  final TfArg<String>? publicIpAddressId;
+  final RefTo<AzurermPublicIp>? publicIpAddressId;
 
   final RefTo<AzurermSubnet>? subnetId;
 
   @internal
   Map<String, Object?> encode() => {
     'name': name.toTfJson(),
-    'public_ip_address_id': ?publicIpAddressId?.toTfJson(),
+    'public_ip_address_id': ?publicIpAddressId?.encodeAs('id').toTfJson(),
     'subnet_id': ?subnetId?.encodeAs('id').toTfJson(),
   };
 }
@@ -89,14 +92,14 @@ final class FirewallManagementIpConfiguration {
 
   final TfArg<String> name;
 
-  final TfArg<String> publicIpAddressId;
+  final RefTo<AzurermPublicIp> publicIpAddressId;
 
   final RefTo<AzurermSubnet> subnetId;
 
   @internal
   Map<String, Object?> encode() => {
     'name': name.toTfJson(),
-    'public_ip_address_id': publicIpAddressId.toTfJson(),
+    'public_ip_address_id': publicIpAddressId.encodeAs('id').toTfJson(),
     'subnet_id': subnetId.encodeAs('id').toTfJson(),
   };
 }
@@ -109,12 +112,12 @@ final class FirewallVirtualHub {
 
   final TfArg<num>? publicIpCount;
 
-  final TfArg<String> virtualHubId;
+  final RefTo<AzurermVirtualHub> virtualHubId;
 
   @internal
   Map<String, Object?> encode() => {
     'public_ip_count': ?publicIpCount?.toTfJson(),
-    'virtual_hub_id': virtualHubId.toTfJson(),
+    'virtual_hub_id': virtualHubId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -126,7 +129,7 @@ final class AzurermFirewall extends Resource {
     super.localName, {
     TfArg<bool>? dnsProxyEnabled,
     TfArg<List<String>>? dnsServers,
-    TfArg<String>? firewallPolicyId,
+    RefTo<AzurermFirewallPolicy>? firewallPolicyId,
     required TfArg<String> location,
     required TfArg<String> name,
     TfArg<List<String>>? privateIpRanges,
@@ -148,7 +151,7 @@ final class AzurermFirewall extends Resource {
          argMap: {
            'dns_proxy_enabled': ?dnsProxyEnabled,
            'dns_servers': ?dnsServers,
-           'firewall_policy_id': ?firewallPolicyId,
+           'firewall_policy_id': ?firewallPolicyId?.encodeAs('id'),
            'location': location,
            'name': name,
            'private_ip_ranges': ?privateIpRanges,

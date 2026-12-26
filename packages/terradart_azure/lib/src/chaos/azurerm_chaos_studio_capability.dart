@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../chaos/azurerm_chaos_studio_target.dart'
+    show AzurermChaosStudioTarget;
+
 /// Sensitive field paths for `azurerm_chaos_studio_capability`.
 const Set<String> _azurermChaosStudioCapabilitySensitive = <String>{};
 
@@ -10,7 +13,7 @@ final class AzurermChaosStudioCapability extends Resource {
   AzurermChaosStudioCapability(
     super.localName, {
     required TfArg<String> capabilityType,
-    required TfArg<String> chaosStudioTargetId,
+    required RefTo<AzurermChaosStudioTarget> chaosStudioTargetId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -19,7 +22,7 @@ final class AzurermChaosStudioCapability extends Resource {
          terraformType: tfType,
          argMap: {
            'capability_type': capabilityType,
-           'chaos_studio_target_id': chaosStudioTargetId,
+           'chaos_studio_target_id': chaosStudioTargetId.encodeAs('id'),
          },
        );
 

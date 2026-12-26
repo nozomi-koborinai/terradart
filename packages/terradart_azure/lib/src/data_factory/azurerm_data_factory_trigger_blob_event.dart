@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_factory/azurerm_data_factory.dart' show AzurermDataFactory;
+import '../data_factory/azurerm_data_factory_pipeline.dart'
+    show AzurermDataFactoryPipeline;
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
 
 /// Sensitive field paths for `azurerm_data_factory_trigger_blob_event`.
@@ -41,13 +44,13 @@ final class DataFactoryTriggerBlobEventPipeline {
     this.parameters,
   });
 
-  final TfArg<String> name;
+  final RefTo<AzurermDataFactoryPipeline> name;
 
   final TfArg<Map<String, String>>? parameters;
 
   @internal
   Map<String, Object?> encode() => {
-    'name': name.toTfJson(),
+    'name': name.encodeAs('name').toTfJson(),
     'parameters': ?parameters?.toTfJson(),
   };
 }
@@ -63,7 +66,7 @@ final class AzurermDataFactoryTriggerBlobEvent extends Resource {
     TfArg<List<String>>? annotations,
     TfArg<String>? blobPathBeginsWith,
     TfArg<String>? blobPathEndsWith,
-    required TfArg<String> dataFactoryId,
+    required RefTo<AzurermDataFactory> dataFactoryId,
     TfArg<String>? description,
     required EnumList<DataFactoryTriggerBlobEventEvents> events,
     TfArg<bool>? ignoreEmptyBlobs,
@@ -82,7 +85,7 @@ final class AzurermDataFactoryTriggerBlobEvent extends Resource {
            'annotations': ?annotations,
            'blob_path_begins_with': ?blobPathBeginsWith,
            'blob_path_ends_with': ?blobPathEndsWith,
-           'data_factory_id': dataFactoryId,
+           'data_factory_id': dataFactoryId.encodeAs('id'),
            'description': ?description,
            'events': events,
            'ignore_empty_blobs': ?ignoreEmptyBlobs,

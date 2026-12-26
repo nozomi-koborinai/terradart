@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_factory/azurerm_data_factory.dart' show AzurermDataFactory;
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+
 /// Sensitive field paths for `azurerm_data_factory_credential_user_managed_identity`.
 const Set<String> _azurermDataFactoryCredentialUserManagedIdentitySensitive =
     <String>{};
@@ -11,9 +15,9 @@ final class AzurermDataFactoryCredentialUserManagedIdentity extends Resource {
   AzurermDataFactoryCredentialUserManagedIdentity(
     super.localName, {
     TfArg<List<String>>? annotations,
-    required TfArg<String> dataFactoryId,
+    required RefTo<AzurermDataFactory> dataFactoryId,
     TfArg<String>? description,
-    required TfArg<String> identityId,
+    required RefTo<AzurermUserAssignedIdentity> identityId,
     required TfArg<String> name,
     super.lifecycle,
     super.dependsOn,
@@ -23,9 +27,9 @@ final class AzurermDataFactoryCredentialUserManagedIdentity extends Resource {
          terraformType: tfType,
          argMap: {
            'annotations': ?annotations,
-           'data_factory_id': dataFactoryId,
+           'data_factory_id': dataFactoryId.encodeAs('id'),
            'description': ?description,
-           'identity_id': identityId,
+           'identity_id': identityId.encodeAs('id'),
            'name': name,
          },
        );

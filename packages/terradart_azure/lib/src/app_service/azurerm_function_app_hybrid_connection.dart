@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../relay/azurerm_relay_hybrid_connection.dart'
+    show AzurermRelayHybridConnection;
+
 /// Sensitive field paths for `azurerm_function_app_hybrid_connection`.
 const Set<String> _azurermFunctionAppHybridConnectionSensitive = <String>{
   'send_key_value',
@@ -14,7 +17,7 @@ final class AzurermFunctionAppHybridConnection extends Resource {
     required TfArg<String> functionAppId,
     required TfArg<String> hostname,
     required TfArg<num> port,
-    required TfArg<String> relayId,
+    required RefTo<AzurermRelayHybridConnection> relayId,
     TfArg<String>? sendKeyName,
     super.lifecycle,
     super.dependsOn,
@@ -26,7 +29,7 @@ final class AzurermFunctionAppHybridConnection extends Resource {
            'function_app_id': functionAppId,
            'hostname': hostname,
            'port': port,
-           'relay_id': relayId,
+           'relay_id': relayId.encodeAs('id'),
            'send_key_name': ?sendKeyName,
          },
        );

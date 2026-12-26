@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../new_relic/azurerm_new_relic_monitor.dart'
+    show AzurermNewRelicMonitor;
+
 /// Sensitive field paths for `azurerm_new_relic_tag_rule`.
 const Set<String> _azurermNewRelicTagRuleSensitive = <String>{};
 
@@ -75,7 +78,7 @@ final class AzurermNewRelicTagRule extends Resource {
     TfArg<bool>? activityLogEnabled,
     TfArg<bool>? azureActiveDirectoryLogEnabled,
     TfArg<bool>? metricEnabled,
-    required TfArg<String> monitorId,
+    required RefTo<AzurermNewRelicMonitor> monitorId,
     TfArg<bool>? subscriptionLogEnabled,
     List<NewRelicTagRuleLogTagFilter>? logTagFilter,
     List<NewRelicTagRuleMetricTagFilter>? metricTagFilter,
@@ -90,7 +93,7 @@ final class AzurermNewRelicTagRule extends Resource {
            'azure_active_directory_log_enabled':
                ?azureActiveDirectoryLogEnabled,
            'metric_enabled': ?metricEnabled,
-           'monitor_id': monitorId,
+           'monitor_id': monitorId.encodeAs('id'),
            'subscription_log_enabled': ?subscriptionLogEnabled,
            if (logTagFilter != null)
              'log_tag_filter': TfArg.literal([

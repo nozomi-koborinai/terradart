@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../oracle/azurerm_oracle_exadata_infrastructure.dart'
+    show AzurermOracleExadataInfrastructure;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_oracle_db_servers`.
@@ -11,7 +13,8 @@ const Set<String> _azurermOracleDbServersSensitive = <String>{};
 final class DataAzurermOracleDbServers extends Data {
   DataAzurermOracleDbServers(
     super.localName, {
-    required TfArg<String> cloudExadataInfrastructureName,
+    required RefTo<AzurermOracleExadataInfrastructure>
+    cloudExadataInfrastructureName,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     super.dependsOn,
     super.provider,
@@ -19,7 +22,8 @@ final class DataAzurermOracleDbServers extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cloud_exadata_infrastructure_name': cloudExadataInfrastructureName,
+           'cloud_exadata_infrastructure_name': cloudExadataInfrastructureName
+               .encodeAs('name'),
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },
        );

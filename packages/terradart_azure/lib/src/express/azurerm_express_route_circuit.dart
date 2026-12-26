@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../express/azurerm_express_route_port.dart'
+    show AzurermExpressRoutePort;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_express_route_circuit`.
@@ -81,7 +83,7 @@ final class AzurermExpressRouteCircuit extends Resource {
     Sensitive<String>? authorizationKey,
     TfArg<num>? bandwidthInGbps,
     TfArg<num>? bandwidthInMbps,
-    TfArg<String>? expressRoutePortId,
+    RefTo<AzurermExpressRoutePort>? expressRoutePortId,
     required TfArg<String> location,
     required TfArg<String> name,
     TfArg<String>? peeringLocation,
@@ -101,7 +103,7 @@ final class AzurermExpressRouteCircuit extends Resource {
            'authorization_key': ?authorizationKey,
            'bandwidth_in_gbps': ?bandwidthInGbps,
            'bandwidth_in_mbps': ?bandwidthInMbps,
-           'express_route_port_id': ?expressRoutePortId,
+           'express_route_port_id': ?expressRoutePortId?.encodeAs('id'),
            'location': location,
            'name': name,
            'peering_location': ?peeringLocation,

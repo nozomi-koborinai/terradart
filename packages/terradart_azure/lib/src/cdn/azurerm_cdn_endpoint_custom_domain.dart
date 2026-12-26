@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cdn/azurerm_cdn_endpoint.dart' show AzurermCdnEndpoint;
+
 /// Sensitive field paths for `azurerm_cdn_endpoint_custom_domain`.
 const Set<String> _azurermCdnEndpointCustomDomainSensitive = <String>{};
 
@@ -151,7 +153,7 @@ final class CdnEndpointCustomDomainUserManagedHttps {
 final class AzurermCdnEndpointCustomDomain extends Resource {
   AzurermCdnEndpointCustomDomain(
     super.localName, {
-    required TfArg<String> cdnEndpointId,
+    required RefTo<AzurermCdnEndpoint> cdnEndpointId,
     required TfArg<String> hostName,
     required TfArg<String> name,
     CdnEndpointCustomDomainManagedHttps? managedHttps,
@@ -162,7 +164,7 @@ final class AzurermCdnEndpointCustomDomain extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cdn_endpoint_id': cdnEndpointId,
+           'cdn_endpoint_id': cdnEndpointId.encodeAs('id'),
            'host_name': hostName,
            'name': name,
            ...?managedHttps?.argMap,

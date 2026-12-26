@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../spring_cloud/azurerm_spring_cloud_app.dart'
+    show AzurermSpringCloudApp;
+import '../spring_cloud/azurerm_spring_cloud_certificate.dart'
+    show AzurermSpringCloudCertificate;
+
 /// Sensitive field paths for `azurerm_spring_cloud_custom_domain`.
 const Set<String> _azurermSpringCloudCustomDomainSensitive = <String>{};
 
@@ -11,9 +16,9 @@ const Set<String> _azurermSpringCloudCustomDomainSensitive = <String>{};
 final class AzurermSpringCloudCustomDomain extends Resource {
   AzurermSpringCloudCustomDomain(
     super.localName, {
-    TfArg<String>? certificateName,
+    RefTo<AzurermSpringCloudCertificate>? certificateName,
     required TfArg<String> name,
-    required TfArg<String> springCloudAppId,
+    required RefTo<AzurermSpringCloudApp> springCloudAppId,
     TfArg<String>? thumbprint,
     super.lifecycle,
     super.dependsOn,
@@ -22,9 +27,9 @@ final class AzurermSpringCloudCustomDomain extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'certificate_name': ?certificateName,
+           'certificate_name': ?certificateName?.encodeAs('name'),
            'name': name,
-           'spring_cloud_app_id': springCloudAppId,
+           'spring_cloud_app_id': springCloudAppId.encodeAs('id'),
            'thumbprint': ?thumbprint,
          },
        );

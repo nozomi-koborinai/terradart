@@ -2,6 +2,12 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../eventhub/azurerm_eventhub_namespace.dart'
+    show AzurermEventhubNamespace;
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+import '../key_vault/azurerm_key_vault_key.dart' show AzurermKeyVaultKey;
+
 /// Sensitive field paths for `azurerm_eventhub_namespace_customer_managed_key`.
 const Set<String> _azurermEventhubNamespaceCustomerManagedKeySensitive =
     <String>{};
@@ -12,10 +18,10 @@ const Set<String> _azurermEventhubNamespaceCustomerManagedKeySensitive =
 final class AzurermEventhubNamespaceCustomerManagedKey extends Resource {
   AzurermEventhubNamespaceCustomerManagedKey(
     super.localName, {
-    required TfArg<String> eventhubNamespaceId,
+    required RefTo<AzurermEventhubNamespace> eventhubNamespaceId,
     TfArg<bool>? infrastructureEncryptionEnabled,
-    required TfArg<List<String>> keyVaultKeyIds,
-    TfArg<String>? userAssignedIdentityId,
+    required TfArg<List<RefTo<AzurermKeyVaultKey>>> keyVaultKeyIds,
+    RefTo<AzurermUserAssignedIdentity>? userAssignedIdentityId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -23,11 +29,11 @@ final class AzurermEventhubNamespaceCustomerManagedKey extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'eventhub_namespace_id': eventhubNamespaceId,
+           'eventhub_namespace_id': eventhubNamespaceId.encodeAs('id'),
            'infrastructure_encryption_enabled':
                ?infrastructureEncryptionEnabled,
-           'key_vault_key_ids': keyVaultKeyIds,
-           'user_assigned_identity_id': ?userAssignedIdentityId,
+           'key_vault_key_ids': keyVaultKeyIds.encodeAs('id'),
+           'user_assigned_identity_id': ?userAssignedIdentityId?.encodeAs('id'),
          },
        );
 

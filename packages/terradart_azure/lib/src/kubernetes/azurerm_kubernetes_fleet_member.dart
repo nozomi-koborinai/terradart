@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../kubernetes/azurerm_kubernetes_cluster.dart'
+    show AzurermKubernetesCluster;
+import '../kubernetes/azurerm_kubernetes_fleet_manager.dart'
+    show AzurermKubernetesFleetManager;
+
 /// Sensitive field paths for `azurerm_kubernetes_fleet_member`.
 const Set<String> _azurermKubernetesFleetMemberSensitive = <String>{};
 
@@ -10,8 +15,8 @@ final class AzurermKubernetesFleetMember extends Resource {
   AzurermKubernetesFleetMember(
     super.localName, {
     TfArg<String>? group,
-    required TfArg<String> kubernetesClusterId,
-    required TfArg<String> kubernetesFleetId,
+    required RefTo<AzurermKubernetesCluster> kubernetesClusterId,
+    required RefTo<AzurermKubernetesFleetManager> kubernetesFleetId,
     required TfArg<String> name,
     super.lifecycle,
     super.dependsOn,
@@ -21,8 +26,8 @@ final class AzurermKubernetesFleetMember extends Resource {
          terraformType: tfType,
          argMap: {
            'group': ?group,
-           'kubernetes_cluster_id': kubernetesClusterId,
-           'kubernetes_fleet_id': kubernetesFleetId,
+           'kubernetes_cluster_id': kubernetesClusterId.encodeAs('id'),
+           'kubernetes_fleet_id': kubernetesFleetId.encodeAs('id'),
            'name': name,
          },
        );

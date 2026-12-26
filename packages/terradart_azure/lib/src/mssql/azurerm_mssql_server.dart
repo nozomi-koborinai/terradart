@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+import '../key_vault/azurerm_key_vault_key.dart' show AzurermKeyVaultKey;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_mssql_server`.
@@ -180,13 +183,13 @@ final class MssqlServerAzureadAdministrator {
 final class MssqlServerIdentity {
   const MssqlServerIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -206,11 +209,11 @@ final class AzurermMssqlServer extends Resource {
     MssqlServerMinimumTlsVersion? minimumTlsVersion,
     required TfArg<String> name,
     TfArg<bool>? outboundNetworkRestrictionEnabled,
-    TfArg<String>? primaryUserAssignedIdentityId,
+    RefTo<AzurermUserAssignedIdentity>? primaryUserAssignedIdentityId,
     TfArg<bool>? publicNetworkAccessEnabled,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     TfArg<Map<String, String>>? tags,
-    TfArg<String>? transparentDataEncryptionKeyVaultKeyId,
+    RefTo<AzurermKeyVaultKey>? transparentDataEncryptionKeyVaultKeyId,
     required MssqlServerVersion version,
     MssqlServerAzureadAdministrator? azureadAdministrator,
     MssqlServerIdentity? identity,
@@ -233,12 +236,13 @@ final class AzurermMssqlServer extends Resource {
            'name': name,
            'outbound_network_restriction_enabled':
                ?outboundNetworkRestrictionEnabled,
-           'primary_user_assigned_identity_id': ?primaryUserAssignedIdentityId,
+           'primary_user_assigned_identity_id': ?primaryUserAssignedIdentityId
+               ?.encodeAs('id'),
            'public_network_access_enabled': ?publicNetworkAccessEnabled,
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'tags': ?tags,
            'transparent_data_encryption_key_vault_key_id':
-               ?transparentDataEncryptionKeyVaultKeyId,
+               ?transparentDataEncryptionKeyVaultKeyId?.encodeAs('id'),
            'version': version,
            if (azureadAdministrator != null)
              'azuread_administrator': TfArg.literal(

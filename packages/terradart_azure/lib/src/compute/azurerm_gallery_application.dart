@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/azurerm_shared_image_gallery.dart'
+    show AzurermSharedImageGallery;
+
 /// Sensitive field paths for `azurerm_gallery_application`.
 const Set<String> _azurermGalleryApplicationSensitive = <String>{};
 
@@ -34,7 +37,7 @@ final class AzurermGalleryApplication extends Resource {
     TfArg<String>? description,
     TfArg<String>? endOfLifeDate,
     TfArg<String>? eula,
-    required TfArg<String> galleryId,
+    required RefTo<AzurermSharedImageGallery> galleryId,
     required TfArg<String> location,
     required TfArg<String> name,
     TfArg<String>? privacyStatementUri,
@@ -51,7 +54,7 @@ final class AzurermGalleryApplication extends Resource {
            'description': ?description,
            'end_of_life_date': ?endOfLifeDate,
            'eula': ?eula,
-           'gallery_id': galleryId,
+           'gallery_id': galleryId.encodeAs('id'),
            'location': location,
            'name': name,
            'privacy_statement_uri': ?privacyStatementUri,

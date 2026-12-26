@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../log_analytics/azurerm_log_analytics_workspace.dart'
+    show AzurermLogAnalyticsWorkspace;
+
 /// Sensitive field paths for `azurerm_sentinel_threat_intelligence_indicator`.
 const Set<String> _azurermSentinelThreatIntelligenceIndicatorSensitive =
     <String>{};
@@ -128,7 +131,7 @@ final class AzurermSentinelThreatIntelligenceIndicator extends Resource {
     TfArg<List<String>>? threatTypes,
     required TfArg<String> validateFromUtc,
     TfArg<String>? validateUntilUtc,
-    required TfArg<String> workspaceId,
+    required RefTo<AzurermLogAnalyticsWorkspace> workspaceId,
     List<SentinelThreatIntelligenceIndicatorExternalReference>?
     externalReference,
     List<SentinelThreatIntelligenceIndicatorGranularMarking>? granularMarking,
@@ -156,7 +159,7 @@ final class AzurermSentinelThreatIntelligenceIndicator extends Resource {
            'threat_types': ?threatTypes,
            'validate_from_utc': validateFromUtc,
            'validate_until_utc': ?validateUntilUtc,
-           'workspace_id': workspaceId,
+           'workspace_id': workspaceId.encodeAs('id'),
            if (externalReference != null)
              'external_reference': TfArg.literal([
                for (final e in externalReference) e.encode(),

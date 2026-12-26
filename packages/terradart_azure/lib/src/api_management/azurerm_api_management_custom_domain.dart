@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_management/azurerm_api_management.dart'
+    show AzurermApiManagement;
+
 /// Sensitive field paths for `azurerm_api_management_custom_domain`.
 const Set<String> _azurermApiManagementCustomDomainSensitive = <String>{
   'developer_portal.certificate',
@@ -207,7 +210,7 @@ final class ApiManagementCustomDomainScm {
 final class AzurermApiManagementCustomDomain extends Resource {
   AzurermApiManagementCustomDomain(
     super.localName, {
-    required TfArg<String> apiManagementId,
+    required RefTo<AzurermApiManagement> apiManagementId,
     List<ApiManagementCustomDomainDeveloperPortal>? developerPortal,
     List<ApiManagementCustomDomainGateway>? gateway,
     List<ApiManagementCustomDomainManagement>? management,
@@ -220,7 +223,7 @@ final class AzurermApiManagementCustomDomain extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_management_id': apiManagementId,
+           'api_management_id': apiManagementId.encodeAs('id'),
            if (developerPortal != null)
              'developer_portal': TfArg.literal([
                for (final e in developerPortal) e.encode(),

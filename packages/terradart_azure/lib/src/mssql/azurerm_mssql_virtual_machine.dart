@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../mssql/azurerm_mssql_virtual_machine_group.dart'
+    show AzurermMssqlVirtualMachineGroup;
+import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+
 /// Sensitive field paths for `azurerm_mssql_virtual_machine`.
 const Set<String> _azurermMssqlVirtualMachineSensitive = <String>{
   'auto_backup.encryption_password',
@@ -177,7 +181,7 @@ final class MssqlVirtualMachineAutoBackup {
 
   final TfArg<String> storageAccountAccessKey;
 
-  final TfArg<String> storageBlobEndpoint;
+  final RefTo<AzurermStorageAccount> storageBlobEndpoint;
 
   final TfArg<bool>? systemDatabasesBackupEnabled;
 
@@ -188,7 +192,9 @@ final class MssqlVirtualMachineAutoBackup {
     'encryption_password': ?encryptionPassword?.toTfJson(),
     'retention_period_in_days': retentionPeriodInDays.toTfJson(),
     'storage_account_access_key': storageAccountAccessKey.toTfJson(),
-    'storage_blob_endpoint': storageBlobEndpoint.toTfJson(),
+    'storage_blob_endpoint': storageBlobEndpoint
+        .encodeAs('primary_blob_endpoint')
+        .toTfJson(),
     'system_databases_backup_enabled': ?systemDatabasesBackupEnabled
         ?.toTfJson(),
     'manual_schedule': ?manualSchedule?.encode(),
@@ -619,7 +625,7 @@ final class AzurermMssqlVirtualMachine extends Resource {
     Sensitive<String>? sqlConnectivityUpdatePassword,
     Sensitive<String>? sqlConnectivityUpdateUsername,
     MssqlVirtualMachineSqlLicenseType? sqlLicenseType,
-    TfArg<String>? sqlVirtualMachineGroupId,
+    RefTo<AzurermMssqlVirtualMachineGroup>? sqlVirtualMachineGroupId,
     TfArg<Map<String, String>>? tags,
     required TfArg<String> virtualMachineId,
     MssqlVirtualMachineAssessment? assessment,
@@ -642,7 +648,9 @@ final class AzurermMssqlVirtualMachine extends Resource {
            'sql_connectivity_update_password': ?sqlConnectivityUpdatePassword,
            'sql_connectivity_update_username': ?sqlConnectivityUpdateUsername,
            'sql_license_type': ?sqlLicenseType,
-           'sql_virtual_machine_group_id': ?sqlVirtualMachineGroupId,
+           'sql_virtual_machine_group_id': ?sqlVirtualMachineGroupId?.encodeAs(
+             'id',
+           ),
            'tags': ?tags,
            'virtual_machine_id': virtualMachineId,
            if (assessment != null)

@@ -3,7 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../key_vault/azurerm_key_vault_key.dart' show AzurermKeyVaultKey;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
 
 /// Sensitive field paths for `azurerm_healthcare_service`.
 const Set<String> _azurermHealthcareServiceSensitive = <String>{};
@@ -132,8 +134,8 @@ final class AzurermHealthcareService extends Resource {
   AzurermHealthcareService(
     super.localName, {
     TfArg<List<String>>? accessPolicyObjectIds,
-    TfArg<String>? configurationExportStorageAccountName,
-    TfArg<String>? cosmosdbKeyVaultKeyVersionlessId,
+    RefTo<AzurermStorageAccount>? configurationExportStorageAccountName,
+    RefTo<AzurermKeyVaultKey>? cosmosdbKeyVaultKeyVersionlessId,
     TfArg<num>? cosmosdbThroughput,
     HealthcareServiceKind? kind,
     required TfArg<String> location,
@@ -153,9 +155,9 @@ final class AzurermHealthcareService extends Resource {
          argMap: {
            'access_policy_object_ids': ?accessPolicyObjectIds,
            'configuration_export_storage_account_name':
-               ?configurationExportStorageAccountName,
+               ?configurationExportStorageAccountName?.encodeAs('name'),
            'cosmosdb_key_vault_key_versionless_id':
-               ?cosmosdbKeyVaultKeyVersionlessId,
+               ?cosmosdbKeyVaultKeyVersionlessId?.encodeAs('versionless_id'),
            'cosmosdb_throughput': ?cosmosdbThroughput,
            'kind': ?kind,
            'location': location,

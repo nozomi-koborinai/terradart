@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../elastic/azurerm_elastic_san_volume_group.dart'
+    show AzurermElasticSanVolumeGroup;
+
 /// Sensitive field paths for `azurerm_elastic_san_volume`.
 const Set<String> _azurermElasticSanVolumeSensitive = <String>{};
 
@@ -60,7 +63,7 @@ final class AzurermElasticSanVolume extends Resource {
     super.localName, {
     required TfArg<String> name,
     required TfArg<num> sizeInGib,
-    required TfArg<String> volumeGroupId,
+    required RefTo<AzurermElasticSanVolumeGroup> volumeGroupId,
     ElasticSanVolumeCreateSource? createSource,
     super.lifecycle,
     super.dependsOn,
@@ -71,7 +74,7 @@ final class AzurermElasticSanVolume extends Resource {
          argMap: {
            'name': name,
            'size_in_gib': sizeInGib,
-           'volume_group_id': volumeGroupId,
+           'volume_group_id': volumeGroupId.encodeAs('id'),
            if (createSource != null)
              'create_source': TfArg.literal(createSource.encode()),
          },

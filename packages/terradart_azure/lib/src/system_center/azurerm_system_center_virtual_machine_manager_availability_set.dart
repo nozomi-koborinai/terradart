@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../system_center/azurerm_system_center_virtual_machine_manager_server.dart'
+    show AzurermSystemCenterVirtualMachineManagerServer;
 
 /// Sensitive field paths for `azurerm_system_center_virtual_machine_manager_availability_set`.
 const Set<String>
@@ -17,7 +19,8 @@ final class AzurermSystemCenterVirtualMachineManagerAvailabilitySet
     required TfArg<String> location,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
-    required TfArg<String> systemCenterVirtualMachineManagerServerId,
+    required RefTo<AzurermSystemCenterVirtualMachineManagerServer>
+    systemCenterVirtualMachineManagerServerId,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
     super.dependsOn,
@@ -31,7 +34,7 @@ final class AzurermSystemCenterVirtualMachineManagerAvailabilitySet
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'system_center_virtual_machine_manager_server_id':
-               systemCenterVirtualMachineManagerServerId,
+               systemCenterVirtualMachineManagerServerId.encodeAs('id'),
            'tags': ?tags,
          },
        );

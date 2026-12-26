@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dynatrace/azurerm_dynatrace_monitor.dart'
+    show AzurermDynatraceMonitor;
+
 /// Sensitive field paths for `azurerm_dynatrace_tag_rules`.
 const Set<String> _azurermDynatraceTagRulesSensitive = <String>{};
 
@@ -100,7 +103,7 @@ final class DynatraceTagRulesMetricRule {
 final class AzurermDynatraceTagRules extends Resource {
   AzurermDynatraceTagRules(
     super.localName, {
-    required TfArg<String> monitorId,
+    required RefTo<AzurermDynatraceMonitor> monitorId,
     required TfArg<String> name,
     DynatraceTagRulesLogRule? logRule,
     DynatraceTagRulesMetricRule? metricRule,
@@ -111,7 +114,7 @@ final class AzurermDynatraceTagRules extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'monitor_id': monitorId,
+           'monitor_id': monitorId.encodeAs('id'),
            'name': name,
            if (logRule != null) 'log_rule': TfArg.literal(logRule.encode()),
            if (metricRule != null)

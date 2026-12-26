@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../mssql/azurerm_mssql_server.dart' show AzurermMssqlServer;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_mssql_virtual_network_rule`.
@@ -16,7 +17,7 @@ final class AzurermMssqlVirtualNetworkRule extends Resource {
     super.localName, {
     TfArg<bool>? ignoreMissingVnetServiceEndpoint,
     required TfArg<String> name,
-    required TfArg<String> serverId,
+    required RefTo<AzurermMssqlServer> serverId,
     required RefTo<AzurermSubnet> subnetId,
     super.lifecycle,
     super.dependsOn,
@@ -28,7 +29,7 @@ final class AzurermMssqlVirtualNetworkRule extends Resource {
            'ignore_missing_vnet_service_endpoint':
                ?ignoreMissingVnetServiceEndpoint,
            'name': name,
-           'server_id': serverId,
+           'server_id': serverId.encodeAs('id'),
            'subnet_id': subnetId.encodeAs('id'),
          },
        );

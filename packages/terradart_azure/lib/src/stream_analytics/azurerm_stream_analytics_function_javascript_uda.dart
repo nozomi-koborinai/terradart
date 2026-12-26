@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../stream_analytics/azurerm_stream_analytics_job.dart'
+    show AzurermStreamAnalyticsJob;
+
 /// Sensitive field paths for `azurerm_stream_analytics_function_javascript_uda`.
 const Set<String> _azurermStreamAnalyticsFunctionJavascriptUdaSensitive =
     <String>{};
@@ -90,7 +93,7 @@ final class AzurermStreamAnalyticsFunctionJavascriptUda extends Resource {
     super.localName, {
     required TfArg<String> name,
     required TfArg<String> script,
-    required TfArg<String> streamAnalyticsJobId,
+    required RefTo<AzurermStreamAnalyticsJob> streamAnalyticsJobId,
     required List<StreamAnalyticsFunctionJavascriptUdaInput> input,
     required StreamAnalyticsFunctionJavascriptUdaOutput output,
     super.lifecycle,
@@ -102,7 +105,7 @@ final class AzurermStreamAnalyticsFunctionJavascriptUda extends Resource {
          argMap: {
            'name': name,
            'script': script,
-           'stream_analytics_job_id': streamAnalyticsJobId,
+           'stream_analytics_job_id': streamAnalyticsJobId.encodeAs('id'),
            'input': TfArg.literal([for (final e in input) e.encode()]),
            'output': TfArg.literal(output.encode()),
          },

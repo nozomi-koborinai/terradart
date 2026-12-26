@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dev_center/azurerm_dev_center_project.dart'
+    show AzurermDevCenterProject;
 import '../dev_center/azurerm_dev_center_project_pool.dart';
 
 /// Sensitive field paths for `azurerm_dev_center_project_pool`.
@@ -11,14 +13,17 @@ const Set<String> _azurermDevCenterProjectPoolSensitive = <String>{};
 final class DataAzurermDevCenterProjectPool extends Data {
   DataAzurermDevCenterProjectPool(
     super.localName, {
-    required TfArg<String> devCenterProjectId,
+    required RefTo<AzurermDevCenterProject> devCenterProjectId,
     required TfArg<String> name,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'dev_center_project_id': devCenterProjectId, 'name': name},
+         argMap: {
+           'dev_center_project_id': devCenterProjectId.encodeAs('id'),
+           'name': name,
+         },
        );
 
   static const String tfType = 'azurerm_dev_center_project_pool';

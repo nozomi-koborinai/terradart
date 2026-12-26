@@ -4,6 +4,9 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../key_vault/azurerm_key_vault.dart' show AzurermKeyVault;
+import '../key_vault/azurerm_key_vault_key.dart' show AzurermKeyVaultKey;
+import '../logic/azurerm_logic_app_integration_account.dart'
+    show AzurermLogicAppIntegrationAccount;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_logic_app_integration_account_certificate`.
@@ -20,7 +23,7 @@ final class LogicAppIntegrationAccountCertificateKeyVaultKey {
     this.keyVersion,
   });
 
-  final TfArg<String> keyName;
+  final RefTo<AzurermKeyVaultKey> keyName;
 
   final RefTo<AzurermKeyVault> keyVaultId;
 
@@ -28,7 +31,7 @@ final class LogicAppIntegrationAccountCertificateKeyVaultKey {
 
   @internal
   Map<String, Object?> encode() => {
-    'key_name': keyName.toTfJson(),
+    'key_name': keyName.encodeAs('name').toTfJson(),
     'key_vault_id': keyVaultId.encodeAs('id').toTfJson(),
     'key_version': ?keyVersion?.toTfJson(),
   };
@@ -40,7 +43,7 @@ final class LogicAppIntegrationAccountCertificateKeyVaultKey {
 final class AzurermLogicAppIntegrationAccountCertificate extends Resource {
   AzurermLogicAppIntegrationAccountCertificate(
     super.localName, {
-    required TfArg<String> integrationAccountName,
+    required RefTo<AzurermLogicAppIntegrationAccount> integrationAccountName,
     TfArg<String>? metadata,
     required TfArg<String> name,
     TfArg<String>? publicCertificate,
@@ -53,7 +56,7 @@ final class AzurermLogicAppIntegrationAccountCertificate extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'integration_account_name': integrationAccountName,
+           'integration_account_name': integrationAccountName.encodeAs('name'),
            'metadata': ?metadata,
            'name': name,
            'public_certificate': ?publicCertificate,

@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../data_share/azurerm_data_share.dart';
+import '../data_share/azurerm_data_share_account.dart'
+    show AzurermDataShareAccount;
 
 /// Sensitive field paths for `azurerm_data_share`.
 const Set<String> _azurermDataShareSensitive = <String>{};
@@ -13,14 +15,14 @@ const Set<String> _azurermDataShareSensitive = <String>{};
 final class DataAzurermDataShare extends Data {
   DataAzurermDataShare(
     super.localName, {
-    required TfArg<String> accountId,
+    required RefTo<AzurermDataShareAccount> accountId,
     required TfArg<String> name,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'account_id': accountId, 'name': name},
+         argMap: {'account_id': accountId.encodeAs('id'), 'name': name},
        );
 
   static const String tfType = 'azurerm_data_share';

@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cosmosdb/azurerm_cosmosdb_account.dart' show AzurermCosmosdbAccount;
+import '../cosmosdb/azurerm_cosmosdb_sql_database.dart'
+    show AzurermCosmosdbSqlDatabase;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_cosmosdb_sql_container`.
@@ -245,9 +248,9 @@ final class CosmosdbSqlContainerUniqueKey {
 final class AzurermCosmosdbSqlContainer extends Resource {
   AzurermCosmosdbSqlContainer(
     super.localName, {
-    required TfArg<String> accountName,
+    required RefTo<AzurermCosmosdbAccount> accountName,
     TfArg<num>? analyticalStorageTtl,
-    required TfArg<String> databaseName,
+    required RefTo<AzurermCosmosdbSqlDatabase> databaseName,
     TfArg<num>? defaultTtl,
     required TfArg<String> name,
     CosmosdbSqlContainerPartitionKeyKind? partitionKeyKind,
@@ -266,9 +269,9 @@ final class AzurermCosmosdbSqlContainer extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'account_name': accountName,
+           'account_name': accountName.encodeAs('name'),
            'analytical_storage_ttl': ?analyticalStorageTtl,
-           'database_name': databaseName,
+           'database_name': databaseName.encodeAs('name'),
            'default_ttl': ?defaultTtl,
            'name': name,
            'partition_key_kind': ?partitionKeyKind,

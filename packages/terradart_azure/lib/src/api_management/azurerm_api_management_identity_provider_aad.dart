@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_management/azurerm_api_management.dart'
+    show AzurermApiManagement;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_api_management_identity_provider_aad`.
@@ -16,7 +18,7 @@ final class AzurermApiManagementIdentityProviderAad extends Resource {
   AzurermApiManagementIdentityProviderAad(
     super.localName, {
     required TfArg<List<String>> allowedTenants,
-    required TfArg<String> apiManagementName,
+    required RefTo<AzurermApiManagement> apiManagementName,
     required TfArg<String> clientId,
     TfArg<String>? clientLibrary,
     required Sensitive<String> clientSecret,
@@ -30,7 +32,7 @@ final class AzurermApiManagementIdentityProviderAad extends Resource {
          terraformType: tfType,
          argMap: {
            'allowed_tenants': allowedTenants,
-           'api_management_name': apiManagementName,
+           'api_management_name': apiManagementName.encodeAs('name'),
            'client_id': clientId,
            'client_library': ?clientLibrary,
            'client_secret': clientSecret,

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../database/azurerm_database_migration_service.dart'
+    show AzurermDatabaseMigrationService;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_database_migration_project`.
@@ -90,7 +92,7 @@ final class AzurermDatabaseMigrationProject extends Resource {
     required TfArg<String> location,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
-    required TfArg<String> serviceName,
+    required RefTo<AzurermDatabaseMigrationService> serviceName,
     required DatabaseMigrationProjectSourcePlatform sourcePlatform,
     TfArg<Map<String, String>>? tags,
     required DatabaseMigrationProjectTargetPlatform targetPlatform,
@@ -104,7 +106,7 @@ final class AzurermDatabaseMigrationProject extends Resource {
            'location': location,
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
-           'service_name': serviceName,
+           'service_name': serviceName.encodeAs('name'),
            'source_platform': sourcePlatform,
            'tags': ?tags,
            'target_platform': targetPlatform,

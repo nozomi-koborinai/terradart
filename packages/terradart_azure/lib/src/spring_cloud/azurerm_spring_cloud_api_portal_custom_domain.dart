@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../spring_cloud/azurerm_spring_cloud_api_portal.dart'
+    show AzurermSpringCloudApiPortal;
+
 /// Sensitive field paths for `azurerm_spring_cloud_api_portal_custom_domain`.
 const Set<String> _azurermSpringCloudApiPortalCustomDomainSensitive =
     <String>{};
@@ -13,7 +16,7 @@ final class AzurermSpringCloudApiPortalCustomDomain extends Resource {
   AzurermSpringCloudApiPortalCustomDomain(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> springCloudApiPortalId,
+    required RefTo<AzurermSpringCloudApiPortal> springCloudApiPortalId,
     TfArg<String>? thumbprint,
     super.lifecycle,
     super.dependsOn,
@@ -23,7 +26,7 @@ final class AzurermSpringCloudApiPortalCustomDomain extends Resource {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'spring_cloud_api_portal_id': springCloudApiPortalId,
+           'spring_cloud_api_portal_id': springCloudApiPortalId.encodeAs('id'),
            'thumbprint': ?thumbprint,
          },
        );

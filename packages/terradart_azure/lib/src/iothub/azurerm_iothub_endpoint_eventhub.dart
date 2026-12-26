@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+import '../iothub/azurerm_iothub.dart' show AzurermIothub;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_iothub_endpoint_eventhub`.
@@ -93,8 +96,8 @@ final class AzurermIothubEndpointEventhub extends Resource {
     TfArg<String>? authenticationType,
     required IothubEndpointEventhubConnection connection,
     TfArg<String>? entityPath,
-    TfArg<String>? identityId,
-    required TfArg<String> iothubId,
+    RefTo<AzurermUserAssignedIdentity>? identityId,
+    required RefTo<AzurermIothub> iothubId,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     TfArg<String>? subscriptionId,
@@ -108,8 +111,8 @@ final class AzurermIothubEndpointEventhub extends Resource {
            'authentication_type': ?authenticationType,
            ...connection.argMap,
            'entity_path': ?entityPath,
-           'identity_id': ?identityId,
-           'iothub_id': iothubId,
+           'identity_id': ?identityId?.encodeAs('id'),
+           'iothub_id': iothubId.encodeAs('id'),
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'subscription_id': ?subscriptionId,

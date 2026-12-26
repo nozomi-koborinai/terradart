@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../automation/azurerm_automation_account.dart'
+    show AzurermAutomationAccount;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_automation_schedule`.
@@ -218,7 +220,7 @@ extension type const AutomationScheduleDay._(TfArg<String> _)
 final class AzurermAutomationSchedule extends Resource {
   AzurermAutomationSchedule(
     super.localName, {
-    required TfArg<String> automationAccountName,
+    required RefTo<AzurermAutomationAccount> automationAccountName,
     TfArg<String>? description,
     TfArg<String>? expiryTime,
     required AutomationScheduleFrequency frequency,
@@ -235,7 +237,7 @@ final class AzurermAutomationSchedule extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'automation_account_name': automationAccountName,
+           'automation_account_name': automationAccountName.encodeAs('name'),
            'description': ?description,
            'expiry_time': ?expiryTime,
            'frequency': frequency,

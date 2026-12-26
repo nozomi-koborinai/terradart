@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../servicebus/azurerm_servicebus_namespace.dart'
+    show AzurermServicebusNamespace;
+
 /// Sensitive field paths for `azurerm_servicebus_namespace_authorization_rule`.
 const Set<String> _azurermServicebusNamespaceAuthorizationRuleSensitive =
     <String>{
@@ -23,7 +26,7 @@ final class AzurermServicebusNamespaceAuthorizationRule extends Resource {
     TfArg<bool>? listen,
     TfArg<bool>? manage,
     required TfArg<String> name,
-    required TfArg<String> namespaceId,
+    required RefTo<AzurermServicebusNamespace> namespaceId,
     TfArg<bool>? send,
     super.lifecycle,
     super.dependsOn,
@@ -35,7 +38,7 @@ final class AzurermServicebusNamespaceAuthorizationRule extends Resource {
            'listen': ?listen,
            'manage': ?manage,
            'name': name,
-           'namespace_id': namespaceId,
+           'namespace_id': namespaceId.encodeAs('id'),
            'send': ?send,
          },
        );

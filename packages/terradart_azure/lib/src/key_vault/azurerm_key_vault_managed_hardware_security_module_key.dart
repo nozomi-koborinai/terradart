@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../key_vault/azurerm_key_vault_managed_hardware_security_module.dart'
+    show AzurermKeyVaultManagedHardwareSecurityModule;
+
 /// Sensitive field paths for `azurerm_key_vault_managed_hardware_security_module_key`.
 const Set<String> _azurermKeyVaultManagedHardwareSecurityModuleKeySensitive =
     <String>{};
@@ -122,7 +125,7 @@ final class AzurermKeyVaultManagedHardwareSecurityModuleKey extends Resource {
     required EnumList<KeyVaultManagedHardwareSecurityModuleKeyOpts> keyOpts,
     TfArg<num>? keySize,
     required KeyVaultManagedHardwareSecurityModuleKeyType keyType,
-    required TfArg<String> managedHsmId,
+    required RefTo<AzurermKeyVaultManagedHardwareSecurityModule> managedHsmId,
     required TfArg<String> name,
     TfArg<String>? notBeforeDate,
     TfArg<Map<String, String>>? tags,
@@ -138,7 +141,7 @@ final class AzurermKeyVaultManagedHardwareSecurityModuleKey extends Resource {
            'key_opts': keyOpts,
            'key_size': ?keySize,
            'key_type': keyType,
-           'managed_hsm_id': managedHsmId,
+           'managed_hsm_id': managedHsmId.encodeAs('id'),
            'name': name,
            'not_before_date': ?notBeforeDate,
            'tags': ?tags,

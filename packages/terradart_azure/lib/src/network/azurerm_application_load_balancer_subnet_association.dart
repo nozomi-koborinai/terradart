@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/azurerm_application_load_balancer.dart'
+    show AzurermApplicationLoadBalancer;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_application_load_balancer_subnet_association`.
@@ -12,7 +14,7 @@ const Set<String> _azurermApplicationLoadBalancerSubnetAssociationSensitive =
 final class AzurermApplicationLoadBalancerSubnetAssociation extends Resource {
   AzurermApplicationLoadBalancerSubnetAssociation(
     super.localName, {
-    required TfArg<String> applicationLoadBalancerId,
+    required RefTo<AzurermApplicationLoadBalancer> applicationLoadBalancerId,
     required TfArg<String> name,
     required RefTo<AzurermSubnet> subnetId,
     TfArg<Map<String, String>>? tags,
@@ -23,7 +25,9 @@ final class AzurermApplicationLoadBalancerSubnetAssociation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'application_load_balancer_id': applicationLoadBalancerId,
+           'application_load_balancer_id': applicationLoadBalancerId.encodeAs(
+             'id',
+           ),
            'name': name,
            'subnet_id': subnetId.encodeAs('id'),
            'tags': ?tags,

@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+import '../purview/azurerm_purview_account.dart' show AzurermPurviewAccount;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_data_factory`.
@@ -182,13 +185,13 @@ extension type const DataFactoryType._(TfArg<String> _)
 final class DataFactoryIdentity {
   const DataFactoryIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -240,12 +243,12 @@ final class AzurermDataFactory extends Resource {
   AzurermDataFactory(
     super.localName, {
     TfArg<String>? customerManagedKeyId,
-    TfArg<String>? customerManagedKeyIdentityId,
+    RefTo<AzurermUserAssignedIdentity>? customerManagedKeyIdentityId,
     required TfArg<String> location,
     TfArg<bool>? managedVirtualNetworkEnabled,
     required TfArg<String> name,
     TfArg<bool>? publicNetworkEnabled,
-    TfArg<String>? purviewId,
+    RefTo<AzurermPurviewAccount>? purviewId,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     TfArg<Map<String, String>>? tags,
     DataFactoryRepository? repository,
@@ -259,12 +262,13 @@ final class AzurermDataFactory extends Resource {
          terraformType: tfType,
          argMap: {
            'customer_managed_key_id': ?customerManagedKeyId,
-           'customer_managed_key_identity_id': ?customerManagedKeyIdentityId,
+           'customer_managed_key_identity_id': ?customerManagedKeyIdentityId
+               ?.encodeAs('id'),
            'location': location,
            'managed_virtual_network_enabled': ?managedVirtualNetworkEnabled,
            'name': name,
            'public_network_enabled': ?publicNetworkEnabled,
-           'purview_id': ?purviewId,
+           'purview_id': ?purviewId?.encodeAs('id'),
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'tags': ?tags,
            ...?repository?.argMap,

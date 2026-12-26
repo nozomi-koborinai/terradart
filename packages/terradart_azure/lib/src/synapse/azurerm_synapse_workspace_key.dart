@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../key_vault/azurerm_key_vault_key.dart' show AzurermKeyVaultKey;
+import '../synapse/azurerm_synapse_workspace.dart' show AzurermSynapseWorkspace;
+
 /// Sensitive field paths for `azurerm_synapse_workspace_key`.
 const Set<String> _azurermSynapseWorkspaceKeySensitive = <String>{};
 
@@ -13,8 +16,8 @@ final class AzurermSynapseWorkspaceKey extends Resource {
     super.localName, {
     required TfArg<bool> active,
     required TfArg<String> customerManagedKeyName,
-    TfArg<String>? customerManagedKeyVersionlessId,
-    required TfArg<String> synapseWorkspaceId,
+    RefTo<AzurermKeyVaultKey>? customerManagedKeyVersionlessId,
+    required RefTo<AzurermSynapseWorkspace> synapseWorkspaceId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -25,8 +28,8 @@ final class AzurermSynapseWorkspaceKey extends Resource {
            'active': active,
            'customer_managed_key_name': customerManagedKeyName,
            'customer_managed_key_versionless_id':
-               ?customerManagedKeyVersionlessId,
-           'synapse_workspace_id': synapseWorkspaceId,
+               ?customerManagedKeyVersionlessId?.encodeAs('versionless_id'),
+           'synapse_workspace_id': synapseWorkspaceId.encodeAs('id'),
          },
        );
 

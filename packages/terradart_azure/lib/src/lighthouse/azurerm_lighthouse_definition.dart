@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../role/azurerm_role_definition.dart' show AzurermRoleDefinition;
+
 /// Sensitive field paths for `azurerm_lighthouse_definition`.
 const Set<String> _azurermLighthouseDefinitionSensitive = <String>{};
 
@@ -17,20 +19,24 @@ final class LighthouseDefinitionAuthorization {
     required this.roleDefinitionId,
   });
 
-  final TfArg<List<String>>? delegatedRoleDefinitionIds;
+  final TfArg<List<RefTo<AzurermRoleDefinition>>>? delegatedRoleDefinitionIds;
 
   final TfArg<String>? principalDisplayName;
 
   final TfArg<String> principalId;
 
-  final TfArg<String> roleDefinitionId;
+  final RefTo<AzurermRoleDefinition> roleDefinitionId;
 
   @internal
   Map<String, Object?> encode() => {
-    'delegated_role_definition_ids': ?delegatedRoleDefinitionIds?.toTfJson(),
+    'delegated_role_definition_ids': ?delegatedRoleDefinitionIds
+        ?.encodeAs('role_definition_id')
+        .toTfJson(),
     'principal_display_name': ?principalDisplayName?.toTfJson(),
     'principal_id': principalId.toTfJson(),
-    'role_definition_id': roleDefinitionId.toTfJson(),
+    'role_definition_id': roleDefinitionId
+        .encodeAs('role_definition_id')
+        .toTfJson(),
   };
 }
 
@@ -49,7 +55,7 @@ final class LighthouseDefinitionEligibleAuthorization {
 
   final TfArg<String> principalId;
 
-  final TfArg<String> roleDefinitionId;
+  final RefTo<AzurermRoleDefinition> roleDefinitionId;
 
   final LighthouseDefinitionJustInTimeAccessPolicy? justInTimeAccessPolicy;
 
@@ -57,7 +63,9 @@ final class LighthouseDefinitionEligibleAuthorization {
   Map<String, Object?> encode() => {
     'principal_display_name': ?principalDisplayName?.toTfJson(),
     'principal_id': principalId.toTfJson(),
-    'role_definition_id': roleDefinitionId.toTfJson(),
+    'role_definition_id': roleDefinitionId
+        .encodeAs('role_definition_id')
+        .toTfJson(),
     'just_in_time_access_policy': ?justInTimeAccessPolicy?.encode(),
   };
 }

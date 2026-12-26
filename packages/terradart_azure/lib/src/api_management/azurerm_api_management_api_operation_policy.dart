@@ -3,6 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_management/azurerm_api_management.dart'
+    show AzurermApiManagement;
+import '../api_management/azurerm_api_management_api.dart'
+    show AzurermApiManagementApi;
+import '../api_management/azurerm_api_management_api_operation.dart'
+    show AzurermApiManagementApiOperation;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_api_management_api_operation_policy`.
@@ -85,9 +91,9 @@ final class ApiManagementApiOperationPolicyXmlLink
 final class AzurermApiManagementApiOperationPolicy extends Resource {
   AzurermApiManagementApiOperationPolicy(
     super.localName, {
-    required TfArg<String> apiManagementName,
-    required TfArg<String> apiName,
-    required TfArg<String> operationId,
+    required RefTo<AzurermApiManagement> apiManagementName,
+    required RefTo<AzurermApiManagementApi> apiName,
+    required RefTo<AzurermApiManagementApiOperation> operationId,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     ApiManagementApiOperationPolicyXml? xml,
     super.lifecycle,
@@ -97,9 +103,9 @@ final class AzurermApiManagementApiOperationPolicy extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_management_name': apiManagementName,
-           'api_name': apiName,
-           'operation_id': operationId,
+           'api_management_name': apiManagementName.encodeAs('name'),
+           'api_name': apiName.encodeAs('name'),
+           'operation_id': operationId.encodeAs('operation_id'),
            'resource_group_name': resourceGroupName.encodeAs('name'),
            ...?xml?.argMap,
          },

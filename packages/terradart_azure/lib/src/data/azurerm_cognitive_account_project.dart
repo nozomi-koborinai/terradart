@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cognitive/azurerm_cognitive_account.dart'
+    show AzurermCognitiveAccount;
 import '../cognitive/azurerm_cognitive_account_project.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -12,7 +14,7 @@ const Set<String> _azurermCognitiveAccountProjectSensitive = <String>{};
 final class DataAzurermCognitiveAccountProject extends Data {
   DataAzurermCognitiveAccountProject(
     super.localName, {
-    required TfArg<String> cognitiveAccountName,
+    required RefTo<AzurermCognitiveAccount> cognitiveAccountName,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     super.dependsOn,
@@ -21,7 +23,7 @@ final class DataAzurermCognitiveAccountProject extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cognitive_account_name': cognitiveAccountName,
+           'cognitive_account_name': cognitiveAccountName.encodeAs('name'),
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },

@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../arc/azurerm_arc_kubernetes_cluster.dart'
+    show AzurermArcKubernetesCluster;
+
 /// Sensitive field paths for `azurerm_arc_kubernetes_cluster_extension`.
 const Set<String> _azurermArcKubernetesClusterExtensionSensitive = <String>{};
 
@@ -101,7 +104,7 @@ final class ArcKubernetesClusterExtensionIdentity {
 final class AzurermArcKubernetesClusterExtension extends Resource {
   AzurermArcKubernetesClusterExtension(
     super.localName, {
-    required TfArg<String> clusterId,
+    required RefTo<AzurermArcKubernetesCluster> clusterId,
     TfArg<Map<String, String>>? configurationProtectedSettings,
     TfArg<Map<String, String>>? configurationSettings,
     required TfArg<String> extensionType,
@@ -117,7 +120,7 @@ final class AzurermArcKubernetesClusterExtension extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cluster_id': clusterId,
+           'cluster_id': clusterId.encodeAs('id'),
            'configuration_protected_settings': ?configurationProtectedSettings,
            'configuration_settings': ?configurationSettings,
            'extension_type': extensionType,

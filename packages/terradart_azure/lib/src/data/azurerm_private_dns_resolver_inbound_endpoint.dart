@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../private_dns/azurerm_private_dns_resolver.dart'
+    show AzurermPrivateDnsResolver;
 import '../private_dns/azurerm_private_dns_resolver_inbound_endpoint.dart';
 
 /// Sensitive field paths for `azurerm_private_dns_resolver_inbound_endpoint`.
@@ -13,7 +15,7 @@ final class DataAzurermPrivateDnsResolverInboundEndpoint extends Data {
   DataAzurermPrivateDnsResolverInboundEndpoint(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> privateDnsResolverId,
+    required RefTo<AzurermPrivateDnsResolver> privateDnsResolverId,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -21,7 +23,7 @@ final class DataAzurermPrivateDnsResolverInboundEndpoint extends Data {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'private_dns_resolver_id': privateDnsResolverId,
+           'private_dns_resolver_id': privateDnsResolverId.encodeAs('id'),
          },
        );
 

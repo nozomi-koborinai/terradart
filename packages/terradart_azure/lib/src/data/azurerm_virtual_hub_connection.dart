@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../virtual_wan/azurerm_virtual_hub.dart' show AzurermVirtualHub;
 import '../virtual_wan/azurerm_virtual_hub_connection.dart';
 
 /// Sensitive field paths for `azurerm_virtual_hub_connection`.
@@ -17,7 +18,7 @@ final class DataAzurermVirtualHubConnection extends Data {
     super.localName, {
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
-    required TfArg<String> virtualHubName,
+    required RefTo<AzurermVirtualHub> virtualHubName,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -26,7 +27,7 @@ final class DataAzurermVirtualHubConnection extends Data {
          argMap: {
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
-           'virtual_hub_name': virtualHubName,
+           'virtual_hub_name': virtualHubName.encodeAs('name'),
          },
        );
 

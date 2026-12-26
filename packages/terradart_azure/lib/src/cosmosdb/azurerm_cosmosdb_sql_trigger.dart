@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cosmosdb/azurerm_cosmosdb_sql_container.dart'
+    show AzurermCosmosdbSqlContainer;
+
 /// Sensitive field paths for `azurerm_cosmosdb_sql_trigger`.
 const Set<String> _azurermCosmosdbSqlTriggerSensitive = <String>{};
 
@@ -50,7 +53,7 @@ final class AzurermCosmosdbSqlTrigger extends Resource {
   AzurermCosmosdbSqlTrigger(
     super.localName, {
     required TfArg<String> body,
-    required TfArg<String> containerId,
+    required RefTo<AzurermCosmosdbSqlContainer> containerId,
     required TfArg<String> name,
     required CosmosdbSqlTriggerOperation operation,
     required CosmosdbSqlTriggerType type,
@@ -62,7 +65,7 @@ final class AzurermCosmosdbSqlTrigger extends Resource {
          terraformType: tfType,
          argMap: {
            'body': body,
-           'container_id': containerId,
+           'container_id': containerId.encodeAs('id'),
            'name': name,
            'operation': operation,
            'type': type,

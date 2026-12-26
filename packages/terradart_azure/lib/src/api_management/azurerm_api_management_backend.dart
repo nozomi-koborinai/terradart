@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_management/azurerm_api_management.dart'
+    show AzurermApiManagement;
+import '../api_management/azurerm_api_management_certificate.dart'
+    show AzurermApiManagementCertificate;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_api_management_backend`.
@@ -239,7 +243,7 @@ final class ApiManagementBackendServiceFabricCluster {
     this.server,
   });
 
-  final TfArg<String>? clientCertificateId;
+  final RefTo<AzurermApiManagementCertificate>? clientCertificateId;
 
   final TfArg<String>? clientCertificateThumbprint;
 
@@ -251,7 +255,7 @@ final class ApiManagementBackendServiceFabricCluster {
 
   @internal
   Map<String, Object?> encode() => {
-    'client_certificate_id': ?clientCertificateId?.toTfJson(),
+    'client_certificate_id': ?clientCertificateId?.encodeAs('id').toTfJson(),
     'client_certificate_thumbprint': ?clientCertificateThumbprint?.toTfJson(),
     'management_endpoints': managementEndpoints.toTfJson(),
     'max_partition_resolution_retries': maxPartitionResolutionRetries
@@ -370,7 +374,7 @@ final class ApiManagementBackendTls {
 final class AzurermApiManagementBackend extends Resource {
   AzurermApiManagementBackend(
     super.localName, {
-    required TfArg<String> apiManagementName,
+    required RefTo<AzurermApiManagement> apiManagementName,
     TfArg<String>? description,
     required TfArg<String> name,
     required ApiManagementBackendProtocol protocol,
@@ -390,7 +394,7 @@ final class AzurermApiManagementBackend extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_management_name': apiManagementName,
+           'api_management_name': apiManagementName.encodeAs('name'),
            'description': ?description,
            'name': name,
            'protocol': protocol,

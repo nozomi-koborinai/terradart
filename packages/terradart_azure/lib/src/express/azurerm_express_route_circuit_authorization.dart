@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../express/azurerm_express_route_circuit.dart'
+    show AzurermExpressRouteCircuit;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_express_route_circuit_authorization`.
@@ -15,7 +17,7 @@ const Set<String> _azurermExpressRouteCircuitAuthorizationSensitive = <String>{
 final class AzurermExpressRouteCircuitAuthorization extends Resource {
   AzurermExpressRouteCircuitAuthorization(
     super.localName, {
-    required TfArg<String> expressRouteCircuitName,
+    required RefTo<AzurermExpressRouteCircuit> expressRouteCircuitName,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     super.lifecycle,
@@ -25,7 +27,9 @@ final class AzurermExpressRouteCircuitAuthorization extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'express_route_circuit_name': expressRouteCircuitName,
+           'express_route_circuit_name': expressRouteCircuitName.encodeAs(
+             'name',
+           ),
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },

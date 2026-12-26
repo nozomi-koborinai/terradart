@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../key_vault/azurerm_key_vault_certificate.dart'
+    show AzurermKeyVaultCertificate;
+import '../signalr/azurerm_signalr_service.dart' show AzurermSignalrService;
+
 /// Sensitive field paths for `azurerm_signalr_service_custom_certificate`.
 const Set<String> _azurermSignalrServiceCustomCertificateSensitive = <String>{};
 
@@ -9,9 +13,9 @@ const Set<String> _azurermSignalrServiceCustomCertificateSensitive = <String>{};
 final class AzurermSignalrServiceCustomCertificate extends Resource {
   AzurermSignalrServiceCustomCertificate(
     super.localName, {
-    required TfArg<String> customCertificateId,
+    required RefTo<AzurermKeyVaultCertificate> customCertificateId,
     required TfArg<String> name,
-    required TfArg<String> signalrServiceId,
+    required RefTo<AzurermSignalrService> signalrServiceId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -19,9 +23,9 @@ final class AzurermSignalrServiceCustomCertificate extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'custom_certificate_id': customCertificateId,
+           'custom_certificate_id': customCertificateId.encodeAs('id'),
            'name': name,
-           'signalr_service_id': signalrServiceId,
+           'signalr_service_id': signalrServiceId.encodeAs('id'),
          },
        );
 

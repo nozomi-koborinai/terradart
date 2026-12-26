@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cosmosdb/azurerm_cosmosdb_account.dart' show AzurermCosmosdbAccount;
 import '../cosmosdb/azurerm_cosmosdb_sql_role_definition.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -15,7 +16,7 @@ const Set<String> _azurermCosmosdbSqlRoleDefinitionSensitive = <String>{};
 final class DataAzurermCosmosdbSqlRoleDefinition extends Data {
   DataAzurermCosmosdbSqlRoleDefinition(
     super.localName, {
-    required TfArg<String> accountName,
+    required RefTo<AzurermCosmosdbAccount> accountName,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     required TfArg<String> roleDefinitionId,
     super.dependsOn,
@@ -24,7 +25,7 @@ final class DataAzurermCosmosdbSqlRoleDefinition extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'account_name': accountName,
+           'account_name': accountName.encodeAs('name'),
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'role_definition_id': roleDefinitionId,
          },

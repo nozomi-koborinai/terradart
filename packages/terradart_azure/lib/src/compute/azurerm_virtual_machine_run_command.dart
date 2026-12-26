@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../storage/azurerm_storage_blob.dart' show AzurermStorageBlob;
+
 /// Sensitive field paths for `azurerm_virtual_machine_run_command`.
 const Set<String> _azurermVirtualMachineRunCommandSensitive = <String>{
   'error_blob_managed_identity.client_id',
@@ -337,10 +339,10 @@ final class VirtualMachineRunCommandScriptUriManagedIdentityObjectId
 final class AzurermVirtualMachineRunCommand extends Resource {
   AzurermVirtualMachineRunCommand(
     super.localName, {
-    TfArg<String>? errorBlobUri,
+    RefTo<AzurermStorageBlob>? errorBlobUri,
     required TfArg<String> location,
     required TfArg<String> name,
-    TfArg<String>? outputBlobUri,
+    RefTo<AzurermStorageBlob>? outputBlobUri,
     Sensitive<String>? runAsPassword,
     TfArg<String>? runAsUser,
     TfArg<Map<String, String>>? tags,
@@ -358,10 +360,10 @@ final class AzurermVirtualMachineRunCommand extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'error_blob_uri': ?errorBlobUri,
+           'error_blob_uri': ?errorBlobUri?.encodeAs('id'),
            'location': location,
            'name': name,
-           'output_blob_uri': ?outputBlobUri,
+           'output_blob_uri': ?outputBlobUri?.encodeAs('id'),
            'run_as_password': ?runAsPassword,
            'run_as_user': ?runAsUser,
            'tags': ?tags,

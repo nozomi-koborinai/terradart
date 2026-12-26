@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../storage/azurerm_storage_container.dart' show AzurermStorageContainer;
+import '../storage/azurerm_storage_mover.dart' show AzurermStorageMover;
 
 /// Sensitive field paths for `azurerm_storage_mover_target_endpoint`.
 const Set<String> _azurermStorageMoverTargetEndpointSensitive = <String>{};
@@ -14,8 +16,8 @@ final class AzurermStorageMoverTargetEndpoint extends Resource {
     TfArg<String>? description,
     required TfArg<String> name,
     required RefTo<AzurermStorageAccount> storageAccountId,
-    required TfArg<String> storageContainerName,
-    required TfArg<String> storageMoverId,
+    required RefTo<AzurermStorageContainer> storageContainerName,
+    required RefTo<AzurermStorageMover> storageMoverId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -26,8 +28,8 @@ final class AzurermStorageMoverTargetEndpoint extends Resource {
            'description': ?description,
            'name': name,
            'storage_account_id': storageAccountId.encodeAs('id'),
-           'storage_container_name': storageContainerName,
-           'storage_mover_id': storageMoverId,
+           'storage_container_name': storageContainerName.encodeAs('name'),
+           'storage_mover_id': storageMoverId.encodeAs('id'),
          },
        );
 

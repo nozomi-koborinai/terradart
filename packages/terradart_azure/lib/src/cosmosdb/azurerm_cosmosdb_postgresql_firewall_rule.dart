@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cosmosdb/azurerm_cosmosdb_postgresql_cluster.dart'
+    show AzurermCosmosdbPostgresqlCluster;
+
 /// Sensitive field paths for `azurerm_cosmosdb_postgresql_firewall_rule`.
 const Set<String> _azurermCosmosdbPostgresqlFirewallRuleSensitive = <String>{};
 
@@ -9,7 +12,7 @@ const Set<String> _azurermCosmosdbPostgresqlFirewallRuleSensitive = <String>{};
 final class AzurermCosmosdbPostgresqlFirewallRule extends Resource {
   AzurermCosmosdbPostgresqlFirewallRule(
     super.localName, {
-    required TfArg<String> clusterId,
+    required RefTo<AzurermCosmosdbPostgresqlCluster> clusterId,
     required TfArg<String> endIpAddress,
     required TfArg<String> name,
     required TfArg<String> startIpAddress,
@@ -20,7 +23,7 @@ final class AzurermCosmosdbPostgresqlFirewallRule extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cluster_id': clusterId,
+           'cluster_id': clusterId.encodeAs('id'),
            'end_ip_address': endIpAddress,
            'name': name,
            'start_ip_address': startIpAddress,

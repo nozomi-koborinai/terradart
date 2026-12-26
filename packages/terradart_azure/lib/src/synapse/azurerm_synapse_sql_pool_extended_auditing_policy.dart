@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../synapse/azurerm_synapse_sql_pool.dart' show AzurermSynapseSqlPool;
+
 /// Sensitive field paths for `azurerm_synapse_sql_pool_extended_auditing_policy`.
 const Set<String> _azurermSynapseSqlPoolExtendedAuditingPolicySensitive =
     <String>{'storage_account_access_key'};
@@ -14,10 +17,10 @@ final class AzurermSynapseSqlPoolExtendedAuditingPolicy extends Resource {
     super.localName, {
     TfArg<bool>? logMonitoringEnabled,
     TfArg<num>? retentionInDays,
-    required TfArg<String> sqlPoolId,
+    required RefTo<AzurermSynapseSqlPool> sqlPoolId,
     Sensitive<String>? storageAccountAccessKey,
     TfArg<bool>? storageAccountAccessKeyIsSecondary,
-    TfArg<String>? storageEndpoint,
+    RefTo<AzurermStorageAccount>? storageEndpoint,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -27,11 +30,13 @@ final class AzurermSynapseSqlPoolExtendedAuditingPolicy extends Resource {
          argMap: {
            'log_monitoring_enabled': ?logMonitoringEnabled,
            'retention_in_days': ?retentionInDays,
-           'sql_pool_id': sqlPoolId,
+           'sql_pool_id': sqlPoolId.encodeAs('id'),
            'storage_account_access_key': ?storageAccountAccessKey,
            'storage_account_access_key_is_secondary':
                ?storageAccountAccessKeyIsSecondary,
-           'storage_endpoint': ?storageEndpoint,
+           'storage_endpoint': ?storageEndpoint?.encodeAs(
+             'primary_blob_endpoint',
+           ),
          },
        );
 

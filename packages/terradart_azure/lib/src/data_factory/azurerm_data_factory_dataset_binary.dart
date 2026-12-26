@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_factory/azurerm_data_factory.dart' show AzurermDataFactory;
+import '../storage/azurerm_storage_container.dart' show AzurermStorageContainer;
+
 /// Sensitive field paths for `azurerm_data_factory_dataset_binary`.
 const Set<String> _azurermDataFactoryDatasetBinarySensitive = <String>{};
 
@@ -136,7 +139,7 @@ final class DataFactoryDatasetBinaryAzureBlobStorageLocation {
     this.path,
   });
 
-  final TfArg<String> container;
+  final RefTo<AzurermStorageContainer> container;
 
   final TfArg<bool>? dynamicContainerEnabled;
 
@@ -150,7 +153,7 @@ final class DataFactoryDatasetBinaryAzureBlobStorageLocation {
 
   @internal
   Map<String, Object?> encode() => {
-    'container': container.toTfJson(),
+    'container': container.encodeAs('name').toTfJson(),
     'dynamic_container_enabled': ?dynamicContainerEnabled?.toTfJson(),
     'dynamic_filename_enabled': ?dynamicFilenameEnabled?.toTfJson(),
     'dynamic_path_enabled': ?dynamicPathEnabled?.toTfJson(),
@@ -295,7 +298,7 @@ final class AzurermDataFactoryDatasetBinary extends Resource {
     super.localName, {
     TfArg<Map<String, String>>? additionalProperties,
     TfArg<List<String>>? annotations,
-    required TfArg<String> dataFactoryId,
+    required RefTo<AzurermDataFactory> dataFactoryId,
     TfArg<String>? description,
     TfArg<String>? folder,
     required TfArg<String> linkedServiceName,
@@ -312,7 +315,7 @@ final class AzurermDataFactoryDatasetBinary extends Resource {
          argMap: {
            'additional_properties': ?additionalProperties,
            'annotations': ?annotations,
-           'data_factory_id': dataFactoryId,
+           'data_factory_id': dataFactoryId.encodeAs('id'),
            'description': ?description,
            'folder': ?folder,
            'linked_service_name': linkedServiceName,

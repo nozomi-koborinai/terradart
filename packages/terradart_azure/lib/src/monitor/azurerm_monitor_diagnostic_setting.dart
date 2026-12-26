@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../eventhub/azurerm_eventhub.dart' show AzurermEventhub;
+import '../eventhub/azurerm_eventhub_namespace_authorization_rule.dart'
+    show AzurermEventhubNamespaceAuthorizationRule;
+import '../log_analytics/azurerm_log_analytics_workspace.dart'
+    show AzurermLogAnalyticsWorkspace;
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
 
 /// Sensitive field paths for `azurerm_monitor_diagnostic_setting`.
@@ -70,11 +75,12 @@ final class MonitorDiagnosticSettingEnabledMetric {
 final class AzurermMonitorDiagnosticSetting extends Resource {
   AzurermMonitorDiagnosticSetting(
     super.localName, {
-    TfArg<String>? eventhubAuthorizationRuleId,
-    TfArg<String>? eventhubName,
+    RefTo<AzurermEventhubNamespaceAuthorizationRule>?
+    eventhubAuthorizationRuleId,
+    RefTo<AzurermEventhub>? eventhubName,
     MonitorDiagnosticSettingLogAnalyticsDestinationType?
     logAnalyticsDestinationType,
-    TfArg<String>? logAnalyticsWorkspaceId,
+    RefTo<AzurermLogAnalyticsWorkspace>? logAnalyticsWorkspaceId,
     required TfArg<String> name,
     TfArg<String>? partnerSolutionId,
     RefTo<AzurermStorageAccount>? storageAccountId,
@@ -88,10 +94,13 @@ final class AzurermMonitorDiagnosticSetting extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'eventhub_authorization_rule_id': ?eventhubAuthorizationRuleId,
-           'eventhub_name': ?eventhubName,
+           'eventhub_authorization_rule_id': ?eventhubAuthorizationRuleId
+               ?.encodeAs('id'),
+           'eventhub_name': ?eventhubName?.encodeAs('name'),
            'log_analytics_destination_type': ?logAnalyticsDestinationType,
-           'log_analytics_workspace_id': ?logAnalyticsWorkspaceId,
+           'log_analytics_workspace_id': ?logAnalyticsWorkspaceId?.encodeAs(
+             'id',
+           ),
            'name': name,
            'partner_solution_id': ?partnerSolutionId,
            'storage_account_id': ?storageAccountId?.encodeAs('id'),

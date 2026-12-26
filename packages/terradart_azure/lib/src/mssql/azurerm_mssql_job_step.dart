@@ -3,6 +3,13 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../mssql/azurerm_mssql_database.dart' show AzurermMssqlDatabase;
+import '../mssql/azurerm_mssql_job.dart' show AzurermMssqlJob;
+import '../mssql/azurerm_mssql_job_credential.dart'
+    show AzurermMssqlJobCredential;
+import '../mssql/azurerm_mssql_job_target_group.dart'
+    show AzurermMssqlJobTargetGroup;
+
 /// Sensitive field paths for `azurerm_mssql_job_step`.
 const Set<String> _azurermMssqlJobStepSensitive = <String>{};
 
@@ -17,9 +24,9 @@ final class MssqlJobStepOutputTarget {
     required this.tableName,
   });
 
-  final TfArg<String>? jobCredentialId;
+  final RefTo<AzurermMssqlJobCredential>? jobCredentialId;
 
-  final TfArg<String> mssqlDatabaseId;
+  final RefTo<AzurermMssqlDatabase> mssqlDatabaseId;
 
   final TfArg<String>? schemaName;
 
@@ -27,8 +34,8 @@ final class MssqlJobStepOutputTarget {
 
   @internal
   Map<String, Object?> encode() => {
-    'job_credential_id': ?jobCredentialId?.toTfJson(),
-    'mssql_database_id': mssqlDatabaseId.toTfJson(),
+    'job_credential_id': ?jobCredentialId?.encodeAs('id').toTfJson(),
+    'mssql_database_id': mssqlDatabaseId.encodeAs('id').toTfJson(),
     'schema_name': ?schemaName?.toTfJson(),
     'table_name': tableName.toTfJson(),
   };
@@ -39,10 +46,10 @@ final class AzurermMssqlJobStep extends Resource {
   AzurermMssqlJobStep(
     super.localName, {
     TfArg<num>? initialRetryIntervalSeconds,
-    TfArg<String>? jobCredentialId,
-    required TfArg<String> jobId,
+    RefTo<AzurermMssqlJobCredential>? jobCredentialId,
+    required RefTo<AzurermMssqlJob> jobId,
     required TfArg<num> jobStepIndex,
-    required TfArg<String> jobTargetGroupId,
+    required RefTo<AzurermMssqlJobTargetGroup> jobTargetGroupId,
     TfArg<num>? maximumRetryIntervalSeconds,
     required TfArg<String> name,
     TfArg<num>? retryAttempts,
@@ -58,10 +65,10 @@ final class AzurermMssqlJobStep extends Resource {
          terraformType: tfType,
          argMap: {
            'initial_retry_interval_seconds': ?initialRetryIntervalSeconds,
-           'job_credential_id': ?jobCredentialId,
-           'job_id': jobId,
+           'job_credential_id': ?jobCredentialId?.encodeAs('id'),
+           'job_id': jobId.encodeAs('id'),
            'job_step_index': jobStepIndex,
-           'job_target_group_id': jobTargetGroupId,
+           'job_target_group_id': jobTargetGroupId.encodeAs('id'),
            'maximum_retry_interval_seconds': ?maximumRetryIntervalSeconds,
            'name': name,
            'retry_attempts': ?retryAttempts,

@@ -3,7 +3,13 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
 import '../key_vault/azurerm_key_vault.dart' show AzurermKeyVault;
+import '../key_vault/azurerm_key_vault_key.dart' show AzurermKeyVaultKey;
+import '../key_vault/azurerm_key_vault_managed_hardware_security_module_key.dart'
+    show AzurermKeyVaultManagedHardwareSecurityModuleKey;
+import '../kusto/azurerm_kusto_cluster.dart' show AzurermKustoCluster;
 
 /// Sensitive field paths for `azurerm_kusto_cluster_customer_managed_key`.
 const Set<String> _azurermKustoClusterCustomerManagedKeySensitive = <String>{};
@@ -22,7 +28,7 @@ sealed class KustoClusterCustomerManagedKeyIdentifier {
 
   /// Sets `managed_hsm_key_id`.
   const factory KustoClusterCustomerManagedKeyIdentifier.managedHsmKeyId(
-    TfArg<String> managedHsmKeyId,
+    RefTo<AzurermKeyVaultManagedHardwareSecurityModuleKey> managedHsmKeyId,
   ) = KustoClusterCustomerManagedKeyIdentifierManagedHsmKeyId;
 
   /// The Terraform argument this choice sets.
@@ -69,7 +75,7 @@ final class KustoClusterCustomerManagedKeyIdentifierManagedHsmKeyId
     this.managedHsmKeyId,
   );
 
-  final TfArg<String> managedHsmKeyId;
+  final RefTo<AzurermKeyVaultManagedHardwareSecurityModuleKey> managedHsmKeyId;
 
   @internal
   @override
@@ -78,13 +84,13 @@ final class KustoClusterCustomerManagedKeyIdentifierManagedHsmKeyId
   @internal
   @override
   Map<String, Object?> encode() => {
-    'managed_hsm_key_id': managedHsmKeyId.toTfJson(),
+    'managed_hsm_key_id': managedHsmKeyId.encodeAs('id').toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'managed_hsm_key_id': managedHsmKeyId,
+    'managed_hsm_key_id': managedHsmKeyId.encodeAs('id'),
   };
 }
 
@@ -94,11 +100,11 @@ final class KustoClusterCustomerManagedKeyIdentifierManagedHsmKeyId
 final class AzurermKustoClusterCustomerManagedKey extends Resource {
   AzurermKustoClusterCustomerManagedKey(
     super.localName, {
-    required TfArg<String> clusterId,
-    TfArg<String>? keyName,
+    required RefTo<AzurermKustoCluster> clusterId,
+    RefTo<AzurermKeyVaultKey>? keyName,
     required KustoClusterCustomerManagedKeyIdentifier keyIdentifier,
     TfArg<String>? keyVersion,
-    TfArg<String>? userIdentity,
+    RefTo<AzurermUserAssignedIdentity>? userIdentity,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -106,11 +112,11 @@ final class AzurermKustoClusterCustomerManagedKey extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cluster_id': clusterId,
-           'key_name': ?keyName,
+           'cluster_id': clusterId.encodeAs('id'),
+           'key_name': ?keyName?.encodeAs('name'),
            ...keyIdentifier.argMap,
            'key_version': ?keyVersion,
-           'user_identity': ?userIdentity,
+           'user_identity': ?userIdentity?.encodeAs('id'),
          },
        );
 

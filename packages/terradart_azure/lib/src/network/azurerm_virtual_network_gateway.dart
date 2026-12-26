@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/azurerm_public_ip.dart' show AzurermPublicIp;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
@@ -150,7 +151,7 @@ final class VirtualNetworkGatewayIpConfiguration {
   final VirtualNetworkGatewayPrivateIpAddressAllocation?
   privateIpAddressAllocation;
 
-  final TfArg<String>? publicIpAddressId;
+  final RefTo<AzurermPublicIp>? publicIpAddressId;
 
   final RefTo<AzurermSubnet> subnetId;
 
@@ -158,7 +159,7 @@ final class VirtualNetworkGatewayIpConfiguration {
   Map<String, Object?> encode() => {
     'name': ?name?.toTfJson(),
     'private_ip_address_allocation': ?privateIpAddressAllocation?.toTfJson(),
-    'public_ip_address_id': ?publicIpAddressId?.toTfJson(),
+    'public_ip_address_id': ?publicIpAddressId?.encodeAs('id').toTfJson(),
     'subnet_id': subnetId.encodeAs('id').toTfJson(),
   };
 }

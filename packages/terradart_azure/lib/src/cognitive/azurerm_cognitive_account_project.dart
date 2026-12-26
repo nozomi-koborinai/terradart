@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cognitive/azurerm_cognitive_account.dart'
+    show AzurermCognitiveAccount;
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+
 /// Sensitive field paths for `azurerm_cognitive_account_project`.
 const Set<String> _azurermCognitiveAccountProjectSensitive = <String>{};
 
@@ -12,13 +17,13 @@ const Set<String> _azurermCognitiveAccountProjectSensitive = <String>{};
 final class CognitiveAccountProjectIdentity {
   const CognitiveAccountProjectIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -27,7 +32,7 @@ final class CognitiveAccountProjectIdentity {
 final class AzurermCognitiveAccountProject extends Resource {
   AzurermCognitiveAccountProject(
     super.localName, {
-    required TfArg<String> cognitiveAccountId,
+    required RefTo<AzurermCognitiveAccount> cognitiveAccountId,
     TfArg<String>? description,
     TfArg<String>? displayName,
     required TfArg<String> location,
@@ -41,7 +46,7 @@ final class AzurermCognitiveAccountProject extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cognitive_account_id': cognitiveAccountId,
+           'cognitive_account_id': cognitiveAccountId.encodeAs('id'),
            'description': ?description,
            'display_name': ?displayName,
            'location': location,

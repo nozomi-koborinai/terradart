@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../kusto/azurerm_kusto_cluster.dart' show AzurermKustoCluster;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_kusto_cluster_principal_assignment`.
@@ -69,7 +70,7 @@ extension type const KustoClusterPrincipalAssignmentRole._(TfArg<String> _)
 final class AzurermKustoClusterPrincipalAssignment extends Resource {
   AzurermKustoClusterPrincipalAssignment(
     super.localName, {
-    required TfArg<String> clusterName,
+    required RefTo<AzurermKustoCluster> clusterName,
     required TfArg<String> name,
     required TfArg<String> principalId,
     required KustoClusterPrincipalAssignmentPrincipalType principalType,
@@ -83,7 +84,7 @@ final class AzurermKustoClusterPrincipalAssignment extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cluster_name': clusterName,
+           'cluster_name': clusterName.encodeAs('name'),
            'name': name,
            'principal_id': principalId,
            'principal_type': principalType,

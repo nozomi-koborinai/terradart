@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iotcentral/azurerm_iotcentral_application.dart'
+    show AzurermIotcentralApplication;
+
 /// Sensitive field paths for `azurerm_iotcentral_organization`.
 const Set<String> _azurermIotcentralOrganizationSensitive = <String>{};
 
@@ -10,9 +13,9 @@ final class AzurermIotcentralOrganization extends Resource {
   AzurermIotcentralOrganization(
     super.localName, {
     required TfArg<String> displayName,
-    required TfArg<String> iotcentralApplicationId,
+    required RefTo<AzurermIotcentralApplication> iotcentralApplicationId,
     required TfArg<String> organizationId,
-    TfArg<String>? parentOrganizationId,
+    RefTo<AzurermIotcentralOrganization>? parentOrganizationId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -21,9 +24,11 @@ final class AzurermIotcentralOrganization extends Resource {
          terraformType: tfType,
          argMap: {
            'display_name': displayName,
-           'iotcentral_application_id': iotcentralApplicationId,
+           'iotcentral_application_id': iotcentralApplicationId.encodeAs('id'),
            'organization_id': organizationId,
-           'parent_organization_id': ?parentOrganizationId,
+           'parent_organization_id': ?parentOrganizationId?.encodeAs(
+             'organization_id',
+           ),
          },
        );
 

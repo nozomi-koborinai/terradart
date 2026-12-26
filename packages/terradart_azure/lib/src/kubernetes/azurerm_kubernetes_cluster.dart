@@ -3,7 +3,31 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/azurerm_capacity_reservation_group.dart'
+    show AzurermCapacityReservationGroup;
+import '../compute/azurerm_dedicated_host_group.dart'
+    show AzurermDedicatedHostGroup;
+import '../compute/azurerm_disk_encryption_set.dart'
+    show AzurermDiskEncryptionSet;
+import '../container_registry/azurerm_container_registry.dart'
+    show AzurermContainerRegistry;
+import '../dns/azurerm_dns_zone.dart' show AzurermDnsZone;
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
 import '../key_vault/azurerm_key_vault.dart' show AzurermKeyVault;
+import '../key_vault/azurerm_key_vault_certificate.dart'
+    show AzurermKeyVaultCertificate;
+import '../key_vault/azurerm_key_vault_key.dart' show AzurermKeyVaultKey;
+import '../log_analytics/azurerm_log_analytics_workspace.dart'
+    show AzurermLogAnalyticsWorkspace;
+import '../network/azurerm_application_gateway.dart'
+    show AzurermApplicationGateway;
+import '../network/azurerm_application_security_group.dart'
+    show AzurermApplicationSecurityGroup;
+import '../network/azurerm_public_ip.dart' show AzurermPublicIp;
+import '../network/azurerm_public_ip_prefix.dart' show AzurermPublicIpPrefix;
+import '../private_dns/azurerm_private_dns_zone.dart'
+    show AzurermPrivateDnsZone;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
@@ -276,10 +300,12 @@ final class KubernetesClusterServicePrincipalChoice
 final class KubernetesClusterAciConnectorLinux {
   const KubernetesClusterAciConnectorLinux({required this.subnetName});
 
-  final TfArg<String> subnetName;
+  final RefTo<AzurermSubnet> subnetName;
 
   @internal
-  Map<String, Object?> encode() => {'subnet_name': subnetName.toTfJson()};
+  Map<String, Object?> encode() => {
+    'subnet_name': subnetName.encodeAs('name').toTfJson(),
+  };
 }
 
 /// Typed helper for the `api_server_access_profile` block of
@@ -464,12 +490,12 @@ final class KubernetesClusterBootstrapProfile {
 
   final KubernetesClusterArtifactSource? artifactSource;
 
-  final TfArg<String>? containerRegistryId;
+  final RefTo<AzurermContainerRegistry>? containerRegistryId;
 
   @internal
   Map<String, Object?> encode() => {
     'artifact_source': ?artifactSource?.toTfJson(),
-    'container_registry_id': ?containerRegistryId?.toTfJson(),
+    'container_registry_id': ?containerRegistryId?.encodeAs('id').toTfJson(),
   };
 }
 
@@ -553,7 +579,7 @@ final class KubernetesClusterDefaultNodePool {
 
   final TfArg<bool>? autoScalingEnabled;
 
-  final TfArg<String>? capacityReservationGroupId;
+  final RefTo<AzurermCapacityReservationGroup>? capacityReservationGroupId;
 
   final TfArg<bool>? fipsEnabled;
 
@@ -563,7 +589,7 @@ final class KubernetesClusterDefaultNodePool {
 
   final TfArg<bool>? hostEncryptionEnabled;
 
-  final TfArg<String>? hostGroupId;
+  final RefTo<AzurermDedicatedHostGroup>? hostGroupId;
 
   final TfArg<String>? kubeletDiskType;
 
@@ -581,7 +607,7 @@ final class KubernetesClusterDefaultNodePool {
 
   final TfArg<bool>? nodePublicIpEnabled;
 
-  final TfArg<String>? nodePublicIpPrefixId;
+  final RefTo<AzurermPublicIpPrefix>? nodePublicIpPrefixId;
 
   final TfArg<bool>? onlyCriticalAddonsEnabled;
 
@@ -630,12 +656,14 @@ final class KubernetesClusterDefaultNodePool {
   @internal
   Map<String, Object?> encode() => {
     'auto_scaling_enabled': ?autoScalingEnabled?.toTfJson(),
-    'capacity_reservation_group_id': ?capacityReservationGroupId?.toTfJson(),
+    'capacity_reservation_group_id': ?capacityReservationGroupId
+        ?.encodeAs('id')
+        .toTfJson(),
     'fips_enabled': ?fipsEnabled?.toTfJson(),
     'gpu_driver': ?gpuDriver?.toTfJson(),
     'gpu_instance': ?gpuInstance?.toTfJson(),
     'host_encryption_enabled': ?hostEncryptionEnabled?.toTfJson(),
-    'host_group_id': ?hostGroupId?.toTfJson(),
+    'host_group_id': ?hostGroupId?.encodeAs('id').toTfJson(),
     'kubelet_disk_type': ?kubeletDiskType?.toTfJson(),
     'max_count': ?maxCount?.toTfJson(),
     'max_pods': ?maxPods?.toTfJson(),
@@ -644,7 +672,9 @@ final class KubernetesClusterDefaultNodePool {
     'node_count': ?nodeCount?.toTfJson(),
     'node_labels': ?nodeLabels?.toTfJson(),
     'node_public_ip_enabled': ?nodePublicIpEnabled?.toTfJson(),
-    'node_public_ip_prefix_id': ?nodePublicIpPrefixId?.toTfJson(),
+    'node_public_ip_prefix_id': ?nodePublicIpPrefixId
+        ?.encodeAs('id')
+        .toTfJson(),
     'only_critical_addons_enabled': ?onlyCriticalAddonsEnabled?.toTfJson(),
     'orchestrator_version': ?orchestratorVersion?.toTfJson(),
     'os_disk_size_gb': ?osDiskSizeGb?.toTfJson(),
@@ -892,7 +922,8 @@ final class KubernetesClusterNodeNetworkProfile {
     this.allowedHostPorts,
   });
 
-  final TfArg<List<String>>? applicationSecurityGroupIds;
+  final TfArg<List<RefTo<AzurermApplicationSecurityGroup>>>?
+  applicationSecurityGroupIds;
 
   final TfArg<Map<String, String>>? nodePublicIpTags;
 
@@ -900,7 +931,9 @@ final class KubernetesClusterNodeNetworkProfile {
 
   @internal
   Map<String, Object?> encode() => {
-    'application_security_group_ids': ?applicationSecurityGroupIds?.toTfJson(),
+    'application_security_group_ids': ?applicationSecurityGroupIds
+        ?.encodeAs('id')
+        .toTfJson(),
     'node_public_ip_tags': ?nodePublicIpTags?.toTfJson(),
     if (allowedHostPorts != null)
       'allowed_host_ports': [for (final e in allowedHostPorts!) e.encode()],
@@ -1010,13 +1043,13 @@ final class KubernetesClusterHttpProxyConfig {
 final class KubernetesClusterIdentity {
   const KubernetesClusterIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -1032,7 +1065,7 @@ final class KubernetesClusterIngressApplicationGateway {
     this.subnetId,
   });
 
-  final TfArg<String>? gatewayId;
+  final RefTo<AzurermApplicationGateway>? gatewayId;
 
   final TfArg<String>? gatewayName;
 
@@ -1042,7 +1075,7 @@ final class KubernetesClusterIngressApplicationGateway {
 
   @internal
   Map<String, Object?> encode() => {
-    'gateway_id': ?gatewayId?.toTfJson(),
+    'gateway_id': ?gatewayId?.encodeAs('id').toTfJson(),
     'gateway_name': ?gatewayName?.toTfJson(),
     'subnet_cidr': ?subnetCidr?.toTfJson(),
     'subnet_id': ?subnetId?.encodeAs('id').toTfJson(),
@@ -1126,17 +1159,19 @@ final class KubernetesClusterKubeletIdentity {
     this.userAssignedIdentityId,
   });
 
-  final TfArg<String>? clientId;
+  final RefTo<AzurermUserAssignedIdentity>? clientId;
 
-  final TfArg<String>? objectId;
+  final RefTo<AzurermUserAssignedIdentity>? objectId;
 
-  final TfArg<String>? userAssignedIdentityId;
+  final RefTo<AzurermUserAssignedIdentity>? userAssignedIdentityId;
 
   @internal
   Map<String, Object?> encode() => {
-    'client_id': ?clientId?.toTfJson(),
-    'object_id': ?objectId?.toTfJson(),
-    'user_assigned_identity_id': ?userAssignedIdentityId?.toTfJson(),
+    'client_id': ?clientId?.encodeAs('client_id').toTfJson(),
+    'object_id': ?objectId?.encodeAs('principal_id').toTfJson(),
+    'user_assigned_identity_id': ?userAssignedIdentityId
+        ?.encodeAs('id')
+        .toTfJson(),
   };
 }
 
@@ -1489,11 +1524,13 @@ final class KubernetesClusterMicrosoftDefender {
     required this.logAnalyticsWorkspaceId,
   });
 
-  final TfArg<String> logAnalyticsWorkspaceId;
+  final RefTo<AzurermLogAnalyticsWorkspace> logAnalyticsWorkspaceId;
 
   @internal
   Map<String, Object?> encode() => {
-    'log_analytics_workspace_id': logAnalyticsWorkspaceId.toTfJson(),
+    'log_analytics_workspace_id': logAnalyticsWorkspaceId
+        .encodeAs('id')
+        .toTfJson(),
   };
 }
 
@@ -1805,9 +1842,9 @@ final class KubernetesClusterLoadBalancerProfile {
 
   final TfArg<num>? managedOutboundIpv6Count;
 
-  final TfArg<List<String>>? outboundIpAddressIds;
+  final TfArg<List<RefTo<AzurermPublicIp>>>? outboundIpAddressIds;
 
-  final TfArg<List<String>>? outboundIpPrefixIds;
+  final TfArg<List<RefTo<AzurermPublicIpPrefix>>>? outboundIpPrefixIds;
 
   final TfArg<num>? outboundPortsAllocated;
 
@@ -1817,8 +1854,8 @@ final class KubernetesClusterLoadBalancerProfile {
     'idle_timeout_in_minutes': ?idleTimeoutInMinutes?.toTfJson(),
     'managed_outbound_ip_count': ?managedOutboundIpCount?.toTfJson(),
     'managed_outbound_ipv6_count': ?managedOutboundIpv6Count?.toTfJson(),
-    'outbound_ip_address_ids': ?outboundIpAddressIds?.toTfJson(),
-    'outbound_ip_prefix_ids': ?outboundIpPrefixIds?.toTfJson(),
+    'outbound_ip_address_ids': ?outboundIpAddressIds?.encodeAs('id').toTfJson(),
+    'outbound_ip_prefix_ids': ?outboundIpPrefixIds?.encodeAs('id').toTfJson(),
     'outbound_ports_allocated': ?outboundPortsAllocated?.toTfJson(),
   };
 }
@@ -1935,7 +1972,7 @@ final class KubernetesClusterOmsAgent {
     this.retinaFlowLogsEnabled,
   });
 
-  final TfArg<String> logAnalyticsWorkspaceId;
+  final RefTo<AzurermLogAnalyticsWorkspace> logAnalyticsWorkspaceId;
 
   final TfArg<bool>? msiAuthForMonitoringEnabled;
 
@@ -1943,7 +1980,9 @@ final class KubernetesClusterOmsAgent {
 
   @internal
   Map<String, Object?> encode() => {
-    'log_analytics_workspace_id': logAnalyticsWorkspaceId.toTfJson(),
+    'log_analytics_workspace_id': logAnalyticsWorkspaceId
+        .encodeAs('id')
+        .toTfJson(),
     'msi_auth_for_monitoring_enabled': ?msiAuthForMonitoringEnabled?.toTfJson(),
     'retina_flow_logs_enabled': ?retinaFlowLogsEnabled?.toTfJson(),
   };
@@ -2012,23 +2051,23 @@ final class KubernetesClusterCertificateAuthority {
     required this.rootCertObjectName,
   });
 
-  final TfArg<String> certChainObjectName;
+  final RefTo<AzurermKeyVaultCertificate> certChainObjectName;
 
-  final TfArg<String> certObjectName;
+  final RefTo<AzurermKeyVaultCertificate> certObjectName;
 
-  final TfArg<String> keyObjectName;
+  final RefTo<AzurermKeyVaultKey> keyObjectName;
 
   final RefTo<AzurermKeyVault> keyVaultId;
 
-  final TfArg<String> rootCertObjectName;
+  final RefTo<AzurermKeyVaultCertificate> rootCertObjectName;
 
   @internal
   Map<String, Object?> encode() => {
-    'cert_chain_object_name': certChainObjectName.toTfJson(),
-    'cert_object_name': certObjectName.toTfJson(),
-    'key_object_name': keyObjectName.toTfJson(),
+    'cert_chain_object_name': certChainObjectName.encodeAs('name').toTfJson(),
+    'cert_object_name': certObjectName.encodeAs('name').toTfJson(),
+    'key_object_name': keyObjectName.encodeAs('name').toTfJson(),
     'key_vault_id': keyVaultId.encodeAs('id').toTfJson(),
-    'root_cert_object_name': rootCertObjectName.toTfJson(),
+    'root_cert_object_name': rootCertObjectName.encodeAs('name').toTfJson(),
   };
 }
 
@@ -2111,12 +2150,12 @@ final class KubernetesClusterWebAppRouting {
 
   final KubernetesClusterDefaultNginxController? defaultNginxController;
 
-  final TfArg<List<String>> dnsZoneIds;
+  final TfArg<List<RefTo<AzurermDnsZone>>> dnsZoneIds;
 
   @internal
   Map<String, Object?> encode() => {
     'default_nginx_controller': ?defaultNginxController?.toTfJson(),
-    'dns_zone_ids': dnsZoneIds.toTfJson(),
+    'dns_zone_ids': dnsZoneIds.encodeAs('id').toTfJson(),
   };
 }
 
@@ -2247,7 +2286,7 @@ final class AzurermKubernetesCluster extends Resource {
     TfArg<bool>? azurePolicyEnabled,
     TfArg<bool>? costAnalysisEnabled,
     TfArg<List<String>>? customCaTrustCertificatesBase64,
-    TfArg<String>? diskEncryptionSetId,
+    RefTo<AzurermDiskEncryptionSet>? diskEncryptionSetId,
     required KubernetesClusterDnsPrefix dnsPrefix,
     TfArg<String>? edgeZone,
     TfArg<bool>? httpApplicationRoutingEnabled,
@@ -2263,7 +2302,7 @@ final class AzurermKubernetesCluster extends Resource {
     TfArg<bool>? openServiceMeshEnabled,
     TfArg<bool>? privateClusterEnabled,
     TfArg<bool>? privateClusterPublicFqdnEnabled,
-    TfArg<String>? privateDnsZoneId,
+    RefTo<AzurermPrivateDnsZone>? privateDnsZoneId,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     TfArg<bool>? roleBasedAccessControlEnabled,
     TfArg<bool>? runCommandEnabled,
@@ -2313,7 +2352,7 @@ final class AzurermKubernetesCluster extends Resource {
            'cost_analysis_enabled': ?costAnalysisEnabled,
            'custom_ca_trust_certificates_base64':
                ?customCaTrustCertificatesBase64,
-           'disk_encryption_set_id': ?diskEncryptionSetId,
+           'disk_encryption_set_id': ?diskEncryptionSetId?.encodeAs('id'),
            ...dnsPrefix.argMap,
            'edge_zone': ?edgeZone,
            'http_application_routing_enabled': ?httpApplicationRoutingEnabled,
@@ -2330,7 +2369,7 @@ final class AzurermKubernetesCluster extends Resource {
            'private_cluster_enabled': ?privateClusterEnabled,
            'private_cluster_public_fqdn_enabled':
                ?privateClusterPublicFqdnEnabled,
-           'private_dns_zone_id': ?privateDnsZoneId,
+           'private_dns_zone_id': ?privateDnsZoneId?.encodeAs('id'),
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'role_based_access_control_enabled': ?roleBasedAccessControlEnabled,
            'run_command_enabled': ?runCommandEnabled,

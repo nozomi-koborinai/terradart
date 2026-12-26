@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../lb/azurerm_lb_backend_address_pool.dart'
+    show AzurermLbBackendAddressPool;
+import '../network/azurerm_network_interface.dart' show AzurermNetworkInterface;
+
 /// Sensitive field paths for `azurerm_network_interface_backend_address_pool_association`.
 const Set<String>
 _azurermNetworkInterfaceBackendAddressPoolAssociationSensitive = <String>{};
@@ -14,9 +18,9 @@ final class AzurermNetworkInterfaceBackendAddressPoolAssociation
     extends Resource {
   AzurermNetworkInterfaceBackendAddressPoolAssociation(
     super.localName, {
-    required TfArg<String> backendAddressPoolId,
+    required RefTo<AzurermLbBackendAddressPool> backendAddressPoolId,
     required TfArg<String> ipConfigurationName,
-    required TfArg<String> networkInterfaceId,
+    required RefTo<AzurermNetworkInterface> networkInterfaceId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -24,9 +28,9 @@ final class AzurermNetworkInterfaceBackendAddressPoolAssociation
   }) : super(
          terraformType: tfType,
          argMap: {
-           'backend_address_pool_id': backendAddressPoolId,
+           'backend_address_pool_id': backendAddressPoolId.encodeAs('id'),
            'ip_configuration_name': ipConfigurationName,
-           'network_interface_id': networkInterfaceId,
+           'network_interface_id': networkInterfaceId.encodeAs('id'),
          },
        );
 

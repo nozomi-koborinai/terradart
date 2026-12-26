@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../synapse/azurerm_synapse_workspace.dart' show AzurermSynapseWorkspace;
+
 /// Sensitive field paths for `azurerm_synapse_workspace_security_alert_policy`.
 const Set<String> _azurermSynapseWorkspaceSecurityAlertPolicySensitive =
     <String>{'storage_account_access_key'};
@@ -61,8 +64,8 @@ final class AzurermSynapseWorkspaceSecurityAlertPolicy extends Resource {
     required TfArg<String> policyState,
     TfArg<num>? retentionDays,
     Sensitive<String>? storageAccountAccessKey,
-    TfArg<String>? storageEndpoint,
-    required TfArg<String> synapseWorkspaceId,
+    RefTo<AzurermStorageAccount>? storageEndpoint,
+    required RefTo<AzurermSynapseWorkspace> synapseWorkspaceId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -76,8 +79,10 @@ final class AzurermSynapseWorkspaceSecurityAlertPolicy extends Resource {
            'policy_state': policyState,
            'retention_days': ?retentionDays,
            'storage_account_access_key': ?storageAccountAccessKey,
-           'storage_endpoint': ?storageEndpoint,
-           'synapse_workspace_id': synapseWorkspaceId,
+           'storage_endpoint': ?storageEndpoint?.encodeAs(
+             'primary_blob_endpoint',
+           ),
+           'synapse_workspace_id': synapseWorkspaceId.encodeAs('id'),
          },
        );
 

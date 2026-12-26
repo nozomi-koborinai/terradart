@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../lb/azurerm_lb.dart' show AzurermLb;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_lb_nat_pool`.
@@ -34,7 +35,7 @@ final class AzurermLbNatPool extends Resource {
     required TfArg<num> frontendPortEnd,
     required TfArg<num> frontendPortStart,
     TfArg<num>? idleTimeoutInMinutes,
-    required TfArg<String> loadbalancerId,
+    required RefTo<AzurermLb> loadbalancerId,
     required TfArg<String> name,
     required LbNatPoolProtocol protocol,
     required RefTo<AzurermResourceGroup> resourceGroupName,
@@ -52,7 +53,7 @@ final class AzurermLbNatPool extends Resource {
            'frontend_port_end': frontendPortEnd,
            'frontend_port_start': frontendPortStart,
            'idle_timeout_in_minutes': ?idleTimeoutInMinutes,
-           'loadbalancer_id': loadbalancerId,
+           'loadbalancer_id': loadbalancerId.encodeAs('id'),
            'name': name,
            'protocol': protocol,
            'resource_group_name': resourceGroupName.encodeAs('name'),

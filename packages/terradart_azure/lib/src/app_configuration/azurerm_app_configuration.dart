@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+import '../key_vault/azurerm_key_vault_key.dart' show AzurermKeyVaultKey;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_app_configuration`.
@@ -86,14 +89,16 @@ final class AppConfigurationEncryption {
     this.keyVaultKeyIdentifier,
   });
 
-  final TfArg<String>? identityClientId;
+  final RefTo<AzurermUserAssignedIdentity>? identityClientId;
 
-  final TfArg<String>? keyVaultKeyIdentifier;
+  final RefTo<AzurermKeyVaultKey>? keyVaultKeyIdentifier;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_client_id': ?identityClientId?.toTfJson(),
-    'key_vault_key_identifier': ?keyVaultKeyIdentifier?.toTfJson(),
+    'identity_client_id': ?identityClientId?.encodeAs('client_id').toTfJson(),
+    'key_vault_key_identifier': ?keyVaultKeyIdentifier
+        ?.encodeAs('id')
+        .toTfJson(),
   };
 }
 
@@ -103,13 +108,13 @@ final class AppConfigurationEncryption {
 final class AppConfigurationIdentity {
   const AppConfigurationIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }

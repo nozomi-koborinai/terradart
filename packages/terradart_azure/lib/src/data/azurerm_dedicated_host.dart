@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/azurerm_dedicated_host.dart';
+import '../compute/azurerm_dedicated_host_group.dart'
+    show AzurermDedicatedHostGroup;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_dedicated_host`.
@@ -14,7 +16,7 @@ const Set<String> _azurermDedicatedHostSensitive = <String>{};
 final class DataAzurermDedicatedHost extends Data {
   DataAzurermDedicatedHost(
     super.localName, {
-    required TfArg<String> dedicatedHostGroupName,
+    required RefTo<AzurermDedicatedHostGroup> dedicatedHostGroupName,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     super.dependsOn,
@@ -23,7 +25,7 @@ final class DataAzurermDedicatedHost extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'dedicated_host_group_name': dedicatedHostGroupName,
+           'dedicated_host_group_name': dedicatedHostGroupName.encodeAs('name'),
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },

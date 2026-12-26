@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+import '../mssql/azurerm_mssql_database.dart' show AzurermMssqlDatabase;
+
 /// Sensitive field paths for `azurerm_mssql_job_agent`.
 const Set<String> _azurermMssqlJobAgentSensitive = <String>{};
 
@@ -28,13 +32,13 @@ extension type const MssqlJobAgentSku._(TfArg<String> _)
 final class MssqlJobAgentIdentity {
   const MssqlJobAgentIdentity({required this.identityIds, required this.type});
 
-  final TfArg<List<String>> identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>> identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': identityIds.toTfJson(),
+    'identity_ids': identityIds.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -45,7 +49,7 @@ final class MssqlJobAgentIdentity {
 final class AzurermMssqlJobAgent extends Resource {
   AzurermMssqlJobAgent(
     super.localName, {
-    required TfArg<String> databaseId,
+    required RefTo<AzurermMssqlDatabase> databaseId,
     required TfArg<String> location,
     required TfArg<String> name,
     MssqlJobAgentSku? sku,
@@ -58,7 +62,7 @@ final class AzurermMssqlJobAgent extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'database_id': databaseId,
+           'database_id': databaseId.encodeAs('id'),
            'location': location,
            'name': name,
            'sku': ?sku,

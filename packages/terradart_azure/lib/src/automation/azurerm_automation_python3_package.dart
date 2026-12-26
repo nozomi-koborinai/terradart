@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../automation/azurerm_automation_account.dart'
+    show AzurermAutomationAccount;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_automation_python3_package`.
@@ -11,7 +13,7 @@ const Set<String> _azurermAutomationPython3PackageSensitive = <String>{};
 final class AzurermAutomationPython3Package extends Resource {
   AzurermAutomationPython3Package(
     super.localName, {
-    required TfArg<String> automationAccountName,
+    required RefTo<AzurermAutomationAccount> automationAccountName,
     required TfArg<String> contentUri,
     TfArg<String>? contentVersion,
     TfArg<String>? hashAlgorithm,
@@ -26,7 +28,7 @@ final class AzurermAutomationPython3Package extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'automation_account_name': automationAccountName,
+           'automation_account_name': automationAccountName.encodeAs('name'),
            'content_uri': contentUri,
            'content_version': ?contentVersion,
            'hash_algorithm': ?hashAlgorithm,

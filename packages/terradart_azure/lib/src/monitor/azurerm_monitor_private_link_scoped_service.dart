@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../monitor/azurerm_monitor_private_link_scope.dart'
+    show AzurermMonitorPrivateLinkScope;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_monitor_private_link_scoped_service`.
@@ -16,7 +18,7 @@ final class AzurermMonitorPrivateLinkScopedService extends Resource {
     required TfArg<String> linkedResourceId,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
-    required TfArg<String> scopeName,
+    required RefTo<AzurermMonitorPrivateLinkScope> scopeName,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -27,7 +29,7 @@ final class AzurermMonitorPrivateLinkScopedService extends Resource {
            'linked_resource_id': linkedResourceId,
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
-           'scope_name': scopeName,
+           'scope_name': scopeName.encodeAs('name'),
          },
        );
 

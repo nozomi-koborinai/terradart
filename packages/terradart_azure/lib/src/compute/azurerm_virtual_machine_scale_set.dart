@@ -3,9 +3,20 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/azurerm_proximity_placement_group.dart'
+    show AzurermProximityPlacementGroup;
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+import '../lb/azurerm_lb_backend_address_pool.dart'
+    show AzurermLbBackendAddressPool;
+import '../lb/azurerm_lb_nat_pool.dart' show AzurermLbNatPool;
+import '../lb/azurerm_lb_probe.dart' show AzurermLbProbe;
+import '../network/azurerm_application_security_group.dart'
+    show AzurermApplicationSecurityGroup;
 import '../network/azurerm_network_security_group.dart'
     show AzurermNetworkSecurityGroup;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_virtual_machine_scale_set`.
@@ -115,12 +126,12 @@ final class VirtualMachineScaleSetBootDiagnostics {
 
   final TfArg<bool>? enabled;
 
-  final TfArg<String> storageUri;
+  final RefTo<AzurermStorageAccount> storageUri;
 
   @internal
   Map<String, Object?> encode() => {
     'enabled': ?enabled?.toTfJson(),
-    'storage_uri': storageUri.toTfJson(),
+    'storage_uri': storageUri.encodeAs('primary_blob_endpoint').toTfJson(),
   };
 }
 
@@ -174,13 +185,13 @@ final class VirtualMachineScaleSetExtension {
 final class VirtualMachineScaleSetIdentity {
   const VirtualMachineScaleSetIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -256,11 +267,13 @@ final class VirtualMachineScaleSetIpConfiguration {
 
   final TfArg<List<String>>? applicationGatewayBackendAddressPoolIds;
 
-  final TfArg<List<String>>? applicationSecurityGroupIds;
+  final TfArg<List<RefTo<AzurermApplicationSecurityGroup>>>?
+  applicationSecurityGroupIds;
 
-  final TfArg<List<String>>? loadBalancerBackendAddressPoolIds;
+  final TfArg<List<RefTo<AzurermLbBackendAddressPool>>>?
+  loadBalancerBackendAddressPoolIds;
 
-  final TfArg<List<String>>? loadBalancerInboundNatRulesIds;
+  final TfArg<List<RefTo<AzurermLbNatPool>>>? loadBalancerInboundNatRulesIds;
 
   final TfArg<String> name;
 
@@ -275,11 +288,15 @@ final class VirtualMachineScaleSetIpConfiguration {
   Map<String, Object?> encode() => {
     'application_gateway_backend_address_pool_ids':
         ?applicationGatewayBackendAddressPoolIds?.toTfJson(),
-    'application_security_group_ids': ?applicationSecurityGroupIds?.toTfJson(),
+    'application_security_group_ids': ?applicationSecurityGroupIds
+        ?.encodeAs('id')
+        .toTfJson(),
     'load_balancer_backend_address_pool_ids': ?loadBalancerBackendAddressPoolIds
-        ?.toTfJson(),
+        ?.encodeAs('id')
+        .toTfJson(),
     'load_balancer_inbound_nat_rules_ids': ?loadBalancerInboundNatRulesIds
-        ?.toTfJson(),
+        ?.encodeAs('id')
+        .toTfJson(),
     'name': name.toTfJson(),
     'primary': primary.toTfJson(),
     'subnet_id': subnetId.encodeAs('id').toTfJson(),
@@ -714,13 +731,13 @@ final class AzurermVirtualMachineScaleSet extends Resource {
     super.localName, {
     TfArg<bool>? automaticOsUpgrade,
     VirtualMachineScaleSetEvictionPolicy? evictionPolicy,
-    TfArg<String>? healthProbeId,
+    RefTo<AzurermLbProbe>? healthProbeId,
     VirtualMachineScaleSetLicenseType? licenseType,
     required TfArg<String> location,
     required TfArg<String> name,
     TfArg<bool>? overprovision,
     VirtualMachineScaleSetPriority? priority,
-    TfArg<String>? proximityPlacementGroupId,
+    RefTo<AzurermProximityPlacementGroup>? proximityPlacementGroupId,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     TfArg<bool>? singlePlacementGroup,
     TfArg<Map<String, String>>? tags,
@@ -750,13 +767,15 @@ final class AzurermVirtualMachineScaleSet extends Resource {
          argMap: {
            'automatic_os_upgrade': ?automaticOsUpgrade,
            'eviction_policy': ?evictionPolicy,
-           'health_probe_id': ?healthProbeId,
+           'health_probe_id': ?healthProbeId?.encodeAs('id'),
            'license_type': ?licenseType,
            'location': location,
            'name': name,
            'overprovision': ?overprovision,
            'priority': ?priority,
-           'proximity_placement_group_id': ?proximityPlacementGroupId,
+           'proximity_placement_group_id': ?proximityPlacementGroupId?.encodeAs(
+             'id',
+           ),
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'single_placement_group': ?singlePlacementGroup,
            'tags': ?tags,

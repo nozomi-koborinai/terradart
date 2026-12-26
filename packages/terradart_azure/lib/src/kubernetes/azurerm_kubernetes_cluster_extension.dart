@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../kubernetes/azurerm_kubernetes_cluster.dart'
+    show AzurermKubernetesCluster;
+
 /// Sensitive field paths for `azurerm_kubernetes_cluster_extension`.
 const Set<String> _azurermKubernetesClusterExtensionSensitive = <String>{};
 
@@ -192,7 +195,7 @@ final class KubernetesClusterExtensionPlan {
 final class AzurermKubernetesClusterExtension extends Resource {
   AzurermKubernetesClusterExtension(
     super.localName, {
-    required TfArg<String> clusterId,
+    required RefTo<AzurermKubernetesCluster> clusterId,
     TfArg<Map<String, String>>? configurationProtectedSettings,
     TfArg<Map<String, String>>? configurationSettings,
     required TfArg<String> extensionType,
@@ -207,7 +210,7 @@ final class AzurermKubernetesClusterExtension extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cluster_id': clusterId,
+           'cluster_id': clusterId.encodeAs('id'),
            'configuration_protected_settings': ?configurationProtectedSettings,
            'configuration_settings': ?configurationSettings,
            'extension_type': extensionType,

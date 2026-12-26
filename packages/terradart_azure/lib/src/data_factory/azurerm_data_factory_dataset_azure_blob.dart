@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_factory/azurerm_data_factory.dart' show AzurermDataFactory;
+import '../data_factory/azurerm_data_factory_linked_service_azure_blob_storage.dart'
+    show AzurermDataFactoryLinkedServiceAzureBlobStorage;
+
 /// Sensitive field paths for `azurerm_data_factory_dataset_azure_blob`.
 const Set<String> _azurermDataFactoryDatasetAzureBlobSensitive = <String>{};
 
@@ -100,13 +104,14 @@ final class AzurermDataFactoryDatasetAzureBlob extends Resource {
     super.localName, {
     TfArg<Map<String, String>>? additionalProperties,
     TfArg<List<String>>? annotations,
-    required TfArg<String> dataFactoryId,
+    required RefTo<AzurermDataFactory> dataFactoryId,
     TfArg<String>? description,
     TfArg<bool>? dynamicFilenameEnabled,
     TfArg<bool>? dynamicPathEnabled,
     TfArg<String>? filename,
     TfArg<String>? folder,
-    required TfArg<String> linkedServiceName,
+    required RefTo<AzurermDataFactoryLinkedServiceAzureBlobStorage>
+    linkedServiceName,
     required TfArg<String> name,
     TfArg<Map<String, String>>? parameters,
     TfArg<String>? path,
@@ -120,13 +125,13 @@ final class AzurermDataFactoryDatasetAzureBlob extends Resource {
          argMap: {
            'additional_properties': ?additionalProperties,
            'annotations': ?annotations,
-           'data_factory_id': dataFactoryId,
+           'data_factory_id': dataFactoryId.encodeAs('id'),
            'description': ?description,
            'dynamic_filename_enabled': ?dynamicFilenameEnabled,
            'dynamic_path_enabled': ?dynamicPathEnabled,
            'filename': ?filename,
            'folder': ?folder,
-           'linked_service_name': linkedServiceName,
+           'linked_service_name': linkedServiceName.encodeAs('name'),
            'name': name,
            'parameters': ?parameters,
            'path': ?path,

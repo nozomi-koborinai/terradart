@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../lb/azurerm_lb.dart' show AzurermLb;
+import '../lb/azurerm_lb_backend_address_pool.dart'
+    show AzurermLbBackendAddressPool;
+import '../lb/azurerm_lb_probe.dart' show AzurermLbProbe;
+
 /// Sensitive field paths for `azurerm_lb_rule`.
 const Set<String> _azurermLbRuleSensitive = <String>{};
 
@@ -26,7 +31,7 @@ extension type const LbRuleProtocol._(TfArg<String> _)
 final class AzurermLbRule extends Resource {
   AzurermLbRule(
     super.localName, {
-    TfArg<List<String>>? backendAddressPoolIds,
+    TfArg<List<RefTo<AzurermLbBackendAddressPool>>>? backendAddressPoolIds,
     required TfArg<num> backendPort,
     TfArg<bool>? disableOutboundSnat,
     TfArg<bool>? floatingIpEnabled,
@@ -34,9 +39,9 @@ final class AzurermLbRule extends Resource {
     required TfArg<num> frontendPort,
     TfArg<num>? idleTimeoutInMinutes,
     TfArg<String>? loadDistribution,
-    required TfArg<String> loadbalancerId,
+    required RefTo<AzurermLb> loadbalancerId,
     required TfArg<String> name,
-    TfArg<String>? probeId,
+    RefTo<AzurermLbProbe>? probeId,
     required LbRuleProtocol protocol,
     TfArg<bool>? tcpResetEnabled,
     super.lifecycle,
@@ -46,7 +51,7 @@ final class AzurermLbRule extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'backend_address_pool_ids': ?backendAddressPoolIds,
+           'backend_address_pool_ids': ?backendAddressPoolIds?.encodeAs('id'),
            'backend_port': backendPort,
            'disable_outbound_snat': ?disableOutboundSnat,
            'floating_ip_enabled': ?floatingIpEnabled,
@@ -54,9 +59,9 @@ final class AzurermLbRule extends Resource {
            'frontend_port': frontendPort,
            'idle_timeout_in_minutes': ?idleTimeoutInMinutes,
            'load_distribution': ?loadDistribution,
-           'loadbalancer_id': loadbalancerId,
+           'loadbalancer_id': loadbalancerId.encodeAs('id'),
            'name': name,
-           'probe_id': ?probeId,
+           'probe_id': ?probeId?.encodeAs('id'),
            'protocol': protocol,
            'tcp_reset_enabled': ?tcpResetEnabled,
          },

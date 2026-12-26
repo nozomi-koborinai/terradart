@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+import '../key_vault/azurerm_key_vault.dart' show AzurermKeyVault;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
 
@@ -94,13 +97,13 @@ extension type const BatchAccountStorageAccountAuthenticationMode._(
 final class BatchAccountIdentity {
   const BatchAccountIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -111,12 +114,15 @@ final class BatchAccountIdentity {
 final class BatchAccountKeyVaultReference {
   const BatchAccountKeyVaultReference({required this.id, required this.url});
 
-  final TfArg<String> id;
+  final RefTo<AzurermKeyVault> id;
 
-  final TfArg<String> url;
+  final RefTo<AzurermKeyVault> url;
 
   @internal
-  Map<String, Object?> encode() => {'id': id.toTfJson(), 'url': url.toTfJson()};
+  Map<String, Object?> encode() => {
+    'id': id.encodeAs('id').toTfJson(),
+    'url': url.encodeAs('vault_uri').toTfJson(),
+  };
 }
 
 /// Typed helper for the `network_profile` block of
@@ -236,7 +242,7 @@ final class AzurermBatchAccount extends Resource {
     BatchAccountStorageAccountAuthenticationMode?
     storageAccountAuthenticationMode,
     RefTo<AzurermStorageAccount>? storageAccountId,
-    TfArg<String>? storageAccountNodeIdentity,
+    RefTo<AzurermUserAssignedIdentity>? storageAccountNodeIdentity,
     TfArg<Map<String, String>>? tags,
     BatchAccountIdentity? identity,
     BatchAccountKeyVaultReference? keyVaultReference,
@@ -258,7 +264,8 @@ final class AzurermBatchAccount extends Resource {
            'storage_account_authentication_mode':
                ?storageAccountAuthenticationMode,
            'storage_account_id': ?storageAccountId?.encodeAs('id'),
-           'storage_account_node_identity': ?storageAccountNodeIdentity,
+           'storage_account_node_identity': ?storageAccountNodeIdentity
+               ?.encodeAs('id'),
            'tags': ?tags,
            if (identity != null) 'identity': TfArg.literal(identity.encode()),
            if (keyVaultReference != null)

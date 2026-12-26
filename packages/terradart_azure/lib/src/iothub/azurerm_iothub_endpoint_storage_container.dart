@@ -3,7 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+import '../iothub/azurerm_iothub.dart' show AzurermIothub;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../storage/azurerm_storage_container.dart' show AzurermStorageContainer;
 
 /// Sensitive field paths for `azurerm_iothub_endpoint_storage_container`.
 const Set<String> _azurermIothubEndpointStorageContainerSensitive = <String>{
@@ -24,7 +29,7 @@ sealed class IothubEndpointStorageContainerConnection {
 
   /// Sets `endpoint_uri`.
   const factory IothubEndpointStorageContainerConnection.endpointUri(
-    TfArg<String> endpointUri,
+    RefTo<AzurermStorageAccount> endpointUri,
   ) = IothubEndpointStorageContainerConnectionEndpointUri;
 
   /// The Terraform argument this choice sets.
@@ -69,7 +74,7 @@ final class IothubEndpointStorageContainerConnectionEndpointUri
     extends IothubEndpointStorageContainerConnection {
   const IothubEndpointStorageContainerConnectionEndpointUri(this.endpointUri);
 
-  final TfArg<String> endpointUri;
+  final RefTo<AzurermStorageAccount> endpointUri;
 
   @internal
   @override
@@ -77,11 +82,15 @@ final class IothubEndpointStorageContainerConnectionEndpointUri
 
   @internal
   @override
-  Map<String, Object?> encode() => {'endpoint_uri': endpointUri.toTfJson()};
+  Map<String, Object?> encode() => {
+    'endpoint_uri': endpointUri.encodeAs('primary_blob_endpoint').toTfJson(),
+  };
 
   @internal
   @override
-  Map<String, TfArg<Object?>> get argMap => {'endpoint_uri': endpointUri};
+  Map<String, TfArg<Object?>> get argMap => {
+    'endpoint_uri': endpointUri.encodeAs('primary_blob_endpoint'),
+  };
 }
 
 /// Factory wrapper for `azurerm_iothub_endpoint_storage_container`.
@@ -93,11 +102,11 @@ final class AzurermIothubEndpointStorageContainer extends Resource {
     TfArg<String>? authenticationType,
     TfArg<num>? batchFrequencyInSeconds,
     required IothubEndpointStorageContainerConnection connection,
-    required TfArg<String> containerName,
+    required RefTo<AzurermStorageContainer> containerName,
     TfArg<String>? encoding,
     TfArg<String>? fileNameFormat,
-    TfArg<String>? identityId,
-    required TfArg<String> iothubId,
+    RefTo<AzurermUserAssignedIdentity>? identityId,
+    required RefTo<AzurermIothub> iothubId,
     TfArg<num>? maxChunkSizeInBytes,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
@@ -112,11 +121,11 @@ final class AzurermIothubEndpointStorageContainer extends Resource {
            'authentication_type': ?authenticationType,
            'batch_frequency_in_seconds': ?batchFrequencyInSeconds,
            ...connection.argMap,
-           'container_name': containerName,
+           'container_name': containerName.encodeAs('name'),
            'encoding': ?encoding,
            'file_name_format': ?fileNameFormat,
-           'identity_id': ?identityId,
-           'iothub_id': iothubId,
+           'identity_id': ?identityId?.encodeAs('id'),
+           'iothub_id': iothubId.encodeAs('id'),
            'max_chunk_size_in_bytes': ?maxChunkSizeInBytes,
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),

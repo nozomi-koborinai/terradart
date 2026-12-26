@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../logic/azurerm_logic_app_workflow.dart' show AzurermLogicAppWorkflow;
+
 /// Sensitive field paths for `azurerm_logic_app_trigger_http_request`.
 const Set<String> _azurermLogicAppTriggerHttpRequestSensitive = <String>{};
 
@@ -39,7 +41,7 @@ extension type const LogicAppTriggerHttpRequestMethod._(TfArg<String> _)
 final class AzurermLogicAppTriggerHttpRequest extends Resource {
   AzurermLogicAppTriggerHttpRequest(
     super.localName, {
-    required TfArg<String> logicAppId,
+    required RefTo<AzurermLogicAppWorkflow> logicAppId,
     LogicAppTriggerHttpRequestMethod? method,
     required TfArg<String> name,
     TfArg<String>? relativePath,
@@ -51,7 +53,7 @@ final class AzurermLogicAppTriggerHttpRequest extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'logic_app_id': logicAppId,
+           'logic_app_id': logicAppId.encodeAs('id'),
            'method': ?method,
            'name': name,
            'relative_path': ?relativePath,

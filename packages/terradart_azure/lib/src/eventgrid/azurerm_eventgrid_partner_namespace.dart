@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../eventgrid/azurerm_eventgrid_partner_registration.dart'
+    show AzurermEventgridPartnerRegistration;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_eventgrid_partner_namespace`.
@@ -101,7 +103,7 @@ final class AzurermEventgridPartnerNamespace extends Resource {
     TfArg<bool>? localAuthenticationEnabled,
     required TfArg<String> location,
     required TfArg<String> name,
-    required TfArg<String> partnerRegistrationId,
+    required RefTo<AzurermEventgridPartnerRegistration> partnerRegistrationId,
     EventgridPartnerNamespacePartnerTopicRoutingMode? partnerTopicRoutingMode,
     EventgridPartnerNamespacePublicNetworkAccess? publicNetworkAccess,
     required RefTo<AzurermResourceGroup> resourceGroupName,
@@ -117,7 +119,7 @@ final class AzurermEventgridPartnerNamespace extends Resource {
            'local_authentication_enabled': ?localAuthenticationEnabled,
            'location': location,
            'name': name,
-           'partner_registration_id': partnerRegistrationId,
+           'partner_registration_id': partnerRegistrationId.encodeAs('id'),
            'partner_topic_routing_mode': ?partnerTopicRoutingMode,
            'public_network_access': ?publicNetworkAccess,
            'resource_group_name': resourceGroupName.encodeAs('name'),

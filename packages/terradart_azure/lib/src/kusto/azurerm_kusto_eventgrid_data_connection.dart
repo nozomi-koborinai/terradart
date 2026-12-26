@@ -2,6 +2,13 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../eventgrid/azurerm_eventgrid_event_subscription.dart'
+    show AzurermEventgridEventSubscription;
+import '../eventhub/azurerm_eventhub.dart' show AzurermEventhub;
+import '../eventhub/azurerm_eventhub_consumer_group.dart'
+    show AzurermEventhubConsumerGroup;
+import '../kusto/azurerm_kusto_cluster.dart' show AzurermKustoCluster;
+import '../kusto/azurerm_kusto_database.dart' show AzurermKustoDatabase;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
 
@@ -147,13 +154,13 @@ final class AzurermKustoEventgridDataConnection extends Resource {
   AzurermKustoEventgridDataConnection(
     super.localName, {
     KustoEventgridDataConnectionBlobStorageEventType? blobStorageEventType,
-    required TfArg<String> clusterName,
+    required RefTo<AzurermKustoCluster> clusterName,
     KustoEventgridDataConnectionDataFormat? dataFormat,
-    required TfArg<String> databaseName,
+    required RefTo<AzurermKustoDatabase> databaseName,
     KustoEventgridDataConnectionDatabaseRoutingType? databaseRoutingType,
-    TfArg<String>? eventgridEventSubscriptionId,
-    required TfArg<String> eventhubConsumerGroupName,
-    required TfArg<String> eventhubId,
+    RefTo<AzurermEventgridEventSubscription>? eventgridEventSubscriptionId,
+    required RefTo<AzurermEventhubConsumerGroup> eventhubConsumerGroupName,
+    required RefTo<AzurermEventhub> eventhubId,
     required TfArg<String> location,
     TfArg<String>? managedIdentityId,
     TfArg<String>? mappingRuleName,
@@ -170,13 +177,16 @@ final class AzurermKustoEventgridDataConnection extends Resource {
          terraformType: tfType,
          argMap: {
            'blob_storage_event_type': ?blobStorageEventType,
-           'cluster_name': clusterName,
+           'cluster_name': clusterName.encodeAs('name'),
            'data_format': ?dataFormat,
-           'database_name': databaseName,
+           'database_name': databaseName.encodeAs('name'),
            'database_routing_type': ?databaseRoutingType,
-           'eventgrid_event_subscription_id': ?eventgridEventSubscriptionId,
-           'eventhub_consumer_group_name': eventhubConsumerGroupName,
-           'eventhub_id': eventhubId,
+           'eventgrid_event_subscription_id': ?eventgridEventSubscriptionId
+               ?.encodeAs('id'),
+           'eventhub_consumer_group_name': eventhubConsumerGroupName.encodeAs(
+             'name',
+           ),
+           'eventhub_id': eventhubId.encodeAs('id'),
            'location': location,
            'managed_identity_id': ?managedIdentityId,
            'mapping_rule_name': ?mappingRuleName,

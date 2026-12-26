@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../container_registry/azurerm_container_registry.dart'
+    show AzurermContainerRegistry;
+import '../key_vault/azurerm_key_vault_secret.dart' show AzurermKeyVaultSecret;
+
 /// Sensitive field paths for `azurerm_container_registry_credential_set`.
 const Set<String> _azurermContainerRegistryCredentialSetSensitive = <String>{};
 
@@ -15,14 +19,18 @@ final class ContainerRegistryCredentialSetAuthenticationCredentials {
     required this.usernameSecretId,
   });
 
-  final TfArg<String> passwordSecretId;
+  final RefTo<AzurermKeyVaultSecret> passwordSecretId;
 
-  final TfArg<String> usernameSecretId;
+  final RefTo<AzurermKeyVaultSecret> usernameSecretId;
 
   @internal
   Map<String, Object?> encode() => {
-    'password_secret_id': passwordSecretId.toTfJson(),
-    'username_secret_id': usernameSecretId.toTfJson(),
+    'password_secret_id': passwordSecretId
+        .encodeAs('versionless_id')
+        .toTfJson(),
+    'username_secret_id': usernameSecretId
+        .encodeAs('versionless_id')
+        .toTfJson(),
   };
 }
 
@@ -42,7 +50,7 @@ final class ContainerRegistryCredentialSetIdentity {
 final class AzurermContainerRegistryCredentialSet extends Resource {
   AzurermContainerRegistryCredentialSet(
     super.localName, {
-    required TfArg<String> containerRegistryId,
+    required RefTo<AzurermContainerRegistry> containerRegistryId,
     required TfArg<String> loginServer,
     required TfArg<String> name,
     required ContainerRegistryCredentialSetAuthenticationCredentials
@@ -55,7 +63,7 @@ final class AzurermContainerRegistryCredentialSet extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'container_registry_id': containerRegistryId,
+           'container_registry_id': containerRegistryId.encodeAs('id'),
            'login_server': loginServer,
            'name': name,
            'authentication_credentials': TfArg.literal(

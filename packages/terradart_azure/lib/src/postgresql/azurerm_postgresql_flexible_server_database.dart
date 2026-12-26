@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../postgresql/azurerm_postgresql_flexible_server.dart'
+    show AzurermPostgresqlFlexibleServer;
+
 /// Sensitive field paths for `azurerm_postgresql_flexible_server_database`.
 const Set<String> _azurermPostgresqlFlexibleServerDatabaseSensitive =
     <String>{};
@@ -15,7 +18,7 @@ final class AzurermPostgresqlFlexibleServerDatabase extends Resource {
     TfArg<String>? charset,
     TfArg<String>? collation,
     required TfArg<String> name,
-    required TfArg<String> serverId,
+    required RefTo<AzurermPostgresqlFlexibleServer> serverId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -26,7 +29,7 @@ final class AzurermPostgresqlFlexibleServerDatabase extends Resource {
            'charset': ?charset,
            'collation': ?collation,
            'name': name,
-           'server_id': serverId,
+           'server_id': serverId.encodeAs('id'),
          },
        );
 

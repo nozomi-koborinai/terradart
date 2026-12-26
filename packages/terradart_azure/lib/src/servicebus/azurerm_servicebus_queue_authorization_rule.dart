@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../servicebus/azurerm_servicebus_queue.dart'
+    show AzurermServicebusQueue;
+
 /// Sensitive field paths for `azurerm_servicebus_queue_authorization_rule`.
 const Set<String> _azurermServicebusQueueAuthorizationRuleSensitive = <String>{
   'primary_connection_string',
@@ -21,7 +24,7 @@ final class AzurermServicebusQueueAuthorizationRule extends Resource {
     TfArg<bool>? listen,
     TfArg<bool>? manage,
     required TfArg<String> name,
-    required TfArg<String> queueId,
+    required RefTo<AzurermServicebusQueue> queueId,
     TfArg<bool>? send,
     super.lifecycle,
     super.dependsOn,
@@ -33,7 +36,7 @@ final class AzurermServicebusQueueAuthorizationRule extends Resource {
            'listen': ?listen,
            'manage': ?manage,
            'name': name,
-           'queue_id': queueId,
+           'queue_id': queueId.encodeAs('id'),
            'send': ?send,
          },
        );

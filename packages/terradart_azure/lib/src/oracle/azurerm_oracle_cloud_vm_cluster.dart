@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../network/azurerm_virtual_network.dart' show AzurermVirtualNetwork;
+import '../oracle/azurerm_oracle_exadata_infrastructure.dart'
+    show AzurermOracleExadataInfrastructure;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
@@ -81,7 +83,8 @@ final class AzurermOracleCloudVmCluster extends Resource {
   AzurermOracleCloudVmCluster(
     super.localName, {
     TfArg<String>? backupSubnetCidr,
-    required TfArg<String> cloudExadataInfrastructureId,
+    required RefTo<AzurermOracleExadataInfrastructure>
+    cloudExadataInfrastructureId,
     TfArg<String>? clusterName,
     required TfArg<num> cpuCoreCount,
     TfArg<num>? dataStoragePercentage,
@@ -118,7 +121,8 @@ final class AzurermOracleCloudVmCluster extends Resource {
          terraformType: tfType,
          argMap: {
            'backup_subnet_cidr': ?backupSubnetCidr,
-           'cloud_exadata_infrastructure_id': cloudExadataInfrastructureId,
+           'cloud_exadata_infrastructure_id': cloudExadataInfrastructureId
+               .encodeAs('id'),
            'cluster_name': ?clusterName,
            'cpu_core_count': cpuCoreCount,
            'data_storage_percentage': ?dataStoragePercentage,

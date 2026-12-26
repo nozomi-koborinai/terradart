@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../kusto/azurerm_kusto_database.dart' show AzurermKustoDatabase;
+
 /// Sensitive field paths for `azurerm_kusto_script`.
 const Set<String> _azurermKustoScriptSensitive = <String>{
   'sas_token',
@@ -122,7 +124,7 @@ final class AzurermKustoScript extends Resource {
   AzurermKustoScript(
     super.localName, {
     TfArg<bool>? continueOnErrorsEnabled,
-    required TfArg<String> databaseId,
+    required RefTo<AzurermKustoDatabase> databaseId,
     TfArg<String>? forceAnUpdateWhenValueChanged,
     required TfArg<String> name,
     KustoScriptPrincipalPermissionsAction? principalPermissionsAction,
@@ -137,7 +139,7 @@ final class AzurermKustoScript extends Resource {
          terraformType: tfType,
          argMap: {
            'continue_on_errors_enabled': ?continueOnErrorsEnabled,
-           'database_id': databaseId,
+           'database_id': databaseId.encodeAs('id'),
            'force_an_update_when_value_changed': ?forceAnUpdateWhenValueChanged,
            'name': name,
            'principal_permissions_action': ?principalPermissionsAction,

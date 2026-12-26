@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../spring_cloud/azurerm_spring_cloud_service.dart'
+    show AzurermSpringCloudService;
+
 /// Sensitive field paths for `azurerm_spring_cloud_dev_tool_portal`.
 const Set<String> _azurermSpringCloudDevToolPortalSensitive = <String>{};
 
@@ -58,7 +61,7 @@ final class AzurermSpringCloudDevToolPortal extends Resource {
     TfArg<bool>? applicationLiveViewEnabled,
     required SpringCloudDevToolPortalName name,
     TfArg<bool>? publicNetworkAccessEnabled,
-    required TfArg<String> springCloudServiceId,
+    required RefTo<AzurermSpringCloudService> springCloudServiceId,
     SpringCloudDevToolPortalSso? sso,
     super.lifecycle,
     super.dependsOn,
@@ -71,7 +74,7 @@ final class AzurermSpringCloudDevToolPortal extends Resource {
            'application_live_view_enabled': ?applicationLiveViewEnabled,
            'name': name,
            'public_network_access_enabled': ?publicNetworkAccessEnabled,
-           'spring_cloud_service_id': springCloudServiceId,
+           'spring_cloud_service_id': springCloudServiceId.encodeAs('id'),
            if (sso != null) 'sso': TfArg.literal(sso.encode()),
          },
        );

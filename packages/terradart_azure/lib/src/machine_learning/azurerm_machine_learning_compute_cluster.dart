@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+import '../machine_learning/azurerm_machine_learning_workspace.dart'
+    show AzurermMachineLearningWorkspace;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_machine_learning_compute_cluster`.
@@ -42,13 +46,13 @@ final class MachineLearningComputeClusterIdentity {
     required this.type,
   });
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -109,7 +113,7 @@ final class AzurermMachineLearningComputeCluster extends Resource {
     TfArg<String>? description,
     TfArg<bool>? localAuthEnabled,
     required TfArg<String> location,
-    required TfArg<String> machineLearningWorkspaceId,
+    required RefTo<AzurermMachineLearningWorkspace> machineLearningWorkspaceId,
     required TfArg<String> name,
     TfArg<bool>? nodePublicIpEnabled,
     TfArg<bool>? sshPublicAccessEnabled,
@@ -130,7 +134,9 @@ final class AzurermMachineLearningComputeCluster extends Resource {
            'description': ?description,
            'local_auth_enabled': ?localAuthEnabled,
            'location': location,
-           'machine_learning_workspace_id': machineLearningWorkspaceId,
+           'machine_learning_workspace_id': machineLearningWorkspaceId.encodeAs(
+             'id',
+           ),
            'name': name,
            'node_public_ip_enabled': ?nodePublicIpEnabled,
            'ssh_public_access_enabled': ?sshPublicAccessEnabled,

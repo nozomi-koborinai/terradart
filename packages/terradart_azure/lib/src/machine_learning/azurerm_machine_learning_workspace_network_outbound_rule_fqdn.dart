@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../machine_learning/azurerm_machine_learning_workspace.dart'
+    show AzurermMachineLearningWorkspace;
+
 /// Sensitive field paths for `azurerm_machine_learning_workspace_network_outbound_rule_fqdn`.
 const Set<String>
 _azurermMachineLearningWorkspaceNetworkOutboundRuleFqdnSensitive = <String>{};
@@ -13,7 +16,7 @@ final class AzurermMachineLearningWorkspaceNetworkOutboundRuleFqdn
     super.localName, {
     required TfArg<String> destinationFqdn,
     required TfArg<String> name,
-    required TfArg<String> workspaceId,
+    required RefTo<AzurermMachineLearningWorkspace> workspaceId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -23,7 +26,7 @@ final class AzurermMachineLearningWorkspaceNetworkOutboundRuleFqdn
          argMap: {
            'destination_fqdn': destinationFqdn,
            'name': name,
-           'workspace_id': workspaceId,
+           'workspace_id': workspaceId.encodeAs('id'),
          },
        );
 

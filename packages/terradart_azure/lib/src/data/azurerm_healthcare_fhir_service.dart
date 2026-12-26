@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../healthcare/azurerm_healthcare_fhir_service.dart';
+import '../healthcare/azurerm_healthcare_workspace.dart'
+    show AzurermHealthcareWorkspace;
 
 /// Sensitive field paths for `azurerm_healthcare_fhir_service`.
 const Set<String> _azurermHealthcareFhirServiceSensitive = <String>{};
@@ -16,13 +18,17 @@ final class DataAzurermHealthcareFhirService extends Data {
     super.localName, {
     required TfArg<String> name,
     TfArg<Map<String, String>>? tags,
-    required TfArg<String> workspaceId,
+    required RefTo<AzurermHealthcareWorkspace> workspaceId,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'name': name, 'tags': ?tags, 'workspace_id': workspaceId},
+         argMap: {
+           'name': name,
+           'tags': ?tags,
+           'workspace_id': workspaceId.encodeAs('id'),
+         },
        );
 
   static const String tfType = 'azurerm_healthcare_fhir_service';

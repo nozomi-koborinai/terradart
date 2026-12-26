@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../logic/azurerm_logic_app_integration_account.dart'
+    show AzurermLogicAppIntegrationAccount;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_logic_app_integration_account_session`.
@@ -15,7 +17,7 @@ final class AzurermLogicAppIntegrationAccountSession extends Resource {
   AzurermLogicAppIntegrationAccountSession(
     super.localName, {
     required TfArg<String> content,
-    required TfArg<String> integrationAccountName,
+    required RefTo<AzurermLogicAppIntegrationAccount> integrationAccountName,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     super.lifecycle,
@@ -26,7 +28,7 @@ final class AzurermLogicAppIntegrationAccountSession extends Resource {
          terraformType: tfType,
          argMap: {
            'content': content,
-           'integration_account_name': integrationAccountName,
+           'integration_account_name': integrationAccountName.encodeAs('name'),
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },

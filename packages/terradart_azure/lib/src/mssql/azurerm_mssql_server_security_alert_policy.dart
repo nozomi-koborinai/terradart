@@ -2,7 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../mssql/azurerm_mssql_server.dart' show AzurermMssqlServer;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
 
 /// Sensitive field paths for `azurerm_mssql_server_security_alert_policy`.
 const Set<String> _azurermMssqlServerSecurityAlertPolicySensitive = <String>{
@@ -82,10 +84,10 @@ final class AzurermMssqlServerSecurityAlertPolicy extends Resource {
     TfArg<List<String>>? emailAddresses,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     TfArg<num>? retentionDays,
-    required TfArg<String> serverName,
+    required RefTo<AzurermMssqlServer> serverName,
     required MssqlServerSecurityAlertPolicyState state,
     Sensitive<String>? storageAccountAccessKey,
-    TfArg<String>? storageEndpoint,
+    RefTo<AzurermStorageAccount>? storageEndpoint,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -98,10 +100,12 @@ final class AzurermMssqlServerSecurityAlertPolicy extends Resource {
            'email_addresses': ?emailAddresses,
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'retention_days': ?retentionDays,
-           'server_name': serverName,
+           'server_name': serverName.encodeAs('name'),
            'state': state,
            'storage_account_access_key': ?storageAccountAccessKey,
-           'storage_endpoint': ?storageEndpoint,
+           'storage_endpoint': ?storageEndpoint?.encodeAs(
+             'primary_blob_endpoint',
+           ),
          },
        );
 

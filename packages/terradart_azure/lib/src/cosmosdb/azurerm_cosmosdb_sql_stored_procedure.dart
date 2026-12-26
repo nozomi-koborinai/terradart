@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cosmosdb/azurerm_cosmosdb_account.dart' show AzurermCosmosdbAccount;
+import '../cosmosdb/azurerm_cosmosdb_sql_container.dart'
+    show AzurermCosmosdbSqlContainer;
+import '../cosmosdb/azurerm_cosmosdb_sql_database.dart'
+    show AzurermCosmosdbSqlDatabase;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_cosmosdb_sql_stored_procedure`.
@@ -13,10 +18,10 @@ const Set<String> _azurermCosmosdbSqlStoredProcedureSensitive = <String>{};
 final class AzurermCosmosdbSqlStoredProcedure extends Resource {
   AzurermCosmosdbSqlStoredProcedure(
     super.localName, {
-    required TfArg<String> accountName,
+    required RefTo<AzurermCosmosdbAccount> accountName,
     required TfArg<String> body,
-    required TfArg<String> containerName,
-    required TfArg<String> databaseName,
+    required RefTo<AzurermCosmosdbSqlContainer> containerName,
+    required RefTo<AzurermCosmosdbSqlDatabase> databaseName,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     super.lifecycle,
@@ -26,10 +31,10 @@ final class AzurermCosmosdbSqlStoredProcedure extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'account_name': accountName,
+           'account_name': accountName.encodeAs('name'),
            'body': body,
-           'container_name': containerName,
-           'database_name': databaseName,
+           'container_name': containerName.encodeAs('name'),
+           'database_name': databaseName.encodeAs('name'),
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },

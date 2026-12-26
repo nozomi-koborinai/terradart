@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../monitor/azurerm_monitor_action_group.dart'
+    show AzurermMonitorActionGroup;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_monitor_smart_detector_alert_rule`.
@@ -101,14 +103,14 @@ final class MonitorSmartDetectorAlertRuleActionGroup {
 
   final TfArg<String>? emailSubject;
 
-  final TfArg<List<String>> ids;
+  final TfArg<List<RefTo<AzurermMonitorActionGroup>>> ids;
 
   final TfArg<String>? webhookPayload;
 
   @internal
   Map<String, Object?> encode() => {
     'email_subject': ?emailSubject?.toTfJson(),
-    'ids': ids.toTfJson(),
+    'ids': ids.encodeAs('id').toTfJson(),
     'webhook_payload': ?webhookPayload?.toTfJson(),
   };
 }

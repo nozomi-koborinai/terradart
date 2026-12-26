@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../private_dns/azurerm_private_dns_resolver_dns_forwarding_ruleset.dart'
+    show AzurermPrivateDnsResolverDnsForwardingRuleset;
 import '../private_dns/azurerm_private_dns_resolver_forwarding_rule.dart';
 
 /// Sensitive field paths for `azurerm_private_dns_resolver_forwarding_rule`.
@@ -12,7 +14,8 @@ const Set<String> _azurermPrivateDnsResolverForwardingRuleSensitive =
 final class DataAzurermPrivateDnsResolverForwardingRule extends Data {
   DataAzurermPrivateDnsResolverForwardingRule(
     super.localName, {
-    required TfArg<String> dnsForwardingRulesetId,
+    required RefTo<AzurermPrivateDnsResolverDnsForwardingRuleset>
+    dnsForwardingRulesetId,
     required TfArg<String> name,
     super.dependsOn,
     super.provider,
@@ -20,7 +23,7 @@ final class DataAzurermPrivateDnsResolverForwardingRule extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'dns_forwarding_ruleset_id': dnsForwardingRulesetId,
+           'dns_forwarding_ruleset_id': dnsForwardingRulesetId.encodeAs('id'),
            'name': name,
          },
        );

@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/azurerm_network_manager_network_group.dart'
+    show AzurermNetworkManagerNetworkGroup;
+
 /// Sensitive field paths for `azurerm_network_manager_static_member`.
 const Set<String> _azurermNetworkManagerStaticMemberSensitive = <String>{};
 
@@ -10,7 +13,7 @@ final class AzurermNetworkManagerStaticMember extends Resource {
   AzurermNetworkManagerStaticMember(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> networkGroupId,
+    required RefTo<AzurermNetworkManagerNetworkGroup> networkGroupId,
     required TfArg<String> targetVirtualNetworkId,
     super.lifecycle,
     super.dependsOn,
@@ -20,7 +23,7 @@ final class AzurermNetworkManagerStaticMember extends Resource {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'network_group_id': networkGroupId,
+           'network_group_id': networkGroupId.encodeAs('id'),
            'target_virtual_network_id': targetVirtualNetworkId,
          },
        );

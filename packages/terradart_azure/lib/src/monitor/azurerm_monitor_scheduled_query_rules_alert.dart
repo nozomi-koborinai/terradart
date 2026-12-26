@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../monitor/azurerm_monitor_action_group.dart'
+    show AzurermMonitorActionGroup;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_monitor_scheduled_query_rules_alert`.
@@ -118,7 +120,7 @@ final class MonitorScheduledQueryRulesAlertAction {
     this.emailSubject,
   });
 
-  final TfArg<List<String>> actionGroup;
+  final TfArg<List<RefTo<AzurermMonitorActionGroup>>> actionGroup;
 
   final TfArg<String>? customWebhookPayload;
 
@@ -126,7 +128,7 @@ final class MonitorScheduledQueryRulesAlertAction {
 
   @internal
   Map<String, Object?> encode() => {
-    'action_group': actionGroup.toTfJson(),
+    'action_group': actionGroup.encodeAs('id').toTfJson(),
     'custom_webhook_payload': ?customWebhookPayload?.toTfJson(),
     'email_subject': ?emailSubject?.toTfJson(),
   };

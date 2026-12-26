@@ -2,6 +2,20 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cosmosdb/azurerm_cosmosdb_account.dart' show AzurermCosmosdbAccount;
+import '../cosmosdb/azurerm_cosmosdb_cassandra_keyspace.dart'
+    show AzurermCosmosdbCassandraKeyspace;
+import '../cosmosdb/azurerm_cosmosdb_gremlin_database.dart'
+    show AzurermCosmosdbGremlinDatabase;
+import '../cosmosdb/azurerm_cosmosdb_gremlin_graph.dart'
+    show AzurermCosmosdbGremlinGraph;
+import '../cosmosdb/azurerm_cosmosdb_mongo_database.dart'
+    show AzurermCosmosdbMongoDatabase;
+import '../cosmosdb/azurerm_cosmosdb_sql_database.dart'
+    show AzurermCosmosdbSqlDatabase;
+import '../spring_cloud/azurerm_spring_cloud_app.dart'
+    show AzurermSpringCloudApp;
+
 /// Sensitive field paths for `azurerm_spring_cloud_app_cosmosdb_association`.
 const Set<String> _azurermSpringCloudAppCosmosdbAssociationSensitive =
     <String>{};
@@ -50,14 +64,14 @@ final class AzurermSpringCloudAppCosmosdbAssociation extends Resource {
     super.localName, {
     required SpringCloudAppCosmosdbAssociationApiType apiType,
     required TfArg<String> cosmosdbAccessKey,
-    required TfArg<String> cosmosdbAccountId,
-    TfArg<String>? cosmosdbCassandraKeyspaceName,
-    TfArg<String>? cosmosdbGremlinDatabaseName,
-    TfArg<String>? cosmosdbGremlinGraphName,
-    TfArg<String>? cosmosdbMongoDatabaseName,
-    TfArg<String>? cosmosdbSqlDatabaseName,
+    required RefTo<AzurermCosmosdbAccount> cosmosdbAccountId,
+    RefTo<AzurermCosmosdbCassandraKeyspace>? cosmosdbCassandraKeyspaceName,
+    RefTo<AzurermCosmosdbGremlinDatabase>? cosmosdbGremlinDatabaseName,
+    RefTo<AzurermCosmosdbGremlinGraph>? cosmosdbGremlinGraphName,
+    RefTo<AzurermCosmosdbMongoDatabase>? cosmosdbMongoDatabaseName,
+    RefTo<AzurermCosmosdbSqlDatabase>? cosmosdbSqlDatabaseName,
     required TfArg<String> name,
-    required TfArg<String> springCloudAppId,
+    required RefTo<AzurermSpringCloudApp> springCloudAppId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -67,14 +81,22 @@ final class AzurermSpringCloudAppCosmosdbAssociation extends Resource {
          argMap: {
            'api_type': apiType,
            'cosmosdb_access_key': cosmosdbAccessKey,
-           'cosmosdb_account_id': cosmosdbAccountId,
-           'cosmosdb_cassandra_keyspace_name': ?cosmosdbCassandraKeyspaceName,
-           'cosmosdb_gremlin_database_name': ?cosmosdbGremlinDatabaseName,
-           'cosmosdb_gremlin_graph_name': ?cosmosdbGremlinGraphName,
-           'cosmosdb_mongo_database_name': ?cosmosdbMongoDatabaseName,
-           'cosmosdb_sql_database_name': ?cosmosdbSqlDatabaseName,
+           'cosmosdb_account_id': cosmosdbAccountId.encodeAs('id'),
+           'cosmosdb_cassandra_keyspace_name': ?cosmosdbCassandraKeyspaceName
+               ?.encodeAs('name'),
+           'cosmosdb_gremlin_database_name': ?cosmosdbGremlinDatabaseName
+               ?.encodeAs('name'),
+           'cosmosdb_gremlin_graph_name': ?cosmosdbGremlinGraphName?.encodeAs(
+             'name',
+           ),
+           'cosmosdb_mongo_database_name': ?cosmosdbMongoDatabaseName?.encodeAs(
+             'name',
+           ),
+           'cosmosdb_sql_database_name': ?cosmosdbSqlDatabaseName?.encodeAs(
+             'name',
+           ),
            'name': name,
-           'spring_cloud_app_id': springCloudAppId,
+           'spring_cloud_app_id': springCloudAppId.encodeAs('id'),
          },
        );
 

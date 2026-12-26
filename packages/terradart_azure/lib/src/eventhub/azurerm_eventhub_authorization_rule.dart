@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../eventhub/azurerm_eventhub.dart' show AzurermEventhub;
+import '../eventhub/azurerm_eventhub_namespace.dart'
+    show AzurermEventhubNamespace;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_eventhub_authorization_rule`.
@@ -20,11 +23,11 @@ const Set<String> _azurermEventhubAuthorizationRuleSensitive = <String>{
 final class AzurermEventhubAuthorizationRule extends Resource {
   AzurermEventhubAuthorizationRule(
     super.localName, {
-    required TfArg<String> eventhubName,
+    required RefTo<AzurermEventhub> eventhubName,
     TfArg<bool>? listen,
     TfArg<bool>? manage,
     required TfArg<String> name,
-    required TfArg<String> namespaceName,
+    required RefTo<AzurermEventhubNamespace> namespaceName,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     TfArg<bool>? send,
     super.lifecycle,
@@ -34,11 +37,11 @@ final class AzurermEventhubAuthorizationRule extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'eventhub_name': eventhubName,
+           'eventhub_name': eventhubName.encodeAs('name'),
            'listen': ?listen,
            'manage': ?manage,
            'name': name,
-           'namespace_name': namespaceName,
+           'namespace_name': namespaceName.encodeAs('name'),
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'send': ?send,
          },

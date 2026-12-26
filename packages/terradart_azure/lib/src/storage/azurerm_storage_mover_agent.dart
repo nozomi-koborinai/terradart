@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../arc/azurerm_arc_machine.dart' show AzurermArcMachine;
+import '../storage/azurerm_storage_mover.dart' show AzurermStorageMover;
+
 /// Sensitive field paths for `azurerm_storage_mover_agent`.
 const Set<String> _azurermStorageMoverAgentSensitive = <String>{};
 
@@ -9,11 +12,11 @@ const Set<String> _azurermStorageMoverAgentSensitive = <String>{};
 final class AzurermStorageMoverAgent extends Resource {
   AzurermStorageMoverAgent(
     super.localName, {
-    required TfArg<String> arcVirtualMachineId,
+    required RefTo<AzurermArcMachine> arcVirtualMachineId,
     required TfArg<String> arcVirtualMachineUuid,
     TfArg<String>? description,
     required TfArg<String> name,
-    required TfArg<String> storageMoverId,
+    required RefTo<AzurermStorageMover> storageMoverId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -21,11 +24,11 @@ final class AzurermStorageMoverAgent extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'arc_virtual_machine_id': arcVirtualMachineId,
+           'arc_virtual_machine_id': arcVirtualMachineId.encodeAs('id'),
            'arc_virtual_machine_uuid': arcVirtualMachineUuid,
            'description': ?description,
            'name': name,
-           'storage_mover_id': storageMoverId,
+           'storage_mover_id': storageMoverId.encodeAs('id'),
          },
        );
 

@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../servicebus/azurerm_servicebus_subscription.dart'
+    show AzurermServicebusSubscription;
+
 /// Sensitive field paths for `azurerm_servicebus_subscription_rule`.
 const Set<String> _azurermServicebusSubscriptionRuleSensitive = <String>{};
 
@@ -164,7 +167,7 @@ final class AzurermServicebusSubscriptionRule extends Resource {
     required ServicebusSubscriptionRuleFilterType filterType,
     required TfArg<String> name,
     ServicebusSubscriptionRuleFilter? filter,
-    required TfArg<String> subscriptionId,
+    required RefTo<AzurermServicebusSubscription> subscriptionId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -176,7 +179,7 @@ final class AzurermServicebusSubscriptionRule extends Resource {
            'filter_type': filterType,
            'name': name,
            ...?filter?.argMap,
-           'subscription_id': subscriptionId,
+           'subscription_id': subscriptionId.encodeAs('id'),
          },
        );
 

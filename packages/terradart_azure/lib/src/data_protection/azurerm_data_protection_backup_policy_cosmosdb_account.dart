@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_protection/azurerm_data_protection_backup_vault.dart'
+    show AzurermDataProtectionBackupVault;
+
 /// Sensitive field paths for `azurerm_data_protection_backup_policy_cosmosdb_account`.
 const Set<String> _azurermDataProtectionBackupPolicyCosmosdbAccountSensitive =
     <String>{};
@@ -267,7 +270,8 @@ final class AzurermDataProtectionBackupPolicyCosmosdbAccount extends Resource {
     super.localName, {
     DataProtectionBackupPolicyCosmosdbAccountBackupFrequency? backupFrequency,
     required TfArg<String> backupSchedule,
-    required TfArg<String> dataProtectionBackupVaultId,
+    required RefTo<AzurermDataProtectionBackupVault>
+    dataProtectionBackupVaultId,
     required TfArg<String> defaultRetentionDuration,
     required TfArg<String> name,
     DataProtectionBackupPolicyCosmosdbAccountMonthlyRetentionRule?
@@ -285,7 +289,8 @@ final class AzurermDataProtectionBackupPolicyCosmosdbAccount extends Resource {
          argMap: {
            'backup_frequency': ?backupFrequency,
            'backup_schedule': backupSchedule,
-           'data_protection_backup_vault_id': dataProtectionBackupVaultId,
+           'data_protection_backup_vault_id': dataProtectionBackupVaultId
+               .encodeAs('id'),
            'default_retention_duration': defaultRetentionDuration,
            'name': name,
            if (monthlyRetentionRule != null)

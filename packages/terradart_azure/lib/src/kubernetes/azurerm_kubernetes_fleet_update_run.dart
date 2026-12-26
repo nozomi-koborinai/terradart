@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../kubernetes/azurerm_kubernetes_fleet_manager.dart'
+    show AzurermKubernetesFleetManager;
+import '../kubernetes/azurerm_kubernetes_fleet_update_strategy.dart'
+    show AzurermKubernetesFleetUpdateStrategy;
+
 /// Sensitive field paths for `azurerm_kubernetes_fleet_update_run`.
 const Set<String> _azurermKubernetesFleetUpdateRunSensitive = <String>{};
 
@@ -16,7 +21,7 @@ sealed class KubernetesFleetUpdateRunStrategy {
 
   /// Sets `fleet_update_strategy_id`.
   const factory KubernetesFleetUpdateRunStrategy.fleetUpdateStrategyId(
-    TfArg<String> fleetUpdateStrategyId,
+    RefTo<AzurermKubernetesFleetUpdateStrategy> fleetUpdateStrategyId,
   ) = KubernetesFleetUpdateRunStrategyFleetUpdateStrategyId;
 
   /// Sets `stage`.
@@ -44,7 +49,7 @@ final class KubernetesFleetUpdateRunStrategyFleetUpdateStrategyId
     this.fleetUpdateStrategyId,
   );
 
-  final TfArg<String> fleetUpdateStrategyId;
+  final RefTo<AzurermKubernetesFleetUpdateStrategy> fleetUpdateStrategyId;
 
   @internal
   @override
@@ -53,13 +58,13 @@ final class KubernetesFleetUpdateRunStrategyFleetUpdateStrategyId
   @internal
   @override
   Map<String, Object?> encode() => {
-    'fleet_update_strategy_id': fleetUpdateStrategyId.toTfJson(),
+    'fleet_update_strategy_id': fleetUpdateStrategyId.encodeAs('id').toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'fleet_update_strategy_id': fleetUpdateStrategyId,
+    'fleet_update_strategy_id': fleetUpdateStrategyId.encodeAs('id'),
   };
 }
 
@@ -228,7 +233,7 @@ final class AzurermKubernetesFleetUpdateRun extends Resource {
   AzurermKubernetesFleetUpdateRun(
     super.localName, {
     KubernetesFleetUpdateRunStrategy? strategy,
-    required TfArg<String> kubernetesFleetManagerId,
+    required RefTo<AzurermKubernetesFleetManager> kubernetesFleetManagerId,
     required TfArg<String> name,
     required KubernetesFleetUpdateRunManagedClusterUpdate managedClusterUpdate,
     super.lifecycle,
@@ -239,7 +244,9 @@ final class AzurermKubernetesFleetUpdateRun extends Resource {
          terraformType: tfType,
          argMap: {
            ...?strategy?.argMap,
-           'kubernetes_fleet_manager_id': kubernetesFleetManagerId,
+           'kubernetes_fleet_manager_id': kubernetesFleetManagerId.encodeAs(
+             'id',
+           ),
            'name': name,
            'managed_cluster_update': TfArg.literal(
              managedClusterUpdate.encode(),

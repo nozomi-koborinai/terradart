@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../key_vault/azurerm_key_vault.dart' show AzurermKeyVault;
+
 /// Sensitive field paths for `azurerm_frontdoor_custom_https_configuration`.
 const Set<String> _azurermFrontdoorCustomHttpsConfigurationSensitive =
     <String>{};
@@ -22,7 +24,7 @@ final class FrontdoorCustomHttpsConfiguration {
 
   final TfArg<String>? azureKeyVaultCertificateSecretVersion;
 
-  final TfArg<String>? azureKeyVaultCertificateVaultId;
+  final RefTo<AzurermKeyVault>? azureKeyVaultCertificateVaultId;
 
   final FrontdoorCustomHttpsConfigurationCertificateSource? certificateSource;
 
@@ -33,7 +35,8 @@ final class FrontdoorCustomHttpsConfiguration {
     'azure_key_vault_certificate_secret_version':
         ?azureKeyVaultCertificateSecretVersion?.toTfJson(),
     'azure_key_vault_certificate_vault_id': ?azureKeyVaultCertificateVaultId
-        ?.toTfJson(),
+        ?.encodeAs('id')
+        .toTfJson(),
     'certificate_source': ?certificateSource?.toTfJson(),
   };
 }

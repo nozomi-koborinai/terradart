@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../container_app/azurerm_container_app_environment.dart'
+    show AzurermContainerAppEnvironment;
+
 /// Sensitive field paths for `azurerm_container_app_environment_dapr_component`.
 const Set<String> _azurermContainerAppEnvironmentDaprComponentSensitive =
     <String>{'secret.value'};
@@ -64,7 +67,7 @@ final class AzurermContainerAppEnvironmentDaprComponent extends Resource {
   AzurermContainerAppEnvironmentDaprComponent(
     super.localName, {
     required TfArg<String> componentType,
-    required TfArg<String> containerAppEnvironmentId,
+    required RefTo<AzurermContainerAppEnvironment> containerAppEnvironmentId,
     TfArg<bool>? ignoreErrors,
     TfArg<String>? initTimeout,
     required TfArg<String> name,
@@ -80,7 +83,9 @@ final class AzurermContainerAppEnvironmentDaprComponent extends Resource {
          terraformType: tfType,
          argMap: {
            'component_type': componentType,
-           'container_app_environment_id': containerAppEnvironmentId,
+           'container_app_environment_id': containerAppEnvironmentId.encodeAs(
+             'id',
+           ),
            'ignore_errors': ?ignoreErrors,
            'init_timeout': ?initTimeout,
            'name': name,

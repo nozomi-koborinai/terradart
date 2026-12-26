@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_protection/azurerm_data_protection_backup_vault.dart'
+    show AzurermDataProtectionBackupVault;
+
 /// Sensitive field paths for `azurerm_data_protection_backup_policy_data_lake_storage`.
 const Set<String> _azurermDataProtectionBackupPolicyDataLakeStorageSensitive =
     <String>{};
@@ -245,7 +248,8 @@ final class AzurermDataProtectionBackupPolicyDataLakeStorage extends Resource {
   AzurermDataProtectionBackupPolicyDataLakeStorage(
     super.localName, {
     required TfArg<List<String>> backupSchedule,
-    required TfArg<String> dataProtectionBackupVaultId,
+    required RefTo<AzurermDataProtectionBackupVault>
+    dataProtectionBackupVaultId,
     required TfArg<String> defaultRetentionDuration,
     required TfArg<String> name,
     TfArg<String>? timeZone,
@@ -258,7 +262,8 @@ final class AzurermDataProtectionBackupPolicyDataLakeStorage extends Resource {
          terraformType: tfType,
          argMap: {
            'backup_schedule': backupSchedule,
-           'data_protection_backup_vault_id': dataProtectionBackupVaultId,
+           'data_protection_backup_vault_id': dataProtectionBackupVaultId
+               .encodeAs('id'),
            'default_retention_duration': defaultRetentionDuration,
            'name': name,
            'time_zone': ?timeZone,

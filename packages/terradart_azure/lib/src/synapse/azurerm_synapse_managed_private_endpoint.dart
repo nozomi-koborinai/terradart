@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../synapse/azurerm_synapse_workspace.dart' show AzurermSynapseWorkspace;
+
 /// Sensitive field paths for `azurerm_synapse_managed_private_endpoint`.
 const Set<String> _azurermSynapseManagedPrivateEndpointSensitive = <String>{};
 
@@ -14,7 +16,7 @@ final class AzurermSynapseManagedPrivateEndpoint extends Resource {
     TfArg<List<String>>? fullyQualifiedDomainNames,
     required TfArg<String> name,
     required TfArg<String> subresourceName,
-    required TfArg<String> synapseWorkspaceId,
+    required RefTo<AzurermSynapseWorkspace> synapseWorkspaceId,
     required TfArg<String> targetResourceId,
     super.lifecycle,
     super.dependsOn,
@@ -26,7 +28,7 @@ final class AzurermSynapseManagedPrivateEndpoint extends Resource {
            'fully_qualified_domain_names': ?fullyQualifiedDomainNames,
            'name': name,
            'subresource_name': subresourceName,
-           'synapse_workspace_id': synapseWorkspaceId,
+           'synapse_workspace_id': synapseWorkspaceId.encodeAs('id'),
            'target_resource_id': targetResourceId,
          },
        );

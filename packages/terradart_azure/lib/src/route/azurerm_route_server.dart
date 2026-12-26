@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/azurerm_public_ip.dart' show AzurermPublicIp;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
@@ -57,7 +58,7 @@ final class AzurermRouteServer extends Resource {
     RouteServerHubRoutingPreference? hubRoutingPreference,
     required TfArg<String> location,
     required TfArg<String> name,
-    required TfArg<String> publicIpAddressId,
+    required RefTo<AzurermPublicIp> publicIpAddressId,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     required RouteServerSku sku,
     required RefTo<AzurermSubnet> subnetId,
@@ -73,7 +74,7 @@ final class AzurermRouteServer extends Resource {
            'hub_routing_preference': ?hubRoutingPreference,
            'location': location,
            'name': name,
-           'public_ip_address_id': publicIpAddressId,
+           'public_ip_address_id': publicIpAddressId.encodeAs('id'),
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'sku': sku,
            'subnet_id': subnetId.encodeAs('id'),

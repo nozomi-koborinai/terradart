@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/azurerm_network_manager.dart' show AzurermNetworkManager;
+
 /// Sensitive field paths for `azurerm_network_manager_routing_configuration`.
 const Set<String> _azurermNetworkManagerRoutingConfigurationSensitive =
     <String>{};
@@ -39,7 +41,7 @@ final class AzurermNetworkManagerRoutingConfiguration extends Resource {
     super.localName, {
     TfArg<String>? description,
     required TfArg<String> name,
-    required TfArg<String> networkManagerId,
+    required RefTo<AzurermNetworkManager> networkManagerId,
     NetworkManagerRoutingConfigurationRouteTableUsageMode? routeTableUsageMode,
     super.lifecycle,
     super.dependsOn,
@@ -50,7 +52,7 @@ final class AzurermNetworkManagerRoutingConfiguration extends Resource {
          argMap: {
            'description': ?description,
            'name': name,
-           'network_manager_id': networkManagerId,
+           'network_manager_id': networkManagerId.encodeAs('id'),
            'route_table_usage_mode': ?routeTableUsageMode,
          },
        );

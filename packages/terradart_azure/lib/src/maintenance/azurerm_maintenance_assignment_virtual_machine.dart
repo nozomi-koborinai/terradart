@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../maintenance/azurerm_maintenance_configuration.dart'
+    show AzurermMaintenanceConfiguration;
+
 /// Sensitive field paths for `azurerm_maintenance_assignment_virtual_machine`.
 const Set<String> _azurermMaintenanceAssignmentVirtualMachineSensitive =
     <String>{};
@@ -11,7 +14,7 @@ final class AzurermMaintenanceAssignmentVirtualMachine extends Resource {
   AzurermMaintenanceAssignmentVirtualMachine(
     super.localName, {
     required TfArg<String> location,
-    required TfArg<String> maintenanceConfigurationId,
+    required RefTo<AzurermMaintenanceConfiguration> maintenanceConfigurationId,
     required TfArg<String> virtualMachineId,
     super.lifecycle,
     super.dependsOn,
@@ -21,7 +24,9 @@ final class AzurermMaintenanceAssignmentVirtualMachine extends Resource {
          terraformType: tfType,
          argMap: {
            'location': location,
-           'maintenance_configuration_id': maintenanceConfigurationId,
+           'maintenance_configuration_id': maintenanceConfigurationId.encodeAs(
+             'id',
+           ),
            'virtual_machine_id': virtualMachineId,
          },
        );

@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../notification/azurerm_notification_hub_namespace.dart'
+    show AzurermNotificationHubNamespace;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_notification_hub`.
@@ -110,7 +112,7 @@ final class AzurermNotificationHub extends Resource {
     super.localName, {
     required TfArg<String> location,
     required TfArg<String> name,
-    required TfArg<String> namespaceName,
+    required RefTo<AzurermNotificationHubNamespace> namespaceName,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     TfArg<Map<String, String>>? tags,
     NotificationHubApnsCredential? apnsCredential,
@@ -125,7 +127,7 @@ final class AzurermNotificationHub extends Resource {
          argMap: {
            'location': location,
            'name': name,
-           'namespace_name': namespaceName,
+           'namespace_name': namespaceName.encodeAs('name'),
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'tags': ?tags,
            if (apnsCredential != null)

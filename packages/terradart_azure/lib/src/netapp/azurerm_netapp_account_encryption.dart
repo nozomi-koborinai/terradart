@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+import '../key_vault/azurerm_key_vault_key.dart' show AzurermKeyVaultKey;
+import '../netapp/azurerm_netapp_account.dart' show AzurermNetappAccount;
+
 /// Sensitive field paths for `azurerm_netapp_account_encryption`.
 const Set<String> _azurermNetappAccountEncryptionSensitive = <String>{};
 
@@ -21,7 +26,7 @@ sealed class NetappAccountEncryptionIdentity {
 
   /// Sets `user_assigned_identity_id`.
   const factory NetappAccountEncryptionIdentity.userAssignedIdentityId(
-    TfArg<String> userAssignedIdentityId,
+    RefTo<AzurermUserAssignedIdentity> userAssignedIdentityId,
   ) = NetappAccountEncryptionIdentityUserAssignedIdentityId;
 
   /// The Terraform argument this choice sets.
@@ -71,7 +76,7 @@ final class NetappAccountEncryptionIdentityUserAssignedIdentityId
     this.userAssignedIdentityId,
   );
 
-  final TfArg<String> userAssignedIdentityId;
+  final RefTo<AzurermUserAssignedIdentity> userAssignedIdentityId;
 
   @internal
   @override
@@ -80,13 +85,15 @@ final class NetappAccountEncryptionIdentityUserAssignedIdentityId
   @internal
   @override
   Map<String, Object?> encode() => {
-    'user_assigned_identity_id': userAssignedIdentityId.toTfJson(),
+    'user_assigned_identity_id': userAssignedIdentityId
+        .encodeAs('id')
+        .toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'user_assigned_identity_id': userAssignedIdentityId,
+    'user_assigned_identity_id': userAssignedIdentityId.encodeAs('id'),
   };
 }
 
@@ -95,9 +102,9 @@ final class AzurermNetappAccountEncryption extends Resource {
   AzurermNetappAccountEncryption(
     super.localName, {
     TfArg<String>? crossTenantKeyVaultResourceId,
-    required TfArg<String> encryptionKey,
+    required RefTo<AzurermKeyVaultKey> encryptionKey,
     TfArg<String>? federatedClientId,
-    required TfArg<String> netappAccountId,
+    required RefTo<AzurermNetappAccount> netappAccountId,
     NetappAccountEncryptionIdentity? identity,
     super.lifecycle,
     super.dependsOn,
@@ -107,9 +114,9 @@ final class AzurermNetappAccountEncryption extends Resource {
          terraformType: tfType,
          argMap: {
            'cross_tenant_key_vault_resource_id': ?crossTenantKeyVaultResourceId,
-           'encryption_key': encryptionKey,
+           'encryption_key': encryptionKey.encodeAs('versionless_id'),
            'federated_client_id': ?federatedClientId,
-           'netapp_account_id': netappAccountId,
+           'netapp_account_id': netappAccountId.encodeAs('id'),
            ...?identity?.argMap,
          },
        );

@@ -3,6 +3,14 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../eventhub/azurerm_eventhub.dart' show AzurermEventhub;
+import '../eventhub/azurerm_eventhub_consumer_group.dart'
+    show AzurermEventhubConsumerGroup;
+import '../eventhub/azurerm_eventhub_namespace.dart'
+    show AzurermEventhubNamespace;
+import '../healthcare/azurerm_healthcare_workspace.dart'
+    show AzurermHealthcareWorkspace;
+
 /// Sensitive field paths for `azurerm_healthcare_medtech_service`.
 const Set<String> _azurermHealthcareMedtechServiceSensitive = <String>{};
 
@@ -33,13 +41,13 @@ final class AzurermHealthcareMedtechService extends Resource {
   AzurermHealthcareMedtechService(
     super.localName, {
     required TfArg<String> deviceMappingJson,
-    required TfArg<String> eventhubConsumerGroupName,
-    required TfArg<String> eventhubName,
-    required TfArg<String> eventhubNamespaceName,
+    required RefTo<AzurermEventhubConsumerGroup> eventhubConsumerGroupName,
+    required RefTo<AzurermEventhub> eventhubName,
+    required RefTo<AzurermEventhubNamespace> eventhubNamespaceName,
     required TfArg<String> location,
     required TfArg<String> name,
     TfArg<Map<String, String>>? tags,
-    required TfArg<String> workspaceId,
+    required RefTo<AzurermHealthcareWorkspace> workspaceId,
     HealthcareMedtechServiceIdentity? identity,
     super.lifecycle,
     super.dependsOn,
@@ -49,13 +57,15 @@ final class AzurermHealthcareMedtechService extends Resource {
          terraformType: tfType,
          argMap: {
            'device_mapping_json': deviceMappingJson,
-           'eventhub_consumer_group_name': eventhubConsumerGroupName,
-           'eventhub_name': eventhubName,
-           'eventhub_namespace_name': eventhubNamespaceName,
+           'eventhub_consumer_group_name': eventhubConsumerGroupName.encodeAs(
+             'name',
+           ),
+           'eventhub_name': eventhubName.encodeAs('name'),
+           'eventhub_namespace_name': eventhubNamespaceName.encodeAs('name'),
            'location': location,
            'name': name,
            'tags': ?tags,
-           'workspace_id': workspaceId,
+           'workspace_id': workspaceId.encodeAs('id'),
            if (identity != null) 'identity': TfArg.literal(identity.encode()),
          },
        );

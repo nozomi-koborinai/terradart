@@ -3,6 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../automation/azurerm_automation_account.dart'
+    show AzurermAutomationAccount;
+import '../log_analytics/azurerm_log_analytics_cluster.dart'
+    show AzurermLogAnalyticsCluster;
+import '../log_analytics/azurerm_log_analytics_workspace.dart'
+    show AzurermLogAnalyticsWorkspace;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_log_analytics_linked_service`.
@@ -17,12 +23,12 @@ sealed class LogAnalyticsLinkedServiceAccessId {
 
   /// Sets `read_access_id`.
   const factory LogAnalyticsLinkedServiceAccessId.readAccessId(
-    TfArg<String> readAccessId,
+    RefTo<AzurermAutomationAccount> readAccessId,
   ) = LogAnalyticsLinkedServiceReadAccessId;
 
   /// Sets `write_access_id`.
   const factory LogAnalyticsLinkedServiceAccessId.writeAccessId(
-    TfArg<String> writeAccessId,
+    RefTo<AzurermLogAnalyticsCluster> writeAccessId,
   ) = LogAnalyticsLinkedServiceWriteAccessId;
 
   /// The Terraform argument this choice sets.
@@ -43,7 +49,7 @@ final class LogAnalyticsLinkedServiceReadAccessId
     extends LogAnalyticsLinkedServiceAccessId {
   const LogAnalyticsLinkedServiceReadAccessId(this.readAccessId);
 
-  final TfArg<String> readAccessId;
+  final RefTo<AzurermAutomationAccount> readAccessId;
 
   @internal
   @override
@@ -51,11 +57,15 @@ final class LogAnalyticsLinkedServiceReadAccessId
 
   @internal
   @override
-  Map<String, Object?> encode() => {'read_access_id': readAccessId.toTfJson()};
+  Map<String, Object?> encode() => {
+    'read_access_id': readAccessId.encodeAs('id').toTfJson(),
+  };
 
   @internal
   @override
-  Map<String, TfArg<Object?>> get argMap => {'read_access_id': readAccessId};
+  Map<String, TfArg<Object?>> get argMap => {
+    'read_access_id': readAccessId.encodeAs('id'),
+  };
 }
 
 /// The [LogAnalyticsLinkedServiceAccessId.writeAccessId] choice: sets `write_access_id`.
@@ -63,7 +73,7 @@ final class LogAnalyticsLinkedServiceWriteAccessId
     extends LogAnalyticsLinkedServiceAccessId {
   const LogAnalyticsLinkedServiceWriteAccessId(this.writeAccessId);
 
-  final TfArg<String> writeAccessId;
+  final RefTo<AzurermLogAnalyticsCluster> writeAccessId;
 
   @internal
   @override
@@ -72,12 +82,14 @@ final class LogAnalyticsLinkedServiceWriteAccessId
   @internal
   @override
   Map<String, Object?> encode() => {
-    'write_access_id': writeAccessId.toTfJson(),
+    'write_access_id': writeAccessId.encodeAs('id').toTfJson(),
   };
 
   @internal
   @override
-  Map<String, TfArg<Object?>> get argMap => {'write_access_id': writeAccessId};
+  Map<String, TfArg<Object?>> get argMap => {
+    'write_access_id': writeAccessId.encodeAs('id'),
+  };
 }
 
 /// Factory wrapper for `azurerm_log_analytics_linked_service`.
@@ -88,7 +100,7 @@ final class AzurermLogAnalyticsLinkedService extends Resource {
     super.localName, {
     required LogAnalyticsLinkedServiceAccessId accessId,
     required RefTo<AzurermResourceGroup> resourceGroupName,
-    required TfArg<String> workspaceId,
+    required RefTo<AzurermLogAnalyticsWorkspace> workspaceId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -98,7 +110,7 @@ final class AzurermLogAnalyticsLinkedService extends Resource {
          argMap: {
            ...accessId.argMap,
            'resource_group_name': resourceGroupName.encodeAs('name'),
-           'workspace_id': workspaceId,
+           'workspace_id': workspaceId.encodeAs('id'),
          },
        );
 

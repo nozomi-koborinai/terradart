@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../app_configuration/azurerm_app_configuration.dart'
+    show AzurermAppConfiguration;
+
 /// Sensitive field paths for `azurerm_app_configuration_key`.
 const Set<String> _azurermAppConfigurationKeySensitive = <String>{};
 
@@ -97,7 +100,7 @@ final class AppConfigurationKeySourceVaultKeyReference
 final class AzurermAppConfigurationKey extends Resource {
   AzurermAppConfigurationKey(
     super.localName, {
-    required TfArg<String> configurationStoreId,
+    required RefTo<AzurermAppConfiguration> configurationStoreId,
     TfArg<String>? contentType,
     TfArg<String>? etag,
     required TfArg<String> key,
@@ -113,7 +116,7 @@ final class AzurermAppConfigurationKey extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'configuration_store_id': configurationStoreId,
+           'configuration_store_id': configurationStoreId.encodeAs('id'),
            'content_type': ?contentType,
            'etag': ?etag,
            'key': key,

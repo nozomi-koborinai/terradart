@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_management/azurerm_api_management.dart'
+    show AzurermApiManagement;
+import '../api_management/azurerm_api_management_group.dart'
+    show AzurermApiManagementGroup;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_api_management_group_user`.
@@ -13,8 +17,8 @@ const Set<String> _azurermApiManagementGroupUserSensitive = <String>{};
 final class AzurermApiManagementGroupUser extends Resource {
   AzurermApiManagementGroupUser(
     super.localName, {
-    required TfArg<String> apiManagementName,
-    required TfArg<String> groupName,
+    required RefTo<AzurermApiManagement> apiManagementName,
+    required RefTo<AzurermApiManagementGroup> groupName,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     required TfArg<String> userId,
     super.lifecycle,
@@ -24,8 +28,8 @@ final class AzurermApiManagementGroupUser extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_management_name': apiManagementName,
-           'group_name': groupName,
+           'api_management_name': apiManagementName.encodeAs('name'),
+           'group_name': groupName.encodeAs('name'),
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'user_id': userId,
          },

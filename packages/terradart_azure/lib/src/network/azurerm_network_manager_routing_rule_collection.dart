@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/azurerm_network_manager_network_group.dart'
+    show AzurermNetworkManagerNetworkGroup;
+import '../network/azurerm_network_manager_routing_configuration.dart'
+    show AzurermNetworkManagerRoutingConfiguration;
+
 /// Sensitive field paths for `azurerm_network_manager_routing_rule_collection`.
 const Set<String> _azurermNetworkManagerRoutingRuleCollectionSensitive =
     <String>{};
@@ -13,8 +18,10 @@ final class AzurermNetworkManagerRoutingRuleCollection extends Resource {
     TfArg<bool>? bgpRoutePropagationEnabled,
     TfArg<String>? description,
     required TfArg<String> name,
-    required TfArg<List<String>> networkGroupIds,
-    required TfArg<String> routingConfigurationId,
+    required TfArg<List<RefTo<AzurermNetworkManagerNetworkGroup>>>
+    networkGroupIds,
+    required RefTo<AzurermNetworkManagerRoutingConfiguration>
+    routingConfigurationId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -25,8 +32,8 @@ final class AzurermNetworkManagerRoutingRuleCollection extends Resource {
            'bgp_route_propagation_enabled': ?bgpRoutePropagationEnabled,
            'description': ?description,
            'name': name,
-           'network_group_ids': networkGroupIds,
-           'routing_configuration_id': routingConfigurationId,
+           'network_group_ids': networkGroupIds.encodeAs('id'),
+           'routing_configuration_id': routingConfigurationId.encodeAs('id'),
          },
        );
 

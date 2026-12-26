@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../spring_cloud/azurerm_spring_cloud_accelerator.dart'
+    show AzurermSpringCloudAccelerator;
+import '../spring_cloud/azurerm_spring_cloud_certificate.dart'
+    show AzurermSpringCloudCertificate;
+
 /// Sensitive field paths for `azurerm_spring_cloud_customized_accelerator`.
 const Set<String> _azurermSpringCloudCustomizedAcceleratorSensitive = <String>{
   'git_repository.basic_auth.password',
@@ -48,7 +53,7 @@ final class SpringCloudCustomizedAcceleratorGitRepository {
 
   final SpringCloudCustomizedAcceleratorReference reference;
 
-  final TfArg<String>? caCertificateId;
+  final RefTo<AzurermSpringCloudCertificate>? caCertificateId;
 
   final TfArg<num>? intervalInSeconds;
 
@@ -61,7 +66,7 @@ final class SpringCloudCustomizedAcceleratorGitRepository {
   @internal
   Map<String, Object?> encode() => {
     ...reference.encode(),
-    'ca_certificate_id': ?caCertificateId?.toTfJson(),
+    'ca_certificate_id': ?caCertificateId?.encodeAs('id').toTfJson(),
     'interval_in_seconds': ?intervalInSeconds?.toTfJson(),
     'path': ?path?.toTfJson(),
     'url': url.toTfJson(),
@@ -259,7 +264,7 @@ final class AzurermSpringCloudCustomizedAccelerator extends Resource {
     TfArg<String>? displayName,
     TfArg<String>? iconUrl,
     required TfArg<String> name,
-    required TfArg<String> springCloudAcceleratorId,
+    required RefTo<AzurermSpringCloudAccelerator> springCloudAcceleratorId,
     required SpringCloudCustomizedAcceleratorGitRepository gitRepository,
     super.lifecycle,
     super.dependsOn,
@@ -274,7 +279,9 @@ final class AzurermSpringCloudCustomizedAccelerator extends Resource {
            'display_name': ?displayName,
            'icon_url': ?iconUrl,
            'name': name,
-           'spring_cloud_accelerator_id': springCloudAcceleratorId,
+           'spring_cloud_accelerator_id': springCloudAcceleratorId.encodeAs(
+             'id',
+           ),
            'git_repository': TfArg.literal(gitRepository.encode()),
          },
        );

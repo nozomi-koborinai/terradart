@@ -3,8 +3,26 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/azurerm_availability_set.dart' show AzurermAvailabilitySet;
+import '../compute/azurerm_dedicated_host.dart' show AzurermDedicatedHost;
+import '../compute/azurerm_dedicated_host_group.dart'
+    show AzurermDedicatedHostGroup;
+import '../compute/azurerm_disk_encryption_set.dart'
+    show AzurermDiskEncryptionSet;
+import '../compute/azurerm_gallery_application_version.dart'
+    show AzurermGalleryApplicationVersion;
+import '../compute/azurerm_orchestrated_virtual_machine_scale_set.dart'
+    show AzurermOrchestratedVirtualMachineScaleSet;
+import '../compute/azurerm_proximity_placement_group.dart'
+    show AzurermProximityPlacementGroup;
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
 import '../key_vault/azurerm_key_vault.dart' show AzurermKeyVault;
+import '../key_vault/azurerm_key_vault_certificate.dart'
+    show AzurermKeyVaultCertificate;
+import '../network/azurerm_network_interface.dart' show AzurermNetworkInterface;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
 
 /// Sensitive field paths for `azurerm_windows_virtual_machine`.
 const Set<String> _azurermWindowsVirtualMachineSensitive = <String>{
@@ -351,12 +369,12 @@ sealed class WindowsVirtualMachineDedicatedHost {
 
   /// Sets `dedicated_host_group_id`.
   const factory WindowsVirtualMachineDedicatedHost.dedicatedHostGroupId(
-    TfArg<String> dedicatedHostGroupId,
+    RefTo<AzurermDedicatedHostGroup> dedicatedHostGroupId,
   ) = WindowsVirtualMachineDedicatedHostGroupId;
 
   /// Sets `dedicated_host_id`.
   const factory WindowsVirtualMachineDedicatedHost.dedicatedHostId(
-    TfArg<String> dedicatedHostId,
+    RefTo<AzurermDedicatedHost> dedicatedHostId,
   ) = WindowsVirtualMachineDedicatedHostId;
 
   /// The Terraform argument this choice sets.
@@ -377,7 +395,7 @@ final class WindowsVirtualMachineDedicatedHostGroupId
     extends WindowsVirtualMachineDedicatedHost {
   const WindowsVirtualMachineDedicatedHostGroupId(this.dedicatedHostGroupId);
 
-  final TfArg<String> dedicatedHostGroupId;
+  final RefTo<AzurermDedicatedHostGroup> dedicatedHostGroupId;
 
   @internal
   @override
@@ -386,13 +404,13 @@ final class WindowsVirtualMachineDedicatedHostGroupId
   @internal
   @override
   Map<String, Object?> encode() => {
-    'dedicated_host_group_id': dedicatedHostGroupId.toTfJson(),
+    'dedicated_host_group_id': dedicatedHostGroupId.encodeAs('id').toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'dedicated_host_group_id': dedicatedHostGroupId,
+    'dedicated_host_group_id': dedicatedHostGroupId.encodeAs('id'),
   };
 }
 
@@ -401,7 +419,7 @@ final class WindowsVirtualMachineDedicatedHostId
     extends WindowsVirtualMachineDedicatedHost {
   const WindowsVirtualMachineDedicatedHostId(this.dedicatedHostId);
 
-  final TfArg<String> dedicatedHostId;
+  final RefTo<AzurermDedicatedHost> dedicatedHostId;
 
   @internal
   @override
@@ -410,13 +428,13 @@ final class WindowsVirtualMachineDedicatedHostId
   @internal
   @override
   Map<String, Object?> encode() => {
-    'dedicated_host_id': dedicatedHostId.toTfJson(),
+    'dedicated_host_id': dedicatedHostId.encodeAs('id').toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'dedicated_host_id': dedicatedHostId,
+    'dedicated_host_id': dedicatedHostId.encodeAs('id'),
   };
 }
 
@@ -488,11 +506,13 @@ extension type const WindowsVirtualMachineSetting._(TfArg<String> _)
 final class WindowsVirtualMachineBootDiagnostics {
   const WindowsVirtualMachineBootDiagnostics({this.storageAccountUri});
 
-  final TfArg<String>? storageAccountUri;
+  final RefTo<AzurermStorageAccount>? storageAccountUri;
 
   @internal
   Map<String, Object?> encode() => {
-    'storage_account_uri': ?storageAccountUri?.toTfJson(),
+    'storage_account_uri': ?storageAccountUri
+        ?.encodeAs('primary_blob_endpoint')
+        .toTfJson(),
   };
 }
 
@@ -519,7 +539,7 @@ final class WindowsVirtualMachineGalleryApplication {
 
   final TfArg<bool>? treatFailureAsDeploymentFailureEnabled;
 
-  final TfArg<String> versionId;
+  final RefTo<AzurermGalleryApplicationVersion> versionId;
 
   @internal
   Map<String, Object?> encode() => {
@@ -529,7 +549,7 @@ final class WindowsVirtualMachineGalleryApplication {
     'tag': ?tag?.toTfJson(),
     'treat_failure_as_deployment_failure_enabled':
         ?treatFailureAsDeploymentFailureEnabled?.toTfJson(),
-    'version_id': versionId.toTfJson(),
+    'version_id': versionId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -539,13 +559,13 @@ final class WindowsVirtualMachineGalleryApplication {
 final class WindowsVirtualMachineIdentity {
   const WindowsVirtualMachineIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -604,12 +624,12 @@ sealed class WindowsVirtualMachineEncryptionSet {
 
   /// Sets `disk_encryption_set_id`.
   const factory WindowsVirtualMachineEncryptionSet.diskEncryptionSetId(
-    TfArg<String> diskEncryptionSetId,
+    RefTo<AzurermDiskEncryptionSet> diskEncryptionSetId,
   ) = WindowsVirtualMachineEncryptionSetDiskEncryptionSetId;
 
   /// Sets `secure_vm_disk_encryption_set_id`.
   const factory WindowsVirtualMachineEncryptionSet.secureVmDiskEncryptionSetId(
-    TfArg<String> secureVmDiskEncryptionSetId,
+    RefTo<AzurermDiskEncryptionSet> secureVmDiskEncryptionSetId,
   ) = WindowsVirtualMachineEncryptionSetSecureVmDiskEncryptionSetId;
 
   /// The Terraform argument this choice sets.
@@ -627,7 +647,7 @@ final class WindowsVirtualMachineEncryptionSetDiskEncryptionSetId
     this.diskEncryptionSetId,
   );
 
-  final TfArg<String> diskEncryptionSetId;
+  final RefTo<AzurermDiskEncryptionSet> diskEncryptionSetId;
 
   @internal
   @override
@@ -636,7 +656,7 @@ final class WindowsVirtualMachineEncryptionSetDiskEncryptionSetId
   @internal
   @override
   Map<String, Object?> encode() => {
-    'disk_encryption_set_id': diskEncryptionSetId.toTfJson(),
+    'disk_encryption_set_id': diskEncryptionSetId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -647,7 +667,7 @@ final class WindowsVirtualMachineEncryptionSetSecureVmDiskEncryptionSetId
     this.secureVmDiskEncryptionSetId,
   );
 
-  final TfArg<String> secureVmDiskEncryptionSetId;
+  final RefTo<AzurermDiskEncryptionSet> secureVmDiskEncryptionSetId;
 
   @internal
   @override
@@ -656,7 +676,9 @@ final class WindowsVirtualMachineEncryptionSetSecureVmDiskEncryptionSetId
   @internal
   @override
   Map<String, Object?> encode() => {
-    'secure_vm_disk_encryption_set_id': secureVmDiskEncryptionSetId.toTfJson(),
+    'secure_vm_disk_encryption_set_id': secureVmDiskEncryptionSetId
+        .encodeAs('id')
+        .toTfJson(),
   };
 }
 
@@ -886,12 +908,12 @@ final class WindowsVirtualMachineCertificate {
 
   final TfArg<String> store;
 
-  final TfArg<String> url;
+  final RefTo<AzurermKeyVaultCertificate> url;
 
   @internal
   Map<String, Object?> encode() => {
     'store': store.toTfJson(),
-    'url': url.toTfJson(),
+    'url': url.encodeAs('secret_id').toTfJson(),
   };
 }
 
@@ -952,13 +974,13 @@ final class WindowsVirtualMachineWinrmListener {
     required this.protocol,
   });
 
-  final TfArg<String>? certificateUrl;
+  final RefTo<AzurermKeyVaultCertificate>? certificateUrl;
 
   final WindowsVirtualMachineProtocol protocol;
 
   @internal
   Map<String, Object?> encode() => {
-    'certificate_url': ?certificateUrl?.toTfJson(),
+    'certificate_url': ?certificateUrl?.encodeAs('secret_id').toTfJson(),
     'protocol': protocol.toTfJson(),
   };
 }
@@ -988,7 +1010,7 @@ final class AzurermWindowsVirtualMachine extends Resource {
     required WindowsVirtualMachineOsSource osSource,
     TfArg<bool>? allowExtensionOperations,
     TfArg<bool>? automaticUpdatesEnabled,
-    TfArg<String>? availabilitySetId,
+    RefTo<AzurermAvailabilitySet>? availabilitySetId,
     TfArg<bool>? bypassPlatformSafetyChecksOnUserScheduleEnabled,
     TfArg<String>? capacityReservationGroupId,
     TfArg<String>? computerName,
@@ -1004,13 +1026,13 @@ final class AzurermWindowsVirtualMachine extends Resource {
     required TfArg<String> location,
     TfArg<num>? maxBidPrice,
     required TfArg<String> name,
-    required TfArg<List<String>> networkInterfaceIds,
+    required TfArg<List<RefTo<AzurermNetworkInterface>>> networkInterfaceIds,
     WindowsVirtualMachinePatchAssessmentMode? patchAssessmentMode,
     WindowsVirtualMachinePatchMode? patchMode,
     TfArg<num>? platformFaultDomain,
     WindowsVirtualMachinePriority? priority,
     TfArg<bool>? provisionVmAgent,
-    TfArg<String>? proximityPlacementGroupId,
+    RefTo<AzurermProximityPlacementGroup>? proximityPlacementGroupId,
     WindowsVirtualMachineRebootSetting? rebootSetting,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     TfArg<bool>? secureBootEnabled,
@@ -1018,7 +1040,7 @@ final class AzurermWindowsVirtualMachine extends Resource {
     TfArg<Map<String, String>>? tags,
     TfArg<String>? timezone,
     TfArg<String>? userData,
-    TfArg<String>? virtualMachineScaleSetId,
+    RefTo<AzurermOrchestratedVirtualMachineScaleSet>? virtualMachineScaleSetId,
     TfArg<bool>? vtpmEnabled,
     TfArg<String>? zone,
     WindowsVirtualMachineAdditionalCapabilities? additionalCapabilities,
@@ -1044,7 +1066,7 @@ final class AzurermWindowsVirtualMachine extends Resource {
            ...osSource.argMap,
            'allow_extension_operations': ?allowExtensionOperations,
            'automatic_updates_enabled': ?automaticUpdatesEnabled,
-           'availability_set_id': ?availabilitySetId,
+           'availability_set_id': ?availabilitySetId?.encodeAs('id'),
            'bypass_platform_safety_checks_on_user_schedule_enabled':
                ?bypassPlatformSafetyChecksOnUserScheduleEnabled,
            'capacity_reservation_group_id': ?capacityReservationGroupId,
@@ -1061,13 +1083,15 @@ final class AzurermWindowsVirtualMachine extends Resource {
            'location': location,
            'max_bid_price': ?maxBidPrice,
            'name': name,
-           'network_interface_ids': networkInterfaceIds,
+           'network_interface_ids': networkInterfaceIds.encodeAs('id'),
            'patch_assessment_mode': ?patchAssessmentMode,
            'patch_mode': ?patchMode,
            'platform_fault_domain': ?platformFaultDomain,
            'priority': ?priority,
            'provision_vm_agent': ?provisionVmAgent,
-           'proximity_placement_group_id': ?proximityPlacementGroupId,
+           'proximity_placement_group_id': ?proximityPlacementGroupId?.encodeAs(
+             'id',
+           ),
            'reboot_setting': ?rebootSetting,
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'secure_boot_enabled': ?secureBootEnabled,
@@ -1075,7 +1099,9 @@ final class AzurermWindowsVirtualMachine extends Resource {
            'tags': ?tags,
            'timezone': ?timezone,
            'user_data': ?userData,
-           'virtual_machine_scale_set_id': ?virtualMachineScaleSetId,
+           'virtual_machine_scale_set_id': ?virtualMachineScaleSetId?.encodeAs(
+             'id',
+           ),
            'vtpm_enabled': ?vtpmEnabled,
            'zone': ?zone,
            if (additionalCapabilities != null)

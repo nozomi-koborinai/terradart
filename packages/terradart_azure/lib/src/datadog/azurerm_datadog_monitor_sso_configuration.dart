@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../datadog/azurerm_datadog_monitor.dart' show AzurermDatadogMonitor;
+
 /// Sensitive field paths for `azurerm_datadog_monitor_sso_configuration`.
 const Set<String> _azurermDatadogMonitorSsoConfigurationSensitive = <String>{};
 
@@ -44,7 +46,7 @@ extension type const DatadogMonitorSsoConfigurationSingleSignOn._(
 final class AzurermDatadogMonitorSsoConfiguration extends Resource {
   AzurermDatadogMonitorSsoConfiguration(
     super.localName, {
-    required TfArg<String> datadogMonitorId,
+    required RefTo<AzurermDatadogMonitor> datadogMonitorId,
     required TfArg<String> enterpriseApplicationId,
     TfArg<String>? name,
     required DatadogMonitorSsoConfigurationSingleSignOn singleSignOn,
@@ -55,7 +57,7 @@ final class AzurermDatadogMonitorSsoConfiguration extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'datadog_monitor_id': datadogMonitorId,
+           'datadog_monitor_id': datadogMonitorId.encodeAs('id'),
            'enterprise_application_id': enterpriseApplicationId,
            'name': ?name,
            'single_sign_on': singleSignOn,

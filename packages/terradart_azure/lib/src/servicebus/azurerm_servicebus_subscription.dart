@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../servicebus/azurerm_servicebus_topic.dart'
+    show AzurermServicebusTopic;
+
 /// Sensitive field paths for `azurerm_servicebus_subscription`.
 const Set<String> _azurermServicebusSubscriptionSensitive = <String>{};
 
@@ -70,7 +73,7 @@ final class AzurermServicebusSubscription extends Resource {
     required TfArg<String> name,
     TfArg<bool>? requiresSession,
     ServicebusSubscriptionStatus? status,
-    required TfArg<String> topicId,
+    required RefTo<AzurermServicebusTopic> topicId,
     ServicebusSubscriptionClientScopedSubscription? clientScopedSubscription,
     super.lifecycle,
     super.dependsOn,
@@ -95,7 +98,7 @@ final class AzurermServicebusSubscription extends Resource {
            'name': name,
            'requires_session': ?requiresSession,
            'status': ?status,
-           'topic_id': topicId,
+           'topic_id': topicId.encodeAs('id'),
            if (clientScopedSubscription != null)
              'client_scoped_subscription': TfArg.literal(
                clientScopedSubscription.encode(),

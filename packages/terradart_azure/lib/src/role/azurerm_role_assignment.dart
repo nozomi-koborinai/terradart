@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../role/azurerm_role_definition.dart' show AzurermRoleDefinition;
+
 /// Sensitive field paths for `azurerm_role_assignment`.
 const Set<String> _azurermRoleAssignmentSensitive = <String>{};
 
@@ -57,7 +59,7 @@ sealed class RoleAssignmentRoleDefinition {
 
   /// Sets `role_definition_name`.
   const factory RoleAssignmentRoleDefinition.roleDefinitionName(
-    TfArg<String> roleDefinitionName,
+    RefTo<AzurermRoleDefinition> roleDefinitionName,
   ) = RoleAssignmentRoleDefinitionName;
 
   /// The Terraform argument this choice sets.
@@ -102,7 +104,7 @@ final class RoleAssignmentRoleDefinitionName
     extends RoleAssignmentRoleDefinition {
   const RoleAssignmentRoleDefinitionName(this.roleDefinitionName);
 
-  final TfArg<String> roleDefinitionName;
+  final RefTo<AzurermRoleDefinition> roleDefinitionName;
 
   @internal
   @override
@@ -111,13 +113,13 @@ final class RoleAssignmentRoleDefinitionName
   @internal
   @override
   Map<String, Object?> encode() => {
-    'role_definition_name': roleDefinitionName.toTfJson(),
+    'role_definition_name': roleDefinitionName.encodeAs('name').toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'role_definition_name': roleDefinitionName,
+    'role_definition_name': roleDefinitionName.encodeAs('name'),
   };
 }
 

@@ -3,6 +3,10 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../servicebus/azurerm_servicebus_namespace.dart'
+    show AzurermServicebusNamespace;
+import '../servicebus/azurerm_servicebus_queue.dart'
+    show AzurermServicebusQueue;
 import '../servicebus/azurerm_servicebus_queue_authorization_rule.dart';
 
 /// Sensitive field paths for `azurerm_servicebus_queue_authorization_rule`.
@@ -23,9 +27,9 @@ final class DataAzurermServicebusQueueAuthorizationRule extends Data {
   DataAzurermServicebusQueueAuthorizationRule(
     super.localName, {
     required TfArg<String> name,
-    TfArg<String>? namespaceName,
-    TfArg<String>? queueId,
-    TfArg<String>? queueName,
+    RefTo<AzurermServicebusNamespace>? namespaceName,
+    RefTo<AzurermServicebusQueue>? queueId,
+    RefTo<AzurermServicebusQueue>? queueName,
     RefTo<AzurermResourceGroup>? resourceGroupName,
     super.dependsOn,
     super.provider,
@@ -34,9 +38,9 @@ final class DataAzurermServicebusQueueAuthorizationRule extends Data {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'namespace_name': ?namespaceName,
-           'queue_id': ?queueId,
-           'queue_name': ?queueName,
+           'namespace_name': ?namespaceName?.encodeAs('name'),
+           'queue_id': ?queueId?.encodeAs('id'),
+           'queue_name': ?queueName?.encodeAs('name'),
            'resource_group_name': ?resourceGroupName?.encodeAs('name'),
          },
        );

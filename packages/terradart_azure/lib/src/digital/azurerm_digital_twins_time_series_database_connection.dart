@@ -2,6 +2,16 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../digital/azurerm_digital_twins_instance.dart'
+    show AzurermDigitalTwinsInstance;
+import '../eventhub/azurerm_eventhub.dart' show AzurermEventhub;
+import '../eventhub/azurerm_eventhub_consumer_group.dart'
+    show AzurermEventhubConsumerGroup;
+import '../eventhub/azurerm_eventhub_namespace.dart'
+    show AzurermEventhubNamespace;
+import '../kusto/azurerm_kusto_cluster.dart' show AzurermKustoCluster;
+import '../kusto/azurerm_kusto_database.dart' show AzurermKustoDatabase;
+
 /// Sensitive field paths for `azurerm_digital_twins_time_series_database_connection`.
 const Set<String> _azurermDigitalTwinsTimeSeriesDatabaseConnectionSensitive =
     <String>{};
@@ -10,14 +20,14 @@ const Set<String> _azurermDigitalTwinsTimeSeriesDatabaseConnectionSensitive =
 final class AzurermDigitalTwinsTimeSeriesDatabaseConnection extends Resource {
   AzurermDigitalTwinsTimeSeriesDatabaseConnection(
     super.localName, {
-    required TfArg<String> digitalTwinsId,
-    TfArg<String>? eventhubConsumerGroupName,
-    required TfArg<String> eventhubName,
+    required RefTo<AzurermDigitalTwinsInstance> digitalTwinsId,
+    RefTo<AzurermEventhubConsumerGroup>? eventhubConsumerGroupName,
+    required RefTo<AzurermEventhub> eventhubName,
     required TfArg<String> eventhubNamespaceEndpointUri,
-    required TfArg<String> eventhubNamespaceId,
-    required TfArg<String> kustoClusterId,
-    required TfArg<String> kustoClusterUri,
-    required TfArg<String> kustoDatabaseName,
+    required RefTo<AzurermEventhubNamespace> eventhubNamespaceId,
+    required RefTo<AzurermKustoCluster> kustoClusterId,
+    required RefTo<AzurermKustoCluster> kustoClusterUri,
+    required RefTo<AzurermKustoDatabase> kustoDatabaseName,
     TfArg<String>? kustoTableName,
     required TfArg<String> name,
     super.lifecycle,
@@ -27,14 +37,16 @@ final class AzurermDigitalTwinsTimeSeriesDatabaseConnection extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'digital_twins_id': digitalTwinsId,
-           'eventhub_consumer_group_name': ?eventhubConsumerGroupName,
-           'eventhub_name': eventhubName,
+           'digital_twins_id': digitalTwinsId.encodeAs('id'),
+           'eventhub_consumer_group_name': ?eventhubConsumerGroupName?.encodeAs(
+             'name',
+           ),
+           'eventhub_name': eventhubName.encodeAs('name'),
            'eventhub_namespace_endpoint_uri': eventhubNamespaceEndpointUri,
-           'eventhub_namespace_id': eventhubNamespaceId,
-           'kusto_cluster_id': kustoClusterId,
-           'kusto_cluster_uri': kustoClusterUri,
-           'kusto_database_name': kustoDatabaseName,
+           'eventhub_namespace_id': eventhubNamespaceId.encodeAs('id'),
+           'kusto_cluster_id': kustoClusterId.encodeAs('id'),
+           'kusto_cluster_uri': kustoClusterUri.encodeAs('uri'),
+           'kusto_database_name': kustoDatabaseName.encodeAs('name'),
            'kusto_table_name': ?kustoTableName,
            'name': name,
          },

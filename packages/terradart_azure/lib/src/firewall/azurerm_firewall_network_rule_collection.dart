@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../firewall/azurerm_firewall.dart' show AzurermFirewall;
+import '../ip/azurerm_ip_group.dart' show AzurermIpGroup;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_firewall_network_rule_collection`.
@@ -50,7 +52,7 @@ final class FirewallNetworkRuleCollectionRule {
 
   final TfArg<List<String>>? destinationFqdns;
 
-  final TfArg<List<String>>? destinationIpGroups;
+  final TfArg<List<RefTo<AzurermIpGroup>>>? destinationIpGroups;
 
   final TfArg<List<String>> destinationPorts;
 
@@ -60,19 +62,19 @@ final class FirewallNetworkRuleCollectionRule {
 
   final TfArg<List<String>>? sourceAddresses;
 
-  final TfArg<List<String>>? sourceIpGroups;
+  final TfArg<List<RefTo<AzurermIpGroup>>>? sourceIpGroups;
 
   @internal
   Map<String, Object?> encode() => {
     'description': ?description?.toTfJson(),
     'destination_addresses': ?destinationAddresses?.toTfJson(),
     'destination_fqdns': ?destinationFqdns?.toTfJson(),
-    'destination_ip_groups': ?destinationIpGroups?.toTfJson(),
+    'destination_ip_groups': ?destinationIpGroups?.encodeAs('id').toTfJson(),
     'destination_ports': destinationPorts.toTfJson(),
     'name': name.toTfJson(),
     'protocols': protocols.toTfJson(),
     'source_addresses': ?sourceAddresses?.toTfJson(),
-    'source_ip_groups': ?sourceIpGroups?.toTfJson(),
+    'source_ip_groups': ?sourceIpGroups?.encodeAs('id').toTfJson(),
   };
 }
 
@@ -114,7 +116,7 @@ final class AzurermFirewallNetworkRuleCollection extends Resource {
   AzurermFirewallNetworkRuleCollection(
     super.localName, {
     required FirewallNetworkRuleCollectionAction action,
-    required TfArg<String> azureFirewallName,
+    required RefTo<AzurermFirewall> azureFirewallName,
     required TfArg<String> name,
     required TfArg<num> priority,
     required RefTo<AzurermResourceGroup> resourceGroupName,
@@ -127,7 +129,7 @@ final class AzurermFirewallNetworkRuleCollection extends Resource {
          terraformType: tfType,
          argMap: {
            'action': action,
-           'azure_firewall_name': azureFirewallName,
+           'azure_firewall_name': azureFirewallName.encodeAs('name'),
            'name': name,
            'priority': priority,
            'resource_group_name': resourceGroupName.encodeAs('name'),

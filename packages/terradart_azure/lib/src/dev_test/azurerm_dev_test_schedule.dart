@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dev_test/azurerm_dev_test_lab.dart' show AzurermDevTestLab;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_dev_test_schedule`.
@@ -145,7 +146,7 @@ extension type const DevTestScheduleWeekDays._(TfArg<String> _)
 final class AzurermDevTestSchedule extends Resource {
   AzurermDevTestSchedule(
     super.localName, {
-    required TfArg<String> labName,
+    required RefTo<AzurermDevTestLab> labName,
     required TfArg<String> location,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
@@ -164,7 +165,7 @@ final class AzurermDevTestSchedule extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'lab_name': labName,
+           'lab_name': labName.encodeAs('name'),
            'location': location,
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),

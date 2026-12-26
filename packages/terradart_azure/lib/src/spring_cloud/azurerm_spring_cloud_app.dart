@@ -3,7 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../spring_cloud/azurerm_spring_cloud_service.dart'
+    show AzurermSpringCloudService;
 
 /// Sensitive field paths for `azurerm_spring_cloud_app`.
 const Set<String> _azurermSpringCloudAppSensitive = <String>{};
@@ -46,13 +50,13 @@ final class SpringCloudAppCustomPersistentDisk {
 final class SpringCloudAppIdentity {
   const SpringCloudAppIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -118,7 +122,7 @@ final class AzurermSpringCloudApp extends Resource {
     required TfArg<String> name,
     TfArg<bool>? publicEndpointEnabled,
     required RefTo<AzurermResourceGroup> resourceGroupName,
-    required TfArg<String> serviceName,
+    required RefTo<AzurermSpringCloudService> serviceName,
     TfArg<bool>? tlsEnabled,
     List<SpringCloudAppCustomPersistentDisk>? customPersistentDisk,
     SpringCloudAppIdentity? identity,
@@ -137,7 +141,7 @@ final class AzurermSpringCloudApp extends Resource {
            'name': name,
            'public_endpoint_enabled': ?publicEndpointEnabled,
            'resource_group_name': resourceGroupName.encodeAs('name'),
-           'service_name': serviceName,
+           'service_name': serviceName.encodeAs('name'),
            'tls_enabled': ?tlsEnabled,
            if (customPersistentDisk != null)
              'custom_persistent_disk': TfArg.literal([

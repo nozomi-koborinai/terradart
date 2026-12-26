@@ -3,7 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_share/azurerm_data_share.dart' show AzurermDataShare;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../storage/azurerm_storage_container.dart' show AzurermStorageContainer;
 
 /// Sensitive field paths for `azurerm_data_share_dataset_blob_storage`.
 const Set<String> _azurermDataShareDatasetBlobStorageSensitive = <String>{};
@@ -89,7 +92,7 @@ final class DataShareDatasetBlobStorageAccount {
     required this.subscriptionId,
   });
 
-  final TfArg<String> name;
+  final RefTo<AzurermStorageAccount> name;
 
   final RefTo<AzurermResourceGroup> resourceGroupName;
 
@@ -97,7 +100,7 @@ final class DataShareDatasetBlobStorageAccount {
 
   @internal
   Map<String, Object?> encode() => {
-    'name': name.toTfJson(),
+    'name': name.encodeAs('name').toTfJson(),
     'resource_group_name': resourceGroupName.encodeAs('name').toTfJson(),
     'subscription_id': subscriptionId.toTfJson(),
   };
@@ -109,8 +112,8 @@ final class DataShareDatasetBlobStorageAccount {
 final class AzurermDataShareDatasetBlobStorage extends Resource {
   AzurermDataShareDatasetBlobStorage(
     super.localName, {
-    required TfArg<String> containerName,
-    required TfArg<String> dataShareId,
+    required RefTo<AzurermStorageContainer> containerName,
+    required RefTo<AzurermDataShare> dataShareId,
     DataShareDatasetBlobStoragePath? path,
     required TfArg<String> name,
     required DataShareDatasetBlobStorageAccount storageAccount,
@@ -121,8 +124,8 @@ final class AzurermDataShareDatasetBlobStorage extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'container_name': containerName,
-           'data_share_id': dataShareId,
+           'container_name': containerName.encodeAs('name'),
+           'data_share_id': dataShareId.encodeAs('id'),
            ...?path?.argMap,
            'name': name,
            'storage_account': TfArg.literal(storageAccount.encode()),

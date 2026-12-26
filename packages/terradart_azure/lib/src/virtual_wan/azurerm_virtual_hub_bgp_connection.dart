@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../virtual_wan/azurerm_virtual_hub.dart' show AzurermVirtualHub;
+import '../virtual_wan/azurerm_virtual_hub_connection.dart'
+    show AzurermVirtualHubConnection;
+
 /// Sensitive field paths for `azurerm_virtual_hub_bgp_connection`.
 const Set<String> _azurermVirtualHubBgpConnectionSensitive = <String>{};
 
@@ -14,8 +18,8 @@ final class AzurermVirtualHubBgpConnection extends Resource {
     required TfArg<String> name,
     required TfArg<num> peerAsn,
     required TfArg<String> peerIp,
-    required TfArg<String> virtualHubId,
-    TfArg<String>? virtualNetworkConnectionId,
+    required RefTo<AzurermVirtualHub> virtualHubId,
+    RefTo<AzurermVirtualHubConnection>? virtualNetworkConnectionId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -26,8 +30,9 @@ final class AzurermVirtualHubBgpConnection extends Resource {
            'name': name,
            'peer_asn': peerAsn,
            'peer_ip': peerIp,
-           'virtual_hub_id': virtualHubId,
-           'virtual_network_connection_id': ?virtualNetworkConnectionId,
+           'virtual_hub_id': virtualHubId.encodeAs('id'),
+           'virtual_network_connection_id': ?virtualNetworkConnectionId
+               ?.encodeAs('id'),
          },
        );
 

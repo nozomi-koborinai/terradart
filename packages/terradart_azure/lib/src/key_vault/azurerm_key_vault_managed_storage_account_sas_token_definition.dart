@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../key_vault/azurerm_key_vault_managed_storage_account.dart'
+    show AzurermKeyVaultManagedStorageAccount;
+
 /// Sensitive field paths for `azurerm_key_vault_managed_storage_account_sas_token_definition`.
 const Set<String>
 _azurermKeyVaultManagedStorageAccountSasTokenDefinitionSensitive = <String>{};
@@ -40,7 +43,8 @@ final class AzurermKeyVaultManagedStorageAccountSasTokenDefinition
     extends Resource {
   AzurermKeyVaultManagedStorageAccountSasTokenDefinition(
     super.localName, {
-    required TfArg<String> managedStorageAccountId,
+    required RefTo<AzurermKeyVaultManagedStorageAccount>
+    managedStorageAccountId,
     required TfArg<String> name,
     required TfArg<String> sasTemplateUri,
     required KeyVaultManagedStorageAccountSasTokenDefinitionSasType sasType,
@@ -53,7 +57,7 @@ final class AzurermKeyVaultManagedStorageAccountSasTokenDefinition
   }) : super(
          terraformType: tfType,
          argMap: {
-           'managed_storage_account_id': managedStorageAccountId,
+           'managed_storage_account_id': managedStorageAccountId.encodeAs('id'),
            'name': name,
            'sas_template_uri': sasTemplateUri,
            'sas_type': sasType,

@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../container_registry/azurerm_container_registry_token.dart'
+    show AzurermContainerRegistryToken;
+
 /// Sensitive field paths for `azurerm_container_registry_token_password`.
 const Set<String> _azurermContainerRegistryTokenPasswordSensitive = <String>{
   'password1.value',
@@ -37,7 +40,7 @@ final class ContainerRegistryTokenPasswordPassword2 {
 final class AzurermContainerRegistryTokenPassword extends Resource {
   AzurermContainerRegistryTokenPassword(
     super.localName, {
-    required TfArg<String> containerRegistryTokenId,
+    required RefTo<AzurermContainerRegistryToken> containerRegistryTokenId,
     required ContainerRegistryTokenPasswordPassword1 password1,
     ContainerRegistryTokenPasswordPassword2? password2,
     super.lifecycle,
@@ -47,7 +50,9 @@ final class AzurermContainerRegistryTokenPassword extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'container_registry_token_id': containerRegistryTokenId,
+           'container_registry_token_id': containerRegistryTokenId.encodeAs(
+             'id',
+           ),
            'password1': TfArg.literal(password1.encode()),
            if (password2 != null)
              'password2': TfArg.literal(password2.encode()),

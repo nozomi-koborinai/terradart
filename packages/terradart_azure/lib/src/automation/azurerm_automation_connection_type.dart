@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../automation/azurerm_automation_account.dart'
+    show AzurermAutomationAccount;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_automation_connection_type`.
@@ -40,7 +42,7 @@ final class AutomationConnectionTypeField {
 final class AzurermAutomationConnectionType extends Resource {
   AzurermAutomationConnectionType(
     super.localName, {
-    required TfArg<String> automationAccountName,
+    required RefTo<AzurermAutomationAccount> automationAccountName,
     TfArg<bool>? isGlobal,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
@@ -52,7 +54,7 @@ final class AzurermAutomationConnectionType extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'automation_account_name': automationAccountName,
+           'automation_account_name': automationAccountName.encodeAs('name'),
            'is_global': ?isGlobal,
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),

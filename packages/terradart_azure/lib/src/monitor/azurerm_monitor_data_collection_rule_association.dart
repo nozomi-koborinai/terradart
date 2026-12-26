@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../monitor/azurerm_monitor_data_collection_endpoint.dart'
+    show AzurermMonitorDataCollectionEndpoint;
+import '../monitor/azurerm_monitor_data_collection_rule.dart'
+    show AzurermMonitorDataCollectionRule;
+
 /// Sensitive field paths for `azurerm_monitor_data_collection_rule_association`.
 const Set<String> _azurermMonitorDataCollectionRuleAssociationSensitive =
     <String>{};
@@ -16,12 +21,12 @@ sealed class MonitorDataCollectionRuleAssociationDataCollection {
 
   /// Sets `data_collection_endpoint_id`.
   const factory MonitorDataCollectionRuleAssociationDataCollection.dataCollectionEndpointId(
-    TfArg<String> dataCollectionEndpointId,
+    RefTo<AzurermMonitorDataCollectionEndpoint> dataCollectionEndpointId,
   ) = MonitorDataCollectionRuleAssociationDataCollectionEndpointId;
 
   /// Sets `data_collection_rule_id`.
   const factory MonitorDataCollectionRuleAssociationDataCollection.dataCollectionRuleId(
-    TfArg<String> dataCollectionRuleId,
+    RefTo<AzurermMonitorDataCollectionRule> dataCollectionRuleId,
   ) = MonitorDataCollectionRuleAssociationDataCollectionRuleId;
 
   /// The Terraform argument this choice sets.
@@ -44,7 +49,7 @@ final class MonitorDataCollectionRuleAssociationDataCollectionEndpointId
     this.dataCollectionEndpointId,
   );
 
-  final TfArg<String> dataCollectionEndpointId;
+  final RefTo<AzurermMonitorDataCollectionEndpoint> dataCollectionEndpointId;
 
   @internal
   @override
@@ -53,13 +58,15 @@ final class MonitorDataCollectionRuleAssociationDataCollectionEndpointId
   @internal
   @override
   Map<String, Object?> encode() => {
-    'data_collection_endpoint_id': dataCollectionEndpointId.toTfJson(),
+    'data_collection_endpoint_id': dataCollectionEndpointId
+        .encodeAs('id')
+        .toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'data_collection_endpoint_id': dataCollectionEndpointId,
+    'data_collection_endpoint_id': dataCollectionEndpointId.encodeAs('id'),
   };
 }
 
@@ -70,7 +77,7 @@ final class MonitorDataCollectionRuleAssociationDataCollectionRuleId
     this.dataCollectionRuleId,
   );
 
-  final TfArg<String> dataCollectionRuleId;
+  final RefTo<AzurermMonitorDataCollectionRule> dataCollectionRuleId;
 
   @internal
   @override
@@ -79,13 +86,13 @@ final class MonitorDataCollectionRuleAssociationDataCollectionRuleId
   @internal
   @override
   Map<String, Object?> encode() => {
-    'data_collection_rule_id': dataCollectionRuleId.toTfJson(),
+    'data_collection_rule_id': dataCollectionRuleId.encodeAs('id').toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'data_collection_rule_id': dataCollectionRuleId,
+    'data_collection_rule_id': dataCollectionRuleId.encodeAs('id'),
   };
 }
 

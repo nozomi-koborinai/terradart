@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/azurerm_shared_image_gallery.dart'
+    show AzurermSharedImageGallery;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_shared_image`.
@@ -278,7 +280,7 @@ final class AzurermSharedImage extends Resource {
     EnumList<SharedImageDiskTypesNotAllowed>? diskTypesNotAllowed,
     TfArg<String>? endOfLifeDate,
     TfArg<String>? eula,
-    required TfArg<String> galleryName,
+    required RefTo<AzurermSharedImageGallery> galleryName,
     TfArg<bool>? hibernationEnabled,
     SharedImageHyperVGeneration? hyperVGeneration,
     required TfArg<String> location,
@@ -311,7 +313,7 @@ final class AzurermSharedImage extends Resource {
            'disk_types_not_allowed': ?diskTypesNotAllowed,
            'end_of_life_date': ?endOfLifeDate,
            'eula': ?eula,
-           'gallery_name': galleryName,
+           'gallery_name': galleryName.encodeAs('name'),
            'hibernation_enabled': ?hibernationEnabled,
            'hyper_v_generation': ?hyperVGeneration,
            'location': location,

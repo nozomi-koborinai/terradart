@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../automation/azurerm_automation_account.dart'
+    show AzurermAutomationAccount;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_automation_dsc_configuration`.
@@ -13,7 +15,7 @@ const Set<String> _azurermAutomationDscConfigurationSensitive = <String>{};
 final class AzurermAutomationDscConfiguration extends Resource {
   AzurermAutomationDscConfiguration(
     super.localName, {
-    required TfArg<String> automationAccountName,
+    required RefTo<AzurermAutomationAccount> automationAccountName,
     required TfArg<String> contentEmbedded,
     TfArg<String>? description,
     required TfArg<String> location,
@@ -28,7 +30,7 @@ final class AzurermAutomationDscConfiguration extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'automation_account_name': automationAccountName,
+           'automation_account_name': automationAccountName.encodeAs('name'),
            'content_embedded': contentEmbedded,
            'description': ?description,
            'location': location,

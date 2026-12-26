@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../eventgrid/azurerm_eventgrid_domain.dart' show AzurermEventgridDomain;
 import '../eventgrid/azurerm_eventgrid_domain_topic.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -15,7 +16,7 @@ const Set<String> _azurermEventgridDomainTopicSensitive = <String>{};
 final class DataAzurermEventgridDomainTopic extends Data {
   DataAzurermEventgridDomainTopic(
     super.localName, {
-    required TfArg<String> domainName,
+    required RefTo<AzurermEventgridDomain> domainName,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     super.dependsOn,
@@ -24,7 +25,7 @@ final class DataAzurermEventgridDomainTopic extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'domain_name': domainName,
+           'domain_name': domainName.encodeAs('name'),
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },

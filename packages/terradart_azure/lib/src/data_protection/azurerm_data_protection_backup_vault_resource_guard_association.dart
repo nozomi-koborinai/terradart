@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_protection/azurerm_data_protection_backup_vault.dart'
+    show AzurermDataProtectionBackupVault;
+import '../data_protection/azurerm_data_protection_resource_guard.dart'
+    show AzurermDataProtectionResourceGuard;
+
 /// Sensitive field paths for `azurerm_data_protection_backup_vault_resource_guard_association`.
 const Set<String>
 _azurermDataProtectionBackupVaultResourceGuardAssociationSensitive = <String>{};
@@ -11,8 +16,10 @@ final class AzurermDataProtectionBackupVaultResourceGuardAssociation
     extends Resource {
   AzurermDataProtectionBackupVaultResourceGuardAssociation(
     super.localName, {
-    required TfArg<String> dataProtectionBackupVaultId,
-    required TfArg<String> dataProtectionResourceGuardId,
+    required RefTo<AzurermDataProtectionBackupVault>
+    dataProtectionBackupVaultId,
+    required RefTo<AzurermDataProtectionResourceGuard>
+    dataProtectionResourceGuardId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -20,8 +27,10 @@ final class AzurermDataProtectionBackupVaultResourceGuardAssociation
   }) : super(
          terraformType: tfType,
          argMap: {
-           'data_protection_backup_vault_id': dataProtectionBackupVaultId,
-           'data_protection_resource_guard_id': dataProtectionResourceGuardId,
+           'data_protection_backup_vault_id': dataProtectionBackupVaultId
+               .encodeAs('id'),
+           'data_protection_resource_guard_id': dataProtectionResourceGuardId
+               .encodeAs('id'),
          },
        );
 

@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../arc/azurerm_arc_kubernetes_cluster.dart'
+    show AzurermArcKubernetesCluster;
+import '../storage/azurerm_storage_container.dart' show AzurermStorageContainer;
+
 /// Sensitive field paths for `azurerm_arc_kubernetes_flux_configuration`.
 const Set<String> _azurermArcKubernetesFluxConfigurationSensitive = <String>{
   'blob_storage.account_key',
@@ -153,7 +157,7 @@ final class ArcKubernetesFluxConfigurationBlobStorage {
 
   final ArcKubernetesFluxConfigurationBlobStorageCredentials credentials;
 
-  final TfArg<String> containerId;
+  final RefTo<AzurermStorageContainer> containerId;
 
   final TfArg<num>? syncIntervalInSeconds;
 
@@ -162,7 +166,7 @@ final class ArcKubernetesFluxConfigurationBlobStorage {
   @internal
   Map<String, Object?> encode() => {
     ...credentials.encode(),
-    'container_id': containerId.toTfJson(),
+    'container_id': containerId.encodeAs('url').toTfJson(),
     'sync_interval_in_seconds': ?syncIntervalInSeconds?.toTfJson(),
     'timeout_in_seconds': ?timeoutInSeconds?.toTfJson(),
   };
@@ -612,7 +616,7 @@ final class ArcKubernetesFluxConfigurationKustomizations {
 final class AzurermArcKubernetesFluxConfiguration extends Resource {
   AzurermArcKubernetesFluxConfiguration(
     super.localName, {
-    required TfArg<String> clusterId,
+    required RefTo<AzurermArcKubernetesCluster> clusterId,
     TfArg<bool>? continuousReconciliationEnabled,
     required TfArg<String> name,
     required TfArg<String> namespace,
@@ -626,7 +630,7 @@ final class AzurermArcKubernetesFluxConfiguration extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cluster_id': clusterId,
+           'cluster_id': clusterId.encodeAs('id'),
            'continuous_reconciliation_enabled':
                ?continuousReconciliationEnabled,
            'name': name,

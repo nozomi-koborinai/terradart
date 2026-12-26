@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../database/azurerm_database_migration_project.dart';
+import '../database/azurerm_database_migration_service.dart'
+    show AzurermDatabaseMigrationService;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_database_migration_project`.
@@ -17,7 +19,7 @@ final class DataAzurermDatabaseMigrationProject extends Data {
     super.localName, {
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
-    required TfArg<String> serviceName,
+    required RefTo<AzurermDatabaseMigrationService> serviceName,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -26,7 +28,7 @@ final class DataAzurermDatabaseMigrationProject extends Data {
          argMap: {
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
-           'service_name': serviceName,
+           'service_name': serviceName.encodeAs('name'),
          },
        );
 

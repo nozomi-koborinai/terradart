@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../storage/azurerm_storage_mover.dart' show AzurermStorageMover;
+
 /// Sensitive field paths for `azurerm_storage_mover_project`.
 const Set<String> _azurermStorageMoverProjectSensitive = <String>{};
 
@@ -11,7 +13,7 @@ final class AzurermStorageMoverProject extends Resource {
     super.localName, {
     TfArg<String>? description,
     required TfArg<String> name,
-    required TfArg<String> storageMoverId,
+    required RefTo<AzurermStorageMover> storageMoverId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -21,7 +23,7 @@ final class AzurermStorageMoverProject extends Resource {
          argMap: {
            'description': ?description,
            'name': name,
-           'storage_mover_id': storageMoverId,
+           'storage_mover_id': storageMoverId.encodeAs('id'),
          },
        );
 

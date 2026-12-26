@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../app_service/azurerm_service_plan.dart' show AzurermServicePlan;
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
@@ -2095,14 +2098,14 @@ final class AzurermFunctionAppFlexConsumption extends Resource {
     required RefTo<AzurermResourceGroup> resourceGroupName,
     required FunctionAppFlexConsumptionRuntimeName runtimeName,
     required TfArg<String> runtimeVersion,
-    required TfArg<String> servicePlanId,
+    required RefTo<AzurermServicePlan> servicePlanId,
     TfArg<String>? storageAccessKey,
     required FunctionAppFlexConsumptionStorageAuthenticationType
     storageAuthenticationType,
     required TfArg<String> storageContainerEndpoint,
     required FunctionAppFlexConsumptionStorageContainerType
     storageContainerType,
-    TfArg<String>? storageUserAssignedIdentityId,
+    RefTo<AzurermUserAssignedIdentity>? storageUserAssignedIdentityId,
     TfArg<Map<String, String>>? tags,
     RefTo<AzurermSubnet>? virtualNetworkSubnetId,
     TfArg<bool>? webdeployPublishBasicAuthenticationEnabled,
@@ -2137,12 +2140,13 @@ final class AzurermFunctionAppFlexConsumption extends Resource {
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'runtime_name': runtimeName,
            'runtime_version': runtimeVersion,
-           'service_plan_id': servicePlanId,
+           'service_plan_id': servicePlanId.encodeAs('id'),
            'storage_access_key': ?storageAccessKey,
            'storage_authentication_type': storageAuthenticationType,
            'storage_container_endpoint': storageContainerEndpoint,
            'storage_container_type': storageContainerType,
-           'storage_user_assigned_identity_id': ?storageUserAssignedIdentityId,
+           'storage_user_assigned_identity_id': ?storageUserAssignedIdentityId
+               ?.encodeAs('id'),
            'tags': ?tags,
            'virtual_network_subnet_id': ?virtualNetworkSubnetId?.encodeAs('id'),
            'webdeploy_publish_basic_authentication_enabled':

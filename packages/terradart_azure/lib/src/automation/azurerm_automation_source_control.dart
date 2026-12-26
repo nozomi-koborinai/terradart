@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../automation/azurerm_automation_account.dart'
+    show AzurermAutomationAccount;
+
 /// Sensitive field paths for `azurerm_automation_source_control`.
 const Set<String> _azurermAutomationSourceControlSensitive = <String>{};
 
@@ -77,7 +80,7 @@ final class AzurermAutomationSourceControl extends Resource {
   AzurermAutomationSourceControl(
     super.localName, {
     TfArg<bool>? automaticSync,
-    required TfArg<String> automationAccountId,
+    required RefTo<AzurermAutomationAccount> automationAccountId,
     TfArg<String>? branch,
     TfArg<String>? description,
     required TfArg<String> folderPath,
@@ -94,7 +97,7 @@ final class AzurermAutomationSourceControl extends Resource {
          terraformType: tfType,
          argMap: {
            'automatic_sync': ?automaticSync,
-           'automation_account_id': automationAccountId,
+           'automation_account_id': automationAccountId.encodeAs('id'),
            'branch': ?branch,
            'description': ?description,
            'folder_path': folderPath,

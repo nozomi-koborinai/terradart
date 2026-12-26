@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../netapp/azurerm_netapp_volume.dart' show AzurermNetappVolume;
+
 /// Sensitive field paths for `azurerm_netapp_volume_bucket`.
 const Set<String> _azurermNetappVolumeBucketSensitive = <String>{};
 
@@ -62,7 +64,7 @@ final class AzurermNetappVolumeBucket extends Resource {
     required TfArg<String> name,
     TfArg<String>? path,
     TfArg<String>? permissions,
-    required TfArg<String> volumeId,
+    required RefTo<AzurermNetappVolume> volumeId,
     NetappVolumeBucketFileSystemNfsUser? fileSystemNfsUser,
     NetappVolumeBucketKeyVault? keyVault,
     super.lifecycle,
@@ -76,7 +78,7 @@ final class AzurermNetappVolumeBucket extends Resource {
            'name': name,
            'path': ?path,
            'permissions': ?permissions,
-           'volume_id': volumeId,
+           'volume_id': volumeId.encodeAs('id'),
            if (fileSystemNfsUser != null)
              'file_system_nfs_user': TfArg.literal(fileSystemNfsUser.encode()),
            if (keyVault != null) 'key_vault': TfArg.literal(keyVault.encode()),

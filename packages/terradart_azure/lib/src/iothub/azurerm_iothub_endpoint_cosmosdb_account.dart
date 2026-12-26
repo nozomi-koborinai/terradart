@@ -2,6 +2,13 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cosmosdb/azurerm_cosmosdb_sql_container.dart'
+    show AzurermCosmosdbSqlContainer;
+import '../cosmosdb/azurerm_cosmosdb_sql_database.dart'
+    show AzurermCosmosdbSqlDatabase;
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+import '../iothub/azurerm_iothub.dart' show AzurermIothub;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_iothub_endpoint_cosmosdb_account`.
@@ -15,11 +22,11 @@ final class AzurermIothubEndpointCosmosdbAccount extends Resource {
   AzurermIothubEndpointCosmosdbAccount(
     super.localName, {
     TfArg<String>? authenticationType,
-    required TfArg<String> containerName,
-    required TfArg<String> databaseName,
+    required RefTo<AzurermCosmosdbSqlContainer> containerName,
+    required RefTo<AzurermCosmosdbSqlDatabase> databaseName,
     required TfArg<String> endpointUri,
-    TfArg<String>? identityId,
-    required TfArg<String> iothubId,
+    RefTo<AzurermUserAssignedIdentity>? identityId,
+    required RefTo<AzurermIothub> iothubId,
     required TfArg<String> name,
     TfArg<String>? partitionKeyName,
     TfArg<String>? partitionKeyTemplate,
@@ -35,11 +42,11 @@ final class AzurermIothubEndpointCosmosdbAccount extends Resource {
          terraformType: tfType,
          argMap: {
            'authentication_type': ?authenticationType,
-           'container_name': containerName,
-           'database_name': databaseName,
+           'container_name': containerName.encodeAs('name'),
+           'database_name': databaseName.encodeAs('name'),
            'endpoint_uri': endpointUri,
-           'identity_id': ?identityId,
-           'iothub_id': iothubId,
+           'identity_id': ?identityId?.encodeAs('id'),
+           'iothub_id': iothubId.encodeAs('id'),
            'name': name,
            'partition_key_name': ?partitionKeyName,
            'partition_key_template': ?partitionKeyTemplate,

@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iothub/azurerm_iothub.dart' show AzurermIothub;
+import '../iothub/azurerm_iothub_device_update_account.dart'
+    show AzurermIothubDeviceUpdateAccount;
+import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+
 /// Sensitive field paths for `azurerm_iothub_device_update_instance`.
 const Set<String> _azurermIothubDeviceUpdateInstanceSensitive = <String>{
   'diagnostic_storage_account.connection_string',
@@ -25,14 +30,14 @@ final class IothubDeviceUpdateInstanceDiagnosticStorageAccount {
 
   final TfArg<num>? connectionStringWoVersion;
 
-  final TfArg<String> id;
+  final RefTo<AzurermStorageAccount> id;
 
   @internal
   Map<String, Object?> encode() => {
     'connection_string': ?connectionString?.toTfJson(),
     'connection_string_wo': ?connectionStringWo?.toTfJson(),
     'connection_string_wo_version': ?connectionStringWoVersion?.toTfJson(),
-    'id': id.toTfJson(),
+    'id': id.encodeAs('id').toTfJson(),
   };
 }
 
@@ -40,9 +45,9 @@ final class IothubDeviceUpdateInstanceDiagnosticStorageAccount {
 final class AzurermIothubDeviceUpdateInstance extends Resource {
   AzurermIothubDeviceUpdateInstance(
     super.localName, {
-    required TfArg<String> deviceUpdateAccountId,
+    required RefTo<AzurermIothubDeviceUpdateAccount> deviceUpdateAccountId,
     TfArg<bool>? diagnosticEnabled,
-    required TfArg<String> iothubId,
+    required RefTo<AzurermIothub> iothubId,
     required TfArg<String> name,
     TfArg<Map<String, String>>? tags,
     IothubDeviceUpdateInstanceDiagnosticStorageAccount?
@@ -54,9 +59,9 @@ final class AzurermIothubDeviceUpdateInstance extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'device_update_account_id': deviceUpdateAccountId,
+           'device_update_account_id': deviceUpdateAccountId.encodeAs('id'),
            'diagnostic_enabled': ?diagnosticEnabled,
-           'iothub_id': iothubId,
+           'iothub_id': iothubId.encodeAs('id'),
            'name': name,
            'tags': ?tags,
            if (diagnosticStorageAccount != null)

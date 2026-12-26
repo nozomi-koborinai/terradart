@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dns/azurerm_dns_zone.dart' show AzurermDnsZone;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_dns_soa_record`.
@@ -16,7 +17,7 @@ final class DataAzurermDnsSoaRecord extends Data {
     super.localName, {
     TfArg<String>? name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
-    required TfArg<String> zoneName,
+    required RefTo<AzurermDnsZone> zoneName,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -25,7 +26,7 @@ final class DataAzurermDnsSoaRecord extends Data {
          argMap: {
            'name': ?name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
-           'zone_name': zoneName,
+           'zone_name': zoneName.encodeAs('name'),
          },
        );
 

@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/azurerm_network_security_perimeter_profile.dart'
+    show AzurermNetworkSecurityPerimeterProfile;
+
 /// Sensitive field paths for `azurerm_network_security_perimeter_access_rule`.
 const Set<String> _azurermNetworkSecurityPerimeterAccessRuleSensitive =
     <String>{};
@@ -171,7 +174,8 @@ final class AzurermNetworkSecurityPerimeterAccessRule extends Resource {
     required NetworkSecurityPerimeterAccessRuleSource source,
     required NetworkSecurityPerimeterAccessRuleDirection direction,
     required TfArg<String> name,
-    required TfArg<String> networkSecurityPerimeterProfileId,
+    required RefTo<AzurermNetworkSecurityPerimeterProfile>
+    networkSecurityPerimeterProfileId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -183,7 +187,7 @@ final class AzurermNetworkSecurityPerimeterAccessRule extends Resource {
            'direction': direction,
            'name': name,
            'network_security_perimeter_profile_id':
-               networkSecurityPerimeterProfileId,
+               networkSecurityPerimeterProfileId.encodeAs('id'),
          },
        );
 

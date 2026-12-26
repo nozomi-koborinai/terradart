@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../netapp/azurerm_netapp_volume.dart' show AzurermNetappVolume;
 import '../netapp/azurerm_netapp_volume_quota_rule.dart';
 
 /// Sensitive field paths for `azurerm_netapp_volume_quota_rule`.
@@ -12,13 +13,13 @@ final class DataAzurermNetappVolumeQuotaRule extends Data {
   DataAzurermNetappVolumeQuotaRule(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> volumeId,
+    required RefTo<AzurermNetappVolume> volumeId,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'name': name, 'volume_id': volumeId},
+         argMap: {'name': name, 'volume_id': volumeId.encodeAs('id')},
        );
 
   static const String tfType = 'azurerm_netapp_volume_quota_rule';

@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../log_analytics/azurerm_log_analytics_workspace.dart'
+    show AzurermLogAnalyticsWorkspace;
+
 /// Sensitive field paths for `azurerm_sentinel_data_connector_aws_cloud_trail`.
 const Set<String> _azurermSentinelDataConnectorAwsCloudTrailSensitive =
     <String>{};
@@ -13,7 +16,7 @@ final class AzurermSentinelDataConnectorAwsCloudTrail extends Resource {
   AzurermSentinelDataConnectorAwsCloudTrail(
     super.localName, {
     required TfArg<String> awsRoleArn,
-    required TfArg<String> logAnalyticsWorkspaceId,
+    required RefTo<AzurermLogAnalyticsWorkspace> logAnalyticsWorkspaceId,
     required TfArg<String> name,
     super.lifecycle,
     super.dependsOn,
@@ -23,7 +26,7 @@ final class AzurermSentinelDataConnectorAwsCloudTrail extends Resource {
          terraformType: tfType,
          argMap: {
            'aws_role_arn': awsRoleArn,
-           'log_analytics_workspace_id': logAnalyticsWorkspaceId,
+           'log_analytics_workspace_id': logAnalyticsWorkspaceId.encodeAs('id'),
            'name': name,
          },
        );

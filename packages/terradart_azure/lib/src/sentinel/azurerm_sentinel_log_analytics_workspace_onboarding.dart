@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../log_analytics/azurerm_log_analytics_workspace.dart'
+    show AzurermLogAnalyticsWorkspace;
+
 /// Sensitive field paths for `azurerm_sentinel_log_analytics_workspace_onboarding`.
 const Set<String> _azurermSentinelLogAnalyticsWorkspaceOnboardingSensitive =
     <String>{};
@@ -11,7 +14,7 @@ final class AzurermSentinelLogAnalyticsWorkspaceOnboarding extends Resource {
   AzurermSentinelLogAnalyticsWorkspaceOnboarding(
     super.localName, {
     TfArg<bool>? customerManagedKeyEnabled,
-    required TfArg<String> workspaceId,
+    required RefTo<AzurermLogAnalyticsWorkspace> workspaceId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -20,7 +23,7 @@ final class AzurermSentinelLogAnalyticsWorkspaceOnboarding extends Resource {
          terraformType: tfType,
          argMap: {
            'customer_managed_key_enabled': ?customerManagedKeyEnabled,
-           'workspace_id': workspaceId,
+           'workspace_id': workspaceId.encodeAs('id'),
          },
        );
 

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../private_dns/azurerm_private_dns_zone.dart'
+    show AzurermPrivateDnsZone;
 import '../private_dns/azurerm_private_dns_zone_virtual_network_link.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -18,7 +20,7 @@ final class DataAzurermPrivateDnsZoneVirtualNetworkLink extends Data {
   DataAzurermPrivateDnsZoneVirtualNetworkLink(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> privateDnsZoneName,
+    required RefTo<AzurermPrivateDnsZone> privateDnsZoneName,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     super.dependsOn,
     super.provider,
@@ -27,7 +29,7 @@ final class DataAzurermPrivateDnsZoneVirtualNetworkLink extends Data {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'private_dns_zone_name': privateDnsZoneName,
+           'private_dns_zone_name': privateDnsZoneName.encodeAs('name'),
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },
        );

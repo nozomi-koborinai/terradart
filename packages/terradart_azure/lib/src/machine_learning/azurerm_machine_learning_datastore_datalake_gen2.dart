@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../machine_learning/azurerm_machine_learning_workspace.dart'
+    show AzurermMachineLearningWorkspace;
+import '../storage/azurerm_storage_container.dart' show AzurermStorageContainer;
+
 /// Sensitive field paths for `azurerm_machine_learning_datastore_datalake_gen2`.
 const Set<String> _azurermMachineLearningDatastoreDatalakeGen2Sensitive =
     <String>{'client_secret'};
@@ -51,10 +55,10 @@ final class AzurermMachineLearningDatastoreDatalakeGen2 extends Resource {
     required TfArg<String> name,
     MachineLearningDatastoreDatalakeGen2ServiceDataIdentity?
     serviceDataIdentity,
-    required TfArg<String> storageContainerId,
+    required RefTo<AzurermStorageContainer> storageContainerId,
     TfArg<Map<String, String>>? tags,
     TfArg<String>? tenantId,
-    required TfArg<String> workspaceId,
+    required RefTo<AzurermMachineLearningWorkspace> workspaceId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -68,10 +72,10 @@ final class AzurermMachineLearningDatastoreDatalakeGen2 extends Resource {
            'description': ?description,
            'name': name,
            'service_data_identity': ?serviceDataIdentity,
-           'storage_container_id': storageContainerId,
+           'storage_container_id': storageContainerId.encodeAs('id'),
            'tags': ?tags,
            'tenant_id': ?tenantId,
-           'workspace_id': workspaceId,
+           'workspace_id': workspaceId.encodeAs('id'),
          },
        );
 

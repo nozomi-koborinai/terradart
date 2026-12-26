@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../nginx/azurerm_nginx_deployment.dart' show AzurermNginxDeployment;
+
 /// Sensitive field paths for `azurerm_nginx_configuration`.
 const Set<String> _azurermNginxConfigurationSensitive = <String>{
   'protected_file.content',
@@ -126,7 +128,7 @@ final class NginxConfigurationProtectedFile {
 final class AzurermNginxConfiguration extends Resource {
   AzurermNginxConfiguration(
     super.localName, {
-    required TfArg<String> nginxDeploymentId,
+    required RefTo<AzurermNginxDeployment> nginxDeploymentId,
     required NginxConfigurationContent content,
     required TfArg<String> rootFile,
     List<NginxConfigurationProtectedFile>? protectedFile,
@@ -137,7 +139,7 @@ final class AzurermNginxConfiguration extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'nginx_deployment_id': nginxDeploymentId,
+           'nginx_deployment_id': nginxDeploymentId.encodeAs('id'),
            ...content.argMap,
            'root_file': rootFile,
            if (protectedFile != null)

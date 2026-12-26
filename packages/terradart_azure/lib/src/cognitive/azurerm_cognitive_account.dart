@@ -3,7 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+import '../key_vault/azurerm_key_vault_key.dart' show AzurermKeyVaultKey;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../search/azurerm_search_service.dart' show AzurermSearchService;
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
@@ -213,14 +217,14 @@ final class CognitiveAccountCustomerManagedKey {
     required this.keyVaultKeyId,
   });
 
-  final TfArg<String>? identityClientId;
+  final RefTo<AzurermUserAssignedIdentity>? identityClientId;
 
-  final TfArg<String> keyVaultKeyId;
+  final RefTo<AzurermKeyVaultKey> keyVaultKeyId;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_client_id': ?identityClientId?.toTfJson(),
-    'key_vault_key_id': keyVaultKeyId.toTfJson(),
+    'identity_client_id': ?identityClientId?.encodeAs('client_id').toTfJson(),
+    'key_vault_key_id': keyVaultKeyId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -230,13 +234,13 @@ final class CognitiveAccountCustomerManagedKey {
 final class CognitiveAccountIdentity {
   const CognitiveAccountIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -366,13 +370,13 @@ final class CognitiveAccountStorage {
     required this.storageAccountId,
   });
 
-  final TfArg<String>? identityClientId;
+  final RefTo<AzurermUserAssignedIdentity>? identityClientId;
 
   final RefTo<AzurermStorageAccount> storageAccountId;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_client_id': ?identityClientId?.toTfJson(),
+    'identity_client_id': ?identityClientId?.encodeAs('client_id').toTfJson(),
     'storage_account_id': storageAccountId.encodeAs('id').toTfJson(),
   };
 }
@@ -383,7 +387,7 @@ final class CognitiveAccountStorage {
 final class AzurermCognitiveAccount extends Resource {
   AzurermCognitiveAccount(
     super.localName, {
-    TfArg<String>? customQuestionAnsweringSearchServiceId,
+    RefTo<AzurermSearchService>? customQuestionAnsweringSearchServiceId,
     Sensitive<String>? customQuestionAnsweringSearchServiceKey,
     TfArg<String>? customSubdomainName,
     TfArg<bool>? dynamicThrottlingEnabled,
@@ -416,7 +420,7 @@ final class AzurermCognitiveAccount extends Resource {
          terraformType: tfType,
          argMap: {
            'custom_question_answering_search_service_id':
-               ?customQuestionAnsweringSearchServiceId,
+               ?customQuestionAnsweringSearchServiceId?.encodeAs('id'),
            'custom_question_answering_search_service_key':
                ?customQuestionAnsweringSearchServiceKey,
            'custom_subdomain_name': ?customSubdomainName,

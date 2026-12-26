@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/azurerm_disk_access.dart' show AzurermDiskAccess;
+import '../key_vault/azurerm_key_vault.dart' show AzurermKeyVault;
+import '../key_vault/azurerm_key_vault_key.dart' show AzurermKeyVaultKey;
+import '../key_vault/azurerm_key_vault_secret.dart' show AzurermKeyVaultSecret;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
 
@@ -77,14 +81,14 @@ final class SnapshotDiskEncryptionKey {
     required this.sourceVaultId,
   });
 
-  final TfArg<String> secretUrl;
+  final RefTo<AzurermKeyVaultSecret> secretUrl;
 
-  final TfArg<String> sourceVaultId;
+  final RefTo<AzurermKeyVault> sourceVaultId;
 
   @internal
   Map<String, Object?> encode() => {
-    'secret_url': secretUrl.toTfJson(),
-    'source_vault_id': sourceVaultId.toTfJson(),
+    'secret_url': secretUrl.encodeAs('id').toTfJson(),
+    'source_vault_id': sourceVaultId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -97,14 +101,14 @@ final class SnapshotKeyEncryptionKey {
     required this.sourceVaultId,
   });
 
-  final TfArg<String> keyUrl;
+  final RefTo<AzurermKeyVaultKey> keyUrl;
 
-  final TfArg<String> sourceVaultId;
+  final RefTo<AzurermKeyVault> sourceVaultId;
 
   @internal
   Map<String, Object?> encode() => {
-    'key_url': keyUrl.toTfJson(),
-    'source_vault_id': sourceVaultId.toTfJson(),
+    'key_url': keyUrl.encodeAs('id').toTfJson(),
+    'source_vault_id': sourceVaultId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -115,7 +119,7 @@ final class AzurermSnapshot extends Resource {
   AzurermSnapshot(
     super.localName, {
     required SnapshotCreateOption createOption,
-    TfArg<String>? diskAccessId,
+    RefTo<AzurermDiskAccess>? diskAccessId,
     TfArg<num>? diskSizeGb,
     TfArg<bool>? incrementalEnabled,
     required TfArg<String> location,
@@ -136,7 +140,7 @@ final class AzurermSnapshot extends Resource {
          terraformType: tfType,
          argMap: {
            'create_option': createOption,
-           'disk_access_id': ?diskAccessId,
+           'disk_access_id': ?diskAccessId?.encodeAs('id'),
            'disk_size_gb': ?diskSizeGb,
            'incremental_enabled': ?incrementalEnabled,
            'location': location,

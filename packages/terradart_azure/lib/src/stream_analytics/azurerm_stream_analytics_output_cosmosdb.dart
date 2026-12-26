@@ -2,6 +2,13 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cosmosdb/azurerm_cosmosdb_sql_container.dart'
+    show AzurermCosmosdbSqlContainer;
+import '../cosmosdb/azurerm_cosmosdb_sql_database.dart'
+    show AzurermCosmosdbSqlDatabase;
+import '../stream_analytics/azurerm_stream_analytics_job.dart'
+    show AzurermStreamAnalyticsJob;
+
 /// Sensitive field paths for `azurerm_stream_analytics_output_cosmosdb`.
 const Set<String> _azurermStreamAnalyticsOutputCosmosdbSensitive = <String>{
   'cosmosdb_account_key',
@@ -38,13 +45,13 @@ final class AzurermStreamAnalyticsOutputCosmosdb extends Resource {
   AzurermStreamAnalyticsOutputCosmosdb(
     super.localName, {
     StreamAnalyticsOutputCosmosdbAuthenticationMode? authenticationMode,
-    required TfArg<String> containerName,
+    required RefTo<AzurermCosmosdbSqlContainer> containerName,
     required Sensitive<String> cosmosdbAccountKey,
-    required TfArg<String> cosmosdbSqlDatabaseId,
+    required RefTo<AzurermCosmosdbSqlDatabase> cosmosdbSqlDatabaseId,
     TfArg<String>? documentId,
     required TfArg<String> name,
     TfArg<String>? partitionKey,
-    required TfArg<String> streamAnalyticsJobId,
+    required RefTo<AzurermStreamAnalyticsJob> streamAnalyticsJobId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -53,13 +60,13 @@ final class AzurermStreamAnalyticsOutputCosmosdb extends Resource {
          terraformType: tfType,
          argMap: {
            'authentication_mode': ?authenticationMode,
-           'container_name': containerName,
+           'container_name': containerName.encodeAs('name'),
            'cosmosdb_account_key': cosmosdbAccountKey,
-           'cosmosdb_sql_database_id': cosmosdbSqlDatabaseId,
+           'cosmosdb_sql_database_id': cosmosdbSqlDatabaseId.encodeAs('id'),
            'document_id': ?documentId,
            'name': name,
            'partition_key': ?partitionKey,
-           'stream_analytics_job_id': streamAnalyticsJobId,
+           'stream_analytics_job_id': streamAnalyticsJobId.encodeAs('id'),
          },
        );
 

@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_management/azurerm_api_management.dart'
+    show AzurermApiManagement;
+import '../redis/azurerm_redis_cache.dart' show AzurermRedisCache;
+
 /// Sensitive field paths for `azurerm_api_management_redis_cache`.
 const Set<String> _azurermApiManagementRedisCacheSensitive = <String>{
   'connection_string',
@@ -13,12 +17,12 @@ const Set<String> _azurermApiManagementRedisCacheSensitive = <String>{
 final class AzurermApiManagementRedisCache extends Resource {
   AzurermApiManagementRedisCache(
     super.localName, {
-    required TfArg<String> apiManagementId,
+    required RefTo<AzurermApiManagement> apiManagementId,
     TfArg<String>? cacheLocation,
     required Sensitive<String> connectionString,
     TfArg<String>? description,
     required TfArg<String> name,
-    TfArg<String>? redisCacheId,
+    RefTo<AzurermRedisCache>? redisCacheId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -26,12 +30,12 @@ final class AzurermApiManagementRedisCache extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_management_id': apiManagementId,
+           'api_management_id': apiManagementId.encodeAs('id'),
            'cache_location': ?cacheLocation,
            'connection_string': connectionString,
            'description': ?description,
            'name': name,
-           'redis_cache_id': ?redisCacheId,
+           'redis_cache_id': ?redisCacheId?.encodeAs('id'),
          },
        );
 

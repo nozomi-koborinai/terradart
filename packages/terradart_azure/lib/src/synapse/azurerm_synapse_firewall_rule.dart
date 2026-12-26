@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../synapse/azurerm_synapse_workspace.dart' show AzurermSynapseWorkspace;
+
 /// Sensitive field paths for `azurerm_synapse_firewall_rule`.
 const Set<String> _azurermSynapseFirewallRuleSensitive = <String>{};
 
@@ -14,7 +16,7 @@ final class AzurermSynapseFirewallRule extends Resource {
     required TfArg<String> endIpAddress,
     required TfArg<String> name,
     required TfArg<String> startIpAddress,
-    required TfArg<String> synapseWorkspaceId,
+    required RefTo<AzurermSynapseWorkspace> synapseWorkspaceId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -25,7 +27,7 @@ final class AzurermSynapseFirewallRule extends Resource {
            'end_ip_address': endIpAddress,
            'name': name,
            'start_ip_address': startIpAddress,
-           'synapse_workspace_id': synapseWorkspaceId,
+           'synapse_workspace_id': synapseWorkspaceId.encodeAs('id'),
          },
        );
 

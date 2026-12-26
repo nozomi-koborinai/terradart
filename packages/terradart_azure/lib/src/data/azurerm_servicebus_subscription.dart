@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../servicebus/azurerm_servicebus_subscription.dart';
+import '../servicebus/azurerm_servicebus_topic.dart'
+    show AzurermServicebusTopic;
 
 /// Sensitive field paths for `azurerm_servicebus_subscription`.
 const Set<String> _azurermServicebusSubscriptionSensitive = <String>{};
@@ -15,13 +17,13 @@ final class DataAzurermServicebusSubscription extends Data {
   DataAzurermServicebusSubscription(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> topicId,
+    required RefTo<AzurermServicebusTopic> topicId,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'name': name, 'topic_id': topicId},
+         argMap: {'name': name, 'topic_id': topicId.encodeAs('id')},
        );
 
   static const String tfType = 'azurerm_servicebus_subscription';

@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../elastic/azurerm_elastic_san.dart' show AzurermElasticSan;
 import '../elastic/azurerm_elastic_san_volume_group.dart';
 
 /// Sensitive field paths for `azurerm_elastic_san_volume_group`.
@@ -11,14 +12,14 @@ const Set<String> _azurermElasticSanVolumeGroupSensitive = <String>{};
 final class DataAzurermElasticSanVolumeGroup extends Data {
   DataAzurermElasticSanVolumeGroup(
     super.localName, {
-    required TfArg<String> elasticSanId,
+    required RefTo<AzurermElasticSan> elasticSanId,
     required TfArg<String> name,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'elastic_san_id': elasticSanId, 'name': name},
+         argMap: {'elastic_san_id': elasticSanId.encodeAs('id'), 'name': name},
        );
 
   static const String tfType = 'azurerm_elastic_san_volume_group';

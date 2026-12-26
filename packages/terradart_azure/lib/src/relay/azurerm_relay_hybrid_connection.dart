@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../relay/azurerm_relay_namespace.dart' show AzurermRelayNamespace;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_relay_hybrid_connection`.
@@ -12,7 +13,7 @@ final class AzurermRelayHybridConnection extends Resource {
   AzurermRelayHybridConnection(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> relayNamespaceName,
+    required RefTo<AzurermRelayNamespace> relayNamespaceName,
     TfArg<bool>? requiresClientAuthorization,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     TfArg<String>? userMetadata,
@@ -24,7 +25,7 @@ final class AzurermRelayHybridConnection extends Resource {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'relay_namespace_name': relayNamespaceName,
+           'relay_namespace_name': relayNamespaceName.encodeAs('name'),
            'requires_client_authorization': ?requiresClientAuthorization,
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'user_metadata': ?userMetadata,

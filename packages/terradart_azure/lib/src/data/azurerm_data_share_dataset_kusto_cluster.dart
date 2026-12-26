@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_share/azurerm_data_share.dart' show AzurermDataShare;
 import '../data_share/azurerm_data_share_dataset_kusto_cluster.dart';
 
 /// Sensitive field paths for `azurerm_data_share_dataset_kusto_cluster`.
@@ -15,13 +16,13 @@ final class DataAzurermDataShareDatasetKustoCluster extends Data {
   DataAzurermDataShareDatasetKustoCluster(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> shareId,
+    required RefTo<AzurermDataShare> shareId,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'name': name, 'share_id': shareId},
+         argMap: {'name': name, 'share_id': shareId.encodeAs('id')},
        );
 
   static const String tfType = 'azurerm_data_share_dataset_kusto_cluster';

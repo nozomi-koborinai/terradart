@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../nginx/azurerm_nginx_certificate.dart';
+import '../nginx/azurerm_nginx_deployment.dart' show AzurermNginxDeployment;
 
 /// Sensitive field paths for `azurerm_nginx_certificate`.
 const Set<String> _azurermNginxCertificateSensitive = <String>{};
@@ -12,13 +13,16 @@ final class DataAzurermNginxCertificate extends Data {
   DataAzurermNginxCertificate(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> nginxDeploymentId,
+    required RefTo<AzurermNginxDeployment> nginxDeploymentId,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'name': name, 'nginx_deployment_id': nginxDeploymentId},
+         argMap: {
+           'name': name,
+           'nginx_deployment_id': nginxDeploymentId.encodeAs('id'),
+         },
        );
 
   static const String tfType = 'azurerm_nginx_certificate';

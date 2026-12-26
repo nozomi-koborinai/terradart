@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/azurerm_network_manager.dart' show AzurermNetworkManager;
 import '../network/azurerm_network_manager_connectivity_configuration.dart';
 
 /// Sensitive field paths for `azurerm_network_manager_connectivity_configuration`.
@@ -13,13 +14,16 @@ final class DataAzurermNetworkManagerConnectivityConfiguration extends Data {
   DataAzurermNetworkManagerConnectivityConfiguration(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> networkManagerId,
+    required RefTo<AzurermNetworkManager> networkManagerId,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'name': name, 'network_manager_id': networkManagerId},
+         argMap: {
+           'name': name,
+           'network_manager_id': networkManagerId.encodeAs('id'),
+         },
        );
 
   static const String tfType =

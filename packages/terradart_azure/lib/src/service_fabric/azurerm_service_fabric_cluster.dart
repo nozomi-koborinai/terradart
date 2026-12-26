@@ -427,23 +427,27 @@ final class ServiceFabricClusterDiagnosticsConfig {
     required this.tableEndpoint,
   });
 
-  final TfArg<String> blobEndpoint;
+  final RefTo<AzurermStorageAccount> blobEndpoint;
 
   final TfArg<String> protectedAccountKeyName;
 
-  final TfArg<String> queueEndpoint;
+  final RefTo<AzurermStorageAccount> queueEndpoint;
 
   final RefTo<AzurermStorageAccount> storageAccountName;
 
-  final TfArg<String> tableEndpoint;
+  final RefTo<AzurermStorageAccount> tableEndpoint;
 
   @internal
   Map<String, Object?> encode() => {
-    'blob_endpoint': blobEndpoint.toTfJson(),
+    'blob_endpoint': blobEndpoint.encodeAs('primary_blob_endpoint').toTfJson(),
     'protected_account_key_name': protectedAccountKeyName.toTfJson(),
-    'queue_endpoint': queueEndpoint.toTfJson(),
+    'queue_endpoint': queueEndpoint
+        .encodeAs('primary_queue_endpoint')
+        .toTfJson(),
     'storage_account_name': storageAccountName.encodeAs('name').toTfJson(),
-    'table_endpoint': tableEndpoint.toTfJson(),
+    'table_endpoint': tableEndpoint
+        .encodeAs('primary_table_endpoint')
+        .toTfJson(),
   };
 }
 

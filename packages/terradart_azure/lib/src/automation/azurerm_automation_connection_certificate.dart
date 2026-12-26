@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../automation/azurerm_automation_account.dart'
+    show AzurermAutomationAccount;
+import '../automation/azurerm_automation_certificate.dart'
+    show AzurermAutomationCertificate;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_automation_connection_certificate`.
@@ -13,8 +17,8 @@ const Set<String> _azurermAutomationConnectionCertificateSensitive = <String>{};
 final class AzurermAutomationConnectionCertificate extends Resource {
   AzurermAutomationConnectionCertificate(
     super.localName, {
-    required TfArg<String> automationAccountName,
-    required TfArg<String> automationCertificateName,
+    required RefTo<AzurermAutomationAccount> automationAccountName,
+    required RefTo<AzurermAutomationCertificate> automationCertificateName,
     TfArg<String>? description,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
@@ -26,8 +30,10 @@ final class AzurermAutomationConnectionCertificate extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'automation_account_name': automationAccountName,
-           'automation_certificate_name': automationCertificateName,
+           'automation_account_name': automationAccountName.encodeAs('name'),
+           'automation_certificate_name': automationCertificateName.encodeAs(
+             'name',
+           ),
            'description': ?description,
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),

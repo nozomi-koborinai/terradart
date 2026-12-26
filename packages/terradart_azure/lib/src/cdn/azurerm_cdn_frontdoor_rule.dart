@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cdn/azurerm_cdn_frontdoor_origin_group.dart'
+    show AzurermCdnFrontdoorOriginGroup;
+
 /// Sensitive field paths for `azurerm_cdn_frontdoor_rule`.
 const Set<String> _azurermCdnFrontdoorRuleSensitive = <String>{};
 
@@ -263,13 +266,15 @@ final class CdnFrontdoorRuleOriginGroup {
     required this.forwardingProtocol,
   });
 
-  final TfArg<String> cdnFrontdoorOriginGroupId;
+  final RefTo<AzurermCdnFrontdoorOriginGroup> cdnFrontdoorOriginGroupId;
 
   final CdnFrontdoorRuleForwardingProtocol forwardingProtocol;
 
   @internal
   Map<String, Object?> encode() => {
-    'cdn_frontdoor_origin_group_id': cdnFrontdoorOriginGroupId.toTfJson(),
+    'cdn_frontdoor_origin_group_id': cdnFrontdoorOriginGroupId
+        .encodeAs('id')
+        .toTfJson(),
     'forwarding_protocol': forwardingProtocol.toTfJson(),
   };
 }

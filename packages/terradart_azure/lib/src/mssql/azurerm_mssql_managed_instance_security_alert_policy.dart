@@ -2,7 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../mssql/azurerm_mssql_managed_instance.dart'
+    show AzurermMssqlManagedInstance;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
 
 /// Sensitive field paths for `azurerm_mssql_managed_instance_security_alert_policy`.
 const Set<String> _azurermMssqlManagedInstanceSecurityAlertPolicySensitive =
@@ -69,11 +72,11 @@ final class AzurermMssqlManagedInstanceSecurityAlertPolicy extends Resource {
     TfArg<bool>? emailAccountAdminsEnabled,
     TfArg<List<String>>? emailAddresses,
     TfArg<bool>? enabled,
-    required TfArg<String> managedInstanceName,
+    required RefTo<AzurermMssqlManagedInstance> managedInstanceName,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     TfArg<num>? retentionDays,
     Sensitive<String>? storageAccountAccessKey,
-    TfArg<String>? storageEndpoint,
+    RefTo<AzurermStorageAccount>? storageEndpoint,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -85,11 +88,13 @@ final class AzurermMssqlManagedInstanceSecurityAlertPolicy extends Resource {
            'email_account_admins_enabled': ?emailAccountAdminsEnabled,
            'email_addresses': ?emailAddresses,
            'enabled': ?enabled,
-           'managed_instance_name': managedInstanceName,
+           'managed_instance_name': managedInstanceName.encodeAs('name'),
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'retention_days': ?retentionDays,
            'storage_account_access_key': ?storageAccountAccessKey,
-           'storage_endpoint': ?storageEndpoint,
+           'storage_endpoint': ?storageEndpoint?.encodeAs(
+             'primary_blob_endpoint',
+           ),
          },
        );
 

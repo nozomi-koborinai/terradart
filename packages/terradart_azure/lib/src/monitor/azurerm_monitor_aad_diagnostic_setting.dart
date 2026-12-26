@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../eventhub/azurerm_eventhub.dart' show AzurermEventhub;
+import '../eventhub/azurerm_eventhub_namespace_authorization_rule.dart'
+    show AzurermEventhubNamespaceAuthorizationRule;
+import '../log_analytics/azurerm_log_analytics_workspace.dart'
+    show AzurermLogAnalyticsWorkspace;
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
 
 /// Sensitive field paths for `azurerm_monitor_aad_diagnostic_setting`.
@@ -26,9 +31,10 @@ final class MonitorAadDiagnosticSettingEnabledLog {
 final class AzurermMonitorAadDiagnosticSetting extends Resource {
   AzurermMonitorAadDiagnosticSetting(
     super.localName, {
-    TfArg<String>? eventhubAuthorizationRuleId,
-    TfArg<String>? eventhubName,
-    TfArg<String>? logAnalyticsWorkspaceId,
+    RefTo<AzurermEventhubNamespaceAuthorizationRule>?
+    eventhubAuthorizationRuleId,
+    RefTo<AzurermEventhub>? eventhubName,
+    RefTo<AzurermLogAnalyticsWorkspace>? logAnalyticsWorkspaceId,
     required TfArg<String> name,
     RefTo<AzurermStorageAccount>? storageAccountId,
     List<MonitorAadDiagnosticSettingEnabledLog>? enabledLog,
@@ -39,9 +45,12 @@ final class AzurermMonitorAadDiagnosticSetting extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'eventhub_authorization_rule_id': ?eventhubAuthorizationRuleId,
-           'eventhub_name': ?eventhubName,
-           'log_analytics_workspace_id': ?logAnalyticsWorkspaceId,
+           'eventhub_authorization_rule_id': ?eventhubAuthorizationRuleId
+               ?.encodeAs('id'),
+           'eventhub_name': ?eventhubName?.encodeAs('name'),
+           'log_analytics_workspace_id': ?logAnalyticsWorkspaceId?.encodeAs(
+             'id',
+           ),
            'name': name,
            'storage_account_id': ?storageAccountId?.encodeAs('id'),
            if (enabledLog != null)

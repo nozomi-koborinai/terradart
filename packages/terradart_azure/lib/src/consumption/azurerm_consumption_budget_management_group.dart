@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../management/azurerm_management_group.dart'
+    show AzurermManagementGroup;
+
 /// Sensitive field paths for `azurerm_consumption_budget_management_group`.
 const Set<String> _azurermConsumptionBudgetManagementGroupSensitive =
     <String>{};
@@ -184,7 +187,7 @@ final class AzurermConsumptionBudgetManagementGroup extends Resource {
     super.localName, {
     required TfArg<num> amount,
     TfArg<String>? etag,
-    required TfArg<String> managementGroupId,
+    required RefTo<AzurermManagementGroup> managementGroupId,
     required TfArg<String> name,
     TfArg<String>? timeGrain,
     ConsumptionBudgetManagementGroupFilter? filter,
@@ -199,7 +202,7 @@ final class AzurermConsumptionBudgetManagementGroup extends Resource {
          argMap: {
            'amount': amount,
            'etag': ?etag,
-           'management_group_id': managementGroupId,
+           'management_group_id': managementGroupId.encodeAs('id'),
            'name': name,
            'time_grain': ?timeGrain,
            if (filter != null) 'filter': TfArg.literal(filter.encode()),
