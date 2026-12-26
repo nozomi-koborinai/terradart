@@ -572,7 +572,7 @@ final class CodepipelineGitConfiguration {
 final class CodepipelinePullRequest {
   const CodepipelinePullRequest({this.events, this.branches, this.filePaths});
 
-  final List<CodepipelineEvents>? events;
+  final EnumList<CodepipelineEvents>? events;
 
   final CodepipelineBranches? branches;
 
@@ -593,7 +593,6 @@ extension type const CodepipelineEvents._(TfArg<String> _)
   CodepipelineEvents.expression(String template)
     : this._(TfArg.expression(template));
   const CodepipelineEvents.arg(TfArg<String> arg) : this._(arg);
-  CodepipelineEvents.allOf(TfArg<List<String>> whole) : this._(TfArgAll(whole));
 
   static const open = CodepipelineEvents._(TfArgLiteral('OPEN'));
   static const updated = CodepipelineEvents._(TfArgLiteral('UPDATED'));
