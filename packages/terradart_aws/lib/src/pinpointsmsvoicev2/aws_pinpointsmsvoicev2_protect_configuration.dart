@@ -76,17 +76,17 @@ extension type const Pinpointsmsvoicev2ProtectConfigurationSmsDefaultStatus._(
   static const block = Pinpointsmsvoicev2ProtectConfigurationSmsDefaultStatus._(
     TfArgLiteral('BLOCK'),
   );
-  static const monitor =
-      Pinpointsmsvoicev2ProtectConfigurationSmsDefaultStatus._(
-        TfArgLiteral('MONITOR'),
-      );
   static const filter =
       Pinpointsmsvoicev2ProtectConfigurationSmsDefaultStatus._(
         TfArgLiteral('FILTER'),
       );
+  static const monitor =
+      Pinpointsmsvoicev2ProtectConfigurationSmsDefaultStatus._(
+        TfArgLiteral('MONITOR'),
+      );
 
   static const List<Pinpointsmsvoicev2ProtectConfigurationSmsDefaultStatus>
-  values = [allow, block, monitor, filter];
+  values = [allow, block, filter, monitor];
 }
 
 /// Pinpointsmsvoicev2 Protect Configuration Voice Default enum for `voice_default_status`.

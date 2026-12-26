@@ -2,8 +2,6 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
-import '../lambda/aws_lambda_function.dart' show AwsLambdaFunction;
-
 /// Sensitive field paths for `aws_lambdaweb_function`.
 const Set<String> _awsLambdawebFunctionSensitive = <String>{};
 
@@ -11,7 +9,7 @@ const Set<String> _awsLambdawebFunctionSensitive = <String>{};
 final class AwsLambdawebFunction extends Resource {
   AwsLambdawebFunction(
     super.localName, {
-    required RefTo<AwsLambdaFunction> functionName,
+    required TfArg<String> functionName,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
@@ -21,7 +19,7 @@ final class AwsLambdawebFunction extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'function_name': functionName.encodeAs('function_name'),
+           'function_name': functionName,
            'region': ?region,
            'tags': ?tags,
          },

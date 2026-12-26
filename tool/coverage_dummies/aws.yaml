@@ -131,6 +131,7 @@ AwsBedrockagentcoreGateway.authorizerType: 'AWS_IAM'
 AwsBedrockagentcoreMemoryStrategy.type: 'SEMANTIC'
 AwsBedrockagentcoreOauth2CredentialProvider.credentialProviderVendor: 'GoogleOauth2'
 AwsBedrockagentcorePolicy.policyEngineId: 'T0OLrnw-qkcm9dd3b0'
+AwsBedrockdataautomationBlueprint.schema: '{"class":"leftover","type":"object","properties":{}}'
 AwsBudgetsBudget.budgetType: 'USAGE'
 AwsBudgetsBudget.timeUnit: 'DAILY'
 AwsBudgetsBudgetAction.actionType: 'APPLY_IAM_POLICY'
@@ -439,6 +440,7 @@ AwsNetworkmonitorProbe.protocol: 'TCP'
 AwsNetworksecuritymanagerAdminAccount.priority:
   value: 1
   why: 'aws_networksecuritymanager_admin_account.networksecuritymanager_admin_account.priority rejected 200: Attribute priority value must be between 1 and 10, got: 200 (sibling AwsVpclatticeListenerRule.priority)'
+AwsNetworksecuritymanagerRule.configuration: '{"DefaultAction":{"Allow":{}}}'
 AwsNotificationsEventRule.source: 'awsO1avdq40u4icn'
 AwsNotificationsManagedNotificationAccountContactAssociation.contactIdentifier: 'ACCOUNT_PRIMARY'
 AwsOamLink.resourceTypes: ['AWS::CloudWatch::Metric']
@@ -492,6 +494,8 @@ AwsRdsClusterEndpoint.customEndpointType: 'READER'
 AwsRdsClusterInstance.engine: 'aurora-mysql'
 AwsRdsCustomDbEngineVersion.engine: 'custom-oracle-ee'
 AwsRdsInstanceState.state: 'available'
+AwsRdsTenantDatabase.skipFinalSnapshot:
+  include: true
 AwsRedshiftAuthenticationProfile.authenticationProfileContent: '${policy}'
 AwsRedshiftEndpointAuthorization.account: '123456789012'
 AwsRedshiftUsageLimit.featureType: 'spectrum'
@@ -845,9 +849,6 @@ NetworkflowmonitorMonitorLocalResource.type: 'AWS::EC2::VPC'
 NetworkflowmonitorScopeTargetId.accountId: '123456789012'
 NetworkflowmonitorScopeTargetIdentifier.targetType: 'ACCOUNT'
 NetworkmanagerConnectAttachmentOptions.protocol: 'GRE'
-NetworksecuritymanagerScopeResourceScope.includeAll:
-  include: true
-  why: 'aws_networksecuritymanager_scope.networksecuritymanager_scope: exactly one of exclude, include and include_all must be configured'
 ObservabilityadminCentralizationRuleForOrganizationDestination.account: '123456789012'
 ObservabilityadminCentralizationRuleForOrganizationSource.regions: ['us-east-1']
 ObservabilityadminS3TableIntegrationEncryption.sseAlgorithm: 'aws:kms'

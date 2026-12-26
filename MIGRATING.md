@@ -15207,7 +15207,7 @@ Blocks and arguments that are now sealed (or newly required):
 - `AwsContinuumIntegration.providerConfiguration`: `ContinuumIntegrationProviderConfiguration` is now a sealed choice.
 - `AwsDatazonePolicyGrant.detail` (`DatazonePolicyGrantDetail`) and `AwsDatazonePolicyGrant.principal` (`DatazonePolicyGrantPrincipal`) are now sealed choices.
 - `AwsLambdamicrovmsMicrovm.logging`: `LambdamicrovmsMicrovmLogging` is now a sealed choice.
-- `NetworksecuritymanagerScopeConfiguration.accountFilter` (`NetworksecuritymanagerScopeAccountFilter`), `NetworksecuritymanagerScopeResourceScopeExclude.expression`, and `NetworksecuritymanagerScopeResourceScopeInclude.expression` (`NetworksecuritymanagerScopeExpression`) are now sealed choices; `NetworksecuritymanagerScopeResourceScope` replaces `exclude`, `include`, and `includeAll` with required sealed `excludeOrIncludeOrIncludeAll`.
+- `NetworksecuritymanagerScopeConfiguration.accountFilter` (`NetworksecuritymanagerScopeAccountFilter`), `NetworksecuritymanagerScopeResourceScopeExclude.expression`, and `NetworksecuritymanagerScopeResourceScopeInclude.expression` (`NetworksecuritymanagerScopeExpression`) are now sealed choices; `NetworksecuritymanagerScopeResourceScope` replaces `exclude`, `include`, and `includeAll` with required sealed `filter`.
 - `ObservabilityadminTelemetryRuleFilters.conditions` (`ObservabilityadminTelemetryRuleConditions`) and `ObservabilityadminTelemetryRuleForOrganizationFilters.conditions` (`ObservabilityadminTelemetryRuleForOrganizationConditions`) are now sealed choices.
 - `AwsOdbAutonomousDatabase.sourceConfiguration`: `OdbAutonomousDatabaseSourceConfiguration` is now a sealed choice.
 - `AwsPrometheusScraper.destination` (`PrometheusScraperDestination`) and `AwsPrometheusScraper.source` (`PrometheusScraperSource`) are now sealed choices.
@@ -15216,6 +15216,32 @@ Blocks and arguments that are now sealed (or newly required):
 - `SagemakerHyperParameterTuningJobAlgorithmSpecification.algorithm` is now required.
 - `SagemakerTrainingJobAlgorithmSpecification`: `algorithmName` and `trainingImage` are replaced by required sealed `algorithm`.
 - `AwsSecurityhubConnectorV2.connectorProvider`: `SecurityhubConnectorV2ConnectorProvider` is now a sealed choice.
+
+### Curated AWS backlog overrides and Lambda Web function references
+
+**Breaking (`terradart_aws`).** Curating the AWS backlog adds channel-status
+enums on `AwsPinpointsmsvoicev2ProtectConfiguration`, a content-type enum on
+`DataAwsSagemakerHubContent`, a sealed `cidr` on
+`DirectoryServiceIpRoutesExclusiveIpRoute`, a reviewed `filter` name on
+`NetworksecuritymanagerScopeResourceScope`, and corrects `functionName` on the
+`aws_lambdaweb_*` factories so `AwsLambdawebFunction` and
+`DataAwsLambdawebFunction` take a plain `TfArg<String>` while their sibling
+resources and data sources take `RefTo<AwsLambdawebFunction>` instead of
+`RefTo<AwsLambdaFunction>`. The Terraform JSON is unchanged.
+
+| Before | After |
+|---|---|
+| `AwsPinpointsmsvoicev2ProtectConfiguration('pc', smsDefaultStatus: .literal('MONITOR'))` | `AwsPinpointsmsvoicev2ProtectConfiguration('pc', smsDefaultStatus: .monitor)` |
+| `DirectoryServiceIpRoutesExclusiveIpRoute(cidrIpv6: .literal('2001:db8::/32'))` | `DirectoryServiceIpRoutesExclusiveIpRoute(cidr: .cidrIpv6(.literal('2001:db8::/32')))` |
+| `DataAwsSagemakerHubContent('hc', hubContentName: .literal('m'), hubContentType: .literal('Model'), hubName: .literal('h'))` | `DataAwsSagemakerHubContent('hc', hubContentName: .literal('m'), hubContentType: .model, hubName: .literal('h'))` |
+| `AwsLambdawebFunctionEndpoint('ep', authType: .iamauth, endpointName: .literal('prod'), endpointType: .homeregion, functionName: AwsLambdaFunction('fn', ...).ref)` | `AwsLambdawebFunctionEndpoint('ep', authType: .iamAuth, endpointName: .literal('prod'), endpointType: .homeRegion, functionName: AwsLambdawebFunction('fn', ...).ref)` |
+
+- `AwsPinpointsmsvoicev2ProtectConfiguration`: `mmsDefaultStatus` → `Pinpointsmsvoicev2ProtectConfigurationMmsDefaultStatus`, `rcsDefaultStatus` → `Pinpointsmsvoicev2ProtectConfigurationRcsDefaultStatus`, `smsDefaultStatus` → `Pinpointsmsvoicev2ProtectConfigurationSmsDefaultStatus`, `voiceDefaultStatus` → `Pinpointsmsvoicev2ProtectConfigurationVoiceDefaultStatus`.
+- `DataAwsSagemakerHubContent.hubContentType` → `DataSagemakerHubContentType`.
+- `DirectoryServiceIpRoutesExclusiveIpRoute`: `cidrIp` and `cidrIpv6` are replaced by required sealed `cidr` (`DirectoryServiceIpRoutesExclusiveCidr`).
+- `NetworksecuritymanagerScopeResourceScope.filter`: required sealed choice (`NetworksecuritymanagerScopeFilter`).
+- `AwsLambdawebFunction.functionName` and `DataAwsLambdawebFunction.functionName` take `TfArg<String>` instead of `RefTo<AwsLambdaFunction>`.
+- `AwsLambdawebFunctionEndpoint.functionName`, `DataAwsLambdawebFunctionEndpoint.functionName`, and `AwsLambdawebFunctionRevision.functionName` take `RefTo<AwsLambdawebFunction>` instead of `RefTo<AwsLambdaFunction>` (emitting `function_name`).
 
 ### More Cloudflare and Appwrite inputs that name another resource take `RefTo<R>`
 

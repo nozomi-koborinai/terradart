@@ -2,7 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
-import '../lambda/aws_lambda_function.dart' show AwsLambdaFunction;
+import '../lambdaweb/aws_lambdaweb_function.dart' show AwsLambdawebFunction;
 import '../lambdaweb/aws_lambdaweb_function_endpoint.dart';
 
 /// Sensitive field paths for `aws_lambdaweb_function_endpoint`.
@@ -13,7 +13,7 @@ final class DataAwsLambdawebFunctionEndpoint extends Data {
   DataAwsLambdawebFunctionEndpoint(
     super.localName, {
     required TfArg<String> endpointName,
-    required RefTo<AwsLambdaFunction> functionName,
+    required RefTo<AwsLambdawebFunction> functionName,
     TfArg<String>? region,
     super.dependsOn,
     super.provider,

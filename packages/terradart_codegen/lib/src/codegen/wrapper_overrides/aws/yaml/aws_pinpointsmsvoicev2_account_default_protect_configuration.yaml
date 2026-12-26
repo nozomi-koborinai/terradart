@@ -4,3 +4,7 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
+
+curatedDoc: |-
+  /// An account has one default in each Region. Creating this resource replaces
+  /// the existing default, and destroying it leaves the account without one.

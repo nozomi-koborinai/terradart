@@ -4,3 +4,8 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
+
+curatedDoc: |-
+  /// A revision is immutable: changing any input replaces it.
+  /// [environmentVariables] is stored in Terraform state, so pass secrets another
+  /// way.

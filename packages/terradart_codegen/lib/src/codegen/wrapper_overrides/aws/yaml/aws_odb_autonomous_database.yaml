@@ -4,3 +4,9 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
+
+curatedDoc: |-
+  /// [source] decides which inputs are required. A new database (`NONE`) needs the
+  /// network, name, workload, compute, storage, license and admin password; the
+  /// other sources read them from [sourceConfiguration]. [kmsKeyId] applies only
+  /// when [encryptionKeyProvider] is `AWS_KMS`.
