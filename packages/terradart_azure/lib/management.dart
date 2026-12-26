@@ -21,9 +21,12 @@ export 'src/management/azurerm_management_group_policy_assignment.dart'
         ManagementGroupPolicyAssignmentIdentity,
         ManagementGroupPolicyAssignmentNonComplianceMessage,
         ManagementGroupPolicyAssignmentOverrides,
+        ManagementGroupPolicyAssignmentOverridesKind,
         ManagementGroupPolicyAssignmentOverridesSelectors,
         ManagementGroupPolicyAssignmentResourceSelectors,
-        ManagementGroupPolicyAssignmentResourceSelectorsSelectors;
+        ManagementGroupPolicyAssignmentResourceSelectorsKind,
+        ManagementGroupPolicyAssignmentResourceSelectorsSelectors,
+        ManagementGroupPolicyAssignmentType;
 export 'src/management/azurerm_management_group_policy_exemption.dart'
     show AzurermManagementGroupPolicyExemption;
 export 'src/management/azurerm_management_group_policy_remediation.dart'

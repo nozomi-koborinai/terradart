@@ -26,7 +26,10 @@ AwsHintsScan scanAzurermProvider(Directory root) {
     multiLine: true,
   ).firstMatch(File(p.join(root.path, 'go.mod')).readAsStringSync())!.group(1)!;
   final index = _PackageIndex(root, module);
-  final funcs = _indexSchemaFuncs(root, module);
+  final indexed = _indexSchemaFuncs(root, module);
+  final funcs = indexed.funcs;
+  final structFields = indexed.structFields;
+  final embeddedTypes = indexed.embeddedTypes;
   final byKey = <String, _FuncRef?>{};
   for (final ref in funcs) {
     final key = '${ref.file.packagePath} ${ref.name}';
@@ -34,9 +37,36 @@ AwsHintsScan scanAzurermProvider(Directory root) {
   }
   _FuncRef? samePackage(_FuncRef from, String name) =>
       byKey['${from.file.packagePath} $name'];
-  _FuncRef? resolve(_FuncRef from, String? qualifier, String name) {
-    if (qualifier == null) return samePackage(from, name);
-    final importPath = from.file.imports[qualifier];
+  _FuncRef? resolve(_FuncRef from, String? base, String? field, String name) {
+    if (base == null) return samePackage(from, name);
+    if (field != null) {
+      if (from.receiverVar == null ||
+          base != from.receiverVar ||
+          from.receiver == null) {
+        return null;
+      }
+      final targetType =
+          structFields['${from.file.packagePath} ${from.receiver}.$field'];
+      if (targetType == null) return null;
+      return byKey['${targetType.importPath} ${targetType.type}.$name'];
+    }
+    if (from.receiverVar != null &&
+        base == from.receiverVar &&
+        from.receiver != null) {
+      final direct = samePackage(from, '${from.receiver}.$name');
+      if (direct != null) return direct;
+      final embedded =
+          embeddedTypes['${from.file.packagePath} ${from.receiver}'];
+      if (embedded != null) {
+        for (final targetType in embedded) {
+          final found =
+              byKey['${targetType.importPath} ${targetType.type}.$name'];
+          if (found != null) return found;
+        }
+      }
+      return null;
+    }
+    final importPath = from.file.imports[base];
     return importPath == null ? null : byKey['$importPath $name'];
   }
 
@@ -208,18 +238,41 @@ final class _FileTok {
 }
 
 final class _FuncRef {
-  _FuncRef(this.file, this.name, this.receiver, this.bodyStart, this.bodyEnd);
+  _FuncRef(
+    this.file,
+    this.name,
+    this.receiver,
+    this.receiverVar,
+    this.params,
+    this.bodyStart,
+    this.bodyEnd,
+  );
 
   final _FileTok file;
   final String name;
   final String? receiver;
+  final String? receiverVar;
+  final List<String> params;
   final int bodyStart;
   final int bodyEnd;
 }
 
-List<_FuncRef> _indexSchemaFuncs(Directory root, String module) {
+typedef _TypeRef = ({String importPath, String type});
+
+({
+  List<_FuncRef> funcs,
+  Map<String, _TypeRef> structFields,
+  Map<String, List<_TypeRef>> embeddedTypes,
+})
+_indexSchemaFuncs(Directory root, String module) {
   final out = <_FuncRef>[];
-  void scanDir(Directory dir, String Function(Directory parent) packagePathOf) {
+  final structFields = <String, _TypeRef>{};
+  final embeddedTypes = <String, List<_TypeRef>>{};
+  void scanDir(
+    Directory dir,
+    String Function(Directory parent) packagePathOf, {
+    required bool scanStructs,
+  }) {
     if (!dir.existsSync()) return;
     for (final entity in dir.listSync(recursive: true)) {
       if (entity is! File) continue;
@@ -228,12 +281,23 @@ List<_FuncRef> _indexSchemaFuncs(Directory root, String module) {
       }
       final src = entity.readAsStringSync();
       final tokens = tokenizeGo(src);
+      final imports = parseGoImports(src);
+      final packagePath = packagePathOf(entity.parent);
       final file = _FileTok(
         p.relative(entity.path, from: root.path),
         tokens,
-        parseGoImports(src),
-        packagePathOf(entity.parent),
+        imports,
+        packagePath,
       );
+      if (scanStructs) {
+        _readStructFields(
+          src,
+          packagePath,
+          imports,
+          structFields,
+          embeddedTypes,
+        );
+      }
       for (final ref in _funcs(file)) {
         final leaf = ref.name.split('.').last;
         final keep =
@@ -241,7 +305,8 @@ List<_FuncRef> _indexSchemaFuncs(Directory root, String module) {
             leaf == 'Arguments' ||
             leaf == 'SupportedResources' ||
             leaf == 'SupportedDataSources' ||
-            !ref.name.contains('.');
+            !ref.name.contains('.') ||
+            scanStructs;
         if (keep) out.add(ref);
       }
     }
@@ -250,12 +315,80 @@ List<_FuncRef> _indexSchemaFuncs(Directory root, String module) {
   scanDir(
     Directory(p.join(root.path, 'internal', 'services')),
     (parent) => '$module/${p.relative(parent.path, from: root.path)}',
+    scanStructs: true,
   );
   scanDir(
     Directory(p.join(root.path, 'vendor', _commonSchemaPackage)),
     (_) => _commonSchemaPackage,
+    scanStructs: false,
   );
-  return out;
+  return (funcs: out, structFields: structFields, embeddedTypes: embeddedTypes);
+}
+
+final _structDeclPattern = RegExp(r'\btype\s+([A-Za-z_]\w*)\s+struct\s*\{');
+final _identPattern = RegExp(r'^[A-Za-z_]\w*$');
+final _typeNamePattern = RegExp(r'^\*?(?:([A-Za-z_]\w*)\.)?([A-Za-z_]\w*)$');
+
+void _readStructFields(
+  String src,
+  String packagePath,
+  Map<String, String> imports,
+  Map<String, _TypeRef> structFields,
+  Map<String, List<_TypeRef>> embeddedTypes,
+) {
+  final stripped = src
+      .replaceAll(RegExp(r'/\*[\s\S]*?\*/'), '')
+      .replaceAll(RegExp(r'//[^\n]*'), '');
+  for (final match in _structDeclPattern.allMatches(stripped)) {
+    final structName = match.group(1)!;
+    final open = match.end - 1;
+    var depth = 0;
+    var close = -1;
+    for (var i = open; i < stripped.length; i++) {
+      final ch = stripped.codeUnitAt(i);
+      if (ch == 0x7b) depth++;
+      if (ch == 0x7d) {
+        depth--;
+        if (depth == 0) {
+          close = i;
+          break;
+        }
+      }
+    }
+    if (close < 0) continue;
+    final body = stripped.substring(open + 1, close);
+    for (final rawLine in body.split(RegExp(r'[\n;]'))) {
+      final line = rawLine.replaceAll(RegExp(r'`[^`]*`'), '').trim();
+      if (line.isEmpty) continue;
+      final parts = line.split(RegExp(r'\s+'));
+      if (parts.length == 1) {
+        final target = _resolveStructType(parts[0], packagePath, imports);
+        if (target != null) {
+          structFields['$packagePath $structName.${target.type}'] = target;
+          (embeddedTypes['$packagePath $structName'] ??= []).add(target);
+        }
+      } else if (parts.length >= 2 && _identPattern.hasMatch(parts[0])) {
+        final target = _resolveStructType(parts[1], packagePath, imports);
+        if (target != null) {
+          structFields['$packagePath $structName.${parts[0]}'] = target;
+        }
+      }
+    }
+  }
+}
+
+_TypeRef? _resolveStructType(
+  String raw,
+  String packagePath,
+  Map<String, String> imports,
+) {
+  final m = _typeNamePattern.firstMatch(raw);
+  if (m == null) return null;
+  final pkg = m.group(1);
+  final type = m.group(2)!;
+  if (pkg == null) return (importPath: packagePath, type: type);
+  final importPath = imports[pkg];
+  return importPath == null ? null : (importPath: importPath, type: type);
 }
 
 List<_FuncRef> _funcs(_FileTok file) {
@@ -265,6 +398,7 @@ List<_FuncRef> _funcs(_FileTok file) {
     if (t[i].kind != GoTok.ident || t[i].text != 'func') continue;
     var j = i + 1;
     String? receiver;
+    String? receiverVar;
     if (j < t.length && t[j].text == '(') {
       final idents = <String>[];
       j++;
@@ -272,12 +406,21 @@ List<_FuncRef> _funcs(_FileTok file) {
         if (t[j].kind == GoTok.ident) idents.add(t[j].text);
         j++;
       }
-      if (idents.isNotEmpty) receiver = idents.last;
+      if (idents.isNotEmpty) {
+        receiver = idents.last;
+        if (idents.length >= 2) receiverVar = idents.first;
+      }
       j++;
     }
     if (j >= t.length || t[j].kind != GoTok.ident) continue;
     final funcName = t[j].text;
     j++;
+    var params = const <String>[];
+    if (j < t.length && t[j].text == '(') {
+      final paramsClose = _matchParen(t, j);
+      params = _parseParamNames(t, j + 1, paramsClose);
+      j = paramsClose + 1;
+    }
     var paren = 0;
     while (j < t.length) {
       if (t[j].text == '(') paren++;
@@ -288,8 +431,35 @@ List<_FuncRef> _funcs(_FileTok file) {
     if (j >= t.length || t[j].text != '{') continue;
     final close = _matchBrace(t, j);
     final name = receiver == null ? funcName : '$receiver.$funcName';
-    out.add(_FuncRef(file, name, receiver, j + 1, close));
+    out.add(_FuncRef(file, name, receiver, receiverVar, params, j + 1, close));
     i = close;
+  }
+  return out;
+}
+
+List<String> _parseParamNames(List<GoToken> t, int start, int end) {
+  if (start >= end) return const [];
+  final segments = <(int, int)>[];
+  var segStart = start;
+  var depth = 0;
+  for (var k = start; k < end; k++) {
+    final text = t[k].text;
+    if (text == '(' || text == '[' || text == '{') depth++;
+    if (text == ')' || text == ']' || text == '}') depth--;
+    if (depth == 0 && text == ',') {
+      segments.add((segStart, k));
+      segStart = k + 1;
+    }
+  }
+  segments.add((segStart, end));
+  if (segments.every((s) => s.$2 - s.$1 <= 1)) return const [];
+  final out = <String>[];
+  for (final (a, b) in segments) {
+    if (a < b && t[a].kind == GoTok.ident) {
+      out.add(t[a].text);
+    } else {
+      return const [];
+    }
   }
   return out;
 }
@@ -338,15 +508,66 @@ final class _BodyScan {
 }
 
 typedef _SchemaCall =
-    _FuncRef? Function(_FuncRef from, String? qualifier, String name);
+    _FuncRef? Function(_FuncRef from, String? base, String? field, String name);
+
+typedef _FollowFn =
+    void Function(
+      _FuncRef current,
+      List<String> path, {
+      bool expectSchemaMap,
+      Map<String, List<String>> paramSlices,
+      Set<String> skipTopKeys,
+    });
+
+final class _SchemaVar {
+  _SchemaVar({required this.resolved, Set<String>? keys})
+    : keys = keys ?? <String>{};
+
+  bool resolved;
+  final Set<String> keys;
+}
+
+final class _LocalValidator {
+  const _LocalValidator({required this.values, required this.caseInsensitive});
+
+  final List<String>? values;
+  final bool caseInsensitive;
+}
+
+final class _WalkContext {
+  _WalkContext({
+    required this.expectSchemaMap,
+    this.paramSlices = const {},
+    this.skipTopKeys = const {},
+  });
+
+  final bool expectSchemaMap;
+  final Map<String, List<String>> paramSlices;
+  final Set<String> skipTopKeys;
+  final schemaVars = <String, _SchemaVar>{};
+  final localValidators = <String, _LocalValidator>{};
+  var sawResolvedReturn = false;
+  var sawUnresolvedReturn = false;
+}
 
 _BodyScan _scanBody(_FuncRef ref, _PackageIndex index, _SchemaCall lookup) {
   final found = _BodyScan();
   final seen = <String>{};
-  void scan(_FuncRef current, List<String> path) {
+  void scan(
+    _FuncRef current,
+    List<String> path, {
+    bool expectSchemaMap = false,
+    Map<String, List<String>> paramSlices = const {},
+    Set<String> skipTopKeys = const {},
+  }) {
     final id = '${current.file.rel}:${current.bodyStart} ${path.join('.')}';
     if (!seen.add(id)) return;
-    final target = _schemaTarget(current);
+    final target = _schemaTarget(current, expectSchemaMap: expectSchemaMap);
+    final ctx = _WalkContext(
+      expectSchemaMap: expectSchemaMap && !target.schemaMap,
+      paramSlices: paramSlices,
+      skipTopKeys: skipTopKeys,
+    );
     _walk(
       current.file.tokens,
       target.start,
@@ -357,17 +578,28 @@ _BodyScan _scanBody(_FuncRef ref, _PackageIndex index, _SchemaCall lookup) {
       current,
       lookup,
       scan,
+      ctx,
       schemaMap: target.schemaMap,
     );
+    if (ctx.expectSchemaMap &&
+        (ctx.sawUnresolvedReturn || !ctx.sawResolvedReturn)) {
+      if (!found.unresolvedPaths.contains('Arguments')) {
+        found.unresolved++;
+        found.unresolvedPaths.add('Arguments');
+      }
+    }
   }
 
-  scan(ref, const []);
+  scan(ref, const [], expectSchemaMap: ref.name.endsWith('.Arguments'));
   return found;
 }
 
-({int start, int end, bool schemaMap}) _schemaTarget(_FuncRef ref) {
+({int start, int end, bool schemaMap}) _schemaTarget(
+  _FuncRef ref, {
+  required bool expectSchemaMap,
+}) {
   final t = ref.file.tokens;
-  if (ref.name.endsWith('.Arguments')) {
+  if (expectSchemaMap || ref.name.endsWith('.Arguments')) {
     for (var i = ref.bodyStart; i < ref.bodyEnd; i++) {
       if (t[i].text != 'return') continue;
       final open = _mapOpen(t, i, ref.bodyEnd);
@@ -417,6 +649,134 @@ int? _schemaMapOpen(List<GoToken> t, int at, int end) {
   return null;
 }
 
+int? _schemaStructOpen(List<GoToken> t, int at, int end) {
+  if (at >= end) return null;
+  if (t[at].text == '{') return at;
+  var j = at;
+  if (t[j].text == '&') j++;
+  if (j < end && t[j].kind == GoTok.ident) {
+    if (j + 2 < end && t[j + 1].text == '.' && t[j + 2].text == 'Schema') {
+      j += 3;
+    } else if (t[j].text == 'Schema') {
+      j++;
+    }
+  }
+  if (j < end && t[j].text == '{') return j;
+  return null;
+}
+
+Set<String> _topLevelMapKeys(List<GoToken> t, int start, int end) {
+  final keys = <String>{};
+  var i = start;
+  while (i < end) {
+    if (t[i].kind == GoTok.string && i + 1 < end && t[i + 1].text == ':') {
+      keys.add(t[i].text);
+      i += 2;
+      if (i < end && t[i].text == '{') {
+        i = _matchBrace(t, i) + 1;
+      } else {
+        i = _skipExpr(t, i, end);
+      }
+      if (i < end && t[i].text == ',') i++;
+      continue;
+    }
+    i++;
+  }
+  return keys;
+}
+
+typedef _CallExpr = ({
+  String? base,
+  String? field,
+  String name,
+  int openParen,
+  int closeParen,
+});
+
+_CallExpr? _callExprAt(List<GoToken> t, int i, int end) {
+  if (i >= end || t[i].kind != GoTok.ident) return null;
+  if (i + 1 < end && t[i + 1].text == '(') {
+    final close = _matchParen(t, i + 1);
+    if (close >= end) return null;
+    return (
+      base: null,
+      field: null,
+      name: t[i].text,
+      openParen: i + 1,
+      closeParen: close,
+    );
+  }
+  if (i + 3 < end &&
+      t[i + 1].text == '.' &&
+      t[i + 2].kind == GoTok.ident &&
+      t[i + 3].text == '(') {
+    final close = _matchParen(t, i + 3);
+    if (close >= end) return null;
+    return (
+      base: t[i].text,
+      field: null,
+      name: t[i + 2].text,
+      openParen: i + 3,
+      closeParen: close,
+    );
+  }
+  if (i + 5 < end &&
+      t[i + 1].text == '.' &&
+      t[i + 2].kind == GoTok.ident &&
+      t[i + 3].text == '.' &&
+      t[i + 4].kind == GoTok.ident &&
+      t[i + 5].text == '(') {
+    final close = _matchParen(t, i + 5);
+    if (close >= end) return null;
+    return (
+      base: t[i].text,
+      field: t[i + 2].text,
+      name: t[i + 4].text,
+      openParen: i + 5,
+      closeParen: close,
+    );
+  }
+  return null;
+}
+
+List<(int, int)> _callArgRanges(
+  List<GoToken> t,
+  int openParen,
+  int closeParen,
+) {
+  final start = openParen + 1;
+  if (start >= closeParen) return const [];
+  final out = <(int, int)>[];
+  var argStart = start;
+  var depth = 0;
+  for (var k = start; k < closeParen; k++) {
+    final text = t[k].text;
+    if (text == '(' || text == '[' || text == '{') depth++;
+    if (text == ')' || text == ']' || text == '}') depth--;
+    if (depth == 0 && text == ',') {
+      out.add((argStart, k));
+      argStart = k + 1;
+    }
+  }
+  if (argStart < closeParen) out.add((argStart, closeParen));
+  return out;
+}
+
+Set<String> _passedSchemaVarKeys(
+  List<GoToken> t,
+  _CallExpr call,
+  _WalkContext ctx,
+) {
+  final keys = <String>{};
+  for (final (a, b) in _callArgRanges(t, call.openParen, call.closeParen)) {
+    if (b == a + 1 && t[a].kind == GoTok.ident) {
+      final info = ctx.schemaVars[t[a].text];
+      if (info != null) keys.addAll(info.keys);
+    }
+  }
+  return keys;
+}
+
 void _walk(
   List<GoToken> t,
   int start,
@@ -426,7 +786,8 @@ void _walk(
   _PackageIndex index,
   _FuncRef ref,
   _SchemaCall lookup,
-  void Function(_FuncRef current, List<String> path) follow, {
+  _FollowFn follow,
+  _WalkContext ctx, {
   required bool schemaMap,
 }) {
   var i = start;
@@ -438,6 +799,14 @@ void _walk(
         t[i + 1].text == ':') {
       final key = tok.text;
       i += 2;
+      if (path.isEmpty && ctx.skipTopKeys.contains(key)) {
+        if (i < end && t[i].text == '{') {
+          i = _matchBrace(t, i) + 1;
+        } else {
+          i = _skipExpr(t, i, end);
+        }
+        continue;
+      }
       if (i < end && t[i].text == '{') {
         final close = _matchBrace(t, i);
         _walk(
@@ -450,6 +819,7 @@ void _walk(
           ref,
           lookup,
           follow,
+          ctx,
           schemaMap: false,
         );
         i = close + 1;
@@ -461,8 +831,11 @@ void _walk(
           ref,
           call.qualifier,
           call.name,
+          call.openParen,
+          call.closeParen,
           [...path, key],
           found,
+          index,
           lookup,
           follow,
         );
@@ -470,6 +843,36 @@ void _walk(
         continue;
       }
       i = _skipValue(t, i, end);
+      continue;
+    }
+    if (!schemaMap &&
+        tok.kind == GoTok.ident &&
+        tok.text == 'if' &&
+        i + 6 < end &&
+        t[i + 1].text == 'len' &&
+        t[i + 2].text == '(' &&
+        t[i + 3].kind == GoTok.ident &&
+        t[i + 4].text == ')' &&
+        t[i + 5].text == '>' &&
+        t[i + 6].text == '{' &&
+        ctx.paramSlices.containsKey(t[i + 3].text)) {
+      final close = _matchBrace(t, i + 6);
+      if (ctx.paramSlices[t[i + 3].text]!.isNotEmpty) {
+        _walk(
+          t,
+          i + 7,
+          close,
+          path,
+          found,
+          index,
+          ref,
+          lookup,
+          follow,
+          ctx,
+          schemaMap: false,
+        );
+      }
+      i = close + 1;
       continue;
     }
     if (!schemaMap &&
@@ -486,8 +889,11 @@ void _walk(
           ref,
           tok.text,
           t[i + 2].text,
+          i + 3,
+          close,
           path,
           found,
+          index,
           lookup,
           follow,
         );
@@ -497,30 +903,202 @@ void _walk(
     }
     if (!schemaMap &&
         tok.kind == GoTok.ident &&
-        tok.text == 'Schema' &&
         i + 6 < end &&
         t[i + 1].text == '[' &&
         t[i + 2].kind == GoTok.string &&
         t[i + 3].text == ']' &&
         t[i + 4].text == '.' &&
-        t[i + 5].text == 'ValidateFunc' &&
+        t[i + 5].kind == GoTok.ident &&
         t[i + 6].text == '=') {
       final fieldPath = [...path, t[i + 2].text];
+      final prop = t[i + 5].text;
+      final isSchemaVar = ctx.schemaVars.containsKey(tok.text);
       final rhsStart = i + 7;
       final rhsEnd = _skipExpr(t, rhsStart, end);
-      _walk(
-        t,
-        rhsStart,
-        rhsEnd,
-        fieldPath,
-        found,
-        index,
-        ref,
-        lookup,
-        follow,
-        schemaMap: false,
-      );
-      i = rhsEnd;
+      if (prop == 'ValidateFunc' && (tok.text == 'Schema' || isSchemaVar)) {
+        _walk(
+          t,
+          rhsStart,
+          rhsEnd,
+          fieldPath,
+          found,
+          index,
+          ref,
+          lookup,
+          follow,
+          ctx,
+          schemaMap: false,
+        );
+        i = rhsEnd;
+        continue;
+      }
+      if (isSchemaVar && _relations.contains(prop)) {
+        _walk(
+          t,
+          i + 5,
+          rhsEnd,
+          fieldPath,
+          found,
+          index,
+          ref,
+          lookup,
+          follow,
+          ctx,
+          schemaMap: false,
+        );
+        i = rhsEnd;
+        continue;
+      }
+    }
+    if (!schemaMap &&
+        tok.kind == GoTok.ident &&
+        ctx.schemaVars.containsKey(tok.text) &&
+        i + 4 < end &&
+        t[i + 1].text == '[' &&
+        t[i + 2].kind == GoTok.string &&
+        t[i + 3].text == ']' &&
+        t[i + 4].text == '=') {
+      final key = t[i + 2].text;
+      final fieldPath = [...path, key];
+      ctx.schemaVars[tok.text]?.keys.add(key);
+      final rhsStart = i + 5;
+      final open = _schemaStructOpen(t, rhsStart, end);
+      if (open != null) {
+        final close = _matchBrace(t, open);
+        _walk(
+          t,
+          open + 1,
+          close,
+          fieldPath,
+          found,
+          index,
+          ref,
+          lookup,
+          follow,
+          ctx,
+          schemaMap: false,
+        );
+        i = close + 1;
+        continue;
+      }
+      final call = _callExprAt(t, rhsStart, end);
+      if (call != null && call.field == null) {
+        _followFieldHelper(
+          ref,
+          call.base,
+          call.name,
+          call.openParen,
+          call.closeParen,
+          fieldPath,
+          found,
+          index,
+          lookup,
+          follow,
+        );
+        i = call.closeParen + 1;
+        continue;
+      }
+    }
+    if (!schemaMap &&
+        tok.kind == GoTok.ident &&
+        (i == start || t[i - 1].text != '.') &&
+        i + 2 < end) {
+      var rhs = -1;
+      if (t[i + 1].text == ':' && t[i + 2].text == '=') {
+        rhs = i + 3;
+      } else if (t[i + 1].text == '=' &&
+          (i + 2 >= end || t[i + 2].text != '=')) {
+        rhs = i + 2;
+      }
+      if (rhs > 0 && rhs < end) {
+        final sliceAt = _stringInSliceCallAt(t, rhs, end);
+        if (sliceAt != null) {
+          final close = _matchParen(t, sliceAt.openParen);
+          final values = _sliceValues(
+            t,
+            sliceAt.at,
+            close + 1,
+            index,
+            ref,
+            ctx.paramSlices,
+          );
+          ctx.localValidators[tok.text] = _LocalValidator(
+            values: values,
+            caseInsensitive: _ignoreCase(t, sliceAt.at, close + 1),
+          );
+          i = close + 1;
+          continue;
+        }
+        if (ctx.expectSchemaMap && path.isEmpty) {
+          final open = _schemaMapOpen(t, rhs, end);
+          if (open != null) {
+            final close = _matchBrace(t, open);
+            ctx.schemaVars[tok.text] = _SchemaVar(
+              resolved: true,
+              keys: _topLevelMapKeys(t, open + 1, close),
+            );
+            _walk(
+              t,
+              open + 1,
+              close,
+              path,
+              found,
+              index,
+              ref,
+              lookup,
+              follow,
+              ctx,
+              schemaMap: true,
+            );
+            i = close + 1;
+            continue;
+          }
+          final call = _callExprAt(t, rhs, end);
+          if (call != null) {
+            final target = lookup(ref, call.base, call.field, call.name);
+            if (target != null) {
+              ctx.schemaVars[tok.text] = _SchemaVar(resolved: true);
+              follow(
+                target,
+                path,
+                expectSchemaMap: true,
+                skipTopKeys: _passedSchemaVarKeys(t, call, ctx),
+              );
+            } else {
+              ctx.schemaVars[tok.text] = _SchemaVar(resolved: false);
+            }
+            i = call.closeParen + 1;
+            continue;
+          }
+        }
+      }
+    }
+    if (!schemaMap &&
+        path.isNotEmpty &&
+        tok.kind == GoTok.ident &&
+        tok.text == 'ValidateFunc' &&
+        i + 2 < end &&
+        t[i + 1].text == ':' &&
+        t[i + 2].kind == GoTok.ident &&
+        ctx.localValidators.containsKey(t[i + 2].text)) {
+      found.validators++;
+      final local = ctx.localValidators[t[i + 2].text]!;
+      final values = local.values;
+      if (values == null || values.isEmpty) {
+        final dotted = path.join('.');
+        found.hints.removeWhere((h) => h.dotted == dotted);
+        found.unresolved++;
+        found.unresolvedPaths.add(dotted);
+      } else {
+        final hint = GoEnumHint(
+          path: path,
+          values: values,
+          caseInsensitive: local.caseInsensitive,
+        );
+        found.hints.removeWhere((h) => h.dotted == hint.dotted);
+        found.hints.add(hint);
+      }
+      i += 3;
       continue;
     }
     if (tok.kind == GoTok.ident && tok.text == 'Schema') {
@@ -537,6 +1115,7 @@ void _walk(
           ref,
           lookup,
           follow,
+          ctx,
           schemaMap: true,
         );
         i = close + 1;
@@ -547,7 +1126,7 @@ void _walk(
           t[i + 2].kind == GoTok.ident &&
           t[i + 3].text == '(' &&
           t[i + 4].text == ')') {
-        final target = lookup(ref, null, t[i + 2].text);
+        final target = lookup(ref, null, null, t[i + 2].text);
         if (target != null) follow(target, path);
         i += 5;
         continue;
@@ -559,7 +1138,7 @@ void _walk(
           t[i + 4].kind == GoTok.ident &&
           t[i + 5].text == '(' &&
           t[i + 6].text == ')') {
-        final target = lookup(ref, t[i + 2].text, t[i + 4].text);
+        final target = lookup(ref, t[i + 2].text, null, t[i + 4].text);
         if (target != null) follow(target, path);
         i += 7;
         continue;
@@ -579,6 +1158,7 @@ void _walk(
           ref,
           lookup,
           follow,
+          ctx,
           schemaMap: true,
         );
         i = close + 1;
@@ -587,8 +1167,11 @@ void _walk(
     }
     if (tok.kind == GoTok.ident && tok.text == 'return' && !schemaMap) {
       final open = _mapOpen(t, i, end);
-      if (open != null && !schemaMap) {
+      if (open != null) {
         final close = _matchBrace(t, open);
+        if (ctx.expectSchemaMap && path.isEmpty) {
+          ctx.sawResolvedReturn = true;
+        }
         _walk(
           t,
           open + 1,
@@ -599,15 +1182,47 @@ void _walk(
           ref,
           lookup,
           follow,
+          ctx,
           schemaMap: true,
         );
         i = close + 1;
         continue;
       }
+      if (ctx.expectSchemaMap && path.isEmpty) {
+        final call = _callExprAt(t, i + 1, end);
+        if (call != null) {
+          final target = lookup(ref, call.base, call.field, call.name);
+          if (target != null) {
+            ctx.sawResolvedReturn = true;
+            follow(
+              target,
+              path,
+              expectSchemaMap: true,
+              skipTopKeys: _passedSchemaVarKeys(t, call, ctx),
+            );
+          } else {
+            ctx.sawUnresolvedReturn = true;
+          }
+          i = call.closeParen + 1;
+          continue;
+        }
+        if (i + 1 < end &&
+            t[i + 1].kind == GoTok.ident &&
+            (i + 2 == end || t[i + 2].text == '}')) {
+          if (ctx.schemaVars[t[i + 1].text]?.resolved == true) {
+            ctx.sawResolvedReturn = true;
+          } else {
+            ctx.sawUnresolvedReturn = true;
+          }
+          i += 2;
+          continue;
+        }
+        ctx.sawUnresolvedReturn = true;
+      }
     }
     if (!schemaMap && _relations.contains(tok.text) && path.isNotEmpty) {
       found.relations++;
-      final members = _stringList(t, i, end);
+      final members = _stringList(t, i, end, ctx.paramSlices);
       if (members == null) {
         found.unresolvedRelations++;
       } else {
@@ -619,7 +1234,7 @@ void _walk(
         path.isNotEmpty &&
         !_insideAny(t, i)) {
       found.validators++;
-      final values = _sliceValues(t, i, end, index, ref);
+      final values = _sliceValues(t, i, end, index, ref, ctx.paramSlices);
       if (values == null || values.isEmpty) {
         final dotted = path.join('.');
         found.hints.removeWhere((h) => h.dotted == dotted);
@@ -647,6 +1262,7 @@ void _walk(
         ref,
         lookup,
         follow,
+        ctx,
         schemaMap: false,
       );
       i = close + 1;
@@ -656,19 +1272,40 @@ void _walk(
   }
 }
 
+({int at, int openParen})? _stringInSliceCallAt(
+  List<GoToken> t,
+  int i,
+  int end,
+) {
+  if (i + 1 < end && t[i].text == 'StringInSlice' && t[i + 1].text == '(') {
+    return (at: i, openParen: i + 1);
+  }
+  if (i + 3 < end &&
+      t[i].kind == GoTok.ident &&
+      t[i + 1].text == '.' &&
+      t[i + 2].text == 'StringInSlice' &&
+      t[i + 3].text == '(') {
+    return (at: i + 2, openParen: i + 3);
+  }
+  return null;
+}
+
 void _followFieldHelper(
   _FuncRef ref,
   String? qualifier,
   String name,
+  int openParen,
+  int closeParen,
   List<String> fieldPath,
   _BodyScan found,
+  _PackageIndex index,
   _SchemaCall lookup,
-  void Function(_FuncRef current, List<String> path) follow,
+  _FollowFn follow,
 ) {
   final importPath = qualifier == null ? null : ref.file.imports[qualifier];
   final isCommonSchema = importPath == _commonSchemaPackage;
   final isIdentityHelper = name.contains('Identity');
-  final target = lookup(ref, qualifier, name);
+  final target = lookup(ref, qualifier, null, name);
   if (target == null) {
     if (isCommonSchema || isIdentityHelper) {
       found.unresolved++;
@@ -676,8 +1313,28 @@ void _followFieldHelper(
     }
     return;
   }
+  final paramSlices = <String, List<String>>{};
+  if (target.params.isNotEmpty) {
+    final t = ref.file.tokens;
+    final args = _callArgRanges(t, openParen, closeParen);
+    if (args.length == target.params.length) {
+      for (var k = 0; k < args.length; k++) {
+        final (aStart, aEnd) = args[k];
+        if (aEnd == aStart + 1 && t[aStart].text == 'nil') {
+          paramSlices[target.params[k]] = const <String>[];
+          continue;
+        }
+        final values =
+            _literalSlice(t, aStart, aStart, aEnd, index, ref) ??
+            index.eval.slice(ref.file, aStart, aEnd);
+        if (values != null) {
+          paramSlices[target.params[k]] = values;
+        }
+      }
+    }
+  }
   final unresolvedBefore = found.unresolvedPaths.length;
-  follow(target, fieldPath);
+  follow(target, fieldPath, paramSlices: paramSlices);
   if (isCommonSchema && isIdentityHelper && !name.endsWith('Computed')) {
     final typePath = [...fieldPath, 'type'].join('.');
     final hasTypeHint = found.hints.any((h) => h.dotted == typePath);
@@ -724,11 +1381,8 @@ void _recordRelation(
   }
 }
 
-({String? qualifier, String name, int next})? _schemaCallAt(
-  List<GoToken> t,
-  int i,
-  int end,
-) {
+({String? qualifier, String name, int openParen, int closeParen, int next})?
+_schemaCallAt(List<GoToken> t, int i, int end) {
   if (i >= end || t[i].kind != GoTok.ident) return null;
   String? qualifier;
   var j = i;
@@ -737,11 +1391,18 @@ void _recordRelation(
     j += 2;
   }
   if (j + 1 >= end || t[j + 1].text != '(') return null;
-  final close = _matchParen(t, j + 1);
+  final openParen = j + 1;
+  final close = _matchParen(t, openParen);
   if (close >= end) return null;
   final next = close + 1;
   if (next < end && t[next].text != ',') return null;
-  return (qualifier: qualifier, name: t[j].text, next: next);
+  return (
+    qualifier: qualifier,
+    name: t[j].text,
+    openParen: openParen,
+    closeParen: close,
+    next: next,
+  );
 }
 
 // Terraform SDKv2 Any(...) composes validators with OR, so inner StringInSlice sets are not closed.
@@ -761,7 +1422,18 @@ bool _insideAny(List<GoToken> t, int at) {
   return false;
 }
 
-List<String>? _stringList(List<GoToken> t, int from, int end) {
+List<String>? _stringList(
+  List<GoToken> t,
+  int from,
+  int end, [
+  Map<String, List<String>> paramSlices = const {},
+]) {
+  if (from + 2 < end &&
+      (t[from + 1].text == ':' || t[from + 1].text == '=') &&
+      t[from + 2].kind == GoTok.ident &&
+      paramSlices.containsKey(t[from + 2].text)) {
+    return paramSlices[t[from + 2].text];
+  }
   var saw = false;
   final stop = end < from + 24 ? end : from + 24;
   for (var j = from; j < stop; j++) {
@@ -790,10 +1462,17 @@ List<String>? _sliceValues(
   int at,
   int end,
   _PackageIndex index,
-  _FuncRef ref,
-) {
+  _FuncRef ref, [
+  Map<String, List<String>> paramSlices = const {},
+]) {
   final open = t.indexWhere((tok) => tok.text == '(', at);
   if (open < 0 || open >= end) return null;
+  if (open + 1 < end &&
+      t[open + 1].kind == GoTok.ident &&
+      (open + 2 >= end || t[open + 2].text == ',' || t[open + 2].text == ')') &&
+      paramSlices.containsKey(t[open + 1].text)) {
+    return paramSlices[t[open + 1].text];
+  }
   return _literalSlice(t, open + 1, at, end, index, ref) ??
       index.eval.slice(ref.file, open + 1, _skipExpr(t, open + 1, end));
 }
