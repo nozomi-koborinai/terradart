@@ -367,7 +367,7 @@ WrapperOverride _derive(
           continue;
         }
         final key = sealedGroupKeyOf(const [], group);
-        final derived = deriveSealedConcept(group);
+        final derived = deriveRootSealedConcept(o.kind, group);
         final resolved = resolveSealedName(
           members: group,
           human: humanNames[key],
@@ -449,6 +449,7 @@ WrapperOverride _derive(
           taken: classesFor(members),
           slotClash: (c) => slotTaken(c, members),
           namedType: (_) => null,
+          derive: (members) => deriveRootSealedConcept(o.kind, members),
         );
         names.addAll(argument.names);
         chosenSlots.add(argument.concept);

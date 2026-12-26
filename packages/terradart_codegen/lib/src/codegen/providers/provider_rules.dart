@@ -16,4 +16,7 @@ abstract class ProviderRules {
   bool get derivedEnumDefaults => false;
 
   bool get exactlyOneDefaults => false;
+
+  /// Whether the lane's hints cover its data sources.
+  bool get dataSourceHints => false;
 }

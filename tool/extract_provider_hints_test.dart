@@ -715,11 +715,165 @@ func (r *gizmoResource) Schema(ctx context.Context, req resource.SchemaRequest, 
 }
 ''');
       final scan = scanAwsProvider(root, sdkDir: sdkDir);
-      expect(scan.blockLimits, {
+      expect(scan.blockLimits.resources, {
         'aws_widget_gadget': isEmpty,
         'aws_widget_gizmo': {
           'rule': (required: true, single: false, unread: null),
         },
+      });
+    });
+
+    group('data sources', () {
+      Map<String, List<String>> values(AwsTypeHints hints) => {
+        for (final h in hints.hints) h.path.join('.'): h.values,
+      };
+      Set<String> groups(List<List<List<String>>> groups) => {
+        for (final g in groups) g.map((m) => m.join('.')).join(','),
+      };
+
+      test('reads value sets and groups of an SDK data source', () {
+        writeProvider();
+        write('internal/service/widget/widget_data_source.go', '''
+package widget
+
+import (
+	awstypes "github.com/aws/aws-sdk-go-v2/service/widget/types"
+	"github.com/hashicorp/terraform-provider-aws/internal/enum"
+)
+
+// @SDKDataSource("aws_widget", name="Widget")
+func dataSourceWidget() *schema.Resource {
+	return &schema.Resource{
+		Schema: map[string]*schema.Schema{
+			"id": {
+				Type:         schema.TypeString,
+				ExactlyOneOf: []string{"id", "name"},
+			},
+			"name": {
+				Type:         schema.TypeString,
+				ExactlyOneOf: []string{"id", "name"},
+			},
+			"mode": {
+				Type:             schema.TypeString,
+				ValidateDiagFunc: enum.Validate[awstypes.Mode](),
+			},
+			"filter": {
+				Type: schema.TypeList,
+				Elem: &schema.Resource{Schema: filterSchema()},
+			},
+			"parent": sdkv2.ComputedOnlyFromSchema(&schema.Schema{
+				Type:         schema.TypeString,
+				ValidateFunc: validation.StringInSlice(unknownValues(), false),
+			}),
+		},
+	}
+}
+
+func filterSchema() map[string]*schema.Schema {
+	level := map[string]*schema.Schema{
+		"match": {
+			Type:         schema.TypeString,
+			ValidateFunc: validation.StringInSlice([]string{"any", "all"}, false),
+		},
+	}
+	level["not"] = &schema.Schema{
+		Type: schema.TypeList,
+		Elem: &schema.Resource{Schema: filterSchema()},
+	}
+	return level
+}
+''');
+        final scan = scanAwsProvider(
+          root,
+          sdkDir: sdkDir,
+          inSchema: (type, path) => path.join('.') == 'filter.not',
+        );
+        final hints = scan.dataSourcesByType['aws_widget']!;
+        expect(values(hints), {
+          'mode': ['FAST', 'SLOW'],
+          'filter.match': ['any', 'all'],
+          'filter.not.match': ['any', 'all'],
+        });
+        expect(groups(hints.groups), {'id,name'});
+        expect(
+          scan.unread.where((s) => s.startsWith('data.')),
+          isEmpty,
+          reason: 'a computed-only copy keeps no validator',
+        );
+        expect(
+          groups(scan.byType['aws_widget']!.groups),
+          contains('color,type'),
+          reason: 'the resource of the same name keeps its own hints',
+        );
+      });
+
+      test('reads config validators and the sets on the children of a '
+          'framework block', () {
+        writeProvider();
+        write('internal/service/widget/gadget_data_source.go', '''
+package widget
+
+// @FrameworkDataSource("aws_widget_gadget", name="Gadget")
+func newGadgetDataSource(context.Context) (datasource.DataSourceWithConfigure, error) {
+	return &gadgetDataSource{}, nil
+}
+
+func (d *gadgetDataSource) Schema(ctx context.Context, req datasource.SchemaRequest, resp *datasource.SchemaResponse) {
+	resp.Schema = schema.Schema{
+		Attributes: map[string]schema.Attribute{
+			"state": schema.StringAttribute{
+				Validators: []validator.String{stringvalidator.OneOf(states()...)},
+			},
+		},
+		Blocks: map[string]schema.Block{
+			"filter": schema.ListNestedBlock{
+				Validators: []validator.List{listvalidator.SizeAtMost(1)},
+				NestedObject: schema.NestedBlockObject{
+					Validators: []validator.Object{
+						tfobjectvalidator.ExactlyOneOfChildren(
+							path.MatchRelative().AtName("role"),
+						),
+					},
+					Blocks: map[string]schema.Block{
+						"role": schema.ListNestedBlock{
+							Validators: []validator.List{listvalidator.SizeAtMost(1)},
+							NestedObject: schema.NestedBlockObject{
+								Validators: []validator.Object{
+									tfobjectvalidator.ExactlyOneOfChildren(
+										path.MatchRelative().AtName("group_id"),
+										path.MatchRelative().AtName("user_id"),
+									),
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+	}
+}
+
+func (d *gadgetDataSource) ConfigValidators(context.Context) []datasource.ConfigValidator {
+	return []datasource.ConfigValidator{
+		datasourcevalidator.ExactlyOneOf(
+			path.MatchRoot("id"),
+			path.MatchRoot("name"),
+		),
+	}
+}
+''');
+        final scan = scanAwsProvider(root, sdkDir: sdkDir);
+        expect(groups(scan.dataSourcesByType['aws_widget_gadget']!.groups), {
+          'filter.role.group_id,filter.role.user_id',
+          'id,name',
+        });
+        expect(scan.blockLimits.dataSources['aws_widget_gadget'], {
+          'filter': (required: false, single: true, unread: null),
+          'filter.role': (required: true, single: true, unread: null),
+        });
+        expect(scan.unread.where((s) => s.startsWith('data.')), [
+          'data.aws_widget_gadget state stringvalidator.OneOf',
+        ]);
       });
     });
   });
@@ -985,13 +1139,16 @@ func (r *gizmoResource) Schema(ctx context.Context, req resource.SchemaRequest, 
           resources: {'x_widget': typeHints(const {})},
           dataSources: const {},
         ),
-        blockLimits: const {
-          'x_widget': {
-            'rule': (required: true, single: true, unread: null),
-            'free': (required: false, single: false, unread: null),
-            'gone': (required: false, single: true, unread: null),
+        blockLimits: const (
+          resources: {
+            'x_widget': {
+              'rule': (required: true, single: true, unread: null),
+              'free': (required: false, single: false, unread: null),
+              'gone': (required: false, single: true, unread: null),
+            },
           },
-        },
+          dataSources: {},
+        ),
         schemas: (
           resources: {
             'x_widget': {

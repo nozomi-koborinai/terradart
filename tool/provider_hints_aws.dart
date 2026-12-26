@@ -2,6 +2,8 @@ import 'dart:io';
 
 import 'package:path/path.dart' as p;
 import 'package:terradart_codegen/src/codegen/exclusive_groups.dart';
+import 'package:terradart_codegen/src/codegen/naming.dart';
+import 'package:terradart_codegen/src/codegen/wrapper_overrides/wrapper_override.dart';
 
 import 'extract_provider_hints.dart';
 import 'http_retry.dart';
@@ -29,23 +31,20 @@ final class GoFunc {
 final class GoPackage {
   final Map<String, String> consts = {};
   final Map<String, GoFunc> funcs = {};
-  final Map<String, List<String>> resourceFuncs = {};
+  final ByKind<Map<String, List<String>>> typeFuncs = byKind((_) => {});
 
-  /// The functions of [resourceFuncs] that build a plugin-framework resource.
+  /// The functions of [typeFuncs] that build a plugin-framework schema.
   final Set<String> frameworkFuncs = {};
 
   void addFile(String src, {required String file}) {
     final imports = parseGoImports(src);
     for (final m in _annotatedFunc.allMatches(src)) {
-      final types = [
-        for (final a in _resourceAnnotation.allMatches(m.group(1)!))
-          a.group(2)!,
-      ];
-      if (types.isNotEmpty) {
-        (resourceFuncs[m.group(2)!] ??= []).addAll(types);
-        if (m.group(1)!.contains('@FrameworkResource(')) {
-          frameworkFuncs.add(m.group(2)!);
-        }
+      for (final a in _typeAnnotation.allMatches(m.group(1)!)) {
+        final kind = a.group(2) == 'Resource'
+            ? WrapperOverrideKind.resource
+            : WrapperOverrideKind.dataSource;
+        (typeFuncs.of(kind)[m.group(2)!] ??= []).add(a.group(3)!);
+        if (a.group(1) == 'Framework') frameworkFuncs.add(m.group(2)!);
       }
     }
     final toks = tokenizeGo(src);
@@ -156,8 +155,8 @@ final _annotatedFunc = RegExp(
   r'((?:^//[^\n]*\n)+)func\s+(?:\([^)]*\)\s*)?(\w+)',
   multiLine: true,
 );
-final _resourceAnnotation = RegExp(
-  r'@(SDKResource|FrameworkResource)\("?([a-z0-9_]+)"?',
+final _typeAnnotation = RegExp(
+  r'@(SDK|Framework)(Resource|DataSource)\("?([a-z0-9_]+)"?',
 );
 final _importBlock = RegExp(r'^import\s*\(([^)]*)\)', multiLine: true);
 final _importLine = RegExp(r'^\s*(\w+|\.|_)?\s*"([^"]+)"', multiLine: true);
@@ -369,6 +368,11 @@ typedef _LocalHint = ({List<String> path, List<String> values, bool ci});
 
 typedef _Call = ({List<String> path, String callee});
 
+typedef _ChildSet = ({String validator, List<_Member> members});
+
+/// A validator whose arguments no static reading gives.
+typedef _Unread = ({List<String> path, String validator});
+
 typedef _Member = ({List<String> path, bool abs});
 
 final class _FuncScan {
@@ -377,12 +381,20 @@ final class _FuncScan {
   final groups = <List<_Member>>[];
   final atLeast = <List<_Member>>[];
   final conflicts = <(_Member, _Member)>[];
-  var unresolved = 0;
-  var unresolvedGroups = 0;
+
+  /// The sets that a validator of a block's object puts on its children.
+  final children = <_ChildSet>[];
+  final unread = <_Unread>[];
+  final unreadGroups = <_Unread>[];
   var openSets = 0;
 }
 
 const _sdkRelations = {'ExactlyOneOf', 'AtLeastOneOf', 'ConflictsWith'};
+const _childRelations = {
+  'ExactlyOneOfChildren',
+  'AtLeastOneOfChildren',
+  'AtMostOneOfChildren',
+};
 const _frameworkRelations = {
   'ExactlyOneOf',
   'AtLeastOneOf',
@@ -418,10 +430,10 @@ _FuncScan _scanFunc(
     return null;
   }
 
-  void add(List<String>? values, bool ci) {
+  void add(String validator, List<String>? values, bool ci) {
     final path = openKeys();
     if (values == null) {
-      scan.unresolved++;
+      scan.unread.add((path: path, validator: validator));
     } else if (path.isNotEmpty && values.isNotEmpty) {
       scan.hints.add((path: path, values: values, ci: ci));
     }
@@ -450,6 +462,30 @@ _FuncScan _scanFunc(
         }
       }
     }
+    // The schema that ComputedOnlyFrom...(...) returns keeps no validator.
+    if (_isIdent(t, i, 'sdkv2') &&
+        _isPunct(t, i + 1, '.') &&
+        _isIdent(t, i + 2) &&
+        t[i + 2].text.startsWith('ComputedOnlyFrom') &&
+        _isPunct(t, i + 3, '(')) {
+      i = _matching(t, i + 3) + 1;
+      continue;
+    }
+    // schema["key"] = &schema.Schema{...}
+    if (_isPunct(t, i, '[') && _isIdent(t, i - 1)) {
+      if (_keyAt(t, i + 1, names) case (final key, final end)
+          when _isPunct(t, end, ']') &&
+              _isPunct(t, end + 1, '=') &&
+              _isPunct(t, end + 2, '&') &&
+              _isIdent(t, end + 3) &&
+              _isPunct(t, end + 4, '.') &&
+              _isIdent(t, end + 5) &&
+              _isPunct(t, end + 6, '{')) {
+        frames.add((key: key, closer: '}'));
+        i = end + 7;
+        continue;
+      }
+    }
     // Terraform SDK/Framework Any(...) composes validators with OR, so inner value sets are not closed.
     if (tok.kind == GoTok.ident &&
         (tok.text == 'validation' || _anyValidators.contains(tok.text)) &&
@@ -468,6 +504,7 @@ _FuncScan _scanFunc(
         _isPunct(t, i + 3, '[')) {
       final ref = eval.typeRef(t, i + 4, self, f.imports);
       add(
+        'enum.${t[i + 2].text}',
         ref == null ? null : eval.typeValues(ref.$1, ref.$2),
         t[i + 2].text.endsWith('IgnoreCase'),
       );
@@ -480,7 +517,11 @@ _FuncScan _scanFunc(
         _enumCustomTypes.contains(t[i + 2].text) &&
         _isPunct(t, i + 3, '[')) {
       final ref = eval.typeRef(t, i + 4, self, f.imports);
-      add(ref == null ? null : eval.typeValues(ref.$1, ref.$2), false);
+      add(
+        'fwtypes.${t[i + 2].text}',
+        ref == null ? null : eval.typeValues(ref.$1, ref.$2),
+        false,
+      );
       i = _matching(t, i + 3) + 1;
       continue;
     }
@@ -490,7 +531,7 @@ _FuncScan _scanFunc(
       final r = eval.expr(t, i + 2, self, f.imports, 0);
       final here = openKeys();
       if (r == null || (tok.text == 'ConflictsWith' && here.isEmpty)) {
-        scan.unresolvedGroups++;
+        scan.unreadGroups.add((path: here, validator: tok.text));
         i += 2;
         continue;
       }
@@ -518,9 +559,9 @@ _FuncScan _scanFunc(
       i = r.end;
       continue;
     }
-    // Framework attribute validators implicitly include the attribute itself; resourcevalidator lists all members.
+    // Framework attribute validators implicitly include the attribute itself; config validators list all members.
     if (tok.kind == GoTok.ident &&
-        (tok.text == 'resourcevalidator' ||
+        (configValidatorKinds.contains(tok.text) ||
             attributeValidatorKinds.contains(tok.text)) &&
         _isPunct(t, i + 1, '.') &&
         _isIdent(t, i + 2) &&
@@ -528,10 +569,13 @@ _FuncScan _scanFunc(
         _isPunct(t, i + 3, '(')) {
       final close = _matching(t, i + 3);
       final here = openKeys();
-      final attribute = tok.text != 'resourcevalidator';
+      final attribute = !configValidatorKinds.contains(tok.text);
       final members = _pathExprs(t, i + 4, close, here, names);
       if (members == null || (attribute && here.isEmpty)) {
-        scan.unresolvedGroups++;
+        scan.unreadGroups.add((
+          path: here,
+          validator: '${tok.text}.${t[i + 2].text}',
+        ));
       } else {
         final all = [if (attribute) (path: here, abs: false), ...members];
         switch (t[i + 2].text) {
@@ -550,6 +594,23 @@ _FuncScan _scanFunc(
       i = close + 1;
       continue;
     }
+    if (_isIdent(t, i, 'tfobjectvalidator') &&
+        _isPunct(t, i + 1, '.') &&
+        _isIdent(t, i + 2) &&
+        t[i + 2].text.endsWith('Children') &&
+        _isPunct(t, i + 3, '(')) {
+      final close = _matching(t, i + 3);
+      final here = openKeys();
+      final members = _pathExprs(t, i + 4, close, here, names);
+      final validator = 'tfobjectvalidator.${t[i + 2].text}';
+      if (members == null || !_childRelations.contains(t[i + 2].text)) {
+        scan.unreadGroups.add((path: here, validator: validator));
+      } else {
+        scan.children.add((validator: t[i + 2].text, members: members));
+      }
+      i = close + 1;
+      continue;
+    }
     if (_isIdent(t, i, 'validation') &&
         _isPunct(t, i + 1, '.') &&
         _isIdent(t, i + 2, 'StringInSlice') &&
@@ -561,7 +622,11 @@ _FuncScan _scanFunc(
           _isPunct(t, r.end, ',') &&
           _isIdent(t, r.end + 1) &&
           r.end + 2 == close;
-      add(ok ? r.values : null, ok && t[r.end + 1].text == 'true');
+      add(
+        'validation.StringInSlice',
+        ok ? r.values : null,
+        ok && t[r.end + 1].text == 'true',
+      );
       i = close + 1;
       continue;
     }
@@ -572,6 +637,7 @@ _FuncScan _scanFunc(
         _isPunct(t, i + 3, '(')) {
       final close = _matching(t, i + 3);
       add(
+        'stringvalidator.${t[i + 2].text}',
         eval.list(t, i + 4, close, self, f.imports, 0),
         t[i + 2].text == 'OneOfCaseInsensitive',
       );
@@ -761,7 +827,13 @@ final class AwsHintsScan {
 
   final Map<String, AwsTypeHints> byType;
   final Map<String, AwsTypeHints> dataSourcesByType = {};
-  final Map<String, BlockLimits> blockLimits = {};
+  final ByKind<Map<String, BlockLimits>> blockLimits = byKind((_) => {});
+
+  Map<String, AwsTypeHints> of(WrapperOverrideKind kind) =>
+      kind == WrapperOverrideKind.dataSource ? dataSourcesByType : byType;
+
+  /// The validators that no static reading gives, each with its type and path.
+  final unread = <String>[];
   final unsealed = <String>[];
   var validators = 0;
   var unresolved = 0;
@@ -778,7 +850,15 @@ typedef AwsTypeHints = ({
   List<List<List<String>>> atMostOne,
 });
 
-AwsHintsScan scanAwsProvider(Directory root, {required String sdkDir}) {
+bool _noPath(String dataSource, List<String> path) => false;
+
+/// A function that builds a schema can call itself for a nested level.
+/// [inSchema] tells whether a data source has the path of such a call.
+AwsHintsScan scanAwsProvider(
+  Directory root, {
+  required String sdkDir,
+  bool Function(String dataSource, List<String> path) inSchema = _noPath,
+}) {
   final module = RegExp(
     r'^module\s+(\S+)',
     multiLine: true,
@@ -833,10 +913,10 @@ AwsHintsScan scanAwsProvider(Directory root, {required String sdkDir}) {
     final scans = <String, _FuncScan>{};
     _FuncScan scanOf(String key) => scans[key] ??= () {
       final s = _scanFunc(pkg.funcs[key]!, pkg, names, eval);
-      result.validators += s.hints.length + s.unresolved;
-      result.unresolved += s.unresolved;
-      result.groupValidators += s.groups.length + s.unresolvedGroups;
-      result.unresolvedGroups += s.unresolvedGroups;
+      result.validators += s.hints.length + s.unread.length;
+      result.unresolved += s.unread.length;
+      result.groupValidators += s.groups.length + s.unreadGroups.length;
+      result.unresolvedGroups += s.unreadGroups.length;
       result.openSets += s.openSets;
       return s;
     }();
@@ -845,14 +925,25 @@ AwsHintsScan scanAwsProvider(Directory root, {required String sdkDir}) {
       List<List<_Member>> groups,
       List<List<_Member>> atLeast,
       List<(_Member, _Member)> conflicts,
+      List<_ChildSet> children,
+      List<_Unread> unread,
     })
-    expand(String key, Set<String> seen) {
-      if (!pkg.funcs.containsKey(key) || !seen.add(key)) {
+    expand(
+      String key,
+      Set<String> seen, {
+      List<String> at = const [],
+      bool Function(List<String> path)? recurse,
+    }) {
+      final repeated = !seen.add(key);
+      if (!pkg.funcs.containsKey(key) ||
+          repeated && !(recurse?.call(at) ?? false)) {
         return (
           hints: const [],
           groups: const [],
           atLeast: const [],
           conflicts: const [],
+          children: const [],
+          unread: const [],
         );
       }
       final s = scanOf(key);
@@ -860,21 +951,37 @@ AwsHintsScan scanAwsProvider(Directory root, {required String sdkDir}) {
       final groups = [...s.groups];
       final atLeast = [...s.atLeast];
       final conflicts = [...s.conflicts];
+      final children = [...s.children];
+      final unread = [...s.unread, ...s.unreadGroups];
       for (final c in s.calls) {
-        final inner = expand(c.callee, {...seen});
-        _Member at(_Member m) =>
+        final inner = expand(
+          c.callee,
+          {...seen},
+          at: [...at, ...c.path],
+          recurse: c.path.isEmpty ? null : recurse,
+        );
+        _Member under(_Member m) =>
             m.abs ? m : (path: [...c.path, ...m.path], abs: false);
         for (final h in inner.hints) {
           hints.add((path: [...c.path, ...h.path], values: h.values, ci: h.ci));
         }
         for (final g in inner.groups) {
-          groups.add([for (final m in g) at(m)]);
+          groups.add([for (final m in g) under(m)]);
         }
         for (final g in inner.atLeast) {
-          atLeast.add([for (final m in g) at(m)]);
+          atLeast.add([for (final m in g) under(m)]);
         }
         for (final (a, b) in inner.conflicts) {
-          conflicts.add((at(a), at(b)));
+          conflicts.add((under(a), under(b)));
+        }
+        for (final (:validator, :members) in inner.children) {
+          children.add((
+            validator: validator,
+            members: [for (final m in members) under(m)],
+          ));
+        }
+        for (final u in inner.unread) {
+          unread.add((path: [...c.path, ...u.path], validator: u.validator));
         }
       }
       return (
@@ -882,12 +989,14 @@ AwsHintsScan scanAwsProvider(Directory root, {required String sdkDir}) {
         groups: groups,
         atLeast: atLeast,
         conflicts: conflicts,
+        children: children,
+        unread: unread,
       );
     }
 
-    for (final MapEntry(key: fn, value: types) in pkg.resourceFuncs.entries) {
+    void addTypes(WrapperOverrideKind kind, String fn, List<String> types) {
       final ctor = pkg.funcs[fn];
-      if (ctor == null) continue;
+      if (ctor == null) return;
       final roots = [fn];
       for (var k = 0; k + 2 < ctor.body.length; k++) {
         if (_isPunct(ctor.body, k, '&') &&
@@ -906,10 +1015,19 @@ AwsHintsScan scanAwsProvider(Directory root, {required String sdkDir}) {
       final exact = <List<String>>[];
       final atLeast = <List<String>>[];
       final conflicts = <(String, String)>[];
+      final unread = <String>{};
+      final onlyChildren = <String>{};
+      final unsealed = <String>[];
       List<String> set(List<_Member> g) =>
           {for (final m in g) m.path.join('.')}.toList()..sort();
       for (final root in roots) {
-        final found = expand(root, {});
+        final found = expand(
+          root,
+          {},
+          recurse: kind == WrapperOverrideKind.dataSource
+              ? (path) => types.any((type) => inSchema(type, path))
+              : null,
+        );
         for (final h in found.hints) {
           byPath.putIfAbsent(
             h.path.join('.'),
@@ -925,6 +1043,21 @@ AwsHintsScan scanAwsProvider(Directory root, {required String sdkDir}) {
         for (final (a, b) in found.conflicts) {
           conflicts.add((a.path.join('.'), b.path.join('.')));
         }
+        for (final (:validator, :members) in found.children) {
+          final group = set(members);
+          if (kind == WrapperOverrideKind.resource) {
+            unsealed.add('$group: $validator is not read on a resource');
+          } else if (validator == 'ExactlyOneOfChildren') {
+            group.length == 1 ? onlyChildren.addAll(group) : exact.add(group);
+          } else if (validator == 'AtLeastOneOfChildren') {
+            atLeast.add(group);
+          } else {
+            conflicts.addAll(conflictPairs(group, anchored: false));
+          }
+        }
+        unread.addAll([
+          for (final u in found.unread) '${u.path.join('.')} ${u.validator}',
+        ]);
       }
       final combined = exclusiveGroups(
         exactlyOne: exact,
@@ -937,18 +1070,36 @@ AwsHintsScan scanAwsProvider(Directory root, {required String sdkDir}) {
       final limits = pkg.frameworkFuncs.contains(fn)
           ? blockLimits.read(p.basename(dir.path), fn)
           : null;
+      for (final path in onlyChildren) {
+        final limit = limits?[path];
+        if (limit == null) {
+          unread.add('$path tfobjectvalidator.ExactlyOneOfChildren');
+        } else {
+          limits![path] = (
+            required: true,
+            single: limit.single,
+            unread: limit.unread,
+          );
+        }
+      }
       for (final type in types) {
-        if (limits != null) result.blockLimits[type] = limits;
-        result.byType[type] = (
+        if (limits != null) result.blockLimits.of(kind)[type] = limits;
+        final label = kind.label(type);
+        result.unread.addAll([for (final u in unread) '$label $u']);
+        result.of(kind)[type] = (
           sourcePath: ctor.file,
           hints: byPath.values.toList(),
           groups: split(combined.exactlyOne),
           atMostOne: split(combined.atMostOne),
         );
-        for (final s in combined.unsealed) {
-          result.unsealed.add('$type $s');
+        for (final s in [...combined.unsealed, ...unsealed]) {
+          result.unsealed.add('$label $s');
         }
       }
+    }
+
+    for (final kind in WrapperOverrideKind.values) {
+      pkg.typeFuncs.of(kind).forEach((fn, types) => addTypes(kind, fn, types));
     }
   }
   return result;

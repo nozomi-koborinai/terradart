@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:path/path.dart' as p;
+import 'package:terradart_codegen/src/codegen/wrapper_overrides/wrapper_override.dart';
 import 'package:test/test.dart';
 
 import 'provider_hints_switch.dart';
@@ -196,5 +197,47 @@ func check(o otherModel) error {
     );
     expect(sets, isEmpty);
     expect(unresolved, ['type']);
+  });
+
+  group('scanScopeBranches', () {
+    String pair(String elseBody) =>
+        '''
+	params := Params{}
+	if !plan.ID.IsNull() {
+		params.ID = x.F(plan.ID.ValueString())
+	} else {
+		$elseBody
+	}
+''';
+
+    List<List<List<String>>> branches(String create) => scanScopeBranches(
+      File(p.join(dir.path, 'resource.go'))..writeAsStringSync(create),
+      WrapperOverrideKind.resource,
+    );
+
+    test('pairs the inputs of which Create sends one', () {
+      expect(
+        branches(_resource(pair('params.Kind = x.F(plan.Kind.ValueString())'))),
+        [
+          [
+            ['id'],
+            ['type'],
+          ],
+        ],
+      );
+    });
+
+    test('ignores an else that sends a fixed value', () {
+      expect(branches(_resource(pair('params.Kind = x.F("any")'))), isEmpty);
+    });
+
+    test('fails on an input that is not a string attribute', () {
+      expect(
+        () => branches(
+          _resource(pair('params.Size = x.F(plan.Size.ValueInt64())')),
+        ),
+        throwsFormatException,
+      );
+    });
   });
 }

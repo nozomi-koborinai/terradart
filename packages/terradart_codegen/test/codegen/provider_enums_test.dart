@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:path/path.dart' as p;
+import 'package:terradart_codegen/src/codegen/constructor_params.dart';
 import 'package:terradart_codegen/src/codegen/naming.dart';
 import 'package:terradart_codegen/src/codegen/nested_types/nested_type_collector.dart';
 import 'package:terradart_codegen/src/codegen/provider_enums.dart';
@@ -469,6 +470,33 @@ properties:
     expect(_values(ir, 'tags'), ['a', 'b']);
     expect(_values(ir, 'ports'), isNull);
     expect(_values(ir, 'mode'), ['a', 'b']);
+  });
+
+  test('an SDK data source takes its id when a validator names it', () {
+    const id = Attribute(
+      name: 'id',
+      type: StringType(),
+      constraints: Constraints(optional: true, computed: true),
+    );
+    List<String> inputs(KindHints hints) => orderedDataSourceConstructorParams(
+      ProviderEnums.on(dataSources: hints)
+          .enrich(_ir(const [], dataAttrs: [id, _attr('name')]))
+          .dataSources['x_thing']!,
+      null,
+    );
+    expect(inputs(const KindHints()), ['name']);
+    expect(
+      inputs(
+        const KindHints(
+          exactlyOne: {
+            'x_thing': [
+              ['id', 'name'],
+            ],
+          },
+        ),
+      ),
+      ['id', 'name'],
+    );
   });
 
   test('typeDerivedEnums types deriveEnums inputs; explicit entries win', () {

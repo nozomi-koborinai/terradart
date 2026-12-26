@@ -396,6 +396,7 @@ final class ProviderEnums {
       reserved: rootSealedTypeNames(
         override.kind.typeStem(terraformType),
         blockGroups(root.exactlyOne, root.atMostOne),
+        kind: override.kind,
         sealedNames: override.sealedNames,
       ),
     );
@@ -428,7 +429,13 @@ final class ProviderEnums {
     if (!enabled) return ir;
     Map<String, ResourceDef> enriched(WrapperOverrideKind kind) => {
       for (final e in ir.of(kind).entries)
-        e.key: _enrich(e.value, _resolver(kind, e.key)),
+        e.key: _enrich(
+          e.value,
+          _resolver(kind, e.key),
+          lookupById:
+              kind == WrapperOverrideKind.dataSource &&
+              _groupsHold(e.key, 'id'),
+        ),
     };
     return ProviderSchemaIR(
       providerName: ir.providerName,
@@ -437,6 +444,14 @@ final class ProviderEnums {
       resources: enriched(WrapperOverrideKind.resource),
       dataSources: enriched(WrapperOverrideKind.dataSource),
     );
+  }
+
+  bool _groupsHold(String dataSource, String input) {
+    final table = _tables.of(WrapperOverrideKind.dataSource);
+    return [
+      ...?table.exactlyOne[dataSource],
+      ...?table.atMostOne[dataSource],
+    ].any((g) => g.contains(input));
   }
 
   ProviderSchemaIR withOverrideEnums(
@@ -658,8 +673,26 @@ void checkTypeNames(
   }
 }
 
-ResourceDef _enrich(ResourceDef def, EnumValuesResolver resolve) {
-  final attrs = [for (final a in def.root.attributes) _enrichAttr(a, resolve)];
+/// [lookupById] says that a validator names the root `id`. It is then an input
+/// that the provider declares, not the computed one that the SDK adds.
+ResourceDef _enrich(
+  ResourceDef def,
+  EnumValuesResolver resolve, {
+  required bool lookupById,
+}) {
+  final attrs = [
+    for (final a in def.root.attributes)
+      if (_enrichAttr(a, resolve) case final e)
+        lookupById && e.name == 'id' && e.constraints.optional
+            ? Attribute(
+                name: e.name,
+                type: e.type,
+                description: e.description,
+                defaultValue: e.defaultValue,
+                constraints: e.constraints.copyWith(computed: false),
+              )
+            : e,
+  ];
   return ResourceDef(
     terraformType: def.terraformType,
     description: def.description,

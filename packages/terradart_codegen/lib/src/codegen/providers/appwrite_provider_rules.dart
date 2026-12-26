@@ -20,6 +20,9 @@ final class AppwriteProviderRules extends ProviderRules {
   bool get exactlyOneDefaults => true;
 
   @override
+  bool get dataSourceHints => true;
+
+  @override
   Map<String, String> get outputDirAliases => const {
     'backup': 'backups',
     'function': 'functions',
