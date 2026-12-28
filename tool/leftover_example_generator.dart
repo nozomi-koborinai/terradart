@@ -165,6 +165,22 @@ final _enumDecl = RegExp(
 final _enumEntry = RegExp(
   r"static\s+const\s+(\w+)\s*=\s*\w+\._\(\s*TfArgLiteral\(\s*'((?:[^'\\]|\\.)*)'",
 );
+final _escapedChar = RegExp(r'\\(.)');
+
+/// Generated `extension type const <Name>._(...) implements TfArg<String>`
+/// declarations in [source], mapped to `(memberName, rawValue)` pairs.
+Map<String, List<(String member, String raw)>> parseGeneratedEnums(
+  String source,
+) => {
+  for (final m in _enumDecl.allMatches(source))
+    m.group(1)!: [
+      for (final e in _enumEntry.allMatches(m.group(2)!))
+        (
+          e.group(1)!,
+          e.group(2)!.replaceAllMapped(_escapedChar, (esc) => esc.group(1)!),
+        ),
+    ],
+};
 
 final class _ClassInfo {
   const _ClassInfo({
@@ -420,12 +436,7 @@ final class _LeftoverRenderer {
   }
 
   void _collectEnums(String source) {
-    for (final m in _enumDecl.allMatches(source)) {
-      _enums[m.group(1)!] = [
-        for (final e in _enumEntry.allMatches(m.group(2)!))
-          (e.group(1)!, e.group(2)!.replaceAll(r'\', '')),
-      ];
-    }
+    _enums.addAll(parseGeneratedEnums(source));
   }
 
   bool _isSealedMember(
@@ -1309,7 +1320,7 @@ Set<String> _coveredInOtherQuickstarts(String ownSlug, Set<String> classNames) {
     if (!lib.existsSync()) continue;
     for (final file in lib.listSync(recursive: true).whereType<File>()) {
       if (!file.path.endsWith('.dart')) continue;
-      final stripped = _stripCommentsAndStrings(file.readAsStringSync());
+      final stripped = stripDartCommentsAndStrings(file.readAsStringSync());
       for (final m in _ctorCall.allMatches(stripped)) {
         final cls = m.group(1)!;
         if (classNames.contains(cls)) found.add(cls);
@@ -1319,7 +1330,10 @@ Set<String> _coveredInOtherQuickstarts(String ownSlug, Set<String> classNames) {
   return found;
 }
 
-String _stripCommentsAndStrings(String source) {
+/// Removes Dart comments (`//`, `/* ... */`) and string literals (single-,
+/// double-, triple-quoted, and raw) from [source], leaving whitespace so
+/// identifier scans only see live code.
+String stripDartCommentsAndStrings(String source) {
   final out = StringBuffer();
   var i = 0;
   while (i < source.length) {

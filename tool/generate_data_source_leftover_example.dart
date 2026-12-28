@@ -4,6 +4,7 @@ import 'catalog_class_names.dart';
 import 'coverage_dummies.dart';
 import 'coverage_stack.dart';
 import 'coverage_verdict.dart' show FactoryKind;
+import 'leftover_example_generator.dart' show parseGeneratedEnums;
 
 const _dataDir = 'packages/terradart_google/lib/src/data';
 
@@ -117,7 +118,7 @@ final class _GoogleDataSourceStack implements CoverageStackGenerator {
           '${param.ref ? value.replaceFirst('TfArg.', 'RefTo.') : value},',
         );
       }
-      final enums = _enumMembers(src);
+      final enums = parseGeneratedEnums(src);
       String? missing;
       for (final m in RegExp(r'required (\w+) (\w+),').allMatches(ctor)) {
         final helperType = m.group(1)!;
@@ -242,22 +243,6 @@ const _requiredHelpers = <String, String>{
   'DataCloudIdentityGroupLookupGroupKey':
       'DataCloudIdentityGroupLookupGroupKey(id: .literal(leftover))',
   'GoogleApi': '.arg(TfArg.literal(leftover))',
-};
-
-final _enumDecl = RegExp(
-  r'extension\s+type\s+const\s+(\w+)\._\([^)]*\)\s+implements\s+TfArg<String>\s*\{(.*?)static\s+const\s+List<',
-  dotAll: true,
-);
-final _enumEntry = RegExp(
-  r"static\s+const\s+(\w+)\s*=\s*\w+\._\(\s*TfArgLiteral\(\s*'((?:[^'\\]|\\.)*)'",
-);
-
-Map<String, List<(String, String)>> _enumMembers(String source) => {
-  for (final m in _enumDecl.allMatches(source))
-    m.group(1)!: [
-      for (final e in _enumEntry.allMatches(m.group(2)!))
-        (e.group(1)!, e.group(2)!),
-    ],
 };
 
 String _enumMember(
