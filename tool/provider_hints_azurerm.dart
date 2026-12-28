@@ -21,10 +21,7 @@ bool isAzurermProviderSource(Directory root) =>
     ).existsSync();
 
 AwsHintsScan scanAzurermProvider(Directory root) {
-  final module = RegExp(
-    r'^module\s+(\S+)',
-    multiLine: true,
-  ).firstMatch(File(p.join(root.path, 'go.mod')).readAsStringSync())!.group(1)!;
+  final module = readGoModule(root);
   final index = _PackageIndex(root, module);
   final indexed = _indexSchemaFuncs(root, module);
   final funcs = indexed.funcs;
@@ -417,7 +414,7 @@ List<_FuncRef> _funcs(_FileTok file) {
     j++;
     var params = const <String>[];
     if (j < t.length && t[j].text == '(') {
-      final paramsClose = _matchParen(t, j);
+      final paramsClose = matchGoBracket(t, j, unclosed: t.length - 1);
       params = _parseParamNames(t, j + 1, paramsClose);
       j = paramsClose + 1;
     }
@@ -429,7 +426,7 @@ List<_FuncRef> _funcs(_FileTok file) {
       j++;
     }
     if (j >= t.length || t[j].text != '{') continue;
-    final close = _matchBrace(t, j);
+    final close = matchGoBracket(t, j, unclosed: t.length - 1);
     final name = receiver == null ? funcName : '$receiver.$funcName';
     out.add(_FuncRef(file, name, receiver, receiverVar, params, j + 1, close));
     i = close;
@@ -443,6 +440,7 @@ List<String> _parseParamNames(List<GoToken> t, int start, int end) {
   var segStart = start;
   var depth = 0;
   for (var k = start; k < end; k++) {
+    if (t[k].kind != GoTok.punct) continue;
     final text = t[k].text;
     if (text == '(' || text == '[' || text == '{') depth++;
     if (text == ')' || text == ']' || text == '}') depth--;
@@ -462,18 +460,6 @@ List<String> _parseParamNames(List<GoToken> t, int start, int end) {
     }
   }
   return out;
-}
-
-int _matchBrace(List<GoToken> t, int open) {
-  var depth = 0;
-  for (var k = open; k < t.length; k++) {
-    if (t[k].text == '{') depth++;
-    if (t[k].text == '}') {
-      depth--;
-      if (depth == 0) return k;
-    }
-  }
-  return t.length - 1;
 }
 
 String? _returnedAzurerm(_FuncRef ref, _PackageIndex index) {
@@ -604,7 +590,11 @@ _BodyScan _scanBody(_FuncRef ref, _PackageIndex index, _SchemaCall lookup) {
       if (t[i].text != 'return') continue;
       final open = _mapOpen(t, i, ref.bodyEnd);
       if (open != null) {
-        return (start: open + 1, end: _matchBrace(t, open), schemaMap: true);
+        return (
+          start: open + 1,
+          end: matchGoBracket(t, open, unclosed: t.length - 1),
+          schemaMap: true,
+        );
       }
     }
   }
@@ -617,13 +607,17 @@ int? _mapOpen(List<GoToken> t, int from, int end) {
   final stop = end < from + 30 ? end : from + 30;
   for (var j = from; j < stop; j++) {
     final text = t[j].text;
+    if (t[j].kind == GoTok.ident && text == 'map') {
+      sawMap = true;
+      continue;
+    }
+    if (t[j].kind != GoTok.punct) continue;
     if (text == '(' || text == '[') depth++;
     if (text == ')' || text == ']') {
       if (depth == 0) return null;
       depth--;
     }
     if (depth == 0 && text == ',') return null;
-    if (t[j].kind == GoTok.ident && text == 'map') sawMap = true;
     if (text == '{' && depth == 0) return sawMap ? j : null;
   }
   return null;
@@ -673,7 +667,7 @@ Set<String> _topLevelMapKeys(List<GoToken> t, int start, int end) {
       keys.add(t[i].text);
       i += 2;
       if (i < end && t[i].text == '{') {
-        i = _matchBrace(t, i) + 1;
+        i = matchGoBracket(t, i, unclosed: t.length - 1) + 1;
       } else {
         i = _skipExpr(t, i, end);
       }
@@ -696,7 +690,7 @@ typedef _CallExpr = ({
 _CallExpr? _callExprAt(List<GoToken> t, int i, int end) {
   if (i >= end || t[i].kind != GoTok.ident) return null;
   if (i + 1 < end && t[i + 1].text == '(') {
-    final close = _matchParen(t, i + 1);
+    final close = matchGoBracket(t, i + 1, unclosed: t.length - 1);
     if (close >= end) return null;
     return (
       base: null,
@@ -710,7 +704,7 @@ _CallExpr? _callExprAt(List<GoToken> t, int i, int end) {
       t[i + 1].text == '.' &&
       t[i + 2].kind == GoTok.ident &&
       t[i + 3].text == '(') {
-    final close = _matchParen(t, i + 3);
+    final close = matchGoBracket(t, i + 3, unclosed: t.length - 1);
     if (close >= end) return null;
     return (
       base: t[i].text,
@@ -726,7 +720,7 @@ _CallExpr? _callExprAt(List<GoToken> t, int i, int end) {
       t[i + 3].text == '.' &&
       t[i + 4].kind == GoTok.ident &&
       t[i + 5].text == '(') {
-    final close = _matchParen(t, i + 5);
+    final close = matchGoBracket(t, i + 5, unclosed: t.length - 1);
     if (close >= end) return null;
     return (
       base: t[i].text,
@@ -750,6 +744,7 @@ List<(int, int)> _callArgRanges(
   var argStart = start;
   var depth = 0;
   for (var k = start; k < closeParen; k++) {
+    if (t[k].kind != GoTok.punct) continue;
     final text = t[k].text;
     if (text == '(' || text == '[' || text == '{') depth++;
     if (text == ')' || text == ']' || text == '}') depth--;
@@ -801,14 +796,14 @@ void _walk(
       i += 2;
       if (path.isEmpty && ctx.skipTopKeys.contains(key)) {
         if (i < end && t[i].text == '{') {
-          i = _matchBrace(t, i) + 1;
+          i = matchGoBracket(t, i, unclosed: t.length - 1) + 1;
         } else {
           i = _skipExpr(t, i, end);
         }
         continue;
       }
       if (i < end && t[i].text == '{') {
-        final close = _matchBrace(t, i);
+        final close = matchGoBracket(t, i, unclosed: t.length - 1);
         _walk(
           t,
           i + 1,
@@ -856,7 +851,7 @@ void _walk(
         t[i + 5].text == '>' &&
         t[i + 6].text == '{' &&
         ctx.paramSlices.containsKey(t[i + 3].text)) {
-      final close = _matchBrace(t, i + 6);
+      final close = matchGoBracket(t, i + 6, unclosed: t.length - 1);
       if (ctx.paramSlices[t[i + 3].text]!.isNotEmpty) {
         _walk(
           t,
@@ -883,7 +878,7 @@ void _walk(
         t[i + 1].text == '.' &&
         t[i + 2].kind == GoTok.ident &&
         t[i + 3].text == '(') {
-      final close = _matchParen(t, i + 3);
+      final close = matchGoBracket(t, i + 3, unclosed: t.length - 1);
       if (close < end) {
         _followFieldHelper(
           ref,
@@ -964,7 +959,7 @@ void _walk(
       final rhsStart = i + 5;
       final open = _schemaStructOpen(t, rhsStart, end);
       if (open != null) {
-        final close = _matchBrace(t, open);
+        final close = matchGoBracket(t, open, unclosed: t.length - 1);
         _walk(
           t,
           open + 1,
@@ -1013,7 +1008,11 @@ void _walk(
       if (rhs > 0 && rhs < end) {
         final sliceAt = _stringInSliceCallAt(t, rhs, end);
         if (sliceAt != null) {
-          final close = _matchParen(t, sliceAt.openParen);
+          final close = matchGoBracket(
+            t,
+            sliceAt.openParen,
+            unclosed: t.length - 1,
+          );
           final values = _sliceValues(
             t,
             sliceAt.at,
@@ -1032,7 +1031,7 @@ void _walk(
         if (ctx.expectSchemaMap && path.isEmpty) {
           final open = _schemaMapOpen(t, rhs, end);
           if (open != null) {
-            final close = _matchBrace(t, open);
+            final close = matchGoBracket(t, open, unclosed: t.length - 1);
             ctx.schemaVars[tok.text] = _SchemaVar(
               resolved: true,
               keys: _topLevelMapKeys(t, open + 1, close),
@@ -1104,7 +1103,7 @@ void _walk(
     if (tok.kind == GoTok.ident && tok.text == 'Schema') {
       final open = _mapOpen(t, i, end);
       if (open != null) {
-        final close = _matchBrace(t, open);
+        final close = matchGoBracket(t, open, unclosed: t.length - 1);
         _walk(
           t,
           open + 1,
@@ -1147,7 +1146,7 @@ void _walk(
     if (tok.kind == GoTok.ident && tok.text == 'map' && !schemaMap) {
       final open = _schemaMapOpen(t, i, end);
       if (open != null) {
-        final close = _matchBrace(t, open);
+        final close = matchGoBracket(t, open, unclosed: t.length - 1);
         _walk(
           t,
           open + 1,
@@ -1168,7 +1167,7 @@ void _walk(
     if (tok.kind == GoTok.ident && tok.text == 'return' && !schemaMap) {
       final open = _mapOpen(t, i, end);
       if (open != null) {
-        final close = _matchBrace(t, open);
+        final close = matchGoBracket(t, open, unclosed: t.length - 1);
         if (ctx.expectSchemaMap && path.isEmpty) {
           ctx.sawResolvedReturn = true;
         }
@@ -1251,7 +1250,7 @@ void _walk(
       }
     }
     if (tok.text == '{') {
-      final close = _matchBrace(t, i);
+      final close = matchGoBracket(t, i, unclosed: t.length - 1);
       _walk(
         t,
         i + 1,
@@ -1392,7 +1391,7 @@ _schemaCallAt(List<GoToken> t, int i, int end) {
   }
   if (j + 1 >= end || t[j + 1].text != '(') return null;
   final openParen = j + 1;
-  final close = _matchParen(t, openParen);
+  final close = matchGoBracket(t, openParen, unclosed: t.length - 1);
   if (close >= end) return null;
   final next = close + 1;
   if (next < end && t[next].text != ',') return null;
@@ -1446,7 +1445,7 @@ List<String>? _stringList(
     if (t[j].text == '{') {
       if (!saw) return null;
       final out = <String>[];
-      final close = _matchBrace(t, j);
+      final close = matchGoBracket(t, j, unclosed: t.length - 1);
       for (var k = j + 1; k < close; k++) {
         if (t[k].kind == GoTok.string) out.add(t[k].text);
       }
@@ -1584,7 +1583,7 @@ List<String>? _elements(
   String packagePath, [
   Map<String, String> imports = const {},
 ]) {
-  final close = _matchBrace(t, brace);
+  final close = matchGoBracket(t, brace, unclosed: t.length - 1);
   for (var k = brace + 1; k < close; k++) {
     if (t[k].text == '+') return null;
   }
@@ -1650,17 +1649,10 @@ List<String>? _elements(
 
 int _skipValue(List<GoToken> t, int i, int end) {
   if (i >= end) return i;
-  final close = goClosers[t[i].text];
-  if (close == null) return i + 1;
-  var depth = 0;
-  for (var j = i; j < end; j++) {
-    if (t[j].text == t[i].text) depth++;
-    if (t[j].text == close) {
-      depth--;
-      if (depth == 0) return j + 1;
-    }
+  if (t[i].kind != GoTok.punct || !goClosers.containsKey(t[i].text)) {
+    return i + 1;
   }
-  return end;
+  return matchGoBracket(t, i, end: end, unclosed: end - 1) + 1;
 }
 
 const _frameworkValidators =
@@ -1819,7 +1811,7 @@ final class _PackageIndex {
       if (text == '}') depth--;
       if (depth != 0 || text != 'var') continue;
       if (i + 1 < t.length && t[i + 1].text == '(') {
-        final close = _matchParen(t, i + 1);
+        final close = matchGoBracket(t, i + 1, unclosed: t.length - 1);
         var j = i + 2;
         while (j < close) {
           j = _readVarSpec(pkg, file, j, close);
@@ -1858,7 +1850,7 @@ final class _PackageIndex {
     for (var i = 0; i < t.length; i++) {
       if (t[i].text != 'const') continue;
       if (i + 1 < t.length && t[i + 1].text == '(') {
-        final close = _matchParen(t, i + 1);
+        final close = matchGoBracket(t, i + 1, unclosed: t.length - 1);
         _readConsts(pkg, t, i + 2, close);
         i = close;
       } else {
@@ -1876,7 +1868,7 @@ final class _PackageIndex {
     for (var i = 0; i < t.length; i++) {
       if (t[i].text != 'var') continue;
       if (i + 1 < t.length && t[i + 1].text == '(') {
-        final close = _matchParen(t, i + 1);
+        final close = matchGoBracket(t, i + 1, unclosed: t.length - 1);
         _readConsts(pkg, t, i + 2, close);
         i = close;
         continue;
@@ -1910,9 +1902,10 @@ final class _PackageIndex {
         continue;
       }
       final name = t[i + 1].text;
-      final close = _matchBrace(t, i + 7);
+      final close = matchGoBracket(t, i + 7, unclosed: t.length - 1);
       final brace = _sliceBrace(t, i + 9, close);
-      if (brace != null && _matchBrace(t, brace) + 1 == close) {
+      if (brace != null &&
+          matchGoBracket(t, brace, unclosed: t.length - 1) + 1 == close) {
         final values = _elements(t, brace, this, importPath, imports);
         if (values != null && values.isNotEmpty) pkg.funcs[name] = values;
       }
@@ -1932,6 +1925,7 @@ final class _Package {
 int _skipExpr(List<GoToken> t, int i, int end) {
   var depth = 0;
   for (var j = i; j < end; j++) {
+    if (t[j].kind != GoTok.punct) continue;
     final text = t[j].text;
     if (goClosers.containsKey(text)) depth++;
     if (goClosers.containsValue(text)) {
@@ -1960,7 +1954,7 @@ final class _GoFunc {
       open--;
     }
     final paramsOpen = open + 2;
-    final paramsClose = _matchParen(t, paramsOpen);
+    final paramsClose = matchGoBracket(t, paramsOpen, unclosed: t.length - 1);
     final params = <String>[];
     var expectName = true;
     for (var j = paramsOpen + 1; j < paramsClose; j++) {
@@ -2071,9 +2065,11 @@ final class _GoEval {
       if (value is! String || t[j].text != ')') throw const _EvalFail();
       return (value, j + 1);
     }
-    if (call && name == 'make') return (<Object>[], _matchParen(t, i + 1) + 1);
+    if (call && name == 'make') {
+      return (<Object>[], matchGoBracket(t, i + 1, unclosed: t.length - 1) + 1);
+    }
     if (call && name == 'append') {
-      final close = _matchParen(t, i + 1);
+      final close = matchGoBracket(t, i + 1, unclosed: t.length - 1);
       final (base, j) = _expr(s, i + 2, close);
       if (base is! List || (j < close && t[j].text != ',')) {
         throw const _EvalFail();
@@ -2098,7 +2094,7 @@ final class _GoEval {
       if (_isStringOneOf(importPath, member) &&
           i + 3 < end &&
           t[i + 3].text == '(') {
-        final close = _matchParen(t, i + 3);
+        final close = matchGoBracket(t, i + 3, unclosed: t.length - 1);
         return (_items(s, i + 4, close), close + 1);
       }
       if (i + 3 < end && t[i + 3].text == '(') {
@@ -2139,7 +2135,7 @@ final class _GoEval {
   (Object, int) _title(_Scope s, int open, int end) {
     final t = _t(s);
     if (open >= end || t[open].text != '(') throw const _EvalFail();
-    final close = _matchParen(t, open);
+    final close = matchGoBracket(t, open, unclosed: t.length - 1);
     final options = [for (var k = open + 1; k < close; k++) t[k].text];
     if (!options.contains('NoLower')) throw const _EvalFail();
     if (close + 3 >= end ||
@@ -2181,12 +2177,12 @@ final class _GoEval {
   (Object, int) _composite(_Scope s, int brace, int end) {
     final t = _t(s);
     if (brace >= end || t[brace].text != '{') throw const _EvalFail();
-    final close = _matchBrace(t, brace);
+    final close = matchGoBracket(t, brace, unclosed: t.length - 1);
     final out = <Object>[];
     var k = brace + 1;
     while (k < close) {
       if (t[k].text == '{') {
-        final inner = _matchBrace(t, k);
+        final inner = matchGoBracket(t, k, unclosed: t.length - 1);
         out.add(_struct(s, k + 1, inner));
         k = inner + 1;
       } else {
@@ -2236,7 +2232,7 @@ final class _GoEval {
     int end,
   ) {
     final t = _t(s);
-    final close = _matchParen(t, open);
+    final close = matchGoBracket(t, open, unclosed: t.length - 1);
     if (close >= end) throw const _EvalFail();
     final args = <Object>[];
     var k = open + 1;
@@ -2280,12 +2276,12 @@ final class _GoEval {
       if (t[j + 1].kind == GoTok.ident && t[j + 2].text == '[') {
         result = t[j + 1].text;
       }
-      j = _matchParen(t, j) + 1;
+      j = matchGoBracket(t, j, unclosed: t.length - 1) + 1;
     }
     while (j < end && t[j].text != '{') {
       j++;
     }
-    final close = _matchBrace(t, j);
+    final close = matchGoBracket(t, j, unclosed: t.length - 1);
     if (close + 2 >= end ||
         t[close + 1].text != '(' ||
         t[close + 2].text != ')') {
@@ -2337,7 +2333,7 @@ final class _GoEval {
         }
         final (items, next) = _expr(s, i + 7, open);
         if (next != open || items is! List) throw const _EvalFail();
-        final close = _matchBrace(t, open);
+        final close = matchGoBracket(t, open, unclosed: t.length - 1);
         for (final item in items) {
           s.locals[variable] = item as Object;
           final flow = _block(s, open + 1, close);
@@ -2356,7 +2352,7 @@ final class _GoEval {
           open++;
         }
         final cond = _cond(s, i + 1, open);
-        final close = _matchBrace(t, open);
+        final close = matchGoBracket(t, open, unclosed: t.length - 1);
         if (close + 1 < end && t[close + 1].text == 'else') {
           throw const _EvalFail();
         }
@@ -2433,7 +2429,7 @@ final class _GoEval {
         t[start + 1].text == '.' &&
         t[start + 3].text == '(') {
       final fn = t[start + 2].text;
-      final close = _matchParen(t, start + 3);
+      final close = matchGoBracket(t, start + 3, unclosed: t.length - 1);
       if (close + 1 != end) throw const _EvalFail();
       final (a, j) = _expr(s, start + 4, close);
       if (t[j].text != ',') throw const _EvalFail();
@@ -2477,18 +2473,6 @@ int _readOneConst(_Package pkg, List<GoToken> t, int i) {
     return j + 2;
   }
   return i + 1;
-}
-
-int _matchParen(List<GoToken> t, int open) {
-  var depth = 0;
-  for (var k = open; k < t.length; k++) {
-    if (t[k].text == '(') depth++;
-    if (t[k].text == ')') {
-      depth--;
-      if (depth == 0) return k;
-    }
-  }
-  return t.length - 1;
 }
 
 int? _sliceBrace(List<GoToken> t, int from, [int? end]) {

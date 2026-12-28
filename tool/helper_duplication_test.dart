@@ -70,6 +70,18 @@ const _canonicalFunctions = <String, ({String owner, Set<String> aliases})>{
       'websiteWorkflowTriggerViolations',
     },
   ),
+  'matchGoBracket': (
+    owner: 'tool/extract_provider_hints.dart',
+    aliases: {'matchGoBracket', '_matchingTok'},
+  ),
+  'parseGoModule': (
+    owner: 'tool/extract_provider_hints.dart',
+    aliases: {'parseGoModule', '_parseGoModule'},
+  ),
+  'readGoModule': (
+    owner: 'tool/extract_provider_hints.dart',
+    aliases: {'readGoModule', '_readGoModule'},
+  ),
 };
 
 /// Fails if any guarded top-level helper is defined outside its canonical
@@ -294,6 +306,21 @@ const _fenceStateVarNames = {
 };
 final _naiveFenceRegex = RegExp(r'\^\s*(?:\\s\*\s*)?```');
 
+const _goHintsExemptPaths = {
+  'tool/extract_provider_hints.dart',
+  'tool/extract_provider_hints_test.dart',
+  'tool/helper_duplication_test.dart',
+};
+
+const _goBracketMatcherNames = {
+  '_matchingTok',
+  '_matching',
+  '_match',
+  '_matchBrace',
+  '_matchParen',
+  '_closing',
+};
+
 const _processRunnerHelperNames = {'_run', '_runCommand', '_runCmd'};
 
 /// Catches copy-pasted inline `dart pub get --offline` loops, duplicated
@@ -361,9 +388,41 @@ final class _ToolBoilerplateVisitor extends RecursiveAstVisitor<void> {
           );
         }
       }
+      if (!_goHintsExemptPaths.contains(path) &&
+          _isGoBracketMatcher(node, name)) {
+        violations.add(
+          '$path:${_lineOf(node)}: Go token bracket matcher `$name` must not '
+          'be duplicated outside `tool/extract_provider_hints.dart` — reuse '
+          '`matchGoBracket` from `tool/extract_provider_hints.dart`',
+        );
+      }
     }
     super.visitFunctionDeclaration(node);
     _topLevelFunction = previous;
+  }
+
+  static bool _isGoBracketMatcher(FunctionDeclaration node, String name) {
+    final params = node.functionExpression.parameters?.parameters;
+    if (params == null || params.length < 2) return false;
+    final firstType = switch (params[0]) {
+      RegularFormalParameter(:final type?) => type.toSource(),
+      _ => '',
+    };
+    final secondType = switch (params[1]) {
+      RegularFormalParameter(:final type?) => type.toSource(),
+      _ => '',
+    };
+    if (firstType != 'List<GoToken>' || secondType != 'int') return false;
+    if (_goBracketMatcherNames.contains(name)) return true;
+    final body = node.functionExpression.body.toSource();
+    if (!body.contains('depth')) return false;
+    if (params.length == 2 &&
+        (body.contains('goClosers') ||
+            (body.contains("'{'") && body.contains("'}'")) ||
+            (body.contains("'('") && body.contains("')'")))) {
+      return true;
+    }
+    return body.contains('goClosers[');
   }
 
   @override
@@ -439,6 +498,20 @@ final class _ToolBoilerplateVisitor extends RecursiveAstVisitor<void> {
           '$path:${_lineOf(node)}: hand-rolled backtick fence RegExp must not '
           'be duplicated outside `tool/code_spans.dart` — reuse '
           '`scanFencedMarkdownLines` from `tool/code_spans.dart`',
+        );
+      }
+    }
+    if (!_goHintsExemptPaths.contains(path) &&
+        node.realTarget == null &&
+        node.methodName.name == 'RegExp') {
+      final first = node.argumentList.arguments.firstOrNull;
+      if (first is SimpleStringLiteral &&
+          first.value.contains(r'^module\s+(\S+)')) {
+        violations.add(
+          '$path:${_lineOf(node)}: `go.mod` module parsing must not be '
+          'duplicated outside `tool/extract_provider_hints.dart` — reuse '
+          '`parseGoModule` or `readGoModule` from '
+          '`tool/extract_provider_hints.dart`',
         );
       }
     }
@@ -766,6 +839,48 @@ Future<bool> runGateCommand(List<String> command, Directory cwd) async =>
         contains('tool/migrate_extra_gates.dart:2:'),
         contains('`_exec`'),
         contains('tool/gate_command.dart'),
+      ),
+    ]);
+  });
+
+  test('toolBoilerplateViolations catches duplicated Go bracket matchers and '
+      'go.mod parsing', () {
+    final violations = toolBoilerplateViolations({
+      'tool/provider_hints_demo.dart': '''
+import 'extract_provider_hints.dart';
+
+int _findClose(List<GoToken> t, int open) {
+  var depth = 0;
+  for (var k = open; k < t.length; k++) {
+    if (t[k].text == '{') depth++;
+    if (t[k].text == '}' && --depth == 0) return k;
+  }
+  return t.length - 1;
+}
+
+String _readMod(String goMod) =>
+    RegExp(r'^module\\s+(\\S+)', multiLine: true).firstMatch(goMod)!.group(1)!;
+
+int _stringBrace(String src, int open) {
+  var depth = 0;
+  for (var k = open; k < src.length; k++) {
+    if (src[k] == '{') depth++;
+    if (src[k] == '}' && --depth == 0) return k;
+  }
+  return src.length - 1;
+}
+''',
+    });
+
+    expect(violations, [
+      allOf(
+        contains('tool/provider_hints_demo.dart:3:'),
+        contains('`_findClose`'),
+        contains('matchGoBracket'),
+      ),
+      allOf(
+        contains('tool/provider_hints_demo.dart:13:'),
+        contains('parseGoModule'),
       ),
     ]);
   });

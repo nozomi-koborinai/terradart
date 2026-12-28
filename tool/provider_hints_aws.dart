@@ -61,7 +61,7 @@ final class GoPackage {
       }
       if (_isIdent(toks, i, 'const')) {
         if (_isPunct(toks, i + 1, '(')) {
-          final close = _matching(toks, i + 1);
+          final close = matchGoBracket(toks, i + 1, unclosed: toks.length - 1);
           _addConsts(toks, i + 2, close, imports);
           i = close + 1;
         } else {
@@ -77,7 +77,7 @@ final class GoPackage {
       }
       if (_isIdent(toks, i, 'var')) {
         if (_isPunct(toks, i + 1, '(')) {
-          final close = _matching(toks, i + 1);
+          final close = matchGoBracket(toks, i + 1, unclosed: toks.length - 1);
           _addVars(toks, i + 2, close, imports);
           i = close + 1;
         } else {
@@ -86,7 +86,7 @@ final class GoPackage {
         continue;
       }
       if (t.kind == GoTok.punct && goClosers.containsKey(t.text)) {
-        i = _matching(toks, i) + 1;
+        i = matchGoBracket(toks, i, unclosed: toks.length - 1) + 1;
         continue;
       }
       i++;
@@ -101,7 +101,7 @@ final class GoPackage {
   ) {
     String? receiver;
     if (_isPunct(toks, i, '(')) {
-      final close = _matching(toks, i);
+      final close = matchGoBracket(toks, i, unclosed: toks.length - 1);
       for (var k = close - 1; k > i; k--) {
         if (toks[k].kind == GoTok.ident) {
           receiver = toks[k].text;
@@ -116,14 +116,14 @@ final class GoPackage {
     while (k < toks.length) {
       final u = toks[k];
       if (u.kind == GoTok.punct && (u.text == '(' || u.text == '[')) {
-        k = _matching(toks, k) + 1;
+        k = matchGoBracket(toks, k, unclosed: toks.length - 1) + 1;
         continue;
       }
       if (_isPunct(toks, k, '{')) {
         final prev = toks[k - 1];
         if (prev.kind == GoTok.ident &&
             (prev.text == 'interface' || prev.text == 'struct')) {
-          k = _matching(toks, k) + 1;
+          k = matchGoBracket(toks, k, unclosed: toks.length - 1) + 1;
           continue;
         }
         break;
@@ -132,7 +132,7 @@ final class GoPackage {
       k++;
     }
     if (k >= toks.length) return k;
-    final close = _matching(toks, k);
+    final close = matchGoBracket(toks, k, unclosed: toks.length - 1);
     funcs[receiver == null ? name : '$receiver.$name'] = GoFunc(
       signature: toks.sublist(i + 1, k),
       body: toks.sublist(k + 1, close),
@@ -250,14 +250,16 @@ int _declExprEnd(List<GoToken> t, int at, int to) {
     while (k < to && (_isIdent(t, k) || _isPunct(t, k, '.'))) {
       k++;
     }
-    return k < to && _isPunct(t, k, '{') ? _matching(t, k) + 1 : at;
+    return k < to && _isPunct(t, k, '{')
+        ? matchGoBracket(t, k, unclosed: t.length - 1) + 1
+        : at;
   }
   if (!_isIdent(t, at)) return at;
   var k = at;
   while (k < to) {
     final u = t[k];
     if (u.kind == GoTok.punct && goClosers.containsKey(u.text)) {
-      k = _matching(t, k) + 1;
+      k = matchGoBracket(t, k, unclosed: t.length - 1) + 1;
     } else if (_isPunct(t, k, '.') ||
         (u.kind == GoTok.ident && (k == at || _isPunct(t, k - 1, '.')))) {
       k++;
@@ -306,22 +308,11 @@ bool _isIdent(List<GoToken> t, int i, [String? s]) =>
     t[i].kind == GoTok.ident &&
     (s == null || t[i].text == s);
 
-int _matching(List<GoToken> t, int open) {
-  var depth = 0;
-  for (var k = open; k < t.length; k++) {
-    final u = t[k];
-    if (u.kind != GoTok.punct) continue;
-    if (goClosers.containsKey(u.text)) depth++;
-    if (goClosers.containsValue(u.text) && --depth == 0) return k;
-  }
-  return t.length - 1;
-}
-
 typedef _Env = Map<String, List<String>>;
 
 List<String> _paramNames(List<GoToken> sig) {
   if (!_isPunct(sig, 0, '(')) return const [];
-  final close = _matching(sig, 0);
+  final close = matchGoBracket(sig, 0, unclosed: sig.length - 1);
   final out = <String>[];
   var start = 1;
   var depth = 0;
@@ -427,7 +418,7 @@ final class _Evaluator {
         final itemVar = body[i + 3].text;
         final src = expr(body, i + 7, pkg, imports, depth, locals);
         if (src == null || !_isPunct(body, src.end, '{')) return null;
-        final close = _matching(body, src.end);
+        final close = matchGoBracket(body, src.end, unclosed: body.length - 1);
         for (final v in src.values) {
           locals[itemVar] = [v];
           final ret = _runBody(
@@ -558,14 +549,14 @@ final class _Evaluator {
         if (!_isIdent(t, k) && !_isPunct(t, k, '.')) return null;
         k++;
       }
-      final close = _matching(t, k);
+      final close = matchGoBracket(t, k, unclosed: t.length - 1);
       final v = list(t, k + 1, close, self, imports, depth, env);
       return v == null ? null : (values: v, end: close + 1);
     }
     if (!_isIdent(t, i)) return null;
     final name = tok.text;
     if ((name == 'append' || name == 'string') && _isPunct(t, i + 1, '(')) {
-      final close = _matching(t, i + 1);
+      final close = matchGoBracket(t, i + 1, unclosed: t.length - 1);
       final v = list(t, i + 2, close, self, imports, depth, env);
       return v == null ? null : (values: v, end: close + 1);
     }
@@ -577,10 +568,13 @@ final class _Evaluator {
         final v = typeValues(ref.$1, ref.$2, depth);
         final call = ref.$3 + 1;
         if (v == null || !_isPunct(t, call, '(')) return null;
-        return (values: v, end: _matching(t, call) + 1);
+        return (
+          values: v,
+          end: matchGoBracket(t, call, unclosed: t.length - 1) + 1,
+        );
       }
       if ((fn == 'Slice' || fn == 'EnumSlice') && _isPunct(t, i + 3, '(')) {
-        final close = _matching(t, i + 3);
+        final close = matchGoBracket(t, i + 3, unclosed: t.length - 1);
         final v = list(t, i + 4, close, self, imports, depth, env);
         return v == null ? null : (values: v, end: close + 1);
       }
@@ -591,7 +585,7 @@ final class _Evaluator {
         _isPunct(t, i + 3, '(') &&
         (imports[name]?.endsWith('/internal/slices') ?? false)) {
       final fn = t[i + 2].text;
-      final close = _matching(t, i + 3);
+      final close = matchGoBracket(t, i + 3, unclosed: t.length - 1);
       if (fn == 'AppendUnique' || fn == 'RemoveAll') {
         final base = expr(t, i + 4, self, imports, depth, env);
         if (base == null) return null;
@@ -643,15 +637,25 @@ final class _Evaluator {
         _isIdent(t, i + 2, 'Values') &&
         _isPunct(t, i + 3, '(')) {
       final v = typeValues(pkg, name, depth);
-      return v == null ? null : (values: v, end: _matching(t, i + 3) + 1);
+      return v == null
+          ? null
+          : (
+              values: v,
+              end: matchGoBracket(t, i + 3, unclosed: t.length - 1) + 1,
+            );
     }
     if (_isPunct(t, i + 1, '(')) {
-      final close = _matching(t, i + 1);
+      final close = matchGoBracket(t, i + 1, unclosed: t.length - 1);
       if (_isPunct(t, close + 1, '.') &&
           _isIdent(t, close + 2, 'Values') &&
           _isPunct(t, close + 3, '(')) {
         final v = typeValues(pkg, name, depth);
-        return v == null ? null : (values: v, end: _matching(t, close + 3) + 1);
+        return v == null
+            ? null
+            : (
+                values: v,
+                end: matchGoBracket(t, close + 3, unclosed: t.length - 1) + 1,
+              );
       }
       final fn = pkg.funcs[name];
       if (fn != null) {
@@ -755,7 +759,7 @@ List<GoToken> _inlineLocals(List<GoToken> body) {
     while (k < body.length) {
       final t = body[k];
       if (t.kind == GoTok.punct && goClosers.containsKey(t.text)) {
-        k = _matching(body, k) + 1;
+        k = matchGoBracket(body, k, unclosed: body.length - 1) + 1;
       } else if (_isPunct(body, k, '.') ||
           (t.kind == GoTok.ident && (k == at || _isPunct(body, k - 1, '.')))) {
         k++;
@@ -809,7 +813,7 @@ List<GoToken> _inlineLocals(List<GoToken> body) {
         k++;
       }
       if (_isPunct(body, k, '{')) {
-        final end = _matching(body, k) + 1;
+        final end = matchGoBracket(body, k, unclosed: body.length - 1) + 1;
         locals[body[i].text] = (
           value: expand(body.sublist(at, end)),
           call: false,
@@ -833,7 +837,7 @@ List<GoToken> _inlineLocals(List<GoToken> body) {
         at,
       );
       if (open < 0 || !_isIdent(body, open + 1, 'return')) continue;
-      final close = _matching(body, open);
+      final close = matchGoBracket(body, open, unclosed: body.length - 1);
       locals[body[i].text] = (
         value: expand(body.sublist(open + 2, close)),
         call: true,
@@ -912,7 +916,7 @@ _FuncScan _scanFunc(
         _isIdent(t, i + 2) &&
         t[i + 2].text.startsWith('ComputedOnlyFrom') &&
         _isPunct(t, i + 3, '(')) {
-      i = _matching(t, i + 3) + 1;
+      i = matchGoBracket(t, i + 3, unclosed: t.length - 1) + 1;
       continue;
     }
     // schema["key"] = &schema.Schema{...}
@@ -938,7 +942,7 @@ _FuncScan _scanFunc(
             _isIdent(t, i + 2, 'AnyWithAllWarnings')) &&
         _isPunct(t, i + 3, '(')) {
       scan.openSets++;
-      i = _matching(t, i + 3) + 1;
+      i = matchGoBracket(t, i + 3, unclosed: t.length - 1) + 1;
       continue;
     }
     if (_isIdent(t, i, 'enum') &&
@@ -952,7 +956,7 @@ _FuncScan _scanFunc(
         ref == null ? null : eval.typeValues(ref.$1, ref.$2),
         t[i + 2].text.endsWith('IgnoreCase'),
       );
-      i = _matching(t, i + 3) + 1;
+      i = matchGoBracket(t, i + 3, unclosed: t.length - 1) + 1;
       continue;
     }
     if (_isIdent(t, i, 'fwtypes') &&
@@ -966,7 +970,7 @@ _FuncScan _scanFunc(
         ref == null ? null : eval.typeValues(ref.$1, ref.$2),
         false,
       );
-      i = _matching(t, i + 3) + 1;
+      i = matchGoBracket(t, i + 3, unclosed: t.length - 1) + 1;
       continue;
     }
     if (_isIdent(t, i) &&
@@ -1011,7 +1015,7 @@ _FuncScan _scanFunc(
         _isIdent(t, i + 2) &&
         _frameworkRelations.contains(t[i + 2].text) &&
         _isPunct(t, i + 3, '(')) {
-      final close = _matching(t, i + 3);
+      final close = matchGoBracket(t, i + 3, unclosed: t.length - 1);
       final here = openKeys();
       final attribute = !configValidatorKinds.contains(tok.text);
       final members = _pathExprs(t, i + 4, close, here, names);
@@ -1044,7 +1048,7 @@ _FuncScan _scanFunc(
         _isIdent(t, i + 2) &&
         t[i + 2].text.endsWith('Children') &&
         _isPunct(t, i + 3, '(')) {
-      final close = _matching(t, i + 3);
+      final close = matchGoBracket(t, i + 3, unclosed: t.length - 1);
       final here = openKeys();
       final members = _pathExprs(t, i + 4, close, here, names);
       final validator = 'tfobjectvalidator.${t[i + 2].text}';
@@ -1060,7 +1064,7 @@ _FuncScan _scanFunc(
         _isPunct(t, i + 1, '.') &&
         _isIdent(t, i + 2, 'StringInSlice') &&
         _isPunct(t, i + 3, '(')) {
-      final close = _matching(t, i + 3);
+      final close = matchGoBracket(t, i + 3, unclosed: t.length - 1);
       final r = eval.expr(t, i + 4, self, f.imports, 0, env);
       final ok =
           r != null &&
@@ -1080,7 +1084,7 @@ _FuncScan _scanFunc(
         (_isIdent(t, i + 2, 'OneOf') ||
             _isIdent(t, i + 2, 'OneOfCaseInsensitive')) &&
         _isPunct(t, i + 3, '(')) {
-      final close = _matching(t, i + 3);
+      final close = matchGoBracket(t, i + 3, unclosed: t.length - 1);
       add(
         'stringvalidator.${t[i + 2].text}',
         eval.list(t, i + 4, close, self, f.imports, 0, env),
@@ -1094,7 +1098,7 @@ _FuncScan _scanFunc(
         !_isPunct(t, i - 1, '.') &&
         self.funcs.containsKey(tok.text)) {
       final key = keyBefore(i - 1);
-      final close = _matching(t, i + 1);
+      final close = matchGoBracket(t, i + 1, unclosed: t.length - 1);
       final callArgs = <String, List<String>>{};
       if (close > i + 2) {
         final params = _paramNames(self.funcs[tok.text]!.signature);
@@ -1161,7 +1165,7 @@ List<_Member>? _pathExprs(
       _isPunct(t, i + 1, '.') &&
       _isIdent(t, i + 2, 'Expressions') &&
       _isPunct(t, i + 3, '{')) {
-    final inner = _matching(t, i + 3);
+    final inner = matchGoBracket(t, i + 3, unclosed: t.length - 1);
     var k = inner + 1;
     if (_isPunct(t, k, '.') &&
         _isPunct(t, k + 1, '.') &&
@@ -1196,7 +1200,7 @@ List<_Member>? _pathExprs(
         _isIdent(t, i + 1) &&
         _isPunct(t, i + 2, '(')) {
       final step = t[i + 1].text;
-      final end = _matching(t, i + 2);
+      final end = matchGoBracket(t, i + 2, unclosed: t.length - 1);
       if (step == 'AtParent' && end == i + 3) {
         if (path.isEmpty) return null;
         path.removeLast();
@@ -1334,10 +1338,7 @@ AwsHintsScan scanAwsProvider(
   required String sdkDir,
   bool Function(String dataSource, List<String> path) inSchema = _noPath,
 }) {
-  final module = RegExp(
-    r'^module\s+(\S+)',
-    multiLine: true,
-  ).firstMatch(File(p.join(root.path, 'go.mod')).readAsStringSync())!.group(1)!;
+  final module = readGoModule(root);
   final packages = <String, GoPackage>{};
   GoPackage load(Directory dir, String importPath) {
     final pkg = GoPackage();

@@ -1322,4 +1322,59 @@ func (r Resource) Arguments() map[string]*pluginsdk.Schema {
       );
     },
   );
+
+  test('brackets inside Go string literals do not skew schema scanning', () {
+    final root = Directory.systemTemp.createTempSync('azurerm_str_brackets_');
+    addTearDown(() => root.deleteSync(recursive: true));
+    void write(String rel, String src) {
+      final file = File(p.join(root.path, rel));
+      file.parent.createSync(recursive: true);
+      file.writeAsStringSync(src);
+    }
+
+    write('go.mod', 'module github.com/hashicorp/terraform-provider-azurerm\n');
+    write('internal/provider/provider.go', 'package provider\n');
+    Directory(
+      p.join(root.path, 'vendor/github.com/hashicorp/go-azure-sdk'),
+    ).createSync(recursive: true);
+    write('internal/services/demo/registration.go', '''
+package demo
+
+func (r Registration) SupportedResources() map[string]*Resource {
+	return map[string]*Resource{
+		"azurerm_bracket_doc": resourceBracketDoc(),
+	}
+}
+''');
+    write('internal/services/demo/bracket_doc_resource.go', '''
+package demo
+
+func resourceBracketDoc() *pluginsdk.Resource {
+	return &pluginsdk.Resource{
+		Schema: map[string]*pluginsdk.Schema{
+			"delimiter": {
+				Type:         pluginsdk.TypeString,
+				Description:  "Use } or ) to close",
+				Default:      "{",
+				ValidateFunc: validation.StringInSlice([]string{"(", ")", "plain"}, false),
+			},
+			"mode": {
+				Type:         pluginsdk.TypeString,
+				ValidateFunc: validation.StringInSlice([]string{"Fast", "Safe"}, false),
+			},
+		},
+	}
+}
+''');
+
+    final scan = scanAzurermProvider(root);
+    final hints = {
+      for (final h in scan.byType['azurerm_bracket_doc']!.hints)
+        h.dotted: h.values,
+    };
+    expect(hints, {
+      'delimiter': ['(', ')', 'plain'],
+      'mode': ['Fast', 'Safe'],
+    });
+  });
 }
