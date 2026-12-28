@@ -95,6 +95,10 @@ const _canonicalFunctions = <String, ({String owner, Set<String> aliases})>{
       '_copyString',
     },
   ),
+  'hasBreakingMark': (
+    owner: 'tool/release_notes.dart',
+    aliases: {'hasBreakingMark', '_hasBreakingMark'},
+  ),
 };
 
 /// Fails if any guarded top-level helper is defined outside its canonical
@@ -331,6 +335,12 @@ const _leftoverHelperExemptPaths = {
   'tool/helper_duplication_test.dart',
 };
 
+const _releaseNotesExemptPaths = {
+  'tool/release_notes.dart',
+  'tool/release_notes_test.dart',
+  'tool/helper_duplication_test.dart',
+};
+
 const _goBracketMatcherNames = {
   '_matchingTok',
   '_matching',
@@ -502,6 +512,16 @@ final class _ToolBoilerplateVisitor extends RecursiveAstVisitor<void> {
         '`tool/code_spans.dart`',
       );
     }
+    if (!_releaseNotesExemptPaths.contains(path) &&
+        (node.name.lexeme == '_breakingMark' ||
+            node.name.lexeme == 'breakingMark')) {
+      violations.add(
+        '$path:${_lineOf(node)}: CHANGELOG breaking-mark detector '
+        '(`${node.name.lexeme}`) must not be duplicated outside '
+        '`tool/release_notes.dart` — reuse `hasBreakingMark` from '
+        '`tool/release_notes.dart`',
+      );
+    }
     super.visitVariableDeclaration(node);
   }
 
@@ -551,6 +571,19 @@ final class _ToolBoilerplateVisitor extends RecursiveAstVisitor<void> {
           '$path:${_lineOf(node)}: generated-enum RegExp parsing must not be '
           'duplicated outside `tool/leftover_example_generator.dart` — reuse '
           '`parseGeneratedEnums` from `tool/leftover_example_generator.dart`',
+        );
+      }
+    }
+    if (!_releaseNotesExemptPaths.contains(path) &&
+        node.realTarget == null &&
+        node.methodName.name == 'RegExp') {
+      final first = node.argumentList.arguments.firstOrNull;
+      if (first is SimpleStringLiteral &&
+          first.value.contains('breaking(?! for maintainers)')) {
+        violations.add(
+          '$path:${_lineOf(node)}: CHANGELOG breaking-mark RegExp must not be '
+          'duplicated outside `tool/release_notes.dart` — reuse '
+          '`hasBreakingMark` from `tool/release_notes.dart`',
         );
       }
     }
@@ -945,6 +978,31 @@ String _basename(String path) => path.substring(path.lastIndexOf('/') + 1);
         contains('tool/custom_leftover.dart:5:'),
         contains('`_basename`'),
         contains('p.basename'),
+      ),
+    ]);
+  });
+
+  test('toolBoilerplateViolations catches duplicated CHANGELOG breaking-mark '
+      'detectors', () {
+    final violations = toolBoilerplateViolations({
+      'tool/custom_release.dart': r'''
+final _breakingMark = RegExp(
+  r'\*\*breaking(?! for maintainers)|\(breaking\)|^### breaking',
+  caseSensitive: false,
+  multiLine: true,
+);
+''',
+    });
+
+    expect(violations, [
+      allOf(
+        contains('tool/custom_release.dart:1:'),
+        contains('`_breakingMark`'),
+        contains('hasBreakingMark'),
+      ),
+      allOf(
+        contains('tool/custom_release.dart:1:'),
+        contains('hasBreakingMark'),
       ),
     ]);
   });

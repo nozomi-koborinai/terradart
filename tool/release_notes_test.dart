@@ -341,4 +341,18 @@ Docs: [Coverage](https://terradart.dev/docs/coverage/google/) · [Getting starte
       '```text\na\nb\n```\n| a |\n| - |',
     );
   });
+
+  test(
+    'hasBreakingMark matches user-facing markers and skips maintainer notes',
+    () {
+      expect(hasBreakingMark('**Breaking changes** vs `v0.39.0`.'), isTrue);
+      expect(hasBreakingMark('- Renamed foo (breaking).'), isTrue);
+      expect(hasBreakingMark('### Breaking Changes\n- Dropped bar.'), isTrue);
+      expect(
+        hasBreakingMark('- **Breaking for maintainers**: renamed script.'),
+        isFalse,
+      );
+      expect(hasBreakingMark('**No breaking changes** vs `v0.39.0`.'), isFalse);
+    },
+  );
 }

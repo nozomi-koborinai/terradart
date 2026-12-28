@@ -253,7 +253,7 @@ class _NotesBuilder {
     final intros = entries.map((e) => e.intro).join('\n\n');
     final breaking = changes.where(_isBreaking).toList();
     final saysNone = intros.contains('**No breaking changes**');
-    final saysBreaking = _breakingMark.hasMatch(intros);
+    final saysBreaking = hasBreakingMark(intros);
     if (saysNone && !saysBreaking && breaking.isNotEmpty) {
       problems.add(
         'Opening: the CHANGELOG intro says "No breaking changes", but a bullet '
@@ -303,7 +303,7 @@ class _NotesBuilder {
     final own = entries.first.intro.replaceAll(_noBreakingSentence, '');
     final brokeEarlier = entries.skip(1).any(_marksBreaking);
     final statement =
-        _breakingMark.hasMatch(own) ||
+        hasBreakingMark(own) ||
             own.contains('**No breaking changes**') && !brokeEarlier
         ? null
         : isBreaking
@@ -605,6 +605,12 @@ final _breakingMark = RegExp(
   caseSensitive: false,
   multiLine: true,
 );
+
+/// Whether [text] carries a user-facing breaking-change marker in CHANGELOG
+/// prose (`**Breaking…**`, `(breaking)`, or `### Breaking…`), excluding
+/// `**Breaking for maintainers**`.
+bool hasBreakingMark(String text) => _breakingMark.hasMatch(text);
+
 final _catalogClaim = RegExp(
   r'\*\*(\d+) (?:curated )?resource(?: factorie)?s \+ (\d+) data sources?\*\*',
 );
@@ -613,10 +619,10 @@ final _toolingLead = RegExp(
 );
 
 bool _marksBreaking(_ChangelogEntry entry) =>
-    _breakingMark.hasMatch(entry.intro) || entry.changes.any(_isBreaking);
+    hasBreakingMark(entry.intro) || entry.changes.any(_isBreaking);
 
 bool _isBreaking(_Change change) =>
-    _breakingMark.hasMatch('### ${change.group}\n${change.text}');
+    hasBreakingMark('### ${change.group}\n${change.text}');
 
 bool _isTooling(_Change change) =>
     _toolingLead.hasMatch(change.text) || change.group.contains('(maintainer)');
