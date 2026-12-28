@@ -18,6 +18,7 @@ import 'migrating_cells.dart'
     show migratingPath, publishedVersions, topMigratingHeading;
 import 'release_ledger_check.dart'
     show ReleaseLedgerReport, packagesPublishedBy, publishWorkflowPath, showAt;
+import 'release_notes.dart' show hasBreakingMark;
 import 'workspace_pub_server.dart';
 import 'wrap_lanes.dart' show sealedNameDebtPath;
 
@@ -241,12 +242,6 @@ CheckItem changelogCheck(
       : CheckItem.unmet('CHANGELOGs: no dated $version entry', problems);
 }
 
-final _breakingMark = RegExp(
-  r'\*\*breaking(?! for maintainers)|\(breaking\)|^### breaking',
-  caseSensitive: false,
-  multiLine: true,
-);
-
 CheckItem migratingCheck({
   required Version version,
   required Version previous,
@@ -279,9 +274,7 @@ CheckItem migratingCheck({
     );
   }
   final end = changelog.indexOf('\n## [', start);
-  return _breakingMark.hasMatch(
-        changelog.substring(start, end < 0 ? null : end),
-      )
+  return hasBreakingMark(changelog.substring(start, end < 0 ? null : end))
       ? CheckItem.unmet(
           '$migratingPath: CHANGELOG.md marks $version as breaking, but there '
           'is no `$wanted` section',
