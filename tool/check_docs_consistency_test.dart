@@ -7,6 +7,7 @@ import 'check_docs_consistency.dart'
     show
         betaCatalogCountViolations,
         caretMinorDocFiles,
+        copyPasteConstraintViolations,
         exampleReadmeVersionViolations,
         existingGitBranches,
         kNoStaleVersionLineFiles,
@@ -803,5 +804,39 @@ Phase 4.5 Wave 2 added Cloud DNS wrappers.
     final release = File('RELEASE.md').readAsStringSync();
     expect(release, contains('`publish.yml`'));
     expect(publishPhaseProseViolations('RELEASE.md', release), isEmpty);
+  });
+
+  test('copyPasteConstraintViolations handles tilde, uppercase, inline spans, '
+      'and nested fences via scanFencedMarkdownLines', () {
+    const doc = '''
+```inline``` prose does not flip fence state.
+
+~~~yaml
+dependencies:
+  terradart_core: not-a-version
+~~~
+
+```YAML
+dependencies:
+  terradart_google: also-bad
+```
+
+````markdown
+```yaml
+dependencies:
+  terradart_core: ignored-inside-markdown-fence
+```
+````
+
+```yaml
+dependencies:
+  terradart_core: ^0.40.0
+```
+''';
+    final violations = copyPasteConstraintViolations('README.md', doc);
+    expect(violations, [
+      allOf(startsWith('README.md:5:'), contains('"not-a-version"')),
+      allOf(startsWith('README.md:10:'), contains('"also-bad"')),
+    ]);
   });
 }

@@ -286,6 +286,14 @@ const _fenceScanExemptPaths = {
   'tool/helper_duplication_test.dart',
 };
 
+const _fenceStateVarNames = {
+  'fenceChar',
+  'fenceLang',
+  'inFence',
+  'inCodeBlock',
+};
+final _naiveFenceRegex = RegExp(r'\^\s*(?:\\s\*\s*)?```');
+
 const _processRunnerHelperNames = {'_run', '_runCommand', '_runCmd'};
 
 /// Catches copy-pasted inline `dart pub get --offline` loops, duplicated
@@ -402,11 +410,12 @@ final class _ToolBoilerplateVisitor extends RecursiveAstVisitor<void> {
   @override
   void visitVariableDeclaration(VariableDeclaration node) {
     if (!_fenceScanExemptPaths.contains(path) &&
-        node.name.lexeme == 'fenceChar') {
+        _fenceStateVarNames.contains(node.name.lexeme)) {
       violations.add(
-        '$path:${_lineOf(node)}: markdown fence scanning (`fenceChar`) must '
-        'not be duplicated outside `tool/code_spans.dart` — reuse '
-        '`scanFencedMarkdownLines` from `tool/code_spans.dart`',
+        '$path:${_lineOf(node)}: markdown fence scanning '
+        '(`${node.name.lexeme}`) must not be duplicated outside '
+        '`tool/code_spans.dart` — reuse `scanFencedMarkdownLines` from '
+        '`tool/code_spans.dart`',
       );
     }
     super.visitVariableDeclaration(node);
@@ -419,6 +428,19 @@ final class _ToolBoilerplateVisitor extends RecursiveAstVisitor<void> {
         _topLevelFunction != null &&
         !analyzeCallers.contains(_topLevelFunction)) {
       analyzeCallers.add(_topLevelFunction!);
+    }
+    if (!_fenceScanExemptPaths.contains(path) &&
+        node.realTarget == null &&
+        node.methodName.name == 'RegExp') {
+      final first = node.argumentList.arguments.firstOrNull;
+      if (first is SimpleStringLiteral &&
+          _naiveFenceRegex.hasMatch(first.value)) {
+        violations.add(
+          '$path:${_lineOf(node)}: hand-rolled backtick fence RegExp must not '
+          'be duplicated outside `tool/code_spans.dart` — reuse '
+          '`scanFencedMarkdownLines` from `tool/code_spans.dart`',
+        );
+      }
     }
     super.visitMethodInvocation(node);
   }
@@ -643,6 +665,11 @@ void scan(String md) {
   String? fenceChar;
   fenceChar = null;
 }
+void scanWithLang(String md) {
+  final fence = RegExp(r'^\\s*```+\\s*(\\w*)');
+  String? fenceLang;
+  fenceLang = fence.firstMatch(md)?.group(1);
+}
 ''',
       'tool/migrating_cells.dart': '''
 void analyzeDiagnostics(String d) {}
@@ -659,12 +686,20 @@ void walk(Object d) { if (d is ExportDirective) {} }
 void scan() { String? fenceChar; fenceChar = null; }
 ''',
     });
-    expect(violations, hasLength(4));
+    expect(violations, hasLength(6));
     expect(violations, [
       contains('tool/some_gate.dart:3:'),
       contains('tool/some_gate.dart:6:'),
       allOf(
         contains('tool/some_gate.dart:9:'),
+        contains('tool/code_spans.dart'),
+      ),
+      allOf(
+        contains('tool/some_gate.dart:13:'),
+        contains('tool/code_spans.dart'),
+      ),
+      allOf(
+        contains('tool/some_gate.dart:14:'),
         contains('tool/code_spans.dart'),
       ),
       contains('tool/migrating_cells.dart: multiple top-level functions'),

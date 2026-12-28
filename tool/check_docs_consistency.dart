@@ -901,11 +901,47 @@ void _checkNoExactPinCopies(List<String> errors, ExactPinLane lane) {
   }
 }
 
+final _copyPasteCaretX = RegExp(r'\^\d+\.\d+\.x\b');
+final _copyPasteDependency = RegExp(r'^\s*#?\s*terradart_\w+:\s*([^\s#`]+)');
+final _copyPasteInstall = RegExp(r'dart install terradart_\w+@([^\s`]+)');
+
+/// Checks a document for copy-pasteable pub version constraints that `dart pub
+/// get` or `dart install` would reject (`^0.x`, invalid constraints inside
+/// `yaml` fences, or invalid `dart install terradart_*@<constraint>` commands).
+List<String> copyPasteConstraintViolations(String path, String text) {
+  final errors = <String>[];
+  for (final (:lineNumber, text: line, :fenceLang) in scanFencedMarkdownLines(
+    text,
+  )) {
+    final where = '$path:$lineNumber';
+    final caret = _copyPasteCaretX.firstMatch(line);
+    if (caret != null) {
+      errors.add(
+        '$where: "${caret.group(0)}" is not a pub version constraint '
+        '(`dart pub get` rejects it); write '
+        '"${caret.group(0)!.replaceFirst(RegExp(r'x$'), '0')}"',
+      );
+      continue;
+    }
+    final constraints = [
+      if (fenceLang == 'yaml') _copyPasteDependency.firstMatch(line)?.group(1),
+      _copyPasteInstall.firstMatch(line)?.group(1),
+    ].nonNulls;
+    for (final constraint in constraints) {
+      try {
+        VersionConstraint.parse(constraint);
+      } on FormatException catch (e) {
+        errors.add(
+          '$where: "$constraint" is not a pub version constraint '
+          '(${e.message})',
+        );
+      }
+    }
+  }
+  return errors;
+}
+
 void _checkCopyPasteConstraints(List<String> errors) {
-  final caretX = RegExp(r'\^\d+\.\d+\.x\b');
-  final fence = RegExp(r'^\s*```+\s*(\w*)');
-  final dependency = RegExp(r'^\s*#?\s*terradart_\w+:\s*([^\s#`]+)');
-  final install = RegExp(r'dart install terradart_\w+@([^\s`]+)');
   final files = {
     ..._proseFiles(),
     ..._filesUnder('skills', (p) => p.endsWith('.md')),
@@ -914,40 +950,9 @@ void _checkCopyPasteConstraints(List<String> errors) {
     ..._filesUnder('.github/ISSUE_TEMPLATE', (p) => p.endsWith('.yml')),
   }.where((p) => !p.endsWith('CHANGELOG.md') && !p.endsWith('MIGRATING.md'));
   for (final path in files.toList()..sort()) {
-    final lines = File(path).readAsLinesSync();
-    String? fenceLang;
-    for (var i = 0; i < lines.length; i++) {
-      final line = lines[i];
-      final where = '$path:${i + 1}';
-      final open = fence.firstMatch(line);
-      if (open != null) {
-        fenceLang = fenceLang == null ? open.group(1)! : null;
-        continue;
-      }
-      final caret = caretX.firstMatch(line);
-      if (caret != null) {
-        errors.add(
-          '$where: "${caret.group(0)}" is not a pub version constraint '
-          '(`dart pub get` rejects it); write '
-          '"${caret.group(0)!.replaceFirst(RegExp(r'x$'), '0')}"',
-        );
-        continue;
-      }
-      final constraints = [
-        if (fenceLang == 'yaml') dependency.firstMatch(line)?.group(1),
-        install.firstMatch(line)?.group(1),
-      ].nonNulls;
-      for (final constraint in constraints) {
-        try {
-          VersionConstraint.parse(constraint);
-        } on FormatException catch (e) {
-          errors.add(
-            '$where: "$constraint" is not a pub version constraint '
-            '(${e.message})',
-          );
-        }
-      }
-    }
+    errors.addAll(
+      copyPasteConstraintViolations(path, File(path).readAsStringSync()),
+    );
   }
 }
 
