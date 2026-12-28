@@ -1,10 +1,14 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:path/path.dart' as p;
+
 import 'coverage_dummies.dart';
 import 'coverage_stack.dart';
 import 'coverage_verdict.dart' show FactoryKind;
 import 'dot_shorthands.dart';
+import 'leftover_example_generator.dart'
+    show parseGeneratedEnums, stripDartCommentsAndStrings;
 
 const appwriteLeftoverStack = AppwriteLeftoverGenerator();
 
@@ -35,7 +39,7 @@ final class AppwriteLeftoverGenerator implements CoverageStackGenerator {
     CoverageDummies dummies, {
     required Set<String> exclude,
   }) {
-    final enums = _parseEnums(_srcRoot);
+    final enums = _loadEnums(_srcRoot);
     final sealed = _parseSealed(_srcRoot);
     final all = _parseFactories(_srcRoot);
     final covered = _constructedIn(omitConstructedIn, {
@@ -139,14 +143,6 @@ final class _Unplaceable extends _Arg {
 
 typedef _Enums = Map<String, List<(String member, String raw)>>;
 
-final _enumDecl = RegExp(
-  r'extension\s+type\s+const\s+(\w+)\._\([^)]*\)\s+implements\s+TfArg<String>\s*\{(.*?)static\s+const\s+List<',
-  dotAll: true,
-);
-final _enumEntry = RegExp(
-  r"static\s+const\s+(\w+)\s*=\s*\w+\._\(\s*TfArgLiteral\(\s*'((?:[^'\\]|\\.)*)'",
-);
-
 List<File> _dartFiles(String root) =>
     Directory(root)
         .listSync(recursive: true)
@@ -155,15 +151,10 @@ List<File> _dartFiles(String root) =>
         .toList()
       ..sort((a, b) => a.path.compareTo(b.path));
 
-String _basename(String path) {
-  final slash = path.lastIndexOf('/');
-  return slash < 0 ? path : path.substring(slash + 1);
-}
-
 List<_Factory> _parseFactories(String srcRoot) {
   final out = <_Factory>[];
   for (final file in _dartFiles(srcRoot)) {
-    if (_skipFiles.contains(_basename(file.path))) continue;
+    if (_skipFiles.contains(p.basename(file.path))) continue;
     final src = file.readAsStringSync();
     final classes = RegExp(
       r'final class (\w+)\s+extends\s+(Resource|Data)\b',
@@ -209,17 +200,11 @@ List<_Factory> _parseFactories(String srcRoot) {
   return out;
 }
 
-_Enums _parseEnums(String srcRoot) {
+_Enums _loadEnums(String srcRoot) {
   final enums = <String, List<(String, String)>>{};
   for (final file in _dartFiles(srcRoot)) {
-    if (_skipFiles.contains(_basename(file.path))) continue;
-    final src = file.readAsStringSync();
-    for (final match in _enumDecl.allMatches(src)) {
-      enums[match.group(1)!] = [
-        for (final entry in _enumEntry.allMatches(match.group(2)!))
-          (entry.group(1)!, entry.group(2)!.replaceAll(r'\', '')),
-      ];
-    }
+    if (_skipFiles.contains(p.basename(file.path))) continue;
+    enums.addAll(parseGeneratedEnums(file.readAsStringSync()));
   }
   return enums;
 }
@@ -234,7 +219,7 @@ Set<String> _constructedIn(String dir, Set<String> classNames) {
   if (!root.existsSync()) return found;
   for (final file in root.listSync(recursive: true).whereType<File>()) {
     if (!file.path.endsWith('.dart')) continue;
-    final src = _stripComments(file.readAsStringSync());
+    final src = stripDartCommentsAndStrings(file.readAsStringSync());
     for (final match in pattern.allMatches(src)) {
       final hit = match.group(0)!;
       found.add(hit.substring(0, hit.length - 1));
@@ -440,69 +425,4 @@ String _source(List<(_Factory, List<(_Param, _Written)>)> placed) {
   }
   out.writeln('}');
   return out.toString();
-}
-
-String _stripComments(String source) {
-  final out = StringBuffer();
-  var i = 0;
-  while (i < source.length) {
-    final c = source[i];
-    final raw =
-        c == 'r' &&
-        i + 1 < source.length &&
-        (source[i + 1] == "'" || source[i + 1] == '"') &&
-        (i == 0 || !_ident.hasMatch(source[i - 1]));
-    if (raw || c == "'" || c == '"') {
-      final start = raw ? i + 1 : i;
-      if (raw) out.write('r');
-      i = _copyString(source, out, start, raw: raw);
-      continue;
-    }
-    if (c == '/' && i + 1 < source.length) {
-      final next = source[i + 1];
-      if (next == '/') {
-        i += 2;
-        while (i < source.length && source[i] != '\n') {
-          i++;
-        }
-        continue;
-      }
-      if (next == '*') {
-        i += 2;
-        while (i + 1 < source.length &&
-            !(source[i] == '*' && source[i + 1] == '/')) {
-          i++;
-        }
-        i = i + 2 <= source.length ? i + 2 : source.length;
-        continue;
-      }
-    }
-    out.write(c);
-    i++;
-  }
-  return out.toString();
-}
-
-final _ident = RegExp(r'[A-Za-z0-9_]');
-
-int _copyString(String source, StringBuffer out, int i, {required bool raw}) {
-  final quote = source[i];
-  final triple =
-      i + 2 < source.length && source[i + 1] == quote && source[i + 2] == quote;
-  final marker = quote * (triple ? 3 : 1);
-  final start = i;
-  i += marker.length;
-  while (i < source.length) {
-    if (!raw && source[i] == r'\') {
-      i += i + 1 < source.length ? 2 : 1;
-      continue;
-    }
-    if (source.startsWith(marker, i)) {
-      i += marker.length;
-      break;
-    }
-    i++;
-  }
-  out.write(source.substring(start, i));
-  return i;
 }

@@ -82,6 +82,19 @@ const _canonicalFunctions = <String, ({String owner, Set<String> aliases})>{
     owner: 'tool/extract_provider_hints.dart',
     aliases: {'readGoModule', '_readGoModule'},
   ),
+  'parseGeneratedEnums': (
+    owner: 'tool/leftover_example_generator.dart',
+    aliases: {'parseGeneratedEnums', '_enumMembers', '_parseEnums'},
+  ),
+  'stripDartCommentsAndStrings': (
+    owner: 'tool/leftover_example_generator.dart',
+    aliases: {
+      'stripDartCommentsAndStrings',
+      '_stripCommentsAndStrings',
+      '_stripComments',
+      '_copyString',
+    },
+  ),
 };
 
 /// Fails if any guarded top-level helper is defined outside its canonical
@@ -312,6 +325,12 @@ const _goHintsExemptPaths = {
   'tool/helper_duplication_test.dart',
 };
 
+const _leftoverHelperExemptPaths = {
+  'tool/leftover_example_generator.dart',
+  'tool/leftover_example_generator_test.dart',
+  'tool/helper_duplication_test.dart',
+};
+
 const _goBracketMatcherNames = {
   '_matchingTok',
   '_matching',
@@ -394,6 +413,12 @@ final class _ToolBoilerplateVisitor extends RecursiveAstVisitor<void> {
           '$path:${_lineOf(node)}: Go token bracket matcher `$name` must not '
           'be duplicated outside `tool/extract_provider_hints.dart` — reuse '
           '`matchGoBracket` from `tool/extract_provider_hints.dart`',
+        );
+      }
+      if (path != 'tool/helper_duplication_test.dart' && name == '_basename') {
+        violations.add(
+          '$path:${_lineOf(node)}: hand-rolled `_basename` breaks on Windows '
+          'paths — use `p.basename` from `package:path/path.dart`',
         );
       }
     }
@@ -512,6 +537,20 @@ final class _ToolBoilerplateVisitor extends RecursiveAstVisitor<void> {
           'duplicated outside `tool/extract_provider_hints.dart` — reuse '
           '`parseGoModule` or `readGoModule` from '
           '`tool/extract_provider_hints.dart`',
+        );
+      }
+    }
+    if (!_leftoverHelperExemptPaths.contains(path) &&
+        node.realTarget == null &&
+        node.methodName.name == 'RegExp') {
+      final first = node.argumentList.arguments.firstOrNull;
+      if (first is SimpleStringLiteral &&
+          first.value.contains(r'extension\s+type\s+const') &&
+          first.value.contains(r'implements\s+TfArg<String>')) {
+        violations.add(
+          '$path:${_lineOf(node)}: generated-enum RegExp parsing must not be '
+          'duplicated outside `tool/leftover_example_generator.dart` — reuse '
+          '`parseGeneratedEnums` from `tool/leftover_example_generator.dart`',
         );
       }
     }
@@ -881,6 +920,31 @@ int _stringBrace(String src, int open) {
       allOf(
         contains('tool/provider_hints_demo.dart:13:'),
         contains('parseGoModule'),
+      ),
+    ]);
+  });
+
+  test('toolBoilerplateViolations catches duplicated generated-enum regexes '
+      'and hand-rolled _basename', () {
+    final violations = toolBoilerplateViolations({
+      'tool/custom_leftover.dart': r'''
+final _enum = RegExp(
+  r'extension\s+type\s+const\s+(\w+)\._\([^)]*\)\s+implements\s+TfArg<String>',
+);
+
+String _basename(String path) => path.substring(path.lastIndexOf('/') + 1);
+''',
+    });
+
+    expect(violations, [
+      allOf(
+        contains('tool/custom_leftover.dart:1:'),
+        contains('parseGeneratedEnums'),
+      ),
+      allOf(
+        contains('tool/custom_leftover.dart:5:'),
+        contains('`_basename`'),
+        contains('p.basename'),
       ),
     ]);
   });
