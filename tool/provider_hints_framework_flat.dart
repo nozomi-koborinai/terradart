@@ -68,10 +68,7 @@ AwsHintsScan _scan(
   required String provider,
   required Directory? Function(String importPath) external,
 }) {
-  final module = RegExp(
-    r'^module\s+(\S+)',
-    multiLine: true,
-  ).firstMatch(goMod)!.group(1)!;
+  final module = parseGoModule(goMod);
   final sets = FrameworkValueSets(root, module, external: external);
   final namedStructs = _namedResourceStructs(root);
   final result = AwsHintsScan({});

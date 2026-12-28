@@ -120,7 +120,7 @@ final class GoSourcePackage {
       } else if (_is(t, i, 'type') &&
           _is(t, i + 2, 'struct') &&
           _is(t, i + 3, '{')) {
-        final close = _match(t, i + 3);
+        final close = matchGoBracket(t, i + 3);
         _embedded[t[i + 1].text] = [
           for (var k = i + 4; k < close; k = _nextStatement(t, k, close))
             if (_is(t, k + 1, ';')) t[k].text,
@@ -128,7 +128,7 @@ final class GoSourcePackage {
         i = close + 1;
       } else if (_is(t, i, 'var') || _is(t, i, 'const')) {
         if (_is(t, i + 1, '(')) {
-          final close = _match(t, i + 1);
+          final close = matchGoBracket(t, i + 1);
           for (var k = i + 2; k < close; k = _nextStatement(t, k, close)) {
             _indexValue(file, k, close);
           }
@@ -139,7 +139,7 @@ final class GoSourcePackage {
         }
       } else {
         i = goClosers.containsKey(t[i].text) && t[i].kind == GoTok.punct
-            ? _match(t, i) + 1
+            ? matchGoBracket(t, i) + 1
             : i + 1;
       }
     }
@@ -163,7 +163,7 @@ final class GoSourcePackage {
     String? receiver;
     String? receiverType;
     if (_is(t, i, '(')) {
-      final close = _match(t, i);
+      final close = matchGoBracket(t, i);
       final names = [
         for (var k = i + 1; k < close; k++)
           if (t[k].kind == GoTok.ident) t[k].text,
@@ -174,7 +174,7 @@ final class GoSourcePackage {
     }
     final name = t[i].text;
     var open = i + 1;
-    if (_is(t, open, '[')) open = _match(t, open) + 1;
+    if (_is(t, open, '[')) open = matchGoBracket(t, open) + 1;
     final func = _signature(file, open, receiver: receiver);
     if (func == null) return open;
     _funcs[receiverType == null ? name : '$receiverType.$name'] = func;
@@ -186,19 +186,19 @@ final class GoSourcePackage {
 _Func? _signature(_File file, int open, {String? receiver}) {
   final t = file.tokens;
   if (!_is(t, open, '(')) return null;
-  final close = _match(t, open);
+  final close = matchGoBracket(t, open);
   final params = <String>[];
   var variadic = false;
   for (var k = open + 1; k < close; k++) {
     if (t[k].kind == GoTok.ident) params.add(t[k].text);
     while (k < close && !_is(t, k, ',')) {
       if (_is(t, k, '.') && _is(t, k + 1, '.')) variadic = true;
-      k = goClosers.containsKey(t[k].text) ? _match(t, k) + 1 : k + 1;
+      k = goClosers.containsKey(t[k].text) ? matchGoBracket(t, k) + 1 : k + 1;
     }
   }
   var body = close + 1;
   if (_is(t, body, '(')) {
-    body = _match(t, body) + 1;
+    body = matchGoBracket(t, body) + 1;
   } else if (!_is(t, body, '{')) {
     body = _typeEnd(t, body);
   }
@@ -209,27 +209,17 @@ _Func? _signature(_File file, int open, {String? receiver}) {
     variadic: variadic,
     receiver: receiver,
     body: body + 1,
-    end: _match(t, body),
+    end: matchGoBracket(t, body),
   );
 }
 
 bool _is(List<GoToken> t, int i, String text) =>
     i >= 0 && i < t.length && t[i].kind != GoTok.string && t[i].text == text;
 
-int _match(List<GoToken> t, int open) {
-  var depth = 0;
-  for (var k = open; k < t.length; k++) {
-    if (t[k].kind != GoTok.punct) continue;
-    if (goClosers.containsKey(t[k].text)) depth++;
-    if (goClosers.containsValue(t[k].text) && --depth == 0) return k;
-  }
-  throw const FormatException('unclosed bracket');
-}
-
 int _nextStatement(List<GoToken> t, int i, int end) {
   while (i < end && !_is(t, i, ';')) {
     i = t[i].kind == GoTok.punct && goClosers.containsKey(t[i].text)
-        ? _match(t, i) + 1
+        ? matchGoBracket(t, i) + 1
         : i + 1;
   }
   return i + 1;
@@ -239,7 +229,7 @@ int _nextStatement(List<GoToken> t, int i, int end) {
 int _elementEnd(List<GoToken> t, int i, int close) {
   while (i < close && !_is(t, i, ',')) {
     i = t[i].kind == GoTok.punct && goClosers.containsKey(t[i].text)
-        ? _match(t, i) + 1
+        ? matchGoBracket(t, i) + 1
         : i + 1;
   }
   return i;
@@ -250,25 +240,25 @@ int _typeEnd(List<GoToken> t, int i) {
   while (_is(t, i, '*')) {
     i++;
   }
-  if (_is(t, i, '[')) return _typeEnd(t, _match(t, i) + 1);
+  if (_is(t, i, '[')) return _typeEnd(t, matchGoBracket(t, i) + 1);
   if (_is(t, i, 'map') && _is(t, i + 1, '[')) {
-    return _typeEnd(t, _match(t, i + 1) + 1);
+    return _typeEnd(t, matchGoBracket(t, i + 1) + 1);
   }
   if (_is(t, i, 'func') && _is(t, i + 1, '(')) {
-    final after = _match(t, i + 1) + 1;
-    if (_is(t, after, '(')) return _match(t, after) + 1;
+    final after = matchGoBracket(t, i + 1) + 1;
+    if (_is(t, after, '(')) return matchGoBracket(t, after) + 1;
     final result = _typeEnd(t, after);
     return result < 0 ? after : result;
   }
   if ((_is(t, i, 'struct') || _is(t, i, 'interface')) && _is(t, i + 1, '{')) {
-    return _match(t, i + 1) + 1;
+    return matchGoBracket(t, i + 1) + 1;
   }
   if (i >= t.length || t[i].kind != GoTok.ident) return -1;
   i++;
   if (_is(t, i, '.') && i + 1 < t.length && t[i + 1].kind == GoTok.ident) {
     i += 2;
   }
-  if (_is(t, i, '[') && !_is(t, i + 1, ']')) i = _match(t, i) + 1;
+  if (_is(t, i, '[') && !_is(t, i + 1, ']')) i = matchGoBracket(t, i) + 1;
   return i;
 }
 
@@ -393,7 +383,7 @@ final class GoEval {
       }
       if (_is(t, i, 'var') || _is(t, i, 'const')) {
         if (_is(t, i + 1, '(')) {
-          final close = _match(t, i + 1);
+          final close = matchGoBracket(t, i + 1);
           for (var k = i + 2; k < close; k = _nextStatement(t, k, close)) {
             _declare(env, k);
           }
@@ -420,7 +410,7 @@ final class GoEval {
   int _bodyOpen(List<GoToken> t, int i) {
     while (!_is(t, i, '{')) {
       if (i >= t.length) throw const _Stop('a statement without a body');
-      i = _is(t, i, '(') || _is(t, i, '[') ? _match(t, i) + 1 : i + 1;
+      i = _is(t, i, '(') || _is(t, i, '[') ? matchGoBracket(t, i) + 1 : i + 1;
     }
     return i;
   }
@@ -441,7 +431,7 @@ final class GoEval {
         'an if on ${value is GoUnknown ? value.reason : 'a value that is no bool'}',
       );
     }
-    final close = _match(t, open);
+    final close = matchGoBracket(t, open);
     _Return? result;
     if (value) result = _block(_Env(env.file, env), open + 1, close);
     var next = close + 1;
@@ -449,13 +439,13 @@ final class GoEval {
       if (_is(t, next + 1, 'if')) {
         if (value) {
           while (_is(t, next, 'else')) {
-            next = _match(t, _bodyOpen(t, next)) + 1;
+            next = matchGoBracket(t, _bodyOpen(t, next)) + 1;
           }
         } else {
           return _if(env, next + 1, end);
         }
       } else {
-        final elseClose = _match(t, next + 1);
+        final elseClose = matchGoBracket(t, next + 1);
         if (!value) result = _block(_Env(env.file, env), next + 2, elseClose);
         next = elseClose + 1;
       }
@@ -466,7 +456,7 @@ final class GoEval {
   (_Return?, int) _range(_Env outer, int i) {
     final t = outer.file.tokens;
     final open = _bodyOpen(t, i + 1);
-    final close = _match(t, open);
+    final close = matchGoBracket(t, open);
     final names = <String>[];
     var k = i + 1;
     while (k < open && !_is(t, k, 'range')) {
@@ -497,7 +487,7 @@ final class GoEval {
     for (var k = start; k < end; k++) {
       if (t[k].kind != GoTok.punct) continue;
       if (goClosers.containsKey(t[k].text)) {
-        k = _match(t, k);
+        k = matchGoBracket(t, k);
       } else if (t[k].text == '=') {
         eq = k;
         break;
@@ -544,7 +534,10 @@ final class GoEval {
     final t = env.file.tokens;
     if (_is(t, to - 1, ']')) {
       var open = from;
-      while (_match(t, open = t.indexWhere((x) => x.text == '[', open)) !=
+      while (matchGoBracket(
+            t,
+            open = t.indexWhere((x) => x.text == '[', open),
+          ) !=
           to - 1) {
         open++;
       }
@@ -658,20 +651,20 @@ final class GoEval {
     var (value, k) = _primary(env, i, end, literals);
     while (k < end) {
       if (_is(t, k, '.') && _is(t, k + 1, '(')) {
-        k = _match(t, k + 1) + 1;
+        k = matchGoBracket(t, k + 1) + 1;
       } else if (_is(t, k, '.') &&
           k + 1 < end &&
           t[k + 1].kind == GoTok.ident) {
         value = _member(value, t[k + 1].text);
         k += 2;
       } else if (_is(t, k, '[')) {
-        final close = _match(t, k);
+        final close = matchGoBracket(t, k);
         value = value is _Closure || value is GoCall
             ? value
             : _at(value, _expr(env, k + 1, end: close).$1);
         k = close + 1;
       } else if (_is(t, k, '(')) {
-        final close = _match(t, k);
+        final close = matchGoBracket(t, k);
         value = _apply(value, _args(env, k + 1, close));
         k = close + 1;
       } else {
@@ -781,7 +774,7 @@ final class GoEval {
       return (num.tryParse(tok.text) ?? const GoUnknown('a number'), i + 1);
     }
     if (_is(t, i, '(')) {
-      final close = _match(t, i);
+      final close = matchGoBracket(t, i);
       return (_expr(env, i + 1, end: close).$1, close + 1);
     }
     if (_is(t, i, 'func')) {
@@ -792,7 +785,7 @@ final class GoEval {
     if (_is(t, i, '[') || _is(t, i, 'map') && _is(t, i + 1, '[')) {
       final open = _typeEnd(t, i);
       if (_is(t, open, '(')) {
-        final close = _match(t, open);
+        final close = matchGoBracket(t, open);
         return (_expr(env, open + 1, end: close).$1, close + 1);
       }
       if (!_is(t, open, '{')) throw const _Stop('a type');
@@ -855,7 +848,7 @@ final class GoEval {
 
   (Object?, int) _list(_Env env, int open) {
     final t = env.file.tokens;
-    final close = _match(t, open);
+    final close = matchGoBracket(t, open);
     final out = <Object?>[];
     for (var k = open + 1; k < close;) {
       if (_is(t, k, ';')) {
@@ -875,7 +868,7 @@ final class GoEval {
 
   (Object?, int) _map(_Env env, int open) {
     final t = env.file.tokens;
-    final close = _match(t, open);
+    final close = matchGoBracket(t, open);
     final out = <Object?, Object?>{};
     for (var k = open + 1; k < close;) {
       if (_is(t, k, ';')) {
@@ -894,7 +887,7 @@ final class GoEval {
 
   (Object?, int) _struct(_Env env, int open, String type) {
     final t = env.file.tokens;
-    final close = _match(t, open);
+    final close = matchGoBracket(t, open);
     final fields = <String, Object?>{};
     for (var k = open + 1; k < close;) {
       if (_is(t, k, ';')) {

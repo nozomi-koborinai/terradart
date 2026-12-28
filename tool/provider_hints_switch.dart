@@ -127,11 +127,11 @@ Iterable<(String, String)> _branches(List<GoToken> t) sync* {
     }
     final (variable, field) = (t[i + 2].text, t[i + 4].text);
     final open = i + 9;
-    final close = _closing(t, open);
+    final close = matchGoBracket(t, open, unclosed: t.length);
     if (!_at(t, close + 1, const ['else', '{'])) continue;
     final sent = _sentFrom(t.sublist(open + 1, close), variable);
     final other = _sentFrom(
-      t.sublist(close + 3, _closing(t, close + 2)),
+      t.sublist(close + 3, matchGoBracket(t, close + 2, unclosed: t.length)),
       variable,
     );
     if (sent == field && other != null) yield (field, other);
@@ -147,15 +147,6 @@ String? _sentFrom(List<GoToken> t, String variable) {
   final reads = _indexOf(t, [variable, '.', field], from: 4);
   final more = _indexOf(t, const ['='], from: 4);
   return reads >= 0 && more < 0 ? field : null;
-}
-
-int _closing(List<GoToken> t, int open) {
-  var depth = 0;
-  for (var i = open; i < t.length; i++) {
-    depth += _nesting(t[i]);
-    if (depth == 0) return i;
-  }
-  return t.length;
 }
 
 /// The struct that `req.<source>.Get(ctx, &data)` fills.

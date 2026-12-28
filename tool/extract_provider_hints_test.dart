@@ -1594,6 +1594,54 @@ func (d *gadgetDataSource) ConfigValidators(context.Context) []datasource.Config
     );
   });
 
+  test('matchGoBracket skips brackets inside string literals', () {
+    final toks = tokenizeGo(
+      'fn(")", "{", map[string]string{"}": "("}, []string{"a", "b"})',
+    );
+    final open = toks.indexWhere((t) => t.kind == GoTok.punct && t.text == '(');
+    expect(matchGoBracket(toks, open), toks.length - 1);
+
+    final innerBrace = toks.indexWhere(
+      (t) => t.kind == GoTok.punct && t.text == '{',
+    );
+    expect(toks[matchGoBracket(toks, innerBrace)], (
+      kind: GoTok.punct,
+      text: '}',
+    ));
+
+    final unclosed = tokenizeGo('fn(a, b');
+    final uOpen = unclosed.indexWhere(
+      (t) => t.kind == GoTok.punct && t.text == '(',
+    );
+    expect(
+      () => matchGoBracket(unclosed, uOpen, unclosedMessage: 'missing close'),
+      throwsA(
+        isA<FormatException>().having(
+          (e) => e.message,
+          'message',
+          'missing close',
+        ),
+      ),
+    );
+    expect(matchGoBracket(unclosed, uOpen, unclosed: -1), -1);
+    expect(matchGoBracket(toks, open, end: 4, unclosed: 4), 4);
+  });
+
+  test('parseGoModule and readGoModule read the module directive', () {
+    expect(
+      parseGoModule('// comment\nmodule example.com/provider\n\ngo 1.24\n'),
+      'example.com/provider',
+    );
+    expect(() => parseGoModule('go 1.24\n'), throwsFormatException);
+
+    final tmp = Directory.systemTemp.createTempSync('go_mod_test_');
+    addTearDown(() => tmp.deleteSync(recursive: true));
+    File(
+      p.join(tmp.path, 'go.mod'),
+    ).writeAsStringSync('module github.com/acme/terraform-provider-demo\n');
+    expect(readGoModule(tmp), 'github.com/acme/terraform-provider-demo');
+  });
+
   for (final provider in [
     'appwrite',
     'aws',

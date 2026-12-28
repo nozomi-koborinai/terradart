@@ -230,7 +230,11 @@ FrameworkSchemaScan scanFrameworkSchema(
         ident(i + 2) &&
         _relationValidators.contains(toks[i + 2].text) &&
         punct(i + 3, '(')) {
-      final close = _matchingTok(toks, i + 3);
+      final close = matchGoBracket(
+        toks,
+        i + 3,
+        unclosedMessage: 'unclosed validator call',
+      );
       final here = [
         for (final f in frames)
           if (f.key != null) f.key!,
@@ -346,16 +350,44 @@ List<(String, String)> conflictPairs(
     for (var b = a + 1; b < members.length; b++) (members[a], members[b]),
 ];
 
-int _matchingTok(List<GoToken> t, int open) {
+/// Index of the bracket closing `tokens[open]`, skipping non-punctuation
+/// tokens so string literals containing brackets cannot skew nesting depth.
+///
+/// When [unclosed] is provided, returns it instead of throwing if no matching
+/// closer appears before [end] (default `tokens.length`).
+int matchGoBracket(
+  List<GoToken> tokens,
+  int open, {
+  int? end,
+  int? unclosed,
+  String unclosedMessage = 'unclosed bracket',
+}) {
+  final stop = end ?? tokens.length;
   var depth = 0;
-  for (var k = open; k < t.length; k++) {
-    final u = t[k];
-    if (u.kind != GoTok.punct) continue;
-    if (goClosers.containsKey(u.text)) depth++;
-    if (goClosers.containsValue(u.text) && --depth == 0) return k;
+  for (var k = open; k < stop; k++) {
+    final token = tokens[k];
+    if (token.kind != GoTok.punct) continue;
+    if (goClosers.containsKey(token.text)) depth++;
+    if (goClosers.containsValue(token.text) && --depth == 0) return k;
   }
-  throw const FormatException('unclosed validator call');
+  if (unclosed != null) return unclosed;
+  throw FormatException(unclosedMessage);
 }
+
+final _goModuleDecl = RegExp(r'^module\s+(\S+)', multiLine: true);
+
+/// Module path declared by a `go.mod` file's `module <path>` directive.
+String parseGoModule(String goMod) {
+  final match = _goModuleDecl.firstMatch(goMod);
+  if (match == null) {
+    throw const FormatException('missing module directive in go.mod');
+  }
+  return match.group(1)!;
+}
+
+/// Module path from `go.mod` in [root].
+String readGoModule(Directory root) =>
+    parseGoModule(File(p.join(root.path, 'go.mod')).readAsStringSync());
 
 List<List<String>>? parseFrameworkPaths(
   List<GoToken> t,
@@ -371,7 +403,11 @@ List<List<String>>? parseFrameworkPaths(
       punct(i + 1, '.') &&
       ident(i + 2, 'Expressions') &&
       punct(i + 3, '{')) {
-    final inner = _matchingTok(t, i + 3);
+    final inner = matchGoBracket(
+      t,
+      i + 3,
+      unclosedMessage: 'unclosed validator call',
+    );
     var k = inner + 1;
     if (punct(k, '.') && punct(k + 1, '.') && punct(k + 2, '.')) k += 3;
     if (punct(k, ',')) k++;
@@ -399,7 +435,11 @@ List<List<String>>? parseFrameworkPaths(
     }
     while (punct(i, '.') && ident(i + 1) && punct(i + 2, '(')) {
       final step = t[i + 1].text;
-      final end = _matchingTok(t, i + 2);
+      final end = matchGoBracket(
+        t,
+        i + 2,
+        unclosedMessage: 'unclosed validator call',
+      );
       if (step == 'AtParent' && end == i + 3) {
         if (path.isEmpty) return null;
         path.removeLast();
@@ -784,11 +824,7 @@ AwsHintsScan scanFrameworkProvider(
       root.path,
     );
   }
-  final goMod = File(p.join(root.path, 'go.mod')).readAsStringSync();
-  final module = RegExp(
-    r'^module\s+(\S+)',
-    multiLine: true,
-  ).firstMatch(goMod)!.group(1)!;
+  final module = readGoModule(root);
   final sets = FrameworkValueSets(root, module, external: (_) => null);
   final dirs = services.listSync().whereType<Directory>().toList()
     ..sort((a, b) => a.path.compareTo(b.path));
