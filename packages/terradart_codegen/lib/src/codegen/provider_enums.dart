@@ -408,20 +408,14 @@ final class ProviderEnums {
         _tables.of(kind).enums[terraformType] ?? const <String, List<String>>{};
     final discovery = _discovery;
     return (path, description) {
-      if (typeHints[path.join('.')] case final values?) return values;
-      final described =
-          parseEnumValuesFromDescription(description) ??
-          (availableValuesDialect ? parseAvailableValues(description) : null);
+      final at = path.join('.');
+      if (typeHints[at] case final values?) return values;
       final declared = discovery == null
           ? null
-          : discoveryInputValues(
-              discovery,
-              _mm,
-              kind,
-              terraformType,
-              path.join('.'),
-            );
-      return declared ?? described;
+          : discoveryInputValues(discovery, _mm, kind, terraformType, at);
+      return declared ??
+          parseEnumValuesFromDescription(description) ??
+          (availableValuesDialect ? parseAvailableValues(description) : null);
     };
   }
 

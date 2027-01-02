@@ -298,6 +298,43 @@ void main() {
         expect(vm['nic.network']!.attribute, 'self_link');
       });
 
+      test('keeps schema order whatever order the rule lists', () {
+        final r = _resolve([
+          listed({
+            'google_x_vm.nic.network',
+            'google_x_vm.networks',
+            'google_x_vm.network',
+          }),
+        ]);
+        expect(r.byResource['google_x_vm']!.keys, [
+          'network',
+          'networks',
+          'nic.network',
+        ]);
+      });
+
+      test('a data source named directly and through its twin is one '
+          'input', () {
+        final r = resolveReferences(
+          rules: [
+            listed({'google_x_vm.network', 'data.google_x_vm.network'}),
+          ],
+          resourceSchemas: _blocks('resource_schemas'),
+          curated: const ['google_x_network', 'google_x_vm'],
+          targetDirs: const {'google_x_network': 'x', 'google_x_vm': 'x'},
+          dataSourceSchemas: {
+            'google_x_vm': {
+              'attributes': {
+                'network': {'type': 'string', 'optional': true},
+              },
+            },
+          },
+        );
+        expect(r.errors, isEmpty);
+        expect(r.stale, isEmpty);
+        expect(r.byDataSource['google_x_vm']!.keys, ['network']);
+      });
+
       test('an entry the schema dropped is stale, not an error', () {
         for (final (rule, reason) in [
           (listed({'google_x_vm.gone'}), 'no such string input'),
@@ -399,6 +436,49 @@ void main() {
           contains(contains('exclude entry "data.google_x_gone.network"')),
         );
       });
+    });
+
+    test('anchored literal patterns match what the regex matches', () {
+      List<String> hits(String slots, {String? types}) {
+        final r = _resolve([
+          ReferenceRule(
+            target: 'google_x_network',
+            attribute: 'self_link',
+            slots: RegExp(slots),
+            types: types == null ? null : RegExp(types),
+          ),
+        ], complete: false);
+        return [
+          for (final MapEntry(key: type, value: found) in r.byResource.entries)
+            for (final path in found.keys) '$type.$path',
+        ];
+      }
+
+      for (final (slots, expected) in [
+        (r'^network$', ['google_x_vm.network']),
+        (r'^nic\.network$', ['google_x_vm.nic.network']),
+        (
+          r'^(networks|network|networks)$',
+          ['google_x_vm.network', 'google_x_vm.networks'],
+        ),
+        (r'(^|\.)network$', ['google_x_vm.network', 'google_x_vm.nic.network']),
+        (
+          r'(^|\.)(network|name)$',
+          [
+            'google_x_vm.name',
+            'google_x_vm.network',
+            'google_x_vm.nic.network',
+          ],
+        ),
+        (r'(^|\.)net$', <String>[]),
+        (r'^net$', <String>[]),
+      ]) {
+        expect(hits(slots), expected, reason: slots);
+        expect(hits('(?:$slots)'), expected, reason: slots);
+        expect(hits(slots, types: 'vm'), expected, reason: slots);
+        expect(hits('(?:$slots)', types: 'vm'), expected, reason: slots);
+        expect(hits(slots, types: 'other'), isEmpty, reason: slots);
+      }
     });
 
     test('types limits a rule to the types it matches', () {

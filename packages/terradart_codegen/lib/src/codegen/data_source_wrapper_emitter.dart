@@ -32,6 +32,10 @@ class DataSourceWrapperEmitter {
   final Map<String, Set<String>> laneInputs;
   final Map<String, Map<String, ResolvedReference>> references;
   final List<String> typedReferences = [];
+
+  /// The nested helpers of the wrapper [emit] wrote last.
+  List<NestedBlockSpec> nestedSpecs = const [];
+
   final ProviderEnums providerEnums;
   final Map<String, String> resourceDirs;
   final Map<String, WrapperOverride> overrides;
@@ -82,6 +86,7 @@ class DataSourceWrapperEmitter {
             typeNames: override.typeNames,
           )
         : const <NestedBlockSpec>[];
+    nestedSpecs = nestedTypeSpecs;
     checkTypeNames(def, override, nestedTypeSpecs, laneInputs: laneInputs);
     final dartTypeOverrides =
         override.dartTypeOverrides ?? const <String, String>{};
@@ -143,9 +148,7 @@ class DataSourceWrapperEmitter {
         : '';
     final emitsRef =
         twinClass != null &&
-        !RegExp(
-          r'\bget ref\b',
-        ).hasMatch('$derivedGetters${override.extraGetters ?? ''}');
+        !_refGetter.hasMatch('$derivedGetters${override.extraGetters ?? ''}');
     final refImports = referenceImports([
       for (final ref in [
         ...typedRefs.values,
@@ -310,3 +313,5 @@ class DataSourceWrapperEmitter {
 }
 
 final RegExp _metaAnnotation = RegExp(r'@(?:immutable|internal)\b');
+
+final RegExp _refGetter = RegExp(r'\bget ref\b');

@@ -18,6 +18,15 @@ void main() {
       expect(snakeToPascal('schema_settings'), 'SchemaSettings');
     });
 
+    test('empty segments, digits and non-ASCII letters', () {
+      expect(snakeToCamel(''), '');
+      expect(snakeToCamel('__a__b_'), 'AB');
+      expect(snakeToPascal('_9_lives'), '9Lives');
+      expect(snakeToCamel('a_9b'), 'a9b');
+      expect(snakeToPascal('élan__vital'), 'ÉlanVital');
+      expect(snakeToCamel('max_élan'), 'maxÉlan');
+    });
+
     test('terraformAbstractClassName prefixes \$', () {
       expect(
         terraformAbstractClassName('google_pubsub_topic'),

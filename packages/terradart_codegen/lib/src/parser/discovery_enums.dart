@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:path/path.dart' as p;
 import 'package:yaml/yaml.dart';
@@ -112,6 +113,7 @@ final class DiscoveryEnums {
     Map<String, List<String>> paths,
     List<String> segments,
   ) {
+    if (paths.isEmpty) return null;
     for (var i = segments.length; i > 0; i--) {
       final prefix = segments.take(i).join('.');
       if (paths[prefix] case final rest?) {
@@ -168,33 +170,62 @@ final class DiscoveryEnums {
     return null;
   }
 
+  /// The key of [keys] that names [segment], preferring in this order the
+  /// same name, its `s`, `es` and `ies` plurals, and its singular.
   static String? _match(Iterable<String> keys, String segment) {
     final want = _norm(segment);
-    for (final form in [
-      want,
-      '${want}s',
-      '${want}es',
-      if (want.endsWith('y')) '${want.substring(0, want.length - 1)}ies',
-    ]) {
-      for (final k in keys) {
-        if (_norm(k) == form) return k;
+    final stem = want.isEmpty ? want : want.substring(0, want.length - 1);
+    final y = want.endsWith('y');
+    final s = want.endsWith('s');
+    String? best;
+    var rank = 5;
+    for (final k in keys) {
+      final key = _norm(k);
+      if (key == want) return k;
+      final extra = key.length - want.length;
+      final int r;
+      if (extra == 1 && key.endsWith('s') && key.startsWith(want)) {
+        r = 1;
+      } else if (extra == 2 && key.endsWith('es') && key.startsWith(want)) {
+        r = 2;
+      } else if (y &&
+          extra == 2 &&
+          key.endsWith('ies') &&
+          key.startsWith(stem)) {
+        r = 3;
+      } else if (s && key == stem) {
+        r = 4;
+      } else {
+        continue;
+      }
+      if (r < rank) {
+        rank = r;
+        best = k;
       }
     }
-    if (want.endsWith('s')) {
-      final singular = want.substring(0, want.length - 1);
-      for (final k in keys) {
-        if (_norm(k) == singular) return k;
-      }
-    }
-    return null;
+    return best;
   }
 
-  static String _norm(String s) =>
-      s.toLowerCase().replaceAll(RegExp('[^a-z0-9]'), '');
+  static String _norm(String s) {
+    final out = Uint8List(s.length);
+    var length = 0;
+    for (var i = 0; i < s.length; i++) {
+      var c = s.codeUnitAt(i);
+      if (c >= 0x80) return s.toLowerCase().replaceAll(_nonAlphanumeric, '');
+      if (c >= 0x41 && c <= 0x5a) c += 0x20;
+      if ((c >= 0x61 && c <= 0x7a) || (c >= 0x30 && c <= 0x39)) {
+        out[length++] = c;
+      }
+    }
+    return String.fromCharCodes(out, 0, length);
+  }
 }
 
-bool isDiscoverySentinel(String value) =>
-    RegExp(r'(^|_)UNSPECIFIED($|_)').hasMatch(value);
+final RegExp _nonAlphanumeric = RegExp('[^a-z0-9]');
+
+final RegExp _unspecified = RegExp(r'(^|_)UNSPECIFIED($|_)');
+
+bool isDiscoverySentinel(String value) => _unspecified.hasMatch(value);
 
 ({
   Map<String, DiscoveryRoot> resources,

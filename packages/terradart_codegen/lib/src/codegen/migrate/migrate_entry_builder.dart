@@ -28,6 +28,7 @@ final class MigrateEntryInput {
     this.references = const {},
     this.reservedTypeNames = const {},
     this.laneInputs = const {},
+    this.nestedSpecs,
   });
 
   final String tfType;
@@ -51,6 +52,10 @@ final class MigrateEntryInput {
   final Set<String> reservedTypeNames;
 
   final Map<String, Set<String>> laneInputs;
+
+  /// The nested helpers the emitter derived for [emittedSource]. Null
+  /// derives them again from [rawSchemaBlock] and the hints.
+  final List<NestedBlockSpec>? nestedSpecs;
 }
 
 /// [laneEnums] are enums the lane declares outside any wrapper (`GoogleApi`):
@@ -92,6 +97,7 @@ List<MigrateEntryBuild> buildMigrateEntries(
         references: inputs[i].references,
         reservedTypeNames: inputs[i].reservedTypeNames,
         laneInputs: inputs[i].laneInputs,
+        nestedSpecs: inputs[i].nestedSpecs,
         context: ctx,
         fileHelpers: perFileHelpers[i],
         fileEnums: perFileEnums[i],
@@ -130,6 +136,7 @@ MigrateEntryBuild buildMigrateEntry({
   List<EmittedEnum>? fileEnums,
   List<EmittedEnum> laneEnums = const [],
   String? barrelFile,
+  List<NestedBlockSpec>? nestedSpecs,
 }) {
   final isDataSource = kind == 'dataSource';
   final className = isDataSource
@@ -153,7 +160,11 @@ MigrateEntryBuild buildMigrateEntry({
   final dartTypeOverrides = override.dartTypeOverrides ?? const {};
 
   final specs = <String, NestedBlockSpec>{};
-  if (override.deriveNestedTypes) {
+  if (override.deriveNestedTypes && nestedSpecs != null) {
+    for (final s in nestedSpecs) {
+      specs[s.tfName] = s;
+    }
+  } else if (override.deriveNestedTypes) {
     final raw = rawSchemaBlock;
     if (raw == null) {
       throw StateError(

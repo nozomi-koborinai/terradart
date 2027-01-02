@@ -83,13 +83,15 @@ String joinStem(
   String stem,
   String segment,
   Map<String, Set<String>> laneInputs,
+) => _joinStem(stem, pascalWords(stem), segment, laneInputs);
+
+String _joinStem(
+  String stem,
+  List<String> stemWords,
+  String segment,
+  Map<String, Set<String>> laneInputs,
 ) {
-  final joined = joinTypeName(stem, segment);
-  final stemWords = pascalWords(stem);
-  final dropped =
-      stemWords.length +
-      pascalWords(snakeToPascal(segment)).length -
-      pascalWords(joined).length;
+  final (name: joined, :dropped) = joinTypeWords(stem, stemWords, segment);
   if (dropped == 0) return joined;
   final other = stemWords.take(stemWords.length - dropped).join();
   final inputs = laneInputs[other];
@@ -104,13 +106,14 @@ List<String> typeNameCandidates(
   bool allowStem = true,
   Map<String, Set<String>> laneInputs = const {},
 }) {
+  final stemWords = pascalWords(stem);
   final joins = <String>[];
   final wholes = <String>[];
   void add(List<String> segments) {
     var joined = stem;
     for (final (i, segment) in segments.indexed) {
       final next = i == 0
-          ? joinStem(joined, segment, laneInputs)
+          ? _joinStem(joined, stemWords, segment, laneInputs)
           : joinTypeName(joined, segment);
       joined = next == joined && (i > 0 || segments.length > 1)
           ? joined + snakeToPascal(segment)
@@ -133,10 +136,17 @@ List<String> typeNameCandidates(
     ...joins,
     ...wholes,
   }.where((n) => allowStem || n != stem).toList();
-  bool stutters(String n) => repeatsAcrossJoin(stem, n.substring(stem.length));
-  final repeating = all.where(stutters).toList()
-    ..sort((a, b) => a.length.compareTo(b.length));
-  return {...all.where((n) => !stutters(n)), ...repeating, last}.toList();
+  final clean = <String>[];
+  final repeating = <String>[];
+  final words = [...stemWords];
+  for (final n in all) {
+    words
+      ..length = stemWords.length
+      ..addAll(pascalWords(n.substring(stem.length)));
+    (repeatsAcrossWords(words, stemWords.length) ? repeating : clean).add(n);
+  }
+  repeating.sort((a, b) => a.length.compareTo(b.length));
+  return {...clean, ...repeating, last}.toList();
 }
 
 List<String> conciseTypeNames(

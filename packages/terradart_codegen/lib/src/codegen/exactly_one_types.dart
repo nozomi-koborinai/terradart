@@ -215,13 +215,39 @@ Set<String> declaredTypeNames(String source) => {
     m.group(1)!,
 };
 
-List<String> pascalWords(String name) => RegExp(
-  r'[A-Z][a-z0-9]*|[a-z0-9]+',
-).allMatches(name).map((m) => m[0]!).toList();
+/// The words of a PascalCase [name]: `[A-Z][a-z0-9]*` or `[a-z0-9]+` runs.
+/// Any other character separates words and belongs to none.
+List<String> pascalWords(String name) {
+  final words = <String>[];
+  _addPascalWords(name, words);
+  return words;
+}
 
-int repeatedWordCount(String prefix, String segment) {
-  final p = pascalWords(prefix);
-  final s = pascalWords(segment);
+void _addPascalWords(String name, List<String> words) {
+  final n = name.length;
+  var i = 0;
+  while (i < n) {
+    final c = name.codeUnitAt(i);
+    if (!_isLowerOrDigit(c) && (c < 0x41 || c > 0x5a)) {
+      i++;
+      continue;
+    }
+    var end = i + 1;
+    while (end < n && _isLowerOrDigit(name.codeUnitAt(end))) {
+      end++;
+    }
+    words.add(name.substring(i, end));
+    i = end;
+  }
+}
+
+bool _isLowerOrDigit(int c) =>
+    (c >= 0x61 && c <= 0x7a) || (c >= 0x30 && c <= 0x39);
+
+int repeatedWordCount(String prefix, String segment) =>
+    _repeatedWords(pascalWords(prefix), pascalWords(segment));
+
+int _repeatedWords(List<String> p, List<String> s) {
   for (var k = s.length < p.length ? s.length : p.length; k > 0; k--) {
     var same = true;
     for (var i = 0; i < k; i++) {
@@ -236,11 +262,17 @@ int repeatedWordCount(String prefix, String segment) {
 }
 
 bool repeatsAcrossJoin(String prefix, String rest) {
-  final w = [...pascalWords(prefix), ...pascalWords(rest)];
-  final join = pascalWords(prefix).length;
+  final w = pascalWords(prefix);
+  final join = w.length;
+  _addPascalWords(rest, w);
+  return repeatsAcrossWords(w, join);
+}
+
+/// Whether a run of [w] repeats itself right away across the join at [join].
+bool repeatsAcrossWords(List<String> w, int join) {
   for (var n = 1; 2 * n <= w.length; n++) {
-    for (var i = 0; i + 2 * n <= w.length; i++) {
-      if (i >= join || i + 2 * n <= join) continue;
+    final last = w.length - 2 * n < join - 1 ? w.length - 2 * n : join - 1;
+    for (var i = join - 2 * n + 1 < 0 ? 0 : join - 2 * n + 1; i <= last; i++) {
       var same = true;
       for (var k = 0; k < n; k++) {
         if (w[i + k] != w[i + n + k]) {
@@ -254,10 +286,44 @@ bool repeatsAcrossJoin(String prefix, String rest) {
   return false;
 }
 
-String joinTypeName(String prefix, String segment) {
+String joinTypeName(String prefix, String segment) =>
+    joinTypeWords(prefix, pascalWords(prefix), segment).name;
+
+/// [joinTypeName] for a [prefix] whose words are [prefixWords]. [dropped]
+/// is how many fewer words the result has than [prefix] and [segment]
+/// together.
+({String name, int dropped}) joinTypeWords(
+  String prefix,
+  List<String> prefixWords,
+  String segment,
+) {
   final words = pascalWords(snakeToPascal(segment));
-  final repeated = repeatedWordCount(prefix, words.join());
-  return prefix + words.skip(repeated).join();
+  final tail = words.join();
+  // A lowercase word after another one merges into it once joined.
+  var merged = false;
+  for (var i = 1; i < words.length && !merged; i++) {
+    merged = _isLowerOrDigit(words[i].codeUnitAt(0));
+  }
+  final repeated = _repeatedWords(
+    prefixWords,
+    merged ? pascalWords(tail) : words,
+  );
+  var skip = 0;
+  for (var i = 0; i < repeated; i++) {
+    skip += words[i].length;
+  }
+  final name = prefix + (skip == 0 ? tail : tail.substring(skip));
+  final apart =
+      !merged &&
+      (prefix.isEmpty ||
+          skip == tail.length ||
+          !_isLowerOrDigit(tail.codeUnitAt(skip)));
+  return (
+    name: name,
+    dropped: apart
+        ? repeated
+        : prefixWords.length + words.length - pascalWords(name).length,
+  );
 }
 
 String? sealedTypeName(String prefix, String concept) {

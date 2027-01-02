@@ -707,7 +707,6 @@ class WrapCommand extends Command<int> {
         ),
       );
       if (migrateManifest) {
-        final hints = providerEnums.nestedHints(entry.key, entry.value);
         migrateInputs.add(
           MigrateEntryInput(
             tfType: entry.key,
@@ -715,13 +714,8 @@ class WrapCommand extends Command<int> {
             def: def,
             kind: 'resource',
             emittedSource: dartSrc,
-            rawSchemaBlock: rawResourceSchemas[entry.key],
-            enumValues: hints.enumValues,
-            exactlyOneGroups: hints.exactlyOneGroups,
-            atMostOneGroups: hints.atMostOneGroups,
             references: references[entry.key] ?? const {},
-            reservedTypeNames: hints.reserved,
-            laneInputs: laneInputs,
+            nestedSpecs: resourceEmitter.nestedSpecs,
           ),
         );
       }
@@ -749,7 +743,6 @@ class WrapCommand extends Command<int> {
         ),
       );
       if (migrateManifest) {
-        final hints = providerEnums.nestedHints(entry.key, entry.value);
         migrateInputs.add(
           MigrateEntryInput(
             tfType: entry.key,
@@ -757,13 +750,8 @@ class WrapCommand extends Command<int> {
             def: def,
             kind: 'dataSource',
             emittedSource: layer2,
-            rawSchemaBlock: rawDataSourceSchemas[entry.key],
-            enumValues: hints.enumValues,
-            exactlyOneGroups: hints.exactlyOneGroups,
-            atMostOneGroups: hints.atMostOneGroups,
             references: dataReferences[entry.key] ?? const {},
-            reservedTypeNames: hints.reserved,
-            laneInputs: laneInputs,
+            nestedSpecs: dataSourceEmitter.nestedSpecs,
           ),
         );
       }
