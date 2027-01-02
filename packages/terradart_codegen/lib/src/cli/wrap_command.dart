@@ -13,11 +13,14 @@ import '../codegen/catalog_metadata_emitter.dart';
 import '../codegen/data_source_wrapper_emitter.dart';
 import '../codegen/exactly_one_derivation.dart';
 import '../codegen/exactly_one_types.dart';
+import '../codegen/format_batch.dart';
 import '../codegen/generated_file_header.dart';
 import '../codegen/google_apis.dart';
 import '../codegen/migrate/migrate_entry_builder.dart';
 import '../codegen/migrate/migrate_manifest_emitter.dart';
 import '../codegen/naming.dart' show WrapperOverrideKindNames, snakeToPascal;
+import '../codegen/nested_types/nested_type_collector.dart'
+    show NestedBlockSpec;
 import '../codegen/package_formatter.dart';
 import '../codegen/provider_enums.dart';
 import '../codegen/provider_version_emitter.dart';
@@ -28,6 +31,7 @@ import '../codegen/wrapper_emitter.dart';
 import '../codegen/wrapper_overrides/_registry.dart';
 import '../codegen/wrapper_overrides/wrapper_override.dart';
 import '../codegen/wrapper_overrides/yaml_loader.dart';
+import '../ir/resource_def.dart';
 import '../parser/discovery_enums.dart';
 import '../parser/ir_merger.dart';
 import '../parser/mm_yaml_parser.dart';
@@ -674,6 +678,17 @@ class WrapCommand extends Command<int> {
       }
     }
 
+    final emitted =
+        <
+          ({
+            String type,
+            WrapperOverride override,
+            ResourceDef def,
+            String raw,
+            bool data,
+            List<NestedBlockSpec> nestedSpecs,
+          })
+        >[];
     for (final entry in resourceOverrides.entries) {
       final def = ir.resources[entry.key];
       if (def == null) {
@@ -695,30 +710,14 @@ class WrapCommand extends Command<int> {
           '${entry.key}.$block',
         );
       }
-      final dartSrc = generatedFileHeader + formatter.format(raw);
-      buffer[p.join(entry.value.outputDir, '${entry.key}.dart')] = dartSrc;
-      catalogEntries.add(
-        buildCatalogEntry(
-          tfType: entry.key,
-          override: entry.value,
-          def: def,
-          kind: 'resource',
-          emittedSource: dartSrc,
-        ),
-      );
-      if (migrateManifest) {
-        migrateInputs.add(
-          MigrateEntryInput(
-            tfType: entry.key,
-            override: entry.value,
-            def: def,
-            kind: 'resource',
-            emittedSource: dartSrc,
-            references: references[entry.key] ?? const {},
-            nestedSpecs: resourceEmitter.nestedSpecs,
-          ),
-        );
-      }
+      emitted.add((
+        type: entry.key,
+        override: entry.value,
+        def: def,
+        raw: raw,
+        data: false,
+        nestedSpecs: resourceEmitter.nestedSpecs,
+      ));
     }
 
     for (final entry in dataSourceOverrides.entries) {
@@ -731,27 +730,43 @@ class WrapCommand extends Command<int> {
       }
       final raw = dataSourceEmitter.emit(def, providerSource: provider);
       typedReferenceKeys.addAll(dataSourceEmitter.typedReferences);
-      final layer2 = generatedFileHeader + formatter.format(raw);
-      buffer[p.join(entry.value.outputDir, '${entry.key}.dart')] = layer2;
+      emitted.add((
+        type: entry.key,
+        override: entry.value,
+        def: def,
+        raw: raw,
+        data: true,
+        nestedSpecs: dataSourceEmitter.nestedSpecs,
+      ));
+    }
+
+    final formatted = await formatAll(formatter, [
+      for (final e in emitted) e.raw,
+    ]);
+    for (final (i, e) in emitted.indexed) {
+      final source = generatedFileHeader + formatted[i];
+      final kind = e.data ? 'dataSource' : 'resource';
+      buffer[p.join(e.override.outputDir, '${e.type}.dart')] = source;
       catalogEntries.add(
         buildCatalogEntry(
-          tfType: entry.key,
-          override: entry.value,
-          def: def,
-          kind: 'dataSource',
-          emittedSource: layer2,
+          tfType: e.type,
+          override: e.override,
+          def: e.def,
+          kind: kind,
+          emittedSource: source,
         ),
       );
       if (migrateManifest) {
         migrateInputs.add(
           MigrateEntryInput(
-            tfType: entry.key,
-            override: entry.value,
-            def: def,
-            kind: 'dataSource',
-            emittedSource: layer2,
-            references: dataReferences[entry.key] ?? const {},
-            nestedSpecs: dataSourceEmitter.nestedSpecs,
+            tfType: e.type,
+            override: e.override,
+            def: e.def,
+            kind: kind,
+            emittedSource: source,
+            references:
+                (e.data ? dataReferences : references)[e.type] ?? const {},
+            nestedSpecs: e.nestedSpecs,
           ),
         );
       }
