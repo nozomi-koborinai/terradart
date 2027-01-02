@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.40.1 - 2027-01-02
+
+- With `--json`, a `synth_failed` error carries `error.issues`: one entry per `SynthIssue` with its `code`, `stack`, `address`, `message`, the facts of its kind, and `env` under `runEnvironments`. It needs `terradart_core` 0.40.1 in the project. `schemaVersion` stays 1. See [Synth issues in JSON](https://terradart.dev/docs/cli/#synth-issues-in-json).
+- `terradart help json`, `help exit-codes`, `help agents` and the bundled agent skill describe `error.issues`.
+- The command compiles faster and takes less space, because `terradart_migrate` stores its manifests as encoded text.
+
 ## 0.40.0 - 2026-12-26
 
 - First beta release. No command or flag changes. The bundled agent skill covers `terradart_supabase` and the new argument forms, and `terradart migrate` translates Supabase modules.

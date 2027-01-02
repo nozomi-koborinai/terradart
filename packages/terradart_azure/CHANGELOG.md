@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.40.1 - 2027-01-02
+
+- No API changes and no provider pin moves (`hashicorp/azurerm` 5.16.0). Requires `terradart_core` 0.40.1, whose synth issues `terradart --json` lists in `error.issues`.
+
 ## 0.40.0 - 2026-12-26
 
 - First beta release. [Upgrading](https://terradart.dev/docs/upgrading/) shows each kind of edit with an example. No provider pin moves (`hashicorp/azurerm` 5.16.0).

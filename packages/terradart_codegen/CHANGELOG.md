@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.40.1 - 2027-01-02
+
+- `wrap` is faster: reference resolution indexes the inputs of a lane, and nested types are derived once per wrapper. The generated factories are unchanged.
+- `wrap --migrate-manifest` writes the manifest as encoded text that `terradart_migrate` 0.40.1 decodes, with the sensitive fields of each entry.
+
 ## 0.40.0 - 2026-12-26
 
 - First beta release.

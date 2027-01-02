@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.40.1 - 2027-01-02
+
+- `SynthIssue` gains `code`, a stable snake_case name such as `unregistered_reference`.
+- When `Stack.writeTo`, `runStack` or `runEnvironments` runs under `terradart --json` 0.40.1, the issues of a `SynthException` reach the command, which lists them in `error.issues`. See [Synth issues in JSON](https://terradart.dev/docs/cli/#synth-issues-in-json).
+- The `SensitiveLiteral` message no longer suggests passing the literal to a write-only `_wo` argument, which takes `Sensitive<T>` since 0.40.0.
+
 ## 0.40.0 - 2026-12-26
 
 - First beta release.

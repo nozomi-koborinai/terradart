@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.40.1 - 2027-01-02
+
+- No API changes. Lockstep release with `terradart_core` and `terradart_cli` 0.40.1.
+
 ## 0.40.0 - 2026-12-26
 
 - First beta release. No API changes.

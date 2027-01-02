@@ -6,6 +6,28 @@ Per-package changelogs live alongside each package and are the system of record 
 
 ## [Unreleased]
 
+## [0.40.1] - 2027-01-02
+
+Lockstep patch release across the thirteen packages. **No breaking changes** vs `0.40.0` for `terradart_core`, the provider packages, `terradart_cli` or synth output. No provider pin moves, and no factory is added or removed.
+
+### Added
+
+- **`terradart --json` says why a Stack cannot be synthesized** (`terradart_cli`, `terradart_core`, #1169). A `synth_failed` error carries `error.issues`, one entry per `SynthIssue` with its `code`, `stack`, `address`, `message`, the facts of its kind, and `env` under `runEnvironments`. `SynthIssue` gains the `code` getter. The field needs 0.40.1 of both the command and the project's `terradart_core`. See [Synth issues in JSON](https://terradart.dev/docs/cli/#synth-issues-in-json).
+
+### Changed
+
+- **Migration manifests are smaller and load on demand** (`terradart_migrate`, `terradart_codegen`, #1166). They take 8.6 MB instead of 36.3 MB, and each is decoded the first time it is read, so `terradart_cli` compiles faster and takes less space. The generated manifests and `allMigrateManifests` are `final`, no longer `const`. Code that passes its own `MigrateManifest` to the migrator now lists the sensitive paths in `MigrateEntry.sensitiveFields`. `terradart migrate` migrates as before.
+- **`terradart wrap` is faster** (`terradart_codegen`, #1164, #1166). It indexes reference inputs and repeats less work, and the generated factories are unchanged.
+- **Tooling** (`tool/`). The example gates compile the provider libraries once (#1165), and several scripts share their helpers (#1160, #1161, #1162, #1163).
+
+### Fixed
+
+- The `SensitiveLiteral` error no longer suggests passing the literal to a write-only `_wo` argument (`terradart_core`, #1168). Those arguments take `Sensitive<T>` since 0.40.0.
+
+### Docs
+
+- The website links to the Terradart Discord (#1159).
+
 ## [0.40.0] - 2026-12-26
 
 Lockstep release across the thirteen packages, and the first beta. The API shape is settled, and CI checks the [beta criteria](https://terradart.dev/docs/status/#beta-criteria) on every pull request.
