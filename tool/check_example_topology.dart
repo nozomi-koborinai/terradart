@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:yaml/yaml.dart';
 
-import 'example_synth_gates.dart';
+import 'example_synth_gates.dart' show synthExamples;
 import 'quickstart_slugs.dart';
 
 Future<void> main(List<String> args) async {
@@ -15,10 +15,16 @@ Future<void> main(List<String> args) async {
   }
 
   final unwired = <String, Map<String, String>>{};
-  for (final slug in quickstartSlugs()) {
-    final json = reuseTfOut
-        ? _readTfOut(slug, errors)
-        : await synthExample(slug, errors);
+  final slugs = quickstartSlugs();
+  final synthed = reuseTfOut ? null : await synthExamples(slugs);
+  for (final slug in slugs) {
+    final Map<String, dynamic>? json;
+    if (synthed == null) {
+      json = _readTfOut(slug, errors);
+    } else {
+      errors.addAll(synthed[slug]!.errors);
+      json = synthed[slug]!.json;
+    }
     if (json == null) continue;
     unwired[slug] = _unwiredMustReference(json, config.mustBeReferenced);
   }

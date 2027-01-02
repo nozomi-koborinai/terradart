@@ -1,13 +1,23 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:terradart_google/project.dart'
     show GoogleApi, requiredApiForTerraformType;
 
+import 'example_synth_batch.dart';
 import 'example_synth_gates.dart';
 
-void main() {
+Future<void> main() async {
   _testRequiredApi();
   _testApiEnablementGraph();
   _testIamAdjunctDebt();
   _testAwaitingExampleDebt();
+  _testGrouping();
+  await _inTemp(_testSharedDriver);
+  await _inTemp(_testFailuresStayIsolated);
+  await _inTemp(_testUnownedCompileError);
+  await _inTemp(_testPackageGroups);
+  await _inTemp(_testCompilerFallback);
   print('example_synth_gates_test: OK');
 }
 
@@ -218,4 +228,234 @@ entries:
     errors: missing,
   );
   assert(missing.single.contains('aws_new has no tool/curation_backlog.yaml'));
+}
+
+void _testGrouping() {
+  const weights = {'core': 2, 'time': 1, 'aws': 100, 'google': 90, 'beta': 5};
+  final groups = groupByHeaviestPackage({
+    'a': {'core', 'google', 'time'},
+    'b': {'core', 'aws'},
+    'c': {'core', 'beta', 'google'},
+    'd': {'core', 'google'},
+    'e': <String>{},
+    'f': <String>{},
+  }, (package) => weights[package]!);
+  assert(
+    groups.map((g) => g.join()).join(' ') == 'acd b ef',
+    'unexpected groups $groups',
+  );
+}
+
+Future<void> _inTemp(Future<void> Function(String root) body) async {
+  final root = Directory(
+    Directory.systemTemp
+        .createTempSync('example_synth_test_')
+        .resolveSymbolicLinksSync(),
+  );
+  try {
+    await body(root.path);
+  } finally {
+    root.deleteSync(recursive: true);
+  }
+}
+
+void _write(String path, String content) {
+  File(path)
+    ..createSync(recursive: true)
+    ..writeAsStringSync(content);
+}
+
+/// A stand-in for `runStack` that records how the entry point ran.
+const _fixturePrelude = r"""
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
+Future<void> runStack([List<String> args = const []]) async {
+  await Directory('tf-out').create();
+  await File('tf-out/main.tf.json').writeAsString(jsonEncode({
+    'cwd': Directory.current.path,
+    'project': Platform.environment['GCP_PROJECT_ID'],
+    'args': args.length,
+    'pid': pid,
+    'shared': !Platform.script.path.endsWith('bin/infra.dart'),
+  }));
+}
+""";
+
+void _fixture(String root, String slug, String body, {String imports = ''}) =>
+    _write('$root/$slug/bin/infra.dart', '$imports\n$_fixturePrelude\n$body');
+
+const _ok = 'Future<void> main(List<String> args) => runStack(args);';
+
+Future<void> _testSharedDriver(String root) async {
+  _fixture(root, 'a', _ok);
+  _fixture(root, 'b', 'void main() { runStack(); }');
+  _fixture(root, 'c', 'Future<void> main() async { await runStack(); }');
+  final results = await synthExamples(['a', 'b', 'c'], examplesDir: root);
+  assert(results.keys.join() == 'abc');
+  final pids = <Object?>{};
+  for (final MapEntry(key: slug, value: r) in results.entries) {
+    assert(r.errors.isEmpty, '${r.errors}');
+    final json = r.json!;
+    assert(json['shared'] == true, '$slug ran alone');
+    assert(json['cwd'] == '$root/$slug', '$slug ran in ${json['cwd']}');
+    assert(json['project'] == 'ci-test-project-id');
+    assert(json['args'] == 0);
+    pids.add(json['pid']);
+  }
+  assert(pids.length == 1, 'expected one driver process, got $pids');
+  assert((await synthExamples([], examplesDir: root)).isEmpty);
+}
+
+Future<void> _testFailuresStayIsolated(String root) async {
+  final bodies = {
+    'a_ok': _ok,
+    'b_compile': "void main() { int x = 'nope'; runStack(); }",
+    'c_throw':
+        "Future<void> main() async { await runStack(); throw 'thrown here'; }",
+    'd_exit':
+        "void main() { stderr.writeln('set MISSING'); if (pid > 0) exit(64); runStack(); }",
+    'e_code':
+        "Future<void> main() async { await runStack(); stderr.writeln('bad code'); exitCode = 3; }",
+    'f_after_code':
+        'Future<void> main() async { if (exitCode == 0) await runStack(); }',
+    'g_silent': 'void main() { if (pid < 0) runStack(); }',
+    'h_async':
+        "void main() { runStack(); Timer(Duration.zero, () => throw 'late'); }",
+    'i_nomain': 'void other() { runStack(); }',
+    'j_ok': _ok,
+    'k_ok': _ok,
+  };
+  for (final MapEntry(key: slug, value: body) in bodies.entries) {
+    _fixture(root, slug, body);
+    _write('$root/$slug/tf-out/main.tf.json', '{"stale": true}');
+  }
+  Directory('$root/l_absent').createSync();
+
+  final results = await synthExamples([
+    ...bodies.keys,
+    'l_absent',
+  ], examplesDir: root);
+  for (final slug in ['a_ok', 'f_after_code', 'j_ok', 'k_ok']) {
+    final r = results[slug]!;
+    assert(r.errors.isEmpty, '${r.errors}');
+    assert(r.json!['shared'] == true, '$slug ran alone');
+    assert(r.json!['cwd'] == '$root/$slug');
+  }
+  const expected = {
+    'b_compile': ['synth failed (exit ', "'nope'"],
+    'c_throw': ['synth failed (exit ', 'thrown here'],
+    'd_exit': ['synth failed (exit 64)', 'set MISSING'],
+    'e_code': ['synth failed (exit 3)', 'bad code'],
+    'g_silent': ['missing tf-out/main.tf.json after synth'],
+    'h_async': ['synth failed (exit ', 'late'],
+    'i_nomain': ['synth failed (exit ', 'main'],
+    'l_absent': ['missing bin/infra.dart'],
+  };
+  for (final MapEntry(key: slug, value: parts) in expected.entries) {
+    final r = results[slug]!;
+    assert(r.json == null, '$slug succeeded');
+    assert(r.errors.length == 1, '$slug: ${r.errors}');
+    final error = r.errors.single;
+    assert(error.startsWith('$root/$slug: '), error);
+    for (final part in parts) {
+      assert(error.contains(part), 'expected "$part" in: $error');
+    }
+  }
+  assert(!File('$root/g_silent/tf-out/main.tf.json').existsSync());
+}
+
+Future<void> _testUnownedCompileError(String root) async {
+  _write('$root/outside.dart', "int broken = 'text';");
+  _fixture(
+    root,
+    'a',
+    'void main() { print(broken); runStack(); }',
+    imports: "import '../../outside.dart';",
+  );
+  for (final slug in ['b', 'c', 'd']) {
+    _fixture(root, slug, _ok);
+  }
+  final results = await synthExamples(['a', 'b', 'c', 'd'], examplesDir: root);
+  assert(results['a']!.errors.single.contains('outside.dart'));
+  for (final slug in ['b', 'c', 'd']) {
+    assert(results[slug]!.json!['shared'] == true, '$slug ran alone');
+  }
+}
+
+Future<void> _testPackageGroups(String root) async {
+  final packages = <Map<String, String>>[];
+  final graph = <Map<String, Object>>[];
+  void package(String name, String dir, List<String> deps) {
+    _write('$root/$dir/pubspec.yaml', 'name: $name\n');
+    packages.add({'name': name, 'rootUri': '../$dir', 'packageUri': 'lib/'});
+    graph.add({'name': name, 'dependencies': deps});
+  }
+
+  package('core', 'pkgs/core', []);
+  _write('$root/pkgs/core/lib/core.dart', 'const core = 1;');
+  for (final name in ['one', 'two']) {
+    package(name, 'pkgs/$name', ['core']);
+    _write(
+      '$root/pkgs/$name/lib/$name.dart',
+      "export 'package:core/core.dart';\n// ${'x' * 500}\n",
+    );
+  }
+  package('ext', 'pkgs/ext', ['one']);
+  _write('$root/pkgs/ext/lib/ext.dart', "export 'package:one/one.dart';");
+
+  const uses = {'a': 'one', 'b': 'ext', 'c': 'two', 'd': 'two'};
+  for (final MapEntry(key: slug, value: dep) in uses.entries) {
+    package('ex_$slug', 'ex/$slug', [dep]);
+    _write('$root/ex/$slug/lib/main.dart', "import 'package:$dep/$dep.dart';");
+    _fixture(
+      root,
+      'ex/$slug',
+      _ok,
+      imports: "import 'package:ex_$slug/main.dart';",
+    );
+  }
+  _write(
+    '$root/.dart_tool/package_config.json',
+    jsonEncode({'configVersion': 2, 'packages': packages}),
+  );
+  _write(
+    '$root/.dart_tool/package_graph.json',
+    jsonEncode({'configVersion': 1, 'roots': <String>[], 'packages': graph}),
+  );
+
+  final results = await synthExamples(uses.keys, examplesDir: '$root/ex');
+  Object? pidOf(String slug) {
+    final r = results[slug]!;
+    assert(r.errors.isEmpty, '${r.errors}');
+    assert(r.json!['shared'] == true, '$slug ran alone');
+    return r.json!['pid'];
+  }
+
+  assert(pidOf('a') == pidOf('b'), 'a and b share package one');
+  assert(pidOf('c') == pidOf('d'), 'c and d share package two');
+  assert(pidOf('a') != pidOf('c'), 'core alone must not join groups');
+}
+
+Future<void> _testCompilerFallback(String root) async {
+  _fixture(root, 'a', _ok);
+  _fixture(root, 'b', _ok);
+  final calls = <String>[];
+  final runs = await runExamples(
+    ['$root/a', '$root/b'],
+    runProcess: (exe, args, {workingDirectory, environment}) async {
+      calls.add(args.first);
+      if (exe != 'dart') return ProcessResult(0, 255, '', 'unknown flag');
+      return Process.run(
+        exe,
+        args,
+        workingDirectory: workingDirectory,
+        environment: environment,
+      );
+    },
+  );
+  assert(calls.contains('compile'), '$calls');
+  assert(!calls.contains('run'), '$calls');
+  assert(runs.values.every((r) => r.result.exitCode == 0));
 }

@@ -22,6 +22,11 @@ void main() {
     return root;
   }
 
+  void writeTfOut(String dir, Map<String, Object?> json) {
+    Directory('$dir/tf-out').createSync();
+    File('$dir/tf-out/main.tf.json').writeAsStringSync(jsonEncode(json));
+  }
+
   Map<String, Object?> tfJson(String source) => {
     'terraform': {
       'required_providers': {
@@ -32,10 +37,7 @@ void main() {
 
   group('runSynthPhase', () {
     test('detects tofu vs terraform engines across a mixed shard', () async {
-      final root = makeTempExamples({
-        'pubsub': tfJson('hashicorp/google'),
-        'appwrite': tfJson('appwrite/appwrite'),
-      });
+      final root = makeTempExamples({'pubsub': null, 'appwrite': null});
       addTearDown(() => root.deleteSync(recursive: true));
 
       final invocations = <String>[];
@@ -49,6 +51,14 @@ void main() {
           invocations.add('$workingDirectory: ${args.join(' ')}');
           expect(environment?['GCP_PROJECT_ID'], 'ci-test-project-id');
           expect(environment?['DB_PASSWORD'], 'ci-synth-placeholder');
+          writeTfOut(
+            workingDirectory!,
+            tfJson(
+              workingDirectory.endsWith('/appwrite_quickstart')
+                  ? 'appwrite/appwrite'
+                  : 'hashicorp/google',
+            ),
+          );
           return ProcessResult(0, 0, '', '');
         },
       );
@@ -69,7 +79,7 @@ void main() {
       () async {
         final root = makeTempExamples({
           'bad': null,
-          'good': tfJson('hashicorp/google'),
+          'good': null,
           'missing_json': null,
         });
         addTearDown(() => root.deleteSync(recursive: true));
@@ -83,6 +93,9 @@ void main() {
           runProcess: (exe, args, {workingDirectory, environment}) async {
             if (workingDirectory!.endsWith('/bad_quickstart')) {
               return ProcessResult(0, 1, '', 'boom synth error');
+            }
+            if (workingDirectory.endsWith('/good_quickstart')) {
+              writeTfOut(workingDirectory, tfJson('hashicorp/google'));
             }
             return ProcessResult(0, 0, '', '');
           },
@@ -111,6 +124,87 @@ void main() {
         );
       },
     );
+
+    test('a stale main.tf.json does not pass for fresh output', () async {
+      final root = makeTempExamples({'stale': tfJson('hashicorp/google')});
+      addTearDown(() => root.deleteSync(recursive: true));
+
+      final state = await runSynthPhase(
+        shardId: '1/1',
+        slugs: const ['stale'],
+        examplesRoot: root.path,
+        out: StringBuffer(),
+        runProcess: (exe, args, {workingDirectory, environment}) async =>
+            ProcessResult(0, 0, '', ''),
+      );
+
+      expect(state.outcomes.single.ok, isFalse);
+      expect(
+        state.outcomes.single.error,
+        'missing ${root.path}/stale_quickstart/tf-out/main.tf.json after synth',
+      );
+    });
+
+    test('synthesizes a shard in one driver through runProcess', () async {
+      final root = makeTempExamples({'one': null, 'two': null, 'bad': null});
+      addTearDown(() => root.deleteSync(recursive: true));
+      void entry(String slug, String body) {
+        Directory('${root.path}/${slug}_quickstart/bin').createSync();
+        File(
+          '${root.path}/${slug}_quickstart/bin/infra.dart',
+        ).writeAsStringSync(
+          "import 'dart:io';\nFuture<void> main(List<String> args) async {\n"
+          '$body\n}\n',
+        );
+      }
+
+      String writes(String source) =>
+          "if (Platform.environment['GCP_PROJECT_ID'] != 'ci-test-project-id') "
+          'exit(64);\n'
+          "Directory('tf-out').createSync();\n"
+          "File('tf-out/main.tf.json').writeAsStringSync("
+          "'${jsonEncode(tfJson(source))}');";
+      entry('one', writes('hashicorp/google'));
+      entry('bad', "stderr.writeln('driver boom'); exit(7);");
+      entry('two', writes('appwrite/appwrite'));
+
+      final alone = <String?>[];
+      var calls = 0;
+      final log = StringBuffer();
+      final state = await runSynthPhase(
+        shardId: '1/1',
+        slugs: const ['one', 'bad', 'two'],
+        examplesRoot: root.path,
+        out: log,
+        runProcess: (exe, args, {workingDirectory, environment}) {
+          calls++;
+          if (args.first == 'run') alone.add(workingDirectory);
+          return Process.run(
+            exe,
+            args,
+            workingDirectory: workingDirectory,
+            environment: environment,
+          );
+        },
+      );
+
+      expect(alone, ['${root.path}/bad_quickstart']);
+      expect(calls, greaterThan(alone.length));
+      expect(state.outcomes.map((o) => (o.slug, o.ok, o.engineKind)), [
+        ('one', true, 'tofu'),
+        ('bad', false, null),
+        ('two', true, 'terraform'),
+      ]);
+      expect(
+        state.outcomes[1].error,
+        'dart run bin/infra.dart exited with 7:\ndriver boom',
+      );
+      expect(log.toString(), contains('::group::synth two_quickstart'));
+      expect(
+        log.toString(),
+        contains('::error title=bad_quickstart (synth)::'),
+      );
+    });
 
     test('round-trips ShardSynthState through JSON', () {
       const original = ShardSynthState(
