@@ -18,6 +18,7 @@ Future<void> main() async {
   await _inTemp(_testUnownedCompileError);
   await _inTemp(_testPackageGroups);
   await _inTemp(_testCompilerFallback);
+  await _inTemp(_testPoolWaitsAfterError);
   print('example_synth_gates_test: OK');
 }
 
@@ -458,4 +459,36 @@ Future<void> _testCompilerFallback(String root) async {
   assert(calls.contains('compile'), '$calls');
   assert(!calls.contains('run'), '$calls');
   assert(runs.values.every((r) => r.result.exitCode == 0));
+}
+
+Future<void> _testPoolWaitsAfterError(String root) async {
+  _fixture(root, 'a', _ok);
+  Directory('$root/b').createSync();
+  Directory('$root/c').createSync();
+  String? workDir;
+  var siblingSawWorkDir = false;
+  final started = <String?>[];
+  Object? thrown;
+  try {
+    await runExamples(
+      ['$root/a', '$root/b', '$root/c'],
+      workers: 2,
+      runProcess: (exe, args, {workingDirectory, environment}) async {
+        if (args.first != 'run') {
+          workDir = workingDirectory;
+          throw StateError('cannot start');
+        }
+        started.add(workingDirectory);
+        await Future<void>.delayed(const Duration(milliseconds: 50));
+        siblingSawWorkDir = Directory(workDir!).existsSync();
+        throw StateError('second failure');
+      },
+    );
+  } on StateError catch (e) {
+    thrown = e.message;
+  }
+  assert(thrown == 'cannot start', 'expected the first error, got $thrown');
+  assert(siblingSawWorkDir, 'work directory deleted under a running task');
+  assert(started.length == 1, 'queued task started after an error: $started');
+  assert(!Directory(workDir!).existsSync());
 }

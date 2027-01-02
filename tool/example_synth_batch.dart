@@ -134,22 +134,40 @@ void _clearOutput(String dir) {
   if (out.existsSync()) out.deleteSync();
 }
 
-/// Runs queued tasks, which may queue more, [workers] at a time.
+/// Runs queued tasks, which may queue more, a few at a time.
 final class _Pool {
   final _queue = <Future<void> Function()>[];
+  (Object, StackTrace)? _failure;
 
   void add(Future<void> Function() task) => _queue.add(task);
 
+  /// After a task throws, starts no more and rethrows the first error once
+  /// the tasks still running have ended.
   Future<void> drain(int workers) async {
     final running = <Future<void>>{};
-    while (_queue.isNotEmpty || running.isNotEmpty) {
-      while (_queue.isNotEmpty &&
+    Future<void> guarded(Future<void> Function() task) async {
+      try {
+        await task();
+      } on Object catch (error, stack) {
+        _failure ??= (error, stack);
+      }
+    }
+
+    while (true) {
+      while (_failure == null &&
+          _queue.isNotEmpty &&
           running.length < (workers < 1 ? 1 : workers)) {
         late final Future<void> task;
-        task = _queue.removeAt(0)().whenComplete(() => running.remove(task));
+        task = guarded(
+          _queue.removeAt(0),
+        ).whenComplete(() => running.remove(task));
         running.add(task);
       }
+      if (running.isEmpty) break;
       await Future.any(running);
+    }
+    if (_failure case (final error, final stack)) {
+      Error.throwWithStackTrace(error, stack);
     }
   }
 }
