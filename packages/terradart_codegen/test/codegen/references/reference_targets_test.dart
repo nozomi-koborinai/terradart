@@ -438,6 +438,49 @@ void main() {
       });
     });
 
+    test('anchored literal patterns match what the regex matches', () {
+      List<String> hits(String slots, {String? types}) {
+        final r = _resolve([
+          ReferenceRule(
+            target: 'google_x_network',
+            attribute: 'self_link',
+            slots: RegExp(slots),
+            types: types == null ? null : RegExp(types),
+          ),
+        ], complete: false);
+        return [
+          for (final MapEntry(key: type, value: found) in r.byResource.entries)
+            for (final path in found.keys) '$type.$path',
+        ];
+      }
+
+      for (final (slots, expected) in [
+        (r'^network$', ['google_x_vm.network']),
+        (r'^nic\.network$', ['google_x_vm.nic.network']),
+        (
+          r'^(networks|network|networks)$',
+          ['google_x_vm.network', 'google_x_vm.networks'],
+        ),
+        (r'(^|\.)network$', ['google_x_vm.network', 'google_x_vm.nic.network']),
+        (
+          r'(^|\.)(network|name)$',
+          [
+            'google_x_vm.name',
+            'google_x_vm.network',
+            'google_x_vm.nic.network',
+          ],
+        ),
+        (r'(^|\.)net$', <String>[]),
+        (r'^net$', <String>[]),
+      ]) {
+        expect(hits(slots), expected, reason: slots);
+        expect(hits('(?:$slots)'), expected, reason: slots);
+        expect(hits(slots, types: 'vm'), expected, reason: slots);
+        expect(hits('(?:$slots)', types: 'vm'), expected, reason: slots);
+        expect(hits(slots, types: 'other'), isEmpty, reason: slots);
+      }
+    });
+
     test('types limits a rule to the types it matches', () {
       ReferenceRule scoped(String types) => ReferenceRule(
         target: 'google_x_network',
