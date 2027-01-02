@@ -31,7 +31,10 @@ implies --no-input, and goes before or after the command.
   keys           its keys; never the values
   notices        one-line warnings: skill_outdated, skill_newer
   error          on failure: code (terradart help exit-codes), message,
-                 and flag, choices, engineExitCode when they apply
+                 and flag, choices, engineExitCode, issues when they apply
+  error.issues   synth_failed: why the Stack cannot be synthesized, each
+                 with code, stack, address, message (what to fix), env
+                 under runEnvironments, and facts such as target or field
   next           commands to run next
 
 A field that does not apply is left out. terradart migrate --report --json

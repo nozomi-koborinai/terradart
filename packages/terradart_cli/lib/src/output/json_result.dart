@@ -75,6 +75,7 @@ final class JsonResult {
           'flag': ?error.flag,
           if (error.choices.isNotEmpty) 'choices': error.choices,
           'engineExitCode': ?error.engineExitCode,
+          if (error.issues.isNotEmpty) 'issues': error.issues,
         }
       else if (usage != null)
         'error': {'code': ExitCode.usage.error, 'message': usage}

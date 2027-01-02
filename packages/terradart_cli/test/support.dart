@@ -95,6 +95,7 @@ Map<String, Object?> _root(
 final class FakeRunner implements ProcessRunner {
   FakeRunner({
     this.synth,
+    this.synthIssues,
     this.outputs = const {},
     this.engineVersion = '1.13.1',
     this.failOn,
@@ -104,6 +105,9 @@ final class FakeRunner implements ProcessRunner {
   });
 
   final FakeSynth Function(List<String> entryArgs)? synth;
+
+  /// What the entry point writes where `terradart` asks for synth issues.
+  final String? synthIssues;
 
   final Map<String, Object?> outputs;
 
@@ -152,6 +156,10 @@ final class FakeRunner implements ProcessRunner {
         File(path)
           ..parent.createSync(recursive: true)
           ..writeAsStringSync(jsonEncode(manifest));
+      }
+      final issuesPath = environment?['TERRADART_SYNTH_ISSUES'];
+      if (synthIssues case final issues? when issuesPath != null) {
+        File(issuesPath).writeAsStringSync(issues);
       }
       return result.exitCode;
     }

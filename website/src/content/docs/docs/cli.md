@@ -194,7 +194,7 @@ terradart plan --env dev --json --detailed-exitcode
 | `plan` | `plan`: the resource changes of the saved plan as `show -json` lists them; a replacement counts once, as `replace` |
 | `defineFile`, `keys` | `apply`, `outputs`: the define file and its keys — never the values, which may be secrets |
 | `notices` | one-line warnings with a `code`: `skill_outdated` / `skill_newer` when the project's agent skill is older or newer than this CLI |
-| `error` | on failure: `code` from the table, `message`, and when they apply `flag`, `choices`, `engineExitCode` |
+| `error` | on failure: `code` from the table, `message`, and when they apply `flag`, `choices`, `engineExitCode`, `issues` |
 | `dryRun` | `true` when `--dry-run` stopped the command before it changed anything |
 | `next` | the commands to run next: the failed one with the flag it lacks, `terradart apply` after a plan with changes, or the command without `--dry-run` |
 
@@ -206,12 +206,48 @@ terradart plan --env dev --json --detailed-exitcode
 | 3 | `input_required` | an answer nobody can give: `--auto-approve`, or `--engine` on a state the other engine wrote |
 | 4 | `skill_drift` | `skill status --check`: the agent skill is missing, older, newer or edited |
 | 5 | `local_edits` | `skill update` kept a skill with local edits (`--force` overwrites it) |
-| 10 | `synth_failed` | the entry point exited non-zero |
+| 10 | `synth_failed` | the entry point exited non-zero; `error.issues` lists what synth found wrong with the Stack |
 | 11 | `engine_unavailable` | no engine: not on `PATH`, a missing `engine_path`, or the OpenTofu download or its SHA-256 check failed |
 | 12 | `engine_failed` | `init`, `plan`, `apply`, `validate`, `output` ... failed; `error.engineExitCode` is the engine's own code |
 | 64 | `usage` / `missing_flag` | a wrong flag or argument, or a required one is missing (`--env`, `--force`) |
 | 65 | `project_config` | the `terradart:` section of `pubspec.yaml` is wrong, an `--env` the entry point does not declare, a Terraform directory or dart-define output that is not there |
 | 66 | `no_project` | no `pubspec.yaml` in the directory or above it |
+
+### Synth issues in JSON
+
+When synth rejects the Stack, `error.issues` holds one entry per [synth issue](/docs/how-it-works/#synth-issues), so a script or an agent reads the reason from stdout. Shortened:
+
+```json
+{
+  "ok": false,
+  "exitCode": 10,
+  "error": {
+    "code": "synth_failed",
+    "message": "synth failed: bin/infra.dart exited 255.",
+    "issues": [
+      {
+        "stack": "AppStack",
+        "env": "prd",
+        "code": "unregistered_reference",
+        "address": "output.service_url",
+        "message": "references google_cloud_run_v2_service.api, which is not registered on this Stack. Pass it to add(...), or declare it with `addExternalBlock('google_cloud_run_v2_service.api')` when a hand-written file beside main.tf.json holds it.",
+        "target": "google_cloud_run_v2_service.api"
+      }
+    ]
+  }
+}
+```
+
+| Field | Holds |
+|---|---|
+| `code` | the kind of issue: its `SynthIssue` class in snake_case, such as `undeclared_variable` |
+| `stack` | the class name of the Stack |
+| `env` | the environment, when `runEnvironments` built the Stack |
+| `address` | the Terraform address of the block that holds the problem |
+| `message` | what is wrong and how to fix it |
+| others | the facts of that kind, named as on its `SynthIssue` class: `target`, `field`, `name`, `provider` and so on |
+
+`runEnvironments` stops at the first environment that fails. `error.issues` is absent when the entry point fails another way, such as a compile error or an exception of its own, when it calls `synth()` itself and never `writeTo`, or when the project's `terradart_core` predates this field. The reason is then on stderr.
 
 ## Moving the state
 

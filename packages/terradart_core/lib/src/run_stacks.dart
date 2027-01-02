@@ -209,7 +209,7 @@ Future<void> runEnvironments<E extends Enum>(
   for (final env in selected) {
     final stack = build(env);
     final out = dirOf(env);
-    await stack.writeTo(out);
+    await writeStack(stack, out, environment: env.name);
     stdout.writeln('synthesized $out/main.tf.json (${env.name})');
     roots.add(
       _root(

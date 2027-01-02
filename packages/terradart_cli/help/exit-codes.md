@@ -8,7 +8,8 @@ Each exit code means one thing, whichever step failed.
   4   skill_drift: skill status --check found the agent skill missing,
       older, newer or edited
   5   local_edits: skill update kept a skill with local edits
-  10  synth_failed: the entry point exited non-zero
+  10  synth_failed: the entry point exited non-zero; with --json,
+      error.issues lists what synth found wrong with the Stack
   11  engine_unavailable: no engine on PATH, a missing engine_path, or the
       OpenTofu download or its checksum failed
   12  engine_failed: init, plan, apply, validate, output ... failed; with

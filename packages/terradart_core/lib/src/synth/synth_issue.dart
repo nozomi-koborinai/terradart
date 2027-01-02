@@ -28,6 +28,11 @@ import '../lifecycle.dart';
 abstract final class SynthIssue {
   const SynthIssue();
 
+  /// The kind of issue, as a stable snake_case name: `unregistered_reference`
+  /// for [UnregisteredReference]. `terradart synth --json` reports it as the
+  /// `code` of each entry in `error.issues`.
+  String get code;
+
   /// Where the problem is: the Terraform address of the block that holds
   /// it (`google_pubsub_subscription.push`, `module.sa`, `output.topic_id`,
   /// `provider.google`, `moved`, `constant.ordersTopic`).
@@ -36,6 +41,9 @@ abstract final class SynthIssue {
   /// What is wrong and how to fix it, in one paragraph.
   String get message;
 
+  /// The facts of this kind of issue that name what is wrong.
+  Map<String, Object> get _facts => const {};
+
   @override
   String toString() => '$address: $message';
 }
@@ -43,6 +51,9 @@ abstract final class SynthIssue {
 /// The Stack registers no provider, but declares resources or data sources.
 final class NoProviders extends SynthIssue {
   const NoProviders();
+
+  @override
+  String get code => 'no_providers';
 
   @override
   String get address => 'terraform';
@@ -62,6 +73,15 @@ final class MissingProvider extends SynthIssue {
     required this.provider,
     this.unregisteredInstance = false,
   });
+
+  @override
+  String get code => 'missing_provider';
+
+  @override
+  Map<String, Object> get _facts => {
+    'provider': provider,
+    'unregisteredInstance': unregisteredInstance,
+  };
 
   @override
   final String address;
@@ -104,6 +124,12 @@ final class ProviderConflict extends SynthIssue {
   final String reason;
 
   @override
+  String get code => 'provider_conflict';
+
+  @override
+  Map<String, Object> get _facts => {'provider': provider};
+
+  @override
   String get address => 'provider.${provider.split('.').first}';
 
   @override
@@ -114,6 +140,12 @@ final class ProviderConflict extends SynthIssue {
 /// Stack does not declare.
 final class UndeclaredVariable extends SynthIssue {
   const UndeclaredVariable({required this.address, required this.name});
+
+  @override
+  String get code => 'undeclared_variable';
+
+  @override
+  Map<String, Object> get _facts => {'name': name};
 
   @override
   final String address;
@@ -133,6 +165,12 @@ final class UndeclaredVariable extends SynthIssue {
 /// Stack: built, but not passed to `add(...)` / `addModule(...)`.
 final class UnregisteredReference extends SynthIssue {
   const UnregisteredReference({required this.address, required this.target});
+
+  @override
+  String get code => 'unregistered_reference';
+
+  @override
+  Map<String, Object> get _facts => {'target': target};
 
   @override
   final String address;
@@ -155,6 +193,12 @@ final class UnregisteredReference extends SynthIssue {
 /// plain text into `main.tf.json`.
 final class SensitiveLiteral extends SynthIssue {
   const SensitiveLiteral({required this.address, required this.field});
+
+  @override
+  String get code => 'sensitive_literal';
+
+  @override
+  Map<String, Object> get _facts => {'field': field};
 
   @override
   final String address;
@@ -199,6 +243,12 @@ final class SensitiveOutput extends SynthIssue {
   final String reads;
 
   @override
+  String get code => 'sensitive_output';
+
+  @override
+  Map<String, Object> get _facts => {'name': name, 'reads': reads};
+
+  @override
   String get address => 'output.$name';
 
   @override
@@ -215,6 +265,12 @@ final class InvalidTimeout extends SynthIssue {
     required this.operation,
     required this.value,
   });
+
+  @override
+  String get code => 'invalid_timeout';
+
+  @override
+  Map<String, Object> get _facts => {'operation': operation, 'value': value};
 
   @override
   final String address;
@@ -237,6 +293,9 @@ final class InvalidLifecycle extends SynthIssue {
   const InvalidLifecycle({required this.address, required this.reason});
 
   @override
+  String get code => 'invalid_lifecycle';
+
+  @override
   final String address;
 
   /// What is wrong.
@@ -255,6 +314,12 @@ final class InvalidMoveTarget extends SynthIssue {
 
   /// The address it should move to.
   final String to;
+
+  @override
+  String get code => 'invalid_move_target';
+
+  @override
+  Map<String, Object> get _facts => {'from': from, 'to': to};
 
   @override
   String get address => 'moved';
@@ -280,6 +345,12 @@ final class UnresolvableConstant extends SynthIssue {
   final String reason;
 
   @override
+  String get code => 'unresolvable_constant';
+
+  @override
+  Map<String, Object> get _facts => {'name': name};
+
+  @override
   String get address => 'constant.$name';
 
   @override
@@ -298,6 +369,12 @@ final class InvalidDartDefineOutput extends SynthIssue {
 
   /// What is wrong, and how to fix it.
   final String reason;
+
+  @override
+  String get code => 'invalid_dart_define_output';
+
+  @override
+  Map<String, Object> get _facts => {'name': name};
 
   @override
   String get address => 'output.$name';
@@ -330,3 +407,11 @@ final class SynthException implements Exception {
     return b.toString();
   }
 }
+
+/// [issue] as `terradart --json` reports it.
+Map<String, Object> encodeSynthIssue(SynthIssue issue) => {
+  'code': issue.code,
+  'address': issue.address,
+  'message': issue.message,
+  ...issue._facts,
+};

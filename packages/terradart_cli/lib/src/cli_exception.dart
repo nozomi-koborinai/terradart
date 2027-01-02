@@ -7,6 +7,7 @@ final class CliException implements Exception {
     this.engineExitCode,
     this.flag,
     this.choices = const [],
+    this.issues = const [],
     this.next = const [],
   });
 
@@ -21,6 +22,9 @@ final class CliException implements Exception {
   final String? flag;
 
   final List<String> choices;
+
+  /// Why the Stack cannot be synthesized, one entry per `SynthIssue`.
+  final List<Map<String, Object?>> issues;
 
   final List<List<String>> next;
 

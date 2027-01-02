@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
 
+import 'package:terradart_core/src/synth/synth_issue_report.dart';
 import 'package:terradart_core/terradart_core.dart';
 import 'package:test/test.dart';
 
@@ -47,6 +48,7 @@ $body
     workingDirectory: dir.path,
     environment: {
       terradartManifestVariable: manifest ? '${dir.path}/manifest.json' : '',
+      synthIssuesVariable: manifest ? '${dir.path}/issues.json' : '',
     },
   );
   return (
@@ -320,6 +322,76 @@ Future<void> main(List<String> args) => runEnvironments(
           'dart_defines': ['dart_defines'],
         },
       ],
+    });
+  });
+
+  group('a Stack that cannot be synthesized', () {
+    const broken = r'''
+Stack broken(Env env) => AppStack(env)
+  ..addOutput('missing', .variable('nope'))
+  ..addOutput('lost', .expression(r'${time_sleep.gone.id}'));
+''';
+    List<Map<String, Object?>> expected({String? env}) => [
+      for (final SynthIssue issue in const <SynthIssue>[
+        UndeclaredVariable(address: 'output.missing', name: 'nope'),
+        UnregisteredReference(
+          address: 'output.lost',
+          target: 'time_sleep.gone',
+        ),
+      ])
+        {
+          'stack': 'AppStack',
+          'env': ?env,
+          'code': issue.code,
+          'address': issue.address,
+          'message': issue.message,
+          if (issue case UndeclaredVariable(:final name)) 'name': name,
+          if (issue case UnregisteredReference(:final target)) 'target': target,
+        },
+    ];
+
+    test('runStack reports its issues and still throws', () async {
+      final r = await _run(
+        '$broken\nFuture<void> main(List<String> args) => '
+        'runStack(args, () => broken(Env.qa));',
+        [],
+      );
+      expect(r.code, isNot(0));
+      expect(r.err, contains('SynthException: AppStack cannot be synthesized'));
+      expect(_json(r.dir, 'issues.json'), {'version': 1, 'issues': expected()});
+      expect(File('${r.dir.path}/manifest.json').existsSync(), isFalse);
+    });
+
+    test('runEnvironments names the environment that failed', () async {
+      final r = await _run(
+        '$broken\nFuture<void> main(List<String> args) => runEnvironments('
+        'args, Env.values, '
+        '(env) => env == Env.sandbox ? broken(env) : AppStack(env));',
+        [],
+      );
+      expect(r.code, isNot(0));
+      expect(_json(r.dir, 'issues.json')['issues'], expected(env: 'sandbox'));
+    });
+
+    test('writeTo called directly reports them too', () async {
+      final r = await _run(
+        "$broken\nFuture<void> main() => broken(Env.qa).writeTo('tf-out/a');",
+        [],
+      );
+      expect(r.code, isNot(0));
+      expect(_json(r.dir, 'issues.json')['issues'], expected());
+    });
+
+    test('reports nothing outside terradart', () async {
+      final r = await _run(
+        '$broken\nFuture<void> main(List<String> args) => '
+        'runStack(args, () => broken(Env.qa));',
+        [],
+        manifest: false,
+      );
+      expect(r.code, isNot(0));
+      expect(r.err, contains('SynthException'));
+      expect(File('${r.dir.path}/issues.json').existsSync(), isFalse);
     });
   });
 }

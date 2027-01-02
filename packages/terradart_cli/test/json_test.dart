@@ -232,7 +232,92 @@ void main() {
       FakeRunner(synth: (_) => (files: const {}, manifest: null, exitCode: 1)),
     );
     expect(r.code, 10);
-    expect((result(r)['error'] as Map)['code'], 'synth_failed');
+    expect(result(r)['error'], {
+      'code': 'synth_failed',
+      'message': 'synth failed: bin/infra.dart exited 1.',
+    });
+  });
+
+  group('error.issues', () {
+    const issue = {
+      'stack': 'AppStack',
+      'env': 'dev',
+      'code': 'unregistered_reference',
+      'address': 'output.url',
+      'message': 'references time_sleep.gone',
+      'target': 'time_sleep.gone',
+    };
+    final report = jsonEncode({
+      'version': 1,
+      'issues': [issue],
+    });
+    FakeRunner failing(String? issues, {int exitCode = 255}) => FakeRunner(
+      synth: (_) => (files: const {}, manifest: null, exitCode: exitCode),
+      synthIssues: issues,
+    );
+    File reportFile(TestProject project) =>
+        File(project.path('.terradart/synth-issues.json'));
+
+    for (final command in ['synth', 'validate', 'plan']) {
+      test('$command lists why the Stack cannot be synthesized', () async {
+        final project = TestProject.create();
+        final r = await project.run([command, '--json'], failing(report));
+        expect(r.code, 10);
+        expect(result(r)['error'], {
+          'code': 'synth_failed',
+          'message': 'synth failed: bin/infra.dart exited 255.',
+          'issues': [issue],
+        });
+        expect(reportFile(project).existsSync(), isFalse);
+      });
+    }
+
+    test('a report this CLI cannot read leaves the plain error', () async {
+      for (final unreadable in [
+        'not json',
+        '{"version": 2, "issues": []}',
+        '{"version": 1, "issues": [{"code": "x"}]}',
+      ]) {
+        final project = TestProject.create();
+        final r = await project.run(['synth', '--json'], failing(unreadable));
+        expect(r.code, 10);
+        expect(result(r)['error'], {
+          'code': 'synth_failed',
+          'message': 'synth failed: bin/infra.dart exited 255.',
+        });
+      }
+    });
+
+    test('a report left by an earlier run is not reused', () async {
+      final project = TestProject.create();
+      reportFile(project)
+        ..createSync(recursive: true)
+        ..writeAsStringSync(report);
+      final r = await project.run(['synth', '--json'], failing(null));
+      expect(result(r)['error'], isNot(contains('issues')));
+    });
+
+    test('a run that succeeds removes a caught failure', () async {
+      final project = TestProject.create();
+      final r = await project.run([
+        'synth',
+        '--json',
+      ], failing(report, exitCode: 0));
+      expect(r.code, 0, reason: r.err);
+      expect(result(r), isNot(contains('error')));
+      expect(reportFile(project).existsSync(), isFalse);
+    });
+
+    test('without --json the entry point is not asked for them', () async {
+      final project = TestProject.create();
+      final runner = failing(report);
+      final r = await project.run(['synth'], runner);
+      expect(r.code, 10);
+      expect(
+        runner.calls.single.environment,
+        isNot(contains('TERRADART_SYNTH_ISSUES')),
+      );
+    });
   });
 
   test('outside a project is no_project', () async {
