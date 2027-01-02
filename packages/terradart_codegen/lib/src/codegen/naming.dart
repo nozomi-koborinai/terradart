@@ -16,7 +16,20 @@ String _fromSnake(String s, {required bool upperFirst}) {
   var upper = upperFirst;
   for (var i = 0; i < n; i++) {
     var c = s.codeUnitAt(i);
-    if (c >= 0x80) return _fromSnakeUnicode(s, upperFirst: upperFirst);
+    if (c >= 0x80) {
+      final parts = s.split('_');
+      final buf = StringBuffer(parts.first);
+      for (final p in parts.skip(1)) {
+        if (p.isEmpty) continue;
+        buf
+          ..write(p[0].toUpperCase())
+          ..write(p.substring(1));
+      }
+      final camel = buf.toString();
+      return !upperFirst || camel.isEmpty
+          ? camel
+          : '${camel[0].toUpperCase()}${camel.substring(1)}';
+    }
     if (c == 0x5f) {
       upper = true;
       continue;
@@ -28,27 +41,6 @@ String _fromSnake(String s, {required bool upperFirst}) {
     out[length++] = c;
   }
   return String.fromCharCodes(out, 0, length);
-}
-
-String _fromSnakeUnicode(String s, {required bool upperFirst}) {
-  final c = _snakeToCamel(s);
-  return !upperFirst || c.isEmpty
-      ? c
-      : '${c[0].toUpperCase()}${c.substring(1)}';
-}
-
-String _snakeToCamel(String s) {
-  final parts = s.split('_');
-  if (parts.isEmpty) return s;
-  final buf = StringBuffer(parts.first);
-  for (var i = 1; i < parts.length; i++) {
-    final p = parts[i];
-    if (p.isEmpty) continue;
-    buf
-      ..write(p[0].toUpperCase())
-      ..write(p.substring(1));
-  }
-  return buf.toString();
 }
 
 String dataSourceClassName(String terraformType) =>
