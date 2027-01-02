@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.40.1 - 2027-01-02
+
+- No API changes and no provider pin moves (`supabase/supabase` 1.13.0). Requires `terradart_core` 0.40.1, whose synth issues `terradart --json` lists in `error.issues`.
+
 ## 0.40.0 - 2026-12-26
 
 - First beta release. No API changes and no provider pin moves (`supabase/supabase` 1.13.0).

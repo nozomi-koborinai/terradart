@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.40.1 - 2027-01-02
+
+- The generated manifests hold encoded text and decode it the first time their content is read. They take 8.6 MB instead of 36.3 MB, and `MigrateManifest.entryFor` answers from an index.
+- The generated manifests, such as `googleMigrateManifest`, and `allMigrateManifests` are `final`, no longer `const`.
+- `MigrateEntry` gains `sensitiveFields`. The migrator reads the sensitive paths there and no longer imports the provider catalogs, so a hand-written manifest passed to `migrateModule` has to list them itself.
+
 ## 0.40.0 - 2026-12-26
 
 - First beta release.
