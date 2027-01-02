@@ -10,7 +10,7 @@ import 'lane_surface.dart';
 import 'quickstart_slugs.dart';
 import 'readme_excerpts.dart';
 import 'validate_engine.dart';
-import 'wrap_lanes.dart';
+import 'wrap_lane.dart';
 
 Future<void> main(List<String> args) async {
   final errors = <String>[];
