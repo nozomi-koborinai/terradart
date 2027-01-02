@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:path/path.dart' as p;
+import 'package:terradart_migrate/src/migrate_manifest_decoder.dart';
 
 import 'code_spans.dart' show markdownTableCellSlices;
 import 'migrating_cells.dart';
@@ -60,7 +61,64 @@ final class MigratingVerifyOutcome {
   final String? reason;
 }
 
+final _constructorManifest = RegExp(
+  r'^const\s+MigrateManifest\s+\w+\s*=\s*(?:const\s+)?MigrateManifest\(',
+  multiLine: true,
+);
+
+/// The types and typed slots of the manifest in [source], the text of a
+/// generated `*.g.dart` manifest file.
+///
+/// A manifest written as `const` constructor calls, the form `wrap` emitted
+/// before it encoded them, is still read: `--before=` may name one taken
+/// from an older commit, and `wrap_lanes.dart --gate regen` reads the file
+/// on disk before it regenerates. Throws a [FormatException] on any other
+/// text and on a malformed payload.
 ManifestTypeSnapshot parseManifestSourceSnapshot(String source) {
+  if (isEncodedManifestSource(source)) {
+    return _snapshotOf(decodeMigrateManifestSource(source));
+  }
+  if (_constructorManifest.hasMatch(source)) {
+    return _parseConstructorManifest(source);
+  }
+  // Neither form: let the decoder say what is wrong.
+  return _snapshotOf(decodeMigrateManifestSource(source));
+}
+
+ManifestTypeSnapshot _snapshotOf(MigrateManifest manifest) {
+  final declaredTypes = <String>{for (final e in manifest.enums.values) e.name};
+  final slots = <({String owner, String slot}), SlotTypeSig>{};
+  void add(String owner, List<MigrateSlot> owned) {
+    declaredTypes.add(owner);
+    for (final s in owned) {
+      final typeName = switch (s.kind) {
+        MigrateSlotKind.helper => s.helper,
+        MigrateSlotKind.enumValue => s.dartType,
+        _ => null,
+      };
+      if (typeName == null || typeName.isEmpty) continue;
+      slots[(owner: owner, slot: s.dartName)] = (
+        kind: s.kind.name,
+        typeName: typeName,
+        flags: [
+          if (s.repeated) 'repeated',
+          if (!s.wrapped) 'bare',
+          if (s.positional) 'positional',
+        ].join('|'),
+      );
+    }
+  }
+
+  for (final e in manifest.entries) {
+    add(e.className, e.slots);
+  }
+  for (final h in manifest.helpers.values) {
+    add(h.className, h.slots);
+  }
+  return ManifestTypeSnapshot(declaredTypes: declaredTypes, slots: slots);
+}
+
+ManifestTypeSnapshot _parseConstructorManifest(String source) {
   final declaredTypes = <String>{};
   final slots = <({String owner, String slot}), SlotTypeSig>{};
 
@@ -615,7 +673,12 @@ Future<void> main(List<String> args) async {
           e.key: Map<String, Object?>.from(e.value as Map),
       });
     }
-    return parseManifestSourceSnapshot(text);
+    try {
+      return parseManifestSourceSnapshot(text);
+    } on FormatException catch (e) {
+      stderr.writeln('refresh_migrating_cells: $path: ${e.message}');
+      exit(65);
+    }
   }
 
   final renames = deriveGeneratedTypeRenames(

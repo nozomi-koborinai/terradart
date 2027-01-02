@@ -19,8 +19,9 @@ export 'manifest/time.dart';
 
 /// Every manifest, in lookup precedence: a `google_*` type is looked up in
 /// `terradart_google` before `terradart_google_beta`; the hand-written
-/// `terradart_time` manifest comes last.
-const List<MigrateManifest> allMigrateManifests = [
+/// `terradart_time` manifest comes last. Each generated manifest decodes
+/// its content on first use.
+final List<MigrateManifest> allMigrateManifests = List.unmodifiable([
   googleMigrateManifest,
   googleBetaMigrateManifest,
   appwriteMigrateManifest,
@@ -29,7 +30,7 @@ const List<MigrateManifest> allMigrateManifests = [
   azureMigrateManifest,
   supabaseMigrateManifest,
   timeMigrateManifest,
-];
+]);
 
 /// The generated manifest of [package] (`terradart_cloudflare`), or `null`.
 MigrateManifest? manifestForPackage(String package) {

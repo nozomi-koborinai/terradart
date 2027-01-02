@@ -21,6 +21,111 @@ void main() {
     expect(parsed.slots, fromSurface.slots);
   });
 
+  group('parseManifestSourceSnapshot', () {
+    const legacy = '''
+// GENERATED FILE - DO NOT EDIT
+import '../migrate_manifest.dart';
+
+const MigrateManifest xMigrateManifest = MigrateManifest(
+  package: 'terradart_x',
+  entries: <MigrateEntry>[
+    MigrateEntry(
+      tfType: 'x_thing',
+      className: 'XThing',
+      barrel: 'x',
+      kind: CatalogKind.resource,
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'name',
+          dartName: 'name',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'rules',
+          dartName: 'rules',
+          kind: MigrateSlotKind.helper,
+          required: false,
+          repeated: true,
+          wrapped: false,
+          helper: 'OldRule',
+        ),
+      ],
+      getters: <MigrateGetter>[],
+    ),
+  ],
+  helpers: <String, MigrateHelper>{
+    'OldRule': MigrateHelper(
+      className: 'OldRule',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'tier',
+          dartName: 'tier',
+          kind: MigrateSlotKind.enumValue,
+          required: true,
+          positional: true,
+          dartType: 'Tier',
+        ),
+      ],
+    ),
+  },
+  enums: <String, MigrateEnum>{
+    'Tier': MigrateEnum(name: 'Tier', members: <String, String>{'A': 'a'}),
+  },
+);
+''';
+    String encoded(String rule) =>
+        "// GENERATED FILE - DO NOT EDIT\n"
+        "final MigrateManifest xMigrateManifest = lazyMigrateManifest(r'''\n"
+        'migrate-manifest 1 terradart_x\n'
+        'resource x_thing XThing x\n'
+        '  scalar name String required\n'
+        '  helper rules $rule repeated\n'
+        'helper $rule\n'
+        '  enumValue tier Tier required positional\n'
+        'enum Tier\n'
+        '  A a\n'
+        'end\n'
+        "''');\n";
+
+    test('reads a manifest in the older constructor form', () {
+      final before = parseManifestSourceSnapshot(legacy);
+      final same = parseManifestSourceSnapshot(encoded('OldRule'));
+      expect(before.declaredTypes, {'XThing', 'OldRule', 'Tier'});
+      expect(before.slots, hasLength(2));
+      expect(same.declaredTypes, before.declaredTypes);
+      expect(same.slots, before.slots);
+      expect(
+        deriveGeneratedTypeRenames(
+          before,
+          parseManifestSourceSnapshot(encoded('NewRule')),
+        ).globalRenames,
+        {'OldRule': 'NewRule'},
+      );
+    });
+
+    test('rejects text that is no manifest and a malformed payload', () {
+      expect(
+        () => parseManifestSourceSnapshot('void main() {}\n'),
+        throwsFormatException,
+      );
+      expect(() => parseManifestSourceSnapshot(''), throwsFormatException);
+      expect(
+        () => parseManifestSourceSnapshot(
+          encoded('OldRule').replaceFirst('end\n', ''),
+        ),
+        throwsFormatException,
+      );
+      expect(
+        () => parseManifestSourceSnapshot(
+          encoded('OldRule').replaceFirst('manifest 1', 'manifest 99'),
+        ),
+        throwsFormatException,
+      );
+    });
+  });
+
   group('deriveGeneratedTypeRenames', () {
     test(
       'detects unambiguous global and scoped slot renames, ignores structural breaks',

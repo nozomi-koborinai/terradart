@@ -23,7 +23,7 @@ export 'src/emit/env_plan.dart'
 export 'src/manifests.dart';
 export 'src/merge_envs.dart';
 export 'src/migrate.dart';
-export 'src/migrate_manifest.dart';
+export 'src/migrate_manifest.dart' hide deferredMigrateManifest;
 export 'src/project.dart';
 export 'src/provider_secrets.dart'
     show droppedProviderArguments, secretArgumentNames;

@@ -7,6 +7,7 @@ import '../naming.dart';
 import '../nested_types/nested_type_collector.dart';
 import '../provider_enums.dart';
 import '../references/reference_targets.dart';
+import '../sensitive_set_emitter.dart' show sensitiveFieldPaths;
 import '../universal_invariants/enum_extractor.dart';
 import '../wrapper_overrides/wrapper_override.dart';
 import 'helper_class_extractor.dart';
@@ -306,6 +307,10 @@ MigrateEntryBuild buildMigrateEntry({
       slots: slots,
       getters: getters,
       principal: emittedSource.contains('IamPrincipal get principal =>'),
+      sensitiveFields: sensitiveFieldPaths(
+        def,
+        extraSensitiveFields: override.extraSensitiveFields,
+      ),
     ),
     helpers: helpers,
     enums: enumData,

@@ -131,10 +131,7 @@ MergedEnvironment mergeEnvironments({
 
   EmittedStack emitOne(EnvBinding env, Set<String> forceLocals) => StackEmitter(
     env.module,
-    ctx: EmitContext(
-      manifests: manifests ?? allMigrateManifests,
-      sensitive: SensitiveIndex.fromCatalogs(),
-    ),
+    ctx: EmitContext(manifests: manifests ?? allMigrateManifests),
     moduleName: env.path,
     stackClass: stackClass,
     stackFile: stackFile,

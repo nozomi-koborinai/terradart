@@ -1,830 +1,212 @@
 // GENERATED FILE - DO NOT EDIT
 // Regenerate with `terradart wrap --migrate-manifest <this file>` (lanes: tool/providers.yaml).
-import '../migrate_manifest.dart';
+// The imported decoder library describes the payload format.
+import '../migrate_manifest_decoder.dart';
 
 /// The migration manifest of `terradart_supabase`: one [MigrateEntry] per curated factory.
-const MigrateManifest supabaseMigrateManifest = MigrateManifest(
-  package: 'terradart_supabase',
-  entries: <MigrateEntry>[
-    MigrateEntry(
-      tfType: 'supabase_apikey',
-      className: 'SupabaseApikey',
-      barrel: 'project',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'description',
-          dartName: 'description',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_ref',
-          dartName: 'projectRef',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'SupabaseProject',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'type',
-          dartName: 'type',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'ApikeyType',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'api_key',
-          dartName: 'apiKey',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'description',
-          dartName: 'description',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project_ref',
-          dartName: 'projectRef',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'type', dartName: 'type', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'supabase_apikeys',
-      className: 'DataSupabaseApikeys',
-      barrel: 'data',
-      kind: CatalogKind.dataSource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'project_ref',
-          dartName: 'projectRef',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'SupabaseProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(
-          tfName: 'anon_key',
-          dartName: 'anonKey',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'publishable_key',
-          dartName: 'publishableKey',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'service_role_key',
-          dartName: 'serviceRoleKey',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project_ref',
-          dartName: 'projectRef',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'supabase_branch',
-      className: 'SupabaseBranch',
-      barrel: 'branch',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'git_branch',
-          dartName: 'gitBranch',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'parent_project_ref',
-          dartName: 'parentProjectRef',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'SupabaseProject',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'persistent',
-          dartName: 'persistent',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'region',
-          dartName: 'region',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'BranchRegion',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'git_branch',
-          dartName: 'gitBranch',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'parent_project_ref',
-          dartName: 'parentProjectRef',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'persistent',
-          dartName: 'persistent',
-          dartType: 'bool',
-        ),
-        MigrateGetter(tfName: 'region', dartName: 'region', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'supabase_branch',
-      className: 'DataSupabaseBranch',
-      barrel: 'branch',
-      kind: CatalogKind.dataSource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'parent_project_ref',
-          dartName: 'parentProjectRef',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'SupabaseProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(
-          tfName: 'parent_project_ref',
-          dartName: 'parentProjectRef',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'supabase_edge_function',
-      className: 'SupabaseEdgeFunction',
-      barrel: 'functions',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'entrypoint',
-          dartName: 'entrypoint',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'import_map',
-          dartName: 'importMap',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_ref',
-          dartName: 'projectRef',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'SupabaseProject',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'slug',
-          dartName: 'slug',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'static_files',
-          dartName: 'staticFiles',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'verify_jwt',
-          dartName: 'verifyJwt',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'checksum',
-          dartName: 'checksum',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'local_checksum',
-          dartName: 'localChecksum',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'status', dartName: 'status', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'num',
-        ),
-        MigrateGetter(tfName: 'version', dartName: 'version', dartType: 'num'),
-        MigrateGetter(
-          tfName: 'entrypoint',
-          dartName: 'entrypoint',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'import_map',
-          dartName: 'importMap',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project_ref',
-          dartName: 'projectRef',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'slug', dartName: 'slug', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'static_files',
-          dartName: 'staticFiles',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'verify_jwt',
-          dartName: 'verifyJwt',
-          dartType: 'bool',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'supabase_edge_function_secrets',
-      className: 'SupabaseEdgeFunctionSecrets',
-      barrel: 'functions',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'project_ref',
-          dartName: 'projectRef',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'SupabaseProject',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'secrets',
-          dartName: 'secrets',
-          kind: MigrateSlotKind.helper,
-          required: true,
-          repeated: true,
-          wrapped: false,
-          helper: 'EdgeFunctionSecrets',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'secret_digests',
-          dartName: 'secretDigests',
-          dartType: 'Map<String, String>',
-        ),
-        MigrateGetter(
-          tfName: 'project_ref',
-          dartName: 'projectRef',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'supabase_network_bans',
-      className: 'DataSupabaseNetworkBans',
-      barrel: 'data',
-      kind: CatalogKind.dataSource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'project_ref',
-          dartName: 'projectRef',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'SupabaseProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(
-          tfName: 'banned_ipv4_addresses',
-          dartName: 'bannedIpv4Addresses',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'project_ref',
-          dartName: 'projectRef',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'supabase_pooler',
-      className: 'DataSupabasePooler',
-      barrel: 'data',
-      kind: CatalogKind.dataSource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'project_ref',
-          dartName: 'projectRef',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'SupabaseProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(
-          tfName: 'url',
-          dartName: 'url',
-          dartType: 'Map<String, String>',
-        ),
-        MigrateGetter(
-          tfName: 'project_ref',
-          dartName: 'projectRef',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'supabase_project',
-      className: 'SupabaseProject',
-      barrel: 'project',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: '',
-          dartName: 'databasePassword',
-          kind: MigrateSlotKind.sealed,
-          required: true,
-          wrapped: false,
-          merged: true,
-          variants: <String, String>{
-            'database_password': 'ProjectDatabasePasswordChoice',
-            'database_password_wo': 'ProjectDatabasePasswordWo',
-          },
-        ),
-        MigrateSlot(
-          tfName: 'database_password_wo_version',
-          dartName: 'databasePasswordWoVersion',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'force_destroy',
-          dartName: 'forceDestroy',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'instance_size',
-          dartName: 'instanceSize',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'ProjectInstanceSize',
-        ),
-        MigrateSlot(
-          tfName: 'legacy_api_keys_enabled',
-          dartName: 'legacyApiKeysEnabled',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'organization_id',
-          dartName: 'organizationId',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'region',
-          dartName: 'region',
-          kind: MigrateSlotKind.enumValue,
-          required: true,
-          dartType: 'ProjectRegion',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'database_password',
-          dartName: 'databasePassword',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'database_password_wo_version',
-          dartName: 'databasePasswordWoVersion',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'force_destroy',
-          dartName: 'forceDestroy',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'instance_size',
-          dartName: 'instanceSize',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'legacy_api_keys_enabled',
-          dartName: 'legacyApiKeysEnabled',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'organization_id',
-          dartName: 'organizationId',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'region', dartName: 'region', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'supabase_settings',
-      className: 'SupabaseSettings',
-      barrel: 'project',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'api',
-          dartName: 'api',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'auth',
-          dartName: 'auth',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'database',
-          dartName: 'database',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'network',
-          dartName: 'network',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'pooler',
-          dartName: 'pooler',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_ref',
-          dartName: 'projectRef',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'SupabaseProject',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'ssl_enforcement',
-          dartName: 'sslEnforcement',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'storage',
-          dartName: 'storage',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'api', dartName: 'api', dartType: 'String'),
-        MigrateGetter(tfName: 'auth', dartName: 'auth', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'database',
-          dartName: 'database',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'network',
-          dartName: 'network',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'pooler', dartName: 'pooler', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'project_ref',
-          dartName: 'projectRef',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'ssl_enforcement',
-          dartName: 'sslEnforcement',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'storage',
-          dartName: 'storage',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'supabase_third_party_auth',
-      className: 'SupabaseThirdPartyAuth',
-      barrel: 'auth',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: '',
-          dartName: 'jwks',
-          kind: MigrateSlotKind.sealed,
-          required: true,
-          wrapped: false,
-          merged: true,
-          variants: <String, String>{
-            'oidc_issuer_url': 'ThirdPartyAuthJwksOidcIssuerUrl',
-            'jwks_url': 'ThirdPartyAuthJwksUrl',
-            'custom_jwks': 'ThirdPartyAuthCustomJwks',
-          },
-        ),
-        MigrateSlot(
-          tfName: 'project_ref',
-          dartName: 'projectRef',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'SupabaseProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'inserted_at',
-          dartName: 'insertedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'resolved_at',
-          dartName: 'resolvedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'resolved_jwks',
-          dartName: 'resolvedJwks',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'type', dartName: 'type', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'custom_jwks',
-          dartName: 'customJwks',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'jwks_url',
-          dartName: 'jwksUrl',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'oidc_issuer_url',
-          dartName: 'oidcIssuerUrl',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project_ref',
-          dartName: 'projectRef',
-          dartType: 'String',
-        ),
-      ],
-    ),
-  ],
-  helpers: <String, MigrateHelper>{
-    'EdgeFunctionSecrets': MigrateHelper(
-      className: 'EdgeFunctionSecrets',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'value',
-          dartName: 'value',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'ProjectDatabasePasswordChoice': MigrateHelper(
-      className: 'ProjectDatabasePasswordChoice',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'database_password',
-          dartName: 'databasePassword',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          positional: true,
-          dartType: 'String',
-        ),
-      ],
-      shorthand: 'databasePassword',
-    ),
-    'ProjectDatabasePasswordWo': MigrateHelper(
-      className: 'ProjectDatabasePasswordWo',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'database_password_wo',
-          dartName: 'databasePasswordWo',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          positional: true,
-          dartType: 'String',
-        ),
-      ],
-      shorthand: 'databasePasswordWo',
-    ),
-    'ThirdPartyAuthCustomJwks': MigrateHelper(
-      className: 'ThirdPartyAuthCustomJwks',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'custom_jwks',
-          dartName: 'customJwks',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          positional: true,
-          dartType: 'String',
-        ),
-      ],
-      shorthand: 'customJwks',
-    ),
-    'ThirdPartyAuthJwksOidcIssuerUrl': MigrateHelper(
-      className: 'ThirdPartyAuthJwksOidcIssuerUrl',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'oidc_issuer_url',
-          dartName: 'oidcIssuerUrl',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          positional: true,
-          dartType: 'String',
-        ),
-      ],
-      shorthand: 'oidcIssuerUrl',
-    ),
-    'ThirdPartyAuthJwksUrl': MigrateHelper(
-      className: 'ThirdPartyAuthJwksUrl',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'jwks_url',
-          dartName: 'jwksUrl',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          positional: true,
-          dartType: 'String',
-        ),
-      ],
-      shorthand: 'jwksUrl',
-    ),
-  },
-  enums: <String, MigrateEnum>{
-    'ApikeyType': MigrateEnum(
-      name: 'ApikeyType',
-      members: <String, String>{
-        'secret': 'secret',
-        'publishable': 'publishable',
-      },
-    ),
-    'BranchRegion': MigrateEnum(
-      name: 'BranchRegion',
-      members: <String, String>{
-        'ap-northeast-1': 'apNortheast1',
-        'ap-northeast-2': 'apNortheast2',
-        'ap-south-1': 'apSouth1',
-        'ap-southeast-1': 'apSoutheast1',
-        'ap-southeast-2': 'apSoutheast2',
-        'ca-central-1': 'caCentral1',
-        'eu-central-1': 'euCentral1',
-        'eu-central-2': 'euCentral2',
-        'eu-north-1': 'euNorth1',
-        'eu-west-1': 'euWest1',
-        'eu-west-2': 'euWest2',
-        'eu-west-3': 'euWest3',
-        'sa-east-1': 'saEast1',
-        'us-east-1': 'usEast1',
-        'us-east-2': 'usEast2',
-        'us-west-1': 'usWest1',
-        'us-west-2': 'usWest2',
-      },
-    ),
-    'ProjectInstanceSize': MigrateEnum(
-      name: 'ProjectInstanceSize',
-      members: <String, String>{
-        'large': 'large',
-        'medium': 'medium',
-        'micro': 'micro',
-        '12xlarge': 'v12xlarge',
-        '16xlarge': 'v16xlarge',
-        '24xlarge': 'v24xlarge',
-        '24xlarge_high_memory': 'v24xlargeHighMemory',
-        '24xlarge_optimized_cpu': 'v24xlargeOptimizedCpu',
-        '24xlarge_optimized_memory': 'v24xlargeOptimizedMemory',
-        '2xlarge': 'v2xlarge',
-        '48xlarge': 'v48xlarge',
-        '48xlarge_high_memory': 'v48xlargeHighMemory',
-        '48xlarge_optimized_cpu': 'v48xlargeOptimizedCpu',
-        '48xlarge_optimized_memory': 'v48xlargeOptimizedMemory',
-        '4xlarge': 'v4xlarge',
-        '8xlarge': 'v8xlarge',
-        'nano': 'nano',
-        'small': 'small',
-        'xlarge': 'xlarge',
-      },
-    ),
-    'ProjectRegion': MigrateEnum(
-      name: 'ProjectRegion',
-      members: <String, String>{
-        'ap-northeast-1': 'apNortheast1',
-        'ap-northeast-2': 'apNortheast2',
-        'ap-south-1': 'apSouth1',
-        'ap-southeast-1': 'apSoutheast1',
-        'ap-southeast-2': 'apSoutheast2',
-        'ca-central-1': 'caCentral1',
-        'eu-central-1': 'euCentral1',
-        'eu-central-2': 'euCentral2',
-        'eu-north-1': 'euNorth1',
-        'eu-west-1': 'euWest1',
-        'eu-west-2': 'euWest2',
-        'eu-west-3': 'euWest3',
-        'sa-east-1': 'saEast1',
-        'us-east-1': 'usEast1',
-        'us-east-2': 'usEast2',
-        'us-west-1': 'usWest1',
-        'us-west-2': 'usWest2',
-      },
-    ),
-  },
-  caseInsensitiveEnums: true,
-);
+final MigrateManifest supabaseMigrateManifest = lazyMigrateManifest(r'''
+migrate-manifest 1 terradart_supabase caseInsensitiveEnums
+resource supabase_apikey SupabaseApikey project
+  scalar description String
+  scalar name String required
+  reference project_ref SupabaseProject id required
+  enumValue type ApikeyType
+  get name
+  get id
+  get api_key
+  get description
+  get project_ref
+  get type
+  sensitive api_key
+dataSource supabase_apikeys DataSupabaseApikeys data
+  reference project_ref SupabaseProject id required
+  get anon_key
+  get publishable_key
+  get service_role_key
+  get project_ref
+  sensitive anon_key
+  sensitive publishable_key
+  sensitive secret_keys.api_key
+  sensitive service_role_key
+resource supabase_branch SupabaseBranch branch
+  scalar git_branch String required
+  reference parent_project_ref SupabaseProject id required
+  scalar persistent bool
+  enumValue region BranchRegion
+  get id
+  get git_branch
+  get parent_project_ref
+  get persistent bool
+  get region
+  sensitive database.jwt_secret
+  sensitive database.password
+dataSource supabase_branch DataSupabaseBranch branch
+  reference parent_project_ref SupabaseProject id required
+  get parent_project_ref
+resource supabase_edge_function SupabaseEdgeFunction functions
+  scalar entrypoint String required
+  scalar import_map String
+  scalar name String
+  reference project_ref SupabaseProject id required
+  scalar slug String required
+  scalar static_files List<String>
+  scalar verify_jwt bool
+  get name
+  get id
+  get checksum
+  get created_at num
+  get local_checksum
+  get status
+  get updated_at num
+  get version num
+  get entrypoint
+  get import_map
+  get project_ref
+  get slug
+  get static_files List<String>
+  get verify_jwt bool
+resource supabase_edge_function_secrets SupabaseEdgeFunctionSecrets functions
+  reference project_ref SupabaseProject id required
+  helper secrets EdgeFunctionSecrets required repeated
+  get id
+  get secret_digests Map<String, String>
+  get project_ref
+  sensitive secrets.value
+dataSource supabase_network_bans DataSupabaseNetworkBans data
+  reference project_ref SupabaseProject id required
+  get banned_ipv4_addresses List<String>
+  get project_ref
+dataSource supabase_pooler DataSupabasePooler data
+  reference project_ref SupabaseProject id required
+  get url Map<String, String>
+  get project_ref
+resource supabase_project SupabaseProject project
+  sealed =databasePassword required merged
+    database_password ProjectDatabasePasswordChoice
+    database_password_wo ProjectDatabasePasswordWo
+  scalar database_password_wo_version num
+  scalar force_destroy bool
+  enumValue instance_size ProjectInstanceSize
+  scalar legacy_api_keys_enabled bool
+  scalar name String required
+  scalar organization_id String required
+  enumValue region ProjectRegion required
+  get name
+  get id
+  get database_password
+  get database_password_wo_version num
+  get force_destroy bool
+  get instance_size
+  get legacy_api_keys_enabled bool
+  get organization_id
+  get region
+  sensitive database_password
+  sensitive database_password_wo
+resource supabase_settings SupabaseSettings project
+  scalar api String
+  scalar auth String
+  scalar database String
+  scalar network String
+  scalar pooler String
+  reference project_ref SupabaseProject id required
+  scalar ssl_enforcement bool
+  scalar storage String
+  get id
+  get api
+  get auth
+  get database
+  get network
+  get pooler
+  get project_ref
+  get ssl_enforcement bool
+  get storage
+resource supabase_third_party_auth SupabaseThirdPartyAuth auth
+  sealed =jwks required merged
+    oidc_issuer_url ThirdPartyAuthJwksOidcIssuerUrl
+    jwks_url ThirdPartyAuthJwksUrl
+    custom_jwks ThirdPartyAuthCustomJwks
+  reference project_ref SupabaseProject id required
+  get id
+  get inserted_at
+  get resolved_at
+  get resolved_jwks
+  get type
+  get updated_at
+  get custom_jwks
+  get jwks_url
+  get oidc_issuer_url
+  get project_ref
+helper EdgeFunctionSecrets
+  scalar name String required
+  scalar value String required
+helper ProjectDatabasePasswordChoice .databasePassword
+  scalar database_password String required positional
+helper ProjectDatabasePasswordWo .databasePasswordWo
+  scalar database_password_wo String required positional
+helper ThirdPartyAuthCustomJwks .customJwks
+  scalar custom_jwks String required positional
+helper ThirdPartyAuthJwksOidcIssuerUrl .oidcIssuerUrl
+  scalar oidc_issuer_url String required positional
+helper ThirdPartyAuthJwksUrl .jwksUrl
+  scalar jwks_url String required positional
+enum ApikeyType
+  secret secret
+  publishable publishable
+enum BranchRegion
+  ap-northeast-1 apNortheast1
+  ap-northeast-2 apNortheast2
+  ap-south-1 apSouth1
+  ap-southeast-1 apSoutheast1
+  ap-southeast-2 apSoutheast2
+  ca-central-1 caCentral1
+  eu-central-1 euCentral1
+  eu-central-2 euCentral2
+  eu-north-1 euNorth1
+  eu-west-1 euWest1
+  eu-west-2 euWest2
+  eu-west-3 euWest3
+  sa-east-1 saEast1
+  us-east-1 usEast1
+  us-east-2 usEast2
+  us-west-1 usWest1
+  us-west-2 usWest2
+enum ProjectInstanceSize
+  large large
+  medium medium
+  micro micro
+  12xlarge v12xlarge
+  16xlarge v16xlarge
+  24xlarge v24xlarge
+  24xlarge_high_memory v24xlargeHighMemory
+  24xlarge_optimized_cpu v24xlargeOptimizedCpu
+  24xlarge_optimized_memory v24xlargeOptimizedMemory
+  2xlarge v2xlarge
+  48xlarge v48xlarge
+  48xlarge_high_memory v48xlargeHighMemory
+  48xlarge_optimized_cpu v48xlargeOptimizedCpu
+  48xlarge_optimized_memory v48xlargeOptimizedMemory
+  4xlarge v4xlarge
+  8xlarge v8xlarge
+  nano nano
+  small small
+  xlarge xlarge
+enum ProjectRegion
+  ap-northeast-1 apNortheast1
+  ap-northeast-2 apNortheast2
+  ap-south-1 apSouth1
+  ap-southeast-1 apSoutheast1
+  ap-southeast-2 apSoutheast2
+  ca-central-1 caCentral1
+  eu-central-1 euCentral1
+  eu-central-2 euCentral2
+  eu-north-1 euNorth1
+  eu-west-1 euWest1
+  eu-west-2 euWest2
+  eu-west-3 euWest3
+  sa-east-1 saEast1
+  us-east-1 usEast1
+  us-east-2 usEast2
+  us-west-1 usWest1
+  us-west-2 usWest2
+end
+''');

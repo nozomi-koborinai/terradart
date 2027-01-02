@@ -1441,9 +1441,9 @@ final class StackEmitter {
     final emitter = ValueEmitter(
       ctx,
       manifest,
-      sensitivePaths: b.isData
+      sensitivePaths: b.isData || entry.sensitiveFields.isEmpty
           ? const {}
-          : ctx.sensitive.of(manifest.package, b.type, b.kind),
+          : entry.sensitiveFields.toSet(),
       envValues: envValues[b.address] ?? const {},
       liftWorkspace: liftWorkspace,
     );

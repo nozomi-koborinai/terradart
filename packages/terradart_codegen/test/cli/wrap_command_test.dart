@@ -1183,14 +1183,14 @@ barrels:
           expect(manifest.existsSync(), isTrue);
           final src = manifest.readAsStringSync();
           expect(src, startsWith('// GENERATED FILE - DO NOT EDIT\n'));
-          expect(src, contains("import '../migrate_manifest.dart';"));
-          expect(src, contains('const MigrateManifest googleMigrateManifest'));
-          expect(src, contains("package: 'terradart_google',"));
-          expect(src, contains("tfType: 'google_pubsub_topic'"));
+          expect(src, contains("import '../migrate_manifest_decoder.dart';"));
+          expect(src, contains('final MigrateManifest googleMigrateManifest'));
+          expect(src, contains('\nmigrate-manifest 1 terradart_google\n'));
           expect(
             src,
-            contains("'CloudSchedulerJobPubsubTarget': MigrateHelper("),
+            contains('\nresource google_pubsub_topic GooglePubsubTopic '),
           );
+          expect(src, contains('\nhelper CloudSchedulerJobPubsubTarget'));
           expect(
             File(
               p.join(_libSrcOut(tmpOut), '_migrate_manifest.g.dart'),
@@ -1260,9 +1260,9 @@ barrels:
           final src = File(manifestPath).readAsStringSync();
           expect(
             src,
-            contains('const MigrateManifest fakeBetaMigrateManifest'),
+            contains('final MigrateManifest fakeBetaMigrateManifest'),
           );
-          expect(src, contains("package: 'terradart_fake_beta',"));
+          expect(src, contains('\nmigrate-manifest 1 terradart_fake_beta\n'));
         } finally {
           await tmpOut.delete(recursive: true);
         }
@@ -1395,26 +1395,14 @@ paramOrder:
       expect(src, contains('static const pubsub = GoogleApi._('));
       expect(src, contains("'google_pubsub_': GoogleApi.pubsub,"));
 
-      final manifest = File(manifestPath)
-          .readAsStringSync()
-          .replaceAllMapped(RegExp(r',?\s*([)}\]])'), (m) => m[1]!)
-          .replaceAllMapped(RegExp(r'([({\[])\s+'), (m) => m[1]!)
-          .replaceAll(RegExp(r'\s+'), ' ');
+      final manifest = File(manifestPath).readAsStringSync();
       expect(
         manifest,
-        contains(
-          "'GoogleApi': MigrateEnum(name: 'GoogleApi', members: "
-          "<String, String>{'pubsub.googleapis.com': 'pubsub'})",
+        matches(
+          RegExp(r'\nenum GoogleApi\n  pubsub\.googleapis\.com pubsub\n(?! )'),
         ),
       );
-      expect(
-        manifest,
-        contains(
-          "MigrateSlot(tfName: 'service', dartName: 'service', "
-          "kind: MigrateSlotKind.enumValue, required: true, "
-          "dartType: 'GoogleApi')",
-        ),
-      );
+      expect(manifest, contains('\n  enumValue service GoogleApi required\n'));
 
       expect((await run(const ['--check'])).$1, CliExitCodes.success);
       ledger.writeAsStringSync(
@@ -2026,35 +2014,17 @@ add(DataXThing('d', tier: .literal('premium'), lookupId: .literal('i')));
       () async {
         expect(await wrap(), CliExitCodes.success);
         final manifest = File(manifestPath).readAsStringSync();
+        expect(manifest, contains('\n  enumValue tier DataXThingTier\n'));
         expect(
           manifest,
           matches(
             RegExp(
-              r"tfName: 'tier',\s+dartName: 'tier',\s+"
-              r'kind: MigrateSlotKind\.enumValue,\s+required: false,\s+'
-              r"dartType: 'DataXThingTier',",
+              r'\nenum DataXThingTier\n  premium premium\n'
+              r'  standard standard\n(?! )',
             ),
           ),
         );
-        expect(
-          manifest,
-          matches(
-            RegExp(
-              r"'DataXThingTier': MigrateEnum\(\s+name: 'DataXThingTier',\s+"
-              r"members: <String, String>\{\s*'premium': 'premium',\s*"
-              r"'standard': 'standard',?\s*\}",
-            ),
-          ),
-        );
-        expect(
-          manifest,
-          matches(
-            RegExp(
-              r"dartName: 'lookup',\s+kind: MigrateSlotKind\.sealed,\s+"
-              r'required: true,',
-            ),
-          ),
-        );
+        expect(manifest, contains('\n  sealed =lookup required merged\n'));
       },
     );
   });
@@ -2165,24 +2135,10 @@ barrels:
       expect(src, contains('/// At most one of `content`, `data`'));
 
       final manifest = File(manifestPath).readAsStringSync();
+      expect(manifest, contains('\n  sealed =content merged\n'));
       expect(
         manifest,
-        matches(
-          RegExp(
-            r"dartName: 'content',\s+kind: MigrateSlotKind\.sealed,\s+"
-            r'required: false,\s+wrapped: false,\s+merged: true,',
-          ),
-        ),
-      );
-      expect(
-        manifest,
-        matches(
-          RegExp(
-            r"dartName: 'settings',\s+kind: MigrateSlotKind\.sealed,\s+"
-            r"required: false,\s+wrapped: false,\s+variants: <String, String>\{\s+"
-            r"'a': 'XThingSettingsA',",
-          ),
-        ),
+        contains('\n  sealed settings\n    a XThingSettingsA\n'),
       );
     });
 
