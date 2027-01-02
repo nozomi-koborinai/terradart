@@ -6,10 +6,6 @@ Per-package changelogs live alongside each package and are the system of record 
 
 ## [Unreleased]
 
-### Fixed
-
-- The `SensitiveLiteral` error no longer suggests passing the literal to a write-only `_wo` argument (`terradart_core`). Those arguments take `Sensitive<T>` since 0.40.0, so the advice did not compile.
-
 ## [0.40.0] - 2026-12-26
 
 Lockstep release across the thirteen packages, and the first beta. The API shape is settled, and CI checks the [beta criteria](https://terradart.dev/docs/status/#beta-criteria) on every pull request.
