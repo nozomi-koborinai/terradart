@@ -390,7 +390,8 @@ void main() {
             startsWith('google_secret_manager_secret_version.v1: '),
             contains('"secret_data"'),
             contains("final secretData = variable<String>('secret_data'"),
-            contains('secret_data_wo'),
+            // A write-only input takes no literal either.
+            isNot(contains('secret_data_wo')),
           ),
         ),
       );

@@ -173,9 +173,7 @@ final class SensitiveLiteral extends SynthIssue {
         'sensitive: true)`, '
         'supplied at apply time (`terradart apply -- -var` or '
         '`TF_VAR_${field.split('.').last}`) — or a '
-        'reference or expression Terraform computes. A write-only '
-        '`${field.split('.').last}_wo` argument, where the resource has '
-        'one, takes the literal instead.';
+        'reference or expression Terraform computes.';
   }
 
   static String _camel(String snake) {
