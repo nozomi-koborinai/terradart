@@ -58,23 +58,24 @@ List<String> catalogConstructorParams(
   return params;
 }
 
+final _identifier = RegExp(r'[A-Za-z_$][A-Za-z0-9_$]*');
+
 String paramIdentifier(String paramDeclaration) {
-  final matches = RegExp(
-    r'[A-Za-z_$][A-Za-z0-9_$]*',
-  ).allMatches(paramDeclaration).toList();
+  final matches = _identifier.allMatches(paramDeclaration).toList();
   return matches.isEmpty ? paramDeclaration.trim() : matches.last.group(0)!;
 }
 
+final _declaration = RegExp(
+  r'^(?:final\s+|sealed\s+|abstract\s+|base\s+|interface\s+|mixin\s+)*'
+  r'(?:(?:class|enum|mixin)\s+|extension\s+type\s+(?:const\s+)?)'
+  r'([A-Za-z_$][A-Za-z0-9_$]*)',
+  multiLine: true,
+);
+
 @visibleForTesting
 List<String> scanNestedTypes(String source, {required String mainClass}) {
-  final re = RegExp(
-    r'^(?:final\s+|sealed\s+|abstract\s+|base\s+|interface\s+|mixin\s+)*'
-    r'(?:(?:class|enum|mixin)\s+|extension\s+type\s+(?:const\s+)?)'
-    r'([A-Za-z_$][A-Za-z0-9_$]*)',
-    multiLine: true,
-  );
   final out = <String>[];
-  for (final m in re.allMatches(source)) {
+  for (final m in _declaration.allMatches(source)) {
     final name = m.group(1)!;
     if (name == mainClass) continue;
     out.add(name);
@@ -82,9 +83,13 @@ List<String> scanNestedTypes(String source, {required String mainClass}) {
   return out;
 }
 
+final _docMarker = RegExp(r'^\s*///\s?');
+final _space = RegExp(r'\s');
+final _spaces = RegExp(r'\s+');
+
 String _stripDocMarkers(String doc) {
   final lines = doc.split('\n').map((line) {
-    final m = RegExp(r'^\s*///\s?').firstMatch(line);
+    final m = _docMarker.firstMatch(line);
     return m == null ? line : line.substring(m.end);
   });
   return lines.join('\n').trimRight();
@@ -102,8 +107,7 @@ String firstSentence(String doc) {
     final dot = trimmed.indexOf('.', searchFrom);
     if (dot < 0) break;
     final atEnd = dot == trimmed.length - 1;
-    final followedByWhitespace =
-        !atEnd && RegExp(r'\s').hasMatch(trimmed[dot + 1]);
+    final followedByWhitespace = !atEnd && _space.hasMatch(trimmed[dot + 1]);
     if (atEnd || followedByWhitespace) {
       if (!_endsWithAbbreviation(trimmed, dot)) {
         return _collapse(trimmed.substring(0, dot + 1));
@@ -116,11 +120,11 @@ String firstSentence(String doc) {
 
 bool _endsWithAbbreviation(String text, int dotIndex) {
   var start = dotIndex;
-  while (start > 0 && !RegExp(r'\s').hasMatch(text[start - 1])) {
+  while (start > 0 && !_space.hasMatch(text[start - 1])) {
     start--;
   }
   final token = text.substring(start, dotIndex).toLowerCase();
   return _sentenceAbbreviations.contains(token);
 }
 
-String _collapse(String s) => s.replaceAll(RegExp(r'\s+'), ' ').trim();
+String _collapse(String s) => s.replaceAll(_spaces, ' ').trim();

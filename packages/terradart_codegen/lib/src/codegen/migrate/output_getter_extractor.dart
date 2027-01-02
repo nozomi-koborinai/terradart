@@ -15,13 +15,15 @@ final RegExp _getter = RegExp(
   "'([^']+)'",
 );
 
+final RegExp _whitespace = RegExp(r'\s+');
+
 List<ExtractedGetter> extractOutputGetters(String source) {
   return [
     for (final m in _getter.allMatches(source))
       ExtractedGetter(
         tfName: m.group(3)!,
         dartName: m.group(2)!,
-        dartType: m.group(1)!.replaceAll(RegExp(r'\s+'), ' ').trim(),
+        dartType: m.group(1)!.replaceAll(_whitespace, ' ').trim(),
       ),
   ];
 }

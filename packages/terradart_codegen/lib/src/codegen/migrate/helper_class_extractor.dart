@@ -432,7 +432,7 @@ class HelperClassExtractor {
     while (i < text.length) {
       if (text[i] == '@') {
         var j = i + 1;
-        while (j < text.length && RegExp(r'\w').hasMatch(text[j])) {
+        while (j < text.length && _isWordChar(text.codeUnitAt(j))) {
           j++;
         }
         if (j < text.length && text[j] == '(') {
@@ -713,7 +713,15 @@ class HelperClassExtractor {
     return j;
   }
 
-  static String _collapse(String s) => s.replaceAll(RegExp(r'\s+'), ' ').trim();
+  static final RegExp _whitespace = RegExp(r'\s+');
+
+  static String _collapse(String s) => s.replaceAll(_whitespace, ' ').trim();
+
+  static bool _isWordChar(int c) =>
+      (c >= 0x61 && c <= 0x7a) ||
+      (c >= 0x41 && c <= 0x5a) ||
+      (c >= 0x30 && c <= 0x39) ||
+      c == 0x5f;
 }
 
 final class _ClassDecl {

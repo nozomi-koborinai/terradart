@@ -32,6 +32,10 @@ class WrapperEmitter {
   final Map<String, Map<String, ResolvedReference>> references;
   final Map<String, Set<String>> laneInputs;
   final List<String> typedReferences = [];
+
+  /// The nested helpers of the wrapper [emit] wrote last.
+  List<NestedBlockSpec> nestedSpecs = const [];
+
   final List<String> unreachableHelpers = [];
   final List<String> unreachableReferences = [];
   final Map<String, WrapperOverride> overrides;
@@ -76,6 +80,7 @@ class WrapperEmitter {
         typeNames: override.typeNames,
       );
     }
+    nestedSpecs = nestedTypeSpecs;
     if (override != null) {
       checkTypeNames(def, override, nestedTypeSpecs, laneInputs: laneInputs);
     }
@@ -282,8 +287,7 @@ class WrapperEmitter {
             principal: principals.contains(def.terraformType),
           )
         : '';
-    if (!handGetters.contains('ref') &&
-        !RegExp(r'\bget ref\b').hasMatch(derived)) {
+    if (!handGetters.contains('ref') && !_refGetter.hasMatch(derived)) {
       buf
         ..writeln()
         ..write(emitResourceRefGetter(pascal));
@@ -327,3 +331,5 @@ class WrapperEmitter {
 }
 
 final RegExp _metaAnnotation = RegExp(r'@(?:immutable|internal)\b');
+
+final RegExp _refGetter = RegExp(r'\bget ref\b');

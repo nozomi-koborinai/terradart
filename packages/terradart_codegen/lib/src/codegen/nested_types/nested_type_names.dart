@@ -84,12 +84,24 @@ String joinStem(
   String segment,
   Map<String, Set<String>> laneInputs,
 ) {
-  final joined = joinTypeName(stem, segment);
   final stemWords = pascalWords(stem);
-  final dropped =
-      stemWords.length +
-      pascalWords(snakeToPascal(segment)).length -
-      pascalWords(joined).length;
+  return _joinStem(stem, stemWords, segment, laneInputs);
+}
+
+String _joinStem(
+  String stem,
+  List<String> stemWords,
+  String segment,
+  Map<String, Set<String>> laneInputs,
+) {
+  final (:name, :words, dropped: repeated) = joinTypeWords(
+    stem,
+    stemWords,
+    segment,
+  );
+  final joined = name;
+  if (repeated == 0 && _splitsAtJoin(stem, joined)) return joined;
+  final dropped = stemWords.length + words - pascalWords(joined).length;
   if (dropped == 0) return joined;
   final other = stemWords.take(stemWords.length - dropped).join();
   final inputs = laneInputs[other];
@@ -98,19 +110,28 @@ String joinStem(
       : joined;
 }
 
+/// Whether [joined] keeps the words of [stem] and of what follows it apart,
+/// so that its word count is the sum of both.
+bool _splitsAtJoin(String stem, String joined) {
+  if (stem.isEmpty || joined.length == stem.length) return true;
+  final c = joined.codeUnitAt(stem.length);
+  return c >= 0x41 && c <= 0x5a;
+}
+
 List<String> typeNameCandidates(
   String stem,
   List<String> path, {
   bool allowStem = true,
   Map<String, Set<String>> laneInputs = const {},
 }) {
+  final stemWords = pascalWords(stem);
   final joins = <String>[];
   final wholes = <String>[];
   void add(List<String> segments) {
     var joined = stem;
     for (final (i, segment) in segments.indexed) {
       final next = i == 0
-          ? joinStem(joined, segment, laneInputs)
+          ? _joinStem(joined, stemWords, segment, laneInputs)
           : joinTypeName(joined, segment);
       joined = next == joined && (i > 0 || segments.length > 1)
           ? joined + snakeToPascal(segment)
@@ -133,10 +154,17 @@ List<String> typeNameCandidates(
     ...joins,
     ...wholes,
   }.where((n) => allowStem || n != stem).toList();
-  bool stutters(String n) => repeatsAcrossJoin(stem, n.substring(stem.length));
-  final repeating = all.where(stutters).toList()
-    ..sort((a, b) => a.length.compareTo(b.length));
-  return {...all.where((n) => !stutters(n)), ...repeating, last}.toList();
+  final clean = <String>[];
+  final repeating = <String>[];
+  final words = [...stemWords];
+  for (final n in all) {
+    words
+      ..length = stemWords.length
+      ..addAll(pascalWords(n.substring(stem.length)));
+    (repeatsAcrossWords(words, stemWords.length) ? repeating : clean).add(n);
+  }
+  repeating.sort((a, b) => a.length.compareTo(b.length));
+  return {...clean, ...repeating, last}.toList();
 }
 
 List<String> conciseTypeNames(

@@ -1,9 +1,43 @@
+import 'dart:typed_data';
+
 import 'package:terradart_core/internal.dart' show dartReservedWords;
 
 import 'providers/provider_registry.dart';
 import 'wrapper_overrides/wrapper_override.dart';
 
-String snakeToCamel(String s) {
+String snakeToCamel(String s) => _fromSnake(s, upperFirst: false);
+
+String snakeToPascal(String s) => _fromSnake(s, upperFirst: true);
+
+String _fromSnake(String s, {required bool upperFirst}) {
+  final n = s.length;
+  final out = Uint8List(n);
+  var length = 0;
+  var upper = upperFirst;
+  for (var i = 0; i < n; i++) {
+    var c = s.codeUnitAt(i);
+    if (c >= 0x80) return _fromSnakeUnicode(s, upperFirst: upperFirst);
+    if (c == 0x5f) {
+      upper = true;
+      continue;
+    }
+    if (upper) {
+      if (c >= 0x61 && c <= 0x7a) c -= 0x20;
+      upper = false;
+    }
+    out[length++] = c;
+  }
+  return String.fromCharCodes(out, 0, length);
+}
+
+String _fromSnakeUnicode(String s, {required bool upperFirst}) {
+  final c = _snakeToCamel(s);
+  return !upperFirst || c.isEmpty
+      ? c
+      : '${c[0].toUpperCase()}${c.substring(1)}';
+}
+
+String _snakeToCamel(String s) {
   final parts = s.split('_');
   if (parts.isEmpty) return s;
   final buf = StringBuffer(parts.first);
@@ -15,11 +49,6 @@ String snakeToCamel(String s) {
       ..write(p.substring(1));
   }
   return buf.toString();
-}
-
-String snakeToPascal(String s) {
-  final c = snakeToCamel(s);
-  return c.isEmpty ? c : '${c[0].toUpperCase()}${c.substring(1)}';
 }
 
 String dataSourceClassName(String terraformType) =>
@@ -52,14 +81,7 @@ class EnumName {
 }
 
 String shortResourcePascal(String terraformType, {Iterable<String>? prefixes}) {
-  final known =
-      (prefixes ??
-              [
-                for (final rules in providerRulesById.values)
-                  rules.terraformTypePrefix,
-              ])
-          .toList()
-        ..sort((a, b) => b.length.compareTo(a.length));
+  final known = prefixes == null ? _knownPrefixes : _longestFirst(prefixes);
   var short = terraformType;
   for (final prefix in known) {
     if (prefix.isNotEmpty && short.startsWith(prefix)) {
@@ -69,6 +91,13 @@ String shortResourcePascal(String terraformType, {Iterable<String>? prefixes}) {
   }
   return snakeToPascal(short);
 }
+
+final List<String> _knownPrefixes = _longestFirst([
+  for (final rules in providerRulesById.values) rules.terraformTypePrefix,
+]);
+
+List<String> _longestFirst(Iterable<String> prefixes) =>
+    prefixes.toList()..sort((a, b) => b.length.compareTo(a.length));
 
 extension WrapperOverrideKindNames on WrapperOverrideKind {
   String typeStem(String terraformType) => switch (this) {
@@ -165,6 +194,8 @@ const Map<String, String> _operatorMembers = {
   '!=': 'ne',
 };
 
+final RegExp _alphanumericRun = RegExp(r'[A-Za-z0-9]+');
+
 String _fallbackMemberName(String value) {
   if (value.isEmpty) return 'empty';
   final op = _operatorMembers[value.trim()];
@@ -172,9 +203,8 @@ String _fallbackMemberName(String value) {
 
   final split = _splitCamelBoundaries(value);
   final words = <String>[];
-  final run = RegExp(r'[A-Za-z0-9]+');
   var previousEnd = -1;
-  for (final m in run.allMatches(split)) {
+  for (final m in _alphanumericRun.allMatches(split)) {
     final word = m.group(0)!.toLowerCase();
     if (words.isNotEmpty &&
         _isDigit(split[previousEnd - 1]) &&
