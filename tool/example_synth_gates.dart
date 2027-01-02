@@ -5,12 +5,12 @@ import 'package:terradart_google/project.dart' show requiredApiForTerraformType;
 import 'package:yaml/yaml.dart';
 
 import 'example_gating.dart';
-import 'example_synth_env.dart';
+import 'example_synth_batch.dart';
 import 'lane_surface.dart';
 import 'quickstart_slugs.dart';
 import 'readme_excerpts.dart';
 import 'validate_engine.dart';
-import 'wrap_lanes.dart';
+import 'wrap_lane.dart';
 
 Future<void> main(List<String> args) async {
   final errors = <String>[];
@@ -38,31 +38,7 @@ Future<void> runExampleSynthGates(
   final allResourceTypes = <String>{};
   final allDataTypes = <String>{};
 
-  final scheduled = [...quickstarts]
-    ..sort((a, b) {
-      final al = a.endsWith('_leftover_quickstart') ? 0 : 1;
-      final bl = b.endsWith('_leftover_quickstart') ? 0 : 1;
-      if (al != bl) return al.compareTo(bl);
-      return a.compareTo(b);
-    });
-  final synthResults =
-      <String, ({Map<String, dynamic>? json, List<String> errors})>{};
-  final workers = Platform.numberOfProcessors.clamp(1, scheduled.length);
-  var next = 0;
-  Future<void> worker() async {
-    while (true) {
-      final i = next++;
-      if (i >= scheduled.length) return;
-      final slug = scheduled[i];
-      final slugErrors = <String>[];
-      final json = await synthExample(slug, slugErrors);
-      synthResults[slug] = (json: json, errors: slugErrors);
-    }
-  }
-
-  if (scheduled.isNotEmpty) {
-    await Future.wait([for (var w = 0; w < workers; w++) worker()]);
-  }
+  final synthResults = await synthExamples(quickstarts);
 
   final gates = loadApplyGates();
   for (final slug in quickstarts) {
@@ -179,40 +155,75 @@ Future<void> _checkValidate(
   );
 }
 
+typedef SynthResult = ({Map<String, dynamic>? json, List<String> errors});
+
 Future<Map<String, dynamic>?> synthExample(
   String slug,
   List<String> errors,
 ) async {
-  final dir = Directory('examples/$slug');
-  final infra = File('examples/$slug/bin/infra.dart');
+  final dir = 'examples/$slug';
+  if (!_checkEntry(dir, errors)) return null;
+  return _readSynth(dir, await runExampleAlone(dir), errors);
+}
+
+/// [synthExample] for every one of [slugs], compiling shared libraries once.
+Future<Map<String, SynthResult>> synthExamples(
+  Iterable<String> slugs, {
+  String examplesDir = 'examples',
+}) async {
+  final errors = {for (final slug in slugs) slug: <String>[]};
+  final runs = await runExamples([
+    for (final MapEntry(key: slug, value: slugErrors) in errors.entries)
+      if (_checkEntry('$examplesDir/$slug', slugErrors)) '$examplesDir/$slug',
+  ]);
+  return {
+    for (final MapEntry(key: slug, value: slugErrors) in errors.entries)
+      slug: (
+        json: switch (runs['$examplesDir/$slug']) {
+          final run? => _readSynth(
+            '$examplesDir/$slug',
+            run.result,
+            slugErrors,
+          ),
+          null => null,
+        },
+        errors: slugErrors,
+      ),
+  };
+}
+
+final _runStackCall = RegExp(r'\b(runStack|runEnvironments)\(');
+
+bool _checkEntry(String dir, List<String> errors) {
+  final infra = File('$dir/bin/infra.dart');
   if (!infra.existsSync()) {
-    errors.add('examples/$slug: missing bin/infra.dart');
-    return null;
+    errors.add('$dir: missing bin/infra.dart');
+    return false;
   }
-  if (!RegExp(
-    r'\b(runStack|runEnvironments)\(',
-  ).hasMatch(infra.readAsStringSync())) {
+  if (!_runStackCall.hasMatch(infra.readAsStringSync())) {
     errors.add(
-      'examples/$slug/bin/infra.dart: call runStack (or runEnvironments) '
+      '$dir/bin/infra.dart: call runStack (or runEnvironments) '
       'instead of writing the Stack yourself',
     );
   }
-  final result = await Process.run(
-    'dart',
-    ['run', 'bin/infra.dart'],
-    workingDirectory: dir.path,
-    environment: exampleSynthEnvironment,
-  );
+  return true;
+}
+
+Map<String, dynamic>? _readSynth(
+  String dir,
+  ProcessResult result,
+  List<String> errors,
+) {
   if (result.exitCode != 0) {
     errors.add(
-      'examples/$slug: synth failed (exit ${result.exitCode})\n'
+      '$dir: synth failed (exit ${result.exitCode})\n'
       '${result.stderr}',
     );
     return null;
   }
-  final out = File('examples/$slug/tf-out/main.tf.json');
+  final out = File('$dir/tf-out/main.tf.json');
   if (!out.existsSync()) {
-    errors.add('examples/$slug: missing tf-out/main.tf.json after synth');
+    errors.add('$dir: missing tf-out/main.tf.json after synth');
     return null;
   }
   return jsonDecode(out.readAsStringSync()) as Map<String, dynamic>;

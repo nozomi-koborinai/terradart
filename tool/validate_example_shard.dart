@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'example_synth_batch.dart';
 import 'example_synth_env.dart';
 import 'validate_engine.dart';
 
@@ -174,6 +175,20 @@ Future<ShardSynthState> runSynthPhase({
   };
   final totalSw = Stopwatch()..start();
   final outcomes = <SynthOutcome>[];
+  final runs = await runExamples(
+    [
+      for (final slug in slugs)
+        if (Directory('$examplesRoot/${slug}_quickstart').existsSync())
+          '$examplesRoot/${slug}_quickstart',
+    ],
+    dartExecutable: dart,
+    environment: env,
+    runProcess: runProcess,
+  );
+  log.writeln(
+    'synth: ${runs.length} example(s) in ${totalSw.elapsedMilliseconds}ms; '
+    'per-example times leave out the shared compile',
+  );
 
   for (final slug in slugs) {
     final dirPath = '$examplesRoot/${slug}_quickstart';
@@ -197,13 +212,7 @@ Future<ShardSynthState> runSynthPhase({
       continue;
     }
 
-    final result = await runProcess(
-      dart,
-      const ['run', 'bin/infra.dart'],
-      workingDirectory: dirPath,
-      environment: env,
-    );
-    sw.stop();
+    final (:result, :durationMs) = runs[dirPath]!;
 
     if (result.exitCode != 0) {
       final combined = _combineOutput(result);
@@ -214,12 +223,7 @@ Future<ShardSynthState> runSynthPhase({
       log.writeln('::endgroup::');
       _emitErrorAnnotation(log, '${slug}_quickstart (synth)', msg);
       outcomes.add(
-        SynthOutcome(
-          slug: slug,
-          ok: false,
-          durationMs: sw.elapsedMilliseconds,
-          error: msg,
-        ),
+        SynthOutcome(slug: slug, ok: false, durationMs: durationMs, error: msg),
       );
       continue;
     }
@@ -231,12 +235,7 @@ Future<ShardSynthState> runSynthPhase({
       log.writeln('::endgroup::');
       _emitErrorAnnotation(log, '${slug}_quickstart (synth)', msg);
       outcomes.add(
-        SynthOutcome(
-          slug: slug,
-          ok: false,
-          durationMs: sw.elapsedMilliseconds,
-          error: msg,
-        ),
+        SynthOutcome(slug: slug, ok: false, durationMs: durationMs, error: msg),
       );
       continue;
     }
@@ -254,12 +253,7 @@ Future<ShardSynthState> runSynthPhase({
       log.writeln('::endgroup::');
       _emitErrorAnnotation(log, '${slug}_quickstart (synth)', msg);
       outcomes.add(
-        SynthOutcome(
-          slug: slug,
-          ok: false,
-          durationMs: sw.elapsedMilliseconds,
-          error: msg,
-        ),
+        SynthOutcome(slug: slug, ok: false, durationMs: durationMs, error: msg),
       );
       continue;
     }
@@ -272,13 +266,13 @@ Future<ShardSynthState> runSynthPhase({
         'registry; validating with terraform.',
       );
     }
-    log.writeln('synth ok (${sw.elapsedMilliseconds}ms, engine=$engineKind)');
+    log.writeln('synth ok (${durationMs}ms, engine=$engineKind)');
     log.writeln('::endgroup::');
     outcomes.add(
       SynthOutcome(
         slug: slug,
         ok: true,
-        durationMs: sw.elapsedMilliseconds,
+        durationMs: durationMs,
         engineKind: engineKind,
       ),
     );

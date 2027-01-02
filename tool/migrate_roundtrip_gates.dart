@@ -5,7 +5,7 @@ import 'package:terradart_hcl/terradart_hcl.dart';
 import 'package:terradart_migrate/terradart_migrate.dart';
 import 'package:yaml/yaml.dart';
 
-import 'example_synth_gates.dart' show synthExample;
+import 'example_synth_gates.dart' show synthExamples;
 import 'json_diff.dart';
 import 'lane_surface.dart';
 import 'migrate_shape_fixtures.dart';
@@ -62,6 +62,14 @@ Future<bool> runMigrateRoundtripGates(
   var migratedResources = 0;
   var keptResources = 0;
 
+  final synthed = await synthExamples([
+    for (final slug in slugs)
+      if (!shapeFixtures.containsKey(slug) &&
+          !File('examples/$slug/tf-out/main.tf.json').existsSync() &&
+          File('examples/$slug/bin/infra.dart').existsSync())
+        slug,
+  ]);
+
   for (final slug in slugs) {
     final isShape = shapeFixtures.containsKey(slug);
     final tfOut = File(
@@ -76,12 +84,13 @@ Future<bool> runMigrateRoundtripGates(
       );
       continue;
     }
-    if (tfOut.existsSync()) {
+    if (synthed[slug] case final run?) {
+      errors.addAll(run.errors);
+      json = run.json;
+    } else if (tfOut.existsSync()) {
       json = jsonDecode(tfOut.readAsStringSync()) as Map<String, dynamic>;
-    } else if (!File('examples/$slug/bin/infra.dart').existsSync()) {
-      continue;
     } else {
-      json = await synthExample(slug, errors);
+      continue;
     }
     if (json == null) continue;
     originals[slug] = json;

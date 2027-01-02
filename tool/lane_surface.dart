@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:yaml/yaml.dart';
 
-import 'wrap_lanes.dart';
+import 'wrap_lane.dart';
 
 List<String> laneCatalogPaths(List<WrapLane> lanes) => [
   for (final lane in lanes) '${lane.outputPackage}/lib/src/_catalog.g.dart',
