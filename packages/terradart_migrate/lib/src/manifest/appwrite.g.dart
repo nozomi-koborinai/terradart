@@ -1,13535 +1,3025 @@
 // GENERATED FILE - DO NOT EDIT
 // Regenerate with `terradart wrap --migrate-manifest <this file>` (lanes: tool/providers.yaml).
-import '../migrate_manifest.dart';
+// The imported decoder library describes the payload format.
+import '../migrate_manifest_decoder.dart';
 
 /// The migration manifest of `terradart_appwrite`: one [MigrateEntry] per curated factory.
-const MigrateManifest appwriteMigrateManifest = MigrateManifest(
-  package: 'terradart_appwrite',
-  entries: <MigrateEntry>[
-    MigrateEntry(
-      tfType: 'appwrite_analytics_annotation',
-      className: 'AppwriteAnalyticsAnnotation',
-      barrel: 'analytics',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'property_id',
-          dartName: 'propertyId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwriteAnalyticsProperty',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'content',
-          dartName: 'content',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'date',
-          dartName: 'date',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'user_id',
-          dartName: 'userId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'content',
-          dartName: 'content',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'date', dartName: 'date', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'property_id',
-          dartName: 'propertyId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_analytics_property',
-      className: 'AppwriteAnalyticsProperty',
-      barrel: 'analytics',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'type',
-          dartName: 'type',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'AnalyticsPropertyType',
-        ),
-        MigrateSlot(
-          tfName: 'domain',
-          dartName: 'domain',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'allowed_origins',
-          dartName: 'allowedOrigins',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'enabled',
-          dartName: 'enabled',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'identify_users',
-          dartName: 'identifyUsers',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'allowed_origins',
-          dartName: 'allowedOrigins',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(tfName: 'domain', dartName: 'domain', dartType: 'String'),
-        MigrateGetter(tfName: 'enabled', dartName: 'enabled', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'identify_users',
-          dartName: 'identifyUsers',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'type', dartName: 'type', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_analytics_property',
-      className: 'DataAppwriteAnalyticsProperty',
-      barrel: 'analytics',
-      kind: CatalogKind.dataSource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'id',
-          dartName: 'id',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'allowed_origins',
-          dartName: 'allowedOrigins',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'domain', dartName: 'domain', dartType: 'String'),
-        MigrateGetter(tfName: 'enabled', dartName: 'enabled', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'identify_users',
-          dartName: 'identifyUsers',
-          dartType: 'bool',
-        ),
-        MigrateGetter(tfName: 'type', dartName: 'type', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_app',
-      className: 'AppwriteApp',
-      barrel: 'app',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'redirect_uris',
-          dartName: 'redirectUris',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'type',
-          dartName: 'type',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'AppType',
-        ),
-        MigrateSlot(
-          tfName: 'description',
-          dartName: 'description',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'enabled',
-          dartName: 'enabled',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'device_flow',
-          dartName: 'deviceFlow',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'installation_scopes',
-          dartName: 'installationScopes',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'installation_redirect_url',
-          dartName: 'installationRedirectUrl',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'post_logout_redirect_uris',
-          dartName: 'postLogoutRedirectUris',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'client_uri',
-          dartName: 'clientUri',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'logo_uri',
-          dartName: 'logoUri',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'images',
-          dartName: 'images',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'tagline',
-          dartName: 'tagline',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'tags',
-          dartName: 'tags',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'labels',
-          dartName: 'labels',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'contacts',
-          dartName: 'contacts',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'support_url',
-          dartName: 'supportUrl',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'privacy_policy_url',
-          dartName: 'privacyPolicyUrl',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'terms_url',
-          dartName: 'termsUrl',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'data_deletion_url',
-          dartName: 'dataDeletionUrl',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'team_id',
-          dartName: 'teamId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteAuthTeam',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'client_uri',
-          dartName: 'clientUri',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'contacts',
-          dartName: 'contacts',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'data_deletion_url',
-          dartName: 'dataDeletionUrl',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'description',
-          dartName: 'description',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'device_flow',
-          dartName: 'deviceFlow',
-          dartType: 'bool',
-        ),
-        MigrateGetter(tfName: 'enabled', dartName: 'enabled', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'images',
-          dartName: 'images',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'installation_redirect_url',
-          dartName: 'installationRedirectUrl',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'installation_scopes',
-          dartName: 'installationScopes',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'labels',
-          dartName: 'labels',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'logo_uri',
-          dartName: 'logoUri',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'post_logout_redirect_uris',
-          dartName: 'postLogoutRedirectUris',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'privacy_policy_url',
-          dartName: 'privacyPolicyUrl',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'redirect_uris',
-          dartName: 'redirectUris',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'support_url',
-          dartName: 'supportUrl',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'tagline',
-          dartName: 'tagline',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'tags',
-          dartName: 'tags',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'team_id',
-          dartName: 'teamId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'terms_url',
-          dartName: 'termsUrl',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'type', dartName: 'type', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_app_key',
-      className: 'AppwriteAppKey',
-      barrel: 'app',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'app_id',
-          dartName: 'appId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwriteApp',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'hint', dartName: 'hint', dartType: 'String'),
-        MigrateGetter(tfName: 'secret', dartName: 'secret', dartType: 'String'),
-        MigrateGetter(tfName: 'app_id', dartName: 'appId', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_app_secret',
-      className: 'AppwriteAppSecret',
-      barrel: 'app',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'app_id',
-          dartName: 'appId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwriteApp',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'hint', dartName: 'hint', dartType: 'String'),
-        MigrateGetter(tfName: 'secret', dartName: 'secret', dartType: 'String'),
-        MigrateGetter(tfName: 'app_id', dartName: 'appId', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_auth_team',
-      className: 'AppwriteAuthTeam',
-      barrel: 'auth',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'prefs',
-          dartName: 'prefs',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'roles',
-          dartName: 'roles',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'prefs', dartName: 'prefs', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'roles',
-          dartName: 'roles',
-          dartType: 'List<String>',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_auth_team',
-      className: 'DataAppwriteAuthTeam',
-      barrel: 'auth',
-      kind: CatalogKind.dataSource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'id',
-          dartName: 'id',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'prefs', dartName: 'prefs', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_auth_team_installation',
-      className: 'AppwriteAuthTeamInstallation',
-      barrel: 'auth',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'team_id',
-          dartName: 'teamId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwriteAuthTeam',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'app_id',
-          dartName: 'appId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwriteApp',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'authorization_details',
-          dartName: 'authorizationDetails',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'scopes',
-          dartName: 'scopes',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'app_id', dartName: 'appId', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'authorization_details',
-          dartName: 'authorizationDetails',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'team_id',
-          dartName: 'teamId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_auth_team_membership',
-      className: 'AppwriteAuthTeamMembership',
-      barrel: 'auth',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'team_id',
-          dartName: 'teamId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwriteAuthTeam',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: '',
-          dartName: 'member',
-          kind: MigrateSlotKind.sealed,
-          required: true,
-          wrapped: false,
-          merged: true,
-          variants: <String, String>{
-            'user_id': 'AuthTeamMembershipMemberUserId',
-            'email': 'AuthTeamMembershipMemberEmail',
-            'phone': 'AuthTeamMembershipMemberPhone',
-          },
-        ),
-        MigrateSlot(
-          tfName: 'roles',
-          dartName: 'roles',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'confirm', dartName: 'confirm', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'joined_at',
-          dartName: 'joinedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'user_email',
-          dartName: 'userEmail',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'user_name',
-          dartName: 'userName',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'user_phone',
-          dartName: 'userPhone',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'email', dartName: 'email', dartType: 'String'),
-        MigrateGetter(tfName: 'phone', dartName: 'phone', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'roles',
-          dartName: 'roles',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'team_id',
-          dartName: 'teamId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'user_id',
-          dartName: 'userId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_auth_user',
-      className: 'AppwriteAuthUser',
-      barrel: 'auth',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'email',
-          dartName: 'email',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'email_verification',
-          dartName: 'emailVerification',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'labels',
-          dartName: 'labels',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'mfa',
-          dartName: 'mfa',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: '',
-          dartName: 'password',
-          kind: MigrateSlotKind.sealed,
-          required: false,
-          wrapped: false,
-          merged: true,
-          variants: <String, String>{
-            'password': 'AuthUserPasswordChoice',
-            'password_wo': 'AuthUserPasswordWo',
-          },
-        ),
-        MigrateSlot(
-          tfName: 'password_wo_version',
-          dartName: 'passwordWoVersion',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'phone',
-          dartName: 'phone',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'phone_verification',
-          dartName: 'phoneVerification',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'prefs',
-          dartName: 'prefs',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'status',
-          dartName: 'status',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'password_hash',
-          dartName: 'passwordHash',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'AuthUserPasswordHash',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'email', dartName: 'email', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'email_verification',
-          dartName: 'emailVerification',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'labels',
-          dartName: 'labels',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(tfName: 'mfa', dartName: 'mfa', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'password',
-          dartName: 'password',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'password_wo_version',
-          dartName: 'passwordWoVersion',
-          dartType: 'num',
-        ),
-        MigrateGetter(tfName: 'phone', dartName: 'phone', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'phone_verification',
-          dartName: 'phoneVerification',
-          dartType: 'bool',
-        ),
-        MigrateGetter(tfName: 'prefs', dartName: 'prefs', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'status', dartName: 'status', dartType: 'bool'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_auth_user',
-      className: 'DataAppwriteAuthUser',
-      barrel: 'auth',
-      kind: CatalogKind.dataSource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'id',
-          dartName: 'id',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'email', dartName: 'email', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'email_verification',
-          dartName: 'emailVerification',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'labels',
-          dartName: 'labels',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(tfName: 'phone', dartName: 'phone', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'phone_verification',
-          dartName: 'phoneVerification',
-          dartType: 'bool',
-        ),
-        MigrateGetter(tfName: 'status', dartName: 'status', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_auth_user_target',
-      className: 'AppwriteAuthUserTarget',
-      barrel: 'auth',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'user_id',
-          dartName: 'userId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwriteAuthUser',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'provider_type',
-          dartName: 'providerType',
-          kind: MigrateSlotKind.enumValue,
-          required: true,
-          dartType: 'AuthUserTargetProviderType',
-        ),
-        MigrateSlot(
-          tfName: 'identifier',
-          dartName: 'identifier',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'provider_id',
-          dartName: 'providerId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteMessagingProvider',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'expired', dartName: 'expired', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'identifier',
-          dartName: 'identifier',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'provider_id',
-          dartName: 'providerId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'provider_type',
-          dartName: 'providerType',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'user_id',
-          dartName: 'userId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_backup_policy',
-      className: 'AppwriteBackupPolicy',
-      barrel: 'backups',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'enabled',
-          dartName: 'enabled',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'resource_id',
-          dartName: 'resourceId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'retention',
-          dartName: 'retention',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'schedule',
-          dartName: 'schedule',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'services',
-          dartName: 'services',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'List<String>',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'enabled', dartName: 'enabled', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'resource_id',
-          dartName: 'resourceId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'retention',
-          dartName: 'retention',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'schedule',
-          dartName: 'schedule',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'services',
-          dartName: 'services',
-          dartType: 'List<String>',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_documentsdb',
-      className: 'AppwriteDocumentsdb',
-      barrel: 'documentsdb',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'enabled',
-          dartName: 'enabled',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'specification',
-          dartName: 'specification',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'replicas',
-          dartName: 'replicas',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'sync_mode',
-          dartName: 'syncMode',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'DocumentsdbSyncMode',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'engine', dartName: 'engine', dartType: 'String'),
-        MigrateGetter(tfName: 'status', dartName: 'status', dartType: 'String'),
-        MigrateGetter(tfName: 'type', dartName: 'type', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'enabled', dartName: 'enabled', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'replicas',
-          dartName: 'replicas',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'specification',
-          dartName: 'specification',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'sync_mode',
-          dartName: 'syncMode',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_documentsdb',
-      className: 'DataAppwriteDocumentsdb',
-      barrel: 'documentsdb',
-      kind: CatalogKind.dataSource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'id',
-          dartName: 'id',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'enabled', dartName: 'enabled', dartType: 'bool'),
-        MigrateGetter(tfName: 'engine', dartName: 'engine', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'replicas',
-          dartName: 'replicas',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'specification',
-          dartName: 'specification',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'status', dartName: 'status', dartType: 'String'),
-        MigrateGetter(tfName: 'type', dartName: 'type', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_documentsdb_collection',
-      className: 'AppwriteDocumentsdbCollection',
-      barrel: 'documentsdb',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwriteDocumentsdb',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'attributes',
-          dartName: 'attributes',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'permissions',
-          dartName: 'permissions',
-          kind: MigrateSlotKind.principal,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          dartType: 'AppwritePermission',
-        ),
-        MigrateSlot(
-          tfName: 'document_security',
-          dartName: 'documentSecurity',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'enabled',
-          dartName: 'enabled',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'dimension',
-          dartName: 'dimension',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'attributes',
-          dartName: 'attributes',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'document_security',
-          dartName: 'documentSecurity',
-          dartType: 'bool',
-        ),
-        MigrateGetter(tfName: 'enabled', dartName: 'enabled', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'permissions',
-          dartName: 'permissions',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_documentsdb_document',
-      className: 'AppwriteDocumentsdbDocument',
-      barrel: 'documentsdb',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwriteDocumentsdb',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'collection_id',
-          dartName: 'collectionId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwriteDocumentsdbCollection',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'data',
-          dartName: 'data',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'permissions',
-          dartName: 'permissions',
-          kind: MigrateSlotKind.principal,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          dartType: 'AppwritePermission',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'collection_id',
-          dartName: 'collectionId',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'data', dartName: 'data', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'permissions',
-          dartName: 'permissions',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_documentsdb_index',
-      className: 'AppwriteDocumentsdbIndex',
-      barrel: 'documentsdb',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwriteDocumentsdb',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'collection_id',
-          dartName: 'collectionId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwriteDocumentsdbCollection',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'key',
-          dartName: 'key',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'type',
-          dartName: 'type',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'attributes',
-          dartName: 'attributes',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'orders',
-          dartName: 'orders',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'lengths',
-          dartName: 'lengths',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<num>',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'error', dartName: 'error', dartType: 'String'),
-        MigrateGetter(tfName: 'status', dartName: 'status', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'attributes',
-          dartName: 'attributes',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'collection_id',
-          dartName: 'collectionId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'key', dartName: 'key', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'lengths',
-          dartName: 'lengths',
-          dartType: 'List<num>',
-        ),
-        MigrateGetter(
-          tfName: 'orders',
-          dartName: 'orders',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'type', dartName: 'type', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_documentsdb_specifications',
-      className: 'DataAppwriteDocumentsdbSpecifications',
-      barrel: 'documentsdb',
-      kind: CatalogKind.dataSource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_domain',
-      className: 'AppwriteDomain',
-      barrel: 'domain',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'domain',
-          dartName: 'domain',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'organization_id',
-          dartName: 'organizationId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'appwrite_nameservers',
-          dartName: 'appwriteNameservers',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'auto_renewal',
-          dartName: 'autoRenewal',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'expires_at',
-          dartName: 'expiresAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'nameservers_verified',
-          dartName: 'nameserversVerified',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'registrar',
-          dartName: 'registrar',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'domain', dartName: 'domain', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'organization_id',
-          dartName: 'organizationId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_domain',
-      className: 'DataAppwriteDomain',
-      barrel: 'domain',
-      kind: CatalogKind.dataSource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: '',
-          dartName: 'identifier',
-          kind: MigrateSlotKind.sealed,
-          required: true,
-          wrapped: false,
-          merged: true,
-          variants: <String, String>{
-            'id': 'DataDomainIdentifierId',
-            'domain': 'DataDomainIdentifierDomain',
-          },
-        ),
-        MigrateSlot(
-          tfName: 'organization_id',
-          dartName: 'organizationId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'appwrite_nameservers',
-          dartName: 'appwriteNameservers',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'auto_renewal',
-          dartName: 'autoRenewal',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'expires_at',
-          dartName: 'expiresAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'nameservers_verified',
-          dartName: 'nameserversVerified',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'registrar',
-          dartName: 'registrar',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'domain', dartName: 'domain', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'organization_id',
-          dartName: 'organizationId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_domain_nameservers',
-      className: 'AppwriteDomainNameservers',
-      barrel: 'domain',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'domain_id',
-          dartName: 'domainId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwriteDomain',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'nameservers',
-          dartName: 'nameservers',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'organization_id',
-          dartName: 'organizationId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'domain_id',
-          dartName: 'domainId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'nameservers',
-          dartName: 'nameservers',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'organization_id',
-          dartName: 'organizationId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_domain_nameservers_verification',
-      className: 'AppwriteDomainNameserversVerification',
-      barrel: 'domain',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'domain_id',
-          dartName: 'domainId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwriteDomain',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'organization_id',
-          dartName: 'organizationId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'domain_id',
-          dartName: 'domainId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'organization_id',
-          dartName: 'organizationId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_domain_record',
-      className: 'AppwriteDomainRecord',
-      barrel: 'domain',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'domain_id',
-          dartName: 'domainId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwriteDomain',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'type',
-          dartName: 'type',
-          kind: MigrateSlotKind.enumValue,
-          required: true,
-          dartType: 'DomainRecordType',
-        ),
-        MigrateSlot(
-          tfName: 'value',
-          dartName: 'value',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'ttl',
-          dartName: 'ttl',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'priority',
-          dartName: 'priority',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'weight',
-          dartName: 'weight',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'port',
-          dartName: 'port',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'comment',
-          dartName: 'comment',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'organization_id',
-          dartName: 'organizationId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'domain', dartName: 'domain', dartType: 'String'),
-        MigrateGetter(tfName: 'locked', dartName: 'locked', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'comment',
-          dartName: 'comment',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'domain_id',
-          dartName: 'domainId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'organization_id',
-          dartName: 'organizationId',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'port', dartName: 'port', dartType: 'num'),
-        MigrateGetter(
-          tfName: 'priority',
-          dartName: 'priority',
-          dartType: 'num',
-        ),
-        MigrateGetter(tfName: 'ttl', dartName: 'ttl', dartType: 'num'),
-        MigrateGetter(tfName: 'type', dartName: 'type', dartType: 'String'),
-        MigrateGetter(tfName: 'value', dartName: 'value', dartType: 'String'),
-        MigrateGetter(tfName: 'weight', dartName: 'weight', dartType: 'num'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_escalation',
-      className: 'AppwriteEscalation',
-      barrel: 'escalation',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'steps',
-          dartName: 'steps',
-          kind: MigrateSlotKind.helper,
-          required: true,
-          repeated: true,
-          wrapped: false,
-          helper: 'EscalationSteps',
-        ),
-        MigrateSlot(
-          tfName: 'repeat',
-          dartName: 'repeat',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'organization_id',
-          dartName: 'organizationId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'organization_id',
-          dartName: 'organizationId',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'repeat', dartName: 'repeat', dartType: 'num'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_escalation',
-      className: 'DataAppwriteEscalation',
-      barrel: 'escalation',
-      kind: CatalogKind.dataSource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'id',
-          dartName: 'id',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'organization_id',
-          dartName: 'organizationId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'repeat', dartName: 'repeat', dartType: 'num'),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'organization_id',
-          dartName: 'organizationId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_function',
-      className: 'AppwriteFunction',
-      barrel: 'functions',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'build_specification',
-          dartName: 'buildSpecification',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'commands',
-          dartName: 'commands',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'deployment_retention',
-          dartName: 'deploymentRetention',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'enabled',
-          dartName: 'enabled',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'entrypoint',
-          dartName: 'entrypoint',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'events',
-          dartName: 'events',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'execute',
-          dartName: 'execute',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'installation_id',
-          dartName: 'installationId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: '',
-          dartName: 'schedule',
-          kind: MigrateSlotKind.sealed,
-          required: false,
-          wrapped: false,
-          merged: true,
-          variants: <String, String>{
-            'interval': 'FunctionScheduleInterval',
-            'schedule': 'FunctionScheduleChoice',
-          },
-        ),
-        MigrateSlot(
-          tfName: 'logging',
-          dartName: 'logging',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'provider_branch',
-          dartName: 'providerBranch',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'provider_repository_id',
-          dartName: 'providerRepositoryId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'provider_root_directory',
-          dartName: 'providerRootDirectory',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'provider_silent_mode',
-          dartName: 'providerSilentMode',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'runtime',
-          dartName: 'runtime',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'runtime_specification',
-          dartName: 'runtimeSpecification',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'scopes',
-          dartName: 'scopes',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'timeout',
-          dartName: 'timeout',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'deployment_id',
-          dartName: 'deploymentId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'build_specification',
-          dartName: 'buildSpecification',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'commands',
-          dartName: 'commands',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'deployment_retention',
-          dartName: 'deploymentRetention',
-          dartType: 'num',
-        ),
-        MigrateGetter(tfName: 'enabled', dartName: 'enabled', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'entrypoint',
-          dartName: 'entrypoint',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'events',
-          dartName: 'events',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'execute',
-          dartName: 'execute',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'installation_id',
-          dartName: 'installationId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'interval',
-          dartName: 'interval',
-          dartType: 'num',
-        ),
-        MigrateGetter(tfName: 'logging', dartName: 'logging', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'provider_branch',
-          dartName: 'providerBranch',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'provider_repository_id',
-          dartName: 'providerRepositoryId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'provider_root_directory',
-          dartName: 'providerRootDirectory',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'provider_silent_mode',
-          dartName: 'providerSilentMode',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'runtime',
-          dartName: 'runtime',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'runtime_specification',
-          dartName: 'runtimeSpecification',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'schedule',
-          dartName: 'schedule',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'scopes',
-          dartName: 'scopes',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(tfName: 'timeout', dartName: 'timeout', dartType: 'num'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_function',
-      className: 'DataAppwriteFunction',
-      barrel: 'functions',
-      kind: CatalogKind.dataSource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'id',
-          dartName: 'id',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'commands',
-          dartName: 'commands',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'deployment_id',
-          dartName: 'deploymentId',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'enabled', dartName: 'enabled', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'entrypoint',
-          dartName: 'entrypoint',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'events',
-          dartName: 'events',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'execute',
-          dartName: 'execute',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'interval',
-          dartName: 'interval',
-          dartType: 'num',
-        ),
-        MigrateGetter(tfName: 'logging', dartName: 'logging', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'runtime',
-          dartName: 'runtime',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'schedule',
-          dartName: 'schedule',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'scopes',
-          dartName: 'scopes',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(tfName: 'timeout', dartName: 'timeout', dartType: 'num'),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_function_deployment',
-      className: 'AppwriteFunctionDeployment',
-      barrel: 'functions',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'activate',
-          dartName: 'activate',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'code_hash',
-          dartName: 'codeHash',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'code_path',
-          dartName: 'codePath',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'commands',
-          dartName: 'commands',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'entrypoint',
-          dartName: 'entrypoint',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'function_id',
-          dartName: 'functionId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwriteFunction',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'owner',
-          dartName: 'owner',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'reference',
-          dartName: 'reference',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'repository',
-          dartName: 'repository',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'root_directory',
-          dartName: 'rootDirectory',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'source_type',
-          dartName: 'sourceType',
-          kind: MigrateSlotKind.enumValue,
-          required: true,
-          dartType: 'FunctionDeploymentSourceType',
-        ),
-        MigrateSlot(
-          tfName: 'type',
-          dartName: 'type',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'wait_for_ready',
-          dartName: 'waitForReady',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'build_duration',
-          dartName: 'buildDuration',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'build_logs',
-          dartName: 'buildLogs',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'build_size',
-          dartName: 'buildSize',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'source_size',
-          dartName: 'sourceSize',
-          dartType: 'num',
-        ),
-        MigrateGetter(tfName: 'status', dartName: 'status', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'total_size',
-          dartName: 'totalSize',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'activate',
-          dartName: 'activate',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'code_hash',
-          dartName: 'codeHash',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'code_path',
-          dartName: 'codePath',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'commands',
-          dartName: 'commands',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'entrypoint',
-          dartName: 'entrypoint',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'function_id',
-          dartName: 'functionId',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'owner', dartName: 'owner', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'reference',
-          dartName: 'reference',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'repository',
-          dartName: 'repository',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'root_directory',
-          dartName: 'rootDirectory',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'source_type',
-          dartName: 'sourceType',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'type', dartName: 'type', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'wait_for_ready',
-          dartName: 'waitForReady',
-          dartType: 'bool',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_function_variable',
-      className: 'AppwriteFunctionVariable',
-      barrel: 'functions',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'function_id',
-          dartName: 'functionId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwriteFunction',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'key',
-          dartName: 'key',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'secret',
-          dartName: 'secret',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: '',
-          dartName: 'value',
-          kind: MigrateSlotKind.sealed,
-          required: true,
-          wrapped: false,
-          merged: true,
-          variants: <String, String>{
-            'value': 'FunctionVariableValueChoice',
-            'value_wo': 'FunctionVariableValueWo',
-          },
-        ),
-        MigrateSlot(
-          tfName: 'value_wo_version',
-          dartName: 'valueWoVersion',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'function_id',
-          dartName: 'functionId',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'key', dartName: 'key', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'secret', dartName: 'secret', dartType: 'bool'),
-        MigrateGetter(tfName: 'value', dartName: 'value', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'value_wo_version',
-          dartName: 'valueWoVersion',
-          dartType: 'num',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_messaging_provider',
-      className: 'AppwriteMessagingProvider',
-      barrel: 'messaging',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'access_key',
-          dartName: 'accessKey',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'account_sid',
-          dartName: 'accountSid',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'api_key',
-          dartName: 'apiKey',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'api_secret',
-          dartName: 'apiSecret',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'auth_key',
-          dartName: 'authKey',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'auth_key_id',
-          dartName: 'authKeyId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'auth_token',
-          dartName: 'authToken',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'auto_tls',
-          dartName: 'autoTls',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'bundle_id',
-          dartName: 'bundleId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'customer_id',
-          dartName: 'customerId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'domain',
-          dartName: 'domain',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'enabled',
-          dartName: 'enabled',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'encryption',
-          dartName: 'encryption',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'expiry',
-          dartName: 'expiry',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'from',
-          dartName: 'from',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'from_email',
-          dartName: 'fromEmail',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'from_name',
-          dartName: 'fromName',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'host',
-          dartName: 'host',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'is_eu_region',
-          dartName: 'isEuRegion',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'password',
-          dartName: 'password',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'port',
-          dartName: 'port',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'qos',
-          dartName: 'qos',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'region',
-          dartName: 'region',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'reply_to_email',
-          dartName: 'replyToEmail',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'reply_to_name',
-          dartName: 'replyToName',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'sandbox',
-          dartName: 'sandbox',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'secret_key',
-          dartName: 'secretKey',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'sender_id',
-          dartName: 'senderId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'service_account_json',
-          dartName: 'serviceAccountJson',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'team_id',
-          dartName: 'teamId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'template_id',
-          dartName: 'templateId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'type',
-          dartName: 'type',
-          kind: MigrateSlotKind.enumValue,
-          required: true,
-          dartType: 'MessagingProviderType',
-        ),
-        MigrateSlot(
-          tfName: 'username',
-          dartName: 'username',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'access_key',
-          dartName: 'accessKey',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'account_sid',
-          dartName: 'accountSid',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'api_key',
-          dartName: 'apiKey',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'api_secret',
-          dartName: 'apiSecret',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'auth_key',
-          dartName: 'authKey',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'auth_key_id',
-          dartName: 'authKeyId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'auth_token',
-          dartName: 'authToken',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'auto_tls',
-          dartName: 'autoTls',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'bundle_id',
-          dartName: 'bundleId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'customer_id',
-          dartName: 'customerId',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'domain', dartName: 'domain', dartType: 'String'),
-        MigrateGetter(tfName: 'enabled', dartName: 'enabled', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'encryption',
-          dartName: 'encryption',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'expiry', dartName: 'expiry', dartType: 'num'),
-        MigrateGetter(tfName: 'from', dartName: 'from', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'from_email',
-          dartName: 'fromEmail',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'from_name',
-          dartName: 'fromName',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'host', dartName: 'host', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'is_eu_region',
-          dartName: 'isEuRegion',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'password',
-          dartName: 'password',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'port', dartName: 'port', dartType: 'num'),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'qos', dartName: 'qos', dartType: 'num'),
-        MigrateGetter(tfName: 'region', dartName: 'region', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'reply_to_email',
-          dartName: 'replyToEmail',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'reply_to_name',
-          dartName: 'replyToName',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'sandbox', dartName: 'sandbox', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'secret_key',
-          dartName: 'secretKey',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'sender_id',
-          dartName: 'senderId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'service_account_json',
-          dartName: 'serviceAccountJson',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'team_id',
-          dartName: 'teamId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'template_id',
-          dartName: 'templateId',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'type', dartName: 'type', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'username',
-          dartName: 'username',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_messaging_subscriber',
-      className: 'AppwriteMessagingSubscriber',
-      barrel: 'messaging',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'target_id',
-          dartName: 'targetId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwriteAuthUserTarget',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'topic_id',
-          dartName: 'topicId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwriteMessagingTopic',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'target_id',
-          dartName: 'targetId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'topic_id',
-          dartName: 'topicId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_messaging_topic',
-      className: 'AppwriteMessagingTopic',
-      barrel: 'messaging',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'subscribe',
-          dartName: 'subscribe',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'subscribe',
-          dartName: 'subscribe',
-          dartType: 'List<String>',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_messaging_topic',
-      className: 'DataAppwriteMessagingTopic',
-      barrel: 'messaging',
-      kind: CatalogKind.dataSource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'id',
-          dartName: 'id',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'subscribe',
-          dartName: 'subscribe',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_mongo_backup_policy',
-      className: 'AppwriteMongoBackupPolicy',
-      barrel: 'mongo',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwriteMongoDatabase',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'enabled',
-          dartName: 'enabled',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'retention',
-          dartName: 'retention',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'schedule',
-          dartName: 'schedule',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'type',
-          dartName: 'type',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'MongoBackupPolicyType',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'resource_id',
-          dartName: 'resourceId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'resource_type',
-          dartName: 'resourceType',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'resources',
-          dartName: 'resources',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'services',
-          dartName: 'services',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'enabled', dartName: 'enabled', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'retention',
-          dartName: 'retention',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'schedule',
-          dartName: 'schedule',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'type', dartName: 'type', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_mongo_backup_storage',
-      className: 'AppwriteMongoBackupStorage',
-      barrel: 'mongo',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'access_key',
-          dartName: 'accessKey',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'bucket',
-          dartName: 'bucket',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwriteMongoDatabase',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'endpoint',
-          dartName: 'endpoint',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'prefix',
-          dartName: 'prefix',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'region',
-          dartName: 'region',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'secret_key',
-          dartName: 'secretKey',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'storage_provider',
-          dartName: 'storageProvider',
-          kind: MigrateSlotKind.enumValue,
-          required: true,
-          dartType: 'MongoBackupStorageProvider',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'access_key',
-          dartName: 'accessKey',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'bucket', dartName: 'bucket', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'endpoint',
-          dartName: 'endpoint',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'prefix', dartName: 'prefix', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'region', dartName: 'region', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'secret_key',
-          dartName: 'secretKey',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'storage_provider',
-          dartName: 'storageProvider',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_mongo_backups',
-      className: 'DataAppwriteMongoBackups',
-      barrel: 'mongo',
-      kind: CatalogKind.dataSource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwriteMongoDatabase',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'queries',
-          dartName: 'queries',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'total', dartName: 'total', dartType: 'num'),
-        MigrateGetter(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'queries',
-          dartName: 'queries',
-          dartType: 'List<String>',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_mongo_branch',
-      className: 'AppwriteMongoBranch',
-      barrel: 'mongo',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'branch_id',
-          dartName: 'branchId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwriteMongoDatabase',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'ttl',
-          dartName: 'ttl',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'branch_name',
-          dartName: 'branchName',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'connection_string',
-          dartName: 'connectionString',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'database',
-          dartName: 'database',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'engine', dartName: 'engine', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'expires_at',
-          dartName: 'expiresAt',
-          dartType: 'num',
-        ),
-        MigrateGetter(tfName: 'host', dartName: 'host', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'namespace',
-          dartName: 'namespace',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'password',
-          dartName: 'password',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'port', dartName: 'port', dartType: 'num'),
-        MigrateGetter(tfName: 'ssl', dartName: 'ssl', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'username',
-          dartName: 'username',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'branch_id',
-          dartName: 'branchId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'ttl', dartName: 'ttl', dartType: 'num'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_mongo_database',
-      className: 'AppwriteMongoDatabase',
-      barrel: 'mongo',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'idle_timeout_minutes',
-          dartName: 'idleTimeoutMinutes',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'maintenance_window_day',
-          dartName: 'maintenanceWindowDay',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'MongoDatabaseMaintenanceWindowDay',
-        ),
-        MigrateSlot(
-          tfName: 'maintenance_window_hour_utc',
-          dartName: 'maintenanceWindowHourUtc',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'network_idle_timeout_seconds',
-          dartName: 'networkIdleTimeoutSeconds',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'network_ip_allowlist',
-          dartName: 'networkIpAllowlist',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'pitr',
-          dartName: 'pitr',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'pitr_retention_days',
-          dartName: 'pitrRetentionDays',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'replicas',
-          dartName: 'replicas',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'specification',
-          dartName: 'specification',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'sql_api_allowed_statements',
-          dartName: 'sqlApiAllowedStatements',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'sql_api_enabled',
-          dartName: 'sqlApiEnabled',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'sql_api_max_bytes',
-          dartName: 'sqlApiMaxBytes',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'sql_api_max_rows',
-          dartName: 'sqlApiMaxRows',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'sql_api_timeout_seconds',
-          dartName: 'sqlApiTimeoutSeconds',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'status',
-          dartName: 'status',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'MongoDatabaseStatus',
-        ),
-        MigrateSlot(
-          tfName: 'storage_autoscaling',
-          dartName: 'storageAutoscaling',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'storage_autoscaling_max_gb',
-          dartName: 'storageAutoscalingMaxGb',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'storage_autoscaling_threshold_percent',
-          dartName: 'storageAutoscalingThresholdPercent',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'sync_mode',
-          dartName: 'syncMode',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'MongoDatabaseSyncMode',
-        ),
-        MigrateSlot(
-          tfName: 'version',
-          dartName: 'version',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'api', dartName: 'api', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'backend',
-          dartName: 'backend',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'backup_enabled',
-          dartName: 'backupEnabled',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'connection_password',
-          dartName: 'connectionPassword',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'connection_port',
-          dartName: 'connectionPort',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'connection_string',
-          dartName: 'connectionString',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'connection_user',
-          dartName: 'connectionUser',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'container_status',
-          dartName: 'containerStatus',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'cpu', dartName: 'cpu', dartType: 'num'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'engine', dartName: 'engine', dartType: 'String'),
-        MigrateGetter(tfName: 'error', dartName: 'error', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'hostname',
-          dartName: 'hostname',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'idle_until',
-          dartName: 'idleUntil',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'last_accessed_at',
-          dartName: 'lastAccessedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'lifecycle_state',
-          dartName: 'lifecycleState',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'memory', dartName: 'memory', dartType: 'num'),
-        MigrateGetter(
-          tfName: 'metrics_enabled',
-          dartName: 'metricsEnabled',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'network_max_connections',
-          dartName: 'networkMaxConnections',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'node_pool',
-          dartName: 'nodePool',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'ssl', dartName: 'ssl', dartType: 'bool'),
-        MigrateGetter(tfName: 'storage', dartName: 'storage', dartType: 'num'),
-        MigrateGetter(
-          tfName: 'storage_class',
-          dartName: 'storageClass',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'storage_max_gb',
-          dartName: 'storageMaxGb',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'idle_timeout_minutes',
-          dartName: 'idleTimeoutMinutes',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'maintenance_window_day',
-          dartName: 'maintenanceWindowDay',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'maintenance_window_hour_utc',
-          dartName: 'maintenanceWindowHourUtc',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'network_idle_timeout_seconds',
-          dartName: 'networkIdleTimeoutSeconds',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'network_ip_allowlist',
-          dartName: 'networkIpAllowlist',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(tfName: 'pitr', dartName: 'pitr', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'pitr_retention_days',
-          dartName: 'pitrRetentionDays',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'replicas',
-          dartName: 'replicas',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'specification',
-          dartName: 'specification',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'sql_api_allowed_statements',
-          dartName: 'sqlApiAllowedStatements',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'sql_api_enabled',
-          dartName: 'sqlApiEnabled',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'sql_api_max_bytes',
-          dartName: 'sqlApiMaxBytes',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'sql_api_max_rows',
-          dartName: 'sqlApiMaxRows',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'sql_api_timeout_seconds',
-          dartName: 'sqlApiTimeoutSeconds',
-          dartType: 'num',
-        ),
-        MigrateGetter(tfName: 'status', dartName: 'status', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'storage_autoscaling',
-          dartName: 'storageAutoscaling',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'storage_autoscaling_max_gb',
-          dartName: 'storageAutoscalingMaxGb',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'storage_autoscaling_threshold_percent',
-          dartName: 'storageAutoscalingThresholdPercent',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'sync_mode',
-          dartName: 'syncMode',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'version',
-          dartName: 'version',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_mongo_database',
-      className: 'DataAppwriteMongoDatabase',
-      barrel: 'mongo',
-      kind: CatalogKind.dataSource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'id',
-          dartName: 'id',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'api', dartName: 'api', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'backend',
-          dartName: 'backend',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'backup_enabled',
-          dartName: 'backupEnabled',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'connection_password',
-          dartName: 'connectionPassword',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'connection_port',
-          dartName: 'connectionPort',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'connection_string',
-          dartName: 'connectionString',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'connection_user',
-          dartName: 'connectionUser',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'container_status',
-          dartName: 'containerStatus',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'cpu', dartName: 'cpu', dartType: 'num'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'engine', dartName: 'engine', dartType: 'String'),
-        MigrateGetter(tfName: 'error', dartName: 'error', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'hostname',
-          dartName: 'hostname',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'idle_timeout_minutes',
-          dartName: 'idleTimeoutMinutes',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'idle_until',
-          dartName: 'idleUntil',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'last_accessed_at',
-          dartName: 'lastAccessedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'lifecycle_state',
-          dartName: 'lifecycleState',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'maintenance_window_day',
-          dartName: 'maintenanceWindowDay',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'maintenance_window_hour_utc',
-          dartName: 'maintenanceWindowHourUtc',
-          dartType: 'num',
-        ),
-        MigrateGetter(tfName: 'memory', dartName: 'memory', dartType: 'num'),
-        MigrateGetter(
-          tfName: 'metrics_enabled',
-          dartName: 'metricsEnabled',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'network_idle_timeout_seconds',
-          dartName: 'networkIdleTimeoutSeconds',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'network_ip_allowlist',
-          dartName: 'networkIpAllowlist',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'network_max_connections',
-          dartName: 'networkMaxConnections',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'node_pool',
-          dartName: 'nodePool',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'pitr', dartName: 'pitr', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'pitr_retention_days',
-          dartName: 'pitrRetentionDays',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'replicas',
-          dartName: 'replicas',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'specification',
-          dartName: 'specification',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'sql_api_allowed_statements',
-          dartName: 'sqlApiAllowedStatements',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'sql_api_enabled',
-          dartName: 'sqlApiEnabled',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'sql_api_max_bytes',
-          dartName: 'sqlApiMaxBytes',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'sql_api_max_rows',
-          dartName: 'sqlApiMaxRows',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'sql_api_timeout_seconds',
-          dartName: 'sqlApiTimeoutSeconds',
-          dartType: 'num',
-        ),
-        MigrateGetter(tfName: 'ssl', dartName: 'ssl', dartType: 'bool'),
-        MigrateGetter(tfName: 'status', dartName: 'status', dartType: 'String'),
-        MigrateGetter(tfName: 'storage', dartName: 'storage', dartType: 'num'),
-        MigrateGetter(
-          tfName: 'storage_autoscaling',
-          dartName: 'storageAutoscaling',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'storage_autoscaling_max_gb',
-          dartName: 'storageAutoscalingMaxGb',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'storage_autoscaling_threshold_percent',
-          dartName: 'storageAutoscalingThresholdPercent',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'storage_class',
-          dartName: 'storageClass',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'storage_max_gb',
-          dartName: 'storageMaxGb',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'sync_mode',
-          dartName: 'syncMode',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'version',
-          dartName: 'version',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_mongo_database_status',
-      className: 'DataAppwriteMongoDatabaseStatus',
-      barrel: 'mongo',
-      kind: CatalogKind.dataSource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwriteMongoDatabase',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(
-          tfName: 'connections_current',
-          dartName: 'connectionsCurrent',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'connections_max',
-          dartName: 'connectionsMax',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'effective_sync_mode',
-          dartName: 'effectiveSyncMode',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'engine', dartName: 'engine', dartType: 'String'),
-        MigrateGetter(tfName: 'health', dartName: 'health', dartType: 'String'),
-        MigrateGetter(tfName: 'ready', dartName: 'ready', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'sync_acknowledgements',
-          dartName: 'syncAcknowledgements',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'sync_degraded',
-          dartName: 'syncDegraded',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'sync_mode',
-          dartName: 'syncMode',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'sync_standby_count',
-          dartName: 'syncStandbyCount',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'sync_state_confirmed',
-          dartName: 'syncStateConfirmed',
-          dartType: 'bool',
-        ),
-        MigrateGetter(tfName: 'uptime', dartName: 'uptime', dartType: 'num'),
-        MigrateGetter(
-          tfName: 'version',
-          dartName: 'version',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_mongo_databases',
-      className: 'DataAppwriteMongoDatabases',
-      barrel: 'mongo',
-      kind: CatalogKind.dataSource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'queries',
-          dartName: 'queries',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'total', dartName: 'total', dartType: 'num'),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'queries',
-          dartName: 'queries',
-          dartType: 'List<String>',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_mongo_specifications',
-      className: 'DataAppwriteMongoSpecifications',
-      barrel: 'mongo',
-      kind: CatalogKind.dataSource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_monitor',
-      className: 'AppwriteMonitor',
-      barrel: 'monitor',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'type',
-          dartName: 'type',
-          kind: MigrateSlotKind.enumValue,
-          required: true,
-          dartType: 'MonitorType',
-        ),
-        MigrateSlot(
-          tfName: '',
-          dartName: 'target',
-          kind: MigrateSlotKind.sealed,
-          required: false,
-          wrapped: false,
-          merged: true,
-          variants: <String, String>{
-            'domain': 'MonitorTargetDomain',
-            'host': 'MonitorTargetHost',
-            'url': 'MonitorTargetUrl',
-          },
-        ),
-        MigrateSlot(
-          tfName: 'port',
-          dartName: 'port',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'method',
-          dartName: 'method',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'MonitorMethod',
-        ),
-        MigrateSlot(
-          tfName: 'headers',
-          dartName: 'headers',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'Map<String, String>',
-        ),
-        MigrateSlot(
-          tfName: 'body',
-          dartName: 'body',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'record',
-          dartName: 'record',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'MonitorRecord',
-        ),
-        MigrateSlot(
-          tfName: 'resolver',
-          dartName: 'resolver',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'tls_mode',
-          dartName: 'tlsMode',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'MonitorTlsMode',
-        ),
-        MigrateSlot(
-          tfName: 'window',
-          dartName: 'window',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'rules',
-          dartName: 'rules',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'severity',
-          dartName: 'severity',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'MonitorSeverity',
-        ),
-        MigrateSlot(
-          tfName: 'interval',
-          dartName: 'interval',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'timeout',
-          dartName: 'timeout',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'cooldown',
-          dartName: 'cooldown',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'enabled',
-          dartName: 'enabled',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'escalation_id',
-          dartName: 'escalationId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteEscalation',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'notify',
-          dartName: 'notify',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'status', dartName: 'status', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'body', dartName: 'body', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'cooldown',
-          dartName: 'cooldown',
-          dartType: 'num',
-        ),
-        MigrateGetter(tfName: 'domain', dartName: 'domain', dartType: 'String'),
-        MigrateGetter(tfName: 'enabled', dartName: 'enabled', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'escalation_id',
-          dartName: 'escalationId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'headers',
-          dartName: 'headers',
-          dartType: 'Map<String, String>',
-        ),
-        MigrateGetter(tfName: 'host', dartName: 'host', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'interval',
-          dartName: 'interval',
-          dartType: 'num',
-        ),
-        MigrateGetter(tfName: 'method', dartName: 'method', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'notify',
-          dartName: 'notify',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(tfName: 'port', dartName: 'port', dartType: 'num'),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'record', dartName: 'record', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'resolver',
-          dartName: 'resolver',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'rules',
-          dartName: 'rules',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'severity',
-          dartName: 'severity',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'timeout', dartName: 'timeout', dartType: 'num'),
-        MigrateGetter(
-          tfName: 'tls_mode',
-          dartName: 'tlsMode',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'type', dartName: 'type', dartType: 'String'),
-        MigrateGetter(tfName: 'url', dartName: 'url', dartType: 'String'),
-        MigrateGetter(tfName: 'window', dartName: 'window', dartType: 'num'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_monitor',
-      className: 'DataAppwriteMonitor',
-      barrel: 'monitor',
-      kind: CatalogKind.dataSource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'id',
-          dartName: 'id',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'body', dartName: 'body', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'cooldown',
-          dartName: 'cooldown',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'domain', dartName: 'domain', dartType: 'String'),
-        MigrateGetter(tfName: 'enabled', dartName: 'enabled', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'escalation_id',
-          dartName: 'escalationId',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'host', dartName: 'host', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'interval',
-          dartName: 'interval',
-          dartType: 'num',
-        ),
-        MigrateGetter(tfName: 'method', dartName: 'method', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'notify',
-          dartName: 'notify',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(tfName: 'port', dartName: 'port', dartType: 'num'),
-        MigrateGetter(tfName: 'record', dartName: 'record', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'resolver',
-          dartName: 'resolver',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'rules',
-          dartName: 'rules',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'severity',
-          dartName: 'severity',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'status', dartName: 'status', dartType: 'String'),
-        MigrateGetter(tfName: 'timeout', dartName: 'timeout', dartType: 'num'),
-        MigrateGetter(
-          tfName: 'tls_mode',
-          dartName: 'tlsMode',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'type', dartName: 'type', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'url', dartName: 'url', dartType: 'String'),
-        MigrateGetter(tfName: 'window', dartName: 'window', dartType: 'num'),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_mysql_backup_policy',
-      className: 'AppwriteMysqlBackupPolicy',
-      barrel: 'mysql',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwriteMysqlDatabase',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'enabled',
-          dartName: 'enabled',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'retention',
-          dartName: 'retention',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'schedule',
-          dartName: 'schedule',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'type',
-          dartName: 'type',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'MysqlBackupPolicyType',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'resource_id',
-          dartName: 'resourceId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'resource_type',
-          dartName: 'resourceType',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'resources',
-          dartName: 'resources',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'services',
-          dartName: 'services',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'enabled', dartName: 'enabled', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'retention',
-          dartName: 'retention',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'schedule',
-          dartName: 'schedule',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'type', dartName: 'type', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_mysql_backup_storage',
-      className: 'AppwriteMysqlBackupStorage',
-      barrel: 'mysql',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'access_key',
-          dartName: 'accessKey',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'bucket',
-          dartName: 'bucket',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwriteMysqlDatabase',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'endpoint',
-          dartName: 'endpoint',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'prefix',
-          dartName: 'prefix',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'region',
-          dartName: 'region',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'secret_key',
-          dartName: 'secretKey',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'storage_provider',
-          dartName: 'storageProvider',
-          kind: MigrateSlotKind.enumValue,
-          required: true,
-          dartType: 'MysqlBackupStorageProvider',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'access_key',
-          dartName: 'accessKey',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'bucket', dartName: 'bucket', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'endpoint',
-          dartName: 'endpoint',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'prefix', dartName: 'prefix', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'region', dartName: 'region', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'secret_key',
-          dartName: 'secretKey',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'storage_provider',
-          dartName: 'storageProvider',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_mysql_backups',
-      className: 'DataAppwriteMysqlBackups',
-      barrel: 'mysql',
-      kind: CatalogKind.dataSource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwriteMysqlDatabase',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'queries',
-          dartName: 'queries',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'total', dartName: 'total', dartType: 'num'),
-        MigrateGetter(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'queries',
-          dartName: 'queries',
-          dartType: 'List<String>',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_mysql_branch',
-      className: 'AppwriteMysqlBranch',
-      barrel: 'mysql',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'branch_id',
-          dartName: 'branchId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwriteMysqlDatabase',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'ttl',
-          dartName: 'ttl',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'branch_name',
-          dartName: 'branchName',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'connection_string',
-          dartName: 'connectionString',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'database',
-          dartName: 'database',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'engine', dartName: 'engine', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'expires_at',
-          dartName: 'expiresAt',
-          dartType: 'num',
-        ),
-        MigrateGetter(tfName: 'host', dartName: 'host', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'namespace',
-          dartName: 'namespace',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'password',
-          dartName: 'password',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'port', dartName: 'port', dartType: 'num'),
-        MigrateGetter(tfName: 'ssl', dartName: 'ssl', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'username',
-          dartName: 'username',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'branch_id',
-          dartName: 'branchId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'ttl', dartName: 'ttl', dartType: 'num'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_mysql_database',
-      className: 'AppwriteMysqlDatabase',
-      barrel: 'mysql',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'idle_timeout_minutes',
-          dartName: 'idleTimeoutMinutes',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'maintenance_window_day',
-          dartName: 'maintenanceWindowDay',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'MysqlDatabaseMaintenanceWindowDay',
-        ),
-        MigrateSlot(
-          tfName: 'maintenance_window_hour_utc',
-          dartName: 'maintenanceWindowHourUtc',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'network_idle_timeout_seconds',
-          dartName: 'networkIdleTimeoutSeconds',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'network_ip_allowlist',
-          dartName: 'networkIpAllowlist',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'pitr',
-          dartName: 'pitr',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'pitr_retention_days',
-          dartName: 'pitrRetentionDays',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'replicas',
-          dartName: 'replicas',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'specification',
-          dartName: 'specification',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'sql_api_allowed_statements',
-          dartName: 'sqlApiAllowedStatements',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'sql_api_enabled',
-          dartName: 'sqlApiEnabled',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'sql_api_max_bytes',
-          dartName: 'sqlApiMaxBytes',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'sql_api_max_rows',
-          dartName: 'sqlApiMaxRows',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'sql_api_timeout_seconds',
-          dartName: 'sqlApiTimeoutSeconds',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'status',
-          dartName: 'status',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'MysqlDatabaseStatus',
-        ),
-        MigrateSlot(
-          tfName: 'storage_autoscaling',
-          dartName: 'storageAutoscaling',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'storage_autoscaling_max_gb',
-          dartName: 'storageAutoscalingMaxGb',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'storage_autoscaling_threshold_percent',
-          dartName: 'storageAutoscalingThresholdPercent',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'sync_mode',
-          dartName: 'syncMode',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'MysqlDatabaseSyncMode',
-        ),
-        MigrateSlot(
-          tfName: 'version',
-          dartName: 'version',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'api', dartName: 'api', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'backend',
-          dartName: 'backend',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'backup_enabled',
-          dartName: 'backupEnabled',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'connection_password',
-          dartName: 'connectionPassword',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'connection_port',
-          dartName: 'connectionPort',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'connection_string',
-          dartName: 'connectionString',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'connection_user',
-          dartName: 'connectionUser',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'container_status',
-          dartName: 'containerStatus',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'cpu', dartName: 'cpu', dartType: 'num'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'engine', dartName: 'engine', dartType: 'String'),
-        MigrateGetter(tfName: 'error', dartName: 'error', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'hostname',
-          dartName: 'hostname',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'idle_until',
-          dartName: 'idleUntil',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'last_accessed_at',
-          dartName: 'lastAccessedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'lifecycle_state',
-          dartName: 'lifecycleState',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'memory', dartName: 'memory', dartType: 'num'),
-        MigrateGetter(
-          tfName: 'metrics_enabled',
-          dartName: 'metricsEnabled',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'network_max_connections',
-          dartName: 'networkMaxConnections',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'node_pool',
-          dartName: 'nodePool',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'ssl', dartName: 'ssl', dartType: 'bool'),
-        MigrateGetter(tfName: 'storage', dartName: 'storage', dartType: 'num'),
-        MigrateGetter(
-          tfName: 'storage_class',
-          dartName: 'storageClass',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'storage_max_gb',
-          dartName: 'storageMaxGb',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'idle_timeout_minutes',
-          dartName: 'idleTimeoutMinutes',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'maintenance_window_day',
-          dartName: 'maintenanceWindowDay',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'maintenance_window_hour_utc',
-          dartName: 'maintenanceWindowHourUtc',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'network_idle_timeout_seconds',
-          dartName: 'networkIdleTimeoutSeconds',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'network_ip_allowlist',
-          dartName: 'networkIpAllowlist',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(tfName: 'pitr', dartName: 'pitr', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'pitr_retention_days',
-          dartName: 'pitrRetentionDays',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'replicas',
-          dartName: 'replicas',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'specification',
-          dartName: 'specification',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'sql_api_allowed_statements',
-          dartName: 'sqlApiAllowedStatements',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'sql_api_enabled',
-          dartName: 'sqlApiEnabled',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'sql_api_max_bytes',
-          dartName: 'sqlApiMaxBytes',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'sql_api_max_rows',
-          dartName: 'sqlApiMaxRows',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'sql_api_timeout_seconds',
-          dartName: 'sqlApiTimeoutSeconds',
-          dartType: 'num',
-        ),
-        MigrateGetter(tfName: 'status', dartName: 'status', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'storage_autoscaling',
-          dartName: 'storageAutoscaling',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'storage_autoscaling_max_gb',
-          dartName: 'storageAutoscalingMaxGb',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'storage_autoscaling_threshold_percent',
-          dartName: 'storageAutoscalingThresholdPercent',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'sync_mode',
-          dartName: 'syncMode',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'version',
-          dartName: 'version',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_mysql_database',
-      className: 'DataAppwriteMysqlDatabase',
-      barrel: 'mysql',
-      kind: CatalogKind.dataSource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'id',
-          dartName: 'id',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'api', dartName: 'api', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'backend',
-          dartName: 'backend',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'backup_enabled',
-          dartName: 'backupEnabled',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'connection_password',
-          dartName: 'connectionPassword',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'connection_port',
-          dartName: 'connectionPort',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'connection_string',
-          dartName: 'connectionString',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'connection_user',
-          dartName: 'connectionUser',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'container_status',
-          dartName: 'containerStatus',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'cpu', dartName: 'cpu', dartType: 'num'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'engine', dartName: 'engine', dartType: 'String'),
-        MigrateGetter(tfName: 'error', dartName: 'error', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'hostname',
-          dartName: 'hostname',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'idle_timeout_minutes',
-          dartName: 'idleTimeoutMinutes',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'idle_until',
-          dartName: 'idleUntil',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'last_accessed_at',
-          dartName: 'lastAccessedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'lifecycle_state',
-          dartName: 'lifecycleState',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'maintenance_window_day',
-          dartName: 'maintenanceWindowDay',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'maintenance_window_hour_utc',
-          dartName: 'maintenanceWindowHourUtc',
-          dartType: 'num',
-        ),
-        MigrateGetter(tfName: 'memory', dartName: 'memory', dartType: 'num'),
-        MigrateGetter(
-          tfName: 'metrics_enabled',
-          dartName: 'metricsEnabled',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'network_idle_timeout_seconds',
-          dartName: 'networkIdleTimeoutSeconds',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'network_ip_allowlist',
-          dartName: 'networkIpAllowlist',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'network_max_connections',
-          dartName: 'networkMaxConnections',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'node_pool',
-          dartName: 'nodePool',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'pitr', dartName: 'pitr', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'pitr_retention_days',
-          dartName: 'pitrRetentionDays',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'replicas',
-          dartName: 'replicas',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'specification',
-          dartName: 'specification',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'sql_api_allowed_statements',
-          dartName: 'sqlApiAllowedStatements',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'sql_api_enabled',
-          dartName: 'sqlApiEnabled',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'sql_api_max_bytes',
-          dartName: 'sqlApiMaxBytes',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'sql_api_max_rows',
-          dartName: 'sqlApiMaxRows',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'sql_api_timeout_seconds',
-          dartName: 'sqlApiTimeoutSeconds',
-          dartType: 'num',
-        ),
-        MigrateGetter(tfName: 'ssl', dartName: 'ssl', dartType: 'bool'),
-        MigrateGetter(tfName: 'status', dartName: 'status', dartType: 'String'),
-        MigrateGetter(tfName: 'storage', dartName: 'storage', dartType: 'num'),
-        MigrateGetter(
-          tfName: 'storage_autoscaling',
-          dartName: 'storageAutoscaling',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'storage_autoscaling_max_gb',
-          dartName: 'storageAutoscalingMaxGb',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'storage_autoscaling_threshold_percent',
-          dartName: 'storageAutoscalingThresholdPercent',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'storage_class',
-          dartName: 'storageClass',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'storage_max_gb',
-          dartName: 'storageMaxGb',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'sync_mode',
-          dartName: 'syncMode',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'version',
-          dartName: 'version',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_mysql_database_status',
-      className: 'DataAppwriteMysqlDatabaseStatus',
-      barrel: 'mysql',
-      kind: CatalogKind.dataSource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwriteMysqlDatabase',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(
-          tfName: 'connections_current',
-          dartName: 'connectionsCurrent',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'connections_max',
-          dartName: 'connectionsMax',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'effective_sync_mode',
-          dartName: 'effectiveSyncMode',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'engine', dartName: 'engine', dartType: 'String'),
-        MigrateGetter(tfName: 'health', dartName: 'health', dartType: 'String'),
-        MigrateGetter(tfName: 'ready', dartName: 'ready', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'sync_acknowledgements',
-          dartName: 'syncAcknowledgements',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'sync_degraded',
-          dartName: 'syncDegraded',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'sync_mode',
-          dartName: 'syncMode',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'sync_standby_count',
-          dartName: 'syncStandbyCount',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'sync_state_confirmed',
-          dartName: 'syncStateConfirmed',
-          dartType: 'bool',
-        ),
-        MigrateGetter(tfName: 'uptime', dartName: 'uptime', dartType: 'num'),
-        MigrateGetter(
-          tfName: 'version',
-          dartName: 'version',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_mysql_databases',
-      className: 'DataAppwriteMysqlDatabases',
-      barrel: 'mysql',
-      kind: CatalogKind.dataSource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'queries',
-          dartName: 'queries',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'total', dartName: 'total', dartType: 'num'),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'queries',
-          dartName: 'queries',
-          dartType: 'List<String>',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_mysql_pooler',
-      className: 'AppwriteMysqlPooler',
-      barrel: 'mysql',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwriteMysqlDatabase',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'default_pool_size',
-          dartName: 'defaultPoolSize',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'max_connections',
-          dartName: 'maxConnections',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'mode',
-          dartName: 'mode',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'MysqlPoolerMode',
-        ),
-        MigrateSlot(
-          tfName: 'pooler_cpu_limit',
-          dartName: 'poolerCpuLimit',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'pooler_cpu_request',
-          dartName: 'poolerCpuRequest',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'pooler_memory_limit',
-          dartName: 'poolerMemoryLimit',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'pooler_memory_request',
-          dartName: 'poolerMemoryRequest',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'read_write_splitting',
-          dartName: 'readWriteSplitting',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'enabled', dartName: 'enabled', dartType: 'bool'),
-        MigrateGetter(tfName: 'port', dartName: 'port', dartType: 'num'),
-        MigrateGetter(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'default_pool_size',
-          dartName: 'defaultPoolSize',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'max_connections',
-          dartName: 'maxConnections',
-          dartType: 'num',
-        ),
-        MigrateGetter(tfName: 'mode', dartName: 'mode', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'pooler_cpu_limit',
-          dartName: 'poolerCpuLimit',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'pooler_cpu_request',
-          dartName: 'poolerCpuRequest',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'pooler_memory_limit',
-          dartName: 'poolerMemoryLimit',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'pooler_memory_request',
-          dartName: 'poolerMemoryRequest',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'read_write_splitting',
-          dartName: 'readWriteSplitting',
-          dartType: 'bool',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_mysql_specifications',
-      className: 'DataAppwriteMysqlSpecifications',
-      barrel: 'mysql',
-      kind: CatalogKind.dataSource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_organization_installation',
-      className: 'AppwriteOrganizationInstallation',
-      barrel: 'organization',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'app_id',
-          dartName: 'appId',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'authorization_details',
-          dartName: 'authorizationDetails',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'organization_id',
-          dartName: 'organizationId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'scopes',
-          dartName: 'scopes',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'app_id', dartName: 'appId', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'authorization_details',
-          dartName: 'authorizationDetails',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'organization_id',
-          dartName: 'organizationId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_organization_membership',
-      className: 'AppwriteOrganizationMembership',
-      barrel: 'organization',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: '',
-          dartName: 'member',
-          kind: MigrateSlotKind.sealed,
-          required: true,
-          wrapped: false,
-          merged: true,
-          variants: <String, String>{
-            'user_id': 'OrganizationMembershipMemberUserId',
-            'email': 'OrganizationMembershipMemberEmail',
-          },
-        ),
-        MigrateSlot(
-          tfName: 'roles',
-          dartName: 'roles',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'organization_id',
-          dartName: 'organizationId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'confirm', dartName: 'confirm', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'joined_at',
-          dartName: 'joinedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'user_email',
-          dartName: 'userEmail',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'user_name',
-          dartName: 'userName',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'email', dartName: 'email', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'organization_id',
-          dartName: 'organizationId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'roles',
-          dartName: 'roles',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'user_id',
-          dartName: 'userId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_postgresql_backup_policy',
-      className: 'AppwritePostgresqlBackupPolicy',
-      barrel: 'postgresql',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwritePostgresqlDatabase',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'enabled',
-          dartName: 'enabled',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'retention',
-          dartName: 'retention',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'schedule',
-          dartName: 'schedule',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'type',
-          dartName: 'type',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'PostgresqlBackupPolicyType',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'resource_id',
-          dartName: 'resourceId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'resource_type',
-          dartName: 'resourceType',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'resources',
-          dartName: 'resources',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'services',
-          dartName: 'services',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'enabled', dartName: 'enabled', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'retention',
-          dartName: 'retention',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'schedule',
-          dartName: 'schedule',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'type', dartName: 'type', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_postgresql_backup_storage',
-      className: 'AppwritePostgresqlBackupStorage',
-      barrel: 'postgresql',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'access_key',
-          dartName: 'accessKey',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'bucket',
-          dartName: 'bucket',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwritePostgresqlDatabase',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'endpoint',
-          dartName: 'endpoint',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'prefix',
-          dartName: 'prefix',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'region',
-          dartName: 'region',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'secret_key',
-          dartName: 'secretKey',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'storage_provider',
-          dartName: 'storageProvider',
-          kind: MigrateSlotKind.enumValue,
-          required: true,
-          dartType: 'PostgresqlBackupStorageProvider',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'access_key',
-          dartName: 'accessKey',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'bucket', dartName: 'bucket', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'endpoint',
-          dartName: 'endpoint',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'prefix', dartName: 'prefix', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'region', dartName: 'region', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'secret_key',
-          dartName: 'secretKey',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'storage_provider',
-          dartName: 'storageProvider',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_postgresql_backups',
-      className: 'DataAppwritePostgresqlBackups',
-      barrel: 'postgresql',
-      kind: CatalogKind.dataSource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwritePostgresqlDatabase',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'queries',
-          dartName: 'queries',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'total', dartName: 'total', dartType: 'num'),
-        MigrateGetter(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'queries',
-          dartName: 'queries',
-          dartType: 'List<String>',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_postgresql_branch',
-      className: 'AppwritePostgresqlBranch',
-      barrel: 'postgresql',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'branch_id',
-          dartName: 'branchId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwritePostgresqlDatabase',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'ttl',
-          dartName: 'ttl',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'branch_name',
-          dartName: 'branchName',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'connection_string',
-          dartName: 'connectionString',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'database',
-          dartName: 'database',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'engine', dartName: 'engine', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'expires_at',
-          dartName: 'expiresAt',
-          dartType: 'num',
-        ),
-        MigrateGetter(tfName: 'host', dartName: 'host', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'namespace',
-          dartName: 'namespace',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'password',
-          dartName: 'password',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'port', dartName: 'port', dartType: 'num'),
-        MigrateGetter(tfName: 'ssl', dartName: 'ssl', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'username',
-          dartName: 'username',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'branch_id',
-          dartName: 'branchId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'ttl', dartName: 'ttl', dartType: 'num'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_postgresql_database',
-      className: 'AppwritePostgresqlDatabase',
-      barrel: 'postgresql',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'idle_timeout_minutes',
-          dartName: 'idleTimeoutMinutes',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'maintenance_window_day',
-          dartName: 'maintenanceWindowDay',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'PostgresqlDatabaseMaintenanceWindowDay',
-        ),
-        MigrateSlot(
-          tfName: 'maintenance_window_hour_utc',
-          dartName: 'maintenanceWindowHourUtc',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'network_idle_timeout_seconds',
-          dartName: 'networkIdleTimeoutSeconds',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'network_ip_allowlist',
-          dartName: 'networkIpAllowlist',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'pitr',
-          dartName: 'pitr',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'pitr_retention_days',
-          dartName: 'pitrRetentionDays',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'replicas',
-          dartName: 'replicas',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'specification',
-          dartName: 'specification',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'sql_api_allowed_statements',
-          dartName: 'sqlApiAllowedStatements',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'sql_api_enabled',
-          dartName: 'sqlApiEnabled',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'sql_api_max_bytes',
-          dartName: 'sqlApiMaxBytes',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'sql_api_max_rows',
-          dartName: 'sqlApiMaxRows',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'sql_api_timeout_seconds',
-          dartName: 'sqlApiTimeoutSeconds',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'status',
-          dartName: 'status',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'PostgresqlDatabaseStatus',
-        ),
-        MigrateSlot(
-          tfName: 'storage_autoscaling',
-          dartName: 'storageAutoscaling',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'storage_autoscaling_max_gb',
-          dartName: 'storageAutoscalingMaxGb',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'storage_autoscaling_threshold_percent',
-          dartName: 'storageAutoscalingThresholdPercent',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'sync_mode',
-          dartName: 'syncMode',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'PostgresqlDatabaseSyncMode',
-        ),
-        MigrateSlot(
-          tfName: 'version',
-          dartName: 'version',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'api', dartName: 'api', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'backend',
-          dartName: 'backend',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'backup_enabled',
-          dartName: 'backupEnabled',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'connection_password',
-          dartName: 'connectionPassword',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'connection_port',
-          dartName: 'connectionPort',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'connection_string',
-          dartName: 'connectionString',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'connection_user',
-          dartName: 'connectionUser',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'container_status',
-          dartName: 'containerStatus',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'cpu', dartName: 'cpu', dartType: 'num'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'engine', dartName: 'engine', dartType: 'String'),
-        MigrateGetter(tfName: 'error', dartName: 'error', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'hostname',
-          dartName: 'hostname',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'idle_until',
-          dartName: 'idleUntil',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'last_accessed_at',
-          dartName: 'lastAccessedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'lifecycle_state',
-          dartName: 'lifecycleState',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'memory', dartName: 'memory', dartType: 'num'),
-        MigrateGetter(
-          tfName: 'metrics_enabled',
-          dartName: 'metricsEnabled',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'network_max_connections',
-          dartName: 'networkMaxConnections',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'node_pool',
-          dartName: 'nodePool',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'ssl', dartName: 'ssl', dartType: 'bool'),
-        MigrateGetter(tfName: 'storage', dartName: 'storage', dartType: 'num'),
-        MigrateGetter(
-          tfName: 'storage_class',
-          dartName: 'storageClass',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'storage_max_gb',
-          dartName: 'storageMaxGb',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'idle_timeout_minutes',
-          dartName: 'idleTimeoutMinutes',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'maintenance_window_day',
-          dartName: 'maintenanceWindowDay',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'maintenance_window_hour_utc',
-          dartName: 'maintenanceWindowHourUtc',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'network_idle_timeout_seconds',
-          dartName: 'networkIdleTimeoutSeconds',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'network_ip_allowlist',
-          dartName: 'networkIpAllowlist',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(tfName: 'pitr', dartName: 'pitr', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'pitr_retention_days',
-          dartName: 'pitrRetentionDays',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'replicas',
-          dartName: 'replicas',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'specification',
-          dartName: 'specification',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'sql_api_allowed_statements',
-          dartName: 'sqlApiAllowedStatements',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'sql_api_enabled',
-          dartName: 'sqlApiEnabled',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'sql_api_max_bytes',
-          dartName: 'sqlApiMaxBytes',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'sql_api_max_rows',
-          dartName: 'sqlApiMaxRows',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'sql_api_timeout_seconds',
-          dartName: 'sqlApiTimeoutSeconds',
-          dartType: 'num',
-        ),
-        MigrateGetter(tfName: 'status', dartName: 'status', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'storage_autoscaling',
-          dartName: 'storageAutoscaling',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'storage_autoscaling_max_gb',
-          dartName: 'storageAutoscalingMaxGb',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'storage_autoscaling_threshold_percent',
-          dartName: 'storageAutoscalingThresholdPercent',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'sync_mode',
-          dartName: 'syncMode',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'version',
-          dartName: 'version',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_postgresql_database',
-      className: 'DataAppwritePostgresqlDatabase',
-      barrel: 'postgresql',
-      kind: CatalogKind.dataSource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'id',
-          dartName: 'id',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'api', dartName: 'api', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'backend',
-          dartName: 'backend',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'backup_enabled',
-          dartName: 'backupEnabled',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'connection_password',
-          dartName: 'connectionPassword',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'connection_port',
-          dartName: 'connectionPort',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'connection_string',
-          dartName: 'connectionString',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'connection_user',
-          dartName: 'connectionUser',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'container_status',
-          dartName: 'containerStatus',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'cpu', dartName: 'cpu', dartType: 'num'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'engine', dartName: 'engine', dartType: 'String'),
-        MigrateGetter(tfName: 'error', dartName: 'error', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'hostname',
-          dartName: 'hostname',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'idle_timeout_minutes',
-          dartName: 'idleTimeoutMinutes',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'idle_until',
-          dartName: 'idleUntil',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'last_accessed_at',
-          dartName: 'lastAccessedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'lifecycle_state',
-          dartName: 'lifecycleState',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'maintenance_window_day',
-          dartName: 'maintenanceWindowDay',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'maintenance_window_hour_utc',
-          dartName: 'maintenanceWindowHourUtc',
-          dartType: 'num',
-        ),
-        MigrateGetter(tfName: 'memory', dartName: 'memory', dartType: 'num'),
-        MigrateGetter(
-          tfName: 'metrics_enabled',
-          dartName: 'metricsEnabled',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'network_idle_timeout_seconds',
-          dartName: 'networkIdleTimeoutSeconds',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'network_ip_allowlist',
-          dartName: 'networkIpAllowlist',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'network_max_connections',
-          dartName: 'networkMaxConnections',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'node_pool',
-          dartName: 'nodePool',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'pitr', dartName: 'pitr', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'pitr_retention_days',
-          dartName: 'pitrRetentionDays',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'replicas',
-          dartName: 'replicas',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'specification',
-          dartName: 'specification',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'sql_api_allowed_statements',
-          dartName: 'sqlApiAllowedStatements',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'sql_api_enabled',
-          dartName: 'sqlApiEnabled',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'sql_api_max_bytes',
-          dartName: 'sqlApiMaxBytes',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'sql_api_max_rows',
-          dartName: 'sqlApiMaxRows',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'sql_api_timeout_seconds',
-          dartName: 'sqlApiTimeoutSeconds',
-          dartType: 'num',
-        ),
-        MigrateGetter(tfName: 'ssl', dartName: 'ssl', dartType: 'bool'),
-        MigrateGetter(tfName: 'status', dartName: 'status', dartType: 'String'),
-        MigrateGetter(tfName: 'storage', dartName: 'storage', dartType: 'num'),
-        MigrateGetter(
-          tfName: 'storage_autoscaling',
-          dartName: 'storageAutoscaling',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'storage_autoscaling_max_gb',
-          dartName: 'storageAutoscalingMaxGb',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'storage_autoscaling_threshold_percent',
-          dartName: 'storageAutoscalingThresholdPercent',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'storage_class',
-          dartName: 'storageClass',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'storage_max_gb',
-          dartName: 'storageMaxGb',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'sync_mode',
-          dartName: 'syncMode',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'version',
-          dartName: 'version',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_postgresql_database_status',
-      className: 'DataAppwritePostgresqlDatabaseStatus',
-      barrel: 'postgresql',
-      kind: CatalogKind.dataSource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwritePostgresqlDatabase',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(
-          tfName: 'connections_current',
-          dartName: 'connectionsCurrent',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'connections_max',
-          dartName: 'connectionsMax',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'effective_sync_mode',
-          dartName: 'effectiveSyncMode',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'engine', dartName: 'engine', dartType: 'String'),
-        MigrateGetter(tfName: 'health', dartName: 'health', dartType: 'String'),
-        MigrateGetter(tfName: 'ready', dartName: 'ready', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'sync_acknowledgements',
-          dartName: 'syncAcknowledgements',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'sync_degraded',
-          dartName: 'syncDegraded',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'sync_mode',
-          dartName: 'syncMode',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'sync_standby_count',
-          dartName: 'syncStandbyCount',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'sync_state_confirmed',
-          dartName: 'syncStateConfirmed',
-          dartType: 'bool',
-        ),
-        MigrateGetter(tfName: 'uptime', dartName: 'uptime', dartType: 'num'),
-        MigrateGetter(
-          tfName: 'version',
-          dartName: 'version',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_postgresql_databases',
-      className: 'DataAppwritePostgresqlDatabases',
-      barrel: 'postgresql',
-      kind: CatalogKind.dataSource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'queries',
-          dartName: 'queries',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'total', dartName: 'total', dartType: 'num'),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'queries',
-          dartName: 'queries',
-          dartType: 'List<String>',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_postgresql_extension',
-      className: 'AppwritePostgresqlExtension',
-      barrel: 'postgresql',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwritePostgresqlDatabase',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_postgresql_extensions',
-      className: 'DataAppwritePostgresqlExtensions',
-      barrel: 'postgresql',
-      kind: CatalogKind.dataSource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwritePostgresqlDatabase',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(
-          tfName: 'available',
-          dartName: 'available',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'installed',
-          dartName: 'installed',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_postgresql_pooler',
-      className: 'AppwritePostgresqlPooler',
-      barrel: 'postgresql',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwritePostgresqlDatabase',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'default_pool_size',
-          dartName: 'defaultPoolSize',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'mode',
-          dartName: 'mode',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'PostgresqlPoolerMode',
-        ),
-        MigrateSlot(
-          tfName: 'pooler_cpu_limit',
-          dartName: 'poolerCpuLimit',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'pooler_cpu_request',
-          dartName: 'poolerCpuRequest',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'pooler_memory_limit',
-          dartName: 'poolerMemoryLimit',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'pooler_memory_request',
-          dartName: 'poolerMemoryRequest',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'read_write_splitting',
-          dartName: 'readWriteSplitting',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'enabled', dartName: 'enabled', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'max_connections',
-          dartName: 'maxConnections',
-          dartType: 'num',
-        ),
-        MigrateGetter(tfName: 'port', dartName: 'port', dartType: 'num'),
-        MigrateGetter(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'default_pool_size',
-          dartName: 'defaultPoolSize',
-          dartType: 'num',
-        ),
-        MigrateGetter(tfName: 'mode', dartName: 'mode', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'pooler_cpu_limit',
-          dartName: 'poolerCpuLimit',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'pooler_cpu_request',
-          dartName: 'poolerCpuRequest',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'pooler_memory_limit',
-          dartName: 'poolerMemoryLimit',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'pooler_memory_request',
-          dartName: 'poolerMemoryRequest',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'read_write_splitting',
-          dartName: 'readWriteSplitting',
-          dartType: 'bool',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_postgresql_specifications',
-      className: 'DataAppwritePostgresqlSpecifications',
-      barrel: 'postgresql',
-      kind: CatalogKind.dataSource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_project',
-      className: 'AppwriteProject',
-      barrel: 'project',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'organization_id',
-          dartName: 'organizationId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'region',
-          dartName: 'region',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'status', dartName: 'status', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'team_id',
-          dartName: 'teamId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'organization_id',
-          dartName: 'organizationId',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'region', dartName: 'region', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_project',
-      className: 'DataAppwriteProject',
-      barrel: 'project',
-      kind: CatalogKind.dataSource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'id',
-          dartName: 'id',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'organization_id',
-          dartName: 'organizationId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'region', dartName: 'region', dartType: 'String'),
-        MigrateGetter(tfName: 'status', dartName: 'status', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'team_id',
-          dartName: 'teamId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'organization_id',
-          dartName: 'organizationId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_project_auth_methods',
-      className: 'AppwriteProjectAuthMethods',
-      barrel: 'project',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'anonymous',
-          dartName: 'anonymous',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'email_otp',
-          dartName: 'emailOtp',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'email_password',
-          dartName: 'emailPassword',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'invites',
-          dartName: 'invites',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'jwt',
-          dartName: 'jwt',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'magic_url',
-          dartName: 'magicUrl',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'phone',
-          dartName: 'phone',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'anonymous',
-          dartName: 'anonymous',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'email_otp',
-          dartName: 'emailOtp',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'email_password',
-          dartName: 'emailPassword',
-          dartType: 'bool',
-        ),
-        MigrateGetter(tfName: 'invites', dartName: 'invites', dartType: 'bool'),
-        MigrateGetter(tfName: 'jwt', dartName: 'jwt', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'magic_url',
-          dartName: 'magicUrl',
-          dartType: 'bool',
-        ),
-        MigrateGetter(tfName: 'phone', dartName: 'phone', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_project_auth_policies',
-      className: 'AppwriteProjectAuthPolicies',
-      barrel: 'project',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'password_history',
-          dartName: 'passwordHistory',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'password_dictionary',
-          dartName: 'passwordDictionary',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'password_personal_data',
-          dartName: 'passwordPersonalData',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'password_pwned',
-          dartName: 'passwordPwned',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ProjectAuthPoliciesPasswordPwned',
-        ),
-        MigrateSlot(
-          tfName: 'password_rotation',
-          dartName: 'passwordRotation',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ProjectAuthPoliciesPasswordRotation',
-        ),
-        MigrateSlot(
-          tfName: 'password_strength',
-          dartName: 'passwordStrength',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ProjectAuthPoliciesPasswordStrength',
-        ),
-        MigrateSlot(
-          tfName: 'session_duration',
-          dartName: 'sessionDuration',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'session_limit',
-          dartName: 'sessionLimit',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'session_invalidation',
-          dartName: 'sessionInvalidation',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'session_alert',
-          dartName: 'sessionAlert',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'user_limit',
-          dartName: 'userLimit',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'membership_privacy',
-          dartName: 'membershipPrivacy',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ProjectAuthPoliciesMembershipPrivacy',
-        ),
-        MigrateSlot(
-          tfName: 'mfa_factors',
-          dartName: 'mfaFactors',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ProjectAuthPoliciesMfaFactors',
-        ),
-        MigrateSlot(
-          tfName: 'passkey_rp_id',
-          dartName: 'passkeyRpId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'deny_aliased_email',
-          dartName: 'denyAliasedEmail',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'deny_disposable_email',
-          dartName: 'denyDisposableEmail',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'deny_free_email',
-          dartName: 'denyFreeEmail',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'deny_corporate_email',
-          dartName: 'denyCorporateEmail',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'deny_realtime_guests',
-          dartName: 'denyRealtimeGuests',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'deny_aliased_email',
-          dartName: 'denyAliasedEmail',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'deny_corporate_email',
-          dartName: 'denyCorporateEmail',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'deny_disposable_email',
-          dartName: 'denyDisposableEmail',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'deny_free_email',
-          dartName: 'denyFreeEmail',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'deny_realtime_guests',
-          dartName: 'denyRealtimeGuests',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'passkey_rp_id',
-          dartName: 'passkeyRpId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'password_dictionary',
-          dartName: 'passwordDictionary',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'password_history',
-          dartName: 'passwordHistory',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'password_personal_data',
-          dartName: 'passwordPersonalData',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'session_alert',
-          dartName: 'sessionAlert',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'session_duration',
-          dartName: 'sessionDuration',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'session_invalidation',
-          dartName: 'sessionInvalidation',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'session_limit',
-          dartName: 'sessionLimit',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'user_limit',
-          dartName: 'userLimit',
-          dartType: 'num',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_project_email_template',
-      className: 'AppwriteProjectEmailTemplate',
-      barrel: 'project',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'type',
-          dartName: 'type',
-          kind: MigrateSlotKind.enumValue,
-          required: true,
-          dartType: 'ProjectEmailTemplateType',
-        ),
-        MigrateSlot(
-          tfName: 'locale',
-          dartName: 'locale',
-          kind: MigrateSlotKind.enumValue,
-          required: true,
-          dartType: 'ProjectEmailTemplateLocale',
-        ),
-        MigrateSlot(
-          tfName: 'subject',
-          dartName: 'subject',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'message',
-          dartName: 'message',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'sender_name',
-          dartName: 'senderName',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'sender_email',
-          dartName: 'senderEmail',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'reply_to_name',
-          dartName: 'replyToName',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'reply_to_email',
-          dartName: 'replyToEmail',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'locale', dartName: 'locale', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'message',
-          dartName: 'message',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'reply_to_email',
-          dartName: 'replyToEmail',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'reply_to_name',
-          dartName: 'replyToName',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'sender_email',
-          dartName: 'senderEmail',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'sender_name',
-          dartName: 'senderName',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'subject',
-          dartName: 'subject',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'type', dartName: 'type', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_project_environment',
-      className: 'AppwriteProjectEnvironment',
-      barrel: 'project',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'resources',
-          dartName: 'resources',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          dartType: 'ProjectEnvironmentResources',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'resources',
-          dartName: 'resources',
-          dartType: 'List<String>',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_project_key',
-      className: 'AppwriteProjectKey',
-      barrel: 'project',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'expire',
-          dartName: 'expire',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'organization_id',
-          dartName: 'organizationId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'scopes',
-          dartName: 'scopes',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'List<String>',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'accessed_at',
-          dartName: 'accessedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'sdks',
-          dartName: 'sdks',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(tfName: 'secret', dartName: 'secret', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'expire', dartName: 'expire', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'organization_id',
-          dartName: 'organizationId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'scopes',
-          dartName: 'scopes',
-          dartType: 'List<String>',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_project_labels',
-      className: 'AppwriteProjectLabels',
-      barrel: 'project',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'labels',
-          dartName: 'labels',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'labels',
-          dartName: 'labels',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_project_ldap',
-      className: 'AppwriteProjectLdap',
-      barrel: 'project',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'hosts',
-          dartName: 'hosts',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'port',
-          dartName: 'port',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'encryption',
-          dartName: 'encryption',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'ProjectLdapEncryption',
-        ),
-        MigrateSlot(
-          tfName: 'certificate',
-          dartName: 'certificate',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'verification',
-          dartName: 'verification',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'base_dn',
-          dartName: 'baseDn',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'bind_dn',
-          dartName: 'bindDn',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'bind_password_wo',
-          dartName: 'bindPasswordWo',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'bind_password_wo_version',
-          dartName: 'bindPasswordWoVersion',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'user_filter',
-          dartName: 'userFilter',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'required_group_dn',
-          dartName: 'requiredGroupDn',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'id_attribute',
-          dartName: 'idAttribute',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'email_attribute',
-          dartName: 'emailAttribute',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'name_attribute',
-          dartName: 'nameAttribute',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'phone_attribute',
-          dartName: 'phoneAttribute',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'timeout',
-          dartName: 'timeout',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'enabled',
-          dartName: 'enabled',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'base_dn',
-          dartName: 'baseDn',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'bind_dn',
-          dartName: 'bindDn',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'bind_password_wo_version',
-          dartName: 'bindPasswordWoVersion',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'certificate',
-          dartName: 'certificate',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'email_attribute',
-          dartName: 'emailAttribute',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'enabled', dartName: 'enabled', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'encryption',
-          dartName: 'encryption',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'hosts',
-          dartName: 'hosts',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'id_attribute',
-          dartName: 'idAttribute',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'name_attribute',
-          dartName: 'nameAttribute',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'phone_attribute',
-          dartName: 'phoneAttribute',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'port', dartName: 'port', dartType: 'num'),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'required_group_dn',
-          dartName: 'requiredGroupDn',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'timeout', dartName: 'timeout', dartType: 'num'),
-        MigrateGetter(
-          tfName: 'user_filter',
-          dartName: 'userFilter',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'verification',
-          dartName: 'verification',
-          dartType: 'bool',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_project_mock_phone',
-      className: 'AppwriteProjectMockPhone',
-      barrel: 'project',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'number',
-          dartName: 'number',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'otp',
-          dartName: 'otp',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'number', dartName: 'number', dartType: 'String'),
-        MigrateGetter(tfName: 'otp', dartName: 'otp', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_project_oauth_provider',
-      className: 'AppwriteProjectOauthProvider',
-      barrel: 'project',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'provider_id',
-          dartName: 'providerId',
-          kind: MigrateSlotKind.enumValue,
-          required: true,
-          dartType: 'ProjectOauthProviderName',
-        ),
-        MigrateSlot(
-          tfName: 'client_id',
-          dartName: 'clientId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: '',
-          dartName: 'clientSecret',
-          kind: MigrateSlotKind.sealed,
-          required: false,
-          wrapped: false,
-          merged: true,
-          variants: <String, String>{
-            'client_secret': 'ProjectOauthProviderClientSecretChoice',
-            'client_secret_wo': 'ProjectOauthProviderClientSecretWo',
-          },
-        ),
-        MigrateSlot(
-          tfName: 'client_secret_wo_version',
-          dartName: 'clientSecretWoVersion',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'enabled',
-          dartName: 'enabled',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'prompt',
-          dartName: 'prompt',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'max_age',
-          dartName: 'maxAge',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'key_id',
-          dartName: 'keyId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'team_id',
-          dartName: 'teamId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'tenant',
-          dartName: 'tenant',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'domain',
-          dartName: 'domain',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'endpoint',
-          dartName: 'endpoint',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'realm_name',
-          dartName: 'realmName',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'authorization_server_id',
-          dartName: 'authorizationServerId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'well_known_url',
-          dartName: 'wellKnownUrl',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'authorization_url',
-          dartName: 'authorizationUrl',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'token_url',
-          dartName: 'tokenUrl',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'user_info_url',
-          dartName: 'userInfoUrl',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'native_enabled',
-          dartName: 'nativeEnabled',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'native_client_ids',
-          dartName: 'nativeClientIds',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'authorization_server_id',
-          dartName: 'authorizationServerId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'authorization_url',
-          dartName: 'authorizationUrl',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'client_id',
-          dartName: 'clientId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'client_secret',
-          dartName: 'clientSecret',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'client_secret_wo_version',
-          dartName: 'clientSecretWoVersion',
-          dartType: 'num',
-        ),
-        MigrateGetter(tfName: 'domain', dartName: 'domain', dartType: 'String'),
-        MigrateGetter(tfName: 'enabled', dartName: 'enabled', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'endpoint',
-          dartName: 'endpoint',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'key_id', dartName: 'keyId', dartType: 'String'),
-        MigrateGetter(tfName: 'max_age', dartName: 'maxAge', dartType: 'num'),
-        MigrateGetter(
-          tfName: 'native_client_ids',
-          dartName: 'nativeClientIds',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'native_enabled',
-          dartName: 'nativeEnabled',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'prompt',
-          dartName: 'prompt',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'provider_id',
-          dartName: 'providerId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'realm_name',
-          dartName: 'realmName',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'team_id',
-          dartName: 'teamId',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'tenant', dartName: 'tenant', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'token_url',
-          dartName: 'tokenUrl',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'user_info_url',
-          dartName: 'userInfoUrl',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'well_known_url',
-          dartName: 'wellKnownUrl',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_project_platform',
-      className: 'AppwriteProjectPlatform',
-      barrel: 'project',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'type',
-          dartName: 'type',
-          kind: MigrateSlotKind.enumValue,
-          required: true,
-          dartType: 'ProjectPlatformType',
-        ),
-        MigrateSlot(
-          tfName: '',
-          dartName: 'identifier',
-          kind: MigrateSlotKind.sealed,
-          required: true,
-          wrapped: false,
-          merged: true,
-          variants: <String, String>{
-            'application_id': 'ProjectPlatformIdentifierApplicationId',
-            'bundle_identifier': 'ProjectPlatformBundleIdentifier',
-            'hostname': 'ProjectPlatformIdentifierHostname',
-            'package_identifier_name':
-                'ProjectPlatformIdentifierPackageIdentifierName',
-            'package_name': 'ProjectPlatformIdentifierPackageName',
-          },
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'application_id',
-          dartName: 'applicationId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'bundle_identifier',
-          dartName: 'bundleIdentifier',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'hostname',
-          dartName: 'hostname',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'package_identifier_name',
-          dartName: 'packageIdentifierName',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'package_name',
-          dartName: 'packageName',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'type', dartName: 'type', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_project_prefs',
-      className: 'AppwriteProjectPrefs',
-      barrel: 'project',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'prefs',
-          dartName: 'prefs',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'prefs', dartName: 'prefs', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_project_protocols',
-      className: 'AppwriteProjectProtocols',
-      barrel: 'project',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'graphql',
-          dartName: 'graphql',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'rest',
-          dartName: 'rest',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'websocket',
-          dartName: 'websocket',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'graphql', dartName: 'graphql', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'rest', dartName: 'rest', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'websocket',
-          dartName: 'websocket',
-          dartType: 'bool',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_project_services',
-      className: 'AppwriteProjectServices',
-      barrel: 'project',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'account',
-          dartName: 'account',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'advisor',
-          dartName: 'advisor',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'avatars',
-          dartName: 'avatars',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'databases',
-          dartName: 'databases',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'functions',
-          dartName: 'functions',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'graphql',
-          dartName: 'graphql',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'health',
-          dartName: 'health',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'locale',
-          dartName: 'locale',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'messaging',
-          dartName: 'messaging',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'migrations',
-          dartName: 'migrations',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'proxy',
-          dartName: 'proxy',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'sites',
-          dartName: 'sites',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'storage',
-          dartName: 'storage',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'tablesdb',
-          dartName: 'tablesdb',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'teams',
-          dartName: 'teams',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'users',
-          dartName: 'users',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'vcs',
-          dartName: 'vcs',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'account', dartName: 'account', dartType: 'bool'),
-        MigrateGetter(tfName: 'advisor', dartName: 'advisor', dartType: 'bool'),
-        MigrateGetter(tfName: 'avatars', dartName: 'avatars', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'databases',
-          dartName: 'databases',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'functions',
-          dartName: 'functions',
-          dartType: 'bool',
-        ),
-        MigrateGetter(tfName: 'graphql', dartName: 'graphql', dartType: 'bool'),
-        MigrateGetter(tfName: 'health', dartName: 'health', dartType: 'bool'),
-        MigrateGetter(tfName: 'locale', dartName: 'locale', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'messaging',
-          dartName: 'messaging',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'migrations',
-          dartName: 'migrations',
-          dartType: 'bool',
-        ),
-        MigrateGetter(tfName: 'project', dartName: 'project', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'proxy', dartName: 'proxy', dartType: 'bool'),
-        MigrateGetter(tfName: 'sites', dartName: 'sites', dartType: 'bool'),
-        MigrateGetter(tfName: 'storage', dartName: 'storage', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'tablesdb',
-          dartName: 'tablesdb',
-          dartType: 'bool',
-        ),
-        MigrateGetter(tfName: 'teams', dartName: 'teams', dartType: 'bool'),
-        MigrateGetter(tfName: 'users', dartName: 'users', dartType: 'bool'),
-        MigrateGetter(tfName: 'vcs', dartName: 'vcs', dartType: 'bool'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_project_smtp',
-      className: 'AppwriteProjectSmtp',
-      barrel: 'project',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'host',
-          dartName: 'host',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'port',
-          dartName: 'port',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'secure',
-          dartName: 'secure',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'ProjectSmtpSecure',
-        ),
-        MigrateSlot(
-          tfName: 'username',
-          dartName: 'username',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: '',
-          dartName: 'password',
-          kind: MigrateSlotKind.sealed,
-          required: false,
-          wrapped: false,
-          merged: true,
-          variants: <String, String>{
-            'password': 'ProjectSmtpPasswordChoice',
-            'password_wo': 'ProjectSmtpPasswordWo',
-          },
-        ),
-        MigrateSlot(
-          tfName: 'password_wo_version',
-          dartName: 'passwordWoVersion',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'sender_email',
-          dartName: 'senderEmail',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'sender_name',
-          dartName: 'senderName',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'reply_to_email',
-          dartName: 'replyToEmail',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'reply_to_name',
-          dartName: 'replyToName',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'enabled',
-          dartName: 'enabled',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'enabled', dartName: 'enabled', dartType: 'bool'),
-        MigrateGetter(tfName: 'host', dartName: 'host', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'password',
-          dartName: 'password',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'password_wo_version',
-          dartName: 'passwordWoVersion',
-          dartType: 'num',
-        ),
-        MigrateGetter(tfName: 'port', dartName: 'port', dartType: 'num'),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'reply_to_email',
-          dartName: 'replyToEmail',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'reply_to_name',
-          dartName: 'replyToName',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'secure', dartName: 'secure', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'sender_email',
-          dartName: 'senderEmail',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'sender_name',
-          dartName: 'senderName',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'username',
-          dartName: 'username',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_project_variable',
-      className: 'AppwriteProjectVariable',
-      barrel: 'project',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'key',
-          dartName: 'key',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: '',
-          dartName: 'value',
-          kind: MigrateSlotKind.sealed,
-          required: true,
-          wrapped: false,
-          merged: true,
-          variants: <String, String>{
-            'value': 'ProjectVariableValueChoice',
-            'value_wo': 'ProjectVariableValueWo',
-          },
-        ),
-        MigrateSlot(
-          tfName: 'value_wo_version',
-          dartName: 'valueWoVersion',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'secret',
-          dartName: 'secret',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'key', dartName: 'key', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'secret', dartName: 'secret', dartType: 'bool'),
-        MigrateGetter(tfName: 'value', dartName: 'value', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'value_wo_version',
-          dartName: 'valueWoVersion',
-          dartType: 'num',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_proxy_rule',
-      className: 'AppwriteProxyRule',
-      barrel: 'proxy',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'branch',
-          dartName: 'branch',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'domain',
-          dartName: 'domain',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'redirect_resource_type',
-          dartName: 'redirectResourceType',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'ProxyRuleRedirectResourceType',
-        ),
-        MigrateSlot(
-          tfName: 'redirect_status_code',
-          dartName: 'redirectStatusCode',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'redirect_url',
-          dartName: 'redirectUrl',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'resource_id',
-          dartName: 'resourceId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'type',
-          dartName: 'type',
-          kind: MigrateSlotKind.enumValue,
-          required: true,
-          dartType: 'ProxyRuleType',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'logs', dartName: 'logs', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'renew_at',
-          dartName: 'renewAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'status', dartName: 'status', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'branch', dartName: 'branch', dartType: 'String'),
-        MigrateGetter(tfName: 'domain', dartName: 'domain', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'redirect_resource_type',
-          dartName: 'redirectResourceType',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'redirect_status_code',
-          dartName: 'redirectStatusCode',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'redirect_url',
-          dartName: 'redirectUrl',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'resource_id',
-          dartName: 'resourceId',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'type', dartName: 'type', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_proxy_rule',
-      className: 'DataAppwriteProxyRule',
-      barrel: 'proxy',
-      kind: CatalogKind.dataSource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: '',
-          dartName: 'identifier',
-          kind: MigrateSlotKind.sealed,
-          required: true,
-          wrapped: false,
-          merged: true,
-          variants: <String, String>{
-            'id': 'DataProxyRuleIdentifierId',
-            'domain': 'DataProxyRuleIdentifierDomain',
-          },
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'branch', dartName: 'branch', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'logs', dartName: 'logs', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'redirect_resource_type',
-          dartName: 'redirectResourceType',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'redirect_status_code',
-          dartName: 'redirectStatusCode',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'redirect_url',
-          dartName: 'redirectUrl',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'renew_at',
-          dartName: 'renewAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'resource_id',
-          dartName: 'resourceId',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'status', dartName: 'status', dartType: 'String'),
-        MigrateGetter(tfName: 'type', dartName: 'type', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'domain', dartName: 'domain', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_site',
-      className: 'AppwriteSite',
-      barrel: 'sites',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'adapter',
-          dartName: 'adapter',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'analytics',
-          dartName: 'analytics',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'build_command',
-          dartName: 'buildCommand',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'build_runtime',
-          dartName: 'buildRuntime',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'build_specification',
-          dartName: 'buildSpecification',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'deployment_retention',
-          dartName: 'deploymentRetention',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'enabled',
-          dartName: 'enabled',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'fallback_file',
-          dartName: 'fallbackFile',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'framework',
-          dartName: 'framework',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'install_command',
-          dartName: 'installCommand',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'installation_id',
-          dartName: 'installationId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'logging',
-          dartName: 'logging',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'output_directory',
-          dartName: 'outputDirectory',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'provider_branch',
-          dartName: 'providerBranch',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'provider_repository_id',
-          dartName: 'providerRepositoryId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'provider_root_directory',
-          dartName: 'providerRootDirectory',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'provider_silent_mode',
-          dartName: 'providerSilentMode',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'runtime_specification',
-          dartName: 'runtimeSpecification',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'start_command',
-          dartName: 'startCommand',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'timeout',
-          dartName: 'timeout',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'deployment_id',
-          dartName: 'deploymentId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'adapter',
-          dartName: 'adapter',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'analytics',
-          dartName: 'analytics',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'build_command',
-          dartName: 'buildCommand',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'build_runtime',
-          dartName: 'buildRuntime',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'build_specification',
-          dartName: 'buildSpecification',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'deployment_retention',
-          dartName: 'deploymentRetention',
-          dartType: 'num',
-        ),
-        MigrateGetter(tfName: 'enabled', dartName: 'enabled', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'fallback_file',
-          dartName: 'fallbackFile',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'framework',
-          dartName: 'framework',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'install_command',
-          dartName: 'installCommand',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'installation_id',
-          dartName: 'installationId',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'logging', dartName: 'logging', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'output_directory',
-          dartName: 'outputDirectory',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'provider_branch',
-          dartName: 'providerBranch',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'provider_repository_id',
-          dartName: 'providerRepositoryId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'provider_root_directory',
-          dartName: 'providerRootDirectory',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'provider_silent_mode',
-          dartName: 'providerSilentMode',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'runtime_specification',
-          dartName: 'runtimeSpecification',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'start_command',
-          dartName: 'startCommand',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'timeout', dartName: 'timeout', dartType: 'num'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_site',
-      className: 'DataAppwriteSite',
-      barrel: 'sites',
-      kind: CatalogKind.dataSource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'id',
-          dartName: 'id',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'analytics',
-          dartName: 'analytics',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'build_command',
-          dartName: 'buildCommand',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'build_runtime',
-          dartName: 'buildRuntime',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'deployment_id',
-          dartName: 'deploymentId',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'enabled', dartName: 'enabled', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'framework',
-          dartName: 'framework',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'install_command',
-          dartName: 'installCommand',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'logging', dartName: 'logging', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'output_directory',
-          dartName: 'outputDirectory',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'timeout', dartName: 'timeout', dartType: 'num'),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_site_deployment',
-      className: 'AppwriteSiteDeployment',
-      barrel: 'sites',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'activate',
-          dartName: 'activate',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'build_command',
-          dartName: 'buildCommand',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'code_hash',
-          dartName: 'codeHash',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'code_path',
-          dartName: 'codePath',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'install_command',
-          dartName: 'installCommand',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'output_directory',
-          dartName: 'outputDirectory',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'owner',
-          dartName: 'owner',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'reference',
-          dartName: 'reference',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'repository',
-          dartName: 'repository',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'root_directory',
-          dartName: 'rootDirectory',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'site_id',
-          dartName: 'siteId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwriteSite',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'source_type',
-          dartName: 'sourceType',
-          kind: MigrateSlotKind.enumValue,
-          required: true,
-          dartType: 'SiteDeploymentSourceType',
-        ),
-        MigrateSlot(
-          tfName: 'type',
-          dartName: 'type',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'wait_for_ready',
-          dartName: 'waitForReady',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'build_duration',
-          dartName: 'buildDuration',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'build_logs',
-          dartName: 'buildLogs',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'build_size',
-          dartName: 'buildSize',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'source_size',
-          dartName: 'sourceSize',
-          dartType: 'num',
-        ),
-        MigrateGetter(tfName: 'status', dartName: 'status', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'total_size',
-          dartName: 'totalSize',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'activate',
-          dartName: 'activate',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'build_command',
-          dartName: 'buildCommand',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'code_hash',
-          dartName: 'codeHash',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'code_path',
-          dartName: 'codePath',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'install_command',
-          dartName: 'installCommand',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'output_directory',
-          dartName: 'outputDirectory',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'owner', dartName: 'owner', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'reference',
-          dartName: 'reference',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'repository',
-          dartName: 'repository',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'root_directory',
-          dartName: 'rootDirectory',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'site_id',
-          dartName: 'siteId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'source_type',
-          dartName: 'sourceType',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'type', dartName: 'type', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'wait_for_ready',
-          dartName: 'waitForReady',
-          dartType: 'bool',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_site_variable',
-      className: 'AppwriteSiteVariable',
-      barrel: 'sites',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'key',
-          dartName: 'key',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'secret',
-          dartName: 'secret',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'site_id',
-          dartName: 'siteId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwriteSite',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: '',
-          dartName: 'value',
-          kind: MigrateSlotKind.sealed,
-          required: true,
-          wrapped: false,
-          merged: true,
-          variants: <String, String>{
-            'value': 'SiteVariableValueChoice',
-            'value_wo': 'SiteVariableValueWo',
-          },
-        ),
-        MigrateSlot(
-          tfName: 'value_wo_version',
-          dartName: 'valueWoVersion',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'key', dartName: 'key', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'secret', dartName: 'secret', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'site_id',
-          dartName: 'siteId',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'value', dartName: 'value', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'value_wo_version',
-          dartName: 'valueWoVersion',
-          dartType: 'num',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_storage_bucket',
-      className: 'AppwriteStorageBucket',
-      barrel: 'storage',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'enabled',
-          dartName: 'enabled',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'file_security',
-          dartName: 'fileSecurity',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'maximum_file_size',
-          dartName: 'maximumFileSize',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'allowed_file_extensions',
-          dartName: 'allowedFileExtensions',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'compression',
-          dartName: 'compression',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'StorageBucketCompression',
-        ),
-        MigrateSlot(
-          tfName: 'encryption',
-          dartName: 'encryption',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'antivirus',
-          dartName: 'antivirus',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'permissions',
-          dartName: 'permissions',
-          kind: MigrateSlotKind.principal,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          dartType: 'AppwritePermission',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'allowed_file_extensions',
-          dartName: 'allowedFileExtensions',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'antivirus',
-          dartName: 'antivirus',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'compression',
-          dartName: 'compression',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'enabled', dartName: 'enabled', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'encryption',
-          dartName: 'encryption',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'file_security',
-          dartName: 'fileSecurity',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'maximum_file_size',
-          dartName: 'maximumFileSize',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'permissions',
-          dartName: 'permissions',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'transformations',
-          dartName: 'transformations',
-          dartType: 'bool',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_storage_bucket',
-      className: 'DataAppwriteStorageBucket',
-      barrel: 'storage',
-      kind: CatalogKind.dataSource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'id',
-          dartName: 'id',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'allowed_file_extensions',
-          dartName: 'allowedFileExtensions',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'antivirus',
-          dartName: 'antivirus',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'compression',
-          dartName: 'compression',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'enabled', dartName: 'enabled', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'encryption',
-          dartName: 'encryption',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'file_security',
-          dartName: 'fileSecurity',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'maximum_file_size',
-          dartName: 'maximumFileSize',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_storage_file',
-      className: 'AppwriteStorageFile',
-      barrel: 'storage',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'bucket_id',
-          dartName: 'bucketId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwriteStorageBucket',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'file_path',
-          dartName: 'filePath',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'permissions',
-          dartName: 'permissions',
-          kind: MigrateSlotKind.principal,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          dartType: 'AppwritePermission',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'mime_type',
-          dartName: 'mimeType',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'size_original',
-          dartName: 'sizeOriginal',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'bucket_id',
-          dartName: 'bucketId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'file_path',
-          dartName: 'filePath',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'permissions',
-          dartName: 'permissions',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_storage_file_token',
-      className: 'AppwriteStorageFileToken',
-      barrel: 'storage',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'bucket_id',
-          dartName: 'bucketId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwriteStorageBucket',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'file_id',
-          dartName: 'fileId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwriteStorageFile',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'expire',
-          dartName: 'expire',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'accessed_at',
-          dartName: 'accessedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'secret', dartName: 'secret', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'bucket_id',
-          dartName: 'bucketId',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'expire', dartName: 'expire', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'file_id',
-          dartName: 'fileId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_tablesdb',
-      className: 'AppwriteTablesdb',
-      barrel: 'tablesdb',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'enabled',
-          dartName: 'enabled',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'enabled', dartName: 'enabled', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_tablesdb',
-      className: 'DataAppwriteTablesdb',
-      barrel: 'tablesdb',
-      kind: CatalogKind.dataSource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'id',
-          dartName: 'id',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'enabled', dartName: 'enabled', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_tablesdb_column',
-      className: 'AppwriteTablesdbColumn',
-      barrel: 'tablesdb',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwriteTablesdb',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'table_id',
-          dartName: 'tableId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwriteTablesdbTable',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'type',
-          dartName: 'type',
-          kind: MigrateSlotKind.enumValue,
-          required: true,
-          dartType: 'TablesdbColumnType',
-        ),
-        MigrateSlot(
-          tfName: 'key',
-          dartName: 'key',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'required',
-          dartName: 'columnRequired',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'default',
-          dartName: 'defaultValue',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'size',
-          dartName: 'size',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'array',
-          dartName: 'array',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'elements',
-          dartName: 'elements',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'encrypt',
-          dartName: 'encrypt',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'float_max',
-          dartName: 'floatMax',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'float_min',
-          dartName: 'floatMin',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'max',
-          dartName: 'max',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'min',
-          dartName: 'min',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'on_delete',
-          dartName: 'onDelete',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'related_table_id',
-          dartName: 'relatedTableId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteTablesdbTable',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'relationship_type',
-          dartName: 'relationshipType',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'two_way',
-          dartName: 'twoWay',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'two_way_key',
-          dartName: 'twoWayKey',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'array', dartName: 'array', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'default',
-          dartName: 'defaultAttr',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'elements',
-          dartName: 'elements',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(tfName: 'encrypt', dartName: 'encrypt', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'float_max',
-          dartName: 'floatMax',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'float_min',
-          dartName: 'floatMin',
-          dartType: 'num',
-        ),
-        MigrateGetter(tfName: 'key', dartName: 'key', dartType: 'String'),
-        MigrateGetter(tfName: 'max', dartName: 'max', dartType: 'num'),
-        MigrateGetter(tfName: 'min', dartName: 'min', dartType: 'num'),
-        MigrateGetter(
-          tfName: 'on_delete',
-          dartName: 'onDelete',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'related_table_id',
-          dartName: 'relatedTableId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'relationship_type',
-          dartName: 'relationshipType',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'required',
-          dartName: 'required',
-          dartType: 'bool',
-        ),
-        MigrateGetter(tfName: 'size', dartName: 'size', dartType: 'num'),
-        MigrateGetter(
-          tfName: 'table_id',
-          dartName: 'tableId',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'two_way', dartName: 'twoWay', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'two_way_key',
-          dartName: 'twoWayKey',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'type', dartName: 'type', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_tablesdb_index',
-      className: 'AppwriteTablesdbIndex',
-      barrel: 'tablesdb',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'columns',
-          dartName: 'columns',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          repeated: true,
-          wrapped: false,
-          dartType: 'AppwriteTablesdbColumn',
-          attribute: 'key',
-        ),
-        MigrateSlot(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwriteTablesdb',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'key',
-          dartName: 'key',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'orders',
-          dartName: 'orders',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'table_id',
-          dartName: 'tableId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwriteTablesdbTable',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'type',
-          dartName: 'type',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'columns',
-          dartName: 'columns',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'key', dartName: 'key', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'orders',
-          dartName: 'orders',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'table_id',
-          dartName: 'tableId',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'type', dartName: 'type', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_tablesdb_row',
-      className: 'AppwriteTablesdbRow',
-      barrel: 'tablesdb',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'data',
-          dartName: 'data',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwriteTablesdb',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'permissions',
-          dartName: 'permissions',
-          kind: MigrateSlotKind.principal,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          dartType: 'AppwritePermission',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'table_id',
-          dartName: 'tableId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwriteTablesdbTable',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'data', dartName: 'data', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'permissions',
-          dartName: 'permissions',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'table_id',
-          dartName: 'tableId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_tablesdb_table',
-      className: 'AppwriteTablesdbTable',
-      barrel: 'tablesdb',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwriteTablesdb',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'enabled',
-          dartName: 'enabled',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'permissions',
-          dartName: 'permissions',
-          kind: MigrateSlotKind.principal,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          dartType: 'AppwritePermission',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'row_security',
-          dartName: 'rowSecurity',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'enabled', dartName: 'enabled', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'permissions',
-          dartName: 'permissions',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'row_security',
-          dartName: 'rowSecurity',
-          dartType: 'bool',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_vectorsdb',
-      className: 'AppwriteVectorsdb',
-      barrel: 'vectorsdb',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'enabled',
-          dartName: 'enabled',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'specification',
-          dartName: 'specification',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'replicas',
-          dartName: 'replicas',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'sync_mode',
-          dartName: 'syncMode',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'VectorsdbSyncMode',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'engine', dartName: 'engine', dartType: 'String'),
-        MigrateGetter(tfName: 'status', dartName: 'status', dartType: 'String'),
-        MigrateGetter(tfName: 'type', dartName: 'type', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'enabled', dartName: 'enabled', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'replicas',
-          dartName: 'replicas',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'specification',
-          dartName: 'specification',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'sync_mode',
-          dartName: 'syncMode',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_vectorsdb',
-      className: 'DataAppwriteVectorsdb',
-      barrel: 'vectorsdb',
-      kind: CatalogKind.dataSource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'id',
-          dartName: 'id',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'enabled', dartName: 'enabled', dartType: 'bool'),
-        MigrateGetter(tfName: 'engine', dartName: 'engine', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'replicas',
-          dartName: 'replicas',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'specification',
-          dartName: 'specification',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'status', dartName: 'status', dartType: 'String'),
-        MigrateGetter(tfName: 'type', dartName: 'type', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_vectorsdb_collection',
-      className: 'AppwriteVectorsdbCollection',
-      barrel: 'vectorsdb',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwriteVectorsdb',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'dimension',
-          dartName: 'dimension',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'permissions',
-          dartName: 'permissions',
-          kind: MigrateSlotKind.principal,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          dartType: 'AppwritePermission',
-        ),
-        MigrateSlot(
-          tfName: 'document_security',
-          dartName: 'documentSecurity',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'enabled',
-          dartName: 'enabled',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'attributes',
-          dartName: 'attributes',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'dimension',
-          dartName: 'dimension',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'document_security',
-          dartName: 'documentSecurity',
-          dartType: 'bool',
-        ),
-        MigrateGetter(tfName: 'enabled', dartName: 'enabled', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'permissions',
-          dartName: 'permissions',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_vectorsdb_document',
-      className: 'AppwriteVectorsdbDocument',
-      barrel: 'vectorsdb',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwriteVectorsdb',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'collection_id',
-          dartName: 'collectionId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwriteVectorsdbCollection',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'data',
-          dartName: 'data',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'permissions',
-          dartName: 'permissions',
-          kind: MigrateSlotKind.principal,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          dartType: 'AppwritePermission',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'collection_id',
-          dartName: 'collectionId',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'data', dartName: 'data', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'permissions',
-          dartName: 'permissions',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_vectorsdb_index',
-      className: 'AppwriteVectorsdbIndex',
-      barrel: 'vectorsdb',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwriteVectorsdb',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'collection_id',
-          dartName: 'collectionId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'AppwriteVectorsdbCollection',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'key',
-          dartName: 'key',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'type',
-          dartName: 'type',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'attributes',
-          dartName: 'attributes',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'orders',
-          dartName: 'orders',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'lengths',
-          dartName: 'lengths',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<num>',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'error', dartName: 'error', dartType: 'String'),
-        MigrateGetter(tfName: 'status', dartName: 'status', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'attributes',
-          dartName: 'attributes',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'collection_id',
-          dartName: 'collectionId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'database_id',
-          dartName: 'databaseId',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'key', dartName: 'key', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'lengths',
-          dartName: 'lengths',
-          dartType: 'List<num>',
-        ),
-        MigrateGetter(
-          tfName: 'orders',
-          dartName: 'orders',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'type', dartName: 'type', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_vectorsdb_specifications',
-      className: 'DataAppwriteVectorsdbSpecifications',
-      barrel: 'vectorsdb',
-      kind: CatalogKind.dataSource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_waf_rule',
-      className: 'AppwriteWafRule',
-      barrel: 'waf',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'type',
-          dartName: 'type',
-          kind: MigrateSlotKind.enumValue,
-          required: true,
-          dartType: 'WafRuleAction',
-        ),
-        MigrateSlot(
-          tfName: 'description',
-          dartName: 'description',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'enabled',
-          dartName: 'enabled',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'priority',
-          dartName: 'priority',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'conditions',
-          dartName: 'conditions',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'resource_type',
-          dartName: 'resourceType',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'WafRuleResourceType',
-        ),
-        MigrateSlot(
-          tfName: 'resource_id',
-          dartName: 'resourceId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'limit',
-          dartName: 'limit',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'interval',
-          dartName: 'interval',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'key',
-          dartName: 'key',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'WafRuleKey',
-        ),
-        MigrateSlot(
-          tfName: 'strategy',
-          dartName: 'strategy',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'WafRuleStrategy',
-        ),
-        MigrateSlot(
-          tfName: 'max_bucket_size',
-          dartName: 'maxBucketSize',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'location',
-          dartName: 'location',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'status_code',
-          dartName: 'statusCode',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'challenge_type',
-          dartName: 'challengeType',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'WafRuleChallengeType',
-        ),
-        MigrateSlot(
-          tfName: 'difficulty',
-          dartName: 'difficulty',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'ttl',
-          dartName: 'ttl',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: '',
-          dartName: 'password',
-          kind: MigrateSlotKind.sealed,
-          required: false,
-          wrapped: false,
-          merged: true,
-          variants: <String, String>{
-            'password': 'WafRulePasswordChoice',
-            'password_wo': 'WafRulePasswordWo',
-          },
-        ),
-        MigrateSlot(
-          tfName: 'password_wo_version',
-          dartName: 'passwordWoVersion',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'attempts',
-          dartName: 'attempts',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'attempts_interval',
-          dartName: 'attemptsInterval',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'attempts',
-          dartName: 'attempts',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'attempts_interval',
-          dartName: 'attemptsInterval',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'challenge_type',
-          dartName: 'challengeType',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'conditions',
-          dartName: 'conditions',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'description',
-          dartName: 'description',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'difficulty',
-          dartName: 'difficulty',
-          dartType: 'num',
-        ),
-        MigrateGetter(tfName: 'enabled', dartName: 'enabled', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'interval',
-          dartName: 'interval',
-          dartType: 'num',
-        ),
-        MigrateGetter(tfName: 'key', dartName: 'key', dartType: 'String'),
-        MigrateGetter(tfName: 'limit', dartName: 'limit', dartType: 'num'),
-        MigrateGetter(
-          tfName: 'location',
-          dartName: 'location',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'max_bucket_size',
-          dartName: 'maxBucketSize',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'password',
-          dartName: 'password',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'password_wo_version',
-          dartName: 'passwordWoVersion',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'priority',
-          dartName: 'priority',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'resource_id',
-          dartName: 'resourceId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'resource_type',
-          dartName: 'resourceType',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'status_code',
-          dartName: 'statusCode',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'strategy',
-          dartName: 'strategy',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'ttl', dartName: 'ttl', dartType: 'num'),
-        MigrateGetter(tfName: 'type', dartName: 'type', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_waf_rule',
-      className: 'DataAppwriteWafRule',
-      barrel: 'waf',
-      kind: CatalogKind.dataSource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'id',
-          dartName: 'id',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'attempts',
-          dartName: 'attempts',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'attempts_interval',
-          dartName: 'attemptsInterval',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'challenge_type',
-          dartName: 'challengeType',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'conditions',
-          dartName: 'conditions',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'description',
-          dartName: 'description',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'difficulty',
-          dartName: 'difficulty',
-          dartType: 'num',
-        ),
-        MigrateGetter(tfName: 'enabled', dartName: 'enabled', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'interval',
-          dartName: 'interval',
-          dartType: 'num',
-        ),
-        MigrateGetter(tfName: 'key', dartName: 'key', dartType: 'String'),
-        MigrateGetter(tfName: 'limit', dartName: 'limit', dartType: 'num'),
-        MigrateGetter(
-          tfName: 'location',
-          dartName: 'location',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'max_bucket_size',
-          dartName: 'maxBucketSize',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'priority',
-          dartName: 'priority',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'resource_id',
-          dartName: 'resourceId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'resource_type',
-          dartName: 'resourceType',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'status_code',
-          dartName: 'statusCode',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'strategy',
-          dartName: 'strategy',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'ttl', dartName: 'ttl', dartType: 'num'),
-        MigrateGetter(tfName: 'type', dartName: 'type', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_webhook',
-      className: 'AppwriteWebhook',
-      barrel: 'webhooks',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: '',
-          dartName: 'authPassword',
-          kind: MigrateSlotKind.sealed,
-          required: false,
-          wrapped: false,
-          merged: true,
-          variants: <String, String>{
-            'auth_password': 'WebhookAuthPasswordChoice',
-            'auth_password_wo': 'WebhookAuthPasswordWo',
-          },
-        ),
-        MigrateSlot(
-          tfName: 'auth_password_wo_version',
-          dartName: 'authPasswordWoVersion',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'auth_username',
-          dartName: 'authUsername',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'enabled',
-          dartName: 'enabled',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'events',
-          dartName: 'events',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'tls',
-          dartName: 'tls',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'url',
-          dartName: 'url',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'secret', dartName: 'secret', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'auth_password',
-          dartName: 'authPassword',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'auth_password_wo_version',
-          dartName: 'authPasswordWoVersion',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'auth_username',
-          dartName: 'authUsername',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'enabled', dartName: 'enabled', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'events',
-          dartName: 'events',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'tls', dartName: 'tls', dartType: 'bool'),
-        MigrateGetter(tfName: 'url', dartName: 'url', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'appwrite_webhook',
-      className: 'DataAppwriteWebhook',
-      barrel: 'webhooks',
-      kind: CatalogKind.dataSource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'id',
-          dartName: 'id',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AppwriteProject',
-          attribute: 'id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'created_at',
-          dartName: 'createdAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'enabled', dartName: 'enabled', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'events',
-          dartName: 'events',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(tfName: 'tls', dartName: 'tls', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'updated_at',
-          dartName: 'updatedAt',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'url', dartName: 'url', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-  ],
-  helpers: <String, MigrateHelper>{
-    'AuthTeamMembershipMemberEmail': MigrateHelper(
-      className: 'AuthTeamMembershipMemberEmail',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'email',
-          dartName: 'email',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          positional: true,
-          dartType: 'String',
-        ),
-      ],
-      shorthand: 'email',
-    ),
-    'AuthTeamMembershipMemberPhone': MigrateHelper(
-      className: 'AuthTeamMembershipMemberPhone',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'phone',
-          dartName: 'phone',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          positional: true,
-          dartType: 'String',
-        ),
-      ],
-      shorthand: 'phone',
-    ),
-    'AuthTeamMembershipMemberUserId': MigrateHelper(
-      className: 'AuthTeamMembershipMemberUserId',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'user_id',
-          dartName: 'userId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          positional: true,
-          dartType: 'AppwriteAuthUser',
-          attribute: 'id',
-        ),
-      ],
-      shorthand: 'userId',
-    ),
-    'AuthUserPasswordChoice': MigrateHelper(
-      className: 'AuthUserPasswordChoice',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'password',
-          dartName: 'password',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          positional: true,
-          dartType: 'String',
-        ),
-      ],
-      shorthand: 'password',
-    ),
-    'AuthUserPasswordHash': MigrateHelper(
-      className: 'AuthUserPasswordHash',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'algorithm',
-          dartName: 'algorithm',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'cpu_cost',
-          dartName: 'cpuCost',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'hash',
-          dartName: 'hash',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'length',
-          dartName: 'length',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'memory_cost',
-          dartName: 'memoryCost',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'parallel_cost',
-          dartName: 'parallelCost',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'salt',
-          dartName: 'salt',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'salt_separator',
-          dartName: 'saltSeparator',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'sha_version',
-          dartName: 'shaVersion',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'signer_key',
-          dartName: 'signerKey',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'AuthUserPasswordWo': MigrateHelper(
-      className: 'AuthUserPasswordWo',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'password_wo',
-          dartName: 'passwordWo',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          positional: true,
-          dartType: 'String',
-        ),
-      ],
-      shorthand: 'passwordWo',
-    ),
-    'DataDomainIdentifierDomain': MigrateHelper(
-      className: 'DataDomainIdentifierDomain',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'domain',
-          dartName: 'domain',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          positional: true,
-          dartType: 'String',
-        ),
-      ],
-      shorthand: 'domain',
-    ),
-    'DataDomainIdentifierId': MigrateHelper(
-      className: 'DataDomainIdentifierId',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'id',
-          dartName: 'id',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          positional: true,
-          dartType: 'String',
-        ),
-      ],
-      shorthand: 'id',
-    ),
-    'DataProxyRuleIdentifierDomain': MigrateHelper(
-      className: 'DataProxyRuleIdentifierDomain',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'domain',
-          dartName: 'domain',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          positional: true,
-          dartType: 'String',
-        ),
-      ],
-      shorthand: 'domain',
-    ),
-    'DataProxyRuleIdentifierId': MigrateHelper(
-      className: 'DataProxyRuleIdentifierId',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'id',
-          dartName: 'id',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          positional: true,
-          dartType: 'String',
-        ),
-      ],
-      shorthand: 'id',
-    ),
-    'EscalationSteps': MigrateHelper(
-      className: 'EscalationSteps',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'delay',
-          dartName: 'delay',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'roles',
-          dartName: 'roles',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'user_ids',
-          dartName: 'userIds',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-      ],
-    ),
-    'FunctionScheduleChoice': MigrateHelper(
-      className: 'FunctionScheduleChoice',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'schedule',
-          dartName: 'schedule',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          positional: true,
-          dartType: 'String',
-        ),
-      ],
-      shorthand: 'schedule',
-    ),
-    'FunctionScheduleInterval': MigrateHelper(
-      className: 'FunctionScheduleInterval',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'interval',
-          dartName: 'interval',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          positional: true,
-          dartType: 'num',
-        ),
-      ],
-      shorthand: 'interval',
-    ),
-    'FunctionVariableValueChoice': MigrateHelper(
-      className: 'FunctionVariableValueChoice',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'value',
-          dartName: 'value',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          positional: true,
-          dartType: 'String',
-        ),
-      ],
-      shorthand: 'value',
-    ),
-    'FunctionVariableValueWo': MigrateHelper(
-      className: 'FunctionVariableValueWo',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'value_wo',
-          dartName: 'valueWo',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          positional: true,
-          dartType: 'String',
-        ),
-      ],
-      shorthand: 'valueWo',
-    ),
-    'MonitorTargetDomain': MigrateHelper(
-      className: 'MonitorTargetDomain',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'domain',
-          dartName: 'domain',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          positional: true,
-          dartType: 'String',
-        ),
-      ],
-      shorthand: 'domain',
-    ),
-    'MonitorTargetHost': MigrateHelper(
-      className: 'MonitorTargetHost',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'host',
-          dartName: 'host',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          positional: true,
-          dartType: 'String',
-        ),
-      ],
-      shorthand: 'host',
-    ),
-    'MonitorTargetUrl': MigrateHelper(
-      className: 'MonitorTargetUrl',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'url',
-          dartName: 'url',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          positional: true,
-          dartType: 'String',
-        ),
-      ],
-      shorthand: 'url',
-    ),
-    'OrganizationMembershipMemberEmail': MigrateHelper(
-      className: 'OrganizationMembershipMemberEmail',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'email',
-          dartName: 'email',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          positional: true,
-          dartType: 'String',
-        ),
-      ],
-      shorthand: 'email',
-    ),
-    'OrganizationMembershipMemberUserId': MigrateHelper(
-      className: 'OrganizationMembershipMemberUserId',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'user_id',
-          dartName: 'userId',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          positional: true,
-          dartType: 'String',
-        ),
-      ],
-      shorthand: 'userId',
-    ),
-    'ProjectAuthPoliciesMembershipPrivacy': MigrateHelper(
-      className: 'ProjectAuthPoliciesMembershipPrivacy',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'user_accessed_at',
-          dartName: 'userAccessedAt',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'user_email',
-          dartName: 'userEmail',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'user_id',
-          dartName: 'userId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'user_mfa',
-          dartName: 'userMfa',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'user_name',
-          dartName: 'userName',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'user_phone',
-          dartName: 'userPhone',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-      ],
-    ),
-    'ProjectAuthPoliciesMfaFactors': MigrateHelper(
-      className: 'ProjectAuthPoliciesMfaFactors',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'custom',
-          dartName: 'custom',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'email',
-          dartName: 'email',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'phone',
-          dartName: 'phone',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'totp',
-          dartName: 'totp',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-      ],
-    ),
-    'ProjectAuthPoliciesPasswordPwned': MigrateHelper(
-      className: 'ProjectAuthPoliciesPasswordPwned',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'enabled',
-          dartName: 'enabled',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'sessions',
-          dartName: 'sessions',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'users',
-          dartName: 'users',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-      ],
-    ),
-    'ProjectAuthPoliciesPasswordRotation': MigrateHelper(
-      className: 'ProjectAuthPoliciesPasswordRotation',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'enabled',
-          dartName: 'enabled',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'max_age',
-          dartName: 'maxAge',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-      ],
-    ),
-    'ProjectAuthPoliciesPasswordStrength': MigrateHelper(
-      className: 'ProjectAuthPoliciesPasswordStrength',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'lowercase',
-          dartName: 'lowercase',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'min',
-          dartName: 'min',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'number',
-          dartName: 'number',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'symbols',
-          dartName: 'symbols',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'uppercase',
-          dartName: 'uppercase',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-      ],
-    ),
-    'ProjectOauthProviderClientSecretChoice': MigrateHelper(
-      className: 'ProjectOauthProviderClientSecretChoice',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'client_secret',
-          dartName: 'clientSecret',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          positional: true,
-          dartType: 'String',
-        ),
-      ],
-      shorthand: 'clientSecret',
-    ),
-    'ProjectOauthProviderClientSecretWo': MigrateHelper(
-      className: 'ProjectOauthProviderClientSecretWo',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'client_secret_wo',
-          dartName: 'clientSecretWo',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          positional: true,
-          dartType: 'String',
-        ),
-      ],
-      shorthand: 'clientSecretWo',
-    ),
-    'ProjectPlatformBundleIdentifier': MigrateHelper(
-      className: 'ProjectPlatformBundleIdentifier',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'bundle_identifier',
-          dartName: 'bundleIdentifier',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          positional: true,
-          dartType: 'String',
-        ),
-      ],
-      shorthand: 'bundleIdentifier',
-    ),
-    'ProjectPlatformIdentifierApplicationId': MigrateHelper(
-      className: 'ProjectPlatformIdentifierApplicationId',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'application_id',
-          dartName: 'applicationId',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          positional: true,
-          dartType: 'String',
-        ),
-      ],
-      shorthand: 'applicationId',
-    ),
-    'ProjectPlatformIdentifierHostname': MigrateHelper(
-      className: 'ProjectPlatformIdentifierHostname',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'hostname',
-          dartName: 'hostname',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          positional: true,
-          dartType: 'String',
-        ),
-      ],
-      shorthand: 'hostname',
-    ),
-    'ProjectPlatformIdentifierPackageIdentifierName': MigrateHelper(
-      className: 'ProjectPlatformIdentifierPackageIdentifierName',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'package_identifier_name',
-          dartName: 'packageIdentifierName',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          positional: true,
-          dartType: 'String',
-        ),
-      ],
-      shorthand: 'packageIdentifierName',
-    ),
-    'ProjectPlatformIdentifierPackageName': MigrateHelper(
-      className: 'ProjectPlatformIdentifierPackageName',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'package_name',
-          dartName: 'packageName',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          positional: true,
-          dartType: 'String',
-        ),
-      ],
-      shorthand: 'packageName',
-    ),
-    'ProjectSmtpPasswordChoice': MigrateHelper(
-      className: 'ProjectSmtpPasswordChoice',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'password',
-          dartName: 'password',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          positional: true,
-          dartType: 'String',
-        ),
-      ],
-      shorthand: 'password',
-    ),
-    'ProjectSmtpPasswordWo': MigrateHelper(
-      className: 'ProjectSmtpPasswordWo',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'password_wo',
-          dartName: 'passwordWo',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          positional: true,
-          dartType: 'String',
-        ),
-      ],
-      shorthand: 'passwordWo',
-    ),
-    'ProjectVariableValueChoice': MigrateHelper(
-      className: 'ProjectVariableValueChoice',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'value',
-          dartName: 'value',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          positional: true,
-          dartType: 'String',
-        ),
-      ],
-      shorthand: 'value',
-    ),
-    'ProjectVariableValueWo': MigrateHelper(
-      className: 'ProjectVariableValueWo',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'value_wo',
-          dartName: 'valueWo',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          positional: true,
-          dartType: 'String',
-        ),
-      ],
-      shorthand: 'valueWo',
-    ),
-    'SiteVariableValueChoice': MigrateHelper(
-      className: 'SiteVariableValueChoice',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'value',
-          dartName: 'value',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          positional: true,
-          dartType: 'String',
-        ),
-      ],
-      shorthand: 'value',
-    ),
-    'SiteVariableValueWo': MigrateHelper(
-      className: 'SiteVariableValueWo',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'value_wo',
-          dartName: 'valueWo',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          positional: true,
-          dartType: 'String',
-        ),
-      ],
-      shorthand: 'valueWo',
-    ),
-    'WafRulePasswordChoice': MigrateHelper(
-      className: 'WafRulePasswordChoice',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'password',
-          dartName: 'password',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          positional: true,
-          dartType: 'String',
-        ),
-      ],
-      shorthand: 'password',
-    ),
-    'WafRulePasswordWo': MigrateHelper(
-      className: 'WafRulePasswordWo',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'password_wo',
-          dartName: 'passwordWo',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          positional: true,
-          dartType: 'String',
-        ),
-      ],
-      shorthand: 'passwordWo',
-    ),
-    'WebhookAuthPasswordChoice': MigrateHelper(
-      className: 'WebhookAuthPasswordChoice',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'auth_password',
-          dartName: 'authPassword',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          positional: true,
-          dartType: 'String',
-        ),
-      ],
-      shorthand: 'authPassword',
-    ),
-    'WebhookAuthPasswordWo': MigrateHelper(
-      className: 'WebhookAuthPasswordWo',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'auth_password_wo',
-          dartName: 'authPasswordWo',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          positional: true,
-          dartType: 'String',
-        ),
-      ],
-      shorthand: 'authPasswordWo',
-    ),
-  },
-  enums: <String, MigrateEnum>{
-    'AnalyticsPropertyType': MigrateEnum(
-      name: 'AnalyticsPropertyType',
-      members: <String, String>{
-        'web': 'web',
-        'mobile': 'mobile',
-        'agent': 'agent',
-      },
-    ),
-    'AppType': MigrateEnum(
-      name: 'AppType',
-      members: <String, String>{
-        'confidential': 'confidential',
-        'public': 'public',
-      },
-    ),
-    'AuthUserTargetProviderType': MigrateEnum(
-      name: 'AuthUserTargetProviderType',
-      members: <String, String>{'email': 'email', 'sms': 'sms', 'push': 'push'},
-    ),
-    'DocumentsdbSyncMode': MigrateEnum(
-      name: 'DocumentsdbSyncMode',
-      members: <String, String>{
-        'async': 'async',
-        'sync': 'sync',
-        'quorum': 'quorum',
-      },
-    ),
-    'DomainRecordType': MigrateEnum(
-      name: 'DomainRecordType',
-      members: <String, String>{
-        'A': 'a',
-        'AAAA': 'aaaa',
-        'ALIAS': 'alias',
-        'CAA': 'caa',
-        'CNAME': 'cname',
-        'HTTPS': 'https',
-        'MX': 'mx',
-        'NS': 'ns',
-        'SRV': 'srv',
-        'TXT': 'txt',
-      },
-    ),
-    'FunctionDeploymentSourceType': MigrateEnum(
-      name: 'FunctionDeploymentSourceType',
-      members: <String, String>{'code': 'code', 'template': 'template'},
-    ),
-    'MessagingProviderType': MigrateEnum(
-      name: 'MessagingProviderType',
-      members: <String, String>{
-        'sendgrid': 'sendgrid',
-        'mailgun': 'mailgun',
-        'smtp': 'smtp',
-        'resend': 'resend',
-        'twilio': 'twilio',
-        'vonage': 'vonage',
-        'msg91': 'msg91',
-        'telesign': 'telesign',
-        'textmagic': 'textmagic',
-        'apns': 'apns',
-        'fcm': 'fcm',
-        'ses': 'ses',
-        'appwrite': 'appwrite',
-      },
-    ),
-    'MongoBackupPolicyType': MigrateEnum(
-      name: 'MongoBackupPolicyType',
-      members: <String, String>{'full': 'full', 'incremental': 'incremental'},
-    ),
-    'MongoBackupStorageProvider': MigrateEnum(
-      name: 'MongoBackupStorageProvider',
-      members: <String, String>{'s3': 's3', 'gcs': 'gcs', 'azure': 'azure'},
-    ),
-    'MongoDatabaseMaintenanceWindowDay': MigrateEnum(
-      name: 'MongoDatabaseMaintenanceWindowDay',
-      members: <String, String>{
-        'sun': 'sun',
-        'mon': 'mon',
-        'tue': 'tue',
-        'wed': 'wed',
-        'thu': 'thu',
-        'fri': 'fri',
-        'sat': 'sat',
-      },
-    ),
-    'MongoDatabaseStatus': MigrateEnum(
-      name: 'MongoDatabaseStatus',
-      members: <String, String>{
-        'ready': 'ready',
-        'paused': 'paused',
-        'inactive': 'inactive',
-      },
-    ),
-    'MongoDatabaseSyncMode': MigrateEnum(
-      name: 'MongoDatabaseSyncMode',
-      members: <String, String>{
-        'async': 'async',
-        'sync': 'sync',
-        'quorum': 'quorum',
-      },
-    ),
-    'MonitorMethod': MigrateEnum(
-      name: 'MonitorMethod',
-      members: <String, String>{
-        'GET': 'get',
-        'HEAD': 'head',
-        'POST': 'post',
-        'PUT': 'put',
-        'PATCH': 'patch',
-        'DELETE': 'delete',
-        'OPTIONS': 'options',
-      },
-    ),
-    'MonitorRecord': MigrateEnum(
-      name: 'MonitorRecord',
-      members: <String, String>{
-        'A': 'a',
-        'AAAA': 'aaaa',
-        'CNAME': 'cname',
-        'MX': 'mx',
-        'TXT': 'txt',
-        'NS': 'ns',
-      },
-    ),
-    'MonitorSeverity': MigrateEnum(
-      name: 'MonitorSeverity',
-      members: <String, String>{
-        'info': 'info',
-        'warning': 'warning',
-        'error': 'error',
-        'critical': 'critical',
-      },
-    ),
-    'MonitorTlsMode': MigrateEnum(
-      name: 'MonitorTlsMode',
-      members: <String, String>{
-        'auto': 'auto',
-        'none': 'none',
-        'starttls': 'starttls',
-        'implicit': 'implicit',
-      },
-    ),
-    'MonitorType': MigrateEnum(
-      name: 'MonitorType',
-      members: <String, String>{
-        'http': 'http',
-        'dns': 'dns',
-        'tcp': 'tcp',
-        'smtp': 'smtp',
-        'usage': 'usage',
-      },
-    ),
-    'MysqlBackupPolicyType': MigrateEnum(
-      name: 'MysqlBackupPolicyType',
-      members: <String, String>{'full': 'full', 'incremental': 'incremental'},
-    ),
-    'MysqlBackupStorageProvider': MigrateEnum(
-      name: 'MysqlBackupStorageProvider',
-      members: <String, String>{'s3': 's3', 'gcs': 'gcs', 'azure': 'azure'},
-    ),
-    'MysqlDatabaseMaintenanceWindowDay': MigrateEnum(
-      name: 'MysqlDatabaseMaintenanceWindowDay',
-      members: <String, String>{
-        'sun': 'sun',
-        'mon': 'mon',
-        'tue': 'tue',
-        'wed': 'wed',
-        'thu': 'thu',
-        'fri': 'fri',
-        'sat': 'sat',
-      },
-    ),
-    'MysqlDatabaseStatus': MigrateEnum(
-      name: 'MysqlDatabaseStatus',
-      members: <String, String>{
-        'ready': 'ready',
-        'paused': 'paused',
-        'inactive': 'inactive',
-      },
-    ),
-    'MysqlDatabaseSyncMode': MigrateEnum(
-      name: 'MysqlDatabaseSyncMode',
-      members: <String, String>{
-        'async': 'async',
-        'sync': 'sync',
-        'quorum': 'quorum',
-      },
-    ),
-    'MysqlPoolerMode': MigrateEnum(
-      name: 'MysqlPoolerMode',
-      members: <String, String>{
-        'transaction': 'transaction',
-        'session': 'session',
-      },
-    ),
-    'PostgresqlBackupPolicyType': MigrateEnum(
-      name: 'PostgresqlBackupPolicyType',
-      members: <String, String>{'full': 'full', 'incremental': 'incremental'},
-    ),
-    'PostgresqlBackupStorageProvider': MigrateEnum(
-      name: 'PostgresqlBackupStorageProvider',
-      members: <String, String>{'s3': 's3', 'gcs': 'gcs', 'azure': 'azure'},
-    ),
-    'PostgresqlDatabaseMaintenanceWindowDay': MigrateEnum(
-      name: 'PostgresqlDatabaseMaintenanceWindowDay',
-      members: <String, String>{
-        'sun': 'sun',
-        'mon': 'mon',
-        'tue': 'tue',
-        'wed': 'wed',
-        'thu': 'thu',
-        'fri': 'fri',
-        'sat': 'sat',
-      },
-    ),
-    'PostgresqlDatabaseStatus': MigrateEnum(
-      name: 'PostgresqlDatabaseStatus',
-      members: <String, String>{
-        'ready': 'ready',
-        'paused': 'paused',
-        'inactive': 'inactive',
-      },
-    ),
-    'PostgresqlDatabaseSyncMode': MigrateEnum(
-      name: 'PostgresqlDatabaseSyncMode',
-      members: <String, String>{
-        'async': 'async',
-        'sync': 'sync',
-        'quorum': 'quorum',
-      },
-    ),
-    'PostgresqlPoolerMode': MigrateEnum(
-      name: 'PostgresqlPoolerMode',
-      members: <String, String>{
-        'transaction': 'transaction',
-        'session': 'session',
-      },
-    ),
-    'ProjectEmailTemplateLocale': MigrateEnum(
-      name: 'ProjectEmailTemplateLocale',
-      members: <String, String>{
-        'af': 'af',
-        'ar-ae': 'arAe',
-        'ar-bh': 'arBh',
-        'ar-dz': 'arDz',
-        'ar-eg': 'arEg',
-        'ar-iq': 'arIq',
-        'ar-jo': 'arJo',
-        'ar-kw': 'arKw',
-        'ar-lb': 'arLb',
-        'ar-ly': 'arLy',
-        'ar-ma': 'arMa',
-        'ar-om': 'arOm',
-        'ar-qa': 'arQa',
-        'ar-sa': 'arSa',
-        'ar-sy': 'arSy',
-        'ar-tn': 'arTn',
-        'ar-ye': 'arYe',
-        'as': 'as',
-        'az': 'az',
-        'be': 'be',
-        'bg': 'bg',
-        'bh': 'bh',
-        'bn': 'bn',
-        'bs': 'bs',
-        'ca': 'ca',
-        'cs': 'cs',
-        'cy': 'cy',
-        'da': 'da',
-        'de': 'de',
-        'de-at': 'deAt',
-        'de-ch': 'deCh',
-        'de-li': 'deLi',
-        'de-lu': 'deLu',
-        'el': 'el',
-        'en': 'en',
-        'en-au': 'enAu',
-        'en-bz': 'enBz',
-        'en-ca': 'enCa',
-        'en-gb': 'enGb',
-        'en-ie': 'enIe',
-        'en-jm': 'enJm',
-        'en-nz': 'enNz',
-        'en-tt': 'enTt',
-        'en-us': 'enUs',
-        'en-za': 'enZa',
-        'eo': 'eo',
-        'es': 'es',
-        'es-ar': 'esAr',
-        'es-bo': 'esBo',
-        'es-cl': 'esCl',
-        'es-co': 'esCo',
-        'es-cr': 'esCr',
-        'es-do': 'esDo',
-        'es-ec': 'esEc',
-        'es-gt': 'esGt',
-        'es-hn': 'esHn',
-        'es-mx': 'esMx',
-        'es-ni': 'esNi',
-        'es-pa': 'esPa',
-        'es-pe': 'esPe',
-        'es-pr': 'esPr',
-        'es-py': 'esPy',
-        'es-sv': 'esSv',
-        'es-uy': 'esUy',
-        'es-ve': 'esVe',
-        'et': 'et',
-        'eu': 'eu',
-        'fa': 'fa',
-        'fi': 'fi',
-        'fo': 'fo',
-        'fr': 'fr',
-        'fr-be': 'frBe',
-        'fr-ca': 'frCa',
-        'fr-ch': 'frCh',
-        'fr-lu': 'frLu',
-        'ga': 'ga',
-        'gd': 'gd',
-        'he': 'he',
-        'hi': 'hi',
-        'hr': 'hr',
-        'hu': 'hu',
-        'id': 'id',
-        'is': 'isCase',
-        'it': 'it',
-        'it-ch': 'itCh',
-        'ja': 'ja',
-        'ji': 'ji',
-        'ko': 'ko',
-        'ku': 'ku',
-        'lt': 'lt',
-        'lv': 'lv',
-        'mk': 'mk',
-        'ml': 'ml',
-        'ms': 'ms',
-        'mt': 'mt',
-        'nb': 'nb',
-        'ne': 'ne',
-        'nl': 'nl',
-        'nl-be': 'nlBe',
-        'nn': 'nn',
-        'no': 'no',
-        'pa': 'pa',
-        'pl': 'pl',
-        'pt': 'pt',
-        'pt-br': 'ptBr',
-        'rm': 'rm',
-        'ro': 'ro',
-        'ro-md': 'roMd',
-        'ru': 'ru',
-        'ru-md': 'ruMd',
-        'sb': 'sb',
-        'sk': 'sk',
-        'sl': 'sl',
-        'sq': 'sq',
-        'sr': 'sr',
-        'sv': 'sv',
-        'sv-fi': 'svFi',
-        'th': 'th',
-        'tn': 'tn',
-        'tr': 'tr',
-        'ts': 'ts',
-        'ua': 'ua',
-        'ur': 'ur',
-        've': 've',
-        'vi': 'vi',
-        'xh': 'xh',
-        'zh-cn': 'zhCn',
-        'zh-hk': 'zhHk',
-        'zh-sg': 'zhSg',
-        'zh-tw': 'zhTw',
-        'zu': 'zu',
-      },
-    ),
-    'ProjectEmailTemplateType': MigrateEnum(
-      name: 'ProjectEmailTemplateType',
-      members: <String, String>{
-        'verification': 'verification',
-        'magicSession': 'magicSession',
-        'recovery': 'recovery',
-        'invitation': 'invitation',
-        'mfaChallenge': 'mfaChallenge',
-        'sessionAlert': 'sessionAlert',
-        'otpSession': 'otpSession',
-      },
-    ),
-    'ProjectEnvironmentResources': MigrateEnum(
-      name: 'ProjectEnvironmentResources',
-      members: <String, String>{
-        'user': 'user',
-        'team': 'team',
-        'membership': 'membership',
-        'auth-methods': 'authMethods',
-        'policies': 'policies',
-        'oauth2-provider': 'oauth2Provider',
-        'database': 'database',
-        'documentsdb': 'documentsdb',
-        'vectorsdb': 'vectorsdb',
-        'table': 'table',
-        'collection': 'collection',
-        'column': 'column',
-        'attribute': 'attribute',
-        'index': 'indexCase',
-        'row': 'row',
-        'document': 'document',
-        'bucket': 'bucket',
-        'file': 'file',
-        'function': 'function',
-        'environment-variable': 'environmentVariable',
-        'deployment': 'deployment',
-        'site': 'site',
-        'site-variable': 'siteVariable',
-        'site-deployment': 'siteDeployment',
-        'provider': 'provider',
-        'topic': 'topic',
-        'subscriber': 'subscriber',
-        'platform': 'platform',
-        'smtp': 'smtp',
-        'project-variable': 'projectVariable',
-        'project-protocols': 'projectProtocols',
-        'project-labels': 'projectLabels',
-        'project-services': 'projectServices',
-        'project-email-template': 'projectEmailTemplate',
-      },
-    ),
-    'ProjectLdapEncryption': MigrateEnum(
-      name: 'ProjectLdapEncryption',
-      members: <String, String>{
-        'none': 'none',
-        'ldaps': 'ldaps',
-        'starttls': 'starttls',
-      },
-    ),
-    'ProjectOauthProviderName': MigrateEnum(
-      name: 'ProjectOauthProviderName',
-      members: <String, String>{
-        'amazon': 'amazon',
-        'apple': 'apple',
-        'appwrite': 'appwrite',
-        'atlassian': 'atlassian',
-        'auth0': 'auth0',
-        'authentik': 'authentik',
-        'autodesk': 'autodesk',
-        'bird': 'bird',
-        'bitbucket': 'bitbucket',
-        'bitly': 'bitly',
-        'box': 'box',
-        'cloudflare': 'cloudflare',
-        'dailymotion': 'dailymotion',
-        'discord': 'discord',
-        'disqus': 'disqus',
-        'dropbox': 'dropbox',
-        'etsy': 'etsy',
-        'facebook': 'facebook',
-        'figma': 'figma',
-        'fusionauth': 'fusionauth',
-        'github': 'github',
-        'gitlab': 'gitlab',
-        'google': 'google',
-        'huggingface': 'huggingface',
-        'instagram': 'instagram',
-        'kakao': 'kakao',
-        'keycloak': 'keycloak',
-        'kick': 'kick',
-        'line': 'line',
-        'linear': 'linear',
-        'linkedin': 'linkedin',
-        'microsoft': 'microsoft',
-        'naver': 'naver',
-        'netlify': 'netlify',
-        'notion': 'notion',
-        'oidc': 'oidc',
-        'okta': 'okta',
-        'patreon': 'patreon',
-        'paypal': 'paypal',
-        'paypalSandbox': 'paypalSandbox',
-        'podio': 'podio',
-        'railway': 'railway',
-        'reddit': 'reddit',
-        'resend': 'resend',
-        'roblox': 'roblox',
-        'salesforce': 'salesforce',
-        'slack': 'slack',
-        'spotify': 'spotify',
-        'strava': 'strava',
-        'stripe': 'stripe',
-        'supabase': 'supabase',
-        'tiktok': 'tiktok',
-        'tradeshift': 'tradeshift',
-        'tradeshiftBox': 'tradeshiftBox',
-        'twitch': 'twitch',
-        'vercel': 'vercel',
-        'vipps': 'vipps',
-        'vippsSandbox': 'vippsSandbox',
-        'vk': 'vk',
-        'webflow': 'webflow',
-        'wordpress': 'wordpress',
-        'workos': 'workos',
-        'x': 'x',
-        'yahoo': 'yahoo',
-        'yandex': 'yandex',
-        'zoho': 'zoho',
-        'zoom': 'zoom',
-      },
-    ),
-    'ProjectPlatformType': MigrateEnum(
-      name: 'ProjectPlatformType',
-      members: <String, String>{
-        'web': 'web',
-        'android': 'android',
-        'apple': 'apple',
-        'linux': 'linux',
-        'windows': 'windows',
-      },
-    ),
-    'ProjectSmtpSecure': MigrateEnum(
-      name: 'ProjectSmtpSecure',
-      members: <String, String>{'tls': 'tls', 'ssl': 'ssl'},
-    ),
-    'ProxyRuleRedirectResourceType': MigrateEnum(
-      name: 'ProxyRuleRedirectResourceType',
-      members: <String, String>{'site': 'site', 'function': 'function'},
-    ),
-    'ProxyRuleType': MigrateEnum(
-      name: 'ProxyRuleType',
-      members: <String, String>{
-        'site': 'site',
-        'function': 'function',
-        'api': 'api',
-        'redirect': 'redirect',
-        'smtp': 'smtp',
-      },
-    ),
-    'SiteDeploymentSourceType': MigrateEnum(
-      name: 'SiteDeploymentSourceType',
-      members: <String, String>{'code': 'code', 'template': 'template'},
-    ),
-    'StorageBucketCompression': MigrateEnum(
-      name: 'StorageBucketCompression',
-      members: <String, String>{'none': 'none', 'gzip': 'gzip', 'zstd': 'zstd'},
-    ),
-    'TablesdbColumnType': MigrateEnum(
-      name: 'TablesdbColumnType',
-      members: <String, String>{
-        'string': 'string',
-        'varchar': 'varchar',
-        'text': 'text',
-        'longtext': 'longtext',
-        'mediumtext': 'mediumtext',
-        'integer': 'integer',
-        'bigint': 'bigint',
-        'float': 'float',
-        'boolean': 'boolean',
-        'enum': 'enumCase',
-        'email': 'email',
-        'datetime': 'datetime',
-        'url': 'url',
-        'ip': 'ip',
-        'point': 'point',
-        'line': 'line',
-        'polygon': 'polygon',
-        'relationship': 'relationship',
-      },
-    ),
-    'VectorsdbSyncMode': MigrateEnum(
-      name: 'VectorsdbSyncMode',
-      members: <String, String>{
-        'async': 'async',
-        'sync': 'sync',
-        'quorum': 'quorum',
-      },
-    ),
-    'WafRuleAction': MigrateEnum(
-      name: 'WafRuleAction',
-      members: <String, String>{
-        'bypass': 'bypass',
-        'challenge': 'challenge',
-        'deny': 'deny',
-        'rateLimit': 'rateLimit',
-        'redirect': 'redirect',
-      },
-    ),
-    'WafRuleChallengeType': MigrateEnum(
-      name: 'WafRuleChallengeType',
-      members: <String, String>{'compute': 'compute', 'password': 'password'},
-    ),
-    'WafRuleKey': MigrateEnum(
-      name: 'WafRuleKey',
-      members: <String, String>{'ip': 'ip', 'userId': 'userId'},
-    ),
-    'WafRuleResourceType': MigrateEnum(
-      name: 'WafRuleResourceType',
-      members: <String, String>{
-        'api': 'api',
-        'functions': 'functions',
-        'sites': 'sites',
-      },
-    ),
-    'WafRuleStrategy': MigrateEnum(
-      name: 'WafRuleStrategy',
-      members: <String, String>{
-        'fixedWindow': 'fixedWindow',
-        'slidingWindow': 'slidingWindow',
-        'tokenBucket': 'tokenBucket',
-      },
-    ),
-  },
-  caseInsensitiveEnums: true,
-);
+final MigrateManifest appwriteMigrateManifest = lazyMigrateManifest(r'''
+migrate-manifest 1 terradart_appwrite caseInsensitiveEnums
+resource appwrite_analytics_annotation AppwriteAnalyticsAnnotation analytics
+  reference property_id AppwriteAnalyticsProperty id required
+  scalar content String required
+  scalar date String required
+  reference project_id AppwriteProject id
+  get id
+  get created_at
+  get updated_at
+  get user_id
+  get content
+  get date
+  get project_id
+  get property_id
+resource appwrite_analytics_property AppwriteAnalyticsProperty analytics
+  scalar name String required
+  enumValue type AnalyticsPropertyType
+  scalar domain String
+  scalar allowed_origins List<String>
+  scalar enabled bool
+  scalar identify_users bool
+  reference project_id AppwriteProject id
+  get name
+  get id
+  get created_at
+  get updated_at
+  get allowed_origins List<String>
+  get domain
+  get enabled bool
+  get identify_users bool
+  get project_id
+  get type
+dataSource appwrite_analytics_property DataAppwriteAnalyticsProperty analytics
+  scalar id String required
+  reference project_id AppwriteProject id
+  get name
+  get id
+  get allowed_origins List<String>
+  get created_at
+  get domain
+  get enabled bool
+  get identify_users bool
+  get type
+  get updated_at
+  get project_id
+resource appwrite_app AppwriteApp app
+  scalar name String required
+  scalar redirect_uris List<String> required
+  enumValue type AppType
+  scalar description String
+  scalar enabled bool
+  scalar device_flow bool
+  scalar installation_scopes List<String>
+  scalar installation_redirect_url String
+  scalar post_logout_redirect_uris List<String>
+  scalar client_uri String
+  scalar logo_uri String
+  scalar images List<String>
+  scalar tagline String
+  scalar tags List<String>
+  scalar labels List<String>
+  scalar contacts List<String>
+  scalar support_url String
+  scalar privacy_policy_url String
+  scalar terms_url String
+  scalar data_deletion_url String
+  reference team_id AppwriteAuthTeam id
+  reference project_id AppwriteProject id
+  get name
+  get id
+  get created_at
+  get updated_at
+  get client_uri
+  get contacts List<String>
+  get data_deletion_url
+  get description
+  get device_flow bool
+  get enabled bool
+  get images List<String>
+  get installation_redirect_url
+  get installation_scopes List<String>
+  get labels List<String>
+  get logo_uri
+  get post_logout_redirect_uris List<String>
+  get privacy_policy_url
+  get project_id
+  get redirect_uris List<String>
+  get support_url
+  get tagline
+  get tags List<String>
+  get team_id
+  get terms_url
+  get type
+resource appwrite_app_key AppwriteAppKey app
+  reference app_id AppwriteApp id required
+  reference project_id AppwriteProject id
+  get id
+  get created_at
+  get hint
+  get secret
+  get app_id
+  get project_id
+  sensitive secret
+resource appwrite_app_secret AppwriteAppSecret app
+  reference app_id AppwriteApp id required
+  reference project_id AppwriteProject id
+  get id
+  get created_at
+  get hint
+  get secret
+  get app_id
+  get project_id
+  sensitive secret
+resource appwrite_auth_team AppwriteAuthTeam auth
+  scalar name String required
+  scalar prefs String
+  reference project_id AppwriteProject id
+  scalar roles List<String>
+  get name
+  get id
+  get created_at
+  get updated_at
+  get prefs
+  get project_id
+  get roles List<String>
+dataSource appwrite_auth_team DataAppwriteAuthTeam auth
+  scalar id String required
+  reference project_id AppwriteProject id
+  get name
+  get id
+  get created_at
+  get prefs
+  get updated_at
+  get project_id
+resource appwrite_auth_team_installation AppwriteAuthTeamInstallation auth
+  reference team_id AppwriteAuthTeam id required
+  reference app_id AppwriteApp id required
+  scalar authorization_details String
+  reference project_id AppwriteProject id
+  get id
+  get created_at
+  get scopes List<String>
+  get updated_at
+  get app_id
+  get authorization_details
+  get project_id
+  get team_id
+resource appwrite_auth_team_membership AppwriteAuthTeamMembership auth
+  reference team_id AppwriteAuthTeam id required
+  sealed =member required merged
+    user_id AuthTeamMembershipMemberUserId
+    email AuthTeamMembershipMemberEmail
+    phone AuthTeamMembershipMemberPhone
+  scalar roles List<String> required
+  scalar name String
+  reference project_id AppwriteProject id
+  get name
+  get id
+  get confirm bool
+  get created_at
+  get joined_at
+  get updated_at
+  get user_email
+  get user_name
+  get user_phone
+  get email
+  get phone
+  get project_id
+  get roles List<String>
+  get team_id
+  get user_id
+resource appwrite_auth_user AppwriteAuthUser auth
+  scalar email String
+  scalar email_verification bool
+  scalar labels List<String>
+  scalar mfa bool
+  scalar name String
+  sealed =password merged
+    password AuthUserPasswordChoice
+    password_wo AuthUserPasswordWo
+  scalar password_wo_version num
+  scalar phone String
+  scalar phone_verification bool
+  scalar prefs String
+  reference project_id AppwriteProject id
+  scalar status bool
+  helper password_hash AuthUserPasswordHash
+  get name
+  get id
+  get created_at
+  get updated_at
+  get email
+  get email_verification bool
+  get labels List<String>
+  get mfa bool
+  get password
+  get password_wo_version num
+  get phone
+  get phone_verification bool
+  get prefs
+  get project_id
+  get status bool
+  sensitive password
+  sensitive password_hash.hash
+  sensitive password_hash.salt
+  sensitive password_hash.salt_separator
+  sensitive password_hash.signer_key
+  sensitive password_wo
+dataSource appwrite_auth_user DataAppwriteAuthUser auth
+  scalar id String required
+  reference project_id AppwriteProject id
+  get name
+  get id
+  get created_at
+  get email
+  get email_verification bool
+  get labels List<String>
+  get phone
+  get phone_verification bool
+  get status bool
+  get updated_at
+  get project_id
+resource appwrite_auth_user_target AppwriteAuthUserTarget auth
+  reference user_id AppwriteAuthUser id required
+  enumValue provider_type AuthUserTargetProviderType required
+  scalar identifier String required
+  scalar name String
+  reference provider_id AppwriteMessagingProvider id
+  reference project_id AppwriteProject id
+  get name
+  get id
+  get created_at
+  get expired bool
+  get updated_at
+  get identifier
+  get project_id
+  get provider_id
+  get provider_type
+  get user_id
+resource appwrite_backup_policy AppwriteBackupPolicy backups
+  scalar enabled bool
+  scalar name String
+  reference project_id AppwriteProject id
+  scalar resource_id String
+  scalar retention num required
+  scalar schedule String required
+  scalar services List<String> required
+  get name
+  get id
+  get created_at
+  get updated_at
+  get enabled bool
+  get project_id
+  get resource_id
+  get retention num
+  get schedule
+  get services List<String>
+resource appwrite_documentsdb AppwriteDocumentsdb documentsdb
+  scalar name String required
+  scalar enabled bool
+  scalar specification String
+  scalar replicas num
+  enumValue sync_mode DocumentsdbSyncMode
+  reference project_id AppwriteProject id
+  get name
+  get id
+  get created_at
+  get engine
+  get status
+  get type
+  get updated_at
+  get enabled bool
+  get project_id
+  get replicas num
+  get specification
+  get sync_mode
+dataSource appwrite_documentsdb DataAppwriteDocumentsdb documentsdb
+  scalar id String required
+  reference project_id AppwriteProject id
+  get name
+  get id
+  get created_at
+  get enabled bool
+  get engine
+  get replicas num
+  get specification
+  get status
+  get type
+  get updated_at
+  get project_id
+resource appwrite_documentsdb_collection AppwriteDocumentsdbCollection documentsdb
+  reference database_id AppwriteDocumentsdb id required
+  scalar name String required
+  scalar attributes String
+  principal permissions AppwritePermission repeated bare
+  scalar document_security bool
+  scalar enabled bool
+  reference project_id AppwriteProject id
+  get name
+  get id
+  get created_at
+  get dimension num
+  get updated_at
+  get attributes
+  get database_id
+  get document_security bool
+  get enabled bool
+  get permissions List<String>
+  get project_id
+resource appwrite_documentsdb_document AppwriteDocumentsdbDocument documentsdb
+  reference database_id AppwriteDocumentsdb id required
+  reference collection_id AppwriteDocumentsdbCollection id required
+  scalar data String required
+  principal permissions AppwritePermission repeated bare
+  reference project_id AppwriteProject id
+  get id
+  get created_at
+  get updated_at
+  get collection_id
+  get data
+  get database_id
+  get permissions List<String>
+  get project_id
+resource appwrite_documentsdb_index AppwriteDocumentsdbIndex documentsdb
+  reference database_id AppwriteDocumentsdb id required
+  reference collection_id AppwriteDocumentsdbCollection id required
+  scalar key String required
+  scalar type String required
+  scalar attributes List<String> required
+  scalar orders List<String>
+  scalar lengths List<num>
+  reference project_id AppwriteProject id
+  get id
+  get created_at
+  get error
+  get status
+  get updated_at
+  get attributes List<String>
+  get collection_id
+  get database_id
+  get key
+  get lengths List<num>
+  get orders List<String>
+  get project_id
+  get type
+dataSource appwrite_documentsdb_specifications DataAppwriteDocumentsdbSpecifications documentsdb
+  reference project_id AppwriteProject id
+  get project_id
+resource appwrite_domain AppwriteDomain domain
+  scalar domain String required
+  scalar organization_id String
+  get id
+  get appwrite_nameservers List<String>
+  get auto_renewal bool
+  get created_at
+  get expires_at
+  get nameservers_verified bool
+  get registrar
+  get updated_at
+  get domain
+  get organization_id
+dataSource appwrite_domain DataAppwriteDomain domain
+  sealed =identifier required merged
+    id DataDomainIdentifierId
+    domain DataDomainIdentifierDomain
+  scalar organization_id String
+  get id
+  get appwrite_nameservers List<String>
+  get auto_renewal bool
+  get created_at
+  get expires_at
+  get nameservers_verified bool
+  get registrar
+  get updated_at
+  get domain
+  get organization_id
+resource appwrite_domain_nameservers AppwriteDomainNameservers domain
+  reference domain_id AppwriteDomain id required
+  scalar nameservers List<String>
+  scalar organization_id String
+  get id
+  get domain_id
+  get nameservers List<String>
+  get organization_id
+resource appwrite_domain_nameservers_verification AppwriteDomainNameserversVerification domain
+  reference domain_id AppwriteDomain id required
+  scalar organization_id String
+  get id
+  get domain_id
+  get organization_id
+resource appwrite_domain_record AppwriteDomainRecord domain
+  reference domain_id AppwriteDomain id required
+  scalar name String required
+  enumValue type DomainRecordType required
+  scalar value String required
+  scalar ttl num
+  scalar priority num
+  scalar weight num
+  scalar port num
+  scalar comment String
+  scalar organization_id String
+  get name
+  get id
+  get created_at
+  get domain
+  get locked bool
+  get updated_at
+  get comment
+  get domain_id
+  get organization_id
+  get port num
+  get priority num
+  get ttl num
+  get type
+  get value
+  get weight num
+resource appwrite_escalation AppwriteEscalation escalation
+  scalar name String required
+  helper steps EscalationSteps required repeated
+  scalar repeat num
+  scalar organization_id String
+  get name
+  get id
+  get created_at
+  get updated_at
+  get organization_id
+  get repeat num
+dataSource appwrite_escalation DataAppwriteEscalation escalation
+  scalar id String required
+  scalar organization_id String
+  get name
+  get id
+  get created_at
+  get repeat num
+  get updated_at
+  get organization_id
+resource appwrite_function AppwriteFunction functions
+  scalar build_specification String
+  scalar commands String
+  scalar deployment_retention num
+  scalar enabled bool
+  scalar entrypoint String
+  scalar events List<String>
+  scalar execute List<String>
+  scalar installation_id String
+  sealed =schedule merged
+    interval FunctionScheduleInterval
+    schedule FunctionScheduleChoice
+  scalar logging bool
+  scalar name String required
+  reference project_id AppwriteProject id
+  scalar provider_branch String
+  scalar provider_repository_id String
+  scalar provider_root_directory String
+  scalar provider_silent_mode bool
+  scalar runtime String required
+  scalar runtime_specification String
+  scalar scopes List<String>
+  scalar timeout num
+  get name
+  get id
+  get created_at
+  get deployment_id
+  get updated_at
+  get build_specification
+  get commands
+  get deployment_retention num
+  get enabled bool
+  get entrypoint
+  get events List<String>
+  get execute List<String>
+  get installation_id
+  get interval num
+  get logging bool
+  get project_id
+  get provider_branch
+  get provider_repository_id
+  get provider_root_directory
+  get provider_silent_mode bool
+  get runtime
+  get runtime_specification
+  get schedule
+  get scopes List<String>
+  get timeout num
+dataSource appwrite_function DataAppwriteFunction functions
+  scalar id String required
+  reference project_id AppwriteProject id
+  get name
+  get id
+  get commands
+  get created_at
+  get deployment_id
+  get enabled bool
+  get entrypoint
+  get events List<String>
+  get execute List<String>
+  get interval num
+  get logging bool
+  get runtime
+  get schedule
+  get scopes List<String>
+  get timeout num
+  get updated_at
+  get project_id
+resource appwrite_function_deployment AppwriteFunctionDeployment functions
+  scalar activate bool
+  scalar code_hash String
+  scalar code_path String
+  scalar commands String
+  scalar entrypoint String
+  reference function_id AppwriteFunction id required
+  scalar owner String
+  reference project_id AppwriteProject id
+  scalar reference String
+  scalar repository String
+  scalar root_directory String
+  enumValue source_type FunctionDeploymentSourceType required
+  scalar type String
+  scalar wait_for_ready bool
+  get id
+  get build_duration num
+  get build_logs
+  get build_size num
+  get created_at
+  get source_size num
+  get status
+  get total_size num
+  get updated_at
+  get activate bool
+  get code_hash
+  get code_path
+  get commands
+  get entrypoint
+  get function_id
+  get owner
+  get project_id
+  get reference
+  get repository
+  get root_directory
+  get source_type
+  get type
+  get wait_for_ready bool
+resource appwrite_function_variable AppwriteFunctionVariable functions
+  reference function_id AppwriteFunction id required
+  scalar key String required
+  reference project_id AppwriteProject id
+  scalar secret bool
+  sealed =value required merged
+    value FunctionVariableValueChoice
+    value_wo FunctionVariableValueWo
+  scalar value_wo_version num
+  get id
+  get created_at
+  get updated_at
+  get function_id
+  get key
+  get project_id
+  get secret bool
+  get value
+  get value_wo_version num
+  sensitive value
+  sensitive value_wo
+resource appwrite_messaging_provider AppwriteMessagingProvider messaging
+  scalar access_key String
+  scalar account_sid String
+  scalar api_key String
+  scalar api_secret String
+  scalar auth_key String
+  scalar auth_key_id String
+  scalar auth_token String
+  scalar auto_tls bool
+  scalar bundle_id String
+  scalar customer_id String
+  scalar domain String
+  scalar enabled bool
+  scalar encryption String
+  scalar expiry num
+  scalar from String
+  scalar from_email String
+  scalar from_name String
+  scalar host String
+  scalar is_eu_region bool
+  scalar name String required
+  scalar password String
+  scalar port num
+  reference project_id AppwriteProject id
+  scalar qos num
+  scalar region String
+  scalar reply_to_email String
+  scalar reply_to_name String
+  scalar sandbox bool
+  scalar secret_key String
+  scalar sender_id String
+  scalar service_account_json String
+  scalar team_id String
+  scalar template_id String
+  enumValue type MessagingProviderType required
+  scalar username String
+  get name
+  get id
+  get created_at
+  get updated_at
+  get access_key
+  get account_sid
+  get api_key
+  get api_secret
+  get auth_key
+  get auth_key_id
+  get auth_token
+  get auto_tls bool
+  get bundle_id
+  get customer_id
+  get domain
+  get enabled bool
+  get encryption
+  get expiry num
+  get from
+  get from_email
+  get from_name
+  get host
+  get is_eu_region bool
+  get password
+  get port num
+  get project_id
+  get qos num
+  get region
+  get reply_to_email
+  get reply_to_name
+  get sandbox bool
+  get secret_key
+  get sender_id
+  get service_account_json
+  get team_id
+  get template_id
+  get type
+  get username
+  sensitive access_key
+  sensitive api_key
+  sensitive api_secret
+  sensitive auth_key
+  sensitive auth_token
+  sensitive password
+  sensitive secret_key
+  sensitive service_account_json
+resource appwrite_messaging_subscriber AppwriteMessagingSubscriber messaging
+  reference project_id AppwriteProject id
+  reference target_id AppwriteAuthUserTarget id required
+  reference topic_id AppwriteMessagingTopic id required
+  get id
+  get created_at
+  get updated_at
+  get project_id
+  get target_id
+  get topic_id
+resource appwrite_messaging_topic AppwriteMessagingTopic messaging
+  scalar name String required
+  reference project_id AppwriteProject id
+  scalar subscribe List<String>
+  get name
+  get id
+  get created_at
+  get updated_at
+  get project_id
+  get subscribe List<String>
+dataSource appwrite_messaging_topic DataAppwriteMessagingTopic messaging
+  scalar id String required
+  reference project_id AppwriteProject id
+  get name
+  get id
+  get created_at
+  get subscribe List<String>
+  get updated_at
+  get project_id
+resource appwrite_mongo_backup_policy AppwriteMongoBackupPolicy mongo
+  reference database_id AppwriteMongoDatabase id required
+  scalar enabled bool
+  scalar name String required
+  reference project_id AppwriteProject id
+  scalar retention num required
+  scalar schedule String required
+  enumValue type MongoBackupPolicyType
+  get name
+  get id
+  get created_at
+  get resource_id
+  get resource_type
+  get resources List<String>
+  get services List<String>
+  get updated_at
+  get database_id
+  get enabled bool
+  get project_id
+  get retention num
+  get schedule
+  get type
+resource appwrite_mongo_backup_storage AppwriteMongoBackupStorage mongo
+  scalar access_key String required
+  scalar bucket String required
+  reference database_id AppwriteMongoDatabase id required
+  scalar endpoint String
+  scalar prefix String
+  reference project_id AppwriteProject id
+  scalar region String
+  scalar secret_key String required
+  enumValue storage_provider MongoBackupStorageProvider required
+  get id
+  get access_key
+  get bucket
+  get database_id
+  get endpoint
+  get prefix
+  get project_id
+  get region
+  get secret_key
+  get storage_provider
+  sensitive access_key
+  sensitive secret_key
+dataSource appwrite_mongo_backups DataAppwriteMongoBackups mongo
+  reference database_id AppwriteMongoDatabase id required
+  reference project_id AppwriteProject id
+  scalar queries List<String>
+  get total num
+  get database_id
+  get project_id
+  get queries List<String>
+resource appwrite_mongo_branch AppwriteMongoBranch mongo
+  scalar branch_id String
+  reference database_id AppwriteMongoDatabase id required
+  reference project_id AppwriteProject id
+  scalar ttl num
+  get id
+  get branch_name
+  get connection_string
+  get database
+  get engine
+  get expires_at num
+  get host
+  get namespace
+  get password
+  get port num
+  get ssl bool
+  get username
+  get branch_id
+  get database_id
+  get project_id
+  get ttl num
+  sensitive connection_string
+  sensitive password
+resource appwrite_mongo_database AppwriteMongoDatabase mongo
+  scalar idle_timeout_minutes num
+  enumValue maintenance_window_day MongoDatabaseMaintenanceWindowDay
+  scalar maintenance_window_hour_utc num
+  scalar name String required
+  scalar network_idle_timeout_seconds num
+  scalar network_ip_allowlist List<String>
+  scalar pitr bool
+  scalar pitr_retention_days num
+  reference project_id AppwriteProject id
+  scalar replicas num
+  scalar specification String
+  scalar sql_api_allowed_statements List<String>
+  scalar sql_api_enabled bool
+  scalar sql_api_max_bytes num
+  scalar sql_api_max_rows num
+  scalar sql_api_timeout_seconds num
+  enumValue status MongoDatabaseStatus
+  scalar storage_autoscaling bool
+  scalar storage_autoscaling_max_gb num
+  scalar storage_autoscaling_threshold_percent num
+  enumValue sync_mode MongoDatabaseSyncMode
+  scalar version String
+  get name
+  get id
+  get api
+  get backend
+  get backup_enabled bool
+  get connection_password
+  get connection_port num
+  get connection_string
+  get connection_user
+  get container_status
+  get cpu num
+  get created_at
+  get engine
+  get error
+  get hostname
+  get idle_until
+  get last_accessed_at
+  get lifecycle_state
+  get memory num
+  get metrics_enabled bool
+  get network_max_connections num
+  get node_pool
+  get ssl bool
+  get storage num
+  get storage_class
+  get storage_max_gb num
+  get updated_at
+  get idle_timeout_minutes num
+  get maintenance_window_day
+  get maintenance_window_hour_utc num
+  get network_idle_timeout_seconds num
+  get network_ip_allowlist List<String>
+  get pitr bool
+  get pitr_retention_days num
+  get project_id
+  get replicas num
+  get specification
+  get sql_api_allowed_statements List<String>
+  get sql_api_enabled bool
+  get sql_api_max_bytes num
+  get sql_api_max_rows num
+  get sql_api_timeout_seconds num
+  get status
+  get storage_autoscaling bool
+  get storage_autoscaling_max_gb num
+  get storage_autoscaling_threshold_percent num
+  get sync_mode
+  get version
+  sensitive connection_password
+  sensitive connection_string
+dataSource appwrite_mongo_database DataAppwriteMongoDatabase mongo
+  scalar id String required
+  reference project_id AppwriteProject id
+  get name
+  get id
+  get api
+  get backend
+  get backup_enabled bool
+  get connection_password
+  get connection_port num
+  get connection_string
+  get connection_user
+  get container_status
+  get cpu num
+  get created_at
+  get engine
+  get error
+  get hostname
+  get idle_timeout_minutes num
+  get idle_until
+  get last_accessed_at
+  get lifecycle_state
+  get maintenance_window_day
+  get maintenance_window_hour_utc num
+  get memory num
+  get metrics_enabled bool
+  get network_idle_timeout_seconds num
+  get network_ip_allowlist List<String>
+  get network_max_connections num
+  get node_pool
+  get pitr bool
+  get pitr_retention_days num
+  get replicas num
+  get specification
+  get sql_api_allowed_statements List<String>
+  get sql_api_enabled bool
+  get sql_api_max_bytes num
+  get sql_api_max_rows num
+  get sql_api_timeout_seconds num
+  get ssl bool
+  get status
+  get storage num
+  get storage_autoscaling bool
+  get storage_autoscaling_max_gb num
+  get storage_autoscaling_threshold_percent num
+  get storage_class
+  get storage_max_gb num
+  get sync_mode
+  get updated_at
+  get version
+  get project_id
+  sensitive connection_password
+  sensitive connection_string
+dataSource appwrite_mongo_database_status DataAppwriteMongoDatabaseStatus mongo
+  reference database_id AppwriteMongoDatabase id required
+  reference project_id AppwriteProject id
+  get connections_current num
+  get connections_max num
+  get effective_sync_mode
+  get engine
+  get health
+  get ready bool
+  get sync_acknowledgements num
+  get sync_degraded bool
+  get sync_mode
+  get sync_standby_count num
+  get sync_state_confirmed bool
+  get uptime num
+  get version
+  get database_id
+  get project_id
+dataSource appwrite_mongo_databases DataAppwriteMongoDatabases mongo
+  reference project_id AppwriteProject id
+  scalar queries List<String>
+  get total num
+  get project_id
+  get queries List<String>
+dataSource appwrite_mongo_specifications DataAppwriteMongoSpecifications mongo
+  reference project_id AppwriteProject id
+  get project_id
+resource appwrite_monitor AppwriteMonitor monitor
+  scalar name String required
+  enumValue type MonitorType required
+  sealed =target merged
+    domain MonitorTargetDomain
+    host MonitorTargetHost
+    url MonitorTargetUrl
+  scalar port num
+  enumValue method MonitorMethod
+  scalar headers Map<String, String>
+  scalar body String
+  enumValue record MonitorRecord
+  scalar resolver String
+  enumValue tls_mode MonitorTlsMode
+  scalar window num
+  scalar rules List<String>
+  enumValue severity MonitorSeverity
+  scalar interval num
+  scalar timeout num
+  scalar cooldown num
+  scalar enabled bool
+  reference escalation_id AppwriteEscalation id
+  scalar notify List<String>
+  reference project_id AppwriteProject id
+  get name
+  get id
+  get created_at
+  get status
+  get updated_at
+  get body
+  get cooldown num
+  get domain
+  get enabled bool
+  get escalation_id
+  get headers Map<String, String>
+  get host
+  get interval num
+  get method
+  get notify List<String>
+  get port num
+  get project_id
+  get record
+  get resolver
+  get rules List<String>
+  get severity
+  get timeout num
+  get tls_mode
+  get type
+  get url
+  get window num
+  sensitive headers
+dataSource appwrite_monitor DataAppwriteMonitor monitor
+  scalar id String required
+  reference project_id AppwriteProject id
+  get name
+  get id
+  get body
+  get cooldown num
+  get created_at
+  get domain
+  get enabled bool
+  get escalation_id
+  get host
+  get interval num
+  get method
+  get notify List<String>
+  get port num
+  get record
+  get resolver
+  get rules List<String>
+  get severity
+  get status
+  get timeout num
+  get tls_mode
+  get type
+  get updated_at
+  get url
+  get window num
+  get project_id
+resource appwrite_mysql_backup_policy AppwriteMysqlBackupPolicy mysql
+  reference database_id AppwriteMysqlDatabase id required
+  scalar enabled bool
+  scalar name String required
+  reference project_id AppwriteProject id
+  scalar retention num required
+  scalar schedule String required
+  enumValue type MysqlBackupPolicyType
+  get name
+  get id
+  get created_at
+  get resource_id
+  get resource_type
+  get resources List<String>
+  get services List<String>
+  get updated_at
+  get database_id
+  get enabled bool
+  get project_id
+  get retention num
+  get schedule
+  get type
+resource appwrite_mysql_backup_storage AppwriteMysqlBackupStorage mysql
+  scalar access_key String required
+  scalar bucket String required
+  reference database_id AppwriteMysqlDatabase id required
+  scalar endpoint String
+  scalar prefix String
+  reference project_id AppwriteProject id
+  scalar region String
+  scalar secret_key String required
+  enumValue storage_provider MysqlBackupStorageProvider required
+  get id
+  get access_key
+  get bucket
+  get database_id
+  get endpoint
+  get prefix
+  get project_id
+  get region
+  get secret_key
+  get storage_provider
+  sensitive access_key
+  sensitive secret_key
+dataSource appwrite_mysql_backups DataAppwriteMysqlBackups mysql
+  reference database_id AppwriteMysqlDatabase id required
+  reference project_id AppwriteProject id
+  scalar queries List<String>
+  get total num
+  get database_id
+  get project_id
+  get queries List<String>
+resource appwrite_mysql_branch AppwriteMysqlBranch mysql
+  scalar branch_id String
+  reference database_id AppwriteMysqlDatabase id required
+  reference project_id AppwriteProject id
+  scalar ttl num
+  get id
+  get branch_name
+  get connection_string
+  get database
+  get engine
+  get expires_at num
+  get host
+  get namespace
+  get password
+  get port num
+  get ssl bool
+  get username
+  get branch_id
+  get database_id
+  get project_id
+  get ttl num
+  sensitive connection_string
+  sensitive password
+resource appwrite_mysql_database AppwriteMysqlDatabase mysql
+  scalar idle_timeout_minutes num
+  enumValue maintenance_window_day MysqlDatabaseMaintenanceWindowDay
+  scalar maintenance_window_hour_utc num
+  scalar name String required
+  scalar network_idle_timeout_seconds num
+  scalar network_ip_allowlist List<String>
+  scalar pitr bool
+  scalar pitr_retention_days num
+  reference project_id AppwriteProject id
+  scalar replicas num
+  scalar specification String
+  scalar sql_api_allowed_statements List<String>
+  scalar sql_api_enabled bool
+  scalar sql_api_max_bytes num
+  scalar sql_api_max_rows num
+  scalar sql_api_timeout_seconds num
+  enumValue status MysqlDatabaseStatus
+  scalar storage_autoscaling bool
+  scalar storage_autoscaling_max_gb num
+  scalar storage_autoscaling_threshold_percent num
+  enumValue sync_mode MysqlDatabaseSyncMode
+  scalar version String
+  get name
+  get id
+  get api
+  get backend
+  get backup_enabled bool
+  get connection_password
+  get connection_port num
+  get connection_string
+  get connection_user
+  get container_status
+  get cpu num
+  get created_at
+  get engine
+  get error
+  get hostname
+  get idle_until
+  get last_accessed_at
+  get lifecycle_state
+  get memory num
+  get metrics_enabled bool
+  get network_max_connections num
+  get node_pool
+  get ssl bool
+  get storage num
+  get storage_class
+  get storage_max_gb num
+  get updated_at
+  get idle_timeout_minutes num
+  get maintenance_window_day
+  get maintenance_window_hour_utc num
+  get network_idle_timeout_seconds num
+  get network_ip_allowlist List<String>
+  get pitr bool
+  get pitr_retention_days num
+  get project_id
+  get replicas num
+  get specification
+  get sql_api_allowed_statements List<String>
+  get sql_api_enabled bool
+  get sql_api_max_bytes num
+  get sql_api_max_rows num
+  get sql_api_timeout_seconds num
+  get status
+  get storage_autoscaling bool
+  get storage_autoscaling_max_gb num
+  get storage_autoscaling_threshold_percent num
+  get sync_mode
+  get version
+  sensitive connection_password
+  sensitive connection_string
+dataSource appwrite_mysql_database DataAppwriteMysqlDatabase mysql
+  scalar id String required
+  reference project_id AppwriteProject id
+  get name
+  get id
+  get api
+  get backend
+  get backup_enabled bool
+  get connection_password
+  get connection_port num
+  get connection_string
+  get connection_user
+  get container_status
+  get cpu num
+  get created_at
+  get engine
+  get error
+  get hostname
+  get idle_timeout_minutes num
+  get idle_until
+  get last_accessed_at
+  get lifecycle_state
+  get maintenance_window_day
+  get maintenance_window_hour_utc num
+  get memory num
+  get metrics_enabled bool
+  get network_idle_timeout_seconds num
+  get network_ip_allowlist List<String>
+  get network_max_connections num
+  get node_pool
+  get pitr bool
+  get pitr_retention_days num
+  get replicas num
+  get specification
+  get sql_api_allowed_statements List<String>
+  get sql_api_enabled bool
+  get sql_api_max_bytes num
+  get sql_api_max_rows num
+  get sql_api_timeout_seconds num
+  get ssl bool
+  get status
+  get storage num
+  get storage_autoscaling bool
+  get storage_autoscaling_max_gb num
+  get storage_autoscaling_threshold_percent num
+  get storage_class
+  get storage_max_gb num
+  get sync_mode
+  get updated_at
+  get version
+  get project_id
+  sensitive connection_password
+  sensitive connection_string
+dataSource appwrite_mysql_database_status DataAppwriteMysqlDatabaseStatus mysql
+  reference database_id AppwriteMysqlDatabase id required
+  reference project_id AppwriteProject id
+  get connections_current num
+  get connections_max num
+  get effective_sync_mode
+  get engine
+  get health
+  get ready bool
+  get sync_acknowledgements num
+  get sync_degraded bool
+  get sync_mode
+  get sync_standby_count num
+  get sync_state_confirmed bool
+  get uptime num
+  get version
+  get database_id
+  get project_id
+dataSource appwrite_mysql_databases DataAppwriteMysqlDatabases mysql
+  reference project_id AppwriteProject id
+  scalar queries List<String>
+  get total num
+  get project_id
+  get queries List<String>
+resource appwrite_mysql_pooler AppwriteMysqlPooler mysql
+  reference database_id AppwriteMysqlDatabase id required
+  scalar default_pool_size num
+  scalar max_connections num
+  enumValue mode MysqlPoolerMode
+  scalar pooler_cpu_limit String
+  scalar pooler_cpu_request String
+  scalar pooler_memory_limit String
+  scalar pooler_memory_request String
+  reference project_id AppwriteProject id
+  scalar read_write_splitting bool
+  get id
+  get enabled bool
+  get port num
+  get database_id
+  get default_pool_size num
+  get max_connections num
+  get mode
+  get pooler_cpu_limit
+  get pooler_cpu_request
+  get pooler_memory_limit
+  get pooler_memory_request
+  get project_id
+  get read_write_splitting bool
+dataSource appwrite_mysql_specifications DataAppwriteMysqlSpecifications mysql
+  reference project_id AppwriteProject id
+  get project_id
+resource appwrite_organization_installation AppwriteOrganizationInstallation organization
+  scalar app_id String required
+  scalar authorization_details String
+  scalar organization_id String
+  get id
+  get created_at
+  get scopes List<String>
+  get updated_at
+  get app_id
+  get authorization_details
+  get organization_id
+resource appwrite_organization_membership AppwriteOrganizationMembership organization
+  sealed =member required merged
+    user_id OrganizationMembershipMemberUserId
+    email OrganizationMembershipMemberEmail
+  scalar roles List<String> required
+  scalar name String
+  scalar organization_id String
+  get name
+  get id
+  get confirm bool
+  get created_at
+  get joined_at
+  get updated_at
+  get user_email
+  get user_name
+  get email
+  get organization_id
+  get roles List<String>
+  get user_id
+resource appwrite_postgresql_backup_policy AppwritePostgresqlBackupPolicy postgresql
+  reference database_id AppwritePostgresqlDatabase id required
+  scalar enabled bool
+  scalar name String required
+  reference project_id AppwriteProject id
+  scalar retention num required
+  scalar schedule String required
+  enumValue type PostgresqlBackupPolicyType
+  get name
+  get id
+  get created_at
+  get resource_id
+  get resource_type
+  get resources List<String>
+  get services List<String>
+  get updated_at
+  get database_id
+  get enabled bool
+  get project_id
+  get retention num
+  get schedule
+  get type
+resource appwrite_postgresql_backup_storage AppwritePostgresqlBackupStorage postgresql
+  scalar access_key String required
+  scalar bucket String required
+  reference database_id AppwritePostgresqlDatabase id required
+  scalar endpoint String
+  scalar prefix String
+  reference project_id AppwriteProject id
+  scalar region String
+  scalar secret_key String required
+  enumValue storage_provider PostgresqlBackupStorageProvider required
+  get id
+  get access_key
+  get bucket
+  get database_id
+  get endpoint
+  get prefix
+  get project_id
+  get region
+  get secret_key
+  get storage_provider
+  sensitive access_key
+  sensitive secret_key
+dataSource appwrite_postgresql_backups DataAppwritePostgresqlBackups postgresql
+  reference database_id AppwritePostgresqlDatabase id required
+  reference project_id AppwriteProject id
+  scalar queries List<String>
+  get total num
+  get database_id
+  get project_id
+  get queries List<String>
+resource appwrite_postgresql_branch AppwritePostgresqlBranch postgresql
+  scalar branch_id String
+  reference database_id AppwritePostgresqlDatabase id required
+  reference project_id AppwriteProject id
+  scalar ttl num
+  get id
+  get branch_name
+  get connection_string
+  get database
+  get engine
+  get expires_at num
+  get host
+  get namespace
+  get password
+  get port num
+  get ssl bool
+  get username
+  get branch_id
+  get database_id
+  get project_id
+  get ttl num
+  sensitive connection_string
+  sensitive password
+resource appwrite_postgresql_database AppwritePostgresqlDatabase postgresql
+  scalar idle_timeout_minutes num
+  enumValue maintenance_window_day PostgresqlDatabaseMaintenanceWindowDay
+  scalar maintenance_window_hour_utc num
+  scalar name String required
+  scalar network_idle_timeout_seconds num
+  scalar network_ip_allowlist List<String>
+  scalar pitr bool
+  scalar pitr_retention_days num
+  reference project_id AppwriteProject id
+  scalar replicas num
+  scalar specification String
+  scalar sql_api_allowed_statements List<String>
+  scalar sql_api_enabled bool
+  scalar sql_api_max_bytes num
+  scalar sql_api_max_rows num
+  scalar sql_api_timeout_seconds num
+  enumValue status PostgresqlDatabaseStatus
+  scalar storage_autoscaling bool
+  scalar storage_autoscaling_max_gb num
+  scalar storage_autoscaling_threshold_percent num
+  enumValue sync_mode PostgresqlDatabaseSyncMode
+  scalar version String
+  get name
+  get id
+  get api
+  get backend
+  get backup_enabled bool
+  get connection_password
+  get connection_port num
+  get connection_string
+  get connection_user
+  get container_status
+  get cpu num
+  get created_at
+  get engine
+  get error
+  get hostname
+  get idle_until
+  get last_accessed_at
+  get lifecycle_state
+  get memory num
+  get metrics_enabled bool
+  get network_max_connections num
+  get node_pool
+  get ssl bool
+  get storage num
+  get storage_class
+  get storage_max_gb num
+  get updated_at
+  get idle_timeout_minutes num
+  get maintenance_window_day
+  get maintenance_window_hour_utc num
+  get network_idle_timeout_seconds num
+  get network_ip_allowlist List<String>
+  get pitr bool
+  get pitr_retention_days num
+  get project_id
+  get replicas num
+  get specification
+  get sql_api_allowed_statements List<String>
+  get sql_api_enabled bool
+  get sql_api_max_bytes num
+  get sql_api_max_rows num
+  get sql_api_timeout_seconds num
+  get status
+  get storage_autoscaling bool
+  get storage_autoscaling_max_gb num
+  get storage_autoscaling_threshold_percent num
+  get sync_mode
+  get version
+  sensitive connection_password
+  sensitive connection_string
+dataSource appwrite_postgresql_database DataAppwritePostgresqlDatabase postgresql
+  scalar id String required
+  reference project_id AppwriteProject id
+  get name
+  get id
+  get api
+  get backend
+  get backup_enabled bool
+  get connection_password
+  get connection_port num
+  get connection_string
+  get connection_user
+  get container_status
+  get cpu num
+  get created_at
+  get engine
+  get error
+  get hostname
+  get idle_timeout_minutes num
+  get idle_until
+  get last_accessed_at
+  get lifecycle_state
+  get maintenance_window_day
+  get maintenance_window_hour_utc num
+  get memory num
+  get metrics_enabled bool
+  get network_idle_timeout_seconds num
+  get network_ip_allowlist List<String>
+  get network_max_connections num
+  get node_pool
+  get pitr bool
+  get pitr_retention_days num
+  get replicas num
+  get specification
+  get sql_api_allowed_statements List<String>
+  get sql_api_enabled bool
+  get sql_api_max_bytes num
+  get sql_api_max_rows num
+  get sql_api_timeout_seconds num
+  get ssl bool
+  get status
+  get storage num
+  get storage_autoscaling bool
+  get storage_autoscaling_max_gb num
+  get storage_autoscaling_threshold_percent num
+  get storage_class
+  get storage_max_gb num
+  get sync_mode
+  get updated_at
+  get version
+  get project_id
+  sensitive connection_password
+  sensitive connection_string
+dataSource appwrite_postgresql_database_status DataAppwritePostgresqlDatabaseStatus postgresql
+  reference database_id AppwritePostgresqlDatabase id required
+  reference project_id AppwriteProject id
+  get connections_current num
+  get connections_max num
+  get effective_sync_mode
+  get engine
+  get health
+  get ready bool
+  get sync_acknowledgements num
+  get sync_degraded bool
+  get sync_mode
+  get sync_standby_count num
+  get sync_state_confirmed bool
+  get uptime num
+  get version
+  get database_id
+  get project_id
+dataSource appwrite_postgresql_databases DataAppwritePostgresqlDatabases postgresql
+  reference project_id AppwriteProject id
+  scalar queries List<String>
+  get total num
+  get project_id
+  get queries List<String>
+resource appwrite_postgresql_extension AppwritePostgresqlExtension postgresql
+  reference database_id AppwritePostgresqlDatabase id required
+  scalar name String required
+  reference project_id AppwriteProject id
+  get name
+  get id
+  get database_id
+  get project_id
+dataSource appwrite_postgresql_extensions DataAppwritePostgresqlExtensions postgresql
+  reference database_id AppwritePostgresqlDatabase id required
+  reference project_id AppwriteProject id
+  get available List<String>
+  get installed List<String>
+  get database_id
+  get project_id
+resource appwrite_postgresql_pooler AppwritePostgresqlPooler postgresql
+  reference database_id AppwritePostgresqlDatabase id required
+  scalar default_pool_size num
+  enumValue mode PostgresqlPoolerMode
+  scalar pooler_cpu_limit String
+  scalar pooler_cpu_request String
+  scalar pooler_memory_limit String
+  scalar pooler_memory_request String
+  reference project_id AppwriteProject id
+  scalar read_write_splitting bool
+  get id
+  get enabled bool
+  get max_connections num
+  get port num
+  get database_id
+  get default_pool_size num
+  get mode
+  get pooler_cpu_limit
+  get pooler_cpu_request
+  get pooler_memory_limit
+  get pooler_memory_request
+  get project_id
+  get read_write_splitting bool
+dataSource appwrite_postgresql_specifications DataAppwritePostgresqlSpecifications postgresql
+  reference project_id AppwriteProject id
+  get project_id
+resource appwrite_project AppwriteProject project
+  scalar name String required
+  scalar organization_id String
+  scalar region String
+  get name
+  get id
+  get created_at
+  get status
+  get team_id
+  get updated_at
+  get organization_id
+  get region
+dataSource appwrite_project DataAppwriteProject project
+  scalar id String required
+  scalar organization_id String
+  get name
+  get id
+  get created_at
+  get region
+  get status
+  get team_id
+  get updated_at
+  get organization_id
+resource appwrite_project_auth_methods AppwriteProjectAuthMethods project
+  scalar anonymous bool
+  scalar email_otp bool
+  scalar email_password bool
+  scalar invites bool
+  scalar jwt bool
+  scalar magic_url bool
+  scalar phone bool
+  reference project_id AppwriteProject id
+  get id
+  get anonymous bool
+  get email_otp bool
+  get email_password bool
+  get invites bool
+  get jwt bool
+  get magic_url bool
+  get phone bool
+  get project_id
+resource appwrite_project_auth_policies AppwriteProjectAuthPolicies project
+  scalar password_history num
+  scalar password_dictionary bool
+  scalar password_personal_data bool
+  helper password_pwned ProjectAuthPoliciesPasswordPwned
+  helper password_rotation ProjectAuthPoliciesPasswordRotation
+  helper password_strength ProjectAuthPoliciesPasswordStrength
+  scalar session_duration num
+  scalar session_limit num
+  scalar session_invalidation bool
+  scalar session_alert bool
+  scalar user_limit num
+  helper membership_privacy ProjectAuthPoliciesMembershipPrivacy
+  helper mfa_factors ProjectAuthPoliciesMfaFactors
+  scalar passkey_rp_id String
+  scalar deny_aliased_email bool
+  scalar deny_disposable_email bool
+  scalar deny_free_email bool
+  scalar deny_corporate_email bool
+  scalar deny_realtime_guests bool
+  reference project_id AppwriteProject id
+  get id
+  get deny_aliased_email bool
+  get deny_corporate_email bool
+  get deny_disposable_email bool
+  get deny_free_email bool
+  get deny_realtime_guests bool
+  get passkey_rp_id
+  get password_dictionary bool
+  get password_history num
+  get password_personal_data bool
+  get project_id
+  get session_alert bool
+  get session_duration num
+  get session_invalidation bool
+  get session_limit num
+  get user_limit num
+resource appwrite_project_email_template AppwriteProjectEmailTemplate project
+  enumValue type ProjectEmailTemplateType required
+  enumValue locale ProjectEmailTemplateLocale required
+  scalar subject String required
+  scalar message String required
+  scalar sender_name String
+  scalar sender_email String
+  scalar reply_to_name String
+  scalar reply_to_email String
+  reference project_id AppwriteProject id
+  get id
+  get locale
+  get message
+  get project_id
+  get reply_to_email
+  get reply_to_name
+  get sender_email
+  get sender_name
+  get subject
+  get type
+resource appwrite_project_environment AppwriteProjectEnvironment project
+  scalar name String required
+  reference project_id AppwriteProject id
+  enumValue resources ProjectEnvironmentResources repeated bare
+  get name
+  get id
+  get created_at
+  get updated_at
+  get project_id
+  get resources List<String>
+resource appwrite_project_key AppwriteProjectKey project
+  scalar expire String
+  scalar name String required
+  scalar organization_id String
+  reference project_id AppwriteProject id
+  scalar scopes List<String> required
+  get name
+  get id
+  get accessed_at
+  get created_at
+  get sdks List<String>
+  get secret
+  get updated_at
+  get expire
+  get organization_id
+  get project_id
+  get scopes List<String>
+  sensitive secret
+resource appwrite_project_labels AppwriteProjectLabels project
+  scalar labels List<String> required
+  reference project_id AppwriteProject id
+  get id
+  get labels List<String>
+  get project_id
+resource appwrite_project_ldap AppwriteProjectLdap project
+  scalar hosts List<String> required
+  scalar port num
+  enumValue encryption ProjectLdapEncryption
+  scalar certificate String
+  scalar verification bool
+  scalar base_dn String required
+  scalar bind_dn String
+  scalar bind_password_wo String
+  scalar bind_password_wo_version num
+  scalar user_filter String
+  scalar required_group_dn String
+  scalar id_attribute String
+  scalar email_attribute String
+  scalar name_attribute String
+  scalar phone_attribute String
+  scalar timeout num
+  scalar enabled bool
+  reference project_id AppwriteProject id
+  get id
+  get base_dn
+  get bind_dn
+  get bind_password_wo_version num
+  get certificate
+  get email_attribute
+  get enabled bool
+  get encryption
+  get hosts List<String>
+  get id_attribute
+  get name_attribute
+  get phone_attribute
+  get port num
+  get project_id
+  get required_group_dn
+  get timeout num
+  get user_filter
+  get verification bool
+  sensitive bind_password_wo
+resource appwrite_project_mock_phone AppwriteProjectMockPhone project
+  scalar number String required
+  scalar otp String required
+  reference project_id AppwriteProject id
+  get id
+  get created_at
+  get updated_at
+  get number
+  get otp
+  get project_id
+  sensitive otp
+resource appwrite_project_oauth_provider AppwriteProjectOauthProvider project
+  enumValue provider_id ProjectOauthProviderName required
+  scalar client_id String
+  sealed =clientSecret merged
+    client_secret ProjectOauthProviderClientSecretChoice
+    client_secret_wo ProjectOauthProviderClientSecretWo
+  scalar client_secret_wo_version num
+  scalar enabled bool
+  scalar prompt List<String>
+  scalar max_age num
+  scalar key_id String
+  scalar team_id String
+  scalar tenant String
+  scalar domain String
+  scalar endpoint String
+  scalar realm_name String
+  scalar authorization_server_id String
+  scalar well_known_url String
+  scalar authorization_url String
+  scalar token_url String
+  scalar user_info_url String
+  scalar native_enabled bool
+  scalar native_client_ids List<String>
+  reference project_id AppwriteProject id
+  get id
+  get authorization_server_id
+  get authorization_url
+  get client_id
+  get client_secret
+  get client_secret_wo_version num
+  get domain
+  get enabled bool
+  get endpoint
+  get key_id
+  get max_age num
+  get native_client_ids List<String>
+  get native_enabled bool
+  get project_id
+  get prompt List<String>
+  get provider_id
+  get realm_name
+  get team_id
+  get tenant
+  get token_url
+  get user_info_url
+  get well_known_url
+  sensitive client_secret
+  sensitive client_secret_wo
+resource appwrite_project_platform AppwriteProjectPlatform project
+  scalar name String required
+  enumValue type ProjectPlatformType required
+  sealed =identifier required merged
+    application_id ProjectPlatformIdentifierApplicationId
+    bundle_identifier ProjectPlatformBundleIdentifier
+    hostname ProjectPlatformIdentifierHostname
+    package_identifier_name ProjectPlatformIdentifierPackageIdentifierName
+    package_name ProjectPlatformIdentifierPackageName
+  reference project_id AppwriteProject id
+  get name
+  get id
+  get created_at
+  get updated_at
+  get application_id
+  get bundle_identifier
+  get hostname
+  get package_identifier_name
+  get package_name
+  get project_id
+  get type
+resource appwrite_project_prefs AppwriteProjectPrefs project
+  scalar prefs String required
+  reference project_id AppwriteProject id
+  get id
+  get prefs
+  get project_id
+resource appwrite_project_protocols AppwriteProjectProtocols project
+  scalar graphql bool
+  reference project_id AppwriteProject id
+  scalar rest bool
+  scalar websocket bool
+  get id
+  get graphql bool
+  get project_id
+  get rest bool
+  get websocket bool
+resource appwrite_project_services AppwriteProjectServices project
+  scalar account bool
+  scalar advisor bool
+  scalar avatars bool
+  scalar databases bool
+  scalar functions bool
+  scalar graphql bool
+  scalar health bool
+  scalar locale bool
+  scalar messaging bool
+  scalar migrations bool
+  scalar project bool
+  reference project_id AppwriteProject id
+  scalar proxy bool
+  scalar sites bool
+  scalar storage bool
+  scalar tablesdb bool
+  scalar teams bool
+  scalar users bool
+  scalar vcs bool
+  get id
+  get account bool
+  get advisor bool
+  get avatars bool
+  get databases bool
+  get functions bool
+  get graphql bool
+  get health bool
+  get locale bool
+  get messaging bool
+  get migrations bool
+  get project bool
+  get project_id
+  get proxy bool
+  get sites bool
+  get storage bool
+  get tablesdb bool
+  get teams bool
+  get users bool
+  get vcs bool
+resource appwrite_project_smtp AppwriteProjectSmtp project
+  scalar host String required
+  scalar port num required
+  enumValue secure ProjectSmtpSecure
+  scalar username String
+  sealed =password merged
+    password ProjectSmtpPasswordChoice
+    password_wo ProjectSmtpPasswordWo
+  scalar password_wo_version num
+  scalar sender_email String required
+  scalar sender_name String
+  scalar reply_to_email String
+  scalar reply_to_name String
+  scalar enabled bool
+  reference project_id AppwriteProject id
+  get id
+  get enabled bool
+  get host
+  get password
+  get password_wo_version num
+  get port num
+  get project_id
+  get reply_to_email
+  get reply_to_name
+  get secure
+  get sender_email
+  get sender_name
+  get username
+  sensitive password
+  sensitive password_wo
+resource appwrite_project_variable AppwriteProjectVariable project
+  scalar key String required
+  sealed =value required merged
+    value ProjectVariableValueChoice
+    value_wo ProjectVariableValueWo
+  scalar value_wo_version num
+  scalar secret bool
+  reference project_id AppwriteProject id
+  get id
+  get created_at
+  get updated_at
+  get key
+  get project_id
+  get secret bool
+  get value
+  get value_wo_version num
+  sensitive value
+  sensitive value_wo
+resource appwrite_proxy_rule AppwriteProxyRule proxy
+  scalar branch String
+  scalar domain String required
+  reference project_id AppwriteProject id
+  enumValue redirect_resource_type ProxyRuleRedirectResourceType
+  scalar redirect_status_code num
+  scalar redirect_url String
+  scalar resource_id String
+  enumValue type ProxyRuleType required
+  get id
+  get created_at
+  get logs
+  get renew_at
+  get status
+  get updated_at
+  get branch
+  get domain
+  get project_id
+  get redirect_resource_type
+  get redirect_status_code num
+  get redirect_url
+  get resource_id
+  get type
+dataSource appwrite_proxy_rule DataAppwriteProxyRule proxy
+  sealed =identifier required merged
+    id DataProxyRuleIdentifierId
+    domain DataProxyRuleIdentifierDomain
+  reference project_id AppwriteProject id
+  get id
+  get branch
+  get created_at
+  get logs
+  get redirect_resource_type
+  get redirect_status_code num
+  get redirect_url
+  get renew_at
+  get resource_id
+  get status
+  get type
+  get updated_at
+  get domain
+  get project_id
+resource appwrite_site AppwriteSite sites
+  scalar adapter String
+  scalar analytics bool
+  scalar build_command String
+  scalar build_runtime String required
+  scalar build_specification String
+  scalar deployment_retention num
+  scalar enabled bool
+  scalar fallback_file String
+  scalar framework String required
+  scalar install_command String
+  scalar installation_id String
+  scalar logging bool
+  scalar name String required
+  scalar output_directory String
+  reference project_id AppwriteProject id
+  scalar provider_branch String
+  scalar provider_repository_id String
+  scalar provider_root_directory String
+  scalar provider_silent_mode bool
+  scalar runtime_specification String
+  scalar start_command String
+  scalar timeout num
+  get name
+  get id
+  get created_at
+  get deployment_id
+  get updated_at
+  get adapter
+  get analytics bool
+  get build_command
+  get build_runtime
+  get build_specification
+  get deployment_retention num
+  get enabled bool
+  get fallback_file
+  get framework
+  get install_command
+  get installation_id
+  get logging bool
+  get output_directory
+  get project_id
+  get provider_branch
+  get provider_repository_id
+  get provider_root_directory
+  get provider_silent_mode bool
+  get runtime_specification
+  get start_command
+  get timeout num
+dataSource appwrite_site DataAppwriteSite sites
+  scalar id String required
+  reference project_id AppwriteProject id
+  get name
+  get id
+  get analytics bool
+  get build_command
+  get build_runtime
+  get created_at
+  get deployment_id
+  get enabled bool
+  get framework
+  get install_command
+  get logging bool
+  get output_directory
+  get timeout num
+  get updated_at
+  get project_id
+resource appwrite_site_deployment AppwriteSiteDeployment sites
+  scalar activate bool
+  scalar build_command String
+  scalar code_hash String
+  scalar code_path String
+  scalar install_command String
+  scalar output_directory String
+  scalar owner String
+  reference project_id AppwriteProject id
+  scalar reference String
+  scalar repository String
+  scalar root_directory String
+  reference site_id AppwriteSite id required
+  enumValue source_type SiteDeploymentSourceType required
+  scalar type String
+  scalar wait_for_ready bool
+  get id
+  get build_duration num
+  get build_logs
+  get build_size num
+  get created_at
+  get source_size num
+  get status
+  get total_size num
+  get updated_at
+  get activate bool
+  get build_command
+  get code_hash
+  get code_path
+  get install_command
+  get output_directory
+  get owner
+  get project_id
+  get reference
+  get repository
+  get root_directory
+  get site_id
+  get source_type
+  get type
+  get wait_for_ready bool
+resource appwrite_site_variable AppwriteSiteVariable sites
+  scalar key String required
+  reference project_id AppwriteProject id
+  scalar secret bool
+  reference site_id AppwriteSite id required
+  sealed =value required merged
+    value SiteVariableValueChoice
+    value_wo SiteVariableValueWo
+  scalar value_wo_version num
+  get id
+  get created_at
+  get updated_at
+  get key
+  get project_id
+  get secret bool
+  get site_id
+  get value
+  get value_wo_version num
+  sensitive value
+  sensitive value_wo
+resource appwrite_storage_bucket AppwriteStorageBucket storage
+  scalar name String required
+  scalar enabled bool
+  scalar file_security bool
+  scalar maximum_file_size num
+  scalar allowed_file_extensions List<String>
+  enumValue compression StorageBucketCompression
+  scalar encryption bool
+  scalar antivirus bool
+  principal permissions AppwritePermission repeated bare
+  reference project_id AppwriteProject id
+  get name
+  get id
+  get created_at
+  get updated_at
+  get allowed_file_extensions List<String>
+  get antivirus bool
+  get compression
+  get enabled bool
+  get encryption bool
+  get file_security bool
+  get maximum_file_size num
+  get permissions List<String>
+  get project_id
+  get transformations bool
+dataSource appwrite_storage_bucket DataAppwriteStorageBucket storage
+  scalar id String required
+  reference project_id AppwriteProject id
+  get name
+  get id
+  get allowed_file_extensions List<String>
+  get antivirus bool
+  get compression
+  get created_at
+  get enabled bool
+  get encryption bool
+  get file_security bool
+  get maximum_file_size num
+  get updated_at
+  get project_id
+resource appwrite_storage_file AppwriteStorageFile storage
+  reference bucket_id AppwriteStorageBucket id required
+  scalar file_path String required
+  scalar name String
+  principal permissions AppwritePermission repeated bare
+  reference project_id AppwriteProject id
+  get name
+  get id
+  get created_at
+  get mime_type
+  get size_original num
+  get updated_at
+  get bucket_id
+  get file_path
+  get permissions List<String>
+  get project_id
+resource appwrite_storage_file_token AppwriteStorageFileToken storage
+  reference bucket_id AppwriteStorageBucket id required
+  reference file_id AppwriteStorageFile id required
+  scalar expire String
+  reference project_id AppwriteProject id
+  get id
+  get accessed_at
+  get created_at
+  get secret
+  get bucket_id
+  get expire
+  get file_id
+  get project_id
+  sensitive secret
+resource appwrite_tablesdb AppwriteTablesdb tablesdb
+  scalar enabled bool
+  scalar name String required
+  reference project_id AppwriteProject id
+  get name
+  get id
+  get created_at
+  get updated_at
+  get enabled bool
+  get project_id
+dataSource appwrite_tablesdb DataAppwriteTablesdb tablesdb
+  scalar id String required
+  reference project_id AppwriteProject id
+  get name
+  get id
+  get created_at
+  get enabled bool
+  get updated_at
+  get project_id
+resource appwrite_tablesdb_column AppwriteTablesdbColumn tablesdb
+  reference database_id AppwriteTablesdb id required
+  reference table_id AppwriteTablesdbTable id required
+  enumValue type TablesdbColumnType required
+  scalar key String
+  scalar required=columnRequired bool
+  scalar default=defaultValue String
+  scalar size num
+  scalar array bool
+  scalar elements List<String>
+  scalar encrypt bool
+  scalar float_max num
+  scalar float_min num
+  scalar max num
+  scalar min num
+  scalar on_delete String
+  reference related_table_id AppwriteTablesdbTable id
+  scalar relationship_type String
+  scalar two_way bool
+  scalar two_way_key String
+  reference project_id AppwriteProject id
+  get created_at
+  get updated_at
+  get array bool
+  get database_id
+  get default=defaultAttr
+  get elements List<String>
+  get encrypt bool
+  get float_max num
+  get float_min num
+  get key
+  get max num
+  get min num
+  get on_delete
+  get project_id
+  get related_table_id
+  get relationship_type
+  get required bool
+  get size num
+  get table_id
+  get two_way bool
+  get two_way_key
+  get type
+resource appwrite_tablesdb_index AppwriteTablesdbIndex tablesdb
+  reference columns AppwriteTablesdbColumn key required repeated bare
+  reference database_id AppwriteTablesdb id required
+  scalar key String
+  scalar orders List<String>
+  reference project_id AppwriteProject id
+  reference table_id AppwriteTablesdbTable id required
+  scalar type String required
+  get created_at
+  get updated_at
+  get columns List<String>
+  get database_id
+  get key
+  get orders List<String>
+  get project_id
+  get table_id
+  get type
+resource appwrite_tablesdb_row AppwriteTablesdbRow tablesdb
+  scalar data String required
+  reference database_id AppwriteTablesdb id required
+  principal permissions AppwritePermission repeated bare
+  reference project_id AppwriteProject id
+  reference table_id AppwriteTablesdbTable id required
+  get id
+  get created_at
+  get updated_at
+  get data
+  get database_id
+  get permissions List<String>
+  get project_id
+  get table_id
+resource appwrite_tablesdb_table AppwriteTablesdbTable tablesdb
+  reference database_id AppwriteTablesdb id required
+  scalar enabled bool
+  scalar name String required
+  principal permissions AppwritePermission repeated bare
+  reference project_id AppwriteProject id
+  scalar row_security bool
+  get name
+  get id
+  get created_at
+  get updated_at
+  get database_id
+  get enabled bool
+  get permissions List<String>
+  get project_id
+  get row_security bool
+resource appwrite_vectorsdb AppwriteVectorsdb vectorsdb
+  scalar name String required
+  scalar enabled bool
+  scalar specification String
+  scalar replicas num
+  enumValue sync_mode VectorsdbSyncMode
+  reference project_id AppwriteProject id
+  get name
+  get id
+  get created_at
+  get engine
+  get status
+  get type
+  get updated_at
+  get enabled bool
+  get project_id
+  get replicas num
+  get specification
+  get sync_mode
+dataSource appwrite_vectorsdb DataAppwriteVectorsdb vectorsdb
+  scalar id String required
+  reference project_id AppwriteProject id
+  get name
+  get id
+  get created_at
+  get enabled bool
+  get engine
+  get replicas num
+  get specification
+  get status
+  get type
+  get updated_at
+  get project_id
+resource appwrite_vectorsdb_collection AppwriteVectorsdbCollection vectorsdb
+  reference database_id AppwriteVectorsdb id required
+  scalar name String required
+  scalar dimension num required
+  principal permissions AppwritePermission repeated bare
+  scalar document_security bool
+  scalar enabled bool
+  reference project_id AppwriteProject id
+  get name
+  get id
+  get attributes
+  get created_at
+  get updated_at
+  get database_id
+  get dimension num
+  get document_security bool
+  get enabled bool
+  get permissions List<String>
+  get project_id
+resource appwrite_vectorsdb_document AppwriteVectorsdbDocument vectorsdb
+  reference database_id AppwriteVectorsdb id required
+  reference collection_id AppwriteVectorsdbCollection id required
+  scalar data String required
+  principal permissions AppwritePermission repeated bare
+  reference project_id AppwriteProject id
+  get id
+  get created_at
+  get updated_at
+  get collection_id
+  get data
+  get database_id
+  get permissions List<String>
+  get project_id
+resource appwrite_vectorsdb_index AppwriteVectorsdbIndex vectorsdb
+  reference database_id AppwriteVectorsdb id required
+  reference collection_id AppwriteVectorsdbCollection id required
+  scalar key String required
+  scalar type String required
+  scalar attributes List<String> required
+  scalar orders List<String>
+  scalar lengths List<num>
+  reference project_id AppwriteProject id
+  get id
+  get created_at
+  get error
+  get status
+  get updated_at
+  get attributes List<String>
+  get collection_id
+  get database_id
+  get key
+  get lengths List<num>
+  get orders List<String>
+  get project_id
+  get type
+dataSource appwrite_vectorsdb_specifications DataAppwriteVectorsdbSpecifications vectorsdb
+  reference project_id AppwriteProject id
+  get project_id
+resource appwrite_waf_rule AppwriteWafRule waf
+  scalar name String required
+  enumValue type WafRuleAction required
+  scalar description String
+  scalar enabled bool
+  scalar priority num
+  scalar conditions List<String>
+  enumValue resource_type WafRuleResourceType
+  scalar resource_id String
+  scalar limit num
+  scalar interval num
+  enumValue key WafRuleKey
+  enumValue strategy WafRuleStrategy
+  scalar max_bucket_size num
+  scalar location String
+  scalar status_code num
+  enumValue challenge_type WafRuleChallengeType
+  scalar difficulty num
+  scalar ttl num
+  sealed =password merged
+    password WafRulePasswordChoice
+    password_wo WafRulePasswordWo
+  scalar password_wo_version num
+  scalar attempts num
+  scalar attempts_interval num
+  reference project_id AppwriteProject id
+  get name
+  get id
+  get created_at
+  get updated_at
+  get attempts num
+  get attempts_interval num
+  get challenge_type
+  get conditions List<String>
+  get description
+  get difficulty num
+  get enabled bool
+  get interval num
+  get key
+  get limit num
+  get location
+  get max_bucket_size num
+  get password
+  get password_wo_version num
+  get priority num
+  get project_id
+  get resource_id
+  get resource_type
+  get status_code num
+  get strategy
+  get ttl num
+  get type
+  sensitive password
+  sensitive password_wo
+dataSource appwrite_waf_rule DataAppwriteWafRule waf
+  scalar id String required
+  reference project_id AppwriteProject id
+  get name
+  get id
+  get attempts num
+  get attempts_interval num
+  get challenge_type
+  get conditions List<String>
+  get created_at
+  get description
+  get difficulty num
+  get enabled bool
+  get interval num
+  get key
+  get limit num
+  get location
+  get max_bucket_size num
+  get priority num
+  get resource_id
+  get resource_type
+  get status_code num
+  get strategy
+  get ttl num
+  get type
+  get updated_at
+  get project_id
+resource appwrite_webhook AppwriteWebhook webhooks
+  sealed =authPassword merged
+    auth_password WebhookAuthPasswordChoice
+    auth_password_wo WebhookAuthPasswordWo
+  scalar auth_password_wo_version num
+  scalar auth_username String
+  scalar enabled bool
+  scalar events List<String> required
+  scalar name String required
+  reference project_id AppwriteProject id
+  scalar tls bool
+  scalar url String required
+  get name
+  get id
+  get created_at
+  get secret
+  get updated_at
+  get auth_password
+  get auth_password_wo_version num
+  get auth_username
+  get enabled bool
+  get events List<String>
+  get project_id
+  get tls bool
+  get url
+  sensitive auth_password
+  sensitive auth_password_wo
+  sensitive secret
+dataSource appwrite_webhook DataAppwriteWebhook webhooks
+  scalar id String required
+  reference project_id AppwriteProject id
+  get name
+  get id
+  get created_at
+  get enabled bool
+  get events List<String>
+  get tls bool
+  get updated_at
+  get url
+  get project_id
+helper AuthTeamMembershipMemberEmail .email
+  scalar email String required positional
+helper AuthTeamMembershipMemberPhone .phone
+  scalar phone String required positional
+helper AuthTeamMembershipMemberUserId .userId
+  reference user_id AppwriteAuthUser id required positional
+helper AuthUserPasswordChoice .password
+  scalar password String required positional
+helper AuthUserPasswordHash
+  scalar algorithm String required
+  scalar cpu_cost num
+  scalar hash String required
+  scalar length num
+  scalar memory_cost num
+  scalar parallel_cost num
+  scalar salt String
+  scalar salt_separator String
+  scalar sha_version String
+  scalar signer_key String
+helper AuthUserPasswordWo .passwordWo
+  scalar password_wo String required positional
+helper DataDomainIdentifierDomain .domain
+  scalar domain String required positional
+helper DataDomainIdentifierId .id
+  scalar id String required positional
+helper DataProxyRuleIdentifierDomain .domain
+  scalar domain String required positional
+helper DataProxyRuleIdentifierId .id
+  scalar id String required positional
+helper EscalationSteps
+  scalar delay num
+  scalar roles List<String>
+  scalar user_ids List<String>
+helper FunctionScheduleChoice .schedule
+  scalar schedule String required positional
+helper FunctionScheduleInterval .interval
+  scalar interval num required positional
+helper FunctionVariableValueChoice .value
+  scalar value String required positional
+helper FunctionVariableValueWo .valueWo
+  scalar value_wo String required positional
+helper MonitorTargetDomain .domain
+  scalar domain String required positional
+helper MonitorTargetHost .host
+  scalar host String required positional
+helper MonitorTargetUrl .url
+  scalar url String required positional
+helper OrganizationMembershipMemberEmail .email
+  scalar email String required positional
+helper OrganizationMembershipMemberUserId .userId
+  scalar user_id String required positional
+helper ProjectAuthPoliciesMembershipPrivacy
+  scalar user_accessed_at bool
+  scalar user_email bool
+  scalar user_id bool
+  scalar user_mfa bool
+  scalar user_name bool
+  scalar user_phone bool
+helper ProjectAuthPoliciesMfaFactors
+  scalar custom bool
+  scalar email bool
+  scalar phone bool
+  scalar totp bool
+helper ProjectAuthPoliciesPasswordPwned
+  scalar enabled bool
+  scalar sessions bool
+  scalar users bool
+helper ProjectAuthPoliciesPasswordRotation
+  scalar enabled bool
+  scalar max_age num
+helper ProjectAuthPoliciesPasswordStrength
+  scalar lowercase bool
+  scalar min num
+  scalar number bool
+  scalar symbols bool
+  scalar uppercase bool
+helper ProjectOauthProviderClientSecretChoice .clientSecret
+  scalar client_secret String required positional
+helper ProjectOauthProviderClientSecretWo .clientSecretWo
+  scalar client_secret_wo String required positional
+helper ProjectPlatformBundleIdentifier .bundleIdentifier
+  scalar bundle_identifier String required positional
+helper ProjectPlatformIdentifierApplicationId .applicationId
+  scalar application_id String required positional
+helper ProjectPlatformIdentifierHostname .hostname
+  scalar hostname String required positional
+helper ProjectPlatformIdentifierPackageIdentifierName .packageIdentifierName
+  scalar package_identifier_name String required positional
+helper ProjectPlatformIdentifierPackageName .packageName
+  scalar package_name String required positional
+helper ProjectSmtpPasswordChoice .password
+  scalar password String required positional
+helper ProjectSmtpPasswordWo .passwordWo
+  scalar password_wo String required positional
+helper ProjectVariableValueChoice .value
+  scalar value String required positional
+helper ProjectVariableValueWo .valueWo
+  scalar value_wo String required positional
+helper SiteVariableValueChoice .value
+  scalar value String required positional
+helper SiteVariableValueWo .valueWo
+  scalar value_wo String required positional
+helper WafRulePasswordChoice .password
+  scalar password String required positional
+helper WafRulePasswordWo .passwordWo
+  scalar password_wo String required positional
+helper WebhookAuthPasswordChoice .authPassword
+  scalar auth_password String required positional
+helper WebhookAuthPasswordWo .authPasswordWo
+  scalar auth_password_wo String required positional
+enum AnalyticsPropertyType
+  web web
+  mobile mobile
+  agent agent
+enum AppType
+  confidential confidential
+  public public
+enum AuthUserTargetProviderType
+  email email
+  sms sms
+  push push
+enum DocumentsdbSyncMode
+  async async
+  sync sync
+  quorum quorum
+enum DomainRecordType
+  A a
+  AAAA aaaa
+  ALIAS alias
+  CAA caa
+  CNAME cname
+  HTTPS https
+  MX mx
+  NS ns
+  SRV srv
+  TXT txt
+enum FunctionDeploymentSourceType
+  code code
+  template template
+enum MessagingProviderType
+  sendgrid sendgrid
+  mailgun mailgun
+  smtp smtp
+  resend resend
+  twilio twilio
+  vonage vonage
+  msg91 msg91
+  telesign telesign
+  textmagic textmagic
+  apns apns
+  fcm fcm
+  ses ses
+  appwrite appwrite
+enum MongoBackupPolicyType
+  full full
+  incremental incremental
+enum MongoBackupStorageProvider
+  s3 s3
+  gcs gcs
+  azure azure
+enum MongoDatabaseMaintenanceWindowDay
+  sun sun
+  mon mon
+  tue tue
+  wed wed
+  thu thu
+  fri fri
+  sat sat
+enum MongoDatabaseStatus
+  ready ready
+  paused paused
+  inactive inactive
+enum MongoDatabaseSyncMode
+  async async
+  sync sync
+  quorum quorum
+enum MonitorMethod
+  GET get
+  HEAD head
+  POST post
+  PUT put
+  PATCH patch
+  DELETE delete
+  OPTIONS options
+enum MonitorRecord
+  A a
+  AAAA aaaa
+  CNAME cname
+  MX mx
+  TXT txt
+  NS ns
+enum MonitorSeverity
+  info info
+  warning warning
+  error error
+  critical critical
+enum MonitorTlsMode
+  auto auto
+  none none
+  starttls starttls
+  implicit implicit
+enum MonitorType
+  http http
+  dns dns
+  tcp tcp
+  smtp smtp
+  usage usage
+enum MysqlBackupPolicyType
+  full full
+  incremental incremental
+enum MysqlBackupStorageProvider
+  s3 s3
+  gcs gcs
+  azure azure
+enum MysqlDatabaseMaintenanceWindowDay
+  sun sun
+  mon mon
+  tue tue
+  wed wed
+  thu thu
+  fri fri
+  sat sat
+enum MysqlDatabaseStatus
+  ready ready
+  paused paused
+  inactive inactive
+enum MysqlDatabaseSyncMode
+  async async
+  sync sync
+  quorum quorum
+enum MysqlPoolerMode
+  transaction transaction
+  session session
+enum PostgresqlBackupPolicyType
+  full full
+  incremental incremental
+enum PostgresqlBackupStorageProvider
+  s3 s3
+  gcs gcs
+  azure azure
+enum PostgresqlDatabaseMaintenanceWindowDay
+  sun sun
+  mon mon
+  tue tue
+  wed wed
+  thu thu
+  fri fri
+  sat sat
+enum PostgresqlDatabaseStatus
+  ready ready
+  paused paused
+  inactive inactive
+enum PostgresqlDatabaseSyncMode
+  async async
+  sync sync
+  quorum quorum
+enum PostgresqlPoolerMode
+  transaction transaction
+  session session
+enum ProjectEmailTemplateLocale
+  af af
+  ar-ae arAe
+  ar-bh arBh
+  ar-dz arDz
+  ar-eg arEg
+  ar-iq arIq
+  ar-jo arJo
+  ar-kw arKw
+  ar-lb arLb
+  ar-ly arLy
+  ar-ma arMa
+  ar-om arOm
+  ar-qa arQa
+  ar-sa arSa
+  ar-sy arSy
+  ar-tn arTn
+  ar-ye arYe
+  as as
+  az az
+  be be
+  bg bg
+  bh bh
+  bn bn
+  bs bs
+  ca ca
+  cs cs
+  cy cy
+  da da
+  de de
+  de-at deAt
+  de-ch deCh
+  de-li deLi
+  de-lu deLu
+  el el
+  en en
+  en-au enAu
+  en-bz enBz
+  en-ca enCa
+  en-gb enGb
+  en-ie enIe
+  en-jm enJm
+  en-nz enNz
+  en-tt enTt
+  en-us enUs
+  en-za enZa
+  eo eo
+  es es
+  es-ar esAr
+  es-bo esBo
+  es-cl esCl
+  es-co esCo
+  es-cr esCr
+  es-do esDo
+  es-ec esEc
+  es-gt esGt
+  es-hn esHn
+  es-mx esMx
+  es-ni esNi
+  es-pa esPa
+  es-pe esPe
+  es-pr esPr
+  es-py esPy
+  es-sv esSv
+  es-uy esUy
+  es-ve esVe
+  et et
+  eu eu
+  fa fa
+  fi fi
+  fo fo
+  fr fr
+  fr-be frBe
+  fr-ca frCa
+  fr-ch frCh
+  fr-lu frLu
+  ga ga
+  gd gd
+  he he
+  hi hi
+  hr hr
+  hu hu
+  id id
+  is isCase
+  it it
+  it-ch itCh
+  ja ja
+  ji ji
+  ko ko
+  ku ku
+  lt lt
+  lv lv
+  mk mk
+  ml ml
+  ms ms
+  mt mt
+  nb nb
+  ne ne
+  nl nl
+  nl-be nlBe
+  nn nn
+  no no
+  pa pa
+  pl pl
+  pt pt
+  pt-br ptBr
+  rm rm
+  ro ro
+  ro-md roMd
+  ru ru
+  ru-md ruMd
+  sb sb
+  sk sk
+  sl sl
+  sq sq
+  sr sr
+  sv sv
+  sv-fi svFi
+  th th
+  tn tn
+  tr tr
+  ts ts
+  ua ua
+  ur ur
+  ve ve
+  vi vi
+  xh xh
+  zh-cn zhCn
+  zh-hk zhHk
+  zh-sg zhSg
+  zh-tw zhTw
+  zu zu
+enum ProjectEmailTemplateType
+  verification verification
+  magicSession magicSession
+  recovery recovery
+  invitation invitation
+  mfaChallenge mfaChallenge
+  sessionAlert sessionAlert
+  otpSession otpSession
+enum ProjectEnvironmentResources
+  user user
+  team team
+  membership membership
+  auth-methods authMethods
+  policies policies
+  oauth2-provider oauth2Provider
+  database database
+  documentsdb documentsdb
+  vectorsdb vectorsdb
+  table table
+  collection collection
+  column column
+  attribute attribute
+  index indexCase
+  row row
+  document document
+  bucket bucket
+  file file
+  function function
+  environment-variable environmentVariable
+  deployment deployment
+  site site
+  site-variable siteVariable
+  site-deployment siteDeployment
+  provider provider
+  topic topic
+  subscriber subscriber
+  platform platform
+  smtp smtp
+  project-variable projectVariable
+  project-protocols projectProtocols
+  project-labels projectLabels
+  project-services projectServices
+  project-email-template projectEmailTemplate
+enum ProjectLdapEncryption
+  none none
+  ldaps ldaps
+  starttls starttls
+enum ProjectOauthProviderName
+  amazon amazon
+  apple apple
+  appwrite appwrite
+  atlassian atlassian
+  auth0 auth0
+  authentik authentik
+  autodesk autodesk
+  bird bird
+  bitbucket bitbucket
+  bitly bitly
+  box box
+  cloudflare cloudflare
+  dailymotion dailymotion
+  discord discord
+  disqus disqus
+  dropbox dropbox
+  etsy etsy
+  facebook facebook
+  figma figma
+  fusionauth fusionauth
+  github github
+  gitlab gitlab
+  google google
+  huggingface huggingface
+  instagram instagram
+  kakao kakao
+  keycloak keycloak
+  kick kick
+  line line
+  linear linear
+  linkedin linkedin
+  microsoft microsoft
+  naver naver
+  netlify netlify
+  notion notion
+  oidc oidc
+  okta okta
+  patreon patreon
+  paypal paypal
+  paypalSandbox paypalSandbox
+  podio podio
+  railway railway
+  reddit reddit
+  resend resend
+  roblox roblox
+  salesforce salesforce
+  slack slack
+  spotify spotify
+  strava strava
+  stripe stripe
+  supabase supabase
+  tiktok tiktok
+  tradeshift tradeshift
+  tradeshiftBox tradeshiftBox
+  twitch twitch
+  vercel vercel
+  vipps vipps
+  vippsSandbox vippsSandbox
+  vk vk
+  webflow webflow
+  wordpress wordpress
+  workos workos
+  x x
+  yahoo yahoo
+  yandex yandex
+  zoho zoho
+  zoom zoom
+enum ProjectPlatformType
+  web web
+  android android
+  apple apple
+  linux linux
+  windows windows
+enum ProjectSmtpSecure
+  tls tls
+  ssl ssl
+enum ProxyRuleRedirectResourceType
+  site site
+  function function
+enum ProxyRuleType
+  site site
+  function function
+  api api
+  redirect redirect
+  smtp smtp
+enum SiteDeploymentSourceType
+  code code
+  template template
+enum StorageBucketCompression
+  none none
+  gzip gzip
+  zstd zstd
+enum TablesdbColumnType
+  string string
+  varchar varchar
+  text text
+  longtext longtext
+  mediumtext mediumtext
+  integer integer
+  bigint bigint
+  float float
+  boolean boolean
+  enum enumCase
+  email email
+  datetime datetime
+  url url
+  ip ip
+  point point
+  line line
+  polygon polygon
+  relationship relationship
+enum VectorsdbSyncMode
+  async async
+  sync sync
+  quorum quorum
+enum WafRuleAction
+  bypass bypass
+  challenge challenge
+  deny deny
+  rateLimit rateLimit
+  redirect redirect
+enum WafRuleChallengeType
+  compute compute
+  password password
+enum WafRuleKey
+  ip ip
+  userId userId
+enum WafRuleResourceType
+  api api
+  functions functions
+  sites sites
+enum WafRuleStrategy
+  fixedWindow fixedWindow
+  slidingWindow slidingWindow
+  tokenBucket tokenBucket
+end
+''');

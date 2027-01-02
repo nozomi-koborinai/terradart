@@ -1,11 +1,3 @@
-import 'package:terradart_appwrite/catalog.dart';
-import 'package:terradart_aws/catalog.dart';
-import 'package:terradart_azure/catalog.dart';
-import 'package:terradart_cloudflare/catalog.dart';
-import 'package:terradart_google/catalog.dart';
-import 'package:terradart_google_beta/catalog.dart';
-import 'package:terradart_supabase/catalog.dart';
-
 import '../migrate_manifest.dart';
 import 'module_wrapper.dart';
 
@@ -46,63 +38,10 @@ final class EmitTarget {
   }
 }
 
-final class SensitiveIndex {
-  SensitiveIndex._(this._byKey);
-
-  factory SensitiveIndex.fromCatalogs() {
-    final out = <String, Set<String>>{};
-    void addAll(
-      String package,
-      Iterable<({String tfType, String kind, List<String> sensitive})> entries,
-    ) {
-      for (final e in entries) {
-        if (e.sensitive.isEmpty) continue;
-        out['$package|${e.tfType}|${e.kind}'] = e.sensitive.toSet();
-      }
-    }
-
-    addAll('terradart_google', [
-      for (final e in terradartGoogleCatalog)
-        (tfType: e.tfType, kind: e.kind.name, sensitive: e.sensitiveFields),
-    ]);
-    addAll('terradart_google_beta', [
-      for (final e in terradartGoogleBetaCatalog)
-        (tfType: e.tfType, kind: e.kind.name, sensitive: e.sensitiveFields),
-    ]);
-    addAll('terradart_appwrite', [
-      for (final e in terradartAppwriteCatalog)
-        (tfType: e.tfType, kind: e.kind.name, sensitive: e.sensitiveFields),
-    ]);
-    addAll('terradart_cloudflare', [
-      for (final e in terradartCloudflareCatalog)
-        (tfType: e.tfType, kind: e.kind.name, sensitive: e.sensitiveFields),
-    ]);
-    addAll('terradart_aws', [
-      for (final e in terradartAwsCatalog)
-        (tfType: e.tfType, kind: e.kind.name, sensitive: e.sensitiveFields),
-    ]);
-    addAll('terradart_azure', [
-      for (final e in terradartAzureCatalog)
-        (tfType: e.tfType, kind: e.kind.name, sensitive: e.sensitiveFields),
-    ]);
-    addAll('terradart_supabase', [
-      for (final e in terradartSupabaseCatalog)
-        (tfType: e.tfType, kind: e.kind.name, sensitive: e.sensitiveFields),
-    ]);
-    return SensitiveIndex._(out);
-  }
-
-  final Map<String, Set<String>> _byKey;
-
-  Set<String> of(String package, String tfType, CatalogKind kind) =>
-      _byKey['$package|$tfType|${kind.name}'] ?? const {};
-}
-
 final class EmitContext {
-  EmitContext({required this.manifests, required this.sensitive});
+  EmitContext({required this.manifests});
 
   final List<MigrateManifest> manifests;
-  final SensitiveIndex sensitive;
   final Map<String, EmitTarget> targets = {};
   final Map<String, ModuleTarget> moduleTargets = {};
   final Set<String> declaredVariables = {};

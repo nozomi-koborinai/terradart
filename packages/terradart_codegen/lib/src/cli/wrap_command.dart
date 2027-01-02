@@ -845,7 +845,10 @@ class WrapCommand extends Command<int> {
       );
 
       if (migrateManifest) {
-        final manifestRaw = MigrateManifestEmitter().emit(
+        buffer[p.relative(
+          migrateManifestPath,
+          from: output,
+        )] = MigrateManifestEmitter().emit(
           buildMigrateEntries(
             migrateInputs,
             barrelFiles: {
@@ -860,9 +863,8 @@ class WrapCommand extends Command<int> {
           package: migratePackage!,
           caseInsensitiveEnums:
               providerEnums.enabled && providerEnums.caseInsensitive,
+          format: packageFormatter(migrateManifestPath).format,
         );
-        buffer[p.relative(migrateManifestPath, from: output)] =
-            packageFormatter(migrateManifestPath).format(manifestRaw);
       }
       for (final entry in barrelFiles.entries) {
         buffer[p.join('..', '${entry.key}.dart')] =

@@ -1,13842 +1,2576 @@
 // GENERATED FILE - DO NOT EDIT
 // Regenerate with `terradart wrap --migrate-manifest <this file>` (lanes: tool/providers.yaml).
-import '../migrate_manifest.dart';
+// The imported decoder library describes the payload format.
+import '../migrate_manifest_decoder.dart';
 
 /// The migration manifest of `terradart_google_beta`: one [MigrateEntry] per curated factory.
-const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
-  package: 'terradart_google_beta',
-  entries: <MigrateEntry>[
-    MigrateEntry(
-      tfType: 'google_active_directory_peering',
-      className: 'GoogleActiveDirectoryPeering',
-      barrel: 'active_directory',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'authorized_network',
-          dartName: 'authorizedNetwork',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleComputeNetwork',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'domain_resource',
-          dartName: 'domainResource',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleActiveDirectoryDomain',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'labels',
-          dartName: 'labels',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'Map<String, String>',
-        ),
-        MigrateSlot(
-          tfName: 'peering_id',
-          dartName: 'peeringId',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'status',
-          dartName: 'status',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'status_message',
-          dartName: 'statusMessage',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'effective_labels',
-          dartName: 'effectiveLabels',
-          dartType: 'Map<String, String>',
-        ),
-        MigrateGetter(
-          tfName: 'terraform_labels',
-          dartName: 'terraformLabels',
-          dartType: 'Map<String, String>',
-        ),
-        MigrateGetter(
-          tfName: 'authorized_network',
-          dartName: 'authorizedNetwork',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'domain_resource',
-          dartName: 'domainResource',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'labels',
-          dartName: 'labels',
-          dartType: 'Map<String, String>',
-        ),
-        MigrateGetter(
-          tfName: 'peering_id',
-          dartName: 'peeringId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'status', dartName: 'status', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'status_message',
-          dartName: 'statusMessage',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_api_gateway_api',
-      className: 'GoogleApiGatewayApi',
-      barrel: 'api_gateway',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'api_id',
-          dartName: 'apiId',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'display_name',
-          dartName: 'displayName',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'labels',
-          dartName: 'labels',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'Map<String, String>',
-        ),
-        MigrateSlot(
-          tfName: 'managed_service',
-          dartName: 'managedService',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'create_time',
-          dartName: 'createTime',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'effective_labels',
-          dartName: 'effectiveLabels',
-          dartType: 'Map<String, String>',
-        ),
-        MigrateGetter(
-          tfName: 'terraform_labels',
-          dartName: 'terraformLabels',
-          dartType: 'Map<String, String>',
-        ),
-        MigrateGetter(tfName: 'api_id', dartName: 'apiId', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'display_name',
-          dartName: 'displayName',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'labels',
-          dartName: 'labels',
-          dartType: 'Map<String, String>',
-        ),
-        MigrateGetter(
-          tfName: 'managed_service',
-          dartName: 'managedService',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_api_gateway_api_config',
-      className: 'GoogleApiGatewayApiConfig',
-      barrel: 'api_gateway',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'api',
-          dartName: 'api',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleApiGatewayApi',
-          attribute: 'api_id',
-        ),
-        MigrateSlot(
-          tfName: 'api_config_id',
-          dartName: 'apiConfigId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'api_config_id_prefix',
-          dartName: 'apiConfigIdPrefix',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'display_name',
-          dartName: 'displayName',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'labels',
-          dartName: 'labels',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'Map<String, String>',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'gateway_config',
-          dartName: 'gatewayConfig',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ApiGatewayApiConfigGatewayConfig',
-        ),
-        MigrateSlot(
-          tfName: '',
-          dartName: 'spec',
-          kind: MigrateSlotKind.sealed,
-          required: true,
-          wrapped: false,
-          merged: true,
-          variants: <String, String>{
-            'openapi_documents': 'ApiGatewayApiConfigSpecOpenapiDocuments',
-            'grpc_services': 'ApiGatewayApiConfigSpecGrpcServices',
-          },
-        ),
-        MigrateSlot(
-          tfName: 'managed_service_configs',
-          dartName: 'managedServiceConfigs',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          helper: 'ApiGatewayApiConfigManagedServiceConfigs',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'effective_labels',
-          dartName: 'effectiveLabels',
-          dartType: 'Map<String, String>',
-        ),
-        MigrateGetter(
-          tfName: 'service_config_id',
-          dartName: 'serviceConfigId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'terraform_labels',
-          dartName: 'terraformLabels',
-          dartType: 'Map<String, String>',
-        ),
-        MigrateGetter(tfName: 'api', dartName: 'api', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'api_config_id',
-          dartName: 'apiConfigId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'api_config_id_prefix',
-          dartName: 'apiConfigIdPrefix',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'display_name',
-          dartName: 'displayName',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'labels',
-          dartName: 'labels',
-          dartType: 'Map<String, String>',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_api_gateway_api_config_iam_binding',
-      className: 'GoogleApiGatewayApiConfigIamBinding',
-      barrel: 'api_gateway',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'api',
-          dartName: 'api',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'apiConfig',
-        ),
-        MigrateSlot(
-          tfName: 'api_config',
-          dartName: 'apiConfig',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleApiGatewayApiConfig',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'members',
-          dartName: 'members',
-          kind: MigrateSlotKind.principal,
-          required: true,
-          repeated: true,
-          wrapped: false,
-          dartType: 'IamPrincipal',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'apiConfig',
-        ),
-        MigrateSlot(
-          tfName: 'role',
-          dartName: 'role',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'condition',
-          dartName: 'condition',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ApiGatewayApiConfigIamBindingCondition',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(tfName: 'api', dartName: 'api', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'api_config',
-          dartName: 'apiConfig',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'members',
-          dartName: 'members',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'role', dartName: 'role', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_api_gateway_api_config_iam_member',
-      className: 'GoogleApiGatewayApiConfigIamMember',
-      barrel: 'api_gateway',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'api',
-          dartName: 'api',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'apiConfig',
-        ),
-        MigrateSlot(
-          tfName: 'api_config',
-          dartName: 'apiConfig',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleApiGatewayApiConfig',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'member',
-          dartName: 'member',
-          kind: MigrateSlotKind.principal,
-          required: true,
-          dartType: 'IamPrincipal',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'apiConfig',
-        ),
-        MigrateSlot(
-          tfName: 'role',
-          dartName: 'role',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'condition',
-          dartName: 'condition',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ApiGatewayApiConfigIamMemberCondition',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(tfName: 'api', dartName: 'api', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'api_config',
-          dartName: 'apiConfig',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'member', dartName: 'member', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'role', dartName: 'role', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_api_gateway_api_config_iam_policy',
-      className: 'GoogleApiGatewayApiConfigIamPolicy',
-      barrel: 'api_gateway',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'api',
-          dartName: 'api',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'apiConfig',
-        ),
-        MigrateSlot(
-          tfName: 'api_config',
-          dartName: 'apiConfig',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleApiGatewayApiConfig',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'policy_data',
-          dartName: 'policyData',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'apiConfig',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(tfName: 'api', dartName: 'api', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'api_config',
-          dartName: 'apiConfig',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'policy_data',
-          dartName: 'policyData',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_api_gateway_api_iam_binding',
-      className: 'GoogleApiGatewayApiIamBinding',
-      barrel: 'api_gateway',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'api',
-          dartName: 'api',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleApiGatewayApi',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'members',
-          dartName: 'members',
-          kind: MigrateSlotKind.principal,
-          required: true,
-          repeated: true,
-          wrapped: false,
-          dartType: 'IamPrincipal',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'api',
-        ),
-        MigrateSlot(
-          tfName: 'role',
-          dartName: 'role',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'condition',
-          dartName: 'condition',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ApiGatewayApiIamBindingCondition',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(tfName: 'api', dartName: 'api', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'members',
-          dartName: 'members',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'role', dartName: 'role', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_api_gateway_api_iam_member',
-      className: 'GoogleApiGatewayApiIamMember',
-      barrel: 'api_gateway',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'api',
-          dartName: 'api',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleApiGatewayApi',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'member',
-          dartName: 'member',
-          kind: MigrateSlotKind.principal,
-          required: true,
-          dartType: 'IamPrincipal',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'api',
-        ),
-        MigrateSlot(
-          tfName: 'role',
-          dartName: 'role',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'condition',
-          dartName: 'condition',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ApiGatewayApiIamMemberCondition',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(tfName: 'api', dartName: 'api', dartType: 'String'),
-        MigrateGetter(tfName: 'member', dartName: 'member', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'role', dartName: 'role', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_api_gateway_api_iam_policy',
-      className: 'GoogleApiGatewayApiIamPolicy',
-      barrel: 'api_gateway',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'api',
-          dartName: 'api',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleApiGatewayApi',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'policy_data',
-          dartName: 'policyData',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'api',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(tfName: 'api', dartName: 'api', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'policy_data',
-          dartName: 'policyData',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_api_gateway_gateway',
-      className: 'GoogleApiGatewayGateway',
-      barrel: 'api_gateway',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'api_config',
-          dartName: 'apiConfig',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleApiGatewayApiConfig',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'display_name',
-          dartName: 'displayName',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'gateway_id',
-          dartName: 'gatewayId',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'labels',
-          dartName: 'labels',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'Map<String, String>',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'region',
-          dartName: 'region',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'default_hostname',
-          dartName: 'defaultHostname',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'effective_labels',
-          dartName: 'effectiveLabels',
-          dartType: 'Map<String, String>',
-        ),
-        MigrateGetter(
-          tfName: 'terraform_labels',
-          dartName: 'terraformLabels',
-          dartType: 'Map<String, String>',
-        ),
-        MigrateGetter(
-          tfName: 'api_config',
-          dartName: 'apiConfig',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'display_name',
-          dartName: 'displayName',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'gateway_id',
-          dartName: 'gatewayId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'labels',
-          dartName: 'labels',
-          dartType: 'Map<String, String>',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'region', dartName: 'region', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_api_gateway_gateway_iam_binding',
-      className: 'GoogleApiGatewayGatewayIamBinding',
-      barrel: 'api_gateway',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'gateway',
-          dartName: 'gateway',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleApiGatewayGateway',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'members',
-          dartName: 'members',
-          kind: MigrateSlotKind.principal,
-          required: true,
-          repeated: true,
-          wrapped: false,
-          dartType: 'IamPrincipal',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'gateway',
-        ),
-        MigrateSlot(
-          tfName: 'region',
-          dartName: 'region',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'gateway',
-        ),
-        MigrateSlot(
-          tfName: 'role',
-          dartName: 'role',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'condition',
-          dartName: 'condition',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ApiGatewayGatewayIamBindingCondition',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'gateway',
-          dartName: 'gateway',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'members',
-          dartName: 'members',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'region', dartName: 'region', dartType: 'String'),
-        MigrateGetter(tfName: 'role', dartName: 'role', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_api_gateway_gateway_iam_member',
-      className: 'GoogleApiGatewayGatewayIamMember',
-      barrel: 'api_gateway',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'gateway',
-          dartName: 'gateway',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleApiGatewayGateway',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'member',
-          dartName: 'member',
-          kind: MigrateSlotKind.principal,
-          required: true,
-          dartType: 'IamPrincipal',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'gateway',
-        ),
-        MigrateSlot(
-          tfName: 'region',
-          dartName: 'region',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'gateway',
-        ),
-        MigrateSlot(
-          tfName: 'role',
-          dartName: 'role',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'condition',
-          dartName: 'condition',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ApiGatewayGatewayIamMemberCondition',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'gateway',
-          dartName: 'gateway',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'member', dartName: 'member', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'region', dartName: 'region', dartType: 'String'),
-        MigrateGetter(tfName: 'role', dartName: 'role', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_api_gateway_gateway_iam_policy',
-      className: 'GoogleApiGatewayGatewayIamPolicy',
-      barrel: 'api_gateway',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'gateway',
-          dartName: 'gateway',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleApiGatewayGateway',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'policy_data',
-          dartName: 'policyData',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'gateway',
-        ),
-        MigrateSlot(
-          tfName: 'region',
-          dartName: 'region',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'gateway',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'gateway',
-          dartName: 'gateway',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'policy_data',
-          dartName: 'policyData',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'region', dartName: 'region', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_artifact_registry_vpcsc_config',
-      className: 'GoogleArtifactRegistryVpcscConfig',
-      barrel: 'artifact_registry',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'location',
-          dartName: 'location',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'vpcsc_policy',
-          dartName: 'vpcscPolicy',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'ArtifactRegistryVpcscConfigVpcscPolicy',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'location',
-          dartName: 'location',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'vpcsc_policy',
-          dartName: 'vpcscPolicy',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_bigquery_analytics_hub_data_exchange_subscription',
-      className: 'GoogleBigqueryAnalyticsHubDataExchangeSubscription',
-      barrel: 'bigquery',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'data_exchange_id',
-          dartName: 'dataExchangeId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleBigqueryAnalyticsHubDataExchange',
-          attribute: 'data_exchange_id',
-        ),
-        MigrateSlot(
-          tfName: 'data_exchange_location',
-          dartName: 'dataExchangeLocation',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'data_exchange_project',
-          dartName: 'dataExchangeProject',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'location',
-          dartName: 'location',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'refresh_policy',
-          dartName: 'refreshPolicy',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'BigqueryAnalyticsHubDataExchangeSubscriptionRefreshPolicy',
-        ),
-        MigrateSlot(
-          tfName: 'subscriber_contact',
-          dartName: 'subscriberContact',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'subscription_id',
-          dartName: 'subscriptionId',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'destination_dataset',
-          dartName: 'destinationDataset',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper:
-              'BigqueryAnalyticsHubDataExchangeSubscriptionDestinationDataset',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'creation_time',
-          dartName: 'creationTime',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'data_exchange',
-          dartName: 'dataExchange',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'last_modify_time',
-          dartName: 'lastModifyTime',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'linked_dataset_map',
-          dartName: 'linkedDatasetMap',
-          dartType: 'List<Map<String, Object?>>',
-        ),
-        MigrateGetter(
-          tfName: 'linked_resources',
-          dartName: 'linkedResources',
-          dartType: 'List<Map<String, Object?>>',
-        ),
-        MigrateGetter(
-          tfName: 'log_linked_dataset_query_user_email',
-          dartName: 'logLinkedDatasetQueryUserEmail',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'organization_display_name',
-          dartName: 'organizationDisplayName',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'organization_id',
-          dartName: 'organizationId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'resource_type',
-          dartName: 'resourceType',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'state', dartName: 'state', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'data_exchange_id',
-          dartName: 'dataExchangeId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'data_exchange_location',
-          dartName: 'dataExchangeLocation',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'data_exchange_project',
-          dartName: 'dataExchangeProject',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'location',
-          dartName: 'location',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'refresh_policy',
-          dartName: 'refreshPolicy',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'subscriber_contact',
-          dartName: 'subscriberContact',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'subscription_id',
-          dartName: 'subscriptionId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_ces_evaluation',
-      className: 'GoogleCesEvaluation',
-      barrel: 'ces',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'app',
-          dartName: 'app',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleCesApp',
-          attribute: 'app_id',
-        ),
-        MigrateSlot(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'description',
-          dartName: 'description',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'display_name',
-          dartName: 'displayName',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'evaluation_id',
-          dartName: 'evaluationId',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'location',
-          dartName: 'location',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'app',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'app',
-        ),
-        MigrateSlot(
-          tfName: 'tags',
-          dartName: 'tags',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'golden',
-          dartName: 'golden',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'CesEvaluationGolden',
-        ),
-        MigrateSlot(
-          tfName: 'scenario',
-          dartName: 'scenario',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'CesEvaluationScenario',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'create_time',
-          dartName: 'createTime',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'created_by',
-          dartName: 'createdBy',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'evaluation_datasets',
-          dartName: 'evaluationDatasets',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'evaluation_runs',
-          dartName: 'evaluationRuns',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(tfName: 'invalid', dartName: 'invalid', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'last_updated_by',
-          dartName: 'lastUpdatedBy',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'update_time',
-          dartName: 'updateTime',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'app', dartName: 'app', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'description',
-          dartName: 'description',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'display_name',
-          dartName: 'displayName',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'evaluation_id',
-          dartName: 'evaluationId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'location',
-          dartName: 'location',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'tags',
-          dartName: 'tags',
-          dartType: 'List<String>',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_ces_security_settings',
-      className: 'GoogleCesSecuritySettings',
-      barrel: 'ces',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'location',
-          dartName: 'location',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'endpoint_control_policy',
-          dartName: 'endpointControlPolicy',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'CesSecuritySettingsEndpointControlPolicy',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'create_time',
-          dartName: 'createTime',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'update_time',
-          dartName: 'updateTime',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'location',
-          dartName: 'location',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_chronicle_soar_domain',
-      className: 'GoogleChronicleSoarDomain',
-      barrel: 'chronicle',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'display_name',
-          dartName: 'displayName',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'environments_json',
-          dartName: 'environmentsJson',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'instance',
-          dartName: 'instance',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'location',
-          dartName: 'location',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'soar_domain_id',
-          dartName: 'soarDomainId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'display_name',
-          dartName: 'displayName',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'environments_json',
-          dartName: 'environmentsJson',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'instance',
-          dartName: 'instance',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'location',
-          dartName: 'location',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_compute_backend_bucket_iam_binding',
-      className: 'GoogleComputeBackendBucketIamBinding',
-      barrel: 'compute',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'members',
-          dartName: 'members',
-          kind: MigrateSlotKind.principal,
-          required: true,
-          repeated: true,
-          wrapped: false,
-          dartType: 'IamPrincipal',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'backendBucket',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleComputeBackendBucket',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'backendBucket',
-        ),
-        MigrateSlot(
-          tfName: 'role',
-          dartName: 'role',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'condition',
-          dartName: 'condition',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ComputeBackendBucketIamBindingCondition',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'members',
-          dartName: 'members',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'role', dartName: 'role', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_compute_backend_bucket_iam_member',
-      className: 'GoogleComputeBackendBucketIamMember',
-      barrel: 'compute',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'member',
-          dartName: 'member',
-          kind: MigrateSlotKind.principal,
-          required: true,
-          dartType: 'IamPrincipal',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'backendBucket',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleComputeBackendBucket',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'backendBucket',
-        ),
-        MigrateSlot(
-          tfName: 'role',
-          dartName: 'role',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'condition',
-          dartName: 'condition',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ComputeBackendBucketIamMemberCondition',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(tfName: 'member', dartName: 'member', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'role', dartName: 'role', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_compute_backend_bucket_iam_policy',
-      className: 'GoogleComputeBackendBucketIamPolicy',
-      barrel: 'compute',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'backendBucket',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleComputeBackendBucket',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'policy_data',
-          dartName: 'policyData',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'backendBucket',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'policy_data',
-          dartName: 'policyData',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_compute_backend_service_iam_binding',
-      className: 'GoogleComputeBackendServiceIamBinding',
-      barrel: 'compute',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'members',
-          dartName: 'members',
-          kind: MigrateSlotKind.principal,
-          required: true,
-          repeated: true,
-          wrapped: false,
-          dartType: 'IamPrincipal',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'backendService',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleComputeBackendService',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'backendService',
-        ),
-        MigrateSlot(
-          tfName: 'role',
-          dartName: 'role',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'condition',
-          dartName: 'condition',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ComputeBackendServiceIamBindingCondition',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'members',
-          dartName: 'members',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'role', dartName: 'role', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_compute_backend_service_iam_member',
-      className: 'GoogleComputeBackendServiceIamMember',
-      barrel: 'compute',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'member',
-          dartName: 'member',
-          kind: MigrateSlotKind.principal,
-          required: true,
-          dartType: 'IamPrincipal',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'backendService',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleComputeBackendService',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'backendService',
-        ),
-        MigrateSlot(
-          tfName: 'role',
-          dartName: 'role',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'condition',
-          dartName: 'condition',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ComputeBackendServiceIamMemberCondition',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(tfName: 'member', dartName: 'member', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'role', dartName: 'role', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_compute_backend_service_iam_policy',
-      className: 'GoogleComputeBackendServiceIamPolicy',
-      barrel: 'compute',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'backendService',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleComputeBackendService',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'policy_data',
-          dartName: 'policyData',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'backendService',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'policy_data',
-          dartName: 'policyData',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_compute_future_reservation',
-      className: 'GoogleComputeFutureReservation',
-      barrel: 'compute',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'auto_created_reservations_delete_time',
-          dartName: 'autoCreatedReservationsDeleteTime',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'auto_delete_auto_created_reservations',
-          dartName: 'autoDeleteAutoCreatedReservations',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'deployment_type',
-          dartName: 'deploymentType',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'ComputeFutureReservationDeploymentType',
-        ),
-        MigrateSlot(
-          tfName: 'description',
-          dartName: 'description',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'name_prefix',
-          dartName: 'namePrefix',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'planning_status',
-          dartName: 'planningStatus',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'ComputeFutureReservationPlanningStatus',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'reservation_mode',
-          dartName: 'reservationMode',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'ComputeFutureReservationMode',
-        ),
-        MigrateSlot(
-          tfName: 'reservation_name',
-          dartName: 'reservationName',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'scheduling_type',
-          dartName: 'schedulingType',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'ComputeFutureReservationSchedulingType',
-        ),
-        MigrateSlot(
-          tfName: 'specific_reservation_required',
-          dartName: 'specificReservationRequired',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'zone',
-          dartName: 'zone',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'aggregate_reservation',
-          dartName: 'aggregateReservation',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ComputeFutureReservationAggregateReservation',
-        ),
-        MigrateSlot(
-          tfName: 'auto_created_reservations_duration',
-          dartName: 'autoCreatedReservationsDuration',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ComputeFutureReservationAutoCreatedReservationsDuration',
-        ),
-        MigrateSlot(
-          tfName: 'commitment_info',
-          dartName: 'commitmentInfo',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ComputeFutureReservationCommitmentInfo',
-        ),
-        MigrateSlot(
-          tfName: 'params',
-          dartName: 'params',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ComputeFutureReservationParams',
-        ),
-        MigrateSlot(
-          tfName: 'share_settings',
-          dartName: 'shareSettings',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ComputeFutureReservationShareSettings',
-        ),
-        MigrateSlot(
-          tfName: 'specific_sku_properties',
-          dartName: 'specificSkuProperties',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ComputeFutureReservationSpecificSkuProperties',
-        ),
-        MigrateSlot(
-          tfName: 'time_window',
-          dartName: 'timeWindow',
-          kind: MigrateSlotKind.helper,
-          required: true,
-          wrapped: false,
-          helper: 'ComputeFutureReservationTimeWindow',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'creation_timestamp',
-          dartName: 'creationTimestamp',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'self_link',
-          dartName: 'selfLink',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'self_link_with_id',
-          dartName: 'selfLinkWithId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'status',
-          dartName: 'status',
-          dartType: 'List<Map<String, Object?>>',
-        ),
-        MigrateGetter(
-          tfName: 'auto_created_reservations_delete_time',
-          dartName: 'autoCreatedReservationsDeleteTime',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'auto_delete_auto_created_reservations',
-          dartName: 'autoDeleteAutoCreatedReservations',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'deployment_type',
-          dartName: 'deploymentType',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'description',
-          dartName: 'description',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'name_prefix',
-          dartName: 'namePrefix',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'planning_status',
-          dartName: 'planningStatus',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'reservation_mode',
-          dartName: 'reservationMode',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'reservation_name',
-          dartName: 'reservationName',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'scheduling_type',
-          dartName: 'schedulingType',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'specific_reservation_required',
-          dartName: 'specificReservationRequired',
-          dartType: 'bool',
-        ),
-        MigrateGetter(tfName: 'zone', dartName: 'zone', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_compute_instance_from_machine_image',
-      className: 'GoogleComputeInstanceFromMachineImage',
-      barrel: 'compute',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'allow_stopping_for_update',
-          dartName: 'allowStoppingForUpdate',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'can_ip_forward',
-          dartName: 'canIpForward',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'deletion_protection',
-          dartName: 'deletionProtection',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'description',
-          dartName: 'description',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'desired_status',
-          dartName: 'desiredStatus',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'ComputeInstanceFromMachineImageDesiredStatus',
-        ),
-        MigrateSlot(
-          tfName: 'enable_display',
-          dartName: 'enableDisplay',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'erase_windows_vss_signature',
-          dartName: 'eraseWindowsVssSignature',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'hostname',
-          dartName: 'hostname',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'key_revocation_action_type',
-          dartName: 'keyRevocationActionType',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'ComputeInstanceFromMachineImageKeyRevocationActionType',
-        ),
-        MigrateSlot(
-          tfName: 'labels',
-          dartName: 'labels',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'Map<String, String>',
-        ),
-        MigrateSlot(
-          tfName: 'machine_type',
-          dartName: 'machineType',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'metadata',
-          dartName: 'metadata',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'Map<String, String>',
-        ),
-        MigrateSlot(
-          tfName: 'metadata_startup_script',
-          dartName: 'metadataStartupScript',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'min_cpu_platform',
-          dartName: 'minCpuPlatform',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'partner_metadata',
-          dartName: 'partnerMetadata',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'Map<String, String>',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'resource_policies',
-          dartName: 'resourcePolicies',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          dartType: 'GoogleComputeResourcePolicy',
-          attribute: 'self_link',
-        ),
-        MigrateSlot(
-          tfName: 'source_machine_image',
-          dartName: 'sourceMachineImage',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleComputeMachineImage',
-          attribute: 'self_link',
-        ),
-        MigrateSlot(
-          tfName: 'tags',
-          dartName: 'tags',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'zone',
-          dartName: 'zone',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'advanced_machine_features',
-          dartName: 'advancedMachineFeatures',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ComputeInstanceFromMachineImageAdvancedMachineFeatures',
-        ),
-        MigrateSlot(
-          tfName: 'confidential_instance_config',
-          dartName: 'confidentialInstanceConfig',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ComputeInstanceFromMachineImageConfidentialInstanceConfig',
-        ),
-        MigrateSlot(
-          tfName: 'guest_accelerator',
-          dartName: 'guestAccelerator',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          helper: 'ComputeInstanceFromMachineImageGuestAccelerator',
-        ),
-        MigrateSlot(
-          tfName: 'instance_encryption_key',
-          dartName: 'instanceEncryptionKey',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ComputeInstanceFromMachineImageInstanceEncryptionKey',
-        ),
-        MigrateSlot(
-          tfName: 'network_interface',
-          dartName: 'networkInterface',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          helper: 'ComputeInstanceFromMachineImageNetworkInterface',
-        ),
-        MigrateSlot(
-          tfName: 'network_performance_config',
-          dartName: 'networkPerformanceConfig',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ComputeInstanceFromMachineImageNetworkPerformanceConfig',
-        ),
-        MigrateSlot(
-          tfName: 'params',
-          dartName: 'params',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ComputeInstanceFromMachineImageParams',
-        ),
-        MigrateSlot(
-          tfName: 'reservation_affinity',
-          dartName: 'reservationAffinity',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ComputeInstanceFromMachineImageReservationAffinity',
-        ),
-        MigrateSlot(
-          tfName: 'scheduling',
-          dartName: 'scheduling',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ComputeInstanceFromMachineImageScheduling',
-        ),
-        MigrateSlot(
-          tfName: 'service_account',
-          dartName: 'serviceAccount',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ComputeInstanceFromMachineImageServiceAccount',
-        ),
-        MigrateSlot(
-          tfName: 'shielded_instance_config',
-          dartName: 'shieldedInstanceConfig',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ComputeInstanceFromMachineImageShieldedInstanceConfig',
-        ),
-        MigrateSlot(
-          tfName: 'source_machine_image_encryption_key',
-          dartName: 'sourceMachineImageEncryptionKey',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper:
-              'ComputeInstanceFromMachineImageSourceMachineImageEncryptionKey',
-        ),
-        MigrateSlot(
-          tfName: 'workload_identity_config',
-          dartName: 'workloadIdentityConfig',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ComputeInstanceFromMachineImageWorkloadIdentityConfig',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'attached_disk',
-          dartName: 'attachedDisk',
-          dartType: 'List<Map<String, Object?>>',
-        ),
-        MigrateGetter(
-          tfName: 'boot_disk',
-          dartName: 'bootDisk',
-          dartType: 'List<Map<String, Object?>>',
-        ),
-        MigrateGetter(
-          tfName: 'cpu_platform',
-          dartName: 'cpuPlatform',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'creation_timestamp',
-          dartName: 'creationTimestamp',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'current_status',
-          dartName: 'currentStatus',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'effective_labels',
-          dartName: 'effectiveLabels',
-          dartType: 'Map<String, String>',
-        ),
-        MigrateGetter(
-          tfName: 'instance_id',
-          dartName: 'instanceId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'label_fingerprint',
-          dartName: 'labelFingerprint',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'metadata_fingerprint',
-          dartName: 'metadataFingerprint',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'scratch_disk',
-          dartName: 'scratchDisk',
-          dartType: 'List<Map<String, Object?>>',
-        ),
-        MigrateGetter(
-          tfName: 'self_link',
-          dartName: 'selfLink',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'tags_fingerprint',
-          dartName: 'tagsFingerprint',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'terraform_labels',
-          dartName: 'terraformLabels',
-          dartType: 'Map<String, String>',
-        ),
-        MigrateGetter(
-          tfName: 'allow_stopping_for_update',
-          dartName: 'allowStoppingForUpdate',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'can_ip_forward',
-          dartName: 'canIpForward',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'deletion_protection',
-          dartName: 'deletionProtection',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'description',
-          dartName: 'description',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'desired_status',
-          dartName: 'desiredStatus',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'enable_display',
-          dartName: 'enableDisplay',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'erase_windows_vss_signature',
-          dartName: 'eraseWindowsVssSignature',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'hostname',
-          dartName: 'hostname',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'key_revocation_action_type',
-          dartName: 'keyRevocationActionType',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'labels',
-          dartName: 'labels',
-          dartType: 'Map<String, String>',
-        ),
-        MigrateGetter(
-          tfName: 'machine_type',
-          dartName: 'machineType',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'metadata',
-          dartName: 'metadata',
-          dartType: 'Map<String, String>',
-        ),
-        MigrateGetter(
-          tfName: 'metadata_startup_script',
-          dartName: 'metadataStartupScript',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'min_cpu_platform',
-          dartName: 'minCpuPlatform',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'partner_metadata',
-          dartName: 'partnerMetadata',
-          dartType: 'Map<String, String>',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'resource_policies',
-          dartName: 'resourcePolicies',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'source_machine_image',
-          dartName: 'sourceMachineImage',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'tags',
-          dartName: 'tags',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(tfName: 'zone', dartName: 'zone', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_compute_machine_image',
-      className: 'GoogleComputeMachineImage',
-      barrel: 'compute',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'description',
-          dartName: 'description',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'guest_flush',
-          dartName: 'guestFlush',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'source_instance',
-          dartName: 'sourceInstance',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleComputeInstance',
-          attribute: 'self_link',
-        ),
-        MigrateSlot(
-          tfName: 'machine_image_encryption_key',
-          dartName: 'machineImageEncryptionKey',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ComputeMachineImageEncryptionKey',
-        ),
-        MigrateSlot(
-          tfName: 'params',
-          dartName: 'params',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ComputeMachineImageParams',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'self_link',
-          dartName: 'selfLink',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'storage_locations',
-          dartName: 'storageLocations',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'description',
-          dartName: 'description',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'guest_flush',
-          dartName: 'guestFlush',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'source_instance',
-          dartName: 'sourceInstance',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_compute_machine_image_iam_binding',
-      className: 'GoogleComputeMachineImageIamBinding',
-      barrel: 'compute',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'machine_image',
-          dartName: 'machineImage',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleComputeMachineImage',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'members',
-          dartName: 'members',
-          kind: MigrateSlotKind.principal,
-          required: true,
-          repeated: true,
-          wrapped: false,
-          dartType: 'IamPrincipal',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'machineImage',
-        ),
-        MigrateSlot(
-          tfName: 'role',
-          dartName: 'role',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'condition',
-          dartName: 'condition',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ComputeMachineImageIamBindingCondition',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'machine_image',
-          dartName: 'machineImage',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'members',
-          dartName: 'members',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'role', dartName: 'role', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_compute_machine_image_iam_member',
-      className: 'GoogleComputeMachineImageIamMember',
-      barrel: 'compute',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'machine_image',
-          dartName: 'machineImage',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleComputeMachineImage',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'member',
-          dartName: 'member',
-          kind: MigrateSlotKind.principal,
-          required: true,
-          dartType: 'IamPrincipal',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'machineImage',
-        ),
-        MigrateSlot(
-          tfName: 'role',
-          dartName: 'role',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'condition',
-          dartName: 'condition',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ComputeMachineImageIamMemberCondition',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'machine_image',
-          dartName: 'machineImage',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'member', dartName: 'member', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'role', dartName: 'role', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_compute_machine_image_iam_policy',
-      className: 'GoogleComputeMachineImageIamPolicy',
-      barrel: 'compute',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'machine_image',
-          dartName: 'machineImage',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleComputeMachineImage',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'policy_data',
-          dartName: 'policyData',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'machineImage',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'machine_image',
-          dartName: 'machineImage',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'policy_data',
-          dartName: 'policyData',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_compute_network_firewall_policy_packet_mirroring_rule',
-      className: 'GoogleComputeNetworkFirewallPolicyPacketMirroringRule',
-      barrel: 'compute',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'action',
-          dartName: 'action',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'description',
-          dartName: 'description',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'direction',
-          dartName: 'direction',
-          kind: MigrateSlotKind.enumValue,
-          required: true,
-          dartType: 'ComputeNetworkFirewallPolicyPacketMirroringRuleDirection',
-        ),
-        MigrateSlot(
-          tfName: 'disabled',
-          dartName: 'disabled',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'firewall_policy',
-          dartName: 'firewallPolicy',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleComputeNetworkFirewallPolicy',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'priority',
-          dartName: 'priority',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'rule_name',
-          dartName: 'ruleName',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'security_profile_group',
-          dartName: 'securityProfileGroup',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'tls_inspect',
-          dartName: 'tlsInspect',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'match',
-          dartName: 'match',
-          kind: MigrateSlotKind.helper,
-          required: true,
-          wrapped: false,
-          helper: 'ComputeNetworkFirewallPolicyPacketMirroringRuleMatch',
-        ),
-        MigrateSlot(
-          tfName: 'target_secure_tags',
-          dartName: 'targetSecureTags',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          helper:
-              'ComputeNetworkFirewallPolicyPacketMirroringRuleTargetSecureTags',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'kind', dartName: 'kindAttr', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'creation_timestamp',
-          dartName: 'creationTimestamp',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'rule_tuple_count',
-          dartName: 'ruleTupleCount',
-          dartType: 'num',
-        ),
-        MigrateGetter(tfName: 'action', dartName: 'action', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'description',
-          dartName: 'description',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'direction',
-          dartName: 'direction',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'disabled',
-          dartName: 'disabled',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'firewall_policy',
-          dartName: 'firewallPolicy',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'priority',
-          dartName: 'priority',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'rule_name',
-          dartName: 'ruleName',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'security_profile_group',
-          dartName: 'securityProfileGroup',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'tls_inspect',
-          dartName: 'tlsInspect',
-          dartType: 'bool',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_compute_region_backend_bucket',
-      className: 'GoogleComputeRegionBackendBucket',
-      barrel: 'compute',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'bucket_name',
-          dartName: 'bucketName',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleStorageBucket',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'description',
-          dartName: 'description',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'load_balancing_scheme',
-          dartName: 'loadBalancingScheme',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'ComputeRegionBackendBucketLoadBalancingScheme',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'region',
-          dartName: 'region',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'creation_timestamp',
-          dartName: 'creationTimestamp',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'self_link',
-          dartName: 'selfLink',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'bucket_name',
-          dartName: 'bucketName',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'description',
-          dartName: 'description',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'load_balancing_scheme',
-          dartName: 'loadBalancingScheme',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'region', dartName: 'region', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_compute_region_backend_bucket_iam_binding',
-      className: 'GoogleComputeRegionBackendBucketIamBinding',
-      barrel: 'compute',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'members',
-          dartName: 'members',
-          kind: MigrateSlotKind.principal,
-          required: true,
-          repeated: true,
-          wrapped: false,
-          dartType: 'IamPrincipal',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'backendBucket',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleComputeRegionBackendBucket',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'backendBucket',
-        ),
-        MigrateSlot(
-          tfName: 'region',
-          dartName: 'region',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'backendBucket',
-        ),
-        MigrateSlot(
-          tfName: 'role',
-          dartName: 'role',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'condition',
-          dartName: 'condition',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ComputeRegionBackendBucketIamBindingCondition',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'members',
-          dartName: 'members',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'region', dartName: 'region', dartType: 'String'),
-        MigrateGetter(tfName: 'role', dartName: 'role', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_compute_region_backend_bucket_iam_member',
-      className: 'GoogleComputeRegionBackendBucketIamMember',
-      barrel: 'compute',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'member',
-          dartName: 'member',
-          kind: MigrateSlotKind.principal,
-          required: true,
-          dartType: 'IamPrincipal',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'backendBucket',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleComputeRegionBackendBucket',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'backendBucket',
-        ),
-        MigrateSlot(
-          tfName: 'region',
-          dartName: 'region',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'backendBucket',
-        ),
-        MigrateSlot(
-          tfName: 'role',
-          dartName: 'role',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'condition',
-          dartName: 'condition',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ComputeRegionBackendBucketIamMemberCondition',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(tfName: 'member', dartName: 'member', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'region', dartName: 'region', dartType: 'String'),
-        MigrateGetter(tfName: 'role', dartName: 'role', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_compute_region_backend_bucket_iam_policy',
-      className: 'GoogleComputeRegionBackendBucketIamPolicy',
-      barrel: 'compute',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'backendBucket',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleComputeRegionBackendBucket',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'policy_data',
-          dartName: 'policyData',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'backendBucket',
-        ),
-        MigrateSlot(
-          tfName: 'region',
-          dartName: 'region',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'backendBucket',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'policy_data',
-          dartName: 'policyData',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'region', dartName: 'region', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_compute_region_backend_service_iam_binding',
-      className: 'GoogleComputeRegionBackendServiceIamBinding',
-      barrel: 'compute',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'members',
-          dartName: 'members',
-          kind: MigrateSlotKind.principal,
-          required: true,
-          repeated: true,
-          wrapped: false,
-          dartType: 'IamPrincipal',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'backendService',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleComputeRegionBackendService',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'backendService',
-        ),
-        MigrateSlot(
-          tfName: 'region',
-          dartName: 'region',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'backendService',
-        ),
-        MigrateSlot(
-          tfName: 'role',
-          dartName: 'role',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'condition',
-          dartName: 'condition',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ComputeRegionBackendServiceIamBindingCondition',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'members',
-          dartName: 'members',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'region', dartName: 'region', dartType: 'String'),
-        MigrateGetter(tfName: 'role', dartName: 'role', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_compute_region_backend_service_iam_member',
-      className: 'GoogleComputeRegionBackendServiceIamMember',
-      barrel: 'compute',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'member',
-          dartName: 'member',
-          kind: MigrateSlotKind.principal,
-          required: true,
-          dartType: 'IamPrincipal',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'backendService',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleComputeRegionBackendService',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'backendService',
-        ),
-        MigrateSlot(
-          tfName: 'region',
-          dartName: 'region',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'backendService',
-        ),
-        MigrateSlot(
-          tfName: 'role',
-          dartName: 'role',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'condition',
-          dartName: 'condition',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ComputeRegionBackendServiceIamMemberCondition',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(tfName: 'member', dartName: 'member', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'region', dartName: 'region', dartType: 'String'),
-        MigrateGetter(tfName: 'role', dartName: 'role', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_compute_region_backend_service_iam_policy',
-      className: 'GoogleComputeRegionBackendServiceIamPolicy',
-      barrel: 'compute',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'backendService',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleComputeRegionBackendService',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'policy_data',
-          dartName: 'policyData',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'backendService',
-        ),
-        MigrateSlot(
-          tfName: 'region',
-          dartName: 'region',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'backendService',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'policy_data',
-          dartName: 'policyData',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'region', dartName: 'region', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_compute_region_network_policy',
-      className: 'GoogleComputeRegionNetworkPolicy',
-      barrel: 'compute',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'description',
-          dartName: 'description',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'region',
-          dartName: 'region',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'associations',
-          dartName: 'associations',
-          dartType: 'List<Map<String, Object?>>',
-        ),
-        MigrateGetter(
-          tfName: 'creation_timestamp',
-          dartName: 'creationTimestamp',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'region_network_policy_id',
-          dartName: 'regionNetworkPolicyId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'rule_tuple_count',
-          dartName: 'ruleTupleCount',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'self_link',
-          dartName: 'selfLink',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'self_link_with_id',
-          dartName: 'selfLinkWithId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'description',
-          dartName: 'description',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'region', dartName: 'region', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType:
-          'google_compute_region_network_policy_traffic_classification_rule',
-      className: 'GoogleComputeRegionNetworkPolicyTrafficClassificationRule',
-      barrel: 'compute',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'description',
-          dartName: 'description',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'disabled',
-          dartName: 'disabled',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'network_policy',
-          dartName: 'networkPolicy',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleComputeRegionNetworkPolicy',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'priority',
-          dartName: 'priority',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'region',
-          dartName: 'region',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'rule_name',
-          dartName: 'ruleName',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: '',
-          dartName: 'target',
-          kind: MigrateSlotKind.sealed,
-          required: false,
-          wrapped: false,
-          merged: true,
-          variants: <String, String>{
-            'target_service_accounts':
-                'ComputeRegionNetworkPolicyTrafficClassificationRuleTargetServiceAccounts',
-            'target_secure_tags':
-                'ComputeRegionNetworkPolicyTrafficClassificationRuleTargetSecureTagsChoice',
-          },
-        ),
-        MigrateSlot(
-          tfName: 'action',
-          dartName: 'action',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ComputeRegionNetworkPolicyTrafficClassificationRuleAction',
-        ),
-        MigrateSlot(
-          tfName: 'match',
-          dartName: 'match',
-          kind: MigrateSlotKind.helper,
-          required: true,
-          wrapped: false,
-          helper: 'ComputeRegionNetworkPolicyTrafficClassificationRuleMatch',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'kind', dartName: 'kindAttr', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'creation_timestamp',
-          dartName: 'creationTimestamp',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'rule_tuple_count',
-          dartName: 'ruleTupleCount',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'description',
-          dartName: 'description',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'disabled',
-          dartName: 'disabled',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'network_policy',
-          dartName: 'networkPolicy',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'priority',
-          dartName: 'priority',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'region', dartName: 'region', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'rule_name',
-          dartName: 'ruleName',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'target_service_accounts',
-          dartName: 'targetServiceAccounts',
-          dartType: 'List<String>',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_dataplex_data_asset',
-      className: 'GoogleDataplexDataAsset',
-      barrel: 'dataplex',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'data_asset_id',
-          dartName: 'dataAssetId',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'data_product_id',
-          dartName: 'dataProductId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleDataplexDataProduct',
-          attribute: 'data_product_id',
-        ),
-        MigrateSlot(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'labels',
-          dartName: 'labels',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'Map<String, String>',
-        ),
-        MigrateSlot(
-          tfName: 'location',
-          dartName: 'location',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'resource',
-          dartName: 'resource',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'access_group_configs',
-          dartName: 'accessGroupConfigs',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          helper: 'DataplexDataAssetAccessGroupConfigs',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'effective_labels',
-          dartName: 'effectiveLabels',
-          dartType: 'Map<String, String>',
-        ),
-        MigrateGetter(
-          tfName: 'terraform_labels',
-          dartName: 'terraformLabels',
-          dartType: 'Map<String, String>',
-        ),
-        MigrateGetter(tfName: 'uid', dartName: 'uid', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'data_asset_id',
-          dartName: 'dataAssetId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'data_product_id',
-          dartName: 'dataProductId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'labels',
-          dartName: 'labels',
-          dartType: 'Map<String, String>',
-        ),
-        MigrateGetter(
-          tfName: 'location',
-          dartName: 'location',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'resource',
-          dartName: 'resource',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_firebase_ai_logic_config',
-      className: 'GoogleFirebaseAiLogicConfig',
-      barrel: 'firebase',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'location',
-          dartName: 'location',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'generative_language_config',
-          dartName: 'generativeLanguageConfig',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'FirebaseAiLogicConfigGenerativeLanguageConfig',
-        ),
-        MigrateSlot(
-          tfName: 'telemetry_config',
-          dartName: 'telemetryConfig',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'FirebaseAiLogicConfigTelemetryConfig',
-        ),
-        MigrateSlot(
-          tfName: 'traffic_filter',
-          dartName: 'trafficFilter',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'FirebaseAiLogicConfigTrafficFilter',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'location',
-          dartName: 'location',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_firebase_ai_logic_prompt_template',
-      className: 'GoogleFirebaseAiLogicPromptTemplate',
-      barrel: 'firebase',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'display_name',
-          dartName: 'displayName',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'location',
-          dartName: 'location',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'regional_propagation_disabled',
-          dartName: 'regionalPropagationDisabled',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'template_id',
-          dartName: 'templateId',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'template_string',
-          dartName: 'templateString',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'create_time',
-          dartName: 'createTime',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'locked', dartName: 'locked', dartType: 'bool'),
-        MigrateGetter(tfName: 'model', dartName: 'model', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'state_change_time',
-          dartName: 'stateChangeTime',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'update_time',
-          dartName: 'updateTime',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'display_name',
-          dartName: 'displayName',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'location',
-          dartName: 'location',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'regional_propagation_disabled',
-          dartName: 'regionalPropagationDisabled',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'template_id',
-          dartName: 'templateId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'template_string',
-          dartName: 'templateString',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_firebase_ai_logic_prompt_template_lock',
-      className: 'GoogleFirebaseAiLogicPromptTemplateLock',
-      barrel: 'firebase',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'location',
-          dartName: 'location',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'regional_propagation_disabled',
-          dartName: 'regionalPropagationDisabled',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'template_id',
-          dartName: 'templateId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleFirebaseAiLogicPromptTemplate',
-          attribute: 'template_id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'locked', dartName: 'locked', dartType: 'bool'),
-        MigrateGetter(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'location',
-          dartName: 'location',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'regional_propagation_disabled',
-          dartName: 'regionalPropagationDisabled',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'template_id',
-          dartName: 'templateId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_firebase_android_app',
-      className: 'GoogleFirebaseAndroidApp',
-      barrel: 'firebase',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'api_key_id',
-          dartName: 'apiKeyId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'display_name',
-          dartName: 'displayName',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'package_name',
-          dartName: 'packageName',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'sha1_hashes',
-          dartName: 'sha1Hashes',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'sha256_hashes',
-          dartName: 'sha256Hashes',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'app_id', dartName: 'appId', dartType: 'String'),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'api_key_id',
-          dartName: 'apiKeyId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'display_name',
-          dartName: 'displayName',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'package_name',
-          dartName: 'packageName',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'sha1_hashes',
-          dartName: 'sha1Hashes',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'sha256_hashes',
-          dartName: 'sha256Hashes',
-          dartType: 'List<String>',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_firebase_apple_app',
-      className: 'GoogleFirebaseAppleApp',
-      barrel: 'firebase',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'api_key_id',
-          dartName: 'apiKeyId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'app_store_id',
-          dartName: 'appStoreId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'bundle_id',
-          dartName: 'bundleId',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'display_name',
-          dartName: 'displayName',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'team_id',
-          dartName: 'teamId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'app_id', dartName: 'appId', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'api_key_id',
-          dartName: 'apiKeyId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'app_store_id',
-          dartName: 'appStoreId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'bundle_id',
-          dartName: 'bundleId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'display_name',
-          dartName: 'displayName',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'team_id',
-          dartName: 'teamId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_firebase_database_instance',
-      className: 'GoogleFirebaseDatabaseInstance',
-      barrel: 'firebase',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'desired_state',
-          dartName: 'desiredState',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'FirebaseDatabaseInstanceDesiredState',
-        ),
-        MigrateSlot(
-          tfName: 'instance_id',
-          dartName: 'instanceId',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'region',
-          dartName: 'region',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'type',
-          dartName: 'type',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'FirebaseDatabaseInstanceType',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'database_url',
-          dartName: 'databaseUrl',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'state', dartName: 'state', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'desired_state',
-          dartName: 'desiredState',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'instance_id',
-          dartName: 'instanceId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'region', dartName: 'region', dartType: 'String'),
-        MigrateGetter(tfName: 'type', dartName: 'type', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_firebase_extensions_instance',
-      className: 'GoogleFirebaseExtensionsInstance',
-      barrel: 'firebase',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'instance_id',
-          dartName: 'instanceId',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'config',
-          dartName: 'config',
-          kind: MigrateSlotKind.helper,
-          required: true,
-          wrapped: false,
-          helper: 'FirebaseExtensionsInstanceConfig',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'create_time',
-          dartName: 'createTime',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'error_status',
-          dartName: 'errorStatus',
-          dartType: 'List<Map<String, Object?>>',
-        ),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'last_operation_name',
-          dartName: 'lastOperationName',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'last_operation_type',
-          dartName: 'lastOperationType',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'runtime_data',
-          dartName: 'runtimeData',
-          dartType: 'List<Map<String, Object?>>',
-        ),
-        MigrateGetter(
-          tfName: 'service_account_email',
-          dartName: 'serviceAccountEmail',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'state', dartName: 'state', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'update_time',
-          dartName: 'updateTime',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'instance_id',
-          dartName: 'instanceId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_firebase_hosting_channel',
-      className: 'GoogleFirebaseHostingChannel',
-      barrel: 'firebase',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'channel_id',
-          dartName: 'channelId',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: '',
-          dartName: 'expiration',
-          kind: MigrateSlotKind.sealed,
-          required: false,
-          wrapped: false,
-          merged: true,
-          variants: <String, String>{
-            'expire_time': 'FirebaseHostingChannelExpirationExpireTime',
-            'ttl': 'FirebaseHostingChannelExpirationTtl',
-          },
-        ),
-        MigrateSlot(
-          tfName: 'labels',
-          dartName: 'labels',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'Map<String, String>',
-        ),
-        MigrateSlot(
-          tfName: 'retained_release_count',
-          dartName: 'retainedReleaseCount',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'site_id',
-          dartName: 'siteId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleFirebaseHostingSite',
-          attribute: 'site_id',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'effective_labels',
-          dartName: 'effectiveLabels',
-          dartType: 'Map<String, String>',
-        ),
-        MigrateGetter(
-          tfName: 'terraform_labels',
-          dartName: 'terraformLabels',
-          dartType: 'Map<String, String>',
-        ),
-        MigrateGetter(
-          tfName: 'channel_id',
-          dartName: 'channelId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'expire_time',
-          dartName: 'expireTime',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'labels',
-          dartName: 'labels',
-          dartType: 'Map<String, String>',
-        ),
-        MigrateGetter(
-          tfName: 'retained_release_count',
-          dartName: 'retainedReleaseCount',
-          dartType: 'num',
-        ),
-        MigrateGetter(
-          tfName: 'site_id',
-          dartName: 'siteId',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'ttl', dartName: 'ttl', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_firebase_hosting_custom_domain',
-      className: 'GoogleFirebaseHostingCustomDomain',
-      barrel: 'firebase',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'cert_preference',
-          dartName: 'certPreference',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'FirebaseHostingCustomDomainCertPreference',
-        ),
-        MigrateSlot(
-          tfName: 'custom_domain',
-          dartName: 'customDomain',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'redirect_target',
-          dartName: 'redirectTarget',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'site_id',
-          dartName: 'siteId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleFirebaseHostingSite',
-          attribute: 'site_id',
-        ),
-        MigrateSlot(
-          tfName: 'wait_dns_verification',
-          dartName: 'waitDnsVerification',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'cert',
-          dartName: 'cert',
-          dartType: 'List<Map<String, Object?>>',
-        ),
-        MigrateGetter(
-          tfName: 'create_time',
-          dartName: 'createTime',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'delete_time',
-          dartName: 'deleteTime',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'expire_time',
-          dartName: 'expireTime',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'host_state',
-          dartName: 'hostState',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'issues',
-          dartName: 'issues',
-          dartType: 'List<Map<String, Object?>>',
-        ),
-        MigrateGetter(
-          tfName: 'ownership_state',
-          dartName: 'ownershipState',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'reconciling',
-          dartName: 'reconciling',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'required_dns_updates',
-          dartName: 'requiredDnsUpdates',
-          dartType: 'List<Map<String, Object?>>',
-        ),
-        MigrateGetter(
-          tfName: 'update_time',
-          dartName: 'updateTime',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'cert_preference',
-          dartName: 'certPreference',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'custom_domain',
-          dartName: 'customDomain',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'redirect_target',
-          dartName: 'redirectTarget',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'site_id',
-          dartName: 'siteId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'wait_dns_verification',
-          dartName: 'waitDnsVerification',
-          dartType: 'bool',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_firebase_hosting_release',
-      className: 'GoogleFirebaseHostingRelease',
-      barrel: 'firebase',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'channel_id',
-          dartName: 'channelId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'GoogleFirebaseHostingChannel',
-          attribute: 'channel_id',
-        ),
-        MigrateSlot(
-          tfName: 'message',
-          dartName: 'message',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'site_id',
-          dartName: 'siteId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleFirebaseHostingSite',
-          attribute: 'site_id',
-        ),
-        MigrateSlot(
-          tfName: 'type',
-          dartName: 'type',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'FirebaseHostingReleaseType',
-        ),
-        MigrateSlot(
-          tfName: 'version_name',
-          dartName: 'versionName',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'GoogleFirebaseHostingVersion',
-          attribute: 'name',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'release_id',
-          dartName: 'releaseId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'channel_id',
-          dartName: 'channelId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'message',
-          dartName: 'message',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'site_id',
-          dartName: 'siteId',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'type', dartName: 'type', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'version_name',
-          dartName: 'versionName',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_firebase_hosting_site',
-      className: 'GoogleFirebaseHostingSite',
-      barrel: 'firebase',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'app_id',
-          dartName: 'appId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'GoogleFirebaseWebApp',
-          attribute: 'app_id',
-        ),
-        MigrateSlot(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'site_id',
-          dartName: 'siteId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'default_url',
-          dartName: 'defaultUrl',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'type', dartName: 'type', dartType: 'String'),
-        MigrateGetter(tfName: 'app_id', dartName: 'appId', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'site_id',
-          dartName: 'siteId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_firebase_hosting_version',
-      className: 'GoogleFirebaseHostingVersion',
-      barrel: 'firebase',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'site_id',
-          dartName: 'siteId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleFirebaseHostingSite',
-          attribute: 'site_id',
-        ),
-        MigrateSlot(
-          tfName: 'config',
-          dartName: 'config',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'FirebaseHostingVersionConfig',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'version_id',
-          dartName: 'versionId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'site_id',
-          dartName: 'siteId',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_firebase_project',
-      className: 'GoogleFirebaseProject',
-      barrel: 'firebase',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'display_name',
-          dartName: 'displayName',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project_number',
-          dartName: 'projectNumber',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_firebase_storage_bucket',
-      className: 'GoogleFirebaseStorageBucket',
-      barrel: 'firebase',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'bucket_id',
-          dartName: 'bucketId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'GoogleStorageBucket',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'bucket_id',
-          dartName: 'bucketId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_firebase_storage_default_bucket',
-      className: 'GoogleFirebaseStorageDefaultBucket',
-      barrel: 'firebase',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'location',
-          dartName: 'location',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'bucket',
-          dartName: 'bucket',
-          dartType: 'List<Map<String, Object?>>',
-        ),
-        MigrateGetter(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'location',
-          dartName: 'location',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_firebase_web_app',
-      className: 'GoogleFirebaseWebApp',
-      barrel: 'firebase',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'api_key_id',
-          dartName: 'apiKeyId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'display_name',
-          dartName: 'displayName',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'app_id', dartName: 'appId', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'app_urls',
-          dartName: 'appUrls',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'api_key_id',
-          dartName: 'apiKeyId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'display_name',
-          dartName: 'displayName',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_folder_service_identity',
-      className: 'GoogleFolderServiceIdentity',
-      barrel: 'folder',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'service',
-          dartName: 'service',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'folder',
-          dartName: 'folder',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'email', dartName: 'email', dartType: 'String'),
-        MigrateGetter(tfName: 'member', dartName: 'member', dartType: 'String'),
-        MigrateGetter(tfName: 'folder', dartName: 'folder', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'service',
-          dartName: 'service',
-          dartType: 'String',
-        ),
-      ],
-      principal: true,
-    ),
-    MigrateEntry(
-      tfType: 'google_gke_hub_membership_rbac_role_binding',
-      className: 'GoogleGkeHubMembershipRbacRoleBinding',
-      barrel: 'container',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'location',
-          dartName: 'location',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'membership_id',
-          dartName: 'membershipId',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleGkeHubMembership',
-          attribute: 'membership_id',
-        ),
-        MigrateSlot(
-          tfName: 'membership_rbac_role_binding_id',
-          dartName: 'membershipRbacRoleBindingId',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'user',
-          dartName: 'user',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'role',
-          dartName: 'role',
-          kind: MigrateSlotKind.helper,
-          required: true,
-          wrapped: false,
-          helper: 'GkeHubMembershipRbacRoleBindingRole',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'create_time',
-          dartName: 'createTime',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'delete_time',
-          dartName: 'deleteTime',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'state',
-          dartName: 'state',
-          dartType: 'List<Map<String, Object?>>',
-        ),
-        MigrateGetter(tfName: 'uid', dartName: 'uid', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'update_time',
-          dartName: 'updateTime',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'location',
-          dartName: 'location',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'membership_id',
-          dartName: 'membershipId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'membership_rbac_role_binding_id',
-          dartName: 'membershipRbacRoleBindingId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'user', dartName: 'user', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_kms_folder_kaj_policy_config',
-      className: 'GoogleKmsFolderKajPolicyConfig',
-      barrel: 'kms',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'folder',
-          dartName: 'folder',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'default_key_access_justification_policy',
-          dartName: 'defaultKeyAccessJustificationPolicy',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'KmsFolderKajPolicyConfigDefaultKeyAccessJustificationPolicy',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'folder', dartName: 'folder', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_kms_organization_kaj_policy_config',
-      className: 'GoogleKmsOrganizationKajPolicyConfig',
-      barrel: 'kms',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'organization',
-          dartName: 'organization',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'default_key_access_justification_policy',
-          dartName: 'defaultKeyAccessJustificationPolicy',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper:
-              'KmsOrganizationKajPolicyConfigDefaultKeyAccessJustificationPolicy',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'organization',
-          dartName: 'organization',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_kms_project_kaj_policy_config',
-      className: 'GoogleKmsProjectKajPolicyConfig',
-      barrel: 'kms',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'default_key_access_justification_policy',
-          dartName: 'defaultKeyAccessJustificationPolicy',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper:
-              'KmsProjectKajPolicyConfigDefaultKeyAccessJustificationPolicy',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_network_security_authorization_policy',
-      className: 'GoogleNetworkSecurityAuthorizationPolicy',
-      barrel: 'network',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'action',
-          dartName: 'action',
-          kind: MigrateSlotKind.enumValue,
-          required: true,
-          dartType: 'NetworkSecurityAuthorizationPolicyAction',
-        ),
-        MigrateSlot(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'description',
-          dartName: 'description',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'labels',
-          dartName: 'labels',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'Map<String, String>',
-        ),
-        MigrateSlot(
-          tfName: 'location',
-          dartName: 'location',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'rules',
-          dartName: 'rules',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          helper: 'NetworkSecurityAuthorizationPolicyRules',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'create_time',
-          dartName: 'createTime',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'effective_labels',
-          dartName: 'effectiveLabels',
-          dartType: 'Map<String, String>',
-        ),
-        MigrateGetter(
-          tfName: 'terraform_labels',
-          dartName: 'terraformLabels',
-          dartType: 'Map<String, String>',
-        ),
-        MigrateGetter(
-          tfName: 'update_time',
-          dartName: 'updateTime',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'action', dartName: 'action', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'description',
-          dartName: 'description',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'labels',
-          dartName: 'labels',
-          dartType: 'Map<String, String>',
-        ),
-        MigrateGetter(
-          tfName: 'location',
-          dartName: 'location',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_network_security_sac_attachment',
-      className: 'GoogleNetworkSecuritySacAttachment',
-      barrel: 'network',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'country',
-          dartName: 'country',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'labels',
-          dartName: 'labels',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'Map<String, String>',
-        ),
-        MigrateSlot(
-          tfName: 'location',
-          dartName: 'location',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'ncc_gateway',
-          dartName: 'nccGateway',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'sac_realm',
-          dartName: 'sacRealm',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleNetworkSecuritySacRealm',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'time_zone',
-          dartName: 'timeZone',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'symantec_options',
-          dartName: 'symantecOptions',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'NetworkSecuritySacAttachmentSymantecOptions',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'create_time',
-          dartName: 'createTime',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'effective_labels',
-          dartName: 'effectiveLabels',
-          dartType: 'Map<String, String>',
-        ),
-        MigrateGetter(tfName: 'state', dartName: 'state', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'terraform_labels',
-          dartName: 'terraformLabels',
-          dartType: 'Map<String, String>',
-        ),
-        MigrateGetter(
-          tfName: 'update_time',
-          dartName: 'updateTime',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'country',
-          dartName: 'country',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'labels',
-          dartName: 'labels',
-          dartType: 'Map<String, String>',
-        ),
-        MigrateGetter(
-          tfName: 'location',
-          dartName: 'location',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'ncc_gateway',
-          dartName: 'nccGateway',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'sac_realm',
-          dartName: 'sacRealm',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'time_zone',
-          dartName: 'timeZone',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_network_security_sac_realm',
-      className: 'GoogleNetworkSecuritySacRealm',
-      barrel: 'network',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'labels',
-          dartName: 'labels',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'Map<String, String>',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'security_service',
-          dartName: 'securityService',
-          kind: MigrateSlotKind.enumValue,
-          required: true,
-          dartType: 'NetworkSecuritySacRealmSecurityService',
-        ),
-        MigrateSlot(
-          tfName: 'symantec_options',
-          dartName: 'symantecOptions',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'NetworkSecuritySacRealmSymantecOptions',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'create_time',
-          dartName: 'createTime',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'effective_labels',
-          dartName: 'effectiveLabels',
-          dartType: 'Map<String, String>',
-        ),
-        MigrateGetter(
-          tfName: 'pairing_key',
-          dartName: 'pairingKey',
-          dartType: 'List<Map<String, Object?>>',
-        ),
-        MigrateGetter(tfName: 'state', dartName: 'state', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'terraform_labels',
-          dartName: 'terraformLabels',
-          dartType: 'Map<String, String>',
-        ),
-        MigrateGetter(
-          tfName: 'update_time',
-          dartName: 'updateTime',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'labels',
-          dartName: 'labels',
-          dartType: 'Map<String, String>',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'security_service',
-          dartName: 'securityService',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_organization_service_identity',
-      className: 'GoogleOrganizationServiceIdentity',
-      barrel: 'organization',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'service',
-          dartName: 'service',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'organization',
-          dartName: 'organization',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'email', dartName: 'email', dartType: 'String'),
-        MigrateGetter(tfName: 'member', dartName: 'member', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'organization',
-          dartName: 'organization',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'service',
-          dartName: 'service',
-          dartType: 'String',
-        ),
-      ],
-      principal: true,
-    ),
-    MigrateEntry(
-      tfType: 'google_os_config_guest_policies',
-      className: 'GoogleOsConfigGuestPolicies',
-      barrel: 'os_config',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'description',
-          dartName: 'description',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'etag',
-          dartName: 'etag',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'guest_policy_id',
-          dartName: 'guestPolicyId',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'assignment',
-          dartName: 'assignment',
-          kind: MigrateSlotKind.helper,
-          required: true,
-          wrapped: false,
-          helper: 'OsConfigGuestPoliciesAssignment',
-        ),
-        MigrateSlot(
-          tfName: 'package_repositories',
-          dartName: 'packageRepositories',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          helper: 'OsConfigGuestPoliciesPackageRepositories',
-        ),
-        MigrateSlot(
-          tfName: 'packages',
-          dartName: 'packages',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          helper: 'OsConfigGuestPoliciesPackages',
-        ),
-        MigrateSlot(
-          tfName: 'recipes',
-          dartName: 'recipes',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          helper: 'OsConfigGuestPoliciesRecipes',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'create_time',
-          dartName: 'createTime',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'update_time',
-          dartName: 'updateTime',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'description',
-          dartName: 'description',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'guest_policy_id',
-          dartName: 'guestPolicyId',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_privileged_access_manager_settings',
-      className: 'GooglePrivilegedAccessManagerSettings',
-      barrel: 'privileged_access_manager',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'location',
-          dartName: 'location',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'parent',
-          dartName: 'parent',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'email_notification_settings',
-          dartName: 'emailNotificationSettings',
-          kind: MigrateSlotKind.sealed,
-          required: false,
-          wrapped: false,
-          variants: <String, String>{
-            'disable_all_notifications':
-                'PrivilegedAccessManagerSettingsEmailNotificationSettingsDisableAllNotifications',
-            'custom_notification_behavior':
-                'PrivilegedAccessManagerSettingsEmailNotificationSettingsCustomNotificationBehavior',
-          },
-        ),
-        MigrateSlot(
-          tfName: 'service_account_approver_settings',
-          dartName: 'serviceAccountApproverSettings',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper:
-              'PrivilegedAccessManagerSettingsServiceAccountApproverSettings',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'create_time',
-          dartName: 'createTime',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'update_time',
-          dartName: 'updateTime',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'location',
-          dartName: 'location',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'parent', dartName: 'parent', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_project_service_identity',
-      className: 'GoogleProjectServiceIdentity',
-      barrel: 'project',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'service',
-          dartName: 'service',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'email', dartName: 'email', dartType: 'String'),
-        MigrateGetter(tfName: 'member', dartName: 'member', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'service',
-          dartName: 'service',
-          dartType: 'String',
-        ),
-      ],
-      principal: true,
-    ),
-    MigrateEntry(
-      tfType: 'google_runtimeconfig_config',
-      className: 'GoogleRuntimeconfigConfig',
-      barrel: 'runtimeconfig',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'description',
-          dartName: 'description',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'description',
-          dartName: 'description',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_runtimeconfig_config_iam_binding',
-      className: 'GoogleRuntimeconfigConfigIamBinding',
-      barrel: 'runtimeconfig',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'config',
-          dartName: 'config',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleRuntimeconfigConfig',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'members',
-          dartName: 'members',
-          kind: MigrateSlotKind.principal,
-          required: true,
-          repeated: true,
-          wrapped: false,
-          dartType: 'IamPrincipal',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'config',
-        ),
-        MigrateSlot(
-          tfName: 'role',
-          dartName: 'role',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'condition',
-          dartName: 'condition',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'RuntimeconfigConfigIamBindingCondition',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(tfName: 'config', dartName: 'config', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'members',
-          dartName: 'members',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'role', dartName: 'role', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_runtimeconfig_config_iam_member',
-      className: 'GoogleRuntimeconfigConfigIamMember',
-      barrel: 'runtimeconfig',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'config',
-          dartName: 'config',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleRuntimeconfigConfig',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'member',
-          dartName: 'member',
-          kind: MigrateSlotKind.principal,
-          required: true,
-          dartType: 'IamPrincipal',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'config',
-        ),
-        MigrateSlot(
-          tfName: 'role',
-          dartName: 'role',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'condition',
-          dartName: 'condition',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'RuntimeconfigConfigIamMemberCondition',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(tfName: 'config', dartName: 'config', dartType: 'String'),
-        MigrateGetter(tfName: 'member', dartName: 'member', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'role', dartName: 'role', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_runtimeconfig_config_iam_policy',
-      className: 'GoogleRuntimeconfigConfigIamPolicy',
-      barrel: 'runtimeconfig',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'config',
-          dartName: 'config',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleRuntimeconfigConfig',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'policy_data',
-          dartName: 'policyData',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'config',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(tfName: 'config', dartName: 'config', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'policy_data',
-          dartName: 'policyData',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_runtimeconfig_variable',
-      className: 'GoogleRuntimeconfigVariable',
-      barrel: 'runtimeconfig',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'parent',
-          dartName: 'parent',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleRuntimeconfigConfig',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'text',
-          dartName: 'text',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'value',
-          dartName: 'value',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'update_time',
-          dartName: 'updateTime',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'parent', dartName: 'parent', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'text', dartName: 'text', dartType: 'String'),
-        MigrateGetter(tfName: 'value', dartName: 'value', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_security_scanner_scan_config',
-      className: 'GoogleSecurityScannerScanConfig',
-      barrel: 'security_scanner',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'blacklist_patterns',
-          dartName: 'blacklistPatterns',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'display_name',
-          dartName: 'displayName',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'export_to_security_command_center',
-          dartName: 'exportToSecurityCommandCenter',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'SecurityScannerScanConfigExportToSecurityCommandCenter',
-        ),
-        MigrateSlot(
-          tfName: 'ignore_http_status_errors',
-          dartName: 'ignoreHttpStatusErrors',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'max_qps',
-          dartName: 'maxQps',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'starting_urls',
-          dartName: 'startingUrls',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'static_ip_scan',
-          dartName: 'staticIpScan',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'target_platforms',
-          dartName: 'targetPlatforms',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          dartType: 'SecurityScannerScanConfigTargetPlatforms',
-        ),
-        MigrateSlot(
-          tfName: 'user_agent',
-          dartName: 'userAgent',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'SecurityScannerScanConfigUserAgent',
-        ),
-        MigrateSlot(
-          tfName: 'authentication',
-          dartName: 'authentication',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'SecurityScannerScanConfigAuthentication',
-        ),
-        MigrateSlot(
-          tfName: 'schedule',
-          dartName: 'schedule',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'SecurityScannerScanConfigSchedule',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'blacklist_patterns',
-          dartName: 'blacklistPatterns',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'display_name',
-          dartName: 'displayName',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'export_to_security_command_center',
-          dartName: 'exportToSecurityCommandCenter',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'ignore_http_status_errors',
-          dartName: 'ignoreHttpStatusErrors',
-          dartType: 'bool',
-        ),
-        MigrateGetter(tfName: 'max_qps', dartName: 'maxQps', dartType: 'num'),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'starting_urls',
-          dartName: 'startingUrls',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'static_ip_scan',
-          dartName: 'staticIpScan',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'target_platforms',
-          dartName: 'targetPlatforms',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'user_agent',
-          dartName: 'userAgent',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_service_usage_consumer_quota_override',
-      className: 'GoogleServiceUsageConsumerQuotaOverride',
-      barrel: 'service_usage',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'dimensions',
-          dartName: 'dimensions',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'Map<String, String>',
-        ),
-        MigrateSlot(
-          tfName: 'force',
-          dartName: 'force',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'limit',
-          dartName: 'limit',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'metric',
-          dartName: 'metric',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'override_value',
-          dartName: 'overrideValue',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'service',
-          dartName: 'service',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'dimensions',
-          dartName: 'dimensions',
-          dartType: 'Map<String, String>',
-        ),
-        MigrateGetter(tfName: 'force', dartName: 'force', dartType: 'bool'),
-        MigrateGetter(tfName: 'limit', dartName: 'limit', dartType: 'String'),
-        MigrateGetter(tfName: 'metric', dartName: 'metric', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'override_value',
-          dartName: 'overrideValue',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'service',
-          dartName: 'service',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_tags_tag_binding_collection',
-      className: 'GoogleTagsTagBindingCollection',
-      barrel: 'tags',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'full_resource_name',
-          dartName: 'fullResourceName',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'location',
-          dartName: 'location',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'tags',
-          dartName: 'tags',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'Map<String, String>',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'active_tags',
-          dartName: 'activeTags',
-          dartType: 'Map<String, String>',
-        ),
-        MigrateGetter(
-          tfName: 'full_resource_name',
-          dartName: 'fullResourceName',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'location',
-          dartName: 'location',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'tags',
-          dartName: 'tags',
-          dartType: 'Map<String, String>',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_tpu_v2_queued_resource',
-      className: 'GoogleTpuV2QueuedResource',
-      barrel: 'tpu',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'zone',
-          dartName: 'zone',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'tpu',
-          dartName: 'tpu',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'TpuV2QueuedResourceTpu',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'zone', dartName: 'zone', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_tpu_v2_vm',
-      className: 'GoogleTpuV2Vm',
-      barrel: 'tpu',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: '',
-          dartName: 'accelerator',
-          kind: MigrateSlotKind.sealed,
-          required: false,
-          wrapped: false,
-          merged: true,
-          variants: <String, String>{
-            'accelerator_type': 'TpuV2VmAcceleratorType',
-            'accelerator_config': 'TpuV2VmAcceleratorConfigChoice',
-          },
-        ),
-        MigrateSlot(
-          tfName: 'cidr_block',
-          dartName: 'cidrBlock',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'description',
-          dartName: 'description',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'labels',
-          dartName: 'labels',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'Map<String, String>',
-        ),
-        MigrateSlot(
-          tfName: 'metadata',
-          dartName: 'metadata',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'Map<String, String>',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'runtime_version',
-          dartName: 'runtimeVersion',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'tags',
-          dartName: 'tags',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'zone',
-          dartName: 'zone',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'data_disks',
-          dartName: 'dataDisks',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          helper: 'TpuV2VmDataDisks',
-        ),
-        MigrateSlot(
-          tfName: '',
-          dartName: 'network',
-          kind: MigrateSlotKind.sealed,
-          required: false,
-          wrapped: false,
-          merged: true,
-          variants: <String, String>{
-            'network_config': 'TpuV2VmNetworkConfigChoice',
-            'network_configs': 'TpuV2VmNetworkConfigsChoice',
-          },
-        ),
-        MigrateSlot(
-          tfName: 'scheduling_config',
-          dartName: 'schedulingConfig',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'TpuV2VmSchedulingConfig',
-        ),
-        MigrateSlot(
-          tfName: 'service_account',
-          dartName: 'serviceAccount',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'TpuV2VmServiceAccount',
-        ),
-        MigrateSlot(
-          tfName: 'shielded_instance_config',
-          dartName: 'shieldedInstanceConfig',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'TpuV2VmShieldedInstanceConfig',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'api_version',
-          dartName: 'apiVersion',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'effective_labels',
-          dartName: 'effectiveLabels',
-          dartType: 'Map<String, String>',
-        ),
-        MigrateGetter(tfName: 'health', dartName: 'health', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'health_description',
-          dartName: 'healthDescription',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'multislice_node',
-          dartName: 'multisliceNode',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
-          tfName: 'network_endpoints',
-          dartName: 'networkEndpoints',
-          dartType: 'List<Map<String, Object?>>',
-        ),
-        MigrateGetter(
-          tfName: 'queued_resource',
-          dartName: 'queuedResource',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'state', dartName: 'state', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'symptoms',
-          dartName: 'symptoms',
-          dartType: 'List<Map<String, Object?>>',
-        ),
-        MigrateGetter(
-          tfName: 'terraform_labels',
-          dartName: 'terraformLabels',
-          dartType: 'Map<String, String>',
-        ),
-        MigrateGetter(
-          tfName: 'accelerator_type',
-          dartName: 'acceleratorType',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'cidr_block',
-          dartName: 'cidrBlock',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'description',
-          dartName: 'description',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'labels',
-          dartName: 'labels',
-          dartType: 'Map<String, String>',
-        ),
-        MigrateGetter(
-          tfName: 'metadata',
-          dartName: 'metadata',
-          dartType: 'Map<String, String>',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'runtime_version',
-          dartName: 'runtimeVersion',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'tags',
-          dartName: 'tags',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(tfName: 'zone', dartName: 'zone', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_vertex_ai_endpoint_iam_binding',
-      className: 'GoogleVertexAiEndpointIamBinding',
-      barrel: 'vertex_ai',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'endpoint',
-          dartName: 'endpoint',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleVertexAiEndpoint',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'location',
-          dartName: 'location',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'endpoint',
-        ),
-        MigrateSlot(
-          tfName: 'members',
-          dartName: 'members',
-          kind: MigrateSlotKind.principal,
-          required: true,
-          repeated: true,
-          wrapped: false,
-          dartType: 'IamPrincipal',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'endpoint',
-        ),
-        MigrateSlot(
-          tfName: 'role',
-          dartName: 'role',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'condition',
-          dartName: 'condition',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'VertexAiEndpointIamBindingCondition',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'endpoint',
-          dartName: 'endpoint',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'location',
-          dartName: 'location',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'members',
-          dartName: 'members',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'role', dartName: 'role', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_vertex_ai_endpoint_iam_member',
-      className: 'GoogleVertexAiEndpointIamMember',
-      barrel: 'vertex_ai',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'endpoint',
-          dartName: 'endpoint',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleVertexAiEndpoint',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'location',
-          dartName: 'location',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'endpoint',
-        ),
-        MigrateSlot(
-          tfName: 'member',
-          dartName: 'member',
-          kind: MigrateSlotKind.principal,
-          required: true,
-          dartType: 'IamPrincipal',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'endpoint',
-        ),
-        MigrateSlot(
-          tfName: 'role',
-          dartName: 'role',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'condition',
-          dartName: 'condition',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'VertexAiEndpointIamMemberCondition',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'endpoint',
-          dartName: 'endpoint',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'location',
-          dartName: 'location',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'member', dartName: 'member', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'role', dartName: 'role', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_vertex_ai_endpoint_iam_policy',
-      className: 'GoogleVertexAiEndpointIamPolicy',
-      barrel: 'vertex_ai',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'endpoint',
-          dartName: 'endpoint',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleVertexAiEndpoint',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'location',
-          dartName: 'location',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'endpoint',
-        ),
-        MigrateSlot(
-          tfName: 'policy_data',
-          dartName: 'policyData',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'endpoint',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'endpoint',
-          dartName: 'endpoint',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'location',
-          dartName: 'location',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'policy_data',
-          dartName: 'policyData',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_vertex_ai_feature_group_iam_binding',
-      className: 'GoogleVertexAiFeatureGroupIamBinding',
-      barrel: 'vertex_ai',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'feature_group',
-          dartName: 'featureGroup',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleVertexAiFeatureGroup',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'members',
-          dartName: 'members',
-          kind: MigrateSlotKind.principal,
-          required: true,
-          repeated: true,
-          wrapped: false,
-          dartType: 'IamPrincipal',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'featureGroup',
-        ),
-        MigrateSlot(
-          tfName: 'region',
-          dartName: 'region',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'featureGroup',
-        ),
-        MigrateSlot(
-          tfName: 'role',
-          dartName: 'role',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'condition',
-          dartName: 'condition',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'VertexAiFeatureGroupIamBindingCondition',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'feature_group',
-          dartName: 'featureGroup',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'members',
-          dartName: 'members',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'region', dartName: 'region', dartType: 'String'),
-        MigrateGetter(tfName: 'role', dartName: 'role', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_vertex_ai_feature_group_iam_member',
-      className: 'GoogleVertexAiFeatureGroupIamMember',
-      barrel: 'vertex_ai',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'feature_group',
-          dartName: 'featureGroup',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleVertexAiFeatureGroup',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'member',
-          dartName: 'member',
-          kind: MigrateSlotKind.principal,
-          required: true,
-          dartType: 'IamPrincipal',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'featureGroup',
-        ),
-        MigrateSlot(
-          tfName: 'region',
-          dartName: 'region',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'featureGroup',
-        ),
-        MigrateSlot(
-          tfName: 'role',
-          dartName: 'role',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'condition',
-          dartName: 'condition',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'VertexAiFeatureGroupIamMemberCondition',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'feature_group',
-          dartName: 'featureGroup',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'member', dartName: 'member', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'region', dartName: 'region', dartType: 'String'),
-        MigrateGetter(tfName: 'role', dartName: 'role', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_vertex_ai_feature_group_iam_policy',
-      className: 'GoogleVertexAiFeatureGroupIamPolicy',
-      barrel: 'vertex_ai',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'feature_group',
-          dartName: 'featureGroup',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleVertexAiFeatureGroup',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'policy_data',
-          dartName: 'policyData',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'featureGroup',
-        ),
-        MigrateSlot(
-          tfName: 'region',
-          dartName: 'region',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'featureGroup',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'feature_group',
-          dartName: 'featureGroup',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'policy_data',
-          dartName: 'policyData',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'region', dartName: 'region', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_vertex_ai_feature_online_store_featureview_iam_binding',
-      className: 'GoogleVertexAiFeatureOnlineStoreFeatureviewIamBinding',
-      barrel: 'vertex_ai',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'feature_online_store',
-          dartName: 'featureOnlineStore',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'featureView',
-        ),
-        MigrateSlot(
-          tfName: 'feature_view',
-          dartName: 'featureView',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleVertexAiFeatureOnlineStoreFeatureview',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'members',
-          dartName: 'members',
-          kind: MigrateSlotKind.principal,
-          required: true,
-          repeated: true,
-          wrapped: false,
-          dartType: 'IamPrincipal',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'featureView',
-        ),
-        MigrateSlot(
-          tfName: 'region',
-          dartName: 'region',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'featureView',
-        ),
-        MigrateSlot(
-          tfName: 'role',
-          dartName: 'role',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'condition',
-          dartName: 'condition',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'VertexAiFeatureOnlineStoreFeatureviewIamBindingCondition',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'feature_online_store',
-          dartName: 'featureOnlineStore',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'feature_view',
-          dartName: 'featureView',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'members',
-          dartName: 'members',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'region', dartName: 'region', dartType: 'String'),
-        MigrateGetter(tfName: 'role', dartName: 'role', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_vertex_ai_feature_online_store_featureview_iam_member',
-      className: 'GoogleVertexAiFeatureOnlineStoreFeatureviewIamMember',
-      barrel: 'vertex_ai',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'feature_online_store',
-          dartName: 'featureOnlineStore',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'featureView',
-        ),
-        MigrateSlot(
-          tfName: 'feature_view',
-          dartName: 'featureView',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleVertexAiFeatureOnlineStoreFeatureview',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'member',
-          dartName: 'member',
-          kind: MigrateSlotKind.principal,
-          required: true,
-          dartType: 'IamPrincipal',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'featureView',
-        ),
-        MigrateSlot(
-          tfName: 'region',
-          dartName: 'region',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'featureView',
-        ),
-        MigrateSlot(
-          tfName: 'role',
-          dartName: 'role',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'condition',
-          dartName: 'condition',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'VertexAiFeatureOnlineStoreFeatureviewIamMemberCondition',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'feature_online_store',
-          dartName: 'featureOnlineStore',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'feature_view',
-          dartName: 'featureView',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'member', dartName: 'member', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'region', dartName: 'region', dartType: 'String'),
-        MigrateGetter(tfName: 'role', dartName: 'role', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_vertex_ai_feature_online_store_featureview_iam_policy',
-      className: 'GoogleVertexAiFeatureOnlineStoreFeatureviewIamPolicy',
-      barrel: 'vertex_ai',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'feature_online_store',
-          dartName: 'featureOnlineStore',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'featureView',
-        ),
-        MigrateSlot(
-          tfName: 'feature_view',
-          dartName: 'featureView',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleVertexAiFeatureOnlineStoreFeatureview',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'policy_data',
-          dartName: 'policyData',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'featureView',
-        ),
-        MigrateSlot(
-          tfName: 'region',
-          dartName: 'region',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'featureView',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'feature_online_store',
-          dartName: 'featureOnlineStore',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'feature_view',
-          dartName: 'featureView',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'policy_data',
-          dartName: 'policyData',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'region', dartName: 'region', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_vertex_ai_feature_online_store_iam_binding',
-      className: 'GoogleVertexAiFeatureOnlineStoreIamBinding',
-      barrel: 'vertex_ai',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'feature_online_store',
-          dartName: 'featureOnlineStore',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleVertexAiFeatureOnlineStore',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'members',
-          dartName: 'members',
-          kind: MigrateSlotKind.principal,
-          required: true,
-          repeated: true,
-          wrapped: false,
-          dartType: 'IamPrincipal',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'featureOnlineStore',
-        ),
-        MigrateSlot(
-          tfName: 'region',
-          dartName: 'region',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'featureOnlineStore',
-        ),
-        MigrateSlot(
-          tfName: 'role',
-          dartName: 'role',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'condition',
-          dartName: 'condition',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'VertexAiFeatureOnlineStoreIamBindingCondition',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'feature_online_store',
-          dartName: 'featureOnlineStore',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'members',
-          dartName: 'members',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'region', dartName: 'region', dartType: 'String'),
-        MigrateGetter(tfName: 'role', dartName: 'role', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_vertex_ai_feature_online_store_iam_member',
-      className: 'GoogleVertexAiFeatureOnlineStoreIamMember',
-      barrel: 'vertex_ai',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'feature_online_store',
-          dartName: 'featureOnlineStore',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleVertexAiFeatureOnlineStore',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'member',
-          dartName: 'member',
-          kind: MigrateSlotKind.principal,
-          required: true,
-          dartType: 'IamPrincipal',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'featureOnlineStore',
-        ),
-        MigrateSlot(
-          tfName: 'region',
-          dartName: 'region',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'featureOnlineStore',
-        ),
-        MigrateSlot(
-          tfName: 'role',
-          dartName: 'role',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'condition',
-          dartName: 'condition',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'VertexAiFeatureOnlineStoreIamMemberCondition',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'feature_online_store',
-          dartName: 'featureOnlineStore',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'member', dartName: 'member', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'region', dartName: 'region', dartType: 'String'),
-        MigrateGetter(tfName: 'role', dartName: 'role', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_vertex_ai_feature_online_store_iam_policy',
-      className: 'GoogleVertexAiFeatureOnlineStoreIamPolicy',
-      barrel: 'vertex_ai',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'feature_online_store',
-          dartName: 'featureOnlineStore',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleVertexAiFeatureOnlineStore',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'policy_data',
-          dartName: 'policyData',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'featureOnlineStore',
-        ),
-        MigrateSlot(
-          tfName: 'region',
-          dartName: 'region',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'featureOnlineStore',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'feature_online_store',
-          dartName: 'featureOnlineStore',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'policy_data',
-          dartName: 'policyData',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'region', dartName: 'region', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_vertex_ai_featurestore_entitytype_iam_binding',
-      className: 'GoogleVertexAiFeaturestoreEntitytypeIamBinding',
-      barrel: 'vertex_ai',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'entitytype',
-          dartName: 'entitytype',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleVertexAiFeaturestoreEntitytype',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'featurestore',
-          dartName: 'featurestore',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'entitytype',
-        ),
-        MigrateSlot(
-          tfName: 'members',
-          dartName: 'members',
-          kind: MigrateSlotKind.principal,
-          required: true,
-          repeated: true,
-          wrapped: false,
-          dartType: 'IamPrincipal',
-        ),
-        MigrateSlot(
-          tfName: 'role',
-          dartName: 'role',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'condition',
-          dartName: 'condition',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'VertexAiFeaturestoreEntitytypeIamBindingCondition',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'entitytype',
-          dartName: 'entitytype',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'featurestore',
-          dartName: 'featurestore',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'members',
-          dartName: 'members',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(tfName: 'role', dartName: 'role', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_vertex_ai_featurestore_entitytype_iam_member',
-      className: 'GoogleVertexAiFeaturestoreEntitytypeIamMember',
-      barrel: 'vertex_ai',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'entitytype',
-          dartName: 'entitytype',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleVertexAiFeaturestoreEntitytype',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'featurestore',
-          dartName: 'featurestore',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'entitytype',
-        ),
-        MigrateSlot(
-          tfName: 'member',
-          dartName: 'member',
-          kind: MigrateSlotKind.principal,
-          required: true,
-          dartType: 'IamPrincipal',
-        ),
-        MigrateSlot(
-          tfName: 'role',
-          dartName: 'role',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'condition',
-          dartName: 'condition',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'VertexAiFeaturestoreEntitytypeIamMemberCondition',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'entitytype',
-          dartName: 'entitytype',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'featurestore',
-          dartName: 'featurestore',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'member', dartName: 'member', dartType: 'String'),
-        MigrateGetter(tfName: 'role', dartName: 'role', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_vertex_ai_featurestore_entitytype_iam_policy',
-      className: 'GoogleVertexAiFeaturestoreEntitytypeIamPolicy',
-      barrel: 'vertex_ai',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'entitytype',
-          dartName: 'entitytype',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleVertexAiFeaturestoreEntitytype',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'featurestore',
-          dartName: 'featurestore',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'entitytype',
-        ),
-        MigrateSlot(
-          tfName: 'policy_data',
-          dartName: 'policyData',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'entitytype',
-          dartName: 'entitytype',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'featurestore',
-          dartName: 'featurestore',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'policy_data',
-          dartName: 'policyData',
-          dartType: 'String',
-        ),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_vertex_ai_featurestore_iam_binding',
-      className: 'GoogleVertexAiFeaturestoreIamBinding',
-      barrel: 'vertex_ai',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'featurestore',
-          dartName: 'featurestore',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleVertexAiFeaturestore',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'members',
-          dartName: 'members',
-          kind: MigrateSlotKind.principal,
-          required: true,
-          repeated: true,
-          wrapped: false,
-          dartType: 'IamPrincipal',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'featurestore',
-        ),
-        MigrateSlot(
-          tfName: 'region',
-          dartName: 'region',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'featurestore',
-        ),
-        MigrateSlot(
-          tfName: 'role',
-          dartName: 'role',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'condition',
-          dartName: 'condition',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'VertexAiFeaturestoreIamBindingCondition',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'featurestore',
-          dartName: 'featurestore',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'members',
-          dartName: 'members',
-          dartType: 'List<String>',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'region', dartName: 'region', dartType: 'String'),
-        MigrateGetter(tfName: 'role', dartName: 'role', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_vertex_ai_featurestore_iam_member',
-      className: 'GoogleVertexAiFeaturestoreIamMember',
-      barrel: 'vertex_ai',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'featurestore',
-          dartName: 'featurestore',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleVertexAiFeaturestore',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'member',
-          dartName: 'member',
-          kind: MigrateSlotKind.principal,
-          required: true,
-          dartType: 'IamPrincipal',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'featurestore',
-        ),
-        MigrateSlot(
-          tfName: 'region',
-          dartName: 'region',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'featurestore',
-        ),
-        MigrateSlot(
-          tfName: 'role',
-          dartName: 'role',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'condition',
-          dartName: 'condition',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'VertexAiFeaturestoreIamMemberCondition',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'featurestore',
-          dartName: 'featurestore',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'member', dartName: 'member', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'region', dartName: 'region', dartType: 'String'),
-        MigrateGetter(tfName: 'role', dartName: 'role', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_vertex_ai_featurestore_iam_policy',
-      className: 'GoogleVertexAiFeaturestoreIamPolicy',
-      barrel: 'vertex_ai',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'featurestore',
-          dartName: 'featurestore',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleVertexAiFeaturestore',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'policy_data',
-          dartName: 'policyData',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'featurestore',
-        ),
-        MigrateSlot(
-          tfName: 'region',
-          dartName: 'region',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-          defaultsFrom: 'featurestore',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(tfName: 'etag', dartName: 'etag', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'featurestore',
-          dartName: 'featurestore',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'policy_data',
-          dartName: 'policyData',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'region', dartName: 'region', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_vertex_ai_metadata_store',
-      className: 'GoogleVertexAiMetadataStore',
-      barrel: 'vertex_ai',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'description',
-          dartName: 'description',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'region',
-          dartName: 'region',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'encryption_spec',
-          dartName: 'encryptionSpec',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'VertexAiMetadataStoreEncryptionSpec',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'create_time',
-          dartName: 'createTime',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'state',
-          dartName: 'state',
-          dartType: 'List<Map<String, Object?>>',
-        ),
-        MigrateGetter(
-          tfName: 'update_time',
-          dartName: 'updateTime',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'deletion_policy',
-          dartName: 'deletionPolicy',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'description',
-          dartName: 'description',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(tfName: 'region', dartName: 'region', dartType: 'String'),
-      ],
-    ),
-    MigrateEntry(
-      tfType: 'google_vertex_ai_model_garden_enable_model',
-      className: 'GoogleVertexAiModelGardenEnableModel',
-      barrel: 'vertex_ai',
-      kind: CatalogKind.resource,
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'project',
-          dartName: 'project',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'publisher_model_name',
-          dartName: 'publisherModelName',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-      getters: <MigrateGetter>[
-        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
-        MigrateGetter(
-          tfName: 'enablement_state',
-          dartName: 'enablementState',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'publisher_endpoint',
-          dartName: 'publisherEndpoint',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'project',
-          dartName: 'project',
-          dartType: 'String',
-        ),
-        MigrateGetter(
-          tfName: 'publisher_model_name',
-          dartName: 'publisherModelName',
-          dartType: 'String',
-        ),
-      ],
-    ),
-  ],
-  helpers: <String, MigrateHelper>{
-    'ApiGatewayApiConfigBackendConfig': MigrateHelper(
-      className: 'ApiGatewayApiConfigBackendConfig',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'google_service_account',
-          dartName: 'googleServiceAccount',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'ApiGatewayApiConfigDocument': MigrateHelper(
-      className: 'ApiGatewayApiConfigDocument',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'contents',
-          dartName: 'contents',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'path',
-          dartName: 'path',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'ApiGatewayApiConfigFileDescriptorSet': MigrateHelper(
-      className: 'ApiGatewayApiConfigFileDescriptorSet',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'contents',
-          dartName: 'contents',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'path',
-          dartName: 'path',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'ApiGatewayApiConfigGatewayConfig': MigrateHelper(
-      className: 'ApiGatewayApiConfigGatewayConfig',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'backend_config',
-          dartName: 'backendConfig',
-          kind: MigrateSlotKind.helper,
-          required: true,
-          wrapped: false,
-          helper: 'ApiGatewayApiConfigBackendConfig',
-        ),
-      ],
-    ),
-    'ApiGatewayApiConfigGrpcServices': MigrateHelper(
-      className: 'ApiGatewayApiConfigGrpcServices',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'file_descriptor_set',
-          dartName: 'fileDescriptorSet',
-          kind: MigrateSlotKind.helper,
-          required: true,
-          wrapped: false,
-          helper: 'ApiGatewayApiConfigFileDescriptorSet',
-        ),
-        MigrateSlot(
-          tfName: 'source',
-          dartName: 'source',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          helper: 'ApiGatewayApiConfigSource',
-        ),
-      ],
-    ),
-    'ApiGatewayApiConfigIamBindingCondition': MigrateHelper(
-      className: 'ApiGatewayApiConfigIamBindingCondition',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'description',
-          dartName: 'description',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'expression',
-          dartName: 'expression',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'title',
-          dartName: 'title',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'ApiGatewayApiConfigIamMemberCondition': MigrateHelper(
-      className: 'ApiGatewayApiConfigIamMemberCondition',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'description',
-          dartName: 'description',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'expression',
-          dartName: 'expression',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'title',
-          dartName: 'title',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'ApiGatewayApiConfigManagedServiceConfigs': MigrateHelper(
-      className: 'ApiGatewayApiConfigManagedServiceConfigs',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'contents',
-          dartName: 'contents',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'path',
-          dartName: 'path',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'ApiGatewayApiConfigOpenapiDocuments': MigrateHelper(
-      className: 'ApiGatewayApiConfigOpenapiDocuments',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'document',
-          dartName: 'document',
-          kind: MigrateSlotKind.helper,
-          required: true,
-          wrapped: false,
-          helper: 'ApiGatewayApiConfigDocument',
-        ),
-      ],
-    ),
-    'ApiGatewayApiConfigSource': MigrateHelper(
-      className: 'ApiGatewayApiConfigSource',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'contents',
-          dartName: 'contents',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'path',
-          dartName: 'path',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'ApiGatewayApiConfigSpecGrpcServices': MigrateHelper(
-      className: 'ApiGatewayApiConfigSpecGrpcServices',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'grpc_services',
-          dartName: 'grpcServices',
-          kind: MigrateSlotKind.helper,
-          required: true,
-          repeated: true,
-          wrapped: false,
-          positional: true,
-          helper: 'ApiGatewayApiConfigGrpcServices',
-        ),
-      ],
-      shorthand: 'grpcServices',
-    ),
-    'ApiGatewayApiConfigSpecOpenapiDocuments': MigrateHelper(
-      className: 'ApiGatewayApiConfigSpecOpenapiDocuments',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'openapi_documents',
-          dartName: 'openapiDocuments',
-          kind: MigrateSlotKind.helper,
-          required: true,
-          repeated: true,
-          wrapped: false,
-          positional: true,
-          helper: 'ApiGatewayApiConfigOpenapiDocuments',
-        ),
-      ],
-      shorthand: 'openapiDocuments',
-    ),
-    'ApiGatewayApiIamBindingCondition': MigrateHelper(
-      className: 'ApiGatewayApiIamBindingCondition',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'description',
-          dartName: 'description',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'expression',
-          dartName: 'expression',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'title',
-          dartName: 'title',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'ApiGatewayApiIamMemberCondition': MigrateHelper(
-      className: 'ApiGatewayApiIamMemberCondition',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'description',
-          dartName: 'description',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'expression',
-          dartName: 'expression',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'title',
-          dartName: 'title',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'ApiGatewayGatewayIamBindingCondition': MigrateHelper(
-      className: 'ApiGatewayGatewayIamBindingCondition',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'description',
-          dartName: 'description',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'expression',
-          dartName: 'expression',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'title',
-          dartName: 'title',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'ApiGatewayGatewayIamMemberCondition': MigrateHelper(
-      className: 'ApiGatewayGatewayIamMemberCondition',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'description',
-          dartName: 'description',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'expression',
-          dartName: 'expression',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'title',
-          dartName: 'title',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'BigqueryAnalyticsHubDataExchangeSubscriptionDatasetReference':
-        MigrateHelper(
-          className:
-              'BigqueryAnalyticsHubDataExchangeSubscriptionDatasetReference',
-          slots: <MigrateSlot>[
-            MigrateSlot(
-              tfName: 'dataset_id',
-              dartName: 'datasetId',
-              kind: MigrateSlotKind.scalar,
-              required: true,
-              dartType: 'String',
-            ),
-            MigrateSlot(
-              tfName: 'project_id',
-              dartName: 'projectId',
-              kind: MigrateSlotKind.scalar,
-              required: true,
-              dartType: 'String',
-            ),
-          ],
-        ),
-    'BigqueryAnalyticsHubDataExchangeSubscriptionDestinationDataset':
-        MigrateHelper(
-          className:
-              'BigqueryAnalyticsHubDataExchangeSubscriptionDestinationDataset',
-          slots: <MigrateSlot>[
-            MigrateSlot(
-              tfName: 'description',
-              dartName: 'description',
-              kind: MigrateSlotKind.scalar,
-              required: false,
-              dartType: 'String',
-            ),
-            MigrateSlot(
-              tfName: 'friendly_name',
-              dartName: 'friendlyName',
-              kind: MigrateSlotKind.scalar,
-              required: false,
-              dartType: 'String',
-            ),
-            MigrateSlot(
-              tfName: 'labels',
-              dartName: 'labels',
-              kind: MigrateSlotKind.scalar,
-              required: false,
-              dartType: 'Map<String, String>',
-            ),
-            MigrateSlot(
-              tfName: 'location',
-              dartName: 'location',
-              kind: MigrateSlotKind.scalar,
-              required: true,
-              dartType: 'String',
-            ),
-            MigrateSlot(
-              tfName: 'dataset_reference',
-              dartName: 'datasetReference',
-              kind: MigrateSlotKind.helper,
-              required: true,
-              wrapped: false,
-              helper:
-                  'BigqueryAnalyticsHubDataExchangeSubscriptionDatasetReference',
-            ),
-          ],
-        ),
-    'CesEvaluationAgentResponse': MigrateHelper(
-      className: 'CesEvaluationAgentResponse',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'role',
-          dartName: 'role',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'chunks',
-          dartName: 'chunks',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          helper: 'CesEvaluationChunks',
-        ),
-      ],
-    ),
-    'CesEvaluationAgentTransfer': MigrateHelper(
-      className: 'CesEvaluationAgentTransfer',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'target_agent',
-          dartName: 'targetAgent',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleCesAgent',
-          attribute: 'id',
-        ),
-      ],
-    ),
-    'CesEvaluationBlob': MigrateHelper(
-      className: 'CesEvaluationBlob',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'data',
-          dartName: 'data',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'mime_type',
-          dartName: 'mimeType',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'CesEvaluationChunks': MigrateHelper(
-      className: 'CesEvaluationChunks',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'text',
-          dartName: 'text',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'updated_variables',
-          dartName: 'updatedVariables',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'Map<String, String>',
-        ),
-        MigrateSlot(
-          tfName: 'agent_transfer',
-          dartName: 'agentTransfer',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'CesEvaluationAgentTransfer',
-        ),
-        MigrateSlot(
-          tfName: 'blob',
-          dartName: 'blob',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'CesEvaluationBlob',
-        ),
-        MigrateSlot(
-          tfName: 'image',
-          dartName: 'image',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'CesEvaluationImage',
-        ),
-        MigrateSlot(
-          tfName: 'tool_call',
-          dartName: 'toolCall',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'CesEvaluationToolCall',
-        ),
-        MigrateSlot(
-          tfName: 'tool_response',
-          dartName: 'toolResponse',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'CesEvaluationToolResponse',
-        ),
-      ],
-    ),
-    'CesEvaluationEvent': MigrateHelper(
-      className: 'CesEvaluationEvent',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'event',
-          dartName: 'event',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'CesEvaluationExpectation': MigrateHelper(
-      className: 'CesEvaluationExpectation',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'note',
-          dartName: 'note',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'agent_response',
-          dartName: 'agentResponse',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'CesEvaluationAgentResponse',
-        ),
-        MigrateSlot(
-          tfName: 'agent_transfer',
-          dartName: 'agentTransfer',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'CesEvaluationExpectationAgentTransfer',
-        ),
-        MigrateSlot(
-          tfName: 'mock_tool_response',
-          dartName: 'mockToolResponse',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'CesEvaluationExpectationMockToolResponse',
-        ),
-        MigrateSlot(
-          tfName: 'tool_call',
-          dartName: 'toolCall',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'CesEvaluationToolCall',
-        ),
-        MigrateSlot(
-          tfName: 'tool_response',
-          dartName: 'toolResponse',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'CesEvaluationToolResponse',
-        ),
-        MigrateSlot(
-          tfName: 'updated_variables',
-          dartName: 'updatedVariables',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'CesEvaluationUpdatedVariables',
-        ),
-      ],
-    ),
-    'CesEvaluationExpectationAgentTransfer': MigrateHelper(
-      className: 'CesEvaluationExpectationAgentTransfer',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'display_name',
-          dartName: 'displayName',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'target_agent',
-          dartName: 'targetAgent',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'GoogleCesAgent',
-          attribute: 'id',
-        ),
-      ],
-    ),
-    'CesEvaluationExpectationMockToolResponse': MigrateHelper(
-      className: 'CesEvaluationExpectationMockToolResponse',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'id',
-          dartName: 'id',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'response',
-          dartName: 'response',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'Map<String, String>',
-        ),
-        MigrateSlot(
-          tfName: 'tool',
-          dartName: 'tool',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'GoogleCesTool',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'toolset_tool',
-          dartName: 'toolsetTool',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'CesEvaluationMockToolResponseToolsetTool',
-        ),
-      ],
-    ),
-    'CesEvaluationExpectedToolCall': MigrateHelper(
-      className: 'CesEvaluationExpectedToolCall',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'args',
-          dartName: 'args',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'Map<String, String>',
-        ),
-        MigrateSlot(
-          tfName: 'id',
-          dartName: 'id',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'tool',
-          dartName: 'tool',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'GoogleCesTool',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'toolset_tool',
-          dartName: 'toolsetTool',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'CesEvaluationToolsetTool',
-        ),
-      ],
-    ),
-    'CesEvaluationGolden': MigrateHelper(
-      className: 'CesEvaluationGolden',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'evaluation_expectations',
-          dartName: 'evaluationExpectations',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'turns',
-          dartName: 'turns',
-          kind: MigrateSlotKind.helper,
-          required: true,
-          repeated: true,
-          wrapped: false,
-          helper: 'CesEvaluationTurns',
-        ),
-      ],
-    ),
-    'CesEvaluationImage': MigrateHelper(
-      className: 'CesEvaluationImage',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'data',
-          dartName: 'data',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'mime_type',
-          dartName: 'mimeType',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'CesEvaluationMockToolResponse': MigrateHelper(
-      className: 'CesEvaluationMockToolResponse',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'id',
-          dartName: 'id',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'response',
-          dartName: 'response',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'Map<String, String>',
-        ),
-        MigrateSlot(
-          tfName: 'tool',
-          dartName: 'tool',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'GoogleCesTool',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'toolset_tool',
-          dartName: 'toolsetTool',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'CesEvaluationToolsetTool',
-        ),
-      ],
-    ),
-    'CesEvaluationMockToolResponseToolsetTool': MigrateHelper(
-      className: 'CesEvaluationMockToolResponseToolsetTool',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'tool_id',
-          dartName: 'toolId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'toolset',
-          dartName: 'toolset',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleCesToolset',
-          attribute: 'name',
-        ),
-      ],
-    ),
-    'CesEvaluationScenario': MigrateHelper(
-      className: 'CesEvaluationScenario',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'evaluation_expectations',
-          dartName: 'evaluationExpectations',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'max_turns',
-          dartName: 'maxTurns',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'rubrics',
-          dartName: 'rubrics',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'task',
-          dartName: 'task',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'task_completion_behavior',
-          dartName: 'taskCompletionBehavior',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'CesEvaluationTaskCompletionBehavior',
-        ),
-        MigrateSlot(
-          tfName: 'user_goal_behavior',
-          dartName: 'userGoalBehavior',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'CesEvaluationUserGoalBehavior',
-        ),
-        MigrateSlot(
-          tfName: 'variable_overrides',
-          dartName: 'variableOverrides',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'Map<String, String>',
-        ),
-        MigrateSlot(
-          tfName: 'scenario_expectations',
-          dartName: 'scenarioExpectations',
-          kind: MigrateSlotKind.helper,
-          required: true,
-          repeated: true,
-          wrapped: false,
-          helper: 'CesEvaluationScenarioExpectations',
-        ),
-        MigrateSlot(
-          tfName: 'user_facts',
-          dartName: 'userFacts',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          helper: 'CesEvaluationUserFacts',
-        ),
-      ],
-    ),
-    'CesEvaluationScenarioExpectations': MigrateHelper(
-      className: 'CesEvaluationScenarioExpectations',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'agent_response',
-          dartName: 'agentResponse',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'CesEvaluationAgentResponse',
-        ),
-        MigrateSlot(
-          tfName: 'tool_expectation',
-          dartName: 'toolExpectation',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'CesEvaluationToolExpectation',
-        ),
-      ],
-    ),
-    'CesEvaluationSteps': MigrateHelper(
-      className: 'CesEvaluationSteps',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'agent_transfer',
-          dartName: 'agentTransfer',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'CesEvaluationAgentTransfer',
-        ),
-        MigrateSlot(
-          tfName: 'expectation',
-          dartName: 'expectation',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'CesEvaluationExpectation',
-        ),
-        MigrateSlot(
-          tfName: 'user_input',
-          dartName: 'userInput',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'CesEvaluationUserInput',
-        ),
-      ],
-    ),
-    'CesEvaluationToolCall': MigrateHelper(
-      className: 'CesEvaluationToolCall',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'args',
-          dartName: 'args',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'Map<String, String>',
-        ),
-        MigrateSlot(
-          tfName: 'id',
-          dartName: 'id',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'tool',
-          dartName: 'tool',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'GoogleCesTool',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'toolset_tool',
-          dartName: 'toolsetTool',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'CesEvaluationMockToolResponseToolsetTool',
-        ),
-      ],
-    ),
-    'CesEvaluationToolExpectation': MigrateHelper(
-      className: 'CesEvaluationToolExpectation',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'expected_tool_call',
-          dartName: 'expectedToolCall',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'CesEvaluationExpectedToolCall',
-        ),
-        MigrateSlot(
-          tfName: 'mock_tool_response',
-          dartName: 'mockToolResponse',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'CesEvaluationMockToolResponse',
-        ),
-      ],
-    ),
-    'CesEvaluationToolResponse': MigrateHelper(
-      className: 'CesEvaluationToolResponse',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'id',
-          dartName: 'id',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'response',
-          dartName: 'response',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'Map<String, String>',
-        ),
-        MigrateSlot(
-          tfName: 'tool',
-          dartName: 'tool',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'GoogleCesTool',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'toolset_tool',
-          dartName: 'toolsetTool',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'CesEvaluationMockToolResponseToolsetTool',
-        ),
-      ],
-    ),
-    'CesEvaluationToolResponses': MigrateHelper(
-      className: 'CesEvaluationToolResponses',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'tool_responses',
-          dartName: 'toolResponses',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          helper: 'CesEvaluationToolResponsesToolResponses',
-        ),
-      ],
-    ),
-    'CesEvaluationToolResponsesToolResponses': MigrateHelper(
-      className: 'CesEvaluationToolResponsesToolResponses',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'id',
-          dartName: 'id',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'response',
-          dartName: 'response',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'Map<String, String>',
-        ),
-        MigrateSlot(
-          tfName: 'tool',
-          dartName: 'tool',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'GoogleCesTool',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'toolset_tool',
-          dartName: 'toolsetTool',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'CesEvaluationMockToolResponseToolsetTool',
-        ),
-      ],
-    ),
-    'CesEvaluationToolsetTool': MigrateHelper(
-      className: 'CesEvaluationToolsetTool',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'tool_id',
-          dartName: 'toolId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'toolset',
-          dartName: 'toolset',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'GoogleCesToolset',
-          attribute: 'name',
-        ),
-      ],
-    ),
-    'CesEvaluationTurns': MigrateHelper(
-      className: 'CesEvaluationTurns',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'steps',
-          dartName: 'steps',
-          kind: MigrateSlotKind.helper,
-          required: true,
-          repeated: true,
-          wrapped: false,
-          helper: 'CesEvaluationSteps',
-        ),
-      ],
-    ),
-    'CesEvaluationUpdatedVariables': MigrateHelper(
-      className: 'CesEvaluationUpdatedVariables',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'notes',
-          dartName: 'notes',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'CesEvaluationUserFacts': MigrateHelper(
-      className: 'CesEvaluationUserFacts',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'value',
-          dartName: 'value',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'CesEvaluationUserInput': MigrateHelper(
-      className: 'CesEvaluationUserInput',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'audio',
-          dartName: 'audio',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'dtmf',
-          dartName: 'dtmf',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'text',
-          dartName: 'text',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'variables',
-          dartName: 'variables',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'Map<String, String>',
-        ),
-        MigrateSlot(
-          tfName: 'will_continue',
-          dartName: 'willContinue',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'blob',
-          dartName: 'blob',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'CesEvaluationBlob',
-        ),
-        MigrateSlot(
-          tfName: 'event',
-          dartName: 'event',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'CesEvaluationEvent',
-        ),
-        MigrateSlot(
-          tfName: 'image',
-          dartName: 'image',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'CesEvaluationImage',
-        ),
-        MigrateSlot(
-          tfName: 'tool_responses',
-          dartName: 'toolResponses',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'CesEvaluationToolResponses',
-        ),
-      ],
-    ),
-    'CesSecuritySettingsEndpointControlPolicy': MigrateHelper(
-      className: 'CesSecuritySettingsEndpointControlPolicy',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'allowed_origins',
-          dartName: 'allowedOrigins',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'enforcement_scope',
-          dartName: 'enforcementScope',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'CesSecuritySettingsEnforcementScope',
-        ),
-      ],
-    ),
-    'ComputeBackendBucketIamBindingCondition': MigrateHelper(
-      className: 'ComputeBackendBucketIamBindingCondition',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'description',
-          dartName: 'description',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'expression',
-          dartName: 'expression',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'title',
-          dartName: 'title',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'ComputeBackendBucketIamMemberCondition': MigrateHelper(
-      className: 'ComputeBackendBucketIamMemberCondition',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'description',
-          dartName: 'description',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'expression',
-          dartName: 'expression',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'title',
-          dartName: 'title',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'ComputeBackendServiceIamBindingCondition': MigrateHelper(
-      className: 'ComputeBackendServiceIamBindingCondition',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'description',
-          dartName: 'description',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'expression',
-          dartName: 'expression',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'title',
-          dartName: 'title',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'ComputeBackendServiceIamMemberCondition': MigrateHelper(
-      className: 'ComputeBackendServiceIamMemberCondition',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'description',
-          dartName: 'description',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'expression',
-          dartName: 'expression',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'title',
-          dartName: 'title',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'ComputeFutureReservationAccelerator': MigrateHelper(
-      className: 'ComputeFutureReservationAccelerator',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'accelerator_count',
-          dartName: 'acceleratorCount',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'accelerator_type',
-          dartName: 'acceleratorType',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'ComputeFutureReservationAggregateReservation': MigrateHelper(
-      className: 'ComputeFutureReservationAggregateReservation',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'vm_family',
-          dartName: 'vmFamily',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'ComputeFutureReservationVmFamily',
-        ),
-        MigrateSlot(
-          tfName: 'workload_type',
-          dartName: 'workloadType',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'ComputeFutureReservationWorkloadType',
-        ),
-        MigrateSlot(
-          tfName: 'reserved_resources',
-          dartName: 'reservedResources',
-          kind: MigrateSlotKind.helper,
-          required: true,
-          repeated: true,
-          wrapped: false,
-          helper: 'ComputeFutureReservationReservedResources',
-        ),
-      ],
-    ),
-    'ComputeFutureReservationAutoCreatedReservationsDuration': MigrateHelper(
-      className: 'ComputeFutureReservationAutoCreatedReservationsDuration',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'nanos',
-          dartName: 'nanos',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'seconds',
-          dartName: 'seconds',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'ComputeFutureReservationCommitmentInfo': MigrateHelper(
-      className: 'ComputeFutureReservationCommitmentInfo',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'commitment_name',
-          dartName: 'commitmentName',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'commitment_plan',
-          dartName: 'commitmentPlan',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'ComputeFutureReservationCommitmentPlan',
-        ),
-        MigrateSlot(
-          tfName: 'previous_commitment_terms',
-          dartName: 'previousCommitmentTerms',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'ComputeFutureReservationPreviousCommitmentTerms',
-        ),
-      ],
-    ),
-    'ComputeFutureReservationDuration': MigrateHelper(
-      className: 'ComputeFutureReservationDuration',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'nanos',
-          dartName: 'nanos',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'seconds',
-          dartName: 'seconds',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'ComputeFutureReservationGuestAccelerators': MigrateHelper(
-      className: 'ComputeFutureReservationGuestAccelerators',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'accelerator_count',
-          dartName: 'acceleratorCount',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'accelerator_type',
-          dartName: 'acceleratorType',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'ComputeFutureReservationInstanceProperties': MigrateHelper(
-      className: 'ComputeFutureReservationInstanceProperties',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'location_hint',
-          dartName: 'locationHint',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'machine_type',
-          dartName: 'machineType',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'maintenance_freeze_duration_hours',
-          dartName: 'maintenanceFreezeDurationHours',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'maintenance_interval',
-          dartName: 'maintenanceInterval',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'ComputeFutureReservationMaintenanceInterval',
-        ),
-        MigrateSlot(
-          tfName: 'min_cpu_platform',
-          dartName: 'minCpuPlatform',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'guest_accelerators',
-          dartName: 'guestAccelerators',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          helper: 'ComputeFutureReservationGuestAccelerators',
-        ),
-        MigrateSlot(
-          tfName: 'local_ssds',
-          dartName: 'localSsds',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          helper: 'ComputeFutureReservationLocalSsds',
-        ),
-      ],
-    ),
-    'ComputeFutureReservationLocalSsds': MigrateHelper(
-      className: 'ComputeFutureReservationLocalSsds',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'disk_size_gb',
-          dartName: 'diskSizeGb',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'interface',
-          dartName: 'interface',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'ComputeFutureReservationInterface',
-        ),
-      ],
-    ),
-    'ComputeFutureReservationParams': MigrateHelper(
-      className: 'ComputeFutureReservationParams',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'resource_manager_tags',
-          dartName: 'resourceManagerTags',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'Map<String, String>',
-        ),
-      ],
-    ),
-    'ComputeFutureReservationProjectMap': MigrateHelper(
-      className: 'ComputeFutureReservationProjectMap',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'id',
-          dartName: 'id',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'project_id',
-          dartName: 'projectId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'ComputeFutureReservationReservedResources': MigrateHelper(
-      className: 'ComputeFutureReservationReservedResources',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'accelerator',
-          dartName: 'accelerator',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ComputeFutureReservationAccelerator',
-        ),
-      ],
-    ),
-    'ComputeFutureReservationShareSettings': MigrateHelper(
-      className: 'ComputeFutureReservationShareSettings',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'projects',
-          dartName: 'projects',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'share_type',
-          dartName: 'shareType',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'ComputeFutureReservationShareType',
-        ),
-        MigrateSlot(
-          tfName: 'project_map',
-          dartName: 'projectMap',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          helper: 'ComputeFutureReservationProjectMap',
-        ),
-      ],
-    ),
-    'ComputeFutureReservationSpecificSkuProperties': MigrateHelper(
-      className: 'ComputeFutureReservationSpecificSkuProperties',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'source_instance_template',
-          dartName: 'sourceInstanceTemplate',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'total_count',
-          dartName: 'totalCount',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'instance_properties',
-          dartName: 'instanceProperties',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ComputeFutureReservationInstanceProperties',
-        ),
-      ],
-    ),
-    'ComputeFutureReservationTimeWindow': MigrateHelper(
-      className: 'ComputeFutureReservationTimeWindow',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'end_time',
-          dartName: 'endTime',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'start_time',
-          dartName: 'startTime',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'duration',
-          dartName: 'duration',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ComputeFutureReservationDuration',
-        ),
-      ],
-    ),
-    'ComputeInstanceFromMachineImageAccessConfig': MigrateHelper(
-      className: 'ComputeInstanceFromMachineImageAccessConfig',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'nat_ip',
-          dartName: 'natIp',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'network_tier',
-          dartName: 'networkTier',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'ComputeInstanceFromMachineImageNetworkTier',
-        ),
-        MigrateSlot(
-          tfName: 'public_ptr_domain_name',
-          dartName: 'publicPtrDomainName',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'ComputeInstanceFromMachineImageAdvancedMachineFeatures': MigrateHelper(
-      className: 'ComputeInstanceFromMachineImageAdvancedMachineFeatures',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'enable_nested_virtualization',
-          dartName: 'enableNestedVirtualization',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'enable_uefi_networking',
-          dartName: 'enableUefiNetworking',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'performance_monitoring_unit',
-          dartName: 'performanceMonitoringUnit',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'ComputeInstanceFromMachineImagePerformanceMonitoringUnit',
-        ),
-        MigrateSlot(
-          tfName: 'threads_per_core',
-          dartName: 'threadsPerCore',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'turbo_mode',
-          dartName: 'turboMode',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'visible_core_count',
-          dartName: 'visibleCoreCount',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-      ],
-    ),
-    'ComputeInstanceFromMachineImageAliasIpRange': MigrateHelper(
-      className: 'ComputeInstanceFromMachineImageAliasIpRange',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'ip_cidr_range',
-          dartName: 'ipCidrRange',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'subnetwork_range_name',
-          dartName: 'subnetworkRangeName',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'ComputeInstanceFromMachineImageAliasIpv6Range': MigrateHelper(
-      className: 'ComputeInstanceFromMachineImageAliasIpv6Range',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'ip_cidr_range',
-          dartName: 'ipCidrRange',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'subnetwork_range_name',
-          dartName: 'subnetworkRangeName',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'ComputeInstanceFromMachineImageConfidentialInstanceConfig': MigrateHelper(
-      className: 'ComputeInstanceFromMachineImageConfidentialInstanceConfig',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'confidential_instance_type',
-          dartName: 'confidentialInstanceType',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'ComputeInstanceFromMachineImageConfidentialInstanceType',
-        ),
-        MigrateSlot(
-          tfName: 'enable_confidential_compute',
-          dartName: 'enableConfidentialCompute',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-      ],
-    ),
-    'ComputeInstanceFromMachineImageGracefulShutdown': MigrateHelper(
-      className: 'ComputeInstanceFromMachineImageGracefulShutdown',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'enabled',
-          dartName: 'enabled',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'max_duration',
-          dartName: 'maxDuration',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ComputeInstanceFromMachineImageMaxDuration',
-        ),
-      ],
-    ),
-    'ComputeInstanceFromMachineImageGuestAccelerator': MigrateHelper(
-      className: 'ComputeInstanceFromMachineImageGuestAccelerator',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'count',
-          dartName: 'count',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'type',
-          dartName: 'type',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'ComputeInstanceFromMachineImageInstanceEncryptionKey': MigrateHelper(
-      className: 'ComputeInstanceFromMachineImageInstanceEncryptionKey',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'kms_key_self_link',
-          dartName: 'kmsKeySelfLink',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'GoogleKmsCryptoKey',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'kms_key_service_account',
-          dartName: 'kmsKeyServiceAccount',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'ComputeInstanceFromMachineImageIpv6AccessConfig': MigrateHelper(
-      className: 'ComputeInstanceFromMachineImageIpv6AccessConfig',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'external_ipv6',
-          dartName: 'externalIpv6',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'external_ipv6_prefix_length',
-          dartName: 'externalIpv6PrefixLength',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'network_tier',
-          dartName: 'networkTier',
-          kind: MigrateSlotKind.enumValue,
-          required: true,
-          dartType: 'ComputeInstanceFromMachineImageNetworkTier',
-        ),
-        MigrateSlot(
-          tfName: 'public_ptr_domain_name',
-          dartName: 'publicPtrDomainName',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'ComputeInstanceFromMachineImageLocalSsdRecoveryTimeout': MigrateHelper(
-      className: 'ComputeInstanceFromMachineImageLocalSsdRecoveryTimeout',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'nanos',
-          dartName: 'nanos',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'seconds',
-          dartName: 'seconds',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'num',
-        ),
-      ],
-    ),
-    'ComputeInstanceFromMachineImageMaxDuration': MigrateHelper(
-      className: 'ComputeInstanceFromMachineImageMaxDuration',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'nanos',
-          dartName: 'nanos',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'seconds',
-          dartName: 'seconds',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'num',
-        ),
-      ],
-    ),
-    'ComputeInstanceFromMachineImageMaxRunDuration': MigrateHelper(
-      className: 'ComputeInstanceFromMachineImageMaxRunDuration',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'nanos',
-          dartName: 'nanos',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'seconds',
-          dartName: 'seconds',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'num',
-        ),
-      ],
-    ),
-    'ComputeInstanceFromMachineImageNetworkInterface': MigrateHelper(
-      className: 'ComputeInstanceFromMachineImageNetworkInterface',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'enable_vpc_scoped_dns',
-          dartName: 'enableVpcScopedDns',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'igmp_query',
-          dartName: 'igmpQuery',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'ComputeInstanceFromMachineImageIgmpQuery',
-        ),
-        MigrateSlot(
-          tfName: 'internal_ipv6_prefix_length',
-          dartName: 'internalIpv6PrefixLength',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'ipv6_address',
-          dartName: 'ipv6Address',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'network',
-          dartName: 'network',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'GoogleComputeNetwork',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'network_attachment',
-          dartName: 'networkAttachment',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'GoogleComputeNetworkAttachment',
-          attribute: 'self_link',
-        ),
-        MigrateSlot(
-          tfName: 'network_ip',
-          dartName: 'networkIp',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'nic_type',
-          dartName: 'nicType',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'ComputeInstanceFromMachineImageNicType',
-        ),
-        MigrateSlot(
-          tfName: 'queue_count',
-          dartName: 'queueCount',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'security_policy',
-          dartName: 'securityPolicy',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'GoogleComputeRegionSecurityPolicy',
-          attribute: 'self_link',
-        ),
-        MigrateSlot(
-          tfName: 'service_class_id',
-          dartName: 'serviceClassId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'stack_type',
-          dartName: 'stackType',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'ComputeInstanceFromMachineImageStackType',
-        ),
-        MigrateSlot(
-          tfName: 'subnetwork',
-          dartName: 'subnetwork',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'GoogleComputeSubnetwork',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'subnetwork_project',
-          dartName: 'subnetworkProject',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'vlan',
-          dartName: 'vlan',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'access_config',
-          dartName: 'accessConfig',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          helper: 'ComputeInstanceFromMachineImageAccessConfig',
-        ),
-        MigrateSlot(
-          tfName: 'alias_ip_range',
-          dartName: 'aliasIpRange',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          helper: 'ComputeInstanceFromMachineImageAliasIpRange',
-        ),
-        MigrateSlot(
-          tfName: 'alias_ipv6_range',
-          dartName: 'aliasIpv6Range',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          helper: 'ComputeInstanceFromMachineImageAliasIpv6Range',
-        ),
-        MigrateSlot(
-          tfName: 'ipv6_access_config',
-          dartName: 'ipv6AccessConfig',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          helper: 'ComputeInstanceFromMachineImageIpv6AccessConfig',
-        ),
-      ],
-    ),
-    'ComputeInstanceFromMachineImageNetworkPerformanceConfig': MigrateHelper(
-      className: 'ComputeInstanceFromMachineImageNetworkPerformanceConfig',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'total_egress_bandwidth_tier',
-          dartName: 'totalEgressBandwidthTier',
-          kind: MigrateSlotKind.enumValue,
-          required: true,
-          dartType: 'ComputeInstanceFromMachineImageTotalEgressBandwidthTier',
-        ),
-      ],
-    ),
-    'ComputeInstanceFromMachineImageNodeAffinities': MigrateHelper(
-      className: 'ComputeInstanceFromMachineImageNodeAffinities',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'key',
-          dartName: 'key',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'operator',
-          dartName: 'operator',
-          kind: MigrateSlotKind.enumValue,
-          required: true,
-          dartType: 'ComputeInstanceFromMachineImageOperator',
-        ),
-        MigrateSlot(
-          tfName: 'values',
-          dartName: 'values',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'List<String>',
-        ),
-      ],
-    ),
-    'ComputeInstanceFromMachineImageOnInstanceStopAction': MigrateHelper(
-      className: 'ComputeInstanceFromMachineImageOnInstanceStopAction',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'discard_local_ssd',
-          dartName: 'discardLocalSsd',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-      ],
-    ),
-    'ComputeInstanceFromMachineImageParams': MigrateHelper(
-      className: 'ComputeInstanceFromMachineImageParams',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'resource_manager_tags',
-          dartName: 'resourceManagerTags',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'Map<String, String>',
-        ),
-      ],
-    ),
-    'ComputeInstanceFromMachineImagePreemptionNoticeDuration': MigrateHelper(
-      className: 'ComputeInstanceFromMachineImagePreemptionNoticeDuration',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'nanos',
-          dartName: 'nanos',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'seconds',
-          dartName: 'seconds',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'num',
-        ),
-      ],
-    ),
-    'ComputeInstanceFromMachineImageReservationAffinity': MigrateHelper(
-      className: 'ComputeInstanceFromMachineImageReservationAffinity',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'type',
-          dartName: 'type',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'specific_reservation',
-          dartName: 'specificReservation',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ComputeInstanceFromMachineImageSpecificReservation',
-        ),
-      ],
-    ),
-    'ComputeInstanceFromMachineImageScheduling': MigrateHelper(
-      className: 'ComputeInstanceFromMachineImageScheduling',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'automatic_restart',
-          dartName: 'automaticRestart',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'availability_domain',
-          dartName: 'availabilityDomain',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'host_error_timeout_seconds',
-          dartName: 'hostErrorTimeoutSeconds',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'instance_termination_action',
-          dartName: 'instanceTerminationAction',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'ComputeInstanceFromMachineImageInstanceTerminationAction',
-        ),
-        MigrateSlot(
-          tfName: 'maintenance_interval',
-          dartName: 'maintenanceInterval',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'ComputeInstanceFromMachineImageMaintenanceInterval',
-        ),
-        MigrateSlot(
-          tfName: 'min_node_cpus',
-          dartName: 'minNodeCpus',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'on_host_maintenance',
-          dartName: 'onHostMaintenance',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'ComputeInstanceFromMachineImageOnHostMaintenance',
-        ),
-        MigrateSlot(
-          tfName: 'preemptible',
-          dartName: 'preemptible',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'provisioning_model',
-          dartName: 'provisioningModel',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'ComputeInstanceFromMachineImageProvisioningModel',
-        ),
-        MigrateSlot(
-          tfName: 'skip_guest_os_shutdown',
-          dartName: 'skipGuestOsShutdown',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'termination_time',
-          dartName: 'terminationTime',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'graceful_shutdown',
-          dartName: 'gracefulShutdown',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ComputeInstanceFromMachineImageGracefulShutdown',
-        ),
-        MigrateSlot(
-          tfName: 'local_ssd_recovery_timeout',
-          dartName: 'localSsdRecoveryTimeout',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ComputeInstanceFromMachineImageLocalSsdRecoveryTimeout',
-        ),
-        MigrateSlot(
-          tfName: 'max_run_duration',
-          dartName: 'maxRunDuration',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ComputeInstanceFromMachineImageMaxRunDuration',
-        ),
-        MigrateSlot(
-          tfName: 'node_affinities',
-          dartName: 'nodeAffinities',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          helper: 'ComputeInstanceFromMachineImageNodeAffinities',
-        ),
-        MigrateSlot(
-          tfName: 'on_instance_stop_action',
-          dartName: 'onInstanceStopAction',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ComputeInstanceFromMachineImageOnInstanceStopAction',
-        ),
-        MigrateSlot(
-          tfName: 'preemption_notice_duration',
-          dartName: 'preemptionNoticeDuration',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ComputeInstanceFromMachineImagePreemptionNoticeDuration',
-        ),
-      ],
-    ),
-    'ComputeInstanceFromMachineImageServiceAccount': MigrateHelper(
-      className: 'ComputeInstanceFromMachineImageServiceAccount',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'email',
-          dartName: 'email',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'GoogleServiceAccount',
-          attribute: 'email',
-        ),
-        MigrateSlot(
-          tfName: 'scopes',
-          dartName: 'scopes',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'List<String>',
-        ),
-      ],
-    ),
-    'ComputeInstanceFromMachineImageShieldedInstanceConfig': MigrateHelper(
-      className: 'ComputeInstanceFromMachineImageShieldedInstanceConfig',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'enable_integrity_monitoring',
-          dartName: 'enableIntegrityMonitoring',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'enable_secure_boot',
-          dartName: 'enableSecureBoot',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'enable_vtpm',
-          dartName: 'enableVtpm',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-      ],
-    ),
-    'ComputeInstanceFromMachineImageSourceMachineImageEncryptionKey':
-        MigrateHelper(
-          className:
-              'ComputeInstanceFromMachineImageSourceMachineImageEncryptionKey',
-          slots: <MigrateSlot>[
-            MigrateSlot(
-              tfName: 'kms_key_name',
-              dartName: 'kmsKeyName',
-              kind: MigrateSlotKind.reference,
-              required: false,
-              dartType: 'GoogleKmsCryptoKey',
-              attribute: 'id',
-            ),
-            MigrateSlot(
-              tfName: 'kms_key_service_account',
-              dartName: 'kmsKeyServiceAccount',
-              kind: MigrateSlotKind.reference,
-              required: false,
-              dartType: 'GoogleServiceAccount',
-              attribute: 'email',
-            ),
-            MigrateSlot(
-              tfName: 'raw_key',
-              dartName: 'rawKey',
-              kind: MigrateSlotKind.scalar,
-              required: false,
-              dartType: 'String',
-            ),
-            MigrateSlot(
-              tfName: 'rsa_encrypted_key',
-              dartName: 'rsaEncryptedKey',
-              kind: MigrateSlotKind.scalar,
-              required: false,
-              dartType: 'String',
-            ),
-          ],
-        ),
-    'ComputeInstanceFromMachineImageSpecificReservation': MigrateHelper(
-      className: 'ComputeInstanceFromMachineImageSpecificReservation',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'key',
-          dartName: 'key',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'values',
-          dartName: 'values',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'List<String>',
-        ),
-      ],
-    ),
-    'ComputeInstanceFromMachineImageWorkloadIdentityConfig': MigrateHelper(
-      className: 'ComputeInstanceFromMachineImageWorkloadIdentityConfig',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'identity',
-          dartName: 'identity',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'identity_certificate_enabled',
-          dartName: 'identityCertificateEnabled',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-      ],
-    ),
-    'ComputeMachineImageEncryptionKey': MigrateHelper(
-      className: 'ComputeMachineImageEncryptionKey',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'kms_key_name',
-          dartName: 'kmsKeyName',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'GoogleKmsCryptoKey',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'kms_key_service_account',
-          dartName: 'kmsKeyServiceAccount',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'GoogleServiceAccount',
-          attribute: 'email',
-        ),
-        MigrateSlot(
-          tfName: 'raw_key',
-          dartName: 'rawKey',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'ComputeMachineImageIamBindingCondition': MigrateHelper(
-      className: 'ComputeMachineImageIamBindingCondition',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'description',
-          dartName: 'description',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'expression',
-          dartName: 'expression',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'title',
-          dartName: 'title',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'ComputeMachineImageIamMemberCondition': MigrateHelper(
-      className: 'ComputeMachineImageIamMemberCondition',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'description',
-          dartName: 'description',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'expression',
-          dartName: 'expression',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'title',
-          dartName: 'title',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'ComputeMachineImageParams': MigrateHelper(
-      className: 'ComputeMachineImageParams',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'resource_manager_tags',
-          dartName: 'resourceManagerTags',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'Map<String, String>',
-        ),
-      ],
-    ),
-    'ComputeNetworkFirewallPolicyPacketMirroringRuleLayer4Configs':
-        MigrateHelper(
-          className:
-              'ComputeNetworkFirewallPolicyPacketMirroringRuleLayer4Configs',
-          slots: <MigrateSlot>[
-            MigrateSlot(
-              tfName: 'ip_protocol',
-              dartName: 'ipProtocol',
-              kind: MigrateSlotKind.scalar,
-              required: true,
-              dartType: 'String',
-            ),
-            MigrateSlot(
-              tfName: 'ports',
-              dartName: 'ports',
-              kind: MigrateSlotKind.scalar,
-              required: false,
-              dartType: 'List<String>',
-            ),
-          ],
-        ),
-    'ComputeNetworkFirewallPolicyPacketMirroringRuleMatch': MigrateHelper(
-      className: 'ComputeNetworkFirewallPolicyPacketMirroringRuleMatch',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'dest_ip_ranges',
-          dartName: 'destIpRanges',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'src_ip_ranges',
-          dartName: 'srcIpRanges',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'layer4_configs',
-          dartName: 'layer4Configs',
-          kind: MigrateSlotKind.helper,
-          required: true,
-          repeated: true,
-          wrapped: false,
-          helper:
-              'ComputeNetworkFirewallPolicyPacketMirroringRuleLayer4Configs',
-        ),
-      ],
-    ),
-    'ComputeNetworkFirewallPolicyPacketMirroringRuleTargetSecureTags':
-        MigrateHelper(
-          className:
-              'ComputeNetworkFirewallPolicyPacketMirroringRuleTargetSecureTags',
-          slots: <MigrateSlot>[
-            MigrateSlot(
-              tfName: 'name',
-              dartName: 'name',
-              kind: MigrateSlotKind.scalar,
-              required: false,
-              dartType: 'String',
-            ),
-          ],
-        ),
-    'ComputeRegionBackendBucketIamBindingCondition': MigrateHelper(
-      className: 'ComputeRegionBackendBucketIamBindingCondition',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'description',
-          dartName: 'description',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'expression',
-          dartName: 'expression',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'title',
-          dartName: 'title',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'ComputeRegionBackendBucketIamMemberCondition': MigrateHelper(
-      className: 'ComputeRegionBackendBucketIamMemberCondition',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'description',
-          dartName: 'description',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'expression',
-          dartName: 'expression',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'title',
-          dartName: 'title',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'ComputeRegionBackendServiceIamBindingCondition': MigrateHelper(
-      className: 'ComputeRegionBackendServiceIamBindingCondition',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'description',
-          dartName: 'description',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'expression',
-          dartName: 'expression',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'title',
-          dartName: 'title',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'ComputeRegionBackendServiceIamMemberCondition': MigrateHelper(
-      className: 'ComputeRegionBackendServiceIamMemberCondition',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'description',
-          dartName: 'description',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'expression',
-          dartName: 'expression',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'title',
-          dartName: 'title',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'ComputeRegionNetworkPolicyTrafficClassificationRuleAction': MigrateHelper(
-      className: 'ComputeRegionNetworkPolicyTrafficClassificationRuleAction',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'dscp_mode',
-          dartName: 'dscpMode',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType:
-              'ComputeRegionNetworkPolicyTrafficClassificationRuleDscpMode',
-        ),
-        MigrateSlot(
-          tfName: 'dscp_value',
-          dartName: 'dscpValue',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'traffic_class',
-          dartName: 'trafficClass',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType:
-              'ComputeRegionNetworkPolicyTrafficClassificationRuleTrafficClass',
-        ),
-        MigrateSlot(
-          tfName: 'type',
-          dartName: 'type',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'ComputeRegionNetworkPolicyTrafficClassificationRuleType',
-        ),
-      ],
-    ),
-    'ComputeRegionNetworkPolicyTrafficClassificationRuleLayer4Configs':
-        MigrateHelper(
-          className:
-              'ComputeRegionNetworkPolicyTrafficClassificationRuleLayer4Configs',
-          slots: <MigrateSlot>[
-            MigrateSlot(
-              tfName: 'ip_protocol',
-              dartName: 'ipProtocol',
-              kind: MigrateSlotKind.scalar,
-              required: true,
-              dartType: 'String',
-            ),
-            MigrateSlot(
-              tfName: 'ports',
-              dartName: 'ports',
-              kind: MigrateSlotKind.scalar,
-              required: false,
-              dartType: 'List<String>',
-            ),
-          ],
-        ),
-    'ComputeRegionNetworkPolicyTrafficClassificationRuleMatch': MigrateHelper(
-      className: 'ComputeRegionNetworkPolicyTrafficClassificationRuleMatch',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'dest_ip_ranges',
-          dartName: 'destIpRanges',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'src_ip_ranges',
-          dartName: 'srcIpRanges',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'layer4_configs',
-          dartName: 'layer4Configs',
-          kind: MigrateSlotKind.helper,
-          required: true,
-          repeated: true,
-          wrapped: false,
-          helper:
-              'ComputeRegionNetworkPolicyTrafficClassificationRuleLayer4Configs',
-        ),
-      ],
-    ),
-    'ComputeRegionNetworkPolicyTrafficClassificationRuleTargetSecureTags':
-        MigrateHelper(
-          className:
-              'ComputeRegionNetworkPolicyTrafficClassificationRuleTargetSecureTags',
-          slots: <MigrateSlot>[
-            MigrateSlot(
-              tfName: 'name',
-              dartName: 'name',
-              kind: MigrateSlotKind.reference,
-              required: false,
-              dartType: 'GoogleTagsTagValue',
-              attribute: 'id',
-            ),
-          ],
-        ),
-    'ComputeRegionNetworkPolicyTrafficClassificationRuleTargetSecureTagsChoice':
-        MigrateHelper(
-          className:
-              'ComputeRegionNetworkPolicyTrafficClassificationRuleTargetSecureTagsChoice',
-          slots: <MigrateSlot>[
-            MigrateSlot(
-              tfName: 'target_secure_tags',
-              dartName: 'targetSecureTags',
-              kind: MigrateSlotKind.helper,
-              required: true,
-              repeated: true,
-              wrapped: false,
-              positional: true,
-              helper:
-                  'ComputeRegionNetworkPolicyTrafficClassificationRuleTargetSecureTags',
-            ),
-          ],
-          shorthand: 'targetSecureTags',
-        ),
-    'ComputeRegionNetworkPolicyTrafficClassificationRuleTargetServiceAccounts':
-        MigrateHelper(
-          className:
-              'ComputeRegionNetworkPolicyTrafficClassificationRuleTargetServiceAccounts',
-          slots: <MigrateSlot>[
-            MigrateSlot(
-              tfName: 'target_service_accounts',
-              dartName: 'targetServiceAccounts',
-              kind: MigrateSlotKind.scalar,
-              required: true,
-              positional: true,
-              dartType: 'List<String>',
-            ),
-          ],
-          shorthand: 'targetServiceAccounts',
-        ),
-    'DataplexDataAssetAccessGroupConfigs': MigrateHelper(
-      className: 'DataplexDataAssetAccessGroupConfigs',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'access_group',
-          dartName: 'accessGroup',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'iam_roles',
-          dartName: 'iamRoles',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-      ],
-    ),
-    'FirebaseAiLogicConfigApiKeyChoice': MigrateHelper(
-      className: 'FirebaseAiLogicConfigApiKeyChoice',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'api_key',
-          dartName: 'apiKey',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          positional: true,
-          dartType: 'String',
-        ),
-      ],
-      shorthand: 'apiKey',
-    ),
-    'FirebaseAiLogicConfigApiKeyWo': MigrateHelper(
-      className: 'FirebaseAiLogicConfigApiKeyWo',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'api_key_wo',
-          dartName: 'apiKeyWo',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          positional: true,
-          dartType: 'String',
-        ),
-      ],
-      shorthand: 'apiKeyWo',
-    ),
-    'FirebaseAiLogicConfigGenerativeLanguageConfig': MigrateHelper(
-      className: 'FirebaseAiLogicConfigGenerativeLanguageConfig',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: '',
-          dartName: 'apiKey',
-          kind: MigrateSlotKind.sealed,
-          required: false,
-          wrapped: false,
-          merged: true,
-          variants: <String, String>{
-            'api_key': 'FirebaseAiLogicConfigApiKeyChoice',
-            'api_key_wo': 'FirebaseAiLogicConfigApiKeyWo',
-          },
-        ),
-        MigrateSlot(
-          tfName: 'api_key_wo_version',
-          dartName: 'apiKeyWoVersion',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'FirebaseAiLogicConfigTelemetryConfig': MigrateHelper(
-      className: 'FirebaseAiLogicConfigTelemetryConfig',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'mode',
-          dartName: 'mode',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'FirebaseAiLogicConfigMode',
-        ),
-        MigrateSlot(
-          tfName: 'sampling_rate',
-          dartName: 'samplingRate',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-      ],
-    ),
-    'FirebaseAiLogicConfigTrafficFilter': MigrateHelper(
-      className: 'FirebaseAiLogicConfigTrafficFilter',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'template_only',
-          dartName: 'templateOnly',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-      ],
-    ),
-    'FirebaseExtensionsInstanceConfig': MigrateHelper(
-      className: 'FirebaseExtensionsInstanceConfig',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'allowed_event_types',
-          dartName: 'allowedEventTypes',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'eventarc_channel',
-          dartName: 'eventarcChannel',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'GoogleEventarcChannel',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'extension_ref',
-          dartName: 'extensionRef',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'extension_version',
-          dartName: 'extensionVersion',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'params',
-          dartName: 'params',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'Map<String, String>',
-        ),
-        MigrateSlot(
-          tfName: 'system_params',
-          dartName: 'systemParams',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'Map<String, String>',
-        ),
-      ],
-    ),
-    'FirebaseHostingChannelExpirationExpireTime': MigrateHelper(
-      className: 'FirebaseHostingChannelExpirationExpireTime',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'expire_time',
-          dartName: 'expireTime',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          positional: true,
-          dartType: 'String',
-        ),
-      ],
-      shorthand: 'expireTime',
-    ),
-    'FirebaseHostingChannelExpirationTtl': MigrateHelper(
-      className: 'FirebaseHostingChannelExpirationTtl',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'ttl',
-          dartName: 'ttl',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          positional: true,
-          dartType: 'String',
-        ),
-      ],
-      shorthand: 'ttl',
-    ),
-    'FirebaseHostingVersionConfig': MigrateHelper(
-      className: 'FirebaseHostingVersionConfig',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'headers',
-          dartName: 'headers',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          helper: 'FirebaseHostingVersionHeaders',
-        ),
-        MigrateSlot(
-          tfName: 'redirects',
-          dartName: 'redirects',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          helper: 'FirebaseHostingVersionRedirects',
-        ),
-        MigrateSlot(
-          tfName: 'rewrites',
-          dartName: 'rewrites',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          helper: 'FirebaseHostingVersionRewrites',
-        ),
-      ],
-    ),
-    'FirebaseHostingVersionHeaders': MigrateHelper(
-      className: 'FirebaseHostingVersionHeaders',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'glob',
-          dartName: 'glob',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'headers',
-          dartName: 'headers',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'Map<String, String>',
-        ),
-        MigrateSlot(
-          tfName: 'regex',
-          dartName: 'regex',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'FirebaseHostingVersionRedirects': MigrateHelper(
-      className: 'FirebaseHostingVersionRedirects',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'glob',
-          dartName: 'glob',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'location',
-          dartName: 'location',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'regex',
-          dartName: 'regex',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'status_code',
-          dartName: 'statusCode',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'num',
-        ),
-      ],
-    ),
-    'FirebaseHostingVersionRewrites': MigrateHelper(
-      className: 'FirebaseHostingVersionRewrites',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'function',
-          dartName: 'function',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'glob',
-          dartName: 'glob',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'path',
-          dartName: 'path',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'regex',
-          dartName: 'regex',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'run',
-          dartName: 'run',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'FirebaseHostingVersionRun',
-        ),
-      ],
-    ),
-    'FirebaseHostingVersionRun': MigrateHelper(
-      className: 'FirebaseHostingVersionRun',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'region',
-          dartName: 'region',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'service_id',
-          dartName: 'serviceId',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'GkeHubMembershipRbacRoleBindingRole': MigrateHelper(
-      className: 'GkeHubMembershipRbacRoleBindingRole',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'predefined_role',
-          dartName: 'predefinedRole',
-          kind: MigrateSlotKind.enumValue,
-          required: true,
-          dartType: 'GkeHubMembershipRbacRoleBindingPredefinedRole',
-        ),
-      ],
-    ),
-    'KmsFolderKajPolicyConfigDefaultKeyAccessJustificationPolicy':
-        MigrateHelper(
-          className:
-              'KmsFolderKajPolicyConfigDefaultKeyAccessJustificationPolicy',
-          slots: <MigrateSlot>[
-            MigrateSlot(
-              tfName: 'allowed_access_reasons',
-              dartName: 'allowedAccessReasons',
-              kind: MigrateSlotKind.enumValue,
-              required: false,
-              repeated: true,
-              wrapped: false,
-              dartType: 'KmsFolderKajPolicyConfigAllowedAccessReasons',
-            ),
-          ],
-        ),
-    'KmsOrganizationKajPolicyConfigDefaultKeyAccessJustificationPolicy':
-        MigrateHelper(
-          className:
-              'KmsOrganizationKajPolicyConfigDefaultKeyAccessJustificationPolicy',
-          slots: <MigrateSlot>[
-            MigrateSlot(
-              tfName: 'allowed_access_reasons',
-              dartName: 'allowedAccessReasons',
-              kind: MigrateSlotKind.enumValue,
-              required: false,
-              repeated: true,
-              wrapped: false,
-              dartType: 'KmsOrganizationKajPolicyConfigAllowedAccessReasons',
-            ),
-          ],
-        ),
-    'KmsProjectKajPolicyConfigDefaultKeyAccessJustificationPolicy':
-        MigrateHelper(
-          className:
-              'KmsProjectKajPolicyConfigDefaultKeyAccessJustificationPolicy',
-          slots: <MigrateSlot>[
-            MigrateSlot(
-              tfName: 'allowed_access_reasons',
-              dartName: 'allowedAccessReasons',
-              kind: MigrateSlotKind.enumValue,
-              required: false,
-              repeated: true,
-              wrapped: false,
-              dartType: 'KmsProjectKajPolicyConfigAllowedAccessReasons',
-            ),
-          ],
-        ),
-    'NetworkSecurityAuthorizationPolicyDestinations': MigrateHelper(
-      className: 'NetworkSecurityAuthorizationPolicyDestinations',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'hosts',
-          dartName: 'hosts',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'methods',
-          dartName: 'methods',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'ports',
-          dartName: 'ports',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'List<num>',
-        ),
-        MigrateSlot(
-          tfName: 'http_header_match',
-          dartName: 'httpHeaderMatch',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'NetworkSecurityAuthorizationPolicyHttpHeaderMatch',
-        ),
-      ],
-    ),
-    'NetworkSecurityAuthorizationPolicyHttpHeaderMatch': MigrateHelper(
-      className: 'NetworkSecurityAuthorizationPolicyHttpHeaderMatch',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'header_name',
-          dartName: 'headerName',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'regex_match',
-          dartName: 'regexMatch',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'NetworkSecurityAuthorizationPolicyRules': MigrateHelper(
-      className: 'NetworkSecurityAuthorizationPolicyRules',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'destinations',
-          dartName: 'destinations',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          helper: 'NetworkSecurityAuthorizationPolicyDestinations',
-        ),
-        MigrateSlot(
-          tfName: 'sources',
-          dartName: 'sources',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          helper: 'NetworkSecurityAuthorizationPolicySources',
-        ),
-      ],
-    ),
-    'NetworkSecurityAuthorizationPolicySources': MigrateHelper(
-      className: 'NetworkSecurityAuthorizationPolicySources',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'ip_blocks',
-          dartName: 'ipBlocks',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'principals',
-          dartName: 'principals',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-      ],
-    ),
-    'NetworkSecuritySacAttachmentSymantecOptions': MigrateHelper(
-      className: 'NetworkSecuritySacAttachmentSymantecOptions',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'symantec_location_name',
-          dartName: 'symantecLocationName',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'symantec_site',
-          dartName: 'symantecSite',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'NetworkSecuritySacRealmSymantecOptions': MigrateHelper(
-      className: 'NetworkSecuritySacRealmSymantecOptions',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'secret_path',
-          dartName: 'secretPath',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'OsConfigGuestPoliciesApt': MigrateHelper(
-      className: 'OsConfigGuestPoliciesApt',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'archive_type',
-          dartName: 'archiveType',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'OsConfigGuestPoliciesArchiveType',
-        ),
-        MigrateSlot(
-          tfName: 'components',
-          dartName: 'components',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'distribution',
-          dartName: 'distribution',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'gpg_key',
-          dartName: 'gpgKey',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'uri',
-          dartName: 'uri',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'OsConfigGuestPoliciesArchiveExtraction': MigrateHelper(
-      className: 'OsConfigGuestPoliciesArchiveExtraction',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'artifact_id',
-          dartName: 'artifactId',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'destination',
-          dartName: 'destination',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'type',
-          dartName: 'type',
-          kind: MigrateSlotKind.enumValue,
-          required: true,
-          dartType: 'OsConfigGuestPoliciesType',
-        ),
-      ],
-    ),
-    'OsConfigGuestPoliciesArtifacts': MigrateHelper(
-      className: 'OsConfigGuestPoliciesArtifacts',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'allow_insecure',
-          dartName: 'allowInsecure',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'id',
-          dartName: 'id',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'gcs',
-          dartName: 'gcs',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'OsConfigGuestPoliciesGcs',
-        ),
-        MigrateSlot(
-          tfName: 'remote',
-          dartName: 'remote',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'OsConfigGuestPoliciesRemote',
-        ),
-      ],
-    ),
-    'OsConfigGuestPoliciesAssignment': MigrateHelper(
-      className: 'OsConfigGuestPoliciesAssignment',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'instance_name_prefixes',
-          dartName: 'instanceNamePrefixes',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'instances',
-          dartName: 'instances',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          dartType: 'GoogleComputeInstance',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'zones',
-          dartName: 'zones',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'group_labels',
-          dartName: 'groupLabels',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          helper: 'OsConfigGuestPoliciesGroupLabels',
-        ),
-        MigrateSlot(
-          tfName: 'os_types',
-          dartName: 'osTypes',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          helper: 'OsConfigGuestPoliciesOsTypes',
-        ),
-      ],
-    ),
-    'OsConfigGuestPoliciesDpkgInstallation': MigrateHelper(
-      className: 'OsConfigGuestPoliciesDpkgInstallation',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'artifact_id',
-          dartName: 'artifactId',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'OsConfigGuestPoliciesFileCopy': MigrateHelper(
-      className: 'OsConfigGuestPoliciesFileCopy',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'artifact_id',
-          dartName: 'artifactId',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'destination',
-          dartName: 'destination',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'overwrite',
-          dartName: 'overwrite',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'permissions',
-          dartName: 'permissions',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'OsConfigGuestPoliciesGcs': MigrateHelper(
-      className: 'OsConfigGuestPoliciesGcs',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'bucket',
-          dartName: 'bucket',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'GoogleStorageBucket',
-          attribute: 'name',
-        ),
-        MigrateSlot(
-          tfName: 'generation',
-          dartName: 'generation',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'object',
-          dartName: 'object',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'OsConfigGuestPoliciesGoo': MigrateHelper(
-      className: 'OsConfigGuestPoliciesGoo',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'url',
-          dartName: 'url',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'OsConfigGuestPoliciesGroupLabels': MigrateHelper(
-      className: 'OsConfigGuestPoliciesGroupLabels',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'labels',
-          dartName: 'labels',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'Map<String, String>',
-        ),
-      ],
-    ),
-    'OsConfigGuestPoliciesInstallSteps': MigrateHelper(
-      className: 'OsConfigGuestPoliciesInstallSteps',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'archive_extraction',
-          dartName: 'archiveExtraction',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'OsConfigGuestPoliciesArchiveExtraction',
-        ),
-        MigrateSlot(
-          tfName: 'dpkg_installation',
-          dartName: 'dpkgInstallation',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'OsConfigGuestPoliciesDpkgInstallation',
-        ),
-        MigrateSlot(
-          tfName: 'file_copy',
-          dartName: 'fileCopy',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'OsConfigGuestPoliciesFileCopy',
-        ),
-        MigrateSlot(
-          tfName: 'file_exec',
-          dartName: 'fileExec',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'OsConfigGuestPoliciesInstallStepsFileExec',
-        ),
-        MigrateSlot(
-          tfName: 'msi_installation',
-          dartName: 'msiInstallation',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'OsConfigGuestPoliciesMsiInstallation',
-        ),
-        MigrateSlot(
-          tfName: 'rpm_installation',
-          dartName: 'rpmInstallation',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'OsConfigGuestPoliciesRpmInstallation',
-        ),
-        MigrateSlot(
-          tfName: 'script_run',
-          dartName: 'scriptRun',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'OsConfigGuestPoliciesScriptRun',
-        ),
-      ],
-    ),
-    'OsConfigGuestPoliciesInstallStepsFileExec': MigrateHelper(
-      className: 'OsConfigGuestPoliciesInstallStepsFileExec',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'allowed_exit_codes',
-          dartName: 'allowedExitCodes',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'args',
-          dartName: 'args',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'artifact_id',
-          dartName: 'artifactId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'local_path',
-          dartName: 'localPath',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'OsConfigGuestPoliciesMsiInstallation': MigrateHelper(
-      className: 'OsConfigGuestPoliciesMsiInstallation',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'allowed_exit_codes',
-          dartName: 'allowedExitCodes',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<num>',
-        ),
-        MigrateSlot(
-          tfName: 'artifact_id',
-          dartName: 'artifactId',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'flags',
-          dartName: 'flags',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-      ],
-    ),
-    'OsConfigGuestPoliciesOsTypes': MigrateHelper(
-      className: 'OsConfigGuestPoliciesOsTypes',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'os_architecture',
-          dartName: 'osArchitecture',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'os_short_name',
-          dartName: 'osShortName',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'os_version',
-          dartName: 'osVersion',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'OsConfigGuestPoliciesPackageRepositories': MigrateHelper(
-      className: 'OsConfigGuestPoliciesPackageRepositories',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'apt',
-          dartName: 'apt',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'OsConfigGuestPoliciesApt',
-        ),
-        MigrateSlot(
-          tfName: 'goo',
-          dartName: 'goo',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'OsConfigGuestPoliciesGoo',
-        ),
-        MigrateSlot(
-          tfName: 'yum',
-          dartName: 'yum',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'OsConfigGuestPoliciesYum',
-        ),
-        MigrateSlot(
-          tfName: 'zypper',
-          dartName: 'zypper',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'OsConfigGuestPoliciesZypper',
-        ),
-      ],
-    ),
-    'OsConfigGuestPoliciesPackages': MigrateHelper(
-      className: 'OsConfigGuestPoliciesPackages',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'desired_state',
-          dartName: 'desiredState',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'OsConfigGuestPoliciesDesiredState',
-        ),
-        MigrateSlot(
-          tfName: 'manager',
-          dartName: 'manager',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'OsConfigGuestPoliciesManager',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'OsConfigGuestPoliciesRecipes': MigrateHelper(
-      className: 'OsConfigGuestPoliciesRecipes',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'desired_state',
-          dartName: 'desiredState',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'OsConfigGuestPoliciesDesiredState',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'version',
-          dartName: 'version',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'artifacts',
-          dartName: 'artifacts',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          helper: 'OsConfigGuestPoliciesArtifacts',
-        ),
-        MigrateSlot(
-          tfName: 'install_steps',
-          dartName: 'installSteps',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          helper: 'OsConfigGuestPoliciesInstallSteps',
-        ),
-        MigrateSlot(
-          tfName: 'update_steps',
-          dartName: 'updateSteps',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          helper: 'OsConfigGuestPoliciesUpdateSteps',
-        ),
-      ],
-    ),
-    'OsConfigGuestPoliciesRemote': MigrateHelper(
-      className: 'OsConfigGuestPoliciesRemote',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'check_sum',
-          dartName: 'checkSum',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'uri',
-          dartName: 'uri',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'OsConfigGuestPoliciesRpmInstallation': MigrateHelper(
-      className: 'OsConfigGuestPoliciesRpmInstallation',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'artifact_id',
-          dartName: 'artifactId',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'OsConfigGuestPoliciesScriptRun': MigrateHelper(
-      className: 'OsConfigGuestPoliciesScriptRun',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'allowed_exit_codes',
-          dartName: 'allowedExitCodes',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<num>',
-        ),
-        MigrateSlot(
-          tfName: 'interpreter',
-          dartName: 'interpreter',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'OsConfigGuestPoliciesInterpreter',
-        ),
-        MigrateSlot(
-          tfName: 'script',
-          dartName: 'script',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'OsConfigGuestPoliciesUpdateSteps': MigrateHelper(
-      className: 'OsConfigGuestPoliciesUpdateSteps',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'archive_extraction',
-          dartName: 'archiveExtraction',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'OsConfigGuestPoliciesArchiveExtraction',
-        ),
-        MigrateSlot(
-          tfName: 'dpkg_installation',
-          dartName: 'dpkgInstallation',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'OsConfigGuestPoliciesDpkgInstallation',
-        ),
-        MigrateSlot(
-          tfName: 'file_copy',
-          dartName: 'fileCopy',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'OsConfigGuestPoliciesFileCopy',
-        ),
-        MigrateSlot(
-          tfName: 'file_exec',
-          dartName: 'fileExec',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'OsConfigGuestPoliciesUpdateStepsFileExec',
-        ),
-        MigrateSlot(
-          tfName: 'msi_installation',
-          dartName: 'msiInstallation',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'OsConfigGuestPoliciesMsiInstallation',
-        ),
-        MigrateSlot(
-          tfName: 'rpm_installation',
-          dartName: 'rpmInstallation',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'OsConfigGuestPoliciesRpmInstallation',
-        ),
-        MigrateSlot(
-          tfName: 'script_run',
-          dartName: 'scriptRun',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'OsConfigGuestPoliciesScriptRun',
-        ),
-      ],
-    ),
-    'OsConfigGuestPoliciesUpdateStepsFileExec': MigrateHelper(
-      className: 'OsConfigGuestPoliciesUpdateStepsFileExec',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'allowed_exit_codes',
-          dartName: 'allowedExitCodes',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<num>',
-        ),
-        MigrateSlot(
-          tfName: 'args',
-          dartName: 'args',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'artifact_id',
-          dartName: 'artifactId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'local_path',
-          dartName: 'localPath',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'OsConfigGuestPoliciesYum': MigrateHelper(
-      className: 'OsConfigGuestPoliciesYum',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'base_url',
-          dartName: 'baseUrl',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'display_name',
-          dartName: 'displayName',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'gpg_keys',
-          dartName: 'gpgKeys',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'id',
-          dartName: 'id',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'OsConfigGuestPoliciesZypper': MigrateHelper(
-      className: 'OsConfigGuestPoliciesZypper',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'base_url',
-          dartName: 'baseUrl',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'display_name',
-          dartName: 'displayName',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'gpg_keys',
-          dartName: 'gpgKeys',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-        MigrateSlot(
-          tfName: 'id',
-          dartName: 'id',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'PrivilegedAccessManagerSettingsAdminNotifications': MigrateHelper(
-      className: 'PrivilegedAccessManagerSettingsAdminNotifications',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'grant_activated',
-          dartName: 'grantActivated',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'PrivilegedAccessManagerSettingsGrantActivated',
-        ),
-        MigrateSlot(
-          tfName: 'grant_activation_failed',
-          dartName: 'grantActivationFailed',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'PrivilegedAccessManagerSettingsGrantActivationFailed',
-        ),
-        MigrateSlot(
-          tfName: 'grant_ended',
-          dartName: 'grantEnded',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'PrivilegedAccessManagerSettingsGrantEnded',
-        ),
-        MigrateSlot(
-          tfName: 'grant_externally_modified',
-          dartName: 'grantExternallyModified',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'PrivilegedAccessManagerSettingsGrantExternallyModified',
-        ),
-      ],
-    ),
-    'PrivilegedAccessManagerSettingsApproverNotifications': MigrateHelper(
-      className: 'PrivilegedAccessManagerSettingsApproverNotifications',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'pending_approval',
-          dartName: 'pendingApproval',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'PrivilegedAccessManagerSettingsPendingApproval',
-        ),
-      ],
-    ),
-    'PrivilegedAccessManagerSettingsCustomNotificationBehavior': MigrateHelper(
-      className: 'PrivilegedAccessManagerSettingsCustomNotificationBehavior',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'admin_notifications',
-          dartName: 'adminNotifications',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'PrivilegedAccessManagerSettingsAdminNotifications',
-        ),
-        MigrateSlot(
-          tfName: 'approver_notifications',
-          dartName: 'approverNotifications',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'PrivilegedAccessManagerSettingsApproverNotifications',
-        ),
-        MigrateSlot(
-          tfName: 'requester_notifications',
-          dartName: 'requesterNotifications',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'PrivilegedAccessManagerSettingsRequesterNotifications',
-        ),
-      ],
-    ),
-    'PrivilegedAccessManagerSettingsDisableAllNotifications': MigrateHelper(
-      className: 'PrivilegedAccessManagerSettingsDisableAllNotifications',
-      slots: <MigrateSlot>[],
-    ),
-    'PrivilegedAccessManagerSettingsEmailNotificationSettingsCustomNotificationBehavior':
-        MigrateHelper(
-          className:
-              'PrivilegedAccessManagerSettingsEmailNotificationSettingsCustomNotificationBehavior',
-          slots: <MigrateSlot>[
-            MigrateSlot(
-              tfName: 'custom_notification_behavior',
-              dartName: 'customNotificationBehavior',
-              kind: MigrateSlotKind.helper,
-              required: true,
-              wrapped: false,
-              positional: true,
-              helper:
-                  'PrivilegedAccessManagerSettingsCustomNotificationBehavior',
-            ),
-          ],
-          shorthand: 'customNotificationBehavior',
-        ),
-    'PrivilegedAccessManagerSettingsEmailNotificationSettingsDisableAllNotifications':
-        MigrateHelper(
-          className:
-              'PrivilegedAccessManagerSettingsEmailNotificationSettingsDisableAllNotifications',
-          slots: <MigrateSlot>[
-            MigrateSlot(
-              tfName: 'disable_all_notifications',
-              dartName: 'disableAllNotifications',
-              kind: MigrateSlotKind.helper,
-              required: false,
-              wrapped: false,
-              positional: true,
-              helper: 'PrivilegedAccessManagerSettingsDisableAllNotifications',
-            ),
-          ],
-          shorthand: 'disableAllNotifications',
-        ),
-    'PrivilegedAccessManagerSettingsRequesterNotifications': MigrateHelper(
-      className: 'PrivilegedAccessManagerSettingsRequesterNotifications',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'entitlement_assigned',
-          dartName: 'entitlementAssigned',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'PrivilegedAccessManagerSettingsEntitlementAssigned',
-        ),
-        MigrateSlot(
-          tfName: 'grant_activated',
-          dartName: 'grantActivated',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'PrivilegedAccessManagerSettingsGrantActivated',
-        ),
-        MigrateSlot(
-          tfName: 'grant_activation_failed',
-          dartName: 'grantActivationFailed',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'PrivilegedAccessManagerSettingsGrantActivationFailed',
-        ),
-        MigrateSlot(
-          tfName: 'grant_denied',
-          dartName: 'grantDenied',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'PrivilegedAccessManagerSettingsGrantDenied',
-        ),
-        MigrateSlot(
-          tfName: 'grant_ended',
-          dartName: 'grantEnded',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'PrivilegedAccessManagerSettingsGrantEnded',
-        ),
-        MigrateSlot(
-          tfName: 'grant_expired',
-          dartName: 'grantExpired',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'PrivilegedAccessManagerSettingsGrantExpired',
-        ),
-        MigrateSlot(
-          tfName: 'grant_externally_modified',
-          dartName: 'grantExternallyModified',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'PrivilegedAccessManagerSettingsGrantExternallyModified',
-        ),
-        MigrateSlot(
-          tfName: 'grant_revoked',
-          dartName: 'grantRevoked',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'PrivilegedAccessManagerSettingsGrantRevoked',
-        ),
-      ],
-    ),
-    'PrivilegedAccessManagerSettingsServiceAccountApproverSettings':
-        MigrateHelper(
-          className:
-              'PrivilegedAccessManagerSettingsServiceAccountApproverSettings',
-          slots: <MigrateSlot>[
-            MigrateSlot(
-              tfName: 'enabled',
-              dartName: 'enabled',
-              kind: MigrateSlotKind.scalar,
-              required: false,
-              dartType: 'bool',
-            ),
-          ],
-        ),
-    'RuntimeconfigConfigIamBindingCondition': MigrateHelper(
-      className: 'RuntimeconfigConfigIamBindingCondition',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'description',
-          dartName: 'description',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'expression',
-          dartName: 'expression',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'title',
-          dartName: 'title',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'RuntimeconfigConfigIamMemberCondition': MigrateHelper(
-      className: 'RuntimeconfigConfigIamMemberCondition',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'description',
-          dartName: 'description',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'expression',
-          dartName: 'expression',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'title',
-          dartName: 'title',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'SecurityScannerScanConfigAuthentication': MigrateHelper(
-      className: 'SecurityScannerScanConfigAuthentication',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'custom_account',
-          dartName: 'customAccount',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'SecurityScannerScanConfigCustomAccount',
-        ),
-        MigrateSlot(
-          tfName: 'google_account',
-          dartName: 'googleAccount',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'SecurityScannerScanConfigGoogleAccount',
-        ),
-      ],
-    ),
-    'SecurityScannerScanConfigCustomAccount': MigrateHelper(
-      className: 'SecurityScannerScanConfigCustomAccount',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'login_url',
-          dartName: 'loginUrl',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'password',
-          dartName: 'password',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'username',
-          dartName: 'username',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'SecurityScannerScanConfigGoogleAccount': MigrateHelper(
-      className: 'SecurityScannerScanConfigGoogleAccount',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'password',
-          dartName: 'password',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'username',
-          dartName: 'username',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'SecurityScannerScanConfigSchedule': MigrateHelper(
-      className: 'SecurityScannerScanConfigSchedule',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'interval_duration_days',
-          dartName: 'intervalDurationDays',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'schedule_time',
-          dartName: 'scheduleTime',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'TpuV2QueuedResourceNetworkConfig': MigrateHelper(
-      className: 'TpuV2QueuedResourceNetworkConfig',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'can_ip_forward',
-          dartName: 'canIpForward',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'enable_external_ips',
-          dartName: 'enableExternalIps',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'network',
-          dartName: 'network',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'GoogleComputeNetwork',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'queue_count',
-          dartName: 'queueCount',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'subnetwork',
-          dartName: 'subnetwork',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'GoogleComputeSubnetwork',
-          attribute: 'id',
-        ),
-      ],
-    ),
-    'TpuV2QueuedResourceNode': MigrateHelper(
-      className: 'TpuV2QueuedResourceNode',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'accelerator_type',
-          dartName: 'acceleratorType',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'description',
-          dartName: 'description',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'runtime_version',
-          dartName: 'runtimeVersion',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'network_config',
-          dartName: 'networkConfig',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'TpuV2QueuedResourceNetworkConfig',
-        ),
-      ],
-    ),
-    'TpuV2QueuedResourceNodeSpec': MigrateHelper(
-      className: 'TpuV2QueuedResourceNodeSpec',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'node_id',
-          dartName: 'nodeId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'parent',
-          dartName: 'parent',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'node',
-          dartName: 'node',
-          kind: MigrateSlotKind.helper,
-          required: true,
-          wrapped: false,
-          helper: 'TpuV2QueuedResourceNode',
-        ),
-      ],
-    ),
-    'TpuV2QueuedResourceTpu': MigrateHelper(
-      className: 'TpuV2QueuedResourceTpu',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'node_spec',
-          dartName: 'nodeSpec',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          helper: 'TpuV2QueuedResourceNodeSpec',
-        ),
-      ],
-    ),
-    'TpuV2VmAcceleratorConfig': MigrateHelper(
-      className: 'TpuV2VmAcceleratorConfig',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'topology',
-          dartName: 'topology',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'type',
-          dartName: 'type',
-          kind: MigrateSlotKind.enumValue,
-          required: true,
-          dartType: 'TpuV2VmType',
-        ),
-      ],
-    ),
-    'TpuV2VmAcceleratorConfigChoice': MigrateHelper(
-      className: 'TpuV2VmAcceleratorConfigChoice',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'accelerator_config',
-          dartName: 'acceleratorConfig',
-          kind: MigrateSlotKind.helper,
-          required: true,
-          wrapped: false,
-          positional: true,
-          helper: 'TpuV2VmAcceleratorConfig',
-        ),
-      ],
-      shorthand: 'acceleratorConfig',
-    ),
-    'TpuV2VmAcceleratorType': MigrateHelper(
-      className: 'TpuV2VmAcceleratorType',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'accelerator_type',
-          dartName: 'acceleratorType',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          positional: true,
-          dartType: 'String',
-        ),
-      ],
-      shorthand: 'acceleratorType',
-    ),
-    'TpuV2VmDataDisks': MigrateHelper(
-      className: 'TpuV2VmDataDisks',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'mode',
-          dartName: 'mode',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'TpuV2VmMode',
-        ),
-        MigrateSlot(
-          tfName: 'source_disk',
-          dartName: 'sourceDisk',
-          kind: MigrateSlotKind.reference,
-          required: true,
-          dartType: 'GoogleComputeDisk',
-          attribute: 'id',
-        ),
-      ],
-    ),
-    'TpuV2VmNetworkConfig': MigrateHelper(
-      className: 'TpuV2VmNetworkConfig',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'can_ip_forward',
-          dartName: 'canIpForward',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'enable_external_ips',
-          dartName: 'enableExternalIps',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'network',
-          dartName: 'network',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'GoogleComputeNetwork',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'queue_count',
-          dartName: 'queueCount',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'subnetwork',
-          dartName: 'subnetwork',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'GoogleComputeSubnetwork',
-          attribute: 'id',
-        ),
-      ],
-    ),
-    'TpuV2VmNetworkConfigChoice': MigrateHelper(
-      className: 'TpuV2VmNetworkConfigChoice',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'network_config',
-          dartName: 'networkConfig',
-          kind: MigrateSlotKind.helper,
-          required: true,
-          wrapped: false,
-          positional: true,
-          helper: 'TpuV2VmNetworkConfig',
-        ),
-      ],
-      shorthand: 'networkConfig',
-    ),
-    'TpuV2VmNetworkConfigs': MigrateHelper(
-      className: 'TpuV2VmNetworkConfigs',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'can_ip_forward',
-          dartName: 'canIpForward',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'enable_external_ips',
-          dartName: 'enableExternalIps',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'network',
-          dartName: 'network',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'GoogleComputeNetwork',
-          attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'queue_count',
-          dartName: 'queueCount',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'subnetwork',
-          dartName: 'subnetwork',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'GoogleComputeSubnetwork',
-          attribute: 'id',
-        ),
-      ],
-    ),
-    'TpuV2VmNetworkConfigsChoice': MigrateHelper(
-      className: 'TpuV2VmNetworkConfigsChoice',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'network_configs',
-          dartName: 'networkConfigs',
-          kind: MigrateSlotKind.helper,
-          required: true,
-          repeated: true,
-          wrapped: false,
-          positional: true,
-          helper: 'TpuV2VmNetworkConfigs',
-        ),
-      ],
-      shorthand: 'networkConfigs',
-    ),
-    'TpuV2VmSchedulingConfig': MigrateHelper(
-      className: 'TpuV2VmSchedulingConfig',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'preemptible',
-          dartName: 'preemptible',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'reserved',
-          dartName: 'reserved',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'spot',
-          dartName: 'spot',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-      ],
-    ),
-    'TpuV2VmServiceAccount': MigrateHelper(
-      className: 'TpuV2VmServiceAccount',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'email',
-          dartName: 'email',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'GoogleServiceAccount',
-          attribute: 'email',
-        ),
-        MigrateSlot(
-          tfName: 'scope',
-          dartName: 'scope',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
-        ),
-      ],
-    ),
-    'TpuV2VmShieldedInstanceConfig': MigrateHelper(
-      className: 'TpuV2VmShieldedInstanceConfig',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'enable_secure_boot',
-          dartName: 'enableSecureBoot',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'bool',
-        ),
-      ],
-    ),
-    'VertexAiEndpointIamBindingCondition': MigrateHelper(
-      className: 'VertexAiEndpointIamBindingCondition',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'description',
-          dartName: 'description',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'expression',
-          dartName: 'expression',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'title',
-          dartName: 'title',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'VertexAiEndpointIamMemberCondition': MigrateHelper(
-      className: 'VertexAiEndpointIamMemberCondition',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'description',
-          dartName: 'description',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'expression',
-          dartName: 'expression',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'title',
-          dartName: 'title',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'VertexAiFeatureGroupIamBindingCondition': MigrateHelper(
-      className: 'VertexAiFeatureGroupIamBindingCondition',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'description',
-          dartName: 'description',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'expression',
-          dartName: 'expression',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'title',
-          dartName: 'title',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'VertexAiFeatureGroupIamMemberCondition': MigrateHelper(
-      className: 'VertexAiFeatureGroupIamMemberCondition',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'description',
-          dartName: 'description',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'expression',
-          dartName: 'expression',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'title',
-          dartName: 'title',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'VertexAiFeatureOnlineStoreFeatureviewIamBindingCondition': MigrateHelper(
-      className: 'VertexAiFeatureOnlineStoreFeatureviewIamBindingCondition',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'description',
-          dartName: 'description',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'expression',
-          dartName: 'expression',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'title',
-          dartName: 'title',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'VertexAiFeatureOnlineStoreFeatureviewIamMemberCondition': MigrateHelper(
-      className: 'VertexAiFeatureOnlineStoreFeatureviewIamMemberCondition',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'description',
-          dartName: 'description',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'expression',
-          dartName: 'expression',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'title',
-          dartName: 'title',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'VertexAiFeatureOnlineStoreIamBindingCondition': MigrateHelper(
-      className: 'VertexAiFeatureOnlineStoreIamBindingCondition',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'description',
-          dartName: 'description',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'expression',
-          dartName: 'expression',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'title',
-          dartName: 'title',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'VertexAiFeatureOnlineStoreIamMemberCondition': MigrateHelper(
-      className: 'VertexAiFeatureOnlineStoreIamMemberCondition',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'description',
-          dartName: 'description',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'expression',
-          dartName: 'expression',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'title',
-          dartName: 'title',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'VertexAiFeaturestoreEntitytypeIamBindingCondition': MigrateHelper(
-      className: 'VertexAiFeaturestoreEntitytypeIamBindingCondition',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'description',
-          dartName: 'description',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'expression',
-          dartName: 'expression',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'title',
-          dartName: 'title',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'VertexAiFeaturestoreEntitytypeIamMemberCondition': MigrateHelper(
-      className: 'VertexAiFeaturestoreEntitytypeIamMemberCondition',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'description',
-          dartName: 'description',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'expression',
-          dartName: 'expression',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'title',
-          dartName: 'title',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'VertexAiFeaturestoreIamBindingCondition': MigrateHelper(
-      className: 'VertexAiFeaturestoreIamBindingCondition',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'description',
-          dartName: 'description',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'expression',
-          dartName: 'expression',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'title',
-          dartName: 'title',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'VertexAiFeaturestoreIamMemberCondition': MigrateHelper(
-      className: 'VertexAiFeaturestoreIamMemberCondition',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'description',
-          dartName: 'description',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'expression',
-          dartName: 'expression',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'title',
-          dartName: 'title',
-          kind: MigrateSlotKind.scalar,
-          required: true,
-          dartType: 'String',
-        ),
-      ],
-    ),
-    'VertexAiMetadataStoreEncryptionSpec': MigrateHelper(
-      className: 'VertexAiMetadataStoreEncryptionSpec',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'kms_key_name',
-          dartName: 'kmsKeyName',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'GoogleKmsCryptoKey',
-          attribute: 'id',
-        ),
-      ],
-    ),
-  },
-  enums: <String, MigrateEnum>{
-    'ArtifactRegistryVpcscConfigVpcscPolicy': MigrateEnum(
-      name: 'ArtifactRegistryVpcscConfigVpcscPolicy',
-      members: <String, String>{'DENY': 'deny', 'ALLOW': 'allow'},
-    ),
-    'BigqueryAnalyticsHubDataExchangeSubscriptionRefreshPolicy': MigrateEnum(
-      name: 'BigqueryAnalyticsHubDataExchangeSubscriptionRefreshPolicy',
-      members: <String, String>{
-        'ON_READ': 'onRead',
-        'ON_STALE': 'onStale',
-        'NEVER': 'never',
-      },
-    ),
-    'CesEvaluationTaskCompletionBehavior': MigrateEnum(
-      name: 'CesEvaluationTaskCompletionBehavior',
-      members: <String, String>{
-        'TASK_SATISFIED': 'taskSatisfied',
-        'TASK_REJECTED': 'taskRejected',
-      },
-    ),
-    'CesEvaluationUserGoalBehavior': MigrateEnum(
-      name: 'CesEvaluationUserGoalBehavior',
-      members: <String, String>{
-        'USER_GOAL_SATISFIED': 'userGoalSatisfied',
-        'USER_GOAL_REJECTED': 'userGoalRejected',
-        'USER_GOAL_IGNORED': 'userGoalIgnored',
-      },
-    ),
-    'CesSecuritySettingsEnforcementScope': MigrateEnum(
-      name: 'CesSecuritySettingsEnforcementScope',
-      members: <String, String>{
-        'ENFORCEMENT_SCOPE_UNSPECIFIED': 'enforcementScopeUnspecified',
-        'VPCSC_ONLY': 'vpcscOnly',
-        'ALWAYS': 'always',
-      },
-    ),
-    'ComputeFutureReservationCommitmentPlan': MigrateEnum(
-      name: 'ComputeFutureReservationCommitmentPlan',
-      members: <String, String>{
-        'INVALID': 'invalid',
-        'THIRTY_SIX_MONTH': 'thirtySixMonth',
-        'TWELVE_MONTH': 'twelveMonth',
-      },
-    ),
-    'ComputeFutureReservationDeploymentType': MigrateEnum(
-      name: 'ComputeFutureReservationDeploymentType',
-      members: <String, String>{'DENSE': 'dense', 'FLEXIBLE': 'flexible'},
-    ),
-    'ComputeFutureReservationInterface': MigrateEnum(
-      name: 'ComputeFutureReservationInterface',
-      members: <String, String>{'SCSI': 'scsi', 'NVME': 'nvme'},
-    ),
-    'ComputeFutureReservationMaintenanceInterval': MigrateEnum(
-      name: 'ComputeFutureReservationMaintenanceInterval',
-      members: <String, String>{'PERIODIC': 'periodic'},
-    ),
-    'ComputeFutureReservationMode': MigrateEnum(
-      name: 'ComputeFutureReservationMode',
-      members: <String, String>{
-        'CALENDAR': 'calendar',
-        'DEFAULT': 'defaultCase',
-      },
-    ),
-    'ComputeFutureReservationPlanningStatus': MigrateEnum(
-      name: 'ComputeFutureReservationPlanningStatus',
-      members: <String, String>{'DRAFT': 'draft', 'SUBMITTED': 'submitted'},
-    ),
-    'ComputeFutureReservationPreviousCommitmentTerms': MigrateEnum(
-      name: 'ComputeFutureReservationPreviousCommitmentTerms',
-      members: <String, String>{'EXTEND': 'extend'},
-    ),
-    'ComputeFutureReservationSchedulingType': MigrateEnum(
-      name: 'ComputeFutureReservationSchedulingType',
-      members: <String, String>{
-        'GROUPED': 'grouped',
-        'INDEPENDENT': 'independent',
-      },
-    ),
-    'ComputeFutureReservationShareType': MigrateEnum(
-      name: 'ComputeFutureReservationShareType',
-      members: <String, String>{
-        'LOCAL': 'local',
-        'SPECIFIC_PROJECTS': 'specificProjects',
-      },
-    ),
-    'ComputeFutureReservationVmFamily': MigrateEnum(
-      name: 'ComputeFutureReservationVmFamily',
-      members: <String, String>{
-        'VM_FAMILY_CLOUD_TPU_DEVICE_CT3': 'vmFamilyCloudTpuDeviceCt3',
-        'VM_FAMILY_CLOUD_TPU_LITE_DEVICE_CT5L':
-            'vmFamilyCloudTpuLiteDeviceCt5l',
-        'VM_FAMILY_CLOUD_TPU_LITE_POD_SLICE_CT5LP':
-            'vmFamilyCloudTpuLitePodSliceCt5lp',
-        'VM_FAMILY_CLOUD_TPU_LITE_POD_SLICE_CT6E':
-            'vmFamilyCloudTpuLitePodSliceCt6e',
-        'VM_FAMILY_CLOUD_TPU_POD_SLICE_CT3P': 'vmFamilyCloudTpuPodSliceCt3p',
-        'VM_FAMILY_CLOUD_TPU_POD_SLICE_CT4P': 'vmFamilyCloudTpuPodSliceCt4p',
-        'VM_FAMILY_CLOUD_TPU_POD_SLICE_CT5P': 'vmFamilyCloudTpuPodSliceCt5p',
-      },
-    ),
-    'ComputeFutureReservationWorkloadType': MigrateEnum(
-      name: 'ComputeFutureReservationWorkloadType',
-      members: <String, String>{
-        'BATCH': 'batch',
-        'SERVING': 'serving',
-        'UNSPECIFIED': 'unspecified',
-      },
-    ),
-    'ComputeInstanceFromMachineImageConfidentialInstanceType': MigrateEnum(
-      name: 'ComputeInstanceFromMachineImageConfidentialInstanceType',
-      members: <String, String>{
-        'BMSAI': 'bmsai',
-        'CCA': 'cca',
-        'SEV': 'sev',
-        'SEV_SNP': 'sevSnp',
-        'TDX': 'tdx',
-      },
-    ),
-    'ComputeInstanceFromMachineImageDesiredStatus': MigrateEnum(
-      name: 'ComputeInstanceFromMachineImageDesiredStatus',
-      members: <String, String>{
-        'RUNNING': 'running',
-        'SUSPENDED': 'suspended',
-        'TERMINATED': 'terminated',
-      },
-    ),
-    'ComputeInstanceFromMachineImageIgmpQuery': MigrateEnum(
-      name: 'ComputeInstanceFromMachineImageIgmpQuery',
-      members: <String, String>{
-        'IGMP_QUERY_DISABLED': 'igmpQueryDisabled',
-        'IGMP_QUERY_V2': 'igmpQueryV2',
-      },
-    ),
-    'ComputeInstanceFromMachineImageInstanceTerminationAction': MigrateEnum(
-      name: 'ComputeInstanceFromMachineImageInstanceTerminationAction',
-      members: <String, String>{'DELETE': 'delete', 'STOP': 'stop'},
-    ),
-    'ComputeInstanceFromMachineImageKeyRevocationActionType': MigrateEnum(
-      name: 'ComputeInstanceFromMachineImageKeyRevocationActionType',
-      members: <String, String>{'NONE': 'none', 'STOP': 'stop'},
-    ),
-    'ComputeInstanceFromMachineImageMaintenanceInterval': MigrateEnum(
-      name: 'ComputeInstanceFromMachineImageMaintenanceInterval',
-      members: <String, String>{
-        'AS_NEEDED': 'asNeeded',
-        'PERIODIC': 'periodic',
-        'RECURRENT': 'recurrent',
-      },
-    ),
-    'ComputeInstanceFromMachineImageNetworkTier': MigrateEnum(
-      name: 'ComputeInstanceFromMachineImageNetworkTier',
-      members: <String, String>{
-        'FIXED_STANDARD': 'fixedStandard',
-        'PREMIUM': 'premium',
-        'STANDARD': 'standard',
-        'STANDARD_OVERRIDES_FIXED_STANDARD': 'standardOverridesFixedStandard',
-      },
-    ),
-    'ComputeInstanceFromMachineImageNicType': MigrateEnum(
-      name: 'ComputeInstanceFromMachineImageNicType',
-      members: <String, String>{
-        'GVNIC': 'gvnic',
-        'IDPF': 'idpf',
-        'IRDMA': 'irdma',
-        'MRDMA': 'mrdma',
-        'VIRTIO_NET': 'virtioNet',
-      },
-    ),
-    'ComputeInstanceFromMachineImageOnHostMaintenance': MigrateEnum(
-      name: 'ComputeInstanceFromMachineImageOnHostMaintenance',
-      members: <String, String>{'MIGRATE': 'migrate', 'TERMINATE': 'terminate'},
-    ),
-    'ComputeInstanceFromMachineImageOperator': MigrateEnum(
-      name: 'ComputeInstanceFromMachineImageOperator',
-      members: <String, String>{'IN': 'inCase', 'NOT_IN': 'notIn'},
-    ),
-    'ComputeInstanceFromMachineImagePerformanceMonitoringUnit': MigrateEnum(
-      name: 'ComputeInstanceFromMachineImagePerformanceMonitoringUnit',
-      members: <String, String>{
-        'ARCHITECTURAL': 'architectural',
-        'ENHANCED': 'enhanced',
-        'STANDARD': 'standard',
-      },
-    ),
-    'ComputeInstanceFromMachineImageProvisioningModel': MigrateEnum(
-      name: 'ComputeInstanceFromMachineImageProvisioningModel',
-      members: <String, String>{
-        'FLEX_START': 'flexStart',
-        'RESERVATION_BOUND': 'reservationBound',
-        'SPOT': 'spot',
-        'STANDARD': 'standard',
-      },
-    ),
-    'ComputeInstanceFromMachineImageStackType': MigrateEnum(
-      name: 'ComputeInstanceFromMachineImageStackType',
-      members: <String, String>{
-        'IPV4_IPV6': 'ipv4Ipv6',
-        'IPV4_ONLY': 'ipv4Only',
-        'IPV6_ONLY': 'ipv6Only',
-      },
-    ),
-    'ComputeInstanceFromMachineImageTotalEgressBandwidthTier': MigrateEnum(
-      name: 'ComputeInstanceFromMachineImageTotalEgressBandwidthTier',
-      members: <String, String>{'DEFAULT': 'defaultCase', 'TIER_1': 'tier1'},
-    ),
-    'ComputeNetworkFirewallPolicyPacketMirroringRuleDirection': MigrateEnum(
-      name: 'ComputeNetworkFirewallPolicyPacketMirroringRuleDirection',
-      members: <String, String>{'INGRESS': 'ingress', 'EGRESS': 'egress'},
-    ),
-    'ComputeRegionBackendBucketLoadBalancingScheme': MigrateEnum(
-      name: 'ComputeRegionBackendBucketLoadBalancingScheme',
-      members: <String, String>{
-        'INTERNAL_MANAGED': 'internalManaged',
-        'EXTERNAL_MANAGED': 'externalManaged',
-      },
-    ),
-    'ComputeRegionNetworkPolicyTrafficClassificationRuleDscpMode': MigrateEnum(
-      name: 'ComputeRegionNetworkPolicyTrafficClassificationRuleDscpMode',
-      members: <String, String>{'AUTO': 'auto', 'CUSTOM': 'custom'},
-    ),
-    'ComputeRegionNetworkPolicyTrafficClassificationRuleTrafficClass':
-        MigrateEnum(
-          name:
-              'ComputeRegionNetworkPolicyTrafficClassificationRuleTrafficClass',
-          members: <String, String>{
-            'TC1': 'tc1',
-            'TC2': 'tc2',
-            'TC3': 'tc3',
-            'TC4': 'tc4',
-            'TC5': 'tc5',
-            'TC6': 'tc6',
-          },
-        ),
-    'ComputeRegionNetworkPolicyTrafficClassificationRuleType': MigrateEnum(
-      name: 'ComputeRegionNetworkPolicyTrafficClassificationRuleType',
-      members: <String, String>{
-        'apply_traffic_classification': 'applyTrafficClassification',
-      },
-    ),
-    'FirebaseAiLogicConfigMode': MigrateEnum(
-      name: 'FirebaseAiLogicConfigMode',
-      members: <String, String>{'NONE': 'none', 'ALL': 'all'},
-    ),
-    'FirebaseDatabaseInstanceDesiredState': MigrateEnum(
-      name: 'FirebaseDatabaseInstanceDesiredState',
-      members: <String, String>{'ACTIVE': 'active', 'DISABLED': 'disabled'},
-    ),
-    'FirebaseDatabaseInstanceType': MigrateEnum(
-      name: 'FirebaseDatabaseInstanceType',
-      members: <String, String>{
-        'DEFAULT_DATABASE': 'defaultDatabase',
-        'USER_DATABASE': 'userDatabase',
-      },
-    ),
-    'FirebaseHostingCustomDomainCertPreference': MigrateEnum(
-      name: 'FirebaseHostingCustomDomainCertPreference',
-      members: <String, String>{
-        'GROUPED': 'grouped',
-        'PROJECT_GROUPED': 'projectGrouped',
-        'DEDICATED': 'dedicated',
-      },
-    ),
-    'FirebaseHostingReleaseType': MigrateEnum(
-      name: 'FirebaseHostingReleaseType',
-      members: <String, String>{
-        'DEPLOY': 'deploy',
-        'ROLLBACK': 'rollback',
-        'SITE_DISABLE': 'siteDisable',
-      },
-    ),
-    'GkeHubMembershipRbacRoleBindingPredefinedRole': MigrateEnum(
-      name: 'GkeHubMembershipRbacRoleBindingPredefinedRole',
-      members: <String, String>{
-        'UNKNOWN': 'unknown',
-        'ADMIN': 'admin',
-        'EDIT': 'edit',
-        'VIEW': 'view',
-        'ANTHOS_SUPPORT': 'anthosSupport',
-      },
-    ),
-    'KmsFolderKajPolicyConfigAllowedAccessReasons': MigrateEnum(
-      name: 'KmsFolderKajPolicyConfigAllowedAccessReasons',
-      members: <String, String>{
-        'CUSTOMER_INITIATED_SUPPORT': 'customerInitiatedSupport',
-        'GOOGLE_INITIATED_SERVICE': 'googleInitiatedService',
-        'THIRD_PARTY_DATA_REQUEST': 'thirdPartyDataRequest',
-        'GOOGLE_INITIATED_REVIEW': 'googleInitiatedReview',
-        'CUSTOMER_INITIATED_ACCESS': 'customerInitiatedAccess',
-        'GOOGLE_INITIATED_SYSTEM_OPERATION': 'googleInitiatedSystemOperation',
-        'REASON_NOT_EXPECTED': 'reasonNotExpected',
-        'MODIFIED_CUSTOMER_INITIATED_ACCESS': 'modifiedCustomerInitiatedAccess',
-        'MODIFIED_GOOGLE_INITIATED_SYSTEM_OPERATION':
-            'modifiedGoogleInitiatedSystemOperation',
-        'GOOGLE_RESPONSE_TO_PRODUCTION_ALERT':
-            'googleResponseToProductionAlert',
-        'CUSTOMER_AUTHORIZED_WORKFLOW_SERVICING':
-            'customerAuthorizedWorkflowServicing',
-      },
-    ),
-    'KmsOrganizationKajPolicyConfigAllowedAccessReasons': MigrateEnum(
-      name: 'KmsOrganizationKajPolicyConfigAllowedAccessReasons',
-      members: <String, String>{
-        'CUSTOMER_INITIATED_SUPPORT': 'customerInitiatedSupport',
-        'GOOGLE_INITIATED_SERVICE': 'googleInitiatedService',
-        'THIRD_PARTY_DATA_REQUEST': 'thirdPartyDataRequest',
-        'GOOGLE_INITIATED_REVIEW': 'googleInitiatedReview',
-        'CUSTOMER_INITIATED_ACCESS': 'customerInitiatedAccess',
-        'GOOGLE_INITIATED_SYSTEM_OPERATION': 'googleInitiatedSystemOperation',
-        'REASON_NOT_EXPECTED': 'reasonNotExpected',
-        'MODIFIED_CUSTOMER_INITIATED_ACCESS': 'modifiedCustomerInitiatedAccess',
-        'MODIFIED_GOOGLE_INITIATED_SYSTEM_OPERATION':
-            'modifiedGoogleInitiatedSystemOperation',
-        'GOOGLE_RESPONSE_TO_PRODUCTION_ALERT':
-            'googleResponseToProductionAlert',
-        'CUSTOMER_AUTHORIZED_WORKFLOW_SERVICING':
-            'customerAuthorizedWorkflowServicing',
-      },
-    ),
-    'KmsProjectKajPolicyConfigAllowedAccessReasons': MigrateEnum(
-      name: 'KmsProjectKajPolicyConfigAllowedAccessReasons',
-      members: <String, String>{
-        'CUSTOMER_INITIATED_SUPPORT': 'customerInitiatedSupport',
-        'GOOGLE_INITIATED_SERVICE': 'googleInitiatedService',
-        'THIRD_PARTY_DATA_REQUEST': 'thirdPartyDataRequest',
-        'GOOGLE_INITIATED_REVIEW': 'googleInitiatedReview',
-        'CUSTOMER_INITIATED_ACCESS': 'customerInitiatedAccess',
-        'GOOGLE_INITIATED_SYSTEM_OPERATION': 'googleInitiatedSystemOperation',
-        'REASON_NOT_EXPECTED': 'reasonNotExpected',
-        'MODIFIED_CUSTOMER_INITIATED_ACCESS': 'modifiedCustomerInitiatedAccess',
-        'MODIFIED_GOOGLE_INITIATED_SYSTEM_OPERATION':
-            'modifiedGoogleInitiatedSystemOperation',
-        'GOOGLE_RESPONSE_TO_PRODUCTION_ALERT':
-            'googleResponseToProductionAlert',
-        'CUSTOMER_AUTHORIZED_WORKFLOW_SERVICING':
-            'customerAuthorizedWorkflowServicing',
-      },
-    ),
-    'NetworkSecurityAuthorizationPolicyAction': MigrateEnum(
-      name: 'NetworkSecurityAuthorizationPolicyAction',
-      members: <String, String>{'ALLOW': 'allow', 'DENY': 'deny'},
-    ),
-    'NetworkSecuritySacRealmSecurityService': MigrateEnum(
-      name: 'NetworkSecuritySacRealmSecurityService',
-      members: <String, String>{
-        'SECURITY_SERVICE_UNSPECIFIED': 'securityServiceUnspecified',
-        'PALO_ALTO_PRISMA_ACCESS': 'paloAltoPrismaAccess',
-        'SYMANTEC_CLOUD_SWG': 'symantecCloudSwg',
-      },
-    ),
-    'OsConfigGuestPoliciesArchiveType': MigrateEnum(
-      name: 'OsConfigGuestPoliciesArchiveType',
-      members: <String, String>{'DEB': 'deb', 'DEB_SRC': 'debSrc'},
-    ),
-    'OsConfigGuestPoliciesDesiredState': MigrateEnum(
-      name: 'OsConfigGuestPoliciesDesiredState',
-      members: <String, String>{
-        'INSTALLED': 'installed',
-        'UPDATED': 'updated',
-        'REMOVED': 'removed',
-      },
-    ),
-    'OsConfigGuestPoliciesInterpreter': MigrateEnum(
-      name: 'OsConfigGuestPoliciesInterpreter',
-      members: <String, String>{'SHELL': 'shell', 'POWERSHELL': 'powershell'},
-    ),
-    'OsConfigGuestPoliciesManager': MigrateEnum(
-      name: 'OsConfigGuestPoliciesManager',
-      members: <String, String>{
-        'ANY': 'any',
-        'APT': 'apt',
-        'YUM': 'yum',
-        'ZYPPER': 'zypper',
-        'GOO': 'goo',
-      },
-    ),
-    'OsConfigGuestPoliciesType': MigrateEnum(
-      name: 'OsConfigGuestPoliciesType',
-      members: <String, String>{
-        'TAR': 'tar',
-        'TAR_GZIP': 'tarGzip',
-        'TAR_BZIP': 'tarBzip',
-        'TAR_LZMA': 'tarLzma',
-        'TAR_XZ': 'tarXz',
-        'ZIP': 'zip',
-      },
-    ),
-    'PrivilegedAccessManagerSettingsEntitlementAssigned': MigrateEnum(
-      name: 'PrivilegedAccessManagerSettingsEntitlementAssigned',
-      members: <String, String>{
-        'NOTIFICATION_MODE_UNSPECIFIED': 'notificationModeUnspecified',
-        'ENABLED': 'enabled',
-        'DISABLED': 'disabled',
-      },
-    ),
-    'PrivilegedAccessManagerSettingsGrantActivated': MigrateEnum(
-      name: 'PrivilegedAccessManagerSettingsGrantActivated',
-      members: <String, String>{
-        'NOTIFICATION_MODE_UNSPECIFIED': 'notificationModeUnspecified',
-        'ENABLED': 'enabled',
-        'DISABLED': 'disabled',
-      },
-    ),
-    'PrivilegedAccessManagerSettingsGrantActivationFailed': MigrateEnum(
-      name: 'PrivilegedAccessManagerSettingsGrantActivationFailed',
-      members: <String, String>{
-        'NOTIFICATION_MODE_UNSPECIFIED': 'notificationModeUnspecified',
-        'ENABLED': 'enabled',
-        'DISABLED': 'disabled',
-      },
-    ),
-    'PrivilegedAccessManagerSettingsGrantDenied': MigrateEnum(
-      name: 'PrivilegedAccessManagerSettingsGrantDenied',
-      members: <String, String>{
-        'NOTIFICATION_MODE_UNSPECIFIED': 'notificationModeUnspecified',
-        'ENABLED': 'enabled',
-        'DISABLED': 'disabled',
-      },
-    ),
-    'PrivilegedAccessManagerSettingsGrantEnded': MigrateEnum(
-      name: 'PrivilegedAccessManagerSettingsGrantEnded',
-      members: <String, String>{
-        'NOTIFICATION_MODE_UNSPECIFIED': 'notificationModeUnspecified',
-        'ENABLED': 'enabled',
-        'DISABLED': 'disabled',
-      },
-    ),
-    'PrivilegedAccessManagerSettingsGrantExpired': MigrateEnum(
-      name: 'PrivilegedAccessManagerSettingsGrantExpired',
-      members: <String, String>{
-        'NOTIFICATION_MODE_UNSPECIFIED': 'notificationModeUnspecified',
-        'ENABLED': 'enabled',
-        'DISABLED': 'disabled',
-      },
-    ),
-    'PrivilegedAccessManagerSettingsGrantExternallyModified': MigrateEnum(
-      name: 'PrivilegedAccessManagerSettingsGrantExternallyModified',
-      members: <String, String>{
-        'NOTIFICATION_MODE_UNSPECIFIED': 'notificationModeUnspecified',
-        'ENABLED': 'enabled',
-        'DISABLED': 'disabled',
-      },
-    ),
-    'PrivilegedAccessManagerSettingsGrantRevoked': MigrateEnum(
-      name: 'PrivilegedAccessManagerSettingsGrantRevoked',
-      members: <String, String>{
-        'NOTIFICATION_MODE_UNSPECIFIED': 'notificationModeUnspecified',
-        'ENABLED': 'enabled',
-        'DISABLED': 'disabled',
-      },
-    ),
-    'PrivilegedAccessManagerSettingsPendingApproval': MigrateEnum(
-      name: 'PrivilegedAccessManagerSettingsPendingApproval',
-      members: <String, String>{
-        'NOTIFICATION_MODE_UNSPECIFIED': 'notificationModeUnspecified',
-        'ENABLED': 'enabled',
-        'DISABLED': 'disabled',
-      },
-    ),
-    'SecurityScannerScanConfigExportToSecurityCommandCenter': MigrateEnum(
-      name: 'SecurityScannerScanConfigExportToSecurityCommandCenter',
-      members: <String, String>{'ENABLED': 'enabled', 'DISABLED': 'disabled'},
-    ),
-    'SecurityScannerScanConfigTargetPlatforms': MigrateEnum(
-      name: 'SecurityScannerScanConfigTargetPlatforms',
-      members: <String, String>{
-        'APP_ENGINE': 'appEngine',
-        'COMPUTE': 'compute',
-      },
-    ),
-    'SecurityScannerScanConfigUserAgent': MigrateEnum(
-      name: 'SecurityScannerScanConfigUserAgent',
-      members: <String, String>{
-        'USER_AGENT_UNSPECIFIED': 'userAgentUnspecified',
-        'CHROME_LINUX': 'chromeLinux',
-        'CHROME_ANDROID': 'chromeAndroid',
-        'SAFARI_IPHONE': 'safariIphone',
-      },
-    ),
-    'TpuV2VmMode': MigrateEnum(
-      name: 'TpuV2VmMode',
-      members: <String, String>{
-        'READ_WRITE': 'readWrite',
-        'READ_ONLY': 'readOnly',
-      },
-    ),
-    'TpuV2VmType': MigrateEnum(
-      name: 'TpuV2VmType',
-      members: <String, String>{
-        'V2': 'v2',
-        'V3': 'v3',
-        'V4': 'v4',
-        'V5LITE_POD': 'v5litePod',
-        'V5P': 'v5p',
-        'V6E': 'v6e',
-      },
-    ),
-  },
-);
+final MigrateManifest googleBetaMigrateManifest = lazyMigrateManifest(r'''
+migrate-manifest 1 terradart_google_beta
+resource google_active_directory_peering GoogleActiveDirectoryPeering active_directory
+  reference authorized_network GoogleComputeNetwork id required
+  scalar deletion_policy String
+  reference domain_resource GoogleActiveDirectoryDomain name required
+  scalar labels Map<String, String>
+  scalar peering_id String required
+  scalar project String
+  scalar status String
+  scalar status_message String
+  get name
+  get id
+  get effective_labels Map<String, String>
+  get terraform_labels Map<String, String>
+  get authorized_network
+  get deletion_policy
+  get domain_resource
+  get labels Map<String, String>
+  get peering_id
+  get project
+  get status
+  get status_message
+resource google_api_gateway_api GoogleApiGatewayApi api_gateway
+  scalar api_id String required
+  scalar deletion_policy String
+  scalar display_name String
+  scalar labels Map<String, String>
+  scalar managed_service String
+  scalar project String
+  get name
+  get id
+  get create_time
+  get effective_labels Map<String, String>
+  get terraform_labels Map<String, String>
+  get api_id
+  get deletion_policy
+  get display_name
+  get labels Map<String, String>
+  get managed_service
+  get project
+resource google_api_gateway_api_config GoogleApiGatewayApiConfig api_gateway
+  reference api GoogleApiGatewayApi api_id required
+  scalar api_config_id String
+  scalar api_config_id_prefix String
+  scalar deletion_policy String
+  scalar display_name String
+  scalar labels Map<String, String>
+  scalar project String
+  helper gateway_config ApiGatewayApiConfigGatewayConfig
+  sealed =spec required merged
+    openapi_documents ApiGatewayApiConfigSpecOpenapiDocuments
+    grpc_services ApiGatewayApiConfigSpecGrpcServices
+  helper managed_service_configs ApiGatewayApiConfigManagedServiceConfigs repeated
+  get name
+  get id
+  get effective_labels Map<String, String>
+  get service_config_id
+  get terraform_labels Map<String, String>
+  get api
+  get api_config_id
+  get api_config_id_prefix
+  get deletion_policy
+  get display_name
+  get labels Map<String, String>
+  get project
+resource google_api_gateway_api_config_iam_binding GoogleApiGatewayApiConfigIamBinding api_gateway
+  scalar api String defaultsFrom=apiConfig
+  reference api_config GoogleApiGatewayApiConfig name required
+  principal members IamPrincipal required repeated bare
+  scalar project String defaultsFrom=apiConfig
+  scalar role String required
+  helper condition ApiGatewayApiConfigIamBindingCondition
+  get id
+  get etag
+  get api
+  get api_config
+  get members List<String>
+  get project
+  get role
+resource google_api_gateway_api_config_iam_member GoogleApiGatewayApiConfigIamMember api_gateway
+  scalar api String defaultsFrom=apiConfig
+  reference api_config GoogleApiGatewayApiConfig name required
+  principal member IamPrincipal required
+  scalar project String defaultsFrom=apiConfig
+  scalar role String required
+  helper condition ApiGatewayApiConfigIamMemberCondition
+  get id
+  get etag
+  get api
+  get api_config
+  get member
+  get project
+  get role
+resource google_api_gateway_api_config_iam_policy GoogleApiGatewayApiConfigIamPolicy api_gateway
+  scalar api String defaultsFrom=apiConfig
+  reference api_config GoogleApiGatewayApiConfig name required
+  scalar policy_data String required
+  scalar project String defaultsFrom=apiConfig
+  get id
+  get etag
+  get api
+  get api_config
+  get policy_data
+  get project
+resource google_api_gateway_api_iam_binding GoogleApiGatewayApiIamBinding api_gateway
+  reference api GoogleApiGatewayApi name required
+  principal members IamPrincipal required repeated bare
+  scalar project String defaultsFrom=api
+  scalar role String required
+  helper condition ApiGatewayApiIamBindingCondition
+  get id
+  get etag
+  get api
+  get members List<String>
+  get project
+  get role
+resource google_api_gateway_api_iam_member GoogleApiGatewayApiIamMember api_gateway
+  reference api GoogleApiGatewayApi name required
+  principal member IamPrincipal required
+  scalar project String defaultsFrom=api
+  scalar role String required
+  helper condition ApiGatewayApiIamMemberCondition
+  get id
+  get etag
+  get api
+  get member
+  get project
+  get role
+resource google_api_gateway_api_iam_policy GoogleApiGatewayApiIamPolicy api_gateway
+  reference api GoogleApiGatewayApi name required
+  scalar policy_data String required
+  scalar project String defaultsFrom=api
+  get id
+  get etag
+  get api
+  get policy_data
+  get project
+resource google_api_gateway_gateway GoogleApiGatewayGateway api_gateway
+  reference api_config GoogleApiGatewayApiConfig id required
+  scalar deletion_policy String
+  scalar display_name String
+  scalar gateway_id String required
+  scalar labels Map<String, String>
+  scalar project String
+  scalar region String
+  get name
+  get id
+  get default_hostname
+  get effective_labels Map<String, String>
+  get terraform_labels Map<String, String>
+  get api_config
+  get deletion_policy
+  get display_name
+  get gateway_id
+  get labels Map<String, String>
+  get project
+  get region
+resource google_api_gateway_gateway_iam_binding GoogleApiGatewayGatewayIamBinding api_gateway
+  reference gateway GoogleApiGatewayGateway name required
+  principal members IamPrincipal required repeated bare
+  scalar project String defaultsFrom=gateway
+  scalar region String defaultsFrom=gateway
+  scalar role String required
+  helper condition ApiGatewayGatewayIamBindingCondition
+  get id
+  get etag
+  get gateway
+  get members List<String>
+  get project
+  get region
+  get role
+resource google_api_gateway_gateway_iam_member GoogleApiGatewayGatewayIamMember api_gateway
+  reference gateway GoogleApiGatewayGateway name required
+  principal member IamPrincipal required
+  scalar project String defaultsFrom=gateway
+  scalar region String defaultsFrom=gateway
+  scalar role String required
+  helper condition ApiGatewayGatewayIamMemberCondition
+  get id
+  get etag
+  get gateway
+  get member
+  get project
+  get region
+  get role
+resource google_api_gateway_gateway_iam_policy GoogleApiGatewayGatewayIamPolicy api_gateway
+  reference gateway GoogleApiGatewayGateway name required
+  scalar policy_data String required
+  scalar project String defaultsFrom=gateway
+  scalar region String defaultsFrom=gateway
+  get id
+  get etag
+  get gateway
+  get policy_data
+  get project
+  get region
+resource google_artifact_registry_vpcsc_config GoogleArtifactRegistryVpcscConfig artifact_registry
+  scalar location String
+  scalar project String
+  enumValue vpcsc_policy ArtifactRegistryVpcscConfigVpcscPolicy
+  get name
+  get id
+  get location
+  get project
+  get vpcsc_policy
+resource google_bigquery_analytics_hub_data_exchange_subscription GoogleBigqueryAnalyticsHubDataExchangeSubscription bigquery
+  reference data_exchange_id GoogleBigqueryAnalyticsHubDataExchange data_exchange_id required
+  scalar data_exchange_location String required
+  scalar data_exchange_project String required
+  scalar deletion_policy String
+  scalar location String required
+  scalar project String
+  enumValue refresh_policy BigqueryAnalyticsHubDataExchangeSubscriptionRefreshPolicy
+  scalar subscriber_contact String
+  scalar subscription_id String required
+  helper destination_dataset BigqueryAnalyticsHubDataExchangeSubscriptionDestinationDataset
+  get name
+  get id
+  get creation_time
+  get data_exchange
+  get last_modify_time
+  get linked_dataset_map List<Map<String, Object?>>
+  get linked_resources List<Map<String, Object?>>
+  get log_linked_dataset_query_user_email bool
+  get organization_display_name
+  get organization_id
+  get resource_type
+  get state
+  get data_exchange_id
+  get data_exchange_location
+  get data_exchange_project
+  get deletion_policy
+  get location
+  get project
+  get refresh_policy
+  get subscriber_contact
+  get subscription_id
+resource google_ces_evaluation GoogleCesEvaluation ces
+  reference app GoogleCesApp app_id required
+  scalar deletion_policy String
+  scalar description String
+  scalar display_name String required
+  scalar evaluation_id String required
+  scalar location String defaultsFrom=app
+  scalar project String defaultsFrom=app
+  scalar tags List<String>
+  helper golden CesEvaluationGolden
+  helper scenario CesEvaluationScenario
+  get name
+  get id
+  get create_time
+  get created_by
+  get etag
+  get evaluation_datasets List<String>
+  get evaluation_runs List<String>
+  get invalid bool
+  get last_updated_by
+  get update_time
+  get app
+  get deletion_policy
+  get description
+  get display_name
+  get evaluation_id
+  get location
+  get project
+  get tags List<String>
+resource google_ces_security_settings GoogleCesSecuritySettings ces
+  scalar location String required
+  scalar project String
+  helper endpoint_control_policy CesSecuritySettingsEndpointControlPolicy
+  get name
+  get id
+  get create_time
+  get etag
+  get update_time
+  get location
+  get project
+resource google_chronicle_soar_domain GoogleChronicleSoarDomain chronicle
+  scalar deletion_policy String
+  scalar display_name String required
+  scalar environments_json String required
+  scalar instance String required
+  scalar location String required
+  scalar project String
+  get name
+  get id
+  get soar_domain_id
+  get deletion_policy
+  get display_name
+  get environments_json
+  get instance
+  get location
+  get project
+resource google_compute_backend_bucket_iam_binding GoogleComputeBackendBucketIamBinding compute
+  principal members IamPrincipal required repeated bare
+  reference name=backendBucket GoogleComputeBackendBucket name required
+  scalar project String defaultsFrom=backendBucket
+  scalar role String required
+  helper condition ComputeBackendBucketIamBindingCondition
+  get name
+  get id
+  get etag
+  get members List<String>
+  get project
+  get role
+resource google_compute_backend_bucket_iam_member GoogleComputeBackendBucketIamMember compute
+  principal member IamPrincipal required
+  reference name=backendBucket GoogleComputeBackendBucket name required
+  scalar project String defaultsFrom=backendBucket
+  scalar role String required
+  helper condition ComputeBackendBucketIamMemberCondition
+  get name
+  get id
+  get etag
+  get member
+  get project
+  get role
+resource google_compute_backend_bucket_iam_policy GoogleComputeBackendBucketIamPolicy compute
+  reference name=backendBucket GoogleComputeBackendBucket name required
+  scalar policy_data String required
+  scalar project String defaultsFrom=backendBucket
+  get name
+  get id
+  get etag
+  get policy_data
+  get project
+resource google_compute_backend_service_iam_binding GoogleComputeBackendServiceIamBinding compute
+  principal members IamPrincipal required repeated bare
+  reference name=backendService GoogleComputeBackendService name required
+  scalar project String defaultsFrom=backendService
+  scalar role String required
+  helper condition ComputeBackendServiceIamBindingCondition
+  get name
+  get id
+  get etag
+  get members List<String>
+  get project
+  get role
+resource google_compute_backend_service_iam_member GoogleComputeBackendServiceIamMember compute
+  principal member IamPrincipal required
+  reference name=backendService GoogleComputeBackendService name required
+  scalar project String defaultsFrom=backendService
+  scalar role String required
+  helper condition ComputeBackendServiceIamMemberCondition
+  get name
+  get id
+  get etag
+  get member
+  get project
+  get role
+resource google_compute_backend_service_iam_policy GoogleComputeBackendServiceIamPolicy compute
+  reference name=backendService GoogleComputeBackendService name required
+  scalar policy_data String required
+  scalar project String defaultsFrom=backendService
+  get name
+  get id
+  get etag
+  get policy_data
+  get project
+resource google_compute_future_reservation GoogleComputeFutureReservation compute
+  scalar auto_created_reservations_delete_time String
+  scalar auto_delete_auto_created_reservations bool
+  scalar deletion_policy String
+  enumValue deployment_type ComputeFutureReservationDeploymentType
+  scalar description String
+  scalar name String required
+  scalar name_prefix String
+  enumValue planning_status ComputeFutureReservationPlanningStatus
+  scalar project String
+  enumValue reservation_mode ComputeFutureReservationMode
+  scalar reservation_name String
+  enumValue scheduling_type ComputeFutureReservationSchedulingType
+  scalar specific_reservation_required bool
+  scalar zone String
+  helper aggregate_reservation ComputeFutureReservationAggregateReservation
+  helper auto_created_reservations_duration ComputeFutureReservationAutoCreatedReservationsDuration
+  helper commitment_info ComputeFutureReservationCommitmentInfo
+  helper params ComputeFutureReservationParams
+  helper share_settings ComputeFutureReservationShareSettings
+  helper specific_sku_properties ComputeFutureReservationSpecificSkuProperties
+  helper time_window ComputeFutureReservationTimeWindow required
+  get name
+  get id
+  get creation_timestamp
+  get self_link
+  get self_link_with_id
+  get status List<Map<String, Object?>>
+  get auto_created_reservations_delete_time
+  get auto_delete_auto_created_reservations bool
+  get deletion_policy
+  get deployment_type
+  get description
+  get name_prefix
+  get planning_status
+  get project
+  get reservation_mode
+  get reservation_name
+  get scheduling_type
+  get specific_reservation_required bool
+  get zone
+resource google_compute_instance_from_machine_image GoogleComputeInstanceFromMachineImage compute
+  scalar allow_stopping_for_update bool
+  scalar can_ip_forward bool
+  scalar deletion_policy String
+  scalar deletion_protection bool
+  scalar description String
+  enumValue desired_status ComputeInstanceFromMachineImageDesiredStatus
+  scalar enable_display bool
+  scalar erase_windows_vss_signature bool
+  scalar hostname String
+  enumValue key_revocation_action_type ComputeInstanceFromMachineImageKeyRevocationActionType
+  scalar labels Map<String, String>
+  scalar machine_type String
+  scalar metadata Map<String, String>
+  scalar metadata_startup_script String
+  scalar min_cpu_platform String
+  scalar name String required
+  scalar partner_metadata Map<String, String>
+  scalar project String
+  reference resource_policies GoogleComputeResourcePolicy self_link repeated bare
+  reference source_machine_image GoogleComputeMachineImage self_link required
+  scalar tags List<String>
+  scalar zone String
+  helper advanced_machine_features ComputeInstanceFromMachineImageAdvancedMachineFeatures
+  helper confidential_instance_config ComputeInstanceFromMachineImageConfidentialInstanceConfig
+  helper guest_accelerator ComputeInstanceFromMachineImageGuestAccelerator repeated
+  helper instance_encryption_key ComputeInstanceFromMachineImageInstanceEncryptionKey
+  helper network_interface ComputeInstanceFromMachineImageNetworkInterface repeated
+  helper network_performance_config ComputeInstanceFromMachineImageNetworkPerformanceConfig
+  helper params ComputeInstanceFromMachineImageParams
+  helper reservation_affinity ComputeInstanceFromMachineImageReservationAffinity
+  helper scheduling ComputeInstanceFromMachineImageScheduling
+  helper service_account ComputeInstanceFromMachineImageServiceAccount
+  helper shielded_instance_config ComputeInstanceFromMachineImageShieldedInstanceConfig
+  helper source_machine_image_encryption_key ComputeInstanceFromMachineImageSourceMachineImageEncryptionKey
+  helper workload_identity_config ComputeInstanceFromMachineImageWorkloadIdentityConfig
+  get name
+  get id
+  get attached_disk List<Map<String, Object?>>
+  get boot_disk List<Map<String, Object?>>
+  get cpu_platform
+  get creation_timestamp
+  get current_status
+  get effective_labels Map<String, String>
+  get instance_id
+  get label_fingerprint
+  get metadata_fingerprint
+  get scratch_disk List<Map<String, Object?>>
+  get self_link
+  get tags_fingerprint
+  get terraform_labels Map<String, String>
+  get allow_stopping_for_update bool
+  get can_ip_forward bool
+  get deletion_policy
+  get deletion_protection bool
+  get description
+  get desired_status
+  get enable_display bool
+  get erase_windows_vss_signature bool
+  get hostname
+  get key_revocation_action_type
+  get labels Map<String, String>
+  get machine_type
+  get metadata Map<String, String>
+  get metadata_startup_script
+  get min_cpu_platform
+  get partner_metadata Map<String, String>
+  get project
+  get resource_policies List<String>
+  get source_machine_image
+  get tags List<String>
+  get zone
+  sensitive source_machine_image_encryption_key.raw_key
+  sensitive source_machine_image_encryption_key.rsa_encrypted_key
+resource google_compute_machine_image GoogleComputeMachineImage compute
+  scalar deletion_policy String
+  scalar description String
+  scalar guest_flush bool
+  scalar name String required
+  scalar project String
+  reference source_instance GoogleComputeInstance self_link required
+  helper machine_image_encryption_key ComputeMachineImageEncryptionKey
+  helper params ComputeMachineImageParams
+  get name
+  get id
+  get self_link
+  get storage_locations List<String>
+  get deletion_policy
+  get description
+  get guest_flush bool
+  get project
+  get source_instance
+  sensitive machine_image_encryption_key.raw_key
+resource google_compute_machine_image_iam_binding GoogleComputeMachineImageIamBinding compute
+  reference machine_image GoogleComputeMachineImage name required
+  principal members IamPrincipal required repeated bare
+  scalar project String defaultsFrom=machineImage
+  scalar role String required
+  helper condition ComputeMachineImageIamBindingCondition
+  get id
+  get etag
+  get machine_image
+  get members List<String>
+  get project
+  get role
+resource google_compute_machine_image_iam_member GoogleComputeMachineImageIamMember compute
+  reference machine_image GoogleComputeMachineImage name required
+  principal member IamPrincipal required
+  scalar project String defaultsFrom=machineImage
+  scalar role String required
+  helper condition ComputeMachineImageIamMemberCondition
+  get id
+  get etag
+  get machine_image
+  get member
+  get project
+  get role
+resource google_compute_machine_image_iam_policy GoogleComputeMachineImageIamPolicy compute
+  reference machine_image GoogleComputeMachineImage name required
+  scalar policy_data String required
+  scalar project String defaultsFrom=machineImage
+  get id
+  get etag
+  get machine_image
+  get policy_data
+  get project
+resource google_compute_network_firewall_policy_packet_mirroring_rule GoogleComputeNetworkFirewallPolicyPacketMirroringRule compute
+  scalar action String required
+  scalar deletion_policy String
+  scalar description String
+  enumValue direction ComputeNetworkFirewallPolicyPacketMirroringRuleDirection required
+  scalar disabled bool
+  reference firewall_policy GoogleComputeNetworkFirewallPolicy name required
+  scalar priority num required
+  scalar project String
+  scalar rule_name String
+  scalar security_profile_group String
+  scalar tls_inspect bool
+  helper match ComputeNetworkFirewallPolicyPacketMirroringRuleMatch required
+  helper target_secure_tags ComputeNetworkFirewallPolicyPacketMirroringRuleTargetSecureTags repeated
+  get kind=kindAttr
+  get id
+  get creation_timestamp
+  get rule_tuple_count num
+  get action
+  get deletion_policy
+  get description
+  get direction
+  get disabled bool
+  get firewall_policy
+  get priority num
+  get project
+  get rule_name
+  get security_profile_group
+  get tls_inspect bool
+resource google_compute_region_backend_bucket GoogleComputeRegionBackendBucket compute
+  reference bucket_name GoogleStorageBucket name required
+  scalar deletion_policy String
+  scalar description String
+  enumValue load_balancing_scheme ComputeRegionBackendBucketLoadBalancingScheme
+  scalar name String required
+  scalar project String
+  scalar region String required
+  get name
+  get id
+  get creation_timestamp
+  get self_link
+  get bucket_name
+  get deletion_policy
+  get description
+  get load_balancing_scheme
+  get project
+  get region
+resource google_compute_region_backend_bucket_iam_binding GoogleComputeRegionBackendBucketIamBinding compute
+  principal members IamPrincipal required repeated bare
+  reference name=backendBucket GoogleComputeRegionBackendBucket name required
+  scalar project String defaultsFrom=backendBucket
+  scalar region String defaultsFrom=backendBucket
+  scalar role String required
+  helper condition ComputeRegionBackendBucketIamBindingCondition
+  get name
+  get id
+  get etag
+  get members List<String>
+  get project
+  get region
+  get role
+resource google_compute_region_backend_bucket_iam_member GoogleComputeRegionBackendBucketIamMember compute
+  principal member IamPrincipal required
+  reference name=backendBucket GoogleComputeRegionBackendBucket name required
+  scalar project String defaultsFrom=backendBucket
+  scalar region String defaultsFrom=backendBucket
+  scalar role String required
+  helper condition ComputeRegionBackendBucketIamMemberCondition
+  get name
+  get id
+  get etag
+  get member
+  get project
+  get region
+  get role
+resource google_compute_region_backend_bucket_iam_policy GoogleComputeRegionBackendBucketIamPolicy compute
+  reference name=backendBucket GoogleComputeRegionBackendBucket name required
+  scalar policy_data String required
+  scalar project String defaultsFrom=backendBucket
+  scalar region String defaultsFrom=backendBucket
+  get name
+  get id
+  get etag
+  get policy_data
+  get project
+  get region
+resource google_compute_region_backend_service_iam_binding GoogleComputeRegionBackendServiceIamBinding compute
+  principal members IamPrincipal required repeated bare
+  reference name=backendService GoogleComputeRegionBackendService name required
+  scalar project String defaultsFrom=backendService
+  scalar region String defaultsFrom=backendService
+  scalar role String required
+  helper condition ComputeRegionBackendServiceIamBindingCondition
+  get name
+  get id
+  get etag
+  get members List<String>
+  get project
+  get region
+  get role
+resource google_compute_region_backend_service_iam_member GoogleComputeRegionBackendServiceIamMember compute
+  principal member IamPrincipal required
+  reference name=backendService GoogleComputeRegionBackendService name required
+  scalar project String defaultsFrom=backendService
+  scalar region String defaultsFrom=backendService
+  scalar role String required
+  helper condition ComputeRegionBackendServiceIamMemberCondition
+  get name
+  get id
+  get etag
+  get member
+  get project
+  get region
+  get role
+resource google_compute_region_backend_service_iam_policy GoogleComputeRegionBackendServiceIamPolicy compute
+  reference name=backendService GoogleComputeRegionBackendService name required
+  scalar policy_data String required
+  scalar project String defaultsFrom=backendService
+  scalar region String defaultsFrom=backendService
+  get name
+  get id
+  get etag
+  get policy_data
+  get project
+  get region
+resource google_compute_region_network_policy GoogleComputeRegionNetworkPolicy compute
+  scalar deletion_policy String
+  scalar description String
+  scalar name String required
+  scalar project String
+  scalar region String
+  get name
+  get id
+  get associations List<Map<String, Object?>>
+  get creation_timestamp
+  get region_network_policy_id
+  get rule_tuple_count num
+  get self_link
+  get self_link_with_id
+  get deletion_policy
+  get description
+  get project
+  get region
+resource google_compute_region_network_policy_traffic_classification_rule GoogleComputeRegionNetworkPolicyTrafficClassificationRule compute
+  scalar deletion_policy String
+  scalar description String
+  scalar disabled bool
+  reference network_policy GoogleComputeRegionNetworkPolicy name required
+  scalar priority num required
+  scalar project String
+  scalar region String
+  scalar rule_name String
+  sealed =target merged
+    target_service_accounts ComputeRegionNetworkPolicyTrafficClassificationRuleTargetServiceAccounts
+    target_secure_tags ComputeRegionNetworkPolicyTrafficClassificationRuleTargetSecureTagsChoice
+  helper action ComputeRegionNetworkPolicyTrafficClassificationRuleAction
+  helper match ComputeRegionNetworkPolicyTrafficClassificationRuleMatch required
+  get kind=kindAttr
+  get id
+  get creation_timestamp
+  get rule_tuple_count num
+  get deletion_policy
+  get description
+  get disabled bool
+  get network_policy
+  get priority num
+  get project
+  get region
+  get rule_name
+  get target_service_accounts List<String>
+resource google_dataplex_data_asset GoogleDataplexDataAsset dataplex
+  scalar data_asset_id String required
+  reference data_product_id GoogleDataplexDataProduct data_product_id required
+  scalar deletion_policy String
+  scalar labels Map<String, String>
+  scalar location String required
+  scalar project String
+  scalar resource String required
+  helper access_group_configs DataplexDataAssetAccessGroupConfigs repeated
+  get id
+  get effective_labels Map<String, String>
+  get terraform_labels Map<String, String>
+  get uid
+  get data_asset_id
+  get data_product_id
+  get deletion_policy
+  get labels Map<String, String>
+  get location
+  get project
+  get resource
+resource google_firebase_ai_logic_config GoogleFirebaseAiLogicConfig firebase
+  scalar deletion_policy String
+  scalar location String
+  scalar project String
+  helper generative_language_config FirebaseAiLogicConfigGenerativeLanguageConfig
+  helper telemetry_config FirebaseAiLogicConfigTelemetryConfig
+  helper traffic_filter FirebaseAiLogicConfigTrafficFilter
+  get name
+  get id
+  get deletion_policy
+  get location
+  get project
+  sensitive generative_language_config.api_key
+  sensitive generative_language_config.api_key_wo
+resource google_firebase_ai_logic_prompt_template GoogleFirebaseAiLogicPromptTemplate firebase
+  scalar deletion_policy String
+  scalar display_name String
+  scalar location String required
+  scalar project String
+  scalar regional_propagation_disabled bool
+  scalar template_id String required
+  scalar template_string String required
+  get name
+  get id
+  get create_time
+  get locked bool
+  get model
+  get state_change_time
+  get update_time
+  get deletion_policy
+  get display_name
+  get location
+  get project
+  get regional_propagation_disabled bool
+  get template_id
+  get template_string
+resource google_firebase_ai_logic_prompt_template_lock GoogleFirebaseAiLogicPromptTemplateLock firebase
+  scalar deletion_policy String
+  scalar location String required
+  scalar project String
+  scalar regional_propagation_disabled bool
+  reference template_id GoogleFirebaseAiLogicPromptTemplate template_id required
+  get name
+  get id
+  get locked bool
+  get deletion_policy
+  get location
+  get project
+  get regional_propagation_disabled bool
+  get template_id
+resource google_firebase_android_app GoogleFirebaseAndroidApp firebase
+  scalar api_key_id String
+  scalar deletion_policy String
+  scalar display_name String required
+  scalar package_name String required
+  scalar project String
+  scalar sha1_hashes List<String>
+  scalar sha256_hashes List<String>
+  get name
+  get id
+  get app_id
+  get etag
+  get api_key_id
+  get deletion_policy
+  get display_name
+  get package_name
+  get project
+  get sha1_hashes List<String>
+  get sha256_hashes List<String>
+resource google_firebase_apple_app GoogleFirebaseAppleApp firebase
+  scalar api_key_id String
+  scalar app_store_id String
+  scalar bundle_id String required
+  scalar deletion_policy String
+  scalar display_name String required
+  scalar project String
+  scalar team_id String
+  get name
+  get id
+  get app_id
+  get api_key_id
+  get app_store_id
+  get bundle_id
+  get deletion_policy
+  get display_name
+  get project
+  get team_id
+resource google_firebase_database_instance GoogleFirebaseDatabaseInstance firebase
+  scalar deletion_policy String
+  enumValue desired_state FirebaseDatabaseInstanceDesiredState
+  scalar instance_id String required
+  scalar project String
+  scalar region String required
+  enumValue type FirebaseDatabaseInstanceType
+  get name
+  get id
+  get database_url
+  get state
+  get deletion_policy
+  get desired_state
+  get instance_id
+  get project
+  get region
+  get type
+resource google_firebase_extensions_instance GoogleFirebaseExtensionsInstance firebase
+  scalar deletion_policy String
+  scalar instance_id String required
+  scalar project String
+  helper config FirebaseExtensionsInstanceConfig required
+  get name
+  get id
+  get create_time
+  get error_status List<Map<String, Object?>>
+  get etag
+  get last_operation_name
+  get last_operation_type
+  get runtime_data List<Map<String, Object?>>
+  get service_account_email
+  get state
+  get update_time
+  get deletion_policy
+  get instance_id
+  get project
+resource google_firebase_hosting_channel GoogleFirebaseHostingChannel firebase
+  scalar channel_id String required
+  scalar deletion_policy String
+  sealed =expiration merged
+    expire_time FirebaseHostingChannelExpirationExpireTime
+    ttl FirebaseHostingChannelExpirationTtl
+  scalar labels Map<String, String>
+  scalar retained_release_count num
+  reference site_id GoogleFirebaseHostingSite site_id required
+  get name
+  get id
+  get effective_labels Map<String, String>
+  get terraform_labels Map<String, String>
+  get channel_id
+  get deletion_policy
+  get expire_time
+  get labels Map<String, String>
+  get retained_release_count num
+  get site_id
+  get ttl
+resource google_firebase_hosting_custom_domain GoogleFirebaseHostingCustomDomain firebase
+  enumValue cert_preference FirebaseHostingCustomDomainCertPreference
+  scalar custom_domain String required
+  scalar deletion_policy String
+  scalar project String
+  scalar redirect_target String
+  reference site_id GoogleFirebaseHostingSite site_id required
+  scalar wait_dns_verification bool
+  get name
+  get id
+  get cert List<Map<String, Object?>>
+  get create_time
+  get delete_time
+  get etag
+  get expire_time
+  get host_state
+  get issues List<Map<String, Object?>>
+  get ownership_state
+  get reconciling bool
+  get required_dns_updates List<Map<String, Object?>>
+  get update_time
+  get cert_preference
+  get custom_domain
+  get deletion_policy
+  get project
+  get redirect_target
+  get site_id
+  get wait_dns_verification bool
+resource google_firebase_hosting_release GoogleFirebaseHostingRelease firebase
+  reference channel_id GoogleFirebaseHostingChannel channel_id
+  scalar message String
+  reference site_id GoogleFirebaseHostingSite site_id required
+  enumValue type FirebaseHostingReleaseType
+  reference version_name GoogleFirebaseHostingVersion name
+  get name
+  get id
+  get release_id
+  get channel_id
+  get message
+  get site_id
+  get type
+  get version_name
+resource google_firebase_hosting_site GoogleFirebaseHostingSite firebase
+  reference app_id GoogleFirebaseWebApp app_id
+  scalar deletion_policy String
+  scalar project String
+  scalar site_id String
+  get name
+  get id
+  get default_url
+  get type
+  get app_id
+  get deletion_policy
+  get project
+  get site_id
+resource google_firebase_hosting_version GoogleFirebaseHostingVersion firebase
+  reference site_id GoogleFirebaseHostingSite site_id required
+  helper config FirebaseHostingVersionConfig
+  get name
+  get id
+  get version_id
+  get site_id
+resource google_firebase_project GoogleFirebaseProject firebase
+  scalar project String
+  get id
+  get display_name
+  get project_number
+  get project
+resource google_firebase_storage_bucket GoogleFirebaseStorageBucket firebase
+  reference bucket_id GoogleStorageBucket name
+  scalar deletion_policy String
+  scalar project String
+  get name
+  get id
+  get bucket_id
+  get deletion_policy
+  get project
+resource google_firebase_storage_default_bucket GoogleFirebaseStorageDefaultBucket firebase
+  scalar deletion_policy String
+  scalar location String required
+  scalar project String
+  get name
+  get id
+  get bucket List<Map<String, Object?>>
+  get deletion_policy
+  get location
+  get project
+resource google_firebase_web_app GoogleFirebaseWebApp firebase
+  scalar api_key_id String
+  scalar deletion_policy String
+  scalar display_name String required
+  scalar project String
+  get name
+  get id
+  get app_id
+  get app_urls List<String>
+  get api_key_id
+  get deletion_policy
+  get display_name
+  get project
+resource google_folder_service_identity GoogleFolderServiceIdentity folder principal
+  scalar service String required
+  scalar folder String required
+  get id
+  get email
+  get member
+  get folder
+  get service
+resource google_gke_hub_membership_rbac_role_binding GoogleGkeHubMembershipRbacRoleBinding container
+  scalar deletion_policy String
+  scalar location String required
+  reference membership_id GoogleGkeHubMembership membership_id required
+  scalar membership_rbac_role_binding_id String required
+  scalar project String
+  scalar user String required
+  helper role GkeHubMembershipRbacRoleBindingRole required
+  get name
+  get id
+  get create_time
+  get delete_time
+  get state List<Map<String, Object?>>
+  get uid
+  get update_time
+  get deletion_policy
+  get location
+  get membership_id
+  get membership_rbac_role_binding_id
+  get project
+  get user
+resource google_kms_folder_kaj_policy_config GoogleKmsFolderKajPolicyConfig kms
+  scalar folder String required
+  helper default_key_access_justification_policy KmsFolderKajPolicyConfigDefaultKeyAccessJustificationPolicy
+  get id
+  get folder
+resource google_kms_organization_kaj_policy_config GoogleKmsOrganizationKajPolicyConfig kms
+  scalar organization String required
+  helper default_key_access_justification_policy KmsOrganizationKajPolicyConfigDefaultKeyAccessJustificationPolicy
+  get id
+  get organization
+resource google_kms_project_kaj_policy_config GoogleKmsProjectKajPolicyConfig kms
+  scalar project String
+  helper default_key_access_justification_policy KmsProjectKajPolicyConfigDefaultKeyAccessJustificationPolicy
+  get id
+  get project
+resource google_network_security_authorization_policy GoogleNetworkSecurityAuthorizationPolicy network
+  enumValue action NetworkSecurityAuthorizationPolicyAction required
+  scalar deletion_policy String
+  scalar description String
+  scalar labels Map<String, String>
+  scalar location String
+  scalar name String required
+  scalar project String
+  helper rules NetworkSecurityAuthorizationPolicyRules repeated
+  get name
+  get id
+  get create_time
+  get effective_labels Map<String, String>
+  get terraform_labels Map<String, String>
+  get update_time
+  get action
+  get deletion_policy
+  get description
+  get labels Map<String, String>
+  get location
+  get project
+resource google_network_security_sac_attachment GoogleNetworkSecuritySacAttachment network
+  scalar country String
+  scalar deletion_policy String
+  scalar labels Map<String, String>
+  scalar location String required
+  scalar name String required
+  scalar ncc_gateway String required
+  scalar project String
+  reference sac_realm GoogleNetworkSecuritySacRealm id required
+  scalar time_zone String
+  helper symantec_options NetworkSecuritySacAttachmentSymantecOptions
+  get name
+  get id
+  get create_time
+  get effective_labels Map<String, String>
+  get state
+  get terraform_labels Map<String, String>
+  get update_time
+  get country
+  get deletion_policy
+  get labels Map<String, String>
+  get location
+  get ncc_gateway
+  get project
+  get sac_realm
+  get time_zone
+resource google_network_security_sac_realm GoogleNetworkSecuritySacRealm network
+  scalar deletion_policy String
+  scalar labels Map<String, String>
+  scalar name String required
+  scalar project String
+  enumValue security_service NetworkSecuritySacRealmSecurityService required
+  helper symantec_options NetworkSecuritySacRealmSymantecOptions
+  get name
+  get id
+  get create_time
+  get effective_labels Map<String, String>
+  get pairing_key List<Map<String, Object?>>
+  get state
+  get terraform_labels Map<String, String>
+  get update_time
+  get deletion_policy
+  get labels Map<String, String>
+  get project
+  get security_service
+resource google_organization_service_identity GoogleOrganizationServiceIdentity organization principal
+  scalar service String required
+  scalar organization String required
+  get id
+  get email
+  get member
+  get organization
+  get service
+resource google_os_config_guest_policies GoogleOsConfigGuestPolicies os_config
+  scalar deletion_policy String
+  scalar description String
+  scalar etag String
+  scalar guest_policy_id String required
+  scalar project String
+  helper assignment OsConfigGuestPoliciesAssignment required
+  helper package_repositories OsConfigGuestPoliciesPackageRepositories repeated
+  helper packages OsConfigGuestPoliciesPackages repeated
+  helper recipes OsConfigGuestPoliciesRecipes repeated
+  get name
+  get id
+  get create_time
+  get update_time
+  get deletion_policy
+  get description
+  get etag
+  get guest_policy_id
+  get project
+resource google_privileged_access_manager_settings GooglePrivilegedAccessManagerSettings privileged_access_manager
+  scalar location String required
+  scalar parent String required
+  sealed email_notification_settings
+    disable_all_notifications PrivilegedAccessManagerSettingsEmailNotificationSettingsDisableAllNotifications
+    custom_notification_behavior PrivilegedAccessManagerSettingsEmailNotificationSettingsCustomNotificationBehavior
+  helper service_account_approver_settings PrivilegedAccessManagerSettingsServiceAccountApproverSettings
+  get name
+  get id
+  get create_time
+  get etag
+  get update_time
+  get location
+  get parent
+resource google_project_service_identity GoogleProjectServiceIdentity project principal
+  scalar service String required
+  scalar project String
+  get id
+  get email
+  get member
+  get project
+  get service
+resource google_runtimeconfig_config GoogleRuntimeconfigConfig runtimeconfig
+  scalar deletion_policy String
+  scalar description String
+  scalar name String required
+  scalar project String
+  get name
+  get id
+  get deletion_policy
+  get description
+  get project
+resource google_runtimeconfig_config_iam_binding GoogleRuntimeconfigConfigIamBinding runtimeconfig
+  reference config GoogleRuntimeconfigConfig name required
+  principal members IamPrincipal required repeated bare
+  scalar project String defaultsFrom=config
+  scalar role String required
+  helper condition RuntimeconfigConfigIamBindingCondition
+  get id
+  get etag
+  get config
+  get members List<String>
+  get project
+  get role
+resource google_runtimeconfig_config_iam_member GoogleRuntimeconfigConfigIamMember runtimeconfig
+  reference config GoogleRuntimeconfigConfig name required
+  principal member IamPrincipal required
+  scalar project String defaultsFrom=config
+  scalar role String required
+  helper condition RuntimeconfigConfigIamMemberCondition
+  get id
+  get etag
+  get config
+  get member
+  get project
+  get role
+resource google_runtimeconfig_config_iam_policy GoogleRuntimeconfigConfigIamPolicy runtimeconfig
+  reference config GoogleRuntimeconfigConfig name required
+  scalar policy_data String required
+  scalar project String defaultsFrom=config
+  get id
+  get etag
+  get config
+  get policy_data
+  get project
+resource google_runtimeconfig_variable GoogleRuntimeconfigVariable runtimeconfig
+  scalar deletion_policy String
+  scalar name String required
+  reference parent GoogleRuntimeconfigConfig name required
+  scalar project String
+  scalar text String
+  scalar value String
+  get name
+  get id
+  get update_time
+  get deletion_policy
+  get parent
+  get project
+  get text
+  get value
+  sensitive text
+  sensitive value
+resource google_security_scanner_scan_config GoogleSecurityScannerScanConfig security_scanner
+  scalar blacklist_patterns List<String>
+  scalar deletion_policy String
+  scalar display_name String required
+  enumValue export_to_security_command_center SecurityScannerScanConfigExportToSecurityCommandCenter
+  scalar ignore_http_status_errors bool
+  scalar max_qps num
+  scalar project String
+  scalar starting_urls List<String> required
+  scalar static_ip_scan bool
+  enumValue target_platforms SecurityScannerScanConfigTargetPlatforms repeated bare
+  enumValue user_agent SecurityScannerScanConfigUserAgent
+  helper authentication SecurityScannerScanConfigAuthentication
+  helper schedule SecurityScannerScanConfigSchedule
+  get name
+  get id
+  get blacklist_patterns List<String>
+  get deletion_policy
+  get display_name
+  get export_to_security_command_center
+  get ignore_http_status_errors bool
+  get max_qps num
+  get project
+  get starting_urls List<String>
+  get static_ip_scan bool
+  get target_platforms List<String>
+  get user_agent
+  sensitive authentication.custom_account.password
+  sensitive authentication.google_account.password
+resource google_service_usage_consumer_quota_override GoogleServiceUsageConsumerQuotaOverride service_usage
+  scalar deletion_policy String
+  scalar dimensions Map<String, String>
+  scalar force bool
+  scalar limit String required
+  scalar metric String required
+  scalar override_value String required
+  scalar project String
+  scalar service String required
+  get name
+  get id
+  get deletion_policy
+  get dimensions Map<String, String>
+  get force bool
+  get limit
+  get metric
+  get override_value
+  get project
+  get service
+resource google_tags_tag_binding_collection GoogleTagsTagBindingCollection tags
+  scalar full_resource_name String required
+  scalar location String
+  scalar tags Map<String, String> required
+  get name
+  get id
+  get active_tags Map<String, String>
+  get full_resource_name
+  get location
+  get tags Map<String, String>
+resource google_tpu_v2_queued_resource GoogleTpuV2QueuedResource tpu
+  scalar deletion_policy String
+  scalar name String required
+  scalar project String
+  scalar zone String
+  helper tpu TpuV2QueuedResourceTpu
+  get name
+  get id
+  get deletion_policy
+  get project
+  get zone
+resource google_tpu_v2_vm GoogleTpuV2Vm tpu
+  sealed =accelerator merged
+    accelerator_type TpuV2VmAcceleratorType
+    accelerator_config TpuV2VmAcceleratorConfigChoice
+  scalar cidr_block String
+  scalar deletion_policy String
+  scalar description String
+  scalar labels Map<String, String>
+  scalar metadata Map<String, String>
+  scalar name String required
+  scalar project String
+  scalar runtime_version String required
+  scalar tags List<String>
+  scalar zone String
+  helper data_disks TpuV2VmDataDisks repeated
+  sealed =network merged
+    network_config TpuV2VmNetworkConfigChoice
+    network_configs TpuV2VmNetworkConfigsChoice
+  helper scheduling_config TpuV2VmSchedulingConfig
+  helper service_account TpuV2VmServiceAccount
+  helper shielded_instance_config TpuV2VmShieldedInstanceConfig
+  get name
+  get id
+  get api_version
+  get effective_labels Map<String, String>
+  get health
+  get health_description
+  get multislice_node bool
+  get network_endpoints List<Map<String, Object?>>
+  get queued_resource
+  get state
+  get symptoms List<Map<String, Object?>>
+  get terraform_labels Map<String, String>
+  get accelerator_type
+  get cidr_block
+  get deletion_policy
+  get description
+  get labels Map<String, String>
+  get metadata Map<String, String>
+  get project
+  get runtime_version
+  get tags List<String>
+  get zone
+resource google_vertex_ai_endpoint_iam_binding GoogleVertexAiEndpointIamBinding vertex_ai
+  reference endpoint GoogleVertexAiEndpoint name required
+  scalar location String defaultsFrom=endpoint
+  principal members IamPrincipal required repeated bare
+  scalar project String defaultsFrom=endpoint
+  scalar role String required
+  helper condition VertexAiEndpointIamBindingCondition
+  get id
+  get etag
+  get endpoint
+  get location
+  get members List<String>
+  get project
+  get role
+resource google_vertex_ai_endpoint_iam_member GoogleVertexAiEndpointIamMember vertex_ai
+  reference endpoint GoogleVertexAiEndpoint name required
+  scalar location String defaultsFrom=endpoint
+  principal member IamPrincipal required
+  scalar project String defaultsFrom=endpoint
+  scalar role String required
+  helper condition VertexAiEndpointIamMemberCondition
+  get id
+  get etag
+  get endpoint
+  get location
+  get member
+  get project
+  get role
+resource google_vertex_ai_endpoint_iam_policy GoogleVertexAiEndpointIamPolicy vertex_ai
+  reference endpoint GoogleVertexAiEndpoint name required
+  scalar location String defaultsFrom=endpoint
+  scalar policy_data String required
+  scalar project String defaultsFrom=endpoint
+  get id
+  get etag
+  get endpoint
+  get location
+  get policy_data
+  get project
+resource google_vertex_ai_feature_group_iam_binding GoogleVertexAiFeatureGroupIamBinding vertex_ai
+  reference feature_group GoogleVertexAiFeatureGroup name required
+  principal members IamPrincipal required repeated bare
+  scalar project String defaultsFrom=featureGroup
+  scalar region String defaultsFrom=featureGroup
+  scalar role String required
+  helper condition VertexAiFeatureGroupIamBindingCondition
+  get id
+  get etag
+  get feature_group
+  get members List<String>
+  get project
+  get region
+  get role
+resource google_vertex_ai_feature_group_iam_member GoogleVertexAiFeatureGroupIamMember vertex_ai
+  reference feature_group GoogleVertexAiFeatureGroup name required
+  principal member IamPrincipal required
+  scalar project String defaultsFrom=featureGroup
+  scalar region String defaultsFrom=featureGroup
+  scalar role String required
+  helper condition VertexAiFeatureGroupIamMemberCondition
+  get id
+  get etag
+  get feature_group
+  get member
+  get project
+  get region
+  get role
+resource google_vertex_ai_feature_group_iam_policy GoogleVertexAiFeatureGroupIamPolicy vertex_ai
+  reference feature_group GoogleVertexAiFeatureGroup name required
+  scalar policy_data String required
+  scalar project String defaultsFrom=featureGroup
+  scalar region String defaultsFrom=featureGroup
+  get id
+  get etag
+  get feature_group
+  get policy_data
+  get project
+  get region
+resource google_vertex_ai_feature_online_store_featureview_iam_binding GoogleVertexAiFeatureOnlineStoreFeatureviewIamBinding vertex_ai
+  scalar feature_online_store String defaultsFrom=featureView
+  reference feature_view GoogleVertexAiFeatureOnlineStoreFeatureview name required
+  principal members IamPrincipal required repeated bare
+  scalar project String defaultsFrom=featureView
+  scalar region String defaultsFrom=featureView
+  scalar role String required
+  helper condition VertexAiFeatureOnlineStoreFeatureviewIamBindingCondition
+  get id
+  get etag
+  get feature_online_store
+  get feature_view
+  get members List<String>
+  get project
+  get region
+  get role
+resource google_vertex_ai_feature_online_store_featureview_iam_member GoogleVertexAiFeatureOnlineStoreFeatureviewIamMember vertex_ai
+  scalar feature_online_store String defaultsFrom=featureView
+  reference feature_view GoogleVertexAiFeatureOnlineStoreFeatureview name required
+  principal member IamPrincipal required
+  scalar project String defaultsFrom=featureView
+  scalar region String defaultsFrom=featureView
+  scalar role String required
+  helper condition VertexAiFeatureOnlineStoreFeatureviewIamMemberCondition
+  get id
+  get etag
+  get feature_online_store
+  get feature_view
+  get member
+  get project
+  get region
+  get role
+resource google_vertex_ai_feature_online_store_featureview_iam_policy GoogleVertexAiFeatureOnlineStoreFeatureviewIamPolicy vertex_ai
+  scalar feature_online_store String defaultsFrom=featureView
+  reference feature_view GoogleVertexAiFeatureOnlineStoreFeatureview name required
+  scalar policy_data String required
+  scalar project String defaultsFrom=featureView
+  scalar region String defaultsFrom=featureView
+  get id
+  get etag
+  get feature_online_store
+  get feature_view
+  get policy_data
+  get project
+  get region
+resource google_vertex_ai_feature_online_store_iam_binding GoogleVertexAiFeatureOnlineStoreIamBinding vertex_ai
+  reference feature_online_store GoogleVertexAiFeatureOnlineStore name required
+  principal members IamPrincipal required repeated bare
+  scalar project String defaultsFrom=featureOnlineStore
+  scalar region String defaultsFrom=featureOnlineStore
+  scalar role String required
+  helper condition VertexAiFeatureOnlineStoreIamBindingCondition
+  get id
+  get etag
+  get feature_online_store
+  get members List<String>
+  get project
+  get region
+  get role
+resource google_vertex_ai_feature_online_store_iam_member GoogleVertexAiFeatureOnlineStoreIamMember vertex_ai
+  reference feature_online_store GoogleVertexAiFeatureOnlineStore name required
+  principal member IamPrincipal required
+  scalar project String defaultsFrom=featureOnlineStore
+  scalar region String defaultsFrom=featureOnlineStore
+  scalar role String required
+  helper condition VertexAiFeatureOnlineStoreIamMemberCondition
+  get id
+  get etag
+  get feature_online_store
+  get member
+  get project
+  get region
+  get role
+resource google_vertex_ai_feature_online_store_iam_policy GoogleVertexAiFeatureOnlineStoreIamPolicy vertex_ai
+  reference feature_online_store GoogleVertexAiFeatureOnlineStore name required
+  scalar policy_data String required
+  scalar project String defaultsFrom=featureOnlineStore
+  scalar region String defaultsFrom=featureOnlineStore
+  get id
+  get etag
+  get feature_online_store
+  get policy_data
+  get project
+  get region
+resource google_vertex_ai_featurestore_entitytype_iam_binding GoogleVertexAiFeaturestoreEntitytypeIamBinding vertex_ai
+  reference entitytype GoogleVertexAiFeaturestoreEntitytype name required
+  scalar featurestore String defaultsFrom=entitytype
+  principal members IamPrincipal required repeated bare
+  scalar role String required
+  helper condition VertexAiFeaturestoreEntitytypeIamBindingCondition
+  get id
+  get etag
+  get entitytype
+  get featurestore
+  get members List<String>
+  get role
+resource google_vertex_ai_featurestore_entitytype_iam_member GoogleVertexAiFeaturestoreEntitytypeIamMember vertex_ai
+  reference entitytype GoogleVertexAiFeaturestoreEntitytype name required
+  scalar featurestore String defaultsFrom=entitytype
+  principal member IamPrincipal required
+  scalar role String required
+  helper condition VertexAiFeaturestoreEntitytypeIamMemberCondition
+  get id
+  get etag
+  get entitytype
+  get featurestore
+  get member
+  get role
+resource google_vertex_ai_featurestore_entitytype_iam_policy GoogleVertexAiFeaturestoreEntitytypeIamPolicy vertex_ai
+  reference entitytype GoogleVertexAiFeaturestoreEntitytype name required
+  scalar featurestore String defaultsFrom=entitytype
+  scalar policy_data String required
+  get id
+  get etag
+  get entitytype
+  get featurestore
+  get policy_data
+resource google_vertex_ai_featurestore_iam_binding GoogleVertexAiFeaturestoreIamBinding vertex_ai
+  reference featurestore GoogleVertexAiFeaturestore name required
+  principal members IamPrincipal required repeated bare
+  scalar project String defaultsFrom=featurestore
+  scalar region String defaultsFrom=featurestore
+  scalar role String required
+  helper condition VertexAiFeaturestoreIamBindingCondition
+  get id
+  get etag
+  get featurestore
+  get members List<String>
+  get project
+  get region
+  get role
+resource google_vertex_ai_featurestore_iam_member GoogleVertexAiFeaturestoreIamMember vertex_ai
+  reference featurestore GoogleVertexAiFeaturestore name required
+  principal member IamPrincipal required
+  scalar project String defaultsFrom=featurestore
+  scalar region String defaultsFrom=featurestore
+  scalar role String required
+  helper condition VertexAiFeaturestoreIamMemberCondition
+  get id
+  get etag
+  get featurestore
+  get member
+  get project
+  get region
+  get role
+resource google_vertex_ai_featurestore_iam_policy GoogleVertexAiFeaturestoreIamPolicy vertex_ai
+  reference featurestore GoogleVertexAiFeaturestore name required
+  scalar policy_data String required
+  scalar project String defaultsFrom=featurestore
+  scalar region String defaultsFrom=featurestore
+  get id
+  get etag
+  get featurestore
+  get policy_data
+  get project
+  get region
+resource google_vertex_ai_metadata_store GoogleVertexAiMetadataStore vertex_ai
+  scalar deletion_policy String
+  scalar description String
+  scalar name String
+  scalar project String
+  scalar region String
+  helper encryption_spec VertexAiMetadataStoreEncryptionSpec
+  get name
+  get id
+  get create_time
+  get state List<Map<String, Object?>>
+  get update_time
+  get deletion_policy
+  get description
+  get project
+  get region
+resource google_vertex_ai_model_garden_enable_model GoogleVertexAiModelGardenEnableModel vertex_ai
+  scalar project String
+  scalar publisher_model_name String required
+  get id
+  get enablement_state
+  get publisher_endpoint
+  get project
+  get publisher_model_name
+helper ApiGatewayApiConfigBackendConfig
+  scalar google_service_account String required
+helper ApiGatewayApiConfigDocument
+  scalar contents String required
+  scalar path String required
+helper ApiGatewayApiConfigFileDescriptorSet
+  scalar contents String required
+  scalar path String required
+helper ApiGatewayApiConfigGatewayConfig
+  helper backend_config ApiGatewayApiConfigBackendConfig required
+helper ApiGatewayApiConfigGrpcServices
+  helper file_descriptor_set ApiGatewayApiConfigFileDescriptorSet required
+  helper source ApiGatewayApiConfigSource repeated
+helper ApiGatewayApiConfigIamBindingCondition
+  scalar description String
+  scalar expression String required
+  scalar title String required
+helper ApiGatewayApiConfigIamMemberCondition
+  scalar description String
+  scalar expression String required
+  scalar title String required
+helper ApiGatewayApiConfigManagedServiceConfigs
+  scalar contents String required
+  scalar path String required
+helper ApiGatewayApiConfigOpenapiDocuments
+  helper document ApiGatewayApiConfigDocument required
+helper ApiGatewayApiConfigSource
+  scalar contents String required
+  scalar path String required
+helper ApiGatewayApiConfigSpecGrpcServices .grpcServices
+  helper grpc_services ApiGatewayApiConfigGrpcServices required repeated positional
+helper ApiGatewayApiConfigSpecOpenapiDocuments .openapiDocuments
+  helper openapi_documents ApiGatewayApiConfigOpenapiDocuments required repeated positional
+helper ApiGatewayApiIamBindingCondition
+  scalar description String
+  scalar expression String required
+  scalar title String required
+helper ApiGatewayApiIamMemberCondition
+  scalar description String
+  scalar expression String required
+  scalar title String required
+helper ApiGatewayGatewayIamBindingCondition
+  scalar description String
+  scalar expression String required
+  scalar title String required
+helper ApiGatewayGatewayIamMemberCondition
+  scalar description String
+  scalar expression String required
+  scalar title String required
+helper BigqueryAnalyticsHubDataExchangeSubscriptionDatasetReference
+  scalar dataset_id String required
+  scalar project_id String required
+helper BigqueryAnalyticsHubDataExchangeSubscriptionDestinationDataset
+  scalar description String
+  scalar friendly_name String
+  scalar labels Map<String, String>
+  scalar location String required
+  helper dataset_reference BigqueryAnalyticsHubDataExchangeSubscriptionDatasetReference required
+helper CesEvaluationAgentResponse
+  scalar role String
+  helper chunks CesEvaluationChunks repeated
+helper CesEvaluationAgentTransfer
+  reference target_agent GoogleCesAgent id required
+helper CesEvaluationBlob
+  scalar data String required
+  scalar mime_type String required
+helper CesEvaluationChunks
+  scalar text String
+  scalar updated_variables Map<String, String>
+  helper agent_transfer CesEvaluationAgentTransfer
+  helper blob CesEvaluationBlob
+  helper image CesEvaluationImage
+  helper tool_call CesEvaluationToolCall
+  helper tool_response CesEvaluationToolResponse
+helper CesEvaluationEvent
+  scalar event String required
+helper CesEvaluationExpectation
+  scalar note String
+  helper agent_response CesEvaluationAgentResponse
+  helper agent_transfer CesEvaluationExpectationAgentTransfer
+  helper mock_tool_response CesEvaluationExpectationMockToolResponse
+  helper tool_call CesEvaluationToolCall
+  helper tool_response CesEvaluationToolResponse
+  helper updated_variables CesEvaluationUpdatedVariables
+helper CesEvaluationExpectationAgentTransfer
+  scalar display_name String
+  reference target_agent GoogleCesAgent id
+helper CesEvaluationExpectationMockToolResponse
+  scalar id String
+  scalar response Map<String, String>
+  reference tool GoogleCesTool id
+  helper toolset_tool CesEvaluationMockToolResponseToolsetTool
+helper CesEvaluationExpectedToolCall
+  scalar args Map<String, String>
+  scalar id String
+  reference tool GoogleCesTool id
+  helper toolset_tool CesEvaluationToolsetTool
+helper CesEvaluationGolden
+  scalar evaluation_expectations List<String>
+  helper turns CesEvaluationTurns required repeated
+helper CesEvaluationImage
+  scalar data String required
+  scalar mime_type String required
+helper CesEvaluationMockToolResponse
+  scalar id String
+  scalar response Map<String, String>
+  reference tool GoogleCesTool id
+  helper toolset_tool CesEvaluationToolsetTool
+helper CesEvaluationMockToolResponseToolsetTool
+  scalar tool_id String
+  reference toolset GoogleCesToolset name required
+helper CesEvaluationScenario
+  scalar evaluation_expectations List<String>
+  scalar max_turns num
+  scalar rubrics List<String> required
+  scalar task String required
+  enumValue task_completion_behavior CesEvaluationTaskCompletionBehavior
+  enumValue user_goal_behavior CesEvaluationUserGoalBehavior
+  scalar variable_overrides Map<String, String>
+  helper scenario_expectations CesEvaluationScenarioExpectations required repeated
+  helper user_facts CesEvaluationUserFacts repeated
+helper CesEvaluationScenarioExpectations
+  helper agent_response CesEvaluationAgentResponse
+  helper tool_expectation CesEvaluationToolExpectation
+helper CesEvaluationSteps
+  helper agent_transfer CesEvaluationAgentTransfer
+  helper expectation CesEvaluationExpectation
+  helper user_input CesEvaluationUserInput
+helper CesEvaluationToolCall
+  scalar args Map<String, String>
+  scalar id String
+  reference tool GoogleCesTool id
+  helper toolset_tool CesEvaluationMockToolResponseToolsetTool
+helper CesEvaluationToolExpectation
+  helper expected_tool_call CesEvaluationExpectedToolCall
+  helper mock_tool_response CesEvaluationMockToolResponse
+helper CesEvaluationToolResponse
+  scalar id String
+  scalar response Map<String, String>
+  reference tool GoogleCesTool id
+  helper toolset_tool CesEvaluationMockToolResponseToolsetTool
+helper CesEvaluationToolResponses
+  helper tool_responses CesEvaluationToolResponsesToolResponses repeated
+helper CesEvaluationToolResponsesToolResponses
+  scalar id String
+  scalar response Map<String, String> required
+  reference tool GoogleCesTool id
+  helper toolset_tool CesEvaluationMockToolResponseToolsetTool
+helper CesEvaluationToolsetTool
+  scalar tool_id String
+  reference toolset GoogleCesToolset name
+helper CesEvaluationTurns
+  helper steps CesEvaluationSteps required repeated
+helper CesEvaluationUpdatedVariables
+  scalar notes String
+helper CesEvaluationUserFacts
+  scalar name String required
+  scalar value String required
+helper CesEvaluationUserInput
+  scalar audio String
+  scalar dtmf String
+  scalar text String
+  scalar variables Map<String, String>
+  scalar will_continue bool
+  helper blob CesEvaluationBlob
+  helper event CesEvaluationEvent
+  helper image CesEvaluationImage
+  helper tool_responses CesEvaluationToolResponses
+helper CesSecuritySettingsEndpointControlPolicy
+  scalar allowed_origins List<String>
+  enumValue enforcement_scope CesSecuritySettingsEnforcementScope
+helper ComputeBackendBucketIamBindingCondition
+  scalar description String
+  scalar expression String required
+  scalar title String required
+helper ComputeBackendBucketIamMemberCondition
+  scalar description String
+  scalar expression String required
+  scalar title String required
+helper ComputeBackendServiceIamBindingCondition
+  scalar description String
+  scalar expression String required
+  scalar title String required
+helper ComputeBackendServiceIamMemberCondition
+  scalar description String
+  scalar expression String required
+  scalar title String required
+helper ComputeFutureReservationAccelerator
+  scalar accelerator_count num
+  scalar accelerator_type String
+helper ComputeFutureReservationAggregateReservation
+  enumValue vm_family ComputeFutureReservationVmFamily
+  enumValue workload_type ComputeFutureReservationWorkloadType
+  helper reserved_resources ComputeFutureReservationReservedResources required repeated
+helper ComputeFutureReservationAutoCreatedReservationsDuration
+  scalar nanos num
+  scalar seconds String
+helper ComputeFutureReservationCommitmentInfo
+  scalar commitment_name String
+  enumValue commitment_plan ComputeFutureReservationCommitmentPlan
+  enumValue previous_commitment_terms ComputeFutureReservationPreviousCommitmentTerms
+helper ComputeFutureReservationDuration
+  scalar nanos num
+  scalar seconds String
+helper ComputeFutureReservationGuestAccelerators
+  scalar accelerator_count num
+  scalar accelerator_type String
+helper ComputeFutureReservationInstanceProperties
+  scalar location_hint String
+  scalar machine_type String
+  scalar maintenance_freeze_duration_hours num
+  enumValue maintenance_interval ComputeFutureReservationMaintenanceInterval
+  scalar min_cpu_platform String
+  helper guest_accelerators ComputeFutureReservationGuestAccelerators repeated
+  helper local_ssds ComputeFutureReservationLocalSsds repeated
+helper ComputeFutureReservationLocalSsds
+  scalar disk_size_gb String
+  enumValue interface ComputeFutureReservationInterface
+helper ComputeFutureReservationParams
+  scalar resource_manager_tags Map<String, String>
+helper ComputeFutureReservationProjectMap
+  scalar id String required
+  scalar project_id String
+helper ComputeFutureReservationReservedResources
+  helper accelerator ComputeFutureReservationAccelerator
+helper ComputeFutureReservationShareSettings
+  scalar projects List<String>
+  enumValue share_type ComputeFutureReservationShareType
+  helper project_map ComputeFutureReservationProjectMap repeated
+helper ComputeFutureReservationSpecificSkuProperties
+  scalar source_instance_template String
+  scalar total_count String
+  helper instance_properties ComputeFutureReservationInstanceProperties
+helper ComputeFutureReservationTimeWindow
+  scalar end_time String
+  scalar start_time String required
+  helper duration ComputeFutureReservationDuration
+helper ComputeInstanceFromMachineImageAccessConfig
+  scalar nat_ip String
+  enumValue network_tier ComputeInstanceFromMachineImageNetworkTier
+  scalar public_ptr_domain_name String
+helper ComputeInstanceFromMachineImageAdvancedMachineFeatures
+  scalar enable_nested_virtualization bool
+  scalar enable_uefi_networking bool
+  enumValue performance_monitoring_unit ComputeInstanceFromMachineImagePerformanceMonitoringUnit
+  scalar threads_per_core num
+  scalar turbo_mode String
+  scalar visible_core_count num
+helper ComputeInstanceFromMachineImageAliasIpRange
+  scalar ip_cidr_range String required
+  scalar subnetwork_range_name String
+helper ComputeInstanceFromMachineImageAliasIpv6Range
+  scalar ip_cidr_range String required
+  scalar subnetwork_range_name String
+helper ComputeInstanceFromMachineImageConfidentialInstanceConfig
+  enumValue confidential_instance_type ComputeInstanceFromMachineImageConfidentialInstanceType
+  scalar enable_confidential_compute bool
+helper ComputeInstanceFromMachineImageGracefulShutdown
+  scalar enabled bool required
+  helper max_duration ComputeInstanceFromMachineImageMaxDuration
+helper ComputeInstanceFromMachineImageGuestAccelerator
+  scalar count num required
+  scalar type String required
+helper ComputeInstanceFromMachineImageInstanceEncryptionKey
+  reference kms_key_self_link GoogleKmsCryptoKey id
+  scalar kms_key_service_account String
+helper ComputeInstanceFromMachineImageIpv6AccessConfig
+  scalar external_ipv6 String
+  scalar external_ipv6_prefix_length String
+  scalar name String
+  enumValue network_tier ComputeInstanceFromMachineImageNetworkTier required
+  scalar public_ptr_domain_name String
+helper ComputeInstanceFromMachineImageLocalSsdRecoveryTimeout
+  scalar nanos num
+  scalar seconds num required
+helper ComputeInstanceFromMachineImageMaxDuration
+  scalar nanos num
+  scalar seconds num required
+helper ComputeInstanceFromMachineImageMaxRunDuration
+  scalar nanos num
+  scalar seconds num required
+helper ComputeInstanceFromMachineImageNetworkInterface
+  scalar enable_vpc_scoped_dns bool
+  enumValue igmp_query ComputeInstanceFromMachineImageIgmpQuery
+  scalar internal_ipv6_prefix_length num
+  scalar ipv6_address String
+  reference network GoogleComputeNetwork id
+  reference network_attachment GoogleComputeNetworkAttachment self_link
+  scalar network_ip String
+  enumValue nic_type ComputeInstanceFromMachineImageNicType
+  scalar queue_count num
+  reference security_policy GoogleComputeRegionSecurityPolicy self_link
+  scalar service_class_id String
+  enumValue stack_type ComputeInstanceFromMachineImageStackType
+  reference subnetwork GoogleComputeSubnetwork id
+  scalar subnetwork_project String
+  scalar vlan num
+  helper access_config ComputeInstanceFromMachineImageAccessConfig repeated
+  helper alias_ip_range ComputeInstanceFromMachineImageAliasIpRange repeated
+  helper alias_ipv6_range ComputeInstanceFromMachineImageAliasIpv6Range repeated
+  helper ipv6_access_config ComputeInstanceFromMachineImageIpv6AccessConfig repeated
+helper ComputeInstanceFromMachineImageNetworkPerformanceConfig
+  enumValue total_egress_bandwidth_tier ComputeInstanceFromMachineImageTotalEgressBandwidthTier required
+helper ComputeInstanceFromMachineImageNodeAffinities
+  scalar key String required
+  enumValue operator ComputeInstanceFromMachineImageOperator required
+  scalar values List<String> required
+helper ComputeInstanceFromMachineImageOnInstanceStopAction
+  scalar discard_local_ssd bool
+helper ComputeInstanceFromMachineImageParams
+  scalar resource_manager_tags Map<String, String>
+helper ComputeInstanceFromMachineImagePreemptionNoticeDuration
+  scalar nanos num
+  scalar seconds num required
+helper ComputeInstanceFromMachineImageReservationAffinity
+  scalar type String required
+  helper specific_reservation ComputeInstanceFromMachineImageSpecificReservation
+helper ComputeInstanceFromMachineImageScheduling
+  scalar automatic_restart bool
+  scalar availability_domain num
+  scalar host_error_timeout_seconds num
+  enumValue instance_termination_action ComputeInstanceFromMachineImageInstanceTerminationAction
+  enumValue maintenance_interval ComputeInstanceFromMachineImageMaintenanceInterval
+  scalar min_node_cpus num
+  enumValue on_host_maintenance ComputeInstanceFromMachineImageOnHostMaintenance
+  scalar preemptible bool
+  enumValue provisioning_model ComputeInstanceFromMachineImageProvisioningModel
+  scalar skip_guest_os_shutdown bool
+  scalar termination_time String
+  helper graceful_shutdown ComputeInstanceFromMachineImageGracefulShutdown
+  helper local_ssd_recovery_timeout ComputeInstanceFromMachineImageLocalSsdRecoveryTimeout
+  helper max_run_duration ComputeInstanceFromMachineImageMaxRunDuration
+  helper node_affinities ComputeInstanceFromMachineImageNodeAffinities repeated
+  helper on_instance_stop_action ComputeInstanceFromMachineImageOnInstanceStopAction
+  helper preemption_notice_duration ComputeInstanceFromMachineImagePreemptionNoticeDuration
+helper ComputeInstanceFromMachineImageServiceAccount
+  reference email GoogleServiceAccount email
+  scalar scopes List<String> required
+helper ComputeInstanceFromMachineImageShieldedInstanceConfig
+  scalar enable_integrity_monitoring bool
+  scalar enable_secure_boot bool
+  scalar enable_vtpm bool
+helper ComputeInstanceFromMachineImageSourceMachineImageEncryptionKey
+  reference kms_key_name GoogleKmsCryptoKey id
+  reference kms_key_service_account GoogleServiceAccount email
+  scalar raw_key String
+  scalar rsa_encrypted_key String
+helper ComputeInstanceFromMachineImageSpecificReservation
+  scalar key String required
+  scalar values List<String> required
+helper ComputeInstanceFromMachineImageWorkloadIdentityConfig
+  scalar identity String
+  scalar identity_certificate_enabled bool
+helper ComputeMachineImageEncryptionKey
+  reference kms_key_name GoogleKmsCryptoKey id
+  reference kms_key_service_account GoogleServiceAccount email
+  scalar raw_key String
+helper ComputeMachineImageIamBindingCondition
+  scalar description String
+  scalar expression String required
+  scalar title String required
+helper ComputeMachineImageIamMemberCondition
+  scalar description String
+  scalar expression String required
+  scalar title String required
+helper ComputeMachineImageParams
+  scalar resource_manager_tags Map<String, String>
+helper ComputeNetworkFirewallPolicyPacketMirroringRuleLayer4Configs
+  scalar ip_protocol String required
+  scalar ports List<String>
+helper ComputeNetworkFirewallPolicyPacketMirroringRuleMatch
+  scalar dest_ip_ranges List<String>
+  scalar src_ip_ranges List<String>
+  helper layer4_configs ComputeNetworkFirewallPolicyPacketMirroringRuleLayer4Configs required repeated
+helper ComputeNetworkFirewallPolicyPacketMirroringRuleTargetSecureTags
+  scalar name String
+helper ComputeRegionBackendBucketIamBindingCondition
+  scalar description String
+  scalar expression String required
+  scalar title String required
+helper ComputeRegionBackendBucketIamMemberCondition
+  scalar description String
+  scalar expression String required
+  scalar title String required
+helper ComputeRegionBackendServiceIamBindingCondition
+  scalar description String
+  scalar expression String required
+  scalar title String required
+helper ComputeRegionBackendServiceIamMemberCondition
+  scalar description String
+  scalar expression String required
+  scalar title String required
+helper ComputeRegionNetworkPolicyTrafficClassificationRuleAction
+  enumValue dscp_mode ComputeRegionNetworkPolicyTrafficClassificationRuleDscpMode
+  scalar dscp_value num
+  enumValue traffic_class ComputeRegionNetworkPolicyTrafficClassificationRuleTrafficClass
+  enumValue type ComputeRegionNetworkPolicyTrafficClassificationRuleType
+helper ComputeRegionNetworkPolicyTrafficClassificationRuleLayer4Configs
+  scalar ip_protocol String required
+  scalar ports List<String>
+helper ComputeRegionNetworkPolicyTrafficClassificationRuleMatch
+  scalar dest_ip_ranges List<String>
+  scalar src_ip_ranges List<String>
+  helper layer4_configs ComputeRegionNetworkPolicyTrafficClassificationRuleLayer4Configs required repeated
+helper ComputeRegionNetworkPolicyTrafficClassificationRuleTargetSecureTags
+  reference name GoogleTagsTagValue id
+helper ComputeRegionNetworkPolicyTrafficClassificationRuleTargetSecureTagsChoice .targetSecureTags
+  helper target_secure_tags ComputeRegionNetworkPolicyTrafficClassificationRuleTargetSecureTags required repeated positional
+helper ComputeRegionNetworkPolicyTrafficClassificationRuleTargetServiceAccounts .targetServiceAccounts
+  scalar target_service_accounts List<String> required positional
+helper DataplexDataAssetAccessGroupConfigs
+  scalar access_group String required
+  scalar iam_roles List<String>
+helper FirebaseAiLogicConfigApiKeyChoice .apiKey
+  scalar api_key String required positional
+helper FirebaseAiLogicConfigApiKeyWo .apiKeyWo
+  scalar api_key_wo String required positional
+helper FirebaseAiLogicConfigGenerativeLanguageConfig
+  sealed =apiKey merged
+    api_key FirebaseAiLogicConfigApiKeyChoice
+    api_key_wo FirebaseAiLogicConfigApiKeyWo
+  scalar api_key_wo_version String
+helper FirebaseAiLogicConfigTelemetryConfig
+  enumValue mode FirebaseAiLogicConfigMode
+  scalar sampling_rate num
+helper FirebaseAiLogicConfigTrafficFilter
+  scalar template_only bool
+helper FirebaseExtensionsInstanceConfig
+  scalar allowed_event_types List<String>
+  reference eventarc_channel GoogleEventarcChannel id
+  scalar extension_ref String required
+  scalar extension_version String
+  scalar params Map<String, String> required
+  scalar system_params Map<String, String>
+helper FirebaseHostingChannelExpirationExpireTime .expireTime
+  scalar expire_time String required positional
+helper FirebaseHostingChannelExpirationTtl .ttl
+  scalar ttl String required positional
+helper FirebaseHostingVersionConfig
+  helper headers FirebaseHostingVersionHeaders repeated
+  helper redirects FirebaseHostingVersionRedirects repeated
+  helper rewrites FirebaseHostingVersionRewrites repeated
+helper FirebaseHostingVersionHeaders
+  scalar glob String
+  scalar headers Map<String, String> required
+  scalar regex String
+helper FirebaseHostingVersionRedirects
+  scalar glob String
+  scalar location String required
+  scalar regex String
+  scalar status_code num required
+helper FirebaseHostingVersionRewrites
+  scalar function String
+  scalar glob String
+  scalar path String
+  scalar regex String
+  helper run FirebaseHostingVersionRun
+helper FirebaseHostingVersionRun
+  scalar region String
+  scalar service_id String required
+helper GkeHubMembershipRbacRoleBindingRole
+  enumValue predefined_role GkeHubMembershipRbacRoleBindingPredefinedRole required
+helper KmsFolderKajPolicyConfigDefaultKeyAccessJustificationPolicy
+  enumValue allowed_access_reasons KmsFolderKajPolicyConfigAllowedAccessReasons repeated bare
+helper KmsOrganizationKajPolicyConfigDefaultKeyAccessJustificationPolicy
+  enumValue allowed_access_reasons KmsOrganizationKajPolicyConfigAllowedAccessReasons repeated bare
+helper KmsProjectKajPolicyConfigDefaultKeyAccessJustificationPolicy
+  enumValue allowed_access_reasons KmsProjectKajPolicyConfigAllowedAccessReasons repeated bare
+helper NetworkSecurityAuthorizationPolicyDestinations
+  scalar hosts List<String> required
+  scalar methods List<String> required
+  scalar ports List<num> required
+  helper http_header_match NetworkSecurityAuthorizationPolicyHttpHeaderMatch
+helper NetworkSecurityAuthorizationPolicyHttpHeaderMatch
+  scalar header_name String required
+  scalar regex_match String required
+helper NetworkSecurityAuthorizationPolicyRules
+  helper destinations NetworkSecurityAuthorizationPolicyDestinations repeated
+  helper sources NetworkSecurityAuthorizationPolicySources repeated
+helper NetworkSecurityAuthorizationPolicySources
+  scalar ip_blocks List<String>
+  scalar principals List<String>
+helper NetworkSecuritySacAttachmentSymantecOptions
+  scalar symantec_location_name String
+  scalar symantec_site String
+helper NetworkSecuritySacRealmSymantecOptions
+  scalar secret_path String
+helper OsConfigGuestPoliciesApt
+  enumValue archive_type OsConfigGuestPoliciesArchiveType
+  scalar components List<String> required
+  scalar distribution String required
+  scalar gpg_key String
+  scalar uri String required
+helper OsConfigGuestPoliciesArchiveExtraction
+  scalar artifact_id String required
+  scalar destination String
+  enumValue type OsConfigGuestPoliciesType required
+helper OsConfigGuestPoliciesArtifacts
+  scalar allow_insecure bool
+  scalar id String required
+  helper gcs OsConfigGuestPoliciesGcs
+  helper remote OsConfigGuestPoliciesRemote
+helper OsConfigGuestPoliciesAssignment
+  scalar instance_name_prefixes List<String>
+  reference instances GoogleComputeInstance id repeated bare
+  scalar zones List<String>
+  helper group_labels OsConfigGuestPoliciesGroupLabels repeated
+  helper os_types OsConfigGuestPoliciesOsTypes repeated
+helper OsConfigGuestPoliciesDpkgInstallation
+  scalar artifact_id String required
+helper OsConfigGuestPoliciesFileCopy
+  scalar artifact_id String required
+  scalar destination String required
+  scalar overwrite bool
+  scalar permissions String
+helper OsConfigGuestPoliciesGcs
+  reference bucket GoogleStorageBucket name
+  scalar generation num
+  scalar object String
+helper OsConfigGuestPoliciesGoo
+  scalar name String required
+  scalar url String required
+helper OsConfigGuestPoliciesGroupLabels
+  scalar labels Map<String, String> required
+helper OsConfigGuestPoliciesInstallSteps
+  helper archive_extraction OsConfigGuestPoliciesArchiveExtraction
+  helper dpkg_installation OsConfigGuestPoliciesDpkgInstallation
+  helper file_copy OsConfigGuestPoliciesFileCopy
+  helper file_exec OsConfigGuestPoliciesInstallStepsFileExec
+  helper msi_installation OsConfigGuestPoliciesMsiInstallation
+  helper rpm_installation OsConfigGuestPoliciesRpmInstallation
+  helper script_run OsConfigGuestPoliciesScriptRun
+helper OsConfigGuestPoliciesInstallStepsFileExec
+  scalar allowed_exit_codes String
+  scalar args List<String>
+  scalar artifact_id String
+  scalar local_path String
+helper OsConfigGuestPoliciesMsiInstallation
+  scalar allowed_exit_codes List<num>
+  scalar artifact_id String required
+  scalar flags List<String>
+helper OsConfigGuestPoliciesOsTypes
+  scalar os_architecture String
+  scalar os_short_name String
+  scalar os_version String
+helper OsConfigGuestPoliciesPackageRepositories
+  helper apt OsConfigGuestPoliciesApt
+  helper goo OsConfigGuestPoliciesGoo
+  helper yum OsConfigGuestPoliciesYum
+  helper zypper OsConfigGuestPoliciesZypper
+helper OsConfigGuestPoliciesPackages
+  enumValue desired_state OsConfigGuestPoliciesDesiredState
+  enumValue manager OsConfigGuestPoliciesManager
+  scalar name String required
+helper OsConfigGuestPoliciesRecipes
+  enumValue desired_state OsConfigGuestPoliciesDesiredState
+  scalar name String required
+  scalar version String
+  helper artifacts OsConfigGuestPoliciesArtifacts repeated
+  helper install_steps OsConfigGuestPoliciesInstallSteps repeated
+  helper update_steps OsConfigGuestPoliciesUpdateSteps repeated
+helper OsConfigGuestPoliciesRemote
+  scalar check_sum String
+  scalar uri String
+helper OsConfigGuestPoliciesRpmInstallation
+  scalar artifact_id String required
+helper OsConfigGuestPoliciesScriptRun
+  scalar allowed_exit_codes List<num>
+  enumValue interpreter OsConfigGuestPoliciesInterpreter
+  scalar script String required
+helper OsConfigGuestPoliciesUpdateSteps
+  helper archive_extraction OsConfigGuestPoliciesArchiveExtraction
+  helper dpkg_installation OsConfigGuestPoliciesDpkgInstallation
+  helper file_copy OsConfigGuestPoliciesFileCopy
+  helper file_exec OsConfigGuestPoliciesUpdateStepsFileExec
+  helper msi_installation OsConfigGuestPoliciesMsiInstallation
+  helper rpm_installation OsConfigGuestPoliciesRpmInstallation
+  helper script_run OsConfigGuestPoliciesScriptRun
+helper OsConfigGuestPoliciesUpdateStepsFileExec
+  scalar allowed_exit_codes List<num>
+  scalar args List<String>
+  scalar artifact_id String
+  scalar local_path String
+helper OsConfigGuestPoliciesYum
+  scalar base_url String required
+  scalar display_name String
+  scalar gpg_keys List<String>
+  scalar id String required
+helper OsConfigGuestPoliciesZypper
+  scalar base_url String required
+  scalar display_name String
+  scalar gpg_keys List<String>
+  scalar id String required
+helper PrivilegedAccessManagerSettingsAdminNotifications
+  enumValue grant_activated PrivilegedAccessManagerSettingsGrantActivated
+  enumValue grant_activation_failed PrivilegedAccessManagerSettingsGrantActivationFailed
+  enumValue grant_ended PrivilegedAccessManagerSettingsGrantEnded
+  enumValue grant_externally_modified PrivilegedAccessManagerSettingsGrantExternallyModified
+helper PrivilegedAccessManagerSettingsApproverNotifications
+  enumValue pending_approval PrivilegedAccessManagerSettingsPendingApproval
+helper PrivilegedAccessManagerSettingsCustomNotificationBehavior
+  helper admin_notifications PrivilegedAccessManagerSettingsAdminNotifications
+  helper approver_notifications PrivilegedAccessManagerSettingsApproverNotifications
+  helper requester_notifications PrivilegedAccessManagerSettingsRequesterNotifications
+helper PrivilegedAccessManagerSettingsDisableAllNotifications
+helper PrivilegedAccessManagerSettingsEmailNotificationSettingsCustomNotificationBehavior .customNotificationBehavior
+  helper custom_notification_behavior PrivilegedAccessManagerSettingsCustomNotificationBehavior required positional
+helper PrivilegedAccessManagerSettingsEmailNotificationSettingsDisableAllNotifications .disableAllNotifications
+  helper disable_all_notifications PrivilegedAccessManagerSettingsDisableAllNotifications positional
+helper PrivilegedAccessManagerSettingsRequesterNotifications
+  enumValue entitlement_assigned PrivilegedAccessManagerSettingsEntitlementAssigned
+  enumValue grant_activated PrivilegedAccessManagerSettingsGrantActivated
+  enumValue grant_activation_failed PrivilegedAccessManagerSettingsGrantActivationFailed
+  enumValue grant_denied PrivilegedAccessManagerSettingsGrantDenied
+  enumValue grant_ended PrivilegedAccessManagerSettingsGrantEnded
+  enumValue grant_expired PrivilegedAccessManagerSettingsGrantExpired
+  enumValue grant_externally_modified PrivilegedAccessManagerSettingsGrantExternallyModified
+  enumValue grant_revoked PrivilegedAccessManagerSettingsGrantRevoked
+helper PrivilegedAccessManagerSettingsServiceAccountApproverSettings
+  scalar enabled bool
+helper RuntimeconfigConfigIamBindingCondition
+  scalar description String
+  scalar expression String required
+  scalar title String required
+helper RuntimeconfigConfigIamMemberCondition
+  scalar description String
+  scalar expression String required
+  scalar title String required
+helper SecurityScannerScanConfigAuthentication
+  helper custom_account SecurityScannerScanConfigCustomAccount
+  helper google_account SecurityScannerScanConfigGoogleAccount
+helper SecurityScannerScanConfigCustomAccount
+  scalar login_url String required
+  scalar password String required
+  scalar username String required
+helper SecurityScannerScanConfigGoogleAccount
+  scalar password String required
+  scalar username String required
+helper SecurityScannerScanConfigSchedule
+  scalar interval_duration_days num required
+  scalar schedule_time String
+helper TpuV2QueuedResourceNetworkConfig
+  scalar can_ip_forward bool
+  scalar enable_external_ips bool
+  reference network GoogleComputeNetwork id
+  scalar queue_count num
+  reference subnetwork GoogleComputeSubnetwork id
+helper TpuV2QueuedResourceNode
+  scalar accelerator_type String
+  scalar description String
+  scalar runtime_version String required
+  helper network_config TpuV2QueuedResourceNetworkConfig
+helper TpuV2QueuedResourceNodeSpec
+  scalar node_id String
+  scalar parent String required
+  helper node TpuV2QueuedResourceNode required
+helper TpuV2QueuedResourceTpu
+  helper node_spec TpuV2QueuedResourceNodeSpec repeated
+helper TpuV2VmAcceleratorConfig
+  scalar topology String required
+  enumValue type TpuV2VmType required
+helper TpuV2VmAcceleratorConfigChoice .acceleratorConfig
+  helper accelerator_config TpuV2VmAcceleratorConfig required positional
+helper TpuV2VmAcceleratorType .acceleratorType
+  scalar accelerator_type String required positional
+helper TpuV2VmDataDisks
+  enumValue mode TpuV2VmMode
+  reference source_disk GoogleComputeDisk id required
+helper TpuV2VmNetworkConfig
+  scalar can_ip_forward bool
+  scalar enable_external_ips bool
+  reference network GoogleComputeNetwork id
+  scalar queue_count num
+  reference subnetwork GoogleComputeSubnetwork id
+helper TpuV2VmNetworkConfigChoice .networkConfig
+  helper network_config TpuV2VmNetworkConfig required positional
+helper TpuV2VmNetworkConfigs
+  scalar can_ip_forward bool
+  scalar enable_external_ips bool
+  reference network GoogleComputeNetwork id
+  scalar queue_count num
+  reference subnetwork GoogleComputeSubnetwork id
+helper TpuV2VmNetworkConfigsChoice .networkConfigs
+  helper network_configs TpuV2VmNetworkConfigs required repeated positional
+helper TpuV2VmSchedulingConfig
+  scalar preemptible bool
+  scalar reserved bool
+  scalar spot bool
+helper TpuV2VmServiceAccount
+  reference email GoogleServiceAccount email
+  scalar scope List<String>
+helper TpuV2VmShieldedInstanceConfig
+  scalar enable_secure_boot bool required
+helper VertexAiEndpointIamBindingCondition
+  scalar description String
+  scalar expression String required
+  scalar title String required
+helper VertexAiEndpointIamMemberCondition
+  scalar description String
+  scalar expression String required
+  scalar title String required
+helper VertexAiFeatureGroupIamBindingCondition
+  scalar description String
+  scalar expression String required
+  scalar title String required
+helper VertexAiFeatureGroupIamMemberCondition
+  scalar description String
+  scalar expression String required
+  scalar title String required
+helper VertexAiFeatureOnlineStoreFeatureviewIamBindingCondition
+  scalar description String
+  scalar expression String required
+  scalar title String required
+helper VertexAiFeatureOnlineStoreFeatureviewIamMemberCondition
+  scalar description String
+  scalar expression String required
+  scalar title String required
+helper VertexAiFeatureOnlineStoreIamBindingCondition
+  scalar description String
+  scalar expression String required
+  scalar title String required
+helper VertexAiFeatureOnlineStoreIamMemberCondition
+  scalar description String
+  scalar expression String required
+  scalar title String required
+helper VertexAiFeaturestoreEntitytypeIamBindingCondition
+  scalar description String
+  scalar expression String required
+  scalar title String required
+helper VertexAiFeaturestoreEntitytypeIamMemberCondition
+  scalar description String
+  scalar expression String required
+  scalar title String required
+helper VertexAiFeaturestoreIamBindingCondition
+  scalar description String
+  scalar expression String required
+  scalar title String required
+helper VertexAiFeaturestoreIamMemberCondition
+  scalar description String
+  scalar expression String required
+  scalar title String required
+helper VertexAiMetadataStoreEncryptionSpec
+  reference kms_key_name GoogleKmsCryptoKey id
+enum ArtifactRegistryVpcscConfigVpcscPolicy
+  DENY deny
+  ALLOW allow
+enum BigqueryAnalyticsHubDataExchangeSubscriptionRefreshPolicy
+  ON_READ onRead
+  ON_STALE onStale
+  NEVER never
+enum CesEvaluationTaskCompletionBehavior
+  TASK_SATISFIED taskSatisfied
+  TASK_REJECTED taskRejected
+enum CesEvaluationUserGoalBehavior
+  USER_GOAL_SATISFIED userGoalSatisfied
+  USER_GOAL_REJECTED userGoalRejected
+  USER_GOAL_IGNORED userGoalIgnored
+enum CesSecuritySettingsEnforcementScope
+  ENFORCEMENT_SCOPE_UNSPECIFIED enforcementScopeUnspecified
+  VPCSC_ONLY vpcscOnly
+  ALWAYS always
+enum ComputeFutureReservationCommitmentPlan
+  INVALID invalid
+  THIRTY_SIX_MONTH thirtySixMonth
+  TWELVE_MONTH twelveMonth
+enum ComputeFutureReservationDeploymentType
+  DENSE dense
+  FLEXIBLE flexible
+enum ComputeFutureReservationInterface
+  SCSI scsi
+  NVME nvme
+enum ComputeFutureReservationMaintenanceInterval
+  PERIODIC periodic
+enum ComputeFutureReservationMode
+  CALENDAR calendar
+  DEFAULT defaultCase
+enum ComputeFutureReservationPlanningStatus
+  DRAFT draft
+  SUBMITTED submitted
+enum ComputeFutureReservationPreviousCommitmentTerms
+  EXTEND extend
+enum ComputeFutureReservationSchedulingType
+  GROUPED grouped
+  INDEPENDENT independent
+enum ComputeFutureReservationShareType
+  LOCAL local
+  SPECIFIC_PROJECTS specificProjects
+enum ComputeFutureReservationVmFamily
+  VM_FAMILY_CLOUD_TPU_DEVICE_CT3 vmFamilyCloudTpuDeviceCt3
+  VM_FAMILY_CLOUD_TPU_LITE_DEVICE_CT5L vmFamilyCloudTpuLiteDeviceCt5l
+  VM_FAMILY_CLOUD_TPU_LITE_POD_SLICE_CT5LP vmFamilyCloudTpuLitePodSliceCt5lp
+  VM_FAMILY_CLOUD_TPU_LITE_POD_SLICE_CT6E vmFamilyCloudTpuLitePodSliceCt6e
+  VM_FAMILY_CLOUD_TPU_POD_SLICE_CT3P vmFamilyCloudTpuPodSliceCt3p
+  VM_FAMILY_CLOUD_TPU_POD_SLICE_CT4P vmFamilyCloudTpuPodSliceCt4p
+  VM_FAMILY_CLOUD_TPU_POD_SLICE_CT5P vmFamilyCloudTpuPodSliceCt5p
+enum ComputeFutureReservationWorkloadType
+  BATCH batch
+  SERVING serving
+  UNSPECIFIED unspecified
+enum ComputeInstanceFromMachineImageConfidentialInstanceType
+  BMSAI bmsai
+  CCA cca
+  SEV sev
+  SEV_SNP sevSnp
+  TDX tdx
+enum ComputeInstanceFromMachineImageDesiredStatus
+  RUNNING running
+  SUSPENDED suspended
+  TERMINATED terminated
+enum ComputeInstanceFromMachineImageIgmpQuery
+  IGMP_QUERY_DISABLED igmpQueryDisabled
+  IGMP_QUERY_V2 igmpQueryV2
+enum ComputeInstanceFromMachineImageInstanceTerminationAction
+  DELETE delete
+  STOP stop
+enum ComputeInstanceFromMachineImageKeyRevocationActionType
+  NONE none
+  STOP stop
+enum ComputeInstanceFromMachineImageMaintenanceInterval
+  AS_NEEDED asNeeded
+  PERIODIC periodic
+  RECURRENT recurrent
+enum ComputeInstanceFromMachineImageNetworkTier
+  FIXED_STANDARD fixedStandard
+  PREMIUM premium
+  STANDARD standard
+  STANDARD_OVERRIDES_FIXED_STANDARD standardOverridesFixedStandard
+enum ComputeInstanceFromMachineImageNicType
+  GVNIC gvnic
+  IDPF idpf
+  IRDMA irdma
+  MRDMA mrdma
+  VIRTIO_NET virtioNet
+enum ComputeInstanceFromMachineImageOnHostMaintenance
+  MIGRATE migrate
+  TERMINATE terminate
+enum ComputeInstanceFromMachineImageOperator
+  IN inCase
+  NOT_IN notIn
+enum ComputeInstanceFromMachineImagePerformanceMonitoringUnit
+  ARCHITECTURAL architectural
+  ENHANCED enhanced
+  STANDARD standard
+enum ComputeInstanceFromMachineImageProvisioningModel
+  FLEX_START flexStart
+  RESERVATION_BOUND reservationBound
+  SPOT spot
+  STANDARD standard
+enum ComputeInstanceFromMachineImageStackType
+  IPV4_IPV6 ipv4Ipv6
+  IPV4_ONLY ipv4Only
+  IPV6_ONLY ipv6Only
+enum ComputeInstanceFromMachineImageTotalEgressBandwidthTier
+  DEFAULT defaultCase
+  TIER_1 tier1
+enum ComputeNetworkFirewallPolicyPacketMirroringRuleDirection
+  INGRESS ingress
+  EGRESS egress
+enum ComputeRegionBackendBucketLoadBalancingScheme
+  INTERNAL_MANAGED internalManaged
+  EXTERNAL_MANAGED externalManaged
+enum ComputeRegionNetworkPolicyTrafficClassificationRuleDscpMode
+  AUTO auto
+  CUSTOM custom
+enum ComputeRegionNetworkPolicyTrafficClassificationRuleTrafficClass
+  TC1 tc1
+  TC2 tc2
+  TC3 tc3
+  TC4 tc4
+  TC5 tc5
+  TC6 tc6
+enum ComputeRegionNetworkPolicyTrafficClassificationRuleType
+  apply_traffic_classification applyTrafficClassification
+enum FirebaseAiLogicConfigMode
+  NONE none
+  ALL all
+enum FirebaseDatabaseInstanceDesiredState
+  ACTIVE active
+  DISABLED disabled
+enum FirebaseDatabaseInstanceType
+  DEFAULT_DATABASE defaultDatabase
+  USER_DATABASE userDatabase
+enum FirebaseHostingCustomDomainCertPreference
+  GROUPED grouped
+  PROJECT_GROUPED projectGrouped
+  DEDICATED dedicated
+enum FirebaseHostingReleaseType
+  DEPLOY deploy
+  ROLLBACK rollback
+  SITE_DISABLE siteDisable
+enum GkeHubMembershipRbacRoleBindingPredefinedRole
+  UNKNOWN unknown
+  ADMIN admin
+  EDIT edit
+  VIEW view
+  ANTHOS_SUPPORT anthosSupport
+enum KmsFolderKajPolicyConfigAllowedAccessReasons
+  CUSTOMER_INITIATED_SUPPORT customerInitiatedSupport
+  GOOGLE_INITIATED_SERVICE googleInitiatedService
+  THIRD_PARTY_DATA_REQUEST thirdPartyDataRequest
+  GOOGLE_INITIATED_REVIEW googleInitiatedReview
+  CUSTOMER_INITIATED_ACCESS customerInitiatedAccess
+  GOOGLE_INITIATED_SYSTEM_OPERATION googleInitiatedSystemOperation
+  REASON_NOT_EXPECTED reasonNotExpected
+  MODIFIED_CUSTOMER_INITIATED_ACCESS modifiedCustomerInitiatedAccess
+  MODIFIED_GOOGLE_INITIATED_SYSTEM_OPERATION modifiedGoogleInitiatedSystemOperation
+  GOOGLE_RESPONSE_TO_PRODUCTION_ALERT googleResponseToProductionAlert
+  CUSTOMER_AUTHORIZED_WORKFLOW_SERVICING customerAuthorizedWorkflowServicing
+enum KmsOrganizationKajPolicyConfigAllowedAccessReasons
+  CUSTOMER_INITIATED_SUPPORT customerInitiatedSupport
+  GOOGLE_INITIATED_SERVICE googleInitiatedService
+  THIRD_PARTY_DATA_REQUEST thirdPartyDataRequest
+  GOOGLE_INITIATED_REVIEW googleInitiatedReview
+  CUSTOMER_INITIATED_ACCESS customerInitiatedAccess
+  GOOGLE_INITIATED_SYSTEM_OPERATION googleInitiatedSystemOperation
+  REASON_NOT_EXPECTED reasonNotExpected
+  MODIFIED_CUSTOMER_INITIATED_ACCESS modifiedCustomerInitiatedAccess
+  MODIFIED_GOOGLE_INITIATED_SYSTEM_OPERATION modifiedGoogleInitiatedSystemOperation
+  GOOGLE_RESPONSE_TO_PRODUCTION_ALERT googleResponseToProductionAlert
+  CUSTOMER_AUTHORIZED_WORKFLOW_SERVICING customerAuthorizedWorkflowServicing
+enum KmsProjectKajPolicyConfigAllowedAccessReasons
+  CUSTOMER_INITIATED_SUPPORT customerInitiatedSupport
+  GOOGLE_INITIATED_SERVICE googleInitiatedService
+  THIRD_PARTY_DATA_REQUEST thirdPartyDataRequest
+  GOOGLE_INITIATED_REVIEW googleInitiatedReview
+  CUSTOMER_INITIATED_ACCESS customerInitiatedAccess
+  GOOGLE_INITIATED_SYSTEM_OPERATION googleInitiatedSystemOperation
+  REASON_NOT_EXPECTED reasonNotExpected
+  MODIFIED_CUSTOMER_INITIATED_ACCESS modifiedCustomerInitiatedAccess
+  MODIFIED_GOOGLE_INITIATED_SYSTEM_OPERATION modifiedGoogleInitiatedSystemOperation
+  GOOGLE_RESPONSE_TO_PRODUCTION_ALERT googleResponseToProductionAlert
+  CUSTOMER_AUTHORIZED_WORKFLOW_SERVICING customerAuthorizedWorkflowServicing
+enum NetworkSecurityAuthorizationPolicyAction
+  ALLOW allow
+  DENY deny
+enum NetworkSecuritySacRealmSecurityService
+  SECURITY_SERVICE_UNSPECIFIED securityServiceUnspecified
+  PALO_ALTO_PRISMA_ACCESS paloAltoPrismaAccess
+  SYMANTEC_CLOUD_SWG symantecCloudSwg
+enum OsConfigGuestPoliciesArchiveType
+  DEB deb
+  DEB_SRC debSrc
+enum OsConfigGuestPoliciesDesiredState
+  INSTALLED installed
+  UPDATED updated
+  REMOVED removed
+enum OsConfigGuestPoliciesInterpreter
+  SHELL shell
+  POWERSHELL powershell
+enum OsConfigGuestPoliciesManager
+  ANY any
+  APT apt
+  YUM yum
+  ZYPPER zypper
+  GOO goo
+enum OsConfigGuestPoliciesType
+  TAR tar
+  TAR_GZIP tarGzip
+  TAR_BZIP tarBzip
+  TAR_LZMA tarLzma
+  TAR_XZ tarXz
+  ZIP zip
+enum PrivilegedAccessManagerSettingsEntitlementAssigned
+  NOTIFICATION_MODE_UNSPECIFIED notificationModeUnspecified
+  ENABLED enabled
+  DISABLED disabled
+enum PrivilegedAccessManagerSettingsGrantActivated
+  NOTIFICATION_MODE_UNSPECIFIED notificationModeUnspecified
+  ENABLED enabled
+  DISABLED disabled
+enum PrivilegedAccessManagerSettingsGrantActivationFailed
+  NOTIFICATION_MODE_UNSPECIFIED notificationModeUnspecified
+  ENABLED enabled
+  DISABLED disabled
+enum PrivilegedAccessManagerSettingsGrantDenied
+  NOTIFICATION_MODE_UNSPECIFIED notificationModeUnspecified
+  ENABLED enabled
+  DISABLED disabled
+enum PrivilegedAccessManagerSettingsGrantEnded
+  NOTIFICATION_MODE_UNSPECIFIED notificationModeUnspecified
+  ENABLED enabled
+  DISABLED disabled
+enum PrivilegedAccessManagerSettingsGrantExpired
+  NOTIFICATION_MODE_UNSPECIFIED notificationModeUnspecified
+  ENABLED enabled
+  DISABLED disabled
+enum PrivilegedAccessManagerSettingsGrantExternallyModified
+  NOTIFICATION_MODE_UNSPECIFIED notificationModeUnspecified
+  ENABLED enabled
+  DISABLED disabled
+enum PrivilegedAccessManagerSettingsGrantRevoked
+  NOTIFICATION_MODE_UNSPECIFIED notificationModeUnspecified
+  ENABLED enabled
+  DISABLED disabled
+enum PrivilegedAccessManagerSettingsPendingApproval
+  NOTIFICATION_MODE_UNSPECIFIED notificationModeUnspecified
+  ENABLED enabled
+  DISABLED disabled
+enum SecurityScannerScanConfigExportToSecurityCommandCenter
+  ENABLED enabled
+  DISABLED disabled
+enum SecurityScannerScanConfigTargetPlatforms
+  APP_ENGINE appEngine
+  COMPUTE compute
+enum SecurityScannerScanConfigUserAgent
+  USER_AGENT_UNSPECIFIED userAgentUnspecified
+  CHROME_LINUX chromeLinux
+  CHROME_ANDROID chromeAndroid
+  SAFARI_IPHONE safariIphone
+enum TpuV2VmMode
+  READ_WRITE readWrite
+  READ_ONLY readOnly
+enum TpuV2VmType
+  V2 v2
+  V3 v3
+  V4 v4
+  V5LITE_POD v5litePod
+  V5P v5p
+  V6E v6e
+end
+''');

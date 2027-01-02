@@ -88,6 +88,7 @@ final class MigrateEntryData {
     required this.slots,
     required this.getters,
     this.principal = false,
+    this.sensitiveFields = const [],
   });
 
   final String tfType;
@@ -98,6 +99,7 @@ final class MigrateEntryData {
   final List<MigrateSlotData> slots;
   final List<MigrateGetterData> getters;
   final bool principal;
+  final List<String> sensitiveFields;
 }
 
 final class MigrateEntryBuild {

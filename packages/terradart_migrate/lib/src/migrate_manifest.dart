@@ -229,6 +229,7 @@ final class MigrateEntry {
     required this.slots,
     required this.getters,
     this.principal = false,
+    this.sensitiveFields = const [],
   });
 
   /// Terraform type string, e.g. `google_pubsub_topic`.
@@ -256,6 +257,11 @@ final class MigrateEntry {
   /// Whether the wrapper has a `principal` getter, the `IamPrincipal` its
   /// `member` attribute reads.
   final bool principal;
+
+  /// Sensitive field paths (dotted) of [tfType], the same list the
+  /// catalog's `CatalogEntry.sensitiveFields` holds. A migrator never copies
+  /// a literal at one of these paths into Dart.
+  final List<String> sensitiveFields;
 }
 
 /// The whole manifest of one provider package: one [MigrateEntry] per
@@ -265,7 +271,9 @@ final class MigrateEntry {
 /// This type is **hand-written**; only the `<package>MigrateManifest` values
 /// in the generated `lib/src/manifest/*.g.dart` files are produced by
 /// `terradart wrap --migrate-manifest`. Edit this type by hand; never
-/// hand-edit a generated value.
+/// hand-edit a generated value. A generated manifest holds its content
+/// encoded and decodes it the first time [entries], [helpers], [enums] or
+/// [caseInsensitiveEnums] is read, or [entryFor] finds an entry.
 final class MigrateManifest {
   /// Creates the manifest of [package].
   const MigrateManifest({
@@ -301,5 +309,67 @@ final class MigrateManifest {
       if (e.tfType == tfType && e.kind == kind) return e;
     }
     return null;
+  }
+}
+
+/// A [MigrateManifest] of [package] whose content [decode] supplies on first
+/// use. [mayHold] answers, before that, whether an entry for a Terraform
+/// type can exist, so a lookup that misses every earlier manifest of a
+/// lookup chain decodes none of them.
+///
+/// Not part of the public API: `migrate_manifest_decoder.dart` calls it.
+MigrateManifest deferredMigrateManifest(
+  String package,
+  MigrateManifest Function() decode,
+  bool Function(String tfType) mayHold,
+) => _DeferredManifest(package, decode, mayHold);
+
+final class _DeferredManifest extends MigrateManifest {
+  _DeferredManifest(String package, this._decode, this._mayHold)
+    : super(
+        package: package,
+        entries: const [],
+        helpers: const {},
+        enums: const {},
+      );
+
+  MigrateManifest Function()? _decode;
+  bool Function(String tfType)? _mayHold;
+  MigrateManifest? _content;
+  final _resources = <String, MigrateEntry>{};
+  final _dataSources = <String, MigrateEntry>{};
+
+  MigrateManifest get _decoded => _content ?? _load();
+
+  MigrateManifest _load() {
+    final content = _decode!();
+    for (final e in content.entries) {
+      final index = e.kind == CatalogKind.resource ? _resources : _dataSources;
+      index[e.tfType] ??= e;
+    }
+    _decode = null;
+    _mayHold = null;
+    return _content = content;
+  }
+
+  @override
+  List<MigrateEntry> get entries => _decoded.entries;
+
+  @override
+  Map<String, MigrateHelper> get helpers => _decoded.helpers;
+
+  @override
+  Map<String, MigrateEnum> get enums => _decoded.enums;
+
+  @override
+  bool get caseInsensitiveEnums => _decoded.caseInsensitiveEnums;
+
+  @override
+  MigrateEntry? entryFor(String tfType, CatalogKind kind) {
+    if (_content == null) {
+      if (!_mayHold!(tfType)) return null;
+      _load();
+    }
+    return (kind == CatalogKind.resource ? _resources : _dataSources)[tfType];
   }
 }

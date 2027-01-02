@@ -92,10 +92,7 @@ MigratedStack migrateStack(
   Map<String, LocalModule> localModules = const {},
 }) {
   final names = stackNames(name);
-  final ctx = EmitContext(
-    manifests: manifests ?? allMigrateManifests,
-    sensitive: SensitiveIndex.fromCatalogs(),
-  );
+  final ctx = EmitContext(manifests: manifests ?? allMigrateManifests);
   final emitted = StackEmitter(
     module,
     ctx: ctx,

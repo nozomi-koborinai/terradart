@@ -98,8 +98,8 @@ enum WrapGate {
 }
 
 /// Lanes `tool/reference_debt.dart` checks, each with the lanes whose
-/// factories its inputs may name. Declared here because importing that file
-/// compiles every migration manifest into each tool that reads this one.
+/// factories its inputs may name. Declared here so that the tools reading
+/// this file need not import `reference_debt.dart` and the migrator with it.
 Map<String, List<String>> referenceDebtLanes(List<WrapLane> lanes) => {
   for (final lane in lanes)
     if (lane.references == ReferenceMode.typed)

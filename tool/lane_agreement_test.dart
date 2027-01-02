@@ -273,16 +273,36 @@ void main() {
     }
   });
 
-  test('the migrator sensitive index imports every lane catalog', () {
-    final context = File(
-      'packages/terradart_migrate/lib/src/emit/context.dart',
-    ).readAsStringSync();
+  test('every lane manifest carries the sensitive fields of its catalog', () {
+    final sensitive = RegExp(
+      r'^    sensitiveFields: <String>\[([^\]]*)\],$',
+      multiLine: true,
+    );
+    final path = RegExp("'([^']*)'");
     for (final lane in lanes) {
-      expect(
-        context,
-        contains("package:${packageOf(lane)}/catalog.dart"),
-        reason: lane.name,
-      );
+      final catalog = File(
+        '${lane.outputPackage}/lib/src/_catalog.g.dart',
+      ).readAsStringSync();
+      final entries = parseCatalogEntries(catalog);
+      final fields = [
+        for (final m in sensitive.allMatches(catalog))
+          [for (final f in path.allMatches(m[1]!)) f[1]!],
+      ];
+      expect(entries, isNotEmpty, reason: lane.name);
+      expect(fields, hasLength(entries.length), reason: lane.name);
+      final manifest = manifestForPackage(packageOf(lane))!;
+      expect(manifest.entries, hasLength(entries.length), reason: lane.name);
+      for (final (i, e) in entries.indexed) {
+        final entry = manifest.entryFor(
+          e.tfType,
+          CatalogKind.values.byName(e.kind),
+        );
+        expect(
+          entry?.sensitiveFields,
+          fields[i],
+          reason: '${lane.name} ${e.kind} ${e.tfType}',
+        );
+      }
     }
   });
 
