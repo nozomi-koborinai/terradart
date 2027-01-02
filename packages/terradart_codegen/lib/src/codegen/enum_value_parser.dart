@@ -1,10 +1,31 @@
 import 'dart:convert';
 
-List<String>? parseEnumValuesFromDescription(String? description) {
-  if (description == null || describesOpenSet(description)) return null;
+final RegExp _bracket = RegExp(r'Possible values:\s*(\[[^\]]+\])');
+final RegExp _validAre = RegExp(
+  r'Valid values are:\s*([^.]+)\.',
+  caseSensitive: false,
+);
+final RegExp _doubleQuoted = RegExp(r'"([^"]+)"');
+final RegExp _parenthetical = RegExp(r'\([^()]*\)');
+final RegExp _listToken = RegExp(_token);
+final RegExp _bulletToken = RegExp('\\*\\s+($_token)');
+final RegExp _definitionToken = RegExp('(?:^|\\n)\\s*($_plainToken)\\s*:');
+final RegExp _quotes = RegExp('^["\'`]|["\'`]\$');
+final RegExp _escaped = RegExp(r'\\(.)');
 
-  final bracket = RegExp(r'Possible values:\s*(\[[^\]]+\])');
-  final m = bracket.firstMatch(description);
+List<String>? parseEnumValuesFromDescription(String? description) {
+  if (description == null) return null;
+  // Every rule below needs one of these literals, and most descriptions
+  // hold none of them.
+  final listed =
+      description.contains('values') || description.contains('options');
+  final oneOf = description.contains('of');
+  final either = description.contains('ither');
+  final validAre = description.contains(':') && _mayHoldValidAre(description);
+  if (!listed && !oneOf && !either && !validAre) return null;
+  if (describesOpenSet(description)) return null;
+
+  final m = listed ? _bracket.firstMatch(description) : null;
   if (m != null) {
     try {
       final vals = jsonDecode(m.group(1)!.replaceAll("'", '"')) as List;
@@ -13,41 +34,57 @@ List<String>? parseEnumValuesFromDescription(String? description) {
     } on FormatException catch (_) {}
   }
 
-  final validAre = RegExp(
-    r'Valid values are:\s*([^.]+)\.',
-    caseSensitive: false,
-  );
-  final vm = validAre.firstMatch(description);
+  final vm = validAre ? _validAre.firstMatch(description) : null;
   if (vm != null) {
-    final quoted = RegExp(
-      r'"([^"]+)"',
-    ).allMatches(vm.group(1)!).map((m) => m.group(1)!).toList();
+    final quoted = _doubleQuoted
+        .allMatches(vm.group(1)!)
+        .map((m) => m.group(1)!)
+        .toList();
     if (quoted.length >= 2) return quoted;
   }
 
-  for (final rule in _listRules) {
+  for (final (i, rule) in _listRules.indexed) {
+    if (!(i == 0 ? listed : (i == 1 ? oneOf : either))) continue;
     final m = rule.firstMatch(description);
     if (m == null) continue;
     final values = _values(
-      m.group(1)!.replaceAll(RegExp(r'\([^()]*\)'), ' '),
-      RegExp(_token),
+      m.group(1)!.replaceAll(_parenthetical, ' '),
+      _listToken,
     );
     if (values.length >= 2) return values;
   }
-  final b = _bulletRule.firstMatch(description);
+  if (!listed && !oneOf) return null;
+  final b = description.contains('*')
+      ? _bulletRule.firstMatch(description)
+      : null;
   if (b != null) {
-    final values = _values(b.group(1)!, RegExp('\\*\\s+($_token)'));
+    final values = _values(b.group(1)!, _bulletToken);
     if (values.length >= 2) return values;
   }
-  final d = _definitionRule.firstMatch(description);
+  final d = description.contains('\n')
+      ? _definitionRule.firstMatch(description)
+      : null;
   if (d != null) {
-    final values = _values(
-      d.group(1)!,
-      RegExp('(?:^|\\n)\\s*($_plainToken)\\s*:'),
-    );
+    final values = _values(d.group(1)!, _definitionToken);
     if (values.length >= 2) return values;
   }
   return null;
+}
+
+/// Whether [description] holds `are:` in any case, which [_validAre] needs.
+bool _mayHoldValidAre(String description) {
+  for (
+    var i = description.indexOf(':', 3);
+    i >= 0;
+    i = description.indexOf(':', i + 1)
+  ) {
+    if (description.codeUnitAt(i - 1) | 0x20 == 0x65 &&
+        description.codeUnitAt(i - 2) | 0x20 == 0x72 &&
+        description.codeUnitAt(i - 3) | 0x20 == 0x61) {
+      return true;
+    }
+  }
+  return false;
 }
 
 bool describesOpenSet(String description) => _openSet.hasMatch(description);
@@ -63,10 +100,7 @@ final RegExp _openSet = RegExp(
 List<String> _values(String list, RegExp token) {
   final values = <String>{
     for (final t in token.allMatches(list))
-      (t.groupCount > 0 ? t.group(1)! : t.group(0)!).replaceAll(
-        RegExp('^["\'`]|["\'`]\$'),
-        '',
-      ),
+      (t.groupCount > 0 ? t.group(1)! : t.group(0)!).replaceAll(_quotes, ''),
   }.toList();
   return values.any(_formatChars.hasMatch) ? const [] : values;
 }
@@ -139,13 +173,13 @@ final RegExp _expressionLead = RegExp(
 );
 
 List<String>? parseAvailableValues(String? description) {
-  if (description == null || _expressionLead.hasMatch(description)) {
+  if (description == null || !description.contains('Available values:')) {
     return null;
   }
   final m = _availableValues.firstMatch(description);
-  if (m == null) return null;
+  if (m == null || _expressionLead.hasMatch(description)) return null;
   return [
     for (final q in _quoted.allMatches(m.group(1)!))
-      q.group(1)!.replaceAllMapped(RegExp(r'\\(.)'), (e) => e.group(1)!),
+      q.group(1)!.replaceAllMapped(_escaped, (e) => e.group(1)!),
   ];
 }

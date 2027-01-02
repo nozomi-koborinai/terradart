@@ -421,15 +421,15 @@ class MmYamlParser {
   // Matches Magic Modules' google.Underscore (keeps acronym runs together, e.g.
   // IPProtocol -> ip_protocol).
   String _toSnakeCase(String camel) => camel
-      .replaceAllMapped(
-        RegExp('([A-Z]+)([A-Z][a-z])'),
-        (m) => '${m[1]}_${m[2]}',
-      )
-      .replaceAllMapped(RegExp(r'([a-z\d])([A-Z])'), (m) => '${m[1]}_${m[2]}')
+      .replaceAllMapped(_acronymEnd, (m) => '${m[1]}_${m[2]}')
+      .replaceAllMapped(_wordStart, (m) => '${m[1]}_${m[2]}')
       .replaceFirst('-', '_')
       .replaceFirst('.', '_')
       .toLowerCase();
 }
+
+final RegExp _acronymEnd = RegExp('([A-Z]+)([A-Z][a-z])');
+final RegExp _wordStart = RegExp(r'([a-z\d])([A-Z])');
 
 final class _Relations {
   final exactlyOne = <List<String>>[];
