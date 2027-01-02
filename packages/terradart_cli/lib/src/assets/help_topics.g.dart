@@ -20,9 +20,11 @@ Give every command --no-input --json:
     apply.
   - Read ok, exitCode, error.code, error.choices and next from stdout
     instead of parsing the log on stderr (terradart help json).
-  - 10 means the Dart entry point failed: fix the Stack. 12 means the
-    engine failed: error.engineExitCode is its code, and the reason is on
-    stderr.
+  - 10 means the Dart entry point failed: fix the Stack. error.issues
+    lists what synth found wrong, each with its code, address and a
+    message that says how to fix it. Without it, the reason is on stderr.
+  - 12 means the engine failed: error.engineExitCode is its code, and the
+    reason is on stderr.
 
 terradart migrate never asks and rejects --no-input after migrate (exit
 64); its --json prints the --report as JSON, not this result.
@@ -184,7 +186,8 @@ Each exit code means one thing, whichever step failed.
   4   skill_drift: skill status --check found the agent skill missing,
       older, newer or edited
   5   local_edits: skill update kept a skill with local edits
-  10  synth_failed: the entry point exited non-zero
+  10  synth_failed: the entry point exited non-zero; with --json,
+      error.issues lists what synth found wrong with the Stack
   11  engine_unavailable: no engine on PATH, a missing engine_path, or the
       OpenTofu download or its checksum failed
   12  engine_failed: init, plan, apply, validate, output ... failed; with
@@ -243,7 +246,10 @@ implies --no-input, and goes before or after the command.
   keys           its keys; never the values
   notices        one-line warnings: skill_outdated, skill_newer
   error          on failure: code (terradart help exit-codes), message,
-                 and flag, choices, engineExitCode when they apply
+                 and flag, choices, engineExitCode, issues when they apply
+  error.issues   synth_failed: why the Stack cannot be synthesized, each
+                 with code, stack, address, message (what to fix), env
+                 under runEnvironments, and facts such as target or field
   next           commands to run next
 
 A field that does not apply is left out. terradart migrate --report --json

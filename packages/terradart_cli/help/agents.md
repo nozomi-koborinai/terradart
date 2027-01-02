@@ -12,9 +12,11 @@ Give every command --no-input --json:
     apply.
   - Read ok, exitCode, error.code, error.choices and next from stdout
     instead of parsing the log on stderr (terradart help json).
-  - 10 means the Dart entry point failed: fix the Stack. 12 means the
-    engine failed: error.engineExitCode is its code, and the reason is on
-    stderr.
+  - 10 means the Dart entry point failed: fix the Stack. error.issues
+    lists what synth found wrong, each with its code, address and a
+    message that says how to fix it. Without it, the reason is on stderr.
+  - 12 means the engine failed: error.engineExitCode is its code, and the
+    reason is on stderr.
 
 terradart migrate never asks and rejects --no-input after migrate (exit
 64); its --json prints the --report as JSON, not this result.

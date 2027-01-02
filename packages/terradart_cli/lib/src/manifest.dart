@@ -87,3 +87,36 @@ final class ManifestRoot {
 
   final List<String> dartDefines;
 }
+
+/// The environment variable that names the file in which `Stack.writeTo`
+/// reports why a Stack cannot be synthesized.
+const synthIssuesVariable = 'TERRADART_SYNTH_ISSUES';
+
+/// The issues in [file], each with a `code`, `address` and `message` and
+/// whatever else `terradart_core` says about it. Empty when there is no
+/// such file or this terradart cannot read it: the entry point's own
+/// output on stderr still holds the reason.
+List<Map<String, Object?>> readSynthIssues(File file) {
+  if (!file.existsSync()) return const [];
+  try {
+    final json = jsonDecode(file.readAsStringSync());
+    if (json case {'version': 1, 'issues': final List<Object?> issues}) {
+      final read = <Map<String, Object?>>[];
+      for (final issue in issues) {
+        if (issue
+            case {'code': String(), 'address': String(), 'message': String()} &&
+                final Map<String, Object?> fields) {
+          read.add(fields);
+        } else {
+          return const [];
+        }
+      }
+      return read;
+    }
+  } on FormatException {
+    return const [];
+  } on FileSystemException {
+    return const [];
+  }
+  return const [];
+}

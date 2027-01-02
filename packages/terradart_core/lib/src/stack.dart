@@ -13,6 +13,7 @@ import 'synth/app_exports_emitter.dart';
 import 'synth/stack_synth.dart';
 import 'synth/stack_validator.dart';
 import 'synth/synth_issue.dart';
+import 'synth/synth_issue_report.dart';
 import 'tf_arg.dart';
 import 'tf_moved.dart';
 import 'tf_output.dart';
@@ -849,21 +850,38 @@ abstract base class Stack {
   /// parent directories), rewritten in full on every synth so a removed
   /// constant or output never survives in it. Synth runs before any write,
   /// so a failure leaves both files untouched.
-  Future<void> writeTo([String outDir = 'tf-out']) async {
-    final result = synth();
+  ///
+  /// Under the `terradart` command, a [SynthException]'s issues also go to
+  /// that command, which lists them as `error.issues` with `--json`.
+  Future<void> writeTo([String outDir = 'tf-out']) => writeStack(this, outDir);
+}
 
-    await Directory(outDir).create(recursive: true);
-    await File(
-      '$outDir/main.tf.json',
-    ).writeAsString(const JsonEncoder.withIndent('  ').convert(result.tfJson));
+/// [Stack.writeTo], naming the [environment] the Stack was built for when
+/// it reports issues.
+Future<void> writeStack(
+  Stack stack,
+  String outDir, {
+  String? environment,
+}) async {
+  final SynthResult result;
+  try {
+    result = stack.synth();
+  } on SynthException catch (e) {
+    await reportSynthIssues(e, environment: environment);
+    rethrow;
+  }
 
-    final path = result.dartSourcePath;
-    final source = result.dartSource;
-    if (path != null && source != null) {
-      final f = File(path);
-      await f.parent.create(recursive: true);
-      await f.writeAsString(source);
-    }
+  await Directory(outDir).create(recursive: true);
+  await File(
+    '$outDir/main.tf.json',
+  ).writeAsString(const JsonEncoder.withIndent('  ').convert(result.tfJson));
+
+  final path = result.dartSourcePath;
+  final source = result.dartSource;
+  if (path != null && source != null) {
+    final f = File(path);
+    await f.parent.create(recursive: true);
+    await f.writeAsString(source);
   }
 }
 

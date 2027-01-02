@@ -135,6 +135,9 @@ final class Workflow {
 
   File get _manifest => File(p.join(_root, '.terradart', 'manifest.json'));
 
+  File get _synthIssues =>
+      File(p.join(_root, '.terradart', 'synth-issues.json'));
+
   Future<void> synth() async {
     final entry = request.config.entrypoint;
     if (!File(p.join(_root, entry)).existsSync()) {
@@ -148,14 +151,22 @@ final class Workflow {
     final args = request.entryArgs;
     console.out('> dart run $entry${args.isEmpty ? '' : ' ${args.join(' ')}'}');
     if (_manifest.existsSync()) _manifest.deleteSync();
+    if (_synthIssues.existsSync()) _synthIssues.deleteSync();
     _ignoreStateDir(_manifest.parent);
     final code = await runner.stream(
       dart,
       ['run', entry, ...args],
       workingDirectory: _root,
-      environment: {manifestVariable: _manifest.path},
+      environment: {
+        manifestVariable: _manifest.path,
+        if (console.result != null) synthIssuesVariable: _synthIssues.path,
+      },
       toStderr: console.result != null,
     );
+    final issues = code == 0
+        ? const <Map<String, Object?>>[]
+        : readSynthIssues(_synthIssues);
+    if (_synthIssues.existsSync()) _synthIssues.deleteSync();
     if (code != 0) {
       final from = request.envSource == EnvSource.variable
           ? ' (--env ${request.env} comes from $envVariable)'
@@ -169,6 +180,7 @@ final class Workflow {
                   : ExitCode.projectConfig)
             : ExitCode.synthFailed,
         flag: isUsageError ? '--env' : null,
+        issues: isUsageError ? const [] : issues,
       );
     }
     _target = null;

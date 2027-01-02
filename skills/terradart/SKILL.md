@@ -3,7 +3,7 @@ name: terradart
 description: Write Terradart infrastructure code (Dart that synthesizes Terraform JSON). Use when a task mentions Terradart, a Dart `Stack`, `terradart_google` / `terradart_aws` / `terradart_azure` / `terradart_cloudflare` / `terradart_appwrite` / `terradart_supabase` / `terradart_google_beta`, or translating Terraform (`.tf`) into Dart.
 metadata:
   terradart-version: "0.40.0"
-  terradart-sha256: "ec16816cb85f683c1de36e8df407b4da2e35becbfe2d67aff067d05b8f74fd41"
+  terradart-sha256: "02b0773d18abfb1e75df80de0f70bb247b6d2039e9642b15f551db5d074947a2"
 ---
 
 # Terradart
@@ -214,7 +214,7 @@ terradart synth                    # runs bin/infra.dart, which writes tf-out/
 terradart validate [--env <member>]  # synth, init -backend=false, validate
 ```
 
-Synth reports every issue that keeps the Stack from synthesizing (an unregistered reference, a sensitive literal, a missing provider) at once. `terradart validate` is the next check: it needs no credentials, backend, or state. `terradart plan` (section 6) is the one that does, once those credentials are in the environment. With several environments, pass `--env` or set `TERRADART_ENV` (section 6).
+Synth reports every issue that keeps the Stack from synthesizing (an unregistered reference, a sensitive literal, a missing provider) at once, and with `--json` lists them in `error.issues`. `terradart validate` is the next check: it needs no credentials, backend, or state. `terradart plan` (section 6) is the one that does, once those credentials are in the environment. With several environments, pass `--env` or set `TERRADART_ENV` (section 6).
 
 ## 6. Deploy
 
@@ -233,7 +233,7 @@ terradart outputs    # synth, init, then writes the define file from the applied
 
 `dart install` puts `terradart` in `$DART_DATA_HOME/install/bin`, which must be on `PATH` (see [Install](https://terradart.dev/docs/cli/#install) for macOS, Linux, and Windows defaults, the macOS zsh snippet, and `dart uninstall terradart_cli`). Arguments after `--` go to the engine (`terradart plan -- -target=...`), and `--no-synth` reuses the last synth.
 
-Run every `terradart` command with `--no-input --json`: it then never waits for an answer (it also stops asking in `CI` and in an agent's shell it recognizes), and stdout is one JSON object — read `ok`, `error.code`, `error.choices` and `next` from it instead of parsing the log on stderr. Where it needs an answer, it exits 3 (`apply` / `destroy` without `--auto-approve`) or 64 (no `--env`) and `next` holds the command to run; never add `--auto-approve` unless the user asked for the apply. `terradart migrate` is the exception: it never asks, it rejects `--no-input` after `migrate` (exit 64), and its `--json` prints the `--report` as JSON instead of this result. `terradart help agents` and `terradart help exit-codes` print the same rules in the terminal. `terradart apply --dry-run` (and `destroy --dry-run`) stops after the plan, and `terradart outputs --dry-run` lists the define keys without writing them. `terradart plan --detailed-exitcode` exits 2 when there are changes; 10 is the entry point failing (fix the Dart), 12 the engine (`error.engineExitCode`).
+Run every `terradart` command with `--no-input --json`: it then never waits for an answer (it also stops asking in `CI` and in an agent's shell it recognizes), and stdout is one JSON object — read `ok`, `error.code`, `error.choices`, `error.issues` and `next` from it instead of parsing the log on stderr. Where it needs an answer, it exits 3 (`apply` / `destroy` without `--auto-approve`) or 64 (no `--env`) and `next` holds the command to run; never add `--auto-approve` unless the user asked for the apply. `terradart migrate` is the exception: it never asks, it rejects `--no-input` after `migrate` (exit 64), and its `--json` prints the `--report` as JSON instead of this result. `terradart help agents` and `terradart help exit-codes` print the same rules in the terminal. `terradart apply --dry-run` (and `destroy --dry-run`) stops after the plan, and `terradart outputs --dry-run` lists the define keys without writing them. `terradart plan --detailed-exitcode` exits 2 when there are changes; 10 is the entry point failing (fix the Dart: `error.issues` lists each problem synth found with its `code`, `address` and a `message` that says how to fix it; without `error.issues` the reason is on stderr), 12 the engine (`error.engineExitCode`).
 
 **Environments are declared in Dart**, never in `pubspec.yaml`: an enum of your own, any member names, each carrying that environment's values. The Stack takes a member and `bin/infra.dart` hands the members to `runEnvironments`:
 
