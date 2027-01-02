@@ -644,6 +644,7 @@ ReferenceResolution resolveReferences({
     }
   }
 
+  final index = _InputIndex(inputs);
   final inheritedMatched = <String>{};
   for (final rule in rules) {
     final resolved = targetOf(rule.target);
@@ -692,57 +693,57 @@ ReferenceResolution resolveReferences({
     }
     checkAttribute(rule.attribute, 'the rule');
     final matched = <String>{};
-    for (final MapEntry(key: (:type, :data), value: slots) in inputs.entries) {
-      for (final MapEntry(key: path, value: list) in slots.entries) {
-        final key = data ? 'data.$type.$path' : '$type.$path';
-        final twin = '$type.$path';
-        if (rule.slots case final slots?) {
-          if (!slots.hasMatch(path)) continue;
-          if (rule.types case final types? when !types.hasMatch(type)) continue;
-          if (type == rule.target && !path.contains('.')) continue;
-        } else if (!rule.inputs.contains(key)) {
-          if (!rule.inputs.contains(twin) || claimedBy.containsKey(key)) {
-            continue;
-          }
-        }
-        if (claimedBy[key] case 'parents' || 'principals') continue;
-        matched.add(key);
-        if (rule.exclude.contains(key) || rule.exclude.contains(twin)) {
+    final candidates = switch (rule.slots) {
+      final pattern? => index.matching(pattern),
+      null => index.listed(rule.inputs),
+    };
+    for (final c in candidates) {
+      final _Input(:type, :data, :path, :list, :key, :twin, :slots) = c;
+      if (rule.slots != null) {
+        if (rule.types case final types? when !types.hasMatch(type)) continue;
+        if (type == rule.target && !path.contains('.')) continue;
+      } else if (!rule.inputs.contains(key)) {
+        if (!rule.inputs.contains(twin) || claimedBy.containsKey(key)) {
           continue;
         }
-        final other = claimedBy[key];
-        if (other != null) {
-          errors.add('$key: matched by both $other and ${rule.target}');
-          continue;
-        }
-        claimedBy[key] = rule.target;
-        final absorbed = data || path.contains('.')
-            ? const <String>[]
-            : [
-                for (final k in rule.withKeys)
-                  if (slots[k] == false && exported(k)) k,
-              ];
-        for (final k in absorbed) {
-          final other = claimedBy['$type.$k'];
-          if (other != null) {
-            errors.add(
-              '$type.$k: filled by ${rule.target} and matched by $other',
-            );
-          }
-          claimedBy['$type.$k'] = rule.target;
-        }
-        ((data ? byDataSource : byResource)[type] ??=
-            {})[path] = ResolvedReference(
-          target: rule.target,
-          className: snakeToPascal(rule.target),
-          outputDir: targetDir,
-          package: package,
-          attribute:
-              rule.attributes[key] ?? rule.attributes[twin] ?? rule.attribute,
-          list: list,
-          absorbed: absorbed,
-        );
       }
+      if (claimedBy[key] case 'parents' || 'principals') continue;
+      matched.add(key);
+      if (rule.exclude.contains(key) || rule.exclude.contains(twin)) {
+        continue;
+      }
+      final other = claimedBy[key];
+      if (other != null) {
+        errors.add('$key: matched by both $other and ${rule.target}');
+        continue;
+      }
+      claimedBy[key] = rule.target;
+      final absorbed = data || path.contains('.')
+          ? const <String>[]
+          : [
+              for (final k in rule.withKeys)
+                if (slots[k] == false && exported(k)) k,
+            ];
+      for (final k in absorbed) {
+        final other = claimedBy['$type.$k'];
+        if (other != null) {
+          errors.add(
+            '$type.$k: filled by ${rule.target} and matched by $other',
+          );
+        }
+        claimedBy['$type.$k'] = rule.target;
+      }
+      ((data ? byDataSource : byResource)[type] ??=
+          {})[path] = ResolvedReference(
+        target: rule.target,
+        className: snakeToPascal(rule.target),
+        outputDir: targetDir,
+        package: package,
+        attribute:
+            rule.attributes[key] ?? rule.attributes[twin] ?? rule.attribute,
+        list: list,
+        absorbed: absorbed,
+      );
     }
     if (rule.inherited) {
       inheritedMatched.addAll(matched);
@@ -878,6 +879,57 @@ ReferenceResolution resolveReferences({
     principalResources: principalResources,
     principalDataSources: principalDataSources,
   );
+}
+
+final class _Input {
+  _Input(this.order, this.type, this.data, this.path, this.list, this.slots)
+    : twin = '$type.$path',
+      key = data ? 'data.$type.$path' : '$type.$path';
+
+  final int order;
+  final String type;
+  final bool data;
+  final String path;
+  final bool list;
+  final Map<String, bool> slots;
+  final String twin;
+  final String key;
+}
+
+/// Every string input of a lane, built once per resolution. A rule reads the
+/// inputs it can match, in the order the inputs were given, so the cost of a
+/// resolution grows with the inputs and the matches, not with their product.
+final class _InputIndex {
+  _InputIndex(Map<({String type, bool data}), Map<String, bool>> inputs) {
+    var order = 0;
+    for (final MapEntry(key: (:type, :data), value: slots) in inputs.entries) {
+      for (final MapEntry(key: path, value: list) in slots.entries) {
+        final input = _Input(order++, type, data, path, list, slots);
+        (_byPath[path] ??= []).add(input);
+        (_byKey[input.key] ??= []).add(input);
+        if (data) (_byKey[input.twin] ??= []).add(input);
+      }
+    }
+  }
+
+  final _byPath = <String, List<_Input>>{};
+  final _byKey = <String, List<_Input>>{};
+
+  /// The inputs whose path [pattern] matches. The pattern runs once per
+  /// distinct path.
+  List<_Input> matching(RegExp pattern) => _ordered([
+    for (final MapEntry(key: path, value: inputs) in _byPath.entries)
+      if (pattern.hasMatch(path)) ...inputs,
+  ]);
+
+  /// The inputs [keys] name, directly or through a data source's twin.
+  List<_Input> listed(Set<String> keys) {
+    final found = <_Input>{for (final key in keys) ...?_byKey[key]};
+    return _ordered(found.toList());
+  }
+
+  static List<_Input> _ordered(List<_Input> inputs) =>
+      inputs..sort((a, b) => a.order - b.order);
 }
 
 bool _hasPrincipal(Map<String, dynamic>? block) {
