@@ -298,6 +298,43 @@ void main() {
         expect(vm['nic.network']!.attribute, 'self_link');
       });
 
+      test('keeps schema order whatever order the rule lists', () {
+        final r = _resolve([
+          listed({
+            'google_x_vm.nic.network',
+            'google_x_vm.networks',
+            'google_x_vm.network',
+          }),
+        ]);
+        expect(r.byResource['google_x_vm']!.keys, [
+          'network',
+          'networks',
+          'nic.network',
+        ]);
+      });
+
+      test('a data source named directly and through its twin is one '
+          'input', () {
+        final r = resolveReferences(
+          rules: [
+            listed({'google_x_vm.network', 'data.google_x_vm.network'}),
+          ],
+          resourceSchemas: _blocks('resource_schemas'),
+          curated: const ['google_x_network', 'google_x_vm'],
+          targetDirs: const {'google_x_network': 'x', 'google_x_vm': 'x'},
+          dataSourceSchemas: {
+            'google_x_vm': {
+              'attributes': {
+                'network': {'type': 'string', 'optional': true},
+              },
+            },
+          },
+        );
+        expect(r.errors, isEmpty);
+        expect(r.stale, isEmpty);
+        expect(r.byDataSource['google_x_vm']!.keys, ['network']);
+      });
+
       test('an entry the schema dropped is stale, not an error', () {
         for (final (rule, reason) in [
           (listed({'google_x_vm.gone'}), 'no such string input'),

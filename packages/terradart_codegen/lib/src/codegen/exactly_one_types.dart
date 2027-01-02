@@ -289,9 +289,10 @@ bool repeatsAcrossWords(List<String> w, int join) {
 String joinTypeName(String prefix, String segment) =>
     joinTypeWords(prefix, pascalWords(prefix), segment).name;
 
-/// [joinTypeName] for a [prefix] whose words are [prefixWords], with the
-/// number of words of [segment] and of the words dropped at the join.
-({String name, int words, int dropped}) joinTypeWords(
+/// [joinTypeName] for a [prefix] whose words are [prefixWords]. [dropped]
+/// is how many fewer words the result has than [prefix] and [segment]
+/// together.
+({String name, int dropped}) joinTypeWords(
   String prefix,
   List<String> prefixWords,
   String segment,
@@ -299,7 +300,10 @@ String joinTypeName(String prefix, String segment) =>
   final words = pascalWords(snakeToPascal(segment));
   final tail = words.join();
   // A lowercase word after another one merges into it once joined.
-  final merged = words.skip(1).any((w) => _isLowerOrDigit(w.codeUnitAt(0)));
+  var merged = false;
+  for (var i = 1; i < words.length && !merged; i++) {
+    merged = _isLowerOrDigit(words[i].codeUnitAt(0));
+  }
   final repeated = _repeatedWords(
     prefixWords,
     merged ? pascalWords(tail) : words,
@@ -308,10 +312,17 @@ String joinTypeName(String prefix, String segment) =>
   for (var i = 0; i < repeated; i++) {
     skip += words[i].length;
   }
+  final name = prefix + (skip == 0 ? tail : tail.substring(skip));
+  final apart =
+      !merged &&
+      (prefix.isEmpty ||
+          skip == tail.length ||
+          !_isLowerOrDigit(tail.codeUnitAt(skip)));
   return (
-    name: prefix + (skip == 0 ? tail : tail.substring(skip)),
-    words: words.length,
-    dropped: repeated,
+    name: name,
+    dropped: apart
+        ? repeated
+        : prefixWords.length + words.length - pascalWords(name).length,
   );
 }
 

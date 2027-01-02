@@ -83,10 +83,7 @@ String joinStem(
   String stem,
   String segment,
   Map<String, Set<String>> laneInputs,
-) {
-  final stemWords = pascalWords(stem);
-  return _joinStem(stem, stemWords, segment, laneInputs);
-}
+) => _joinStem(stem, pascalWords(stem), segment, laneInputs);
 
 String _joinStem(
   String stem,
@@ -94,28 +91,13 @@ String _joinStem(
   String segment,
   Map<String, Set<String>> laneInputs,
 ) {
-  final (:name, :words, dropped: repeated) = joinTypeWords(
-    stem,
-    stemWords,
-    segment,
-  );
-  final joined = name;
-  if (repeated == 0 && _splitsAtJoin(stem, joined)) return joined;
-  final dropped = stemWords.length + words - pascalWords(joined).length;
+  final (name: joined, :dropped) = joinTypeWords(stem, stemWords, segment);
   if (dropped == 0) return joined;
   final other = stemWords.take(stemWords.length - dropped).join();
   final inputs = laneInputs[other];
   return inputs != null && inputs.contains(joined.substring(other.length))
       ? stem + snakeToPascal(segment)
       : joined;
-}
-
-/// Whether [joined] keeps the words of [stem] and of what follows it apart,
-/// so that its word count is the sum of both.
-bool _splitsAtJoin(String stem, String joined) {
-  if (stem.isEmpty || joined.length == stem.length) return true;
-  final c = joined.codeUnitAt(stem.length);
-  return c >= 0x41 && c <= 0x5a;
 }
 
 List<String> typeNameCandidates(

@@ -837,6 +837,13 @@ void main() {
       expect(repeatsAcrossJoin('Budget', 'Amount'), isFalse);
     });
 
+    test('pascalWords splits at capitals and drops separators', () {
+      expect(pascalWords('HTTPSProxy2x'), ['H', 'T', 'T', 'P', 'S', 'Proxy2x']);
+      expect(pascalWords('foo_bar-Baz 9'), ['foo', 'bar', 'Baz', '9']);
+      expect(pascalWords(''), isEmpty);
+      expect(joinTypeName('FooBar', 'bar-baz'), 'FooBarBarbaz');
+    });
+
     test('a sealed name that repeats a segment is not derived', () {
       expect(sealedTypeName('BudgetAmount', 'spend'), 'BudgetAmountSpend');
       expect(sealedTypeName('BudgetAmount', 'amount'), isNull);
